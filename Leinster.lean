@@ -20,4 +20,3 @@ import Leinster.CyclicSquareTarget
 
 import Leinster.SemidirectCenter
 import Leinster.CandidateZM
-import Leinster.NormalSumProduct
