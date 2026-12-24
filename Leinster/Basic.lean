@@ -19,8 +19,8 @@ noncomputable def normalSubgroupOrderTerm
 noncomputable def normalSubgroupOrderSum
     (G : Type*) [Group G] [Fintype G] : ℕ := by
   classical
-  letI : Fintype (Subgroup G) := Fintype.ofFinite (Subgroup G)
-  exact ∑ H : Subgroup G, normalSubgroupOrderTerm G H
+  letI : Fintype {H : Subgroup G // H.Normal} := Fintype.ofFinite _
+  exact ∑ H : {H : Subgroup G // H.Normal}, Nat.card H.1
 
 /-- The trivial subgroup is normal and contributes exactly one. -/
 @[simp] theorem normalSubgroupOrderTerm_bot
