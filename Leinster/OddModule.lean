@@ -64,6 +64,8 @@ theorem dual_eigenvalues_disjoint :
 end Leinster.OddModule
 
 
+namespace Leinster.OddModule
+
 /-! ## Exact nontriviality and dual-character certificates
 
 The identities above show that the proposed generators have orders dividing
@@ -107,3 +109,6 @@ theorem eigenvalues_nonzero :
     (7 : F) ≠ 0 ∧ (20 : F) ≠ 0 ∧ (23 : F) ≠ 0 ∧
     (25 : F) ≠ 0 ∧ (16 : F) ≠ 0 ∧ (24 : F) ≠ 0 := by
   norm_num
+
+
+end Leinster.OddModule
