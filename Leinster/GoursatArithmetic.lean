@@ -82,4 +82,36 @@ theorem subsingleton_of_three_power_and_833_exponents
         (by norm_num [Nat.Coprime]) hy3 hy833
 
 
+/--
+If a finite group's cardinality divides a power of three, then every
+element is annihilated by that same power. This is the element-order
+consequence of Lagrange's theorem needed to turn a 3-primary centre
+bound into the exponent hypothesis in the Goursat kernel argument.
+-/
+theorem pow_three_eq_one_of_card_dvd
+    (T : Type*) [Group T] [Fintype T] (k : ℕ)
+    (hcard : Fintype.card T ∣ 3 ^ k) :
+    ∀ x : T, x ^ (3 ^ k) = 1 := by
+  intro x
+  apply orderOf_dvd_iff_pow_eq_one.mp
+  exact dvd_trans (orderOf_dvd_card (x := x)) hcard
+
+/--
+A finite group whose order divides a power of three and also divides
+833 is trivial. This packages Lagrange with the coprime-order
+contradiction, without assuming a separate exponent bound.
+-/
+theorem subsingleton_of_card_dvd_three_power_and_833
+    (T : Type*) [Group T] [Fintype T] (k : ℕ)
+    (hcard : Fintype.card T ∣ 3 ^ k)
+    (h833 : Fintype.card T ∣ 833) :
+    Subsingleton T := by
+  have h3 := pow_three_eq_one_of_card_dvd T k hcard
+  have hpow833 : ∀ x : T, x ^ 833 = 1 := by
+    intro x
+    apply orderOf_dvd_iff_pow_eq_one.mp
+    exact dvd_trans (orderOf_dvd_card (x := x)) h833
+  exact ⟨fun x y => subsingleton_of_three_power_and_833_exponents
+    T k h3 hpow833 x y⟩
+
 end Leinster
