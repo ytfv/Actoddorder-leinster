@@ -113,8 +113,8 @@ fixed-point-free action. Its normal subgroups are
 For any finite B whose normal quotients have p-primary centers, Goursat's
 lemma gives
 
-    D(B×F) = (u+1)(|B|+S)
-             + u Σ_(s=1)^3 p^s (|B|+T_s).
+    D(B×F) = (u+1)(|B|+S_B)
+             + u Σ_(s=1)^3 p^s (|B|+T_s^B).
 
 Using the B-level quantities S_B and T_s^B, the Leinster equation is
 
