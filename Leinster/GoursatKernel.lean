@@ -170,6 +170,35 @@ theorem firstProjection_le_kernel_of_commutator_exponent
   intro g
   exact firstProjection_commutator_mem_kernel N hN hp g
 
+
+/--
+Every element in the first projection lies in the center of the quotient
+by the first-axis kernel.  This packages the commutator calculation in
+the form required by the center-cardinality bound.
+-/
+theorem firstProjection_mem_center_quotient
+    (N : Subgroup (G × A)) (hN : N.Normal)
+    (K := firstAxisKernel N)
+    {p : G} (hp : p ∈ firstProjection N) :
+    QuotientGroup.mk' K p ∈
+      Subgroup.center (QuotientGroup.quotient K) := by
+  letI : K.Normal := firstAxisKernel_normal N hN
+  change ∀ y : QuotientGroup.quotient K,
+    QuotientGroup.mk' K p * y = y * QuotientGroup.mk' K p
+  intro y
+  refine QuotientGroup.induction_on y ?_
+  intro g
+  have hconj := firstProjection_conj_eq_quotient N hN
+    (K := K) hp g
+  have hcomm :
+      QuotientGroup.mk' K p * QuotientGroup.mk' K g =
+        QuotientGroup.mk' K g * QuotientGroup.mk' K p := by
+    have hmul := congrArg
+      (fun x : QuotientGroup.quotient K => x * QuotientGroup.mk' K g)
+      hconj
+    simpa [mul_assoc] using hmul.symm
+  exact hcomm
+
 /-- Embed the second factor as the second coordinate. -/
 def secondAxisHom : A →* G × A where
   toFun a := (1, a)
