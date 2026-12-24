@@ -157,3 +157,36 @@ r ≡ 1 (mod 3) and found:
 Thus the entire abelian-Hall-subgroup C3-eigenspace family is excluded
 through this bound.  This is not a theorem for all r and does not
 cover nonabelian Hall subgroups or complements other than C3.
+
+
+## 7. General C3-complement formula for nonabelian Hall subgroups
+
+The abelian search does not cover a general Hall 3'-subgroup H. There is
+a useful formula that isolates what remains.
+
+Let α be an automorphism of H of order dividing 3, with 3 not dividing
+|H|, and put
+
+    K = [H, α] = < h^{-1} α(h) : h in H >,
+    Q = H/K.
+
+Then α acts trivially on Q. Let S_α(H) be the sum of |L| over all
+α-invariant normal subgroups L of H. For G=H⋊<α>, the normal subgroups
+of G either lie in H or project onto C3. Those projecting onto C3 are
+exactly L⋊C3 with L normal in H and K≤L: modulo L, the action is
+trivial, and H/L has order coprime to 3, so there is no nontrivial
+complement graph C3→H/L. These L correspond to normal subgroups of Q.
+
+Consequently,
+
+    D(G) = S_α(H) + 3 |K| D(Q).
+
+This reduces the nonabelian C3-complement problem to the invariant
+normal-subgroup sum S_α(H), the commutator subgroup K, and the quotient
+Q. The core equations become
+
+    3|H| = r^2+r+1,
+    S_α(H) + 3|K|D(Q) = 2r^2.
+
+This formula is not yet formalised in Lean. It is the next general
+route beyond the abelian eigenspace search.
