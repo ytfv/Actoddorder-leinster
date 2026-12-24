@@ -36,20 +36,21 @@ theorem primeThreeCorrectionTarget_one (q : ℚ) :
     primeThreeCorrectionTarget q 1 =
       3 * primeThreeCoreB q / primeThreeCoreA q := by
   norm_num [primeThreeCorrectionTarget, primeThreeGeom]
+  <;> ring
 
 /-- The t=1 target is strictly between 1 and 2 for q ≥ 1. -/
 theorem primeThreeCorrectionTarget_one_bounds
     (q : ℚ) (hq : 1 ≤ q) :
     1 < primeThreeCorrectionTarget q 1 ∧
       primeThreeCorrectionTarget q 1 < 2 := by
-  have hq5 : 1 ≤ q ^ 5 := one_le_pow₀ hq 5
+  have hq5 : 1 ≤ q ^ 5 := one_le_pow₀ hq
   have hA : 0 < primeThreeCoreA q := by
     unfold primeThreeCoreA
     positivity
   rw [primeThreeCorrectionTarget_one]
   constructor
   · apply (lt_div_iff₀ hA).2
-    unfold primeThreeCoreB
+    unfold primeThreeCoreB primeThreeCoreA
     nlinarith [hq5]
   · apply (div_lt_iff₀ hA).2
     unfold primeThreeCoreB primeThreeCoreA
