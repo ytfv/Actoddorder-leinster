@@ -108,4 +108,59 @@ theorem cyclicP4BlockSumB_gt_order (p q : ℕ) :
   unfold cyclicP4BlockOrder cyclicP4BlockSumB
   omega
 
+
+/--
+Predicted normal-subgroup sum when the p additional one-dimensional
+characters are distributed between conductors p, p^2, and p^3.
+Here c2 and c3 count the characters of conductors p^2 and p^3;
+the remaining p-c2-c3 characters have conductor p.
+-/
+def cyclicP4MixedBlockSum (p q c2 c3 : ℕ) : ℕ :=
+  (1 + p) * (1 + q) ^ (p + 1) +
+    p ^ 2 * (1 + q) ^ (p + 1 - c3) * q ^ c3 +
+    p ^ 3 * (1 + q) ^ (p + 1 - (c2 + c3)) * q ^ (c2 + c3) +
+    p ^ 4 * q ^ (p + 1)
+
+/--
+The mixed-conductor predicted sum is odd. The constraint c2+c3≤p ensures
+that at least one conductor-p character remains, so the p^2 and p^3
+contributions are even.
+-/
+theorem cyclicP4MixedBlockSum_odd (p q c2 c3 : ℕ)
+    (hp : p % 2 = 1) (hq : q % 2 = 1)
+    (hc : c2 + c3 ≤ p) :
+    cyclicP4MixedBlockSum p q c2 c3 % 2 = 1 := by
+  have hpplus : (1 + p) % 2 = 0 := by omega
+  have hqplus : (1 + q) % 2 = 0 := by omega
+  have hc3 : c3 ≤ p := by omega
+  have hexp₀ : 0 < p + 1 := by omega
+  have hexp₂ : 0 < p + 1 - c3 := by omega
+  have hexp₃ : 0 < p + 1 - (c2 + c3) := by omega
+  have hpow₀ : (1 + q) ^ (p + 1) % 2 = 0 :=
+    even_pow_mod_two (1 + q) (p + 1) hqplus hexp₀
+  have hpow₂ : (1 + q) ^ (p + 1 - c3) % 2 = 0 :=
+    even_pow_mod_two (1 + q) (p + 1 - c3) hqplus hexp₂
+  have hpow₃ : (1 + q) ^ (p + 1 - (c2 + c3)) % 2 = 0 :=
+    even_pow_mod_two (1 + q) (p + 1 - (c2 + c3)) hqplus hexp₃
+  have hterm₁ : ((1 + p) * (1 + q) ^ (p + 1)) % 2 = 0 := by
+    simp [Nat.mul_mod, hpplus, hpow₀]
+  have hterm₂ :
+      (p ^ 2 * (1 + q) ^ (p + 1 - c3) * q ^ c3) % 2 = 0 := by
+    simp [Nat.mul_mod, hpow₂]
+  have hterm₃ :
+      (p ^ 3 * (1 + q) ^ (p + 1 - (c2 + c3)) * q ^ (c2 + c3)) % 2 = 0 := by
+    simp [Nat.mul_mod, hpow₃]
+  have hterm₄ : (p ^ 4 * q ^ (p + 1)) % 2 = 1 := by
+    simp [Nat.mul_mod, odd_pow_mod_two p 4 hp,
+      odd_pow_mod_two q (p + 1) hq]
+  unfold cyclicP4MixedBlockSum
+  simp [Nat.add_mod, hterm₁, hterm₂, hterm₃, hterm₄]
+
+/-- Every mixed-conductor block has sum strictly above its group order. -/
+theorem cyclicP4MixedBlockSum_gt_order (p q c2 c3 : ℕ) :
+    cyclicP4BlockOrder p q < cyclicP4MixedBlockSum p q c2 c3 := by
+  have hpos : 0 < (1 + p) * (1 + q) ^ (p + 1) := by positivity
+  unfold cyclicP4BlockOrder cyclicP4MixedBlockSum
+  omega
+
 end Leinster
