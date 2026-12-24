@@ -163,4 +163,17 @@ theorem cyclicP4MixedBlockSum_gt_order (p q c2 c3 : ℕ) :
   unfold cyclicP4BlockOrder cyclicP4MixedBlockSum
   omega
 
+
+/--
+Every mixed-conductor profile has the same normal-subgroup sum modulo p²:
+all profile-dependent terms are divisible by p².
+-/
+theorem cyclicP4MixedBlockSum_mod_p_sq (p q c2 c3 : ℕ) :
+    Nat.ModEq (p ^ 2)
+      (cyclicP4MixedBlockSum p q c2 c3)
+      ((1 + p) * (1 + q) ^ (p + 1)) := by
+  unfold Nat.ModEq
+  simp [cyclicP4MixedBlockSum, Nat.add_mod, Nat.mul_mod,
+    Nat.pow_succ, Nat.mod_mod_of_dvd]
+
 end Leinster
