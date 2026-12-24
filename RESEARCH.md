@@ -95,3 +95,43 @@ One finite example does not imply infinitely many. The next construction search 
 ## Research discipline
 
 Finite searches and numerical ratio identities are discovery tools, not infinitude proofs. A proposed family is accepted only after its normal subgroups are classified and the exact sum is verified symbolically. All work in this project is confined to this repository.
+
+
+## Second odd-order example found by exact search
+
+A bounded exact search over ZM cores with complement order 27 and cyclic corrections found a second candidate:
+
+[
+B = operatorname{ZM}(87451,27,69631),qquad
+G = B\times C_{25}\times C_{2789}.
+]
+
+The ZM parameters are certified arithmetically:
+- (87451=7\cdot13\cdot31^2), and \(\gcd(87451,27)=\gcd(87451,69630)=1\).
+- (69631^3\equiv1\pmod{87451}\), with (69631\not\equiv1\pmod{87451}); hence the action has image of order 3 and kernel of order 9 in (C_{27}).
+- The ZM normal-subgroup formula gives
+  \[
+  D(B)=\sigma(87451)\sigma(9)+27\cdot87451
+      =111216\cdot13+2361177
+      =3806985.
+  \]
+- (2789) is prime, so
+  \[
+  D(C_{25}\times C_{2789})=\sigma(25)\sigma(2789)
+      =31\cdot2790=86490.
+  \]
+- The two factor orders (2361177) and (69725) are coprime, and
+  \[
+  3806985\cdot86490
+   =329266132650
+   =2\cdot(2361177\cdot69725).
+  \]
+
+Thus the standard ZM normal-subgroup formula and coprime-order multiplicativity give an odd-order Leinster group of order
+\[
+|G|=164633066325.
+\]
+
+The new Lean arithmetic certificates are in `Leinster/ZMArithmetic.lean` (theorems prefixed `second_zm_`). They check the ZM congruences, divisor sums, coprimality, and final integer identity. **They do not yet formalise the general ZM normal-subgroup classification theorem itself**; that remains a group-theoretic dependency to prove or cite explicitly. This is a second example, not an infinitude argument.
+
+Source for the ZM formula and multiplicativity: De Medts–Maróti, *Perfect numbers and finite groups*, especially the ZM-group normal-subgroup formula and the coprime-composition-factor multiplicativity discussion: https://cage.ugent.be/~tdemedts/preprints/leinster.pdf
