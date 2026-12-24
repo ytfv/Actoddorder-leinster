@@ -87,7 +87,7 @@ theorem semidirect_inr_inl_commutator
         (SemidirectProduct.inr k : V ⋊[ψ] K)⁻¹ *
         (SemidirectProduct.inl v : V ⋊[ψ] K)⁻¹ =
       (SemidirectProduct.inl (ψ k v * v⁻¹) : V ⋊[ψ] K) := by
-  rw [SemidirectProduct.inl_aut]
-  simp
+  rw [← SemidirectProduct.inl_aut]
+  simp [mul_assoc]
 
 end Leinster
