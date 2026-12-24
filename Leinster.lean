@@ -31,3 +31,6 @@ import Leinster.CandidateCoreNormalSum
 import Leinster.CorrectionSearch
 
 import Leinster.PellPrimeScreen
+
+import Leinster.CyclicSquarePrimeSquareObstruction
+import Leinster.PellPrimeSquareExclusion
