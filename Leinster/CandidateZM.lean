@@ -3,6 +3,8 @@ import Leinster.ZMArithmetic
 import Mathlib.GroupTheory.SpecificGroups.Cyclic
 import Leinster.SemidirectCenter
 
+noncomputable section
+
 /-!
 # The concrete odd-order ZM core
 
@@ -122,7 +124,7 @@ theorem candidateZMAction_apply_generator :
 /-- The concrete semidirect-product core ZM(1729,27,653). -/
 abbrev CandidateCore := CandidateV ⋊[candidateZMAction] CandidateK
 
-noncomputable instance : Fintype CandidateCore :=
+instance : Fintype CandidateCore :=
   Fintype.ofEquiv (CandidateV × CandidateK)
     ((SemidirectProduct.equivProd :
       CandidateCore ≃ CandidateV × CandidateK).symm)
@@ -302,3 +304,5 @@ theorem candidateGroup_odd : Odd (Fintype.card CandidateGroup) := by
   norm_num
 
 end Leinster
+
+end
