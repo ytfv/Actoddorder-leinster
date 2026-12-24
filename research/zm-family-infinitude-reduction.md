@@ -104,3 +104,34 @@ other solutions outside the bounds, and it gives no evidence by itself
 that the two displayed solutions extend to an infinite family. It does,
 however, confirm that the two currently formalised arithmetic candidates
 are the only hits in this particular bounded region.
+
+## Noncyclic abelian 3-group complements
+
+The cyclic complement can be generalized. Let A be an abelian 3-group,
+let L be an index-3 subgroup, and let V=C_m be cyclic of order coprime
+to 3. Let A act on V through A/L≅C3 by a scalar automorphism whose
+difference from the identity is invertible. Put
+
+    S(X) = sum_{H ≤ X} |H|.
+
+Then the normal-subgroup classification gives
+
+    D(V ⋊ A) = m*S(A) + (sigma(m)-m)*S(L).
+
+Indeed, the subgroups inside V×L contribute sigma(m)*S(L). Every
+normal subgroup not contained in V×L contains V, by surjectivity of
+the commutator map V→V, and these subgroups correspond to subgroups
+of A not contained in L. Their contribution is m*(S(A)-S(L)).
+
+A second exact search used Hall's subgroup-count formula to compute
+S(A) for every abelian 3-group type of order at most 3^8 and every
+index-3 kernel type. It varied m up to 1,000,000 (all prime factors
+1 mod 3), and tested cyclic corrections n=B*k with B≤50,000 and
+k≤500. It again found only the two solutions listed above, both with
+A=C27 and L=C9.
+
+The search is reproducible with
+`python3 research/search_abelian_3_complements.py`. This remains a
+bounded search over cyclic correction factors; it does not rule out
+larger complements, nonabelian complements, or noncyclic correction
+groups.
