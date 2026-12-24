@@ -154,6 +154,12 @@ theorem p4AugmentedCenterSum_excess
 
 
 
+/-- The third center-weighted sum for the p^4 core. -/
+def p4CoreT3 (p U0 U2 U3 U4 : ℤ) : ℤ :=
+  2 * p * U0 + (3 * p ^ 2 - 2 * p) * U2 +
+    (4 * p ^ 3 - 3 * p ^ 2) * U3 +
+    (3 * p ^ 4 - 3 * p ^ 3) * U4
+
 /--
 For every admissible mixed-conductor profile, the third center-weighted
 sum of the p^4 core exceeds its order.  The hypotheses U0,U2,U3 ≥ U4
@@ -200,12 +206,10 @@ theorem p4AugmentedT3_gt_order
     (h0 : U4 ≤ U0) (h2 : U4 ≤ U2) (h3 : U4 ≤ U3)
     (hU4 : 0 < U4) :
     5 * r * (p ^ 4 * U4) <
-      p4AugmentedT r (p ^ 4 * U4)
+      p4AugmentedTheta r (p ^ 4 * U4)
         (p4CoreT3 p U0 U2 U3 U4) := by
   have hcore := p4CoreT3_gt_order hp h0 h2 h3 hU4
-  have hscaled := mul_lt_mul_of_pos_left hcore
-    (show 0 < 6 * (r + 1) by positivity)
-  unfold p4AugmentedT
+  unfold p4AugmentedTheta
   nlinarith
 
 /--
