@@ -112,25 +112,36 @@ theorem firstProjection_le_kernel_of_coprime_powers
     (hcenter : ∀ p : G, p ∈ firstProjection N →
       p ^ m ∈ firstAxisKernel N) :
     firstProjection N ≤ firstAxisKernel N := by
-  let K := firstAxisKernel N
-  letI : K.Normal := by simpa [K] using firstAxisKernel_normal N hN
+  letI : (firstAxisKernel N).Normal := firstAxisKernel_normal N hN
   intro p hp
-  have hpn : p ^ n ∈ K := firstProjection_pow_mem_kernel N n hexp hp
-  have hqpn : QuotientGroup.mk' K (p ^ n) = QuotientGroup.mk' K 1 :=
+  have hpn : p ^ n ∈ firstAxisKernel N :=
+    firstProjection_pow_mem_kernel N n hexp hp
+  have hqpn :
+      QuotientGroup.mk' (firstAxisKernel N) (p ^ n) =
+        QuotientGroup.mk' (firstAxisKernel N) 1 :=
     (QuotientGroup.eq_iff_div_mem).2 (by simpa using hpn)
-  have hqpow : (QuotientGroup.mk' K p) ^ n = 1 := by
+  have hqpow :
+      (QuotientGroup.mk' (firstAxisKernel N) p) ^ n = 1 := by
     simpa using hqpn
-  have hpm : p ^ m ∈ K := by simpa [K] using hcenter p hp
-  have hqpm : QuotientGroup.mk' K (p ^ m) = QuotientGroup.mk' K 1 :=
+  have hpm : p ^ m ∈ firstAxisKernel N := hcenter p hp
+  have hqpm :
+      QuotientGroup.mk' (firstAxisKernel N) (p ^ m) =
+        QuotientGroup.mk' (firstAxisKernel N) 1 :=
     (QuotientGroup.eq_iff_div_mem).2 (by simpa using hpm)
-  have hqpowm : (QuotientGroup.mk' K p) ^ m = 1 := by
+  have hqpowm :
+      (QuotientGroup.mk' (firstAxisKernel N) p) ^ m = 1 := by
     simpa using hqpm
-  have hqone : QuotientGroup.mk' K p = 1 :=
-    eq_one_of_pow_eq_one_coprime (QuotientGroup.mk' K p) m n hcop hqpowm hqpow
-  have hqeq : QuotientGroup.mk' K p = QuotientGroup.mk' K 1 := by
+  have hqone :
+      QuotientGroup.mk' (firstAxisKernel N) p = 1 :=
+    eq_one_of_pow_eq_one_coprime
+      (QuotientGroup.mk' (firstAxisKernel N) p) m n hcop hqpowm hqpow
+  have hqeq :
+      QuotientGroup.mk' (firstAxisKernel N) p =
+        QuotientGroup.mk' (firstAxisKernel N) 1 := by
     simpa using hqone
-  have hmem : p / 1 ∈ K := (QuotientGroup.eq_iff_div_mem).1 hqeq
-  simpa [K] using hmem
+  have hmem : p / 1 ∈ firstAxisKernel N :=
+    (QuotientGroup.eq_iff_div_mem).1 hqeq
+  exact hmem
 
 
 /--
