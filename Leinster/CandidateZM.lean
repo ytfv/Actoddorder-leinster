@@ -43,9 +43,22 @@ noncomputable def candidateZMScalarAut : MulAut CandidateV :=
 theorem candidateZMScalarAut_cube :
     candidateZMScalarAut ^ 3 = 1 := by
   have hscalar : (candidateZMScalarUnit : ZMod 1729) ^ 3 = 1 := by
-    norm_num [candidateZMScalarUnit]
+    change (653 : ZMod 1729) ^ 3 = 1
+    decide
   ext x
-  simp [candidateZMScalarAut, candidateZMScalarAddEquiv, hscalar, mul_assoc]
+  change Multiplicative.ofAdd
+      ((candidateZMScalarUnit : ZMod 1729) *
+        ((candidateZMScalarUnit : ZMod 1729) *
+          ((candidateZMScalarUnit : ZMod 1729) * x.toAdd))) =
+    Multiplicative.ofAdd x.toAdd
+  apply congrArg Multiplicative.ofAdd
+  calc
+    (candidateZMScalarUnit : ZMod 1729) *
+        ((candidateZMScalarUnit : ZMod 1729) *
+          ((candidateZMScalarUnit : ZMod 1729) * x.toAdd)) =
+        (candidateZMScalarUnit : ZMod 1729) ^ 3 * x.toAdd := by ring
+    _ = 1 * x.toAdd := by rw [hscalar]
+    _ = x.toAdd := by simp
 
 /-- The scalar automorphism is not the identity. -/
 theorem candidateZMScalarAut_ne_one :
@@ -61,7 +74,7 @@ theorem candidateZMScalarAut_ne_one :
       candidateZMScalarUnit]
   rw [hval] at h'
   have hcast : (653 : ZMod 1729) = 1 := by simpa using h'
-  exact (by norm_num : (653 : ZMod 1729) ≠ 1) hcast
+  exact (by decide : (653 : ZMod 1729) ≠ 1) hcast
 
 /-- The scalar automorphism has exact order three. -/
 theorem candidateZMScalarAut_order :
@@ -98,13 +111,13 @@ theorem candidateZMScalarAut_order_dvd_generator :
 
 /-- A cyclic group of order 27 maps to the order-three scalar automorphism. -/
 noncomputable def candidateZMAction : CandidateK →* MulAut CandidateV :=
-  MonoidHom.monoidHomOfForallMemZpowers candidateKGenerator_generates
+  monoidHomOfForallMemZpowers candidateKGenerator_generates
     (g' := candidateZMScalarAut) candidateZMScalarAut_order_dvd_generator
 
 /-- The action sends the chosen complement generator to the scalar automorphism. -/
 theorem candidateZMAction_apply_generator :
     candidateZMAction candidateKGenerator = candidateZMScalarAut := by
-  exact MonoidHom.monoidHomOfForallMemZpowers_apply_gen
+  exact monoidHomOfForallMemZpowers_apply_gen
     candidateKGenerator_generates candidateZMScalarAut_order_dvd_generator
 
 /-- The concrete semidirect-product core ZM(1729,27,653). -/
@@ -139,7 +152,7 @@ theorem candidateZMScalar_fixed_eq_one
           ((u : (ZMod 1729)ˣ) : ZMod 1729) * x.toAdd := by
             simp [mul_assoc]
       _ = ((u⁻¹ : (ZMod 1729)ˣ) : ZMod 1729) *
-          ((652 : ZMod 1729) * x.toAdd) := by rw [hu]
+          ((652 : ZMod 1729) * x.toAdd) := by rfl
       _ = 0 := by rw [hmul]; simp
   change Multiplicative.ofAdd x.toAdd = Multiplicative.ofAdd 0
   rw [hzero]
