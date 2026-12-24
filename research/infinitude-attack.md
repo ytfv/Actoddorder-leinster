@@ -77,3 +77,16 @@ The next exact-search task is therefore: for each t, find odd n with
 gcd(n,3)=1 and σ(n)/n equal to the reduced target. This is a necessary
 arithmetic subproblem for the cyclic direct-product route, not yet a proof
 that any resulting group family is pairwise non-isomorphic.
+
+
+## Extended bounded exact search (not a proof)
+
+An exact search was extended through k ≤ 20,000 in n = B_t k for every
+parameter t = 1,…,10, where A_t/B_t is the reduced target above. Candidates
+were restricted to odd n with 3 ∤ n, and checked using the exact divisor-sum
+identity σ(n) = A_t k (with integer factorisation of n, not floating-point
+abundancy comparisons). The only hit in this range is t = 3, k = 1,
+n = 833. In particular, no additional cyclic correction appears for
+t = 1,2,4,…,10 in this enlarged range. This remains a finite computational
+observation: it neither proves nonexistence for any fixed t nor addresses
+other choices of the core parameter m.
