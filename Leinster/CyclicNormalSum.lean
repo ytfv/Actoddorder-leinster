@@ -49,6 +49,35 @@ noncomputable def cyclicSubgroupEquivDivisors
     exact hcard d
 
 /-- The sum of the orders of all subgroups of a cyclic group is its divisor sum. -/
+/-- In a finite cyclic group every subgroup is normal, so the normal
+subgroup sum is the sum over all subgroups. -/
+theorem normalSubgroupOrderSum_eq_sum_all_subgroups_of_cyclic
+    (G : Type*) [Group G] [Fintype G] [IsCyclic G] :
+    normalSubgroupOrderSum G = ∑ H : Subgroup G, Nat.card H := by
+  classical
+  letI : CommGroup G :=
+    commGroupOfCyclicCenterQuotient (MonoidHom.id G) (by simp)
+  letI : Fintype {H : Subgroup G // H.Normal} := Fintype.ofFinite _
+  letI : Fintype (Subgroup G) := Fintype.ofFinite _
+  have hnormal : ∀ H : Subgroup G, H.Normal := by
+    intro H
+    rw [Subgroup.normalizer_eq_top_iff]
+    exact CommGroup.normalizer_eq_top (H : Set G)
+  let e : {H : Subgroup G // H.Normal} ≃ Subgroup G where
+    toFun H := H.1
+    invFun H := ⟨H, hnormal H⟩
+    left_inv H := by
+      apply Subtype.ext
+      rfl
+    right_inv H := rfl
+  calc
+    normalSubgroupOrderSum G =
+        ∑ H : {H : Subgroup G // H.Normal}, Nat.card H.1 := rfl
+    _ = ∑ H : Subgroup G, Nat.card H := by
+          exact Fintype.sum_equiv e
+            (fun H => Nat.card H.1) (fun H => Nat.card H)
+            (by intro H; rfl)
+
 theorem normalSubgroupOrderSum_cyclic
     (G : Type*) [Group G] [Fintype G] [IsCyclic G] :
     normalSubgroupOrderSum G = (Nat.divisors (Nat.card G)).sum id := by
