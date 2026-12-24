@@ -59,7 +59,7 @@ theorem candidateCore_complement_commutator (x : CandidateCore) :
           inrK candidateKGenerator⁻¹ *
           (inrK x.right)⁻¹) *
         (SemidirectProduct.inl x.left)⁻¹ := by
-          rw [hx]
+          nth_rewrite 1 [hx]
           simp only [map_inv, mul_inv_rev]
           group
     _ = inrK candidateKGenerator *
