@@ -46,3 +46,5 @@ import Leinster.TowerPrimeCorrection
 import Leinster.TowerDivisibility
 
 import Leinster.TowerThreeAdic
+
+import Leinster.TowerGrowth
