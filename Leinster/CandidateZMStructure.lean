@@ -214,7 +214,7 @@ theorem candidateK_zpowers_eq_top_of_not_mem_kernel
     norm_num [CandidateK]
   have hcardL : Nat.card CandidateL = 9 := candidateZMAction_kernel_card
   have hdiv27 : orderOf k ∣ 27 := by
-    have h := orderOf_dvd_card (a := k)
+    have h : orderOf k ∣ Fintype.card CandidateK := orderOf_dvd_card
     simpa [hcardK] using h
   have hnot9 : ¬ orderOf k ∣ 9 := by
     intro hdiv
