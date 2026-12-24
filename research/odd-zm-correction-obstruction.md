@@ -24,8 +24,8 @@ Consequently the kernel m must satisfy
           = 2/(1 - 3^(-t)) * (13 q^3 - 1)/(29 q^3 + 1).
 
 The action of exact order three modulo m forces every prime divisor of m
-to be 1 modulo 3. In particular, if m > 1, then 7 divides m or m has
-a prime divisor at least 7, and multiplicativity of δ gives
+to be 1 modulo 3. In particular, if m > 1, then every prime divisor is
+at least 7, and the elementary divisor lower bound gives
 
     δ(m) >= 1 + 1/7 = 8/7.
 
@@ -47,8 +47,7 @@ whose difference is 109 q^3 + 95 > 0.
 
 This contradicts δ(m) >= 8/7. The Lean file
 `Leinster/OddZMCorrection.lean` formalises the rational inequality and
-the resulting no-solution theorem, conditional only on the elementary
-lower bound for δ(m).
+the resulting conditional no-solution theorem.
 
 ## 3. Exponents t>=3 are also impossible
 
@@ -61,8 +60,8 @@ while
     (13 q^3 - 1)/(29 q^3 + 1) < 13/29.
 
 Thus the required δ(m) is less than 27/29 < 1, impossible for every
-positive integer m. This estimate is recorded here; its Lean proof has
-not yet been added.
+positive integer m. The Lean file now formalises this bound and its
+conditional no-solution theorem.
 
 ## 4. Only t=1 survives
 
@@ -73,6 +72,6 @@ family is t=1, for which
 
 For q>=1 this target lies strictly between 1 and 39/29. No existence
 result for such an m is known here. In particular, the restriction on
-the prime factors of m and the exact abundancy equation still need to
-be solved. This is a narrowing of one construction, not an infinitude
+the prime factors of m and the exact abundancy equation still need
+to be solved. This is a narrowing of one construction, not an infinitude
 proof.
