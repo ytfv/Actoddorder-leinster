@@ -77,6 +77,12 @@ theorem normalSubgroupOrderSum_cyclic
 theorem candidateH_normalSubgroupOrderSum :
     normalSubgroupOrderSum CandidateH = 29120 := by
   rw [normalSubgroupOrderSum_cyclic, candidateH_card]
-  norm_num [Nat.divisors]
+  have hdiv : Nat.divisors 15561 =
+      {1, 3, 7, 9, 13, 19, 21, 39, 57, 63, 91, 117,
+       133, 171, 247, 273, 399, 741, 819, 1197, 1729,
+       2223, 5187, 15561} := by
+    decide
+  rw [hdiv]
+  norm_num
 
 end Leinster
