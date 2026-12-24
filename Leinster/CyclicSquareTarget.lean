@@ -54,7 +54,6 @@ theorem cyclicSquare_core_abundancy_target (r : ℕ) :
       cyclicSquareCoreOrder r =
         2 * (r : ℚ) ^ 2 / ((r : ℚ) ^ 2 + r + 1) := by
   simp [cyclicSquareCoreNormalSum, cyclicSquareCoreOrder]
-  norm_num
 
 /-- The correction ratio is the reciprocal factor needed to turn
 the proposed core abundancy into 2. -/
