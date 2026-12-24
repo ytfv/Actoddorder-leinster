@@ -190,10 +190,11 @@ theorem firstProjection_mem_center_quotient
   intro g
   have hconj := firstProjection_conj_eq_quotient N hN hp g
   have hcomm :
-      QuotientGroup.mk' K p * QuotientGroup.mk' K g =
-        QuotientGroup.mk' K g * QuotientGroup.mk' K p := by
+      QuotientGroup.mk' (firstAxisKernel N) p * QuotientGroup.mk' (firstAxisKernel N) g =
+        QuotientGroup.mk' (firstAxisKernel N) g * QuotientGroup.mk' (firstAxisKernel N) p := by
     have hmul := congrArg
-      (fun x : QuotientGroup.quotient K => x * QuotientGroup.mk' K g)
+      (fun x : QuotientGroup.quotient (firstAxisKernel N) =>
+        x * QuotientGroup.mk' (firstAxisKernel N) g)
       hconj
     simpa [mul_assoc] using hmul.symm
   exact hcomm
