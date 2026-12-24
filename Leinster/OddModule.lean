@@ -196,4 +196,85 @@ theorem oddModuleCorrectionRatio_eq_iff (q r : ℕ) :
   · rintro rfl
     rfl
 
+
+/-- The residual correction ratio after removing a cyclic C₉ factor. -/
+def oddModuleResidualCorrectionRatio (q : ℕ) : ℚ :=
+  378 * (q : ℚ) ^ 3 / (13 * (29 * (q : ℚ) ^ 3 + 1))
+
+/--
+For q ≥ 29, the residual correction ratio lies strictly between the
+possible abundancy ranges of three-normal-subgroup Frobenius groups with
+odd cyclic complement order R and kernel order m > R.
+-/
+theorem oddModule_residual_ratio_not_frobenius
+    (q R m : ℕ) (hq : 29 ≤ q) (hRodd : Odd R) (hRm : R < m)
+    (hEq :
+      (1 : ℚ) + 1 / (R : ℚ) +
+          1 / ((R : ℚ) * (m : ℚ)) =
+        oddModuleResidualCorrectionRatio q) : False := by
+  have hRpos : 0 < R := by
+    rcases hRodd with ⟨k, hk⟩
+    omega
+  have hmpos : 0 < m := by omega
+  have hRposQ : (0 : ℚ) < (R : ℚ) := by exact_mod_cast hRpos
+  have hmposQ : (0 : ℚ) < (m : ℚ) := by exact_mod_cast hmpos
+  by_cases hsmall : R ≤ 377
+  · have hrecip : (1 : ℚ) / 377 ≤ 1 / (R : ℚ) := by
+      apply (div_le_div_iff₀ (by norm_num) hRposQ).2
+      exact_mod_cast hsmall
+    have hleft :
+        1 + (1 : ℚ) / 377 ≤
+          1 + 1 / (R : ℚ) + 1 / ((R : ℚ) * (m : ℚ)) := by
+      have hpos : 0 < 1 / ((R : ℚ) * (m : ℚ)) := by positivity
+      linarith
+    have hright :
+        oddModuleResidualCorrectionRatio q < 1 + (1 : ℚ) / 377 := by
+      unfold oddModuleResidualCorrectionRatio
+      have hden : 0 < 13 * (29 * (q : ℚ) ^ 3 + 1) := by positivity
+      have hfrac :
+          378 * (q : ℚ) ^ 3 /
+              (13 * (29 * (q : ℚ) ^ 3 + 1)) < 378 / 377 := by
+        apply (div_lt_div_iff₀ hden (by norm_num : (0 : ℚ) < 377)).2
+        nlinarith
+      norm_num at hfrac ⊢
+      exact hfrac
+    linarith
+  · have hlarge : 379 ≤ R := by
+      rcases hRodd with ⟨k, hk⟩
+      omega
+    have hmLarge : 380 ≤ m := by omega
+    have hrecipR : 1 / (R : ℚ) ≤ (1 : ℚ) / 379 := by
+      apply (div_le_div_iff₀ hRposQ (by norm_num)).2
+      exact_mod_cast hlarge
+    have hrecipRM :
+        1 / ((R : ℚ) * (m : ℚ)) ≤ (1 : ℚ) / (379 * 380) := by
+      apply (div_le_div_iff₀ (mul_pos hRposQ hmposQ) (by norm_num)).2
+      have hmul : 379 * 380 ≤ R * m := by nlinarith
+      exact_mod_cast hmul
+    have hleft :
+        1 + 1 / (R : ℚ) + 1 / ((R : ℚ) * (m : ℚ)) ≤
+          1 + (1 : ℚ) / 379 + 1 / (379 * 380) := by
+      linarith
+    have hqQ : (29 : ℚ) ≤ (q : ℚ) := by exact_mod_cast hq
+    have hcube : (29 : ℚ) ^ 3 ≤ (q : ℚ) ^ 3 := by
+      have hdiff : 0 ≤ (q : ℚ) - 29 := sub_nonneg.mpr hqQ
+      have hfactor :
+          0 ≤ (q : ℚ) ^ 2 + 29 * (q : ℚ) + 29 ^ 2 := by positivity
+      nlinarith [mul_nonneg hdiff hfactor]
+    have hmono :
+        (378 : ℚ) * 29 ^ 3 / (13 * (29 * 29 ^ 3 + 1)) ≤
+          oddModuleResidualCorrectionRatio q := by
+      unfold oddModuleResidualCorrectionRatio
+      apply (div_le_div_iff₀ (by positivity) (by positivity)).2
+      nlinarith [hcube]
+    have hnumeric :
+        1 + (1 : ℚ) / 379 + 1 / (379 * 380) <
+          (378 : ℚ) * 29 ^ 3 / (13 * (29 * 29 ^ 3 + 1)) := by
+      norm_num
+    have hright :
+        1 + (1 : ℚ) / 379 + 1 / (379 * 380) <
+          oddModuleResidualCorrectionRatio q := lt_of_lt_of_le hnumeric hmono
+    linarith
+
+
 end Leinster
