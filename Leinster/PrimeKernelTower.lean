@@ -105,7 +105,7 @@ theorem one_div_three_pow_lt_one (t : ℕ) (ht : 0 < t) :
   have hpow : (1 : ℚ) < (3 : ℚ) ^ t := by
     rw [hk, pow_succ]
     have hkge : (1 : ℚ) ≤ (3 : ℚ) ^ k :=
-      one_le_pow₀ (by norm_num : (1 : ℚ) ≤ 3)
+      one_le_pow₀ (by norm_num : (1 : ℚ) ≤ 3) k
     nlinarith [hkge]
   have hden : (0 : ℚ) < (3 : ℚ) ^ t := by positivity
   exact (div_lt_iff₀ hden).2 (by nlinarith [hpow])
@@ -146,7 +146,7 @@ theorem primeKernelTowerRatio_eq_imp_exponent_bound
     have hmul_nonpos :
         (p : ℚ) * (2 * q - 3 + 1 / (3 : ℚ) ^ t) ≤ 0 :=
       mul_nonpos_of_nonneg_of_nonpos (le_of_lt hpQ) hnonpos
-    linarith
+    exact (not_lt_of_ge hmul_nonpos) hprodpos
   have hbound :
       3 - 2 * q < 1 / (3 : ℚ) ^ t := by
     linarith
