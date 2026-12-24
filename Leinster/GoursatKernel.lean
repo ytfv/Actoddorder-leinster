@@ -63,12 +63,14 @@ theorem firstProjection_commutator_mem_kernel
     {p : G} (hp : p ∈ firstProjection N) (g : G) :
     g * p * g⁻¹ * p⁻¹ ∈ firstAxisKernel N := by
   rcases (Subgroup.mem_map).1 hp with ⟨z, hz, hzp⟩
-  have hz' : (p, z.2) ∈ N := by
-    simpa [hzp] using hz
-  have hconj : ((g, 1) * (p, z.2) * (g, 1)⁻¹) ∈ N :=
-    hN.conj_mem (p, z.2) hz' (g, 1)
-  have hinv : ((p, z.2)⁻¹) ∈ N := N.inv_mem hz'
-  have hmul : ((g, 1) * (p, z.2) * (g, 1)⁻¹) * (p, z.2)⁻¹ ∈ N :=
+  rcases z with ⟨x, y⟩
+  change (x, y) ∈ N at hz
+  change x = p at hzp
+  subst x
+  have hconj : ((g, 1) * (p, y) * (g, 1)⁻¹) ∈ N :=
+    hN.conj_mem (p, y) hz (g, 1)
+  have hinv : ((p, y)⁻¹) ∈ N := N.inv_mem hz
+  have hmul : ((g, 1) * (p, y) * (g, 1)⁻¹) * (p, y)⁻¹ ∈ N :=
     N.mul_mem hconj hinv
   change (g * p * g⁻¹ * p⁻¹, 1) ∈ N
   simpa using hmul
