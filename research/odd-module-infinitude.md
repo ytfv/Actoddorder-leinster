@@ -93,3 +93,22 @@ an odd integer n. That exact arithmetic problem is the main obstruction.
 
 No theorem in this file claims the existence of infinitely many odd-order
 Leinster groups.
+
+## 4. A parity filter on the correction equation
+
+Write A_q=42q^3 and B_q=29q^3+1. Since q is an odd prime with
+q≡1 (mod 7), an odd cyclic correction C_n must have the reduced
+denominator of A_q/B_q odd: that reduced denominator divides n.
+
+If q≡3 (mod 4), then q^3≡3 (mod 4), so B_q≡0 (mod 4), whereas
+A_q≡2 (mod 4). Their gcd therefore removes only one factor of 2,
+leaving the reduced denominator even. This is impossible for odd n.
+Consequently any q that works must satisfy q≡1 (mod 4), hence
+q≡1 (mod 28).
+
+For q≡1 (mod 28), both the reduced numerator and denominator of
+A_q/B_q are odd: A_q has exactly one factor of 2 and B_q≡2 (mod 4).
+Thus σ(n) must be odd. The classical parity criterion for the divisor
+sum then forces n to be a square. This is a useful necessary condition
+for any search for cyclic corrections; it does not prove that a correction
+exists.
