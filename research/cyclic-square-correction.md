@@ -162,3 +162,13 @@ abelianization itself must be cyclic.
 Thus a square-core candidate must be nonabelian with cyclic
 abelianization. This is a general necessary condition, independent of
 the bounded ZM searches.
+
+## The core must be nonnilpotent
+
+The target core has
+`delta(B)=2r^2/(r^2+r+1)<2`. Proposition 3.1 of Plesca--Tarnauceanu,
+*Almost and quasi-Leinster groups* (2025), states that a finite
+nilpotent group with abundancy at most 2 must be cyclic. Hence a
+nonabelian square-core B cannot be nilpotent. This is consistent with
+the cyclic-abelianization restriction above: any successful core must
+be a nonnilpotent group with cyclic abelianization.
