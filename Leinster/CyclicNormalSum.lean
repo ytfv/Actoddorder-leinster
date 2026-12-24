@@ -63,7 +63,7 @@ theorem normalSubgroupOrderSum_eq_sum_all_subgroups_of_cyclic
   letI : Fintype (Subgroup G) := Fintype.ofFinite _
   have hnormal : ∀ H : Subgroup G, H.Normal := by
     intro H
-    rw [Subgroup.normalizer_eq_top_iff]
+    rw [← Subgroup.normalizer_eq_top_iff]
     exact CommGroup.normalizer_eq_top (H : Set G)
   let e : {H : Subgroup G // H.Normal} ≃ Subgroup G where
     toFun H := H.1
@@ -93,7 +93,7 @@ theorem normalSubgroupOrderSum_cyclic
     Fintype.ofFinset (Nat.divisors (Nat.card G)) (by intro d; rfl)
   have hnormal : ∀ H : Subgroup G, H.Normal := by
     intro H
-    rw [Subgroup.normalizer_eq_top_iff]
+    rw [← Subgroup.normalizer_eq_top_iff]
     exact CommGroup.normalizer_eq_top (H : Set G)
   let e : {H : Subgroup G // H.Normal} ≃
       {d : ℕ // d ∈ Nat.divisors (Nat.card G)} where
