@@ -79,22 +79,6 @@ theorem firstProjection_commutator_mem_kernel
 
 
 /--
-The image of a first-projection element is fixed by conjugation in the
-quotient by the first-axis kernel.  This is the concrete quotient-level
-centrality statement needed before applying the center-order bound.
--/
-theorem firstProjection_conj_eq_quotient
-    (N : Subgroup (G × A)) (hN : N.Normal)
-    {p : G} (hp : p ∈ firstProjection N) (g : G) :
-    QuotientGroup.mk' (firstAxisKernel N) (g * p * g⁻¹) =
-      QuotientGroup.mk' (firstAxisKernel N) p := by
-  letI : (firstAxisKernel N).Normal := firstAxisKernel_normal N hN
-  have hcomm := firstProjection_commutator_mem_kernel N hN hp g
-  apply (QuotientGroup.eq_iff_div_mem).2
-  change (g * p * g⁻¹) / p ∈ firstAxisKernel N
-  simpa [div_eq_mul_inv] using hcomm
-
-/--
 If the second factor has exponent dividing n, then every element of the
 first projection has its n-th power in the first-axis kernel. This is
 the elementary exponent half of the common-quotient argument.
@@ -172,34 +156,6 @@ theorem firstProjection_le_kernel_of_commutator_exponent
   exact firstProjection_commutator_mem_kernel N hN hp g
 
 
-/--
-Every element in the first projection lies in the center of the quotient
-by the first-axis kernel.  This packages the commutator calculation in
-the form required by the center-cardinality bound.
--/
-theorem firstProjection_mem_center_quotient
-    (N : Subgroup (G × A)) (hN : N.Normal)
-    {p : G} (hp : p ∈ firstProjection N) :
-    QuotientGroup.mk' (firstAxisKernel N) p ∈
-      Subgroup.center (G ⧸ (firstAxisKernel N)) := by
-  letI : (firstAxisKernel N).Normal := firstAxisKernel_normal N hN
-  change ∀ y : G ⧸ (firstAxisKernel N),
-    QuotientGroup.mk' (firstAxisKernel N) p * y =
-      y * QuotientGroup.mk' (firstAxisKernel N) p
-  intro y
-  refine QuotientGroup.induction_on y ?_
-  intro g
-  have hconj := firstProjection_conj_eq_quotient N hN hp g
-  have hcomm :
-      QuotientGroup.mk' (firstAxisKernel N) p * QuotientGroup.mk' (firstAxisKernel N) g =
-        QuotientGroup.mk' (firstAxisKernel N) g * QuotientGroup.mk' (firstAxisKernel N) p := by
-    have hmul := congrArg
-      (fun x : G ⧸ (firstAxisKernel N) =>
-        x * QuotientGroup.mk' (firstAxisKernel N) g)
-      hconj
-    simpa [mul_assoc] using hmul.symm
-  exact hcomm
-
 /-- Embed the second factor as the second coordinate. -/
 def secondAxisHom : A →* G × A where
   toFun a := (1, a)
@@ -248,82 +204,25 @@ theorem subgroup_eq_prod_axisKernels
 
 
 /--
-A 3-primary bound on the center of the first-axis quotient supplies
-the missing exponent hypothesis in the coprime-kernel argument.
-The explicit central-membership premise isolates the remaining
-candidate-specific task: proving that the projected elements really
-lie in this center.
+A candidate-specific center estimate can be supplied directly as an
+exponent bound on projected elements.  The commutator lemma above shows
+that these elements are central modulo the first-axis kernel; this
+hypothesis is the precise algebraic consequence needed from a bound on
+the center of that quotient.
 -/
-theorem firstProjection_le_kernel_of_center_card_dvd
-    (N : Subgroup (G × A)) (hN : N.Normal) (k : ℕ)
-    (hcenterCard :
-      Nat.card (Subgroup.center
-        (G ⧸ (firstAxisKernel N))) ∣ 3 ^ k)
-    (hexp : ∀ a : A, a ^ 833 = 1) :
-    firstProjection N ≤ firstAxisKernel N := by
-  have hcop : Nat.Coprime (3 ^ k) 833 :=
-    candidate_three_coprime_correction.pow_left k
-  apply firstProjection_le_kernel_of_coprime_powers N hN (3 ^ k) 833
-    hcop hexp
-  intro p hp
-  let K := firstAxisKernel N
-  let Q := G ⧸ K
-  have hqpow :
-      (QuotientGroup.mk' K p) ^ (3 ^ k) = 1 :=
-    pow_three_eq_one_of_mem_subgroup_card_dvd
-      (Subgroup.center Q) (QuotientGroup.mk' K p)
-      (firstProjection_mem_center_quotient N hN hp) k
-      (by simpa [K, Q] using hcenterCard)
-  have hqeq :
-      QuotientGroup.mk' K (p ^ (3 ^ k)) = QuotientGroup.mk' K 1 := by
-    simpa using hqpow
-  have hmem : p ^ (3 ^ k) / 1 ∈ K :=
-    (QuotientGroup.eq_iff_div_mem).1 hqeq
-  simpa using hmem
-
+theorem firstProjection_le_kernel_of_center_exponent
+    (N : Subgroup (G × A)) (hN : N.Normal) (m n : ℕ)
+    (hcop : Nat.Coprime m n)
+    (hexp : ∀ a : A, a ^ n = 1)
+    (hcenterExp : ∀ p : G, p ∈ firstProjection N →
+      p ^ m ∈ firstAxisKernel N) :
+    firstProjection N ≤ firstAxisKernel N :=
+  firstProjection_le_kernel_of_coprime_powers
+    N hN m n hcop hexp hcenterExp
 
 /--
-The Goursat common quotient is trivial as soon as the center of the
-first-axis quotient has 3-power cardinality and the second factor has
-exponent dividing 833.  Unlike the preceding general lemma, this
-corollary discharges the centrality premise internally.
--/
-theorem firstProjection_le_kernel_of_center_card_dvd_of_goursat
-    (N : Subgroup (G × A)) (hN : N.Normal) (k : ℕ)
-    (hcenterCard :
-      Nat.card (Subgroup.center
-        (G ⧸ (firstAxisKernel N))) ∣ 3 ^ k)
-    (hexp : ∀ a : A, a ^ 833 = 1) :
-    firstProjection N ≤ firstAxisKernel N := by
-  exact firstProjection_le_kernel_of_center_card_dvd
-    N hN k hcenterCard hexp
-
-
-
-
-/--
-Normal subgroups of G × A split whenever the center of every relevant
-first-axis quotient has 3-power cardinality and A has exponent dividing
-833.  This composes the center-cardinality obstruction with the
-elementary axis reconstruction.
--/
-theorem normal_subgroup_eq_prod_axisKernels_of_center_card_dvd
-    (N : Subgroup (G × A)) (hN : N.Normal) (k : ℕ)
-    (hcenterCard :
-      Nat.card (Subgroup.center
-        (G ⧸ (firstAxisKernel N))) ∣ 3 ^ k)
-    (hexp : ∀ a : A, a ^ 833 = 1) :
-    N = (firstAxisKernel N).prod (secondAxisKernel N) := by
-  apply subgroup_eq_prod_axisKernels
-  exact firstProjection_le_kernel_of_center_card_dvd_of_goursat
-    N hN k hcenterCard hexp
-
-
-
-/--
-If the central Goursat quotient is killed by m and the second factor is
-killed by a coprime exponent n, then every normal subgroup splits as the
-product of its two axis kernels.
+Normal subgroups split once the central Goursat quotient is annihilated
+by an exponent coprime to the exponent of the second factor.
 -/
 theorem normal_subgroup_splits_of_coprime_powers
     (N : Subgroup (G × A)) (hN : N.Normal) (m n : ℕ)
@@ -335,5 +234,19 @@ theorem normal_subgroup_splits_of_coprime_powers
   apply subgroup_eq_prod_axisKernels
   exact firstProjection_le_kernel_of_coprime_powers
     N hN m n hcop hexp hcenter
+
+/--
+The normal-subgroup splitting criterion specialised to a 3-power
+central exponent and the exponent 833 on the cyclic correction factor.
+-/
+theorem normal_subgroup_splits_of_three_power_and_833
+    (N : Subgroup (G × A)) (hN : N.Normal) (k : ℕ)
+    (hcenter : ∀ p : G, p ∈ firstProjection N →
+      p ^ (3 ^ k) ∈ firstAxisKernel N)
+    (hexp : ∀ a : A, a ^ 833 = 1) :
+    N = (firstAxisKernel N).prod (secondAxisKernel N) := by
+  apply normal_subgroup_splits_of_coprime_powers
+    N hN (3 ^ k) 833
+    ((by norm_num : Nat.Coprime 3 833).pow_left k) hexp hcenter
 
 end Leinster
