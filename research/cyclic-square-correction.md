@@ -91,6 +91,20 @@ of order r² with D(H_r)=1+r+r² for composite r, or find a prime-producing
 subfamily by a genuinely new argument. Independently, the required
 nonabelian cores B_r have not yet been constructed.
 
+There is a stronger obstruction (using the Feit–Thompson odd-order
+theorem). If an odd-order group H satisfies |H|=r² and
+D(H)=1+r+r², then r must be prime. Indeed, the sum of the orders of all
+proper nontrivial normal subgroups is r. Choose a maximal proper normal
+subgroup M. The quotient H/M is a simple group of odd order, hence cyclic
+of prime order q. Since |M| is one of the terms in that sum, |M|≤r, so
+q=r²/|M|≥r. But q divides r²; if r is composite, every prime divisor of
+r² is at most r/2. Contradiction. Thus r is prime, and H is necessarily
+cyclic of order r² (the other abelian group of order r² has a larger
+normal-subgroup sum).
+
+Consequently, replacing C_(r²) by a more exotic group of order r² does
+not rescue composite Pell parameters. The prime-value gap is genuine.
+
 ## Lean status
 
 - \`Leinster/CyclicSquareTarget.lean\`: formalises the target order,
