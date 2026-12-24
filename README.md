@@ -69,3 +69,9 @@ direction use the coprime direct-product normal-sum formula, and in the
 other take u=1. See research/infinitude-reduction.md. The exact correction
 factor search is still useful for constructing examples with u>1, but it
 is not logically required for the infinitude theorem.
+
+A shorter candidate-specific structural proof is now recorded in
+`research/candidate-structure-simplification.md`: the action-kernel preimage
+is cyclic of index three, so the normal-subgroup lattice can be described as
+all its cyclic subgroups together with the whole core. This also sharpens the
+normal-quotient center bound to an exponent dividing 27.
