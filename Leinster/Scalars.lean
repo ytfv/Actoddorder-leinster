@@ -20,10 +20,8 @@ theorem scalar_nineteen_ne_one : (7 : ZMod 19) ≠ 1 := by decide
 /-- The nontrivial order-three scalar on F₇ has no nonzero fixed point. -/
 theorem scalar_seven_fixed_point_eq_zero (x : ZMod 7)
     (h : (2 : ZMod 7) * x = x) : x = 0 := by
-  have h' : (2 : ZMod 7) * x = 0 := by linear_combination h
-  rcases mul_eq_zero.mp h' with hc | hx
-  · norm_num at hc
-  · exact hx
+  have h' : x = 0 := by linear_combination h
+  exact h'
 
 /-- The nontrivial order-three scalar on F₁₃ has no nonzero fixed point. -/
 theorem scalar_thirteen_fixed_point_eq_zero (x : ZMod 13)
