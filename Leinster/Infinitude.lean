@@ -104,6 +104,6 @@ theorem infinitelyMany_iff_unbounded :
       Classical.not_not.mp hnot
     obtain ⟨M, hM⟩ := hfinite.bddAbove
     obtain ⟨n, hn, hmem⟩ := h M
-    exact (not_lt_of_ge (hM n hmem)) hn
+    exact (not_lt_of_ge (hM hmem)) hn
 
 end Leinster
