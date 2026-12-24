@@ -78,6 +78,8 @@ theorem semidirect_center_card_dvd_action_kernel
     (hfixed : ∀ v : V, (∀ k : K, φ k v = v) → v = 1) :
     Nat.card (Subgroup.center (V ⋊[φ] K)) ∣ Nat.card φ.ker := by
   let f := semidirectCenterRightHom φ hfixed
+  letI : Fintype φ.ker := Fintype.ofFinite _
+  letI : Fintype f.range := Fintype.ofFinite _
   have hf : Function.Injective f :=
     semidirectCenterRightHom_injective φ hfixed
   have hfr : Function.Injective f.rangeRestrict := by
@@ -99,10 +101,11 @@ theorem semidirect_center_card_dvd_action_kernel
 /-- The commutator of a complement element with a kernel element is
 the image of the action difference in the kernel. -/
 theorem semidirect_inr_inl_commutator
-    (φ : K →* MulAut V) (k : K) (v : V) :
-    SemidirectProduct.inr k * SemidirectProduct.inl v *
-        (SemidirectProduct.inr k)⁻¹ * (SemidirectProduct.inl v)⁻¹ =
-      SemidirectProduct.inl (φ k v * v⁻¹) := by
+    (k : K) (v : V) :
+    SemidirectProduct.inr (φ := φ) k * SemidirectProduct.inl (φ := φ) v *
+        (SemidirectProduct.inr (φ := φ) k)⁻¹ *
+        (SemidirectProduct.inl (φ := φ) v)⁻¹ =
+      SemidirectProduct.inl (φ := φ) (φ k v * v⁻¹) := by
   rw [SemidirectProduct.inl_aut]
   simp
 
