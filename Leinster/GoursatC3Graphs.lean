@@ -61,6 +61,52 @@ theorem commonC3GraphMapInv_surjective
   refine ⟨(x, 1), ?_⟩
   simp [commonC3GraphMapInv, hx]
 
+private theorem commonC3_card : Nat.card CommonC3 = 3 := by
+  norm_num [CommonC3]
+
+private theorem commonC3GraphMapOne_range_eq_top
+    (f : G →* CommonC3) (g : H →* CommonC3)
+    (hf : Function.Surjective f) :
+    (commonC3GraphMapOne f g).range = ⊤ := by
+  ext z
+  simp only [MonoidHom.mem_range, Subgroup.mem_top, iff_true]
+  obtain ⟨x, hx⟩ := hf z
+  exact ⟨(x, 1), by simp [commonC3GraphMapOne, hx]⟩
+
+private theorem commonC3GraphMapInv_range_eq_top
+    (f : G →* CommonC3) (g : H →* CommonC3)
+    (hf : Function.Surjective f) :
+    (commonC3GraphMapInv f g).range = ⊤ := by
+  ext z
+  simp only [MonoidHom.mem_range, Subgroup.mem_top, iff_true]
+  obtain ⟨x, hx⟩ := hf z
+  exact ⟨(x, 1), by simp [commonC3GraphMapInv, hx]⟩
+
+/-- Each common-C3 graph kernel has index exactly three. -/
+theorem commonC3GraphKernels_index
+    (f : G →* CommonC3) (g : H →* CommonC3)
+    (hf : Function.Surjective f) :
+    (commonC3GraphMapOne f g).ker.index = 3 ∧
+      (commonC3GraphMapInv f g).ker.index = 3 := by
+  rw [Subgroup.index_ker, commonC3GraphMapOne_range_eq_top f g hf,
+    Subgroup.index_ker, commonC3GraphMapInv_range_eq_top f g hf]
+  exact ⟨by simpa using commonC3_card, by simpa using commonC3_card⟩
+
+/-- The graph-kernel cardinality is one third of the product cardinality. -/
+theorem commonC3GraphKernels_card
+    [Finite G] [Finite H]
+    (f : G →* CommonC3) (g : H →* CommonC3)
+    (hf : Function.Surjective f) :
+    Nat.card ↥(commonC3GraphMapOne f g).ker * 3 =
+        Nat.card G * Nat.card H ∧
+      Nat.card ↥(commonC3GraphMapInv f g).ker * 3 =
+        Nat.card G * Nat.card H := by
+  have h₁ := Subgroup.card_mul_index (commonC3GraphMapOne f g).ker
+  have h₂ := Subgroup.card_mul_index (commonC3GraphMapInv f g).ker
+  rw [(commonC3GraphKernels_index f g hf).1] at h₁
+  rw [(commonC3GraphKernels_index f g hf).2] at h₂
+  constructor <;> simpa [Nat.card_prod] using ‹_›
+
 /-- The two graph kernels are distinct when both quotient maps are onto. -/
 theorem commonC3GraphKernels_ne
     (f : G →* CommonC3) (g : H →* CommonC3)
