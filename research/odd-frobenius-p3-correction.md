@@ -50,8 +50,10 @@ The direct factors have coprime orders. Thus
 
     D(B)=6(r+1)D(B0),   |B|=5r|B0|.
 
-Now p divides D(B), while the p-primary centers of normal quotients are
-unchanged by the C_r and C_5 factors. Moreover
+The proper-normal sum of B is S_B=6(r+1)S+(r+6)|B0|, and each
+center-weighted sum is T_s^B=6(r+1)T_s+(r+6)|B0|, as detailed in
+Section 3. Now p divides D(B), while the p-primary centers of normal
+quotients are unchanged by the C_r and C_5 factors. Moreover
 
     D(B)/|B| = (6/5)(1+1/r) D(B0)/|B0| → 6/5.
 
@@ -81,17 +83,26 @@ multiply each T_s by 6(r+1)):
 
     T3 = 2p U0 +(3p^2-2p)U2 +(4p^3-3p^2)U3 +(3p^4-3p^3)U4.
 
-The map from the two profile parameters (U2,U3) to (S,L), where
+These formulas are for B0. For the actual core used in the Frobenius
+product, take B=B0×C_r×C_5. The proper-normal sum and the weighted center
+sums for B are not simply 6(r+1) times the B0 sums: the cases N0=B0 with
+a proper subgroup in one of the two cyclic factors also contribute. Direct
+factorisation of normal subgroups gives
 
-    L=S+p T1+p^2 T2+p^3 T3,
+    S_B = 6(r+1)S + (r+6)|B0|,
+    T_s^B = 6(r+1)T_s + (r+6)|B0|.
 
-has coefficient matrix
+Put L_B=S_B+pT_1^B+p^2T_2^B+p^3T_3^B. Since |B0|=p^4U4, the extra
+terms are independent of U2,U3. The coefficient matrix from (U2,U3) to
+(S_B,L_B) is therefore
 
-    [ p^2              p^3 ]
-    [ p^4(3p+1)        4p^6 ].
+    6(r+1) * [ p^2              p^3 ]
+                [ p^4(3p+1)        4p^6 ].
 
-Its determinant is p^7(p-1), which is nonzero. This is the first genuinely
-two-dimensional invariant map in this construction.
+Its determinant is [6(r+1)]^2 p^7(p-1), which is nonzero for p>1.
+This is the first genuinely two-dimensional invariant map in this
+construction. The correction terms above are essential; omitting them
+would give the wrong Frobenius equation.
 
 ## 4. Odd Frobenius correction
 
@@ -106,14 +117,14 @@ lemma gives
     D(B×F) = (u+1)(|B|+S)
              + u Σ_(s=1)^3 p^s (|B|+T_s).
 
-Thus the Leinster equation is
+Using the B-level quantities S_B and T_s^B, the Leinster equation is
 
-    (u+1)S + u(p T1+p^2 T2+p^3 T3)
+    (u+1)S_B + u(p T_1^B+p^2 T_2^B+p^3 T_3^B)
       = (u(p^3-p^2-p-1)-1)|B|.
 
-Equivalently,
+Equivalently, with L_B=S_B+pT_1^B+p^2T_2^B+p^3T_3^B,
 
-    S + u L = (u(p^3-p^2-p-1)-1)|B|.
+    S_B + u L_B = (u(p^3-p^2-p-1)-1)|B|.
 
 The two independent profile parameters now enter through S and L. Since
 gcd(u+1,up)=1 when u ≡ 1 (mod p^3), there is no coefficient-gcd
