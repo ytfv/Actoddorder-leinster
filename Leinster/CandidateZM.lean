@@ -277,7 +277,7 @@ theorem candidateCore_nonabelian :
       candidateZMScalarAut (Multiplicative.ofAdd (1 : ZMod 1729)) =
         Multiplicative.ofAdd (1 : ZMod 1729) := by
     have hleft := congrArg (fun z : CandidateCore => z.left) hconj
-    simpa [inlV] using hleft
+    simpa [inlV, candidateZMAction_apply_generator] using hleft
   exact candidateZMScalarAut_moves_one hscalar
 
 /-- The order of the semidirect-product core. -/
