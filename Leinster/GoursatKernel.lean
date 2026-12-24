@@ -141,7 +141,7 @@ theorem firstProjection_le_kernel_of_coprime_powers
     simpa using hqone
   have hmem : p / 1 ∈ firstAxisKernel N :=
     (QuotientGroup.eq_iff_div_mem).1 hqeq
-  exact hmem
+  simpa using hmem
 
 
 /--
