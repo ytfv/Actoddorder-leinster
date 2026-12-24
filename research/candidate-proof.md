@@ -131,3 +131,48 @@ This gives a nonabelian odd-order Leinster group of order 38,886,939.
 This is one group, not an infinitude proof. The immediate Lean goal is to
 formalise Sections 1–3, especially the Goursat/central-quotient splitting
 argument, then seek a parameterised version.
+
+
+## 5. Parameterised ZM tower and the exact obstruction
+
+Keep m=1729 and the order-three action fixed, but replace C27 by C_(3^t),
+where t≥1 and the action factors through C3. The ZM divisor formula gives
+
+    δ(H_t) = 1 + δ(1729) * (1/3 + 1/9 + ... + 1/3^t)
+           = 1 + (2240/1729) * (1/2)(1 - 3^(-t)).
+
+The Lean file Leinster/KernelTower.lean proves this ratio is strictly
+increasing and that the fixed correction C833 matches only at t=3.
+This rules out the naive fixed-core tower, not all towers.
+
+For a general squarefree m whose prime factors q satisfy q≡1 (mod 3), choose
+r modulo each q to have exact order 3, and let H(m,t)=ZM(m,3^t,r).
+Then the same formula is
+
+    δ(H(m,t)) = 1 + δ(m) * (1/2)(1 - 3^(-t)).
+
+Thus a cyclic correction C_n would have to satisfy the exact rational equation
+
+    δ(n) = 2 / [1 + δ(m) * (1/2)(1 - 3^(-t))],
+
+with gcd(n,3)=1 to invoke the central-quotient splitting argument used above.
+This is now the concrete parameter search problem. The known solution is
+(m,t,n)=(1729,3,833). A bounded search over k≤10,000 in n=Bk, where A/B
+is the reduced target abundancy ratio, found no additional correction for
+t=1,2,4,...,10; this is only a bounded negative search, not a nonexistence
+result. Varying m is the next useful degree of freedom.
+
+## 6. Formalisation status
+
+- Leinster/ZMArithmetic.lean certifies the ZM triple arithmetic and the
+  divisor-gcd values for d=1,3,9,27. The group-theoretic ZM normal-subgroup
+  classification and Theorem 5.7 remain imported mathematical content, not
+  formalised in Lean.
+- Leinster/GoursatArithmetic.lean now proves that a common quotient whose
+  order divides both a power of 3 and 833 has order one. The actual application
+  of Mathlib's Subgroup.goursat / goursat_surjective to the candidate normal
+  subgroup remains to be formalised.
+- Mathlib's API is documented in Mathlib/GroupTheory/Goursat: in particular
+  Subgroup.goursatFst, goursatSnd, normal_goursatFst, normal_goursatSnd,
+  and goursat_surjective are available. The next Lean proof should use these
+  rather than rebuilding Goursat from scratch.
