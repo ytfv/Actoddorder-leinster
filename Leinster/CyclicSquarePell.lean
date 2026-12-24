@@ -1,6 +1,5 @@
 import Mathlib
 import Leinster.CyclicSquareTarget
-import Leinster.CyclicSquareTarget
 
 /-!
 # Pell family for the cyclic-square target
@@ -134,6 +133,7 @@ theorem cyclicSquarePell_candidates :
   refine ⟨cyclicSquarePellR_strictMono, ?_⟩
   intro n
   exact ⟨cyclicSquarePellR_odd n,
+    cyclicSquarePellS_odd n,
     cyclicSquarePellR_mod_three n,
     cyclicSquarePell_identity n⟩
 
