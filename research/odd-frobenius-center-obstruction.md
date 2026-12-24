@@ -1,6 +1,6 @@
 # Center-chain obstruction to odd Frobenius corrections
 
-This note gives the corrected Goursat count and a short no-go theorem for
+This note gives the Goursat graph count and a short no-go theorem for
 attaching an odd Frobenius group to the p^4 mixed-conductor core.
 
 ## Setup
@@ -53,31 +53,57 @@ Also, since σ(a)>a and T₀>|B₀|, we still have
 T_r(B)>σ(a)|B₀|>a|B₀|=|B|. The strict center-chain obstruction therefore
 survives adjoining the coprime cyclic factors.
 
-## Correct Goursat formula
+## Goursat graph count and the useful lower bound
 
 Let F=C_u⋊C_(p^r), where u is prime and p^r divides u-1, with faithful
-fixed-point-free action. Its normal subgroups are
+fixed-point-free action. Its normal subgroups include
 
     1, C_u, C_u⋊C_p, ..., C_u⋊C_(p^r).
 
-For each N◁B, write Z=Z(B/N), a cyclic p-group. For a common central
-quotient C_(p^t), with 1≤t≤min(r, log_p |Z|), there are φ(p^t)
-isomorphisms to the unique subgroup of order p^t in Z. Each corresponding
-Goursat graph has order |N|·|F|=|N|u p^r. Since
+For each N◁B, write Z=Z(B/N), a cyclic p-group. Fix
+s∈{1,…,r}. For each t≤min(s,log_p|Z|), there is a common quotient
+C_(p^t), and there are φ(p^t) isomorphisms to the unique subgroup of
+order p^t in Z.
 
-    Σ_(t=1)^m φ(p^t) = p^m-1,
+The second projection need not be all of F. For every s≥t, the subgroup
+Q_s=C_u⋊C_(p^s) is normal in F, and
+K_F=C_u⋊C_(p^(s-t)) is normal in F. The quotient Q_s/K_F is C_(p^t).
+Each corresponding Goursat graph has order |N|u p^s. Since
+Σ_(t=1)^m φ(p^t)=p^m-1=|Z[p^s]|-1, the graph contribution for fixed
+N and s is
 
-the total graph contribution for N is
+    |N|u p^s(|Z[p^s]|-1).
 
-    |N| u p^r (|Z[p^r]|-1).
+Summing over N and s, and adding the direct-product subgroups, gives
 
-The product subgroups N×J, with J normal in F, contribute
-|N|(1+u(1+p+...+p^r)). Summing over N gives the corrected formula
+\[
+D(B×F)=D(B)D(F)+u\sum_{s=1}^r p^s(T_s-S),
+\]
 
-    D(B×F) = (1+u(1+p+...+p^r))D(B) + u p^r(T_r-S).
+where
 
-This is the formula to use; the earlier expression with a separate
-u p^s(|B|+T_s) term for every s was an overcount for r>1.
+\[
+T_s=\sum_{N\triangleleft B,\,N\ne B}|N|\,|Z(B/N)[p^s]|,
+\qquad
+S=\sum_{N\triangleleft B,\,N\ne B}|N|.
+\]
+
+Equivalently,
+
+\[
+D(B×F)=(u+1)D(B)+u\sum_{s=1}^r p^s(|B|+T_s).
+\]
+
+In particular, retaining only the graphs with full second projection
+Q_r=F gives the sufficient lower bound
+
+\[
+D(B×F)\ge D(B)D(F)+u p^r(T_r-S).
+\]
+
+This lower bound is enough for the no-go argument. It is not correct to
+discard the proper projections Q_s for s<r when claiming an exact count;
+they give additional positive graph subgroups.
 
 ## No-go theorem
 
@@ -86,20 +112,31 @@ Put
     σ_r = 1+p+...+p^r,
     A_r = 2p^r-σ_r = p^r-(1+p+...+p^(r-1)).
 
-If B×F were Leinster, substituting D(B)=|B|+S into the corrected formula
-and rearranging gives
+If B×F were Leinster, its normal-subgroup sum would be
+\(2u p^r|B|\). Using only the direct-product subgroups and the graphs
+with full second projection gives
 
-    (1+u(1+p+...+p^(r-1)))S + u p^r T_r
-       = (u A_r-1)|B|.
+\[
+2u p^r|B|\ge (|B|+S)(1+u\sigma_r)+u p^r(T_r-S).
+\]
 
-Equivalently,
+Rearranging,
 
-    (1+u(1+p+...+p^(r-1)))S + u p^r T_r + |B|
-       = u A_r |B|.
+\[
+(1+u\sigma_{r-1})S+u p^rT_r+|B|
+\le uA_r|B|,
+\]
 
-But A_r<p^r, while T_r>|B|. The left side is therefore strictly greater
-than u p^r |B|, and the right side is strictly smaller than u p^r |B|.
-Contradiction.
+where
+
+\[
+\sigma_r=1+p+\cdots+p^r,\qquad
+A_r=2p^r-\sigma_r=p^r-\sigma_{r-1}<p^r.
+\]
+
+But S≥0 and T_r>|B|, so the left side is strictly greater than
+\(u p^r|B|\), while the right side is strictly smaller than
+\(u p^r|B|\). Contradiction.
 
 Thus, conditional on the stated cyclic-center quotient classification,
 no correction C_u⋊C_(p^r) can produce a Leinster group from this p^4 core,
