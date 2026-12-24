@@ -33,7 +33,7 @@ theorem candidateCore_generator_commutator (v : CandidateV) :
       SemidirectProduct.inl (v ^ 652) := by
   rw [semidirect_inr_inl_commutator]
   rw [candidateZMAction_apply_generator, candidateZMScalarAut_apply_pow]
-  simp [pow_succ, mul_assoc]
+  group
 
 /--
 Every element which is central modulo a normal subgroup has its
