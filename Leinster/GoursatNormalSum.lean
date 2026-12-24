@@ -66,7 +66,9 @@ private theorem normalSubgroupOrderSum_eq_normalSubtype (K : Type*) [Group K]
       ∑ N : NormalSubgroup K, Nat.card N.1 := by
   classical
   letI : Fintype (Subgroup K) := Fintype.ofFinite (Subgroup K)
-  letI : Fintype (NormalSubgroup K) := Fintype.ofFinite (NormalSubgroup K)
+  letI : Fintype (NormalSubgroup K) :=
+    Fintype.ofInjective (fun N : NormalSubgroup K => (N.1 : Subgroup K))
+      (fun _ _ h => Subtype.ext h)
   unfold normalSubgroupOrderSum normalSubgroupOrderTerm
   rw [← Fintype.sum_subtype_add_sum_subtype
     (p := fun N : Subgroup K => N.Normal)
@@ -85,7 +87,7 @@ private def normalSubgroupProdEquiv
     ⟨P.1.1.prod P.2.1, normal_prod' P.1.1 P.2.1 P.1.2 P.2.2⟩
   left_inv N := by
     apply Subtype.ext
-    exact hSplit N.1 N.2
+    exact (hSplit N.1 N.2).symm
   right_inv P := by
     rcases P with ⟨⟨A, hA⟩, ⟨B, hB⟩⟩
     apply Prod.ext
@@ -153,7 +155,8 @@ theorem normalSubgroupOrderSum_of_normal_splitting
           rw [hSplit N.1 N.2]
           exact natCard_normalProd _ _)
     _ = normalSubgroupOrderSum G * normalSubgroupOrderSum H := by
-      rw [Fintype.sum_prod_type, ← Finset.sum_mul_sum,
+      simp only [← Finset.sum_univ]
+      rw [← Finset.sum_mul_sum,
         ← normalSubgroupOrderSum_eq_normalSubtype G,
         ← normalSubgroupOrderSum_eq_normalSubtype H]
 
@@ -179,7 +182,7 @@ theorem normalSubgroupOrderSum_of_coprime_exponents
   have hsplit := normal_subgroup_splits_of_coprime_powers
     N hN m n hcop hexp (hcenter N hN)
   have hfirst : firstAxisKernel N = firstProjection N :=
-    le_antisymm hproj (firstAxisKernel_le_firstProjection N)
+    le_antisymm (firstAxisKernel_le_firstProjection N) hproj
   have hsecond : secondAxisKernel N =
       Subgroup.map (MonoidHom.snd G H) N := by
     apply le_antisymm
@@ -197,6 +200,9 @@ theorem normalSubgroupOrderSum_of_coprime_exponents
         have h := N.mul_mem (N.inv_mem hga) hb
         simpa using h
       exact hmul
-  rw [hsplit, hfirst, hsecond]
+  calc
+    N = (firstAxisKernel N).prod (secondAxisKernel N) := hsplit
+    _ = (firstProjection N).prod (Subgroup.map (MonoidHom.snd G H) N) := by
+      rw [hfirst, hsecond]
 
 end Leinster
