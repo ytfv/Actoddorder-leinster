@@ -16,7 +16,7 @@ namespace Leinster
 def HasOddOrderNonabelianLeinster (n : ℕ) : Prop :=
   ∃ inst : Group (Fin n),
     letI : Group (Fin n) := inst
-    @IsOddOrderLeinster (Fin n) inst inferInstance ∧
+    IsOddOrderLeinster (Fin n) ∧
       ∃ x y : Fin n, x * y ≠ y * x
 
 /-- The desired infinitude statement: infinitely many distinct orders occur. -/
