@@ -15,3 +15,5 @@ import Leinster.CubeCoreArithmetic
 
 import Leinster.OddModuleTower
 import Leinster.CoprimeProduct
+
+import Leinster.OddFrobeniusProfile
