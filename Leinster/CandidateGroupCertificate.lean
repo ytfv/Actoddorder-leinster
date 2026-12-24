@@ -37,10 +37,12 @@ theorem candidateGroup_isOddOrderLeinster :
 /-- The candidate is nonabelian, since its core is nonabelian. -/
 theorem candidateGroup_nonabelian :
     ∃ x y : CandidateGroup, x * y ≠ y * x := by
+  classical
   rcases not_forall.mp candidateCore_nonabelian with ⟨x, hx⟩
   push_neg at hx
-  exact ⟨(x.1, 1), (x.2, 1), by
+  rcases hx with ⟨y, hxy⟩
+  exact ⟨(x, 1), (y, 1), by
     intro h
-    exact hx (congrArg Prod.fst h)⟩
+    exact hxy (congrArg Prod.fst h)⟩
 
 end Leinster
