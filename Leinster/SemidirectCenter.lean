@@ -132,6 +132,20 @@ theorem semidirect_inl_commutator
   · simp [SemidirectProduct.mul_right, SemidirectProduct.inv_right,
       mul_assoc]
 
+/-- The reverse semidirect commutator is the inverse of the forward one. -/
+theorem semidirect_inl_reverse_commutator
+    {V K : Type*} [CommGroup V] [Group K]
+    (φ : K →* MulAut V) (x : V ⋊[φ] K) (v : V) :
+    SemidirectProduct.inl v * x * (SemidirectProduct.inl v)⁻¹ * x⁻¹ =
+      SemidirectProduct.inl ((φ x.right v * v⁻¹)⁻¹) := by
+  calc
+    SemidirectProduct.inl v * x * (SemidirectProduct.inl v)⁻¹ * x⁻¹ =
+        (x * SemidirectProduct.inl v * x⁻¹ *
+          (SemidirectProduct.inl v)⁻¹)⁻¹ := by group
+    _ = (SemidirectProduct.inl (φ x.right v * v⁻¹))⁻¹ := by
+      rw [semidirect_inl_commutator]
+    _ = SemidirectProduct.inl ((φ x.right v * v⁻¹)⁻¹) := by simp
+
 /--
 A normal subgroup of a semidirect product that intersects the abelian
 kernel trivially must itself be trivial, provided the action is faithful.
@@ -158,23 +172,25 @@ theorem semidirect_normal_eq_bot_of_trivial_intersection
       have hW :
           (φ x.right v * v⁻¹)⁻¹ ∈
             Subgroup.comap SemidirectProduct.inl N := by
-        rw [semidirect_inl_commutator] at hcomm
+        change SemidirectProduct.inl ((φ x.right v * v⁻¹)⁻¹) ∈ N
+        rw [semidirect_inl_reverse_commutator] at hcomm
         exact hcomm
       rw [hinter] at hW
       have hval : (φ x.right v * v⁻¹)⁻¹ = 1 :=
         Subgroup.mem_bot.mp hW
       exact mul_inv_eq_one.mp (inv_eq_one.mp hval)
     have hright : x.right = 1 := hfaith x.right hfix
+    have hxEq : x = SemidirectProduct.inl x.left := by
+      rw [SemidirectProduct.inl_left_mul_inr_right x, hright]
+      simp
     have hleftMem :
         x.left ∈ Subgroup.comap SemidirectProduct.inl N := by
-      have hxEq : x = SemidirectProduct.inl x.left := by
-        rw [SemidirectProduct.inl_left_mul_inr_right x, hright]
-        simp
-      rw [hinter]
       change SemidirectProduct.inl x.left ∈ N
       rw [← hxEq]
       exact hx
-    have hleft : x.left = 1 := Subgroup.mem_bot.mp (by simpa [hinter] using hleftMem)
+    have hleft : x.left = 1 := by
+      rw [hinter] at hleftMem
+      exact Subgroup.mem_bot.mp hleftMem
     have hxone : x = 1 := by
       apply SemidirectProduct.ext <;> simpa [hleft, hright]
     exact Subgroup.mem_bot.mpr hxone
