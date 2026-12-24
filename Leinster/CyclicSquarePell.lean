@@ -68,6 +68,20 @@ theorem cyclicSquarePellR_odd (n : ℕ) :
       rw [hk']
       ring
 
+/-- The second coordinate is also always odd. -/
+theorem cyclicSquarePellS_odd (n : ℕ) :
+    Odd (cyclicSquarePellS n) := by
+  induction n with
+  | zero => norm_num [cyclicSquarePellS, cyclicSquarePellPair, Odd]
+  | succ n ih =>
+      rcases ih with ⟨k, hk⟩
+      have hk' : (cyclicSquarePellPair n).2 = 2 * k + 1 := by
+        simpa [cyclicSquarePellS] using hk
+      refine ⟨28 * cyclicSquarePellR n + 97 * k + 62, ?_⟩
+      simp only [cyclicSquarePellS, cyclicSquarePellR, cyclicSquarePellPair]
+      rw [hk']
+      ring
+
 /-- Both coordinates are congruent to one modulo three. -/
 theorem cyclicSquarePellPair_mod_three (n : ℕ) :
     cyclicSquarePellR n % 3 = 1 ∧ cyclicSquarePellS n % 3 = 1 := by
