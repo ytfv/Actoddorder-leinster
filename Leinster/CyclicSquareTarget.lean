@@ -84,15 +84,15 @@ theorem cyclicSquare_three_normal_subgroup_obstruction
     (r m : ℕ) (hr : 5 ≤ r)
     (hsum : 1 + m + cyclicSquareCoreOrder r = 2 * r ^ 2)
     (hdiv : m ∣ cyclicSquareCoreOrder r) : False := by
+  have hmul : 5 * r ≤ r ^ 2 := Nat.mul_le_mul_right r hr
   have hmval : m = r ^ 2 - r - 2 := by
     simp [cyclicSquareCoreOrder] at hsum
-    have hle : r + 2 ≤ r ^ 2 := by nlinarith [hr]
+    have hle : r + 2 ≤ r ^ 2 := by omega
     omega
-  have hmpos : 0 < m := by rw [hmval]; nlinarith [hr]
+  have hmpos : 0 < m := by rw [hmval]; omega
   have hdiff : 2 * r + 3 < m := by
     rw [hmval]
-    have hmul : 5 * r ≤ r ^ 2 := Nat.mul_le_mul_right r hr
-    nlinarith [hr, hmul]
+    omega
   have hN : cyclicSquareCoreOrder r = m + (2 * r + 3) := by
     rw [hmval]
     simp [cyclicSquareCoreOrder]
@@ -130,7 +130,7 @@ theorem cyclicSquare_core_correction_coprime (r : ℕ) :
   have h : Nat.Coprime r (r + 1) := by
     rw [Nat.coprime_self_add_right]
     exact (Nat.coprime_one_left r).symm
-  have hpow : Nat.Coprime (r ^ 2) (r + 1) := h.pow_left
+  have hpow : Nat.Coprime (r ^ 2) (r + 1) := Nat.Coprime.pow_left 2 h
   have hsum : Nat.Coprime (r ^ 2 + (r + 1)) (r ^ 2) :=
     (Nat.coprime_self_add_left).2 hpow.symm
   simpa [Nat.add_assoc] using hsum
