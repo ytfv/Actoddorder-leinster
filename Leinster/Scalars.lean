@@ -15,17 +15,15 @@ namespace Leinster
 theorem zmod_mul_eq_zero_of_coprime
     {n c : ℕ} (hn : 0 < n) (hcop : Nat.Coprime c n)
     (x : ZMod n) (h : (c : ZMod n) * x = 0) : x = 0 := by
-  have hval : (c * x.val) % n = 0 := by
-    simpa using congrArg ZMod.val h
-  have hdiv : n ∣ c * x.val := Nat.dvd_of_mod_eq_zero hval
-  have hdivx : n ∣ x.val :=
-    Nat.Coprime.dvd_of_dvd_mul_left hcop.symm hdiv
-  have hx0 : x.val = 0 := by
-    rcases hdivx with ⟨k, hk⟩
-    have hxlt := x.val_lt
-    omega
-  apply ZMod.val_injective
-  simpa [hx0]
+  letI : NeZero n := ⟨Nat.ne_of_gt hn⟩
+  let u : (ZMod n)ˣ := ZMod.unitOfCoprime c hcop
+  have hu : (u : ZMod n) = c := by simp [u]
+  calc
+    x = ((u⁻¹ : (ZMod n)ˣ) : ZMod n) * (u : ZMod n) * x := by
+      simp [mul_assoc]
+    _ = ((u⁻¹ : (ZMod n)ˣ) : ZMod n) * ((c : ZMod n) * x) := by
+      rw [hu]
+    _ = 0 := by rw [h]; simp
 
 theorem scalar_seven_cube :
     (2 : ZMod 7) ^ 3 = 1 := by
