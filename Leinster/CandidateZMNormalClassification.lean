@@ -95,7 +95,7 @@ theorem candidateCore_normal_subgroup_le_kernel_or_top
       have hele : e ≤ 2 := by omega
       have hdiv9 : orderOf x.right ∣ 3 ^ 2 := by
         rw [hpow]
-        exact Nat.pow_dvd_pow 3 heле
+        exact Nat.pow_dvd_pow 3 hele
       have hle : Subgroup.zpowers x.right ≤ CandidateL := by
         apply (IsCyclic.subgroup_le_iff_card_dvd).2
         simpa [Nat.card_zpowers, candidateZMAction_kernel_card] using hdiv9
