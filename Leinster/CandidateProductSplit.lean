@@ -3,6 +3,8 @@ import Leinster.CandidateZM
 import Leinster.CandidateZMQuotientCenter
 import Leinster.GoursatKernel
 import Leinster.NormalSumProduct
+import Leinster.CandidateCoreNormalSum
+import Leinster.CyclicNormalSum
 
 /-!
 # Goursat splitting for the concrete 38-million-order candidate
@@ -39,5 +41,43 @@ theorem candidateGroup_normalSum_mul :
       exact firstProjection_commutator_mem_kernel N hN hg x
     exact candidateCore_central_mod_normal_pow_27
       (firstAxisKernel N) hK g hcenter
+
+
+/-- The cyclic correction factor has normal-subgroup order sum 1,026. -/
+theorem candidateCorrection_normalSubgroupOrderSum :
+    normalSubgroupOrderSum CandidateCorrection = 1026 := by
+  rw [normalSubgroupOrderSum_cyclic]
+  have hcard : Nat.card CandidateCorrection = 833 := by
+    rw [Nat.card_eq_fintype_card]
+    norm_num [CandidateCorrection]
+  rw [hcard]
+  norm_num [Nat.divisors]
+
+/-- The 38,886,939-order candidate is a Leinster group. -/
+theorem candidateGroup_isLeinster : IsLeinster CandidateGroup := by
+  unfold IsLeinster
+  rw [candidateGroup_normalSum_mul,
+    candidateCore_normalSubgroupOrderSum_value,
+    candidateCorrection_normalSubgroupOrderSum,
+    candidateGroup_card]
+  norm_num
+
+/-- The concrete candidate is nonabelian. -/
+theorem candidateGroup_nonabelian :
+    ∃ x y : CandidateGroup, x * y ≠ y * x := by
+  have hcore : ∃ x y : CandidateCore, x * y ≠ y * x := by
+    by_contra h
+    push_neg at h
+    exact candidateCore_nonabelian h
+  rcases hcore with ⟨x, y, hxy⟩
+  refine ⟨(x, 1), (y, 1), ?_⟩
+  simpa using hxy
+
+/-- The project has a formally specified odd-order nonabelian Leinster example. -/
+theorem candidateGroup_isOddOrderNonabelianLeinster :
+    IsOddOrderLeinster CandidateGroup ∧
+      ∃ x y : CandidateGroup, x * y ≠ y * x := by
+  exact ⟨⟨candidateGroup_isLeinster, candidateGroup_odd⟩,
+    candidateGroup_nonabelian⟩
 
 end Leinster
