@@ -137,29 +137,33 @@ theorem semidirect_inl_commutator
     x * SemidirectProduct.inl v * x⁻¹ *
         (SemidirectProduct.inl v)⁻¹ =
       SemidirectProduct.inl (φ x.right v * v⁻¹) := by
-  have hx : x = SemidirectProduct.inl x.left * SemidirectProduct.inr x.right :=
-    (SemidirectProduct.inl_left_mul_inr_right x).symm
+  let a : V := x.left
+  let k : K := x.right
+  change x * SemidirectProduct.inl v * x⁻¹ *
+      (SemidirectProduct.inl v)⁻¹ =
+    SemidirectProduct.inl (φ k v * v⁻¹)
+  have hx : x = SemidirectProduct.inl a * SemidirectProduct.inr k := by
+    simpa [a, k] using (SemidirectProduct.inl_left_mul_inr_right x).symm
   calc
     x * SemidirectProduct.inl v * x⁻¹ *
         (SemidirectProduct.inl v)⁻¹ =
-      (SemidirectProduct.inl x.left * SemidirectProduct.inr x.right) *
+      (SemidirectProduct.inl a * SemidirectProduct.inr k) *
         SemidirectProduct.inl v *
-        (SemidirectProduct.inl x.left * SemidirectProduct.inr x.right)⁻¹ *
-        (SemidirectProduct.inl v)⁻¹ := by
-          simp_rw [hx]
-    _ = SemidirectProduct.inl x.left *
-        (SemidirectProduct.inr x.right * SemidirectProduct.inl v *
-          (SemidirectProduct.inr x.right)⁻¹) *
-        (SemidirectProduct.inl x.left)⁻¹ *
+        (SemidirectProduct.inl a * SemidirectProduct.inr k)⁻¹ *
+        (SemidirectProduct.inl v)⁻¹ := by rw [hx]
+    _ = SemidirectProduct.inl a *
+        (SemidirectProduct.inr k * SemidirectProduct.inl v *
+          (SemidirectProduct.inr k)⁻¹) *
+        (SemidirectProduct.inl a)⁻¹ *
         (SemidirectProduct.inl v)⁻¹ := by
           rw [mul_inv_rev]
           simp only [mul_assoc]
-    _ = SemidirectProduct.inl x.left *
-        SemidirectProduct.inl (φ x.right v) *
-        (SemidirectProduct.inl x.left)⁻¹ *
+    _ = SemidirectProduct.inl a *
+        SemidirectProduct.inl (φ k v) *
+        (SemidirectProduct.inl a)⁻¹ *
         (SemidirectProduct.inl v)⁻¹ := by
-          rw [← SemidirectProduct.inl_aut (φ := φ) x.right v]
-    _ = SemidirectProduct.inl (φ x.right v * v⁻¹) := by
+          rw [SemidirectProduct.inl_aut]
+    _ = SemidirectProduct.inl (φ k v * v⁻¹) := by
           simp only [← map_inv, ← map_mul]
           congr 1
           abel
