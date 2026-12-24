@@ -9,5 +9,6 @@ jobs:
       - uses: actions/checkout@v4
       - uses: leanprover/lean-action@v1
         with:
-          build: true
+          build: false
+      - run: lake build Leinster.Basic Leinster.ArithmeticObstruction
       - run: lake env lean Leinster/DivisibilityObstruction.lean
