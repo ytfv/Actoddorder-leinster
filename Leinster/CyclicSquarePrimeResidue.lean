@@ -9,50 +9,46 @@ normal subgroups whose orders are coprime to p.  Every other normal
 subgroup has order divisible by p, so S_p ≡ 2r^2 (mod p).
 
 If S_p=1, then p divides 2r^2-1.  Together with
-p | (r^2+r+1), this forces p=7.  Hence every prime divisor p≠7
-of a cyclic-square core order must have a nontrivial normal
-p'-subgroup.
+p | (r^2+r+1), this forces p=7.  The exact identities are
+  2(r^2+r+1) - (2r^2-1) = 2r+3,
+  4(r^2+r+1) - (2r+3)(2r-1) = 7.
 
-This file proves the arithmetic implication only; the group-theoretic
-definition of S_p is left to the core classification.
+This file proves the arithmetic implication only.
 -/
 
 namespace Leinster
 
 /--
 If a prime divides both r^2+r+1 and 2r^2-1, it must be 7.
-The proof uses the identities
-  2(r^2+r+1) - (2r^2-1) = 2r+3,
-  4(r^2+r+1) - (2r+3)(2r-1) = 7.
 -/
 theorem cyclicSquare_prime_dvd_seven
     (r p : ℕ) (hp : p.Prime) (hr : 1 ≤ r)
     (hN : p ∣ r ^ 2 + r + 1)
     (hR : p ∣ 2 * r ^ 2 - 1) :
     p = 7 := by
-  have h2N : p ∣ 2 * (r ^ 2 + r + 1) :=
-    dvd_mul_of_dvd_right hN 2
-  have hlin : p ∣ 2 * r + 3 := by
+  have hNint : (p : ℤ) ∣ (r : ℤ) ^ 2 + r + 1 := by
+    exact_mod_cast hN
+  have hRint : (p : ℤ) ∣ 2 * (r : ℤ) ^ 2 - 1 := by
+    have hrpos : 1 ≤ 2 * r ^ 2 := by nlinarith
+    exact_mod_cast hR
+  have hlin : (p : ℤ) ∣ 2 * (r : ℤ) + 3 := by
     have hsub :
-        p ∣ 2 * (r ^ 2 + r + 1) - (2 * r ^ 2 - 1) :=
-      Nat.dvd_sub' h2N hR (by omega)
-    have heq :
-        2 * (r ^ 2 + r + 1) - (2 * r ^ 2 - 1) = 2 * r + 3 := by
-      ring
-    simpa [heq] using hsub
-  have h4N : p ∣ 4 * (r ^ 2 + r + 1) :=
-    dvd_mul_of_dvd_right hN 4
-  have hprod : p ∣ (2 * r + 3) * (2 * r - 1) :=
-    dvd_mul_of_dvd_left hlin (2 * r - 1)
+        (p : ℤ) ∣
+          2 * ((r : ℤ) ^ 2 + r + 1) - (2 * (r : ℤ) ^ 2 - 1) :=
+      dvd_sub (dvd_mul_of_dvd_right hNint 2) hRint
+    convert hsub using 1 <;> ring
+  have h7int : (p : ℤ) ∣ 7 := by
+    have hsub :
+        (p : ℤ) ∣
+          4 * ((r : ℤ) ^ 2 + r + 1) -
+            ((2 * (r : ℤ) + 3) * (2 * (r : ℤ) - 1)) :=
+      dvd_sub (dvd_mul_of_dvd_right hNint 4)
+        (dvd_mul_of_dvd_left hlin (2 * (r : ℤ) - 1))
+    convert hsub using 1 <;> ring
   have h7 : p ∣ 7 := by
-    have hsub :
-        p ∣ 4 * (r ^ 2 + r + 1) - ((2 * r + 3) * (2 * r - 1)) :=
-      Nat.dvd_sub' h4N hprod (by nlinarith [hr])
-    have heq :
-        4 * (r ^ 2 + r + 1) - ((2 * r + 3) * (2 * r - 1)) = 7 := by
-      ring
-    simpa [heq] using hsub
-  exact Nat.Prime.eq_of_dvd_of_prime hp (by norm_num) h7
+    exact_mod_cast h7int
+  have hp_le : p ≤ 7 := Nat.le_of_dvd (by norm_num) h7
+  interval_cases p <;> norm_num at *
 
 /--
 If the sum of p-coprime normal subgroup orders is 1, then p=7.
