@@ -168,4 +168,38 @@ theorem candidateZMActionCommutatorHom_surjective
   exact (mul_inv_eq_one.mp h)
 
 
+/--
+Every subgroup of a normal cyclic subgroup is normal in the ambient
+group. The proof uses uniqueness of subgroups of a given order in a
+cyclic group.
+-/
+theorem normal_of_le_normal_cyclic
+    {G : Type*} [Group G]
+    (H : Subgroup G) (hH : H.Normal) [IsCyclic H]
+    (N : Subgroup G) (hN : N ≤ H) :
+    N.Normal := by
+  classical
+  let N' : Subgroup H := Subgroup.comap H.subtype N
+  constructor
+  intro x hx g
+  have hxH : x ∈ H := hN hx
+  let xH : H := ⟨x, hxH⟩
+  have hyH : g * x * g⁻¹ ∈ H := hH.conj_mem x hxH g
+  let yH : H := ⟨g * x * g⁻¹, hyH⟩
+  have hxN' : xH ∈ N' := hx
+  have horder : orderOf yH = orderOf xH := by
+    simp [xH, yH, orderOf_conj]
+  have hdiv : orderOf yH ∣ Nat.card N' := by
+    rw [horder]
+    exact Subgroup.orderOf_dvd_natCard N' hxN'
+  have hle : Subgroup.zpowers yH ≤ N' := by
+    apply (IsCyclic.subgroup_le_iff_card_dvd).2
+    simpa [Nat.card_zpowers] using hdiv
+  have hyZ : yH ∈ Subgroup.zpowers yH :=
+    Subgroup.mem_zpowers_iff.mpr ⟨1, by simp⟩
+  have hyN' : yH ∈ N' := hle hyZ
+  change (g * x * g⁻¹) ∈ N at hyN'
+  exact hyN'
 
+
+end Leinster
