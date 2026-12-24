@@ -147,4 +147,52 @@ theorem firstProjection_le_kernel_of_coprime_powers
   have hmem : p / 1 ∈ K := (QuotientGroup.eq_iff_div_mem).1 hqeq
   simpa using hmem
 
+
+/-- Embed the second factor as the second coordinate. -/
+def secondAxisHom : A →* G × A where
+  toFun a := (1, a)
+  map_one' := by simp
+  map_mul' x y := by simp
+
+/-- Elements of A which pair with 1 in G to give an element of N. -/
+def secondAxisKernel (N : Subgroup (G × A)) : Subgroup A :=
+  Subgroup.comap secondAxisHom N
+
+@[simp] theorem mem_secondAxisKernel
+    (N : Subgroup (G × A)) (a : A) :
+    a ∈ secondAxisKernel N ↔ (1, a) ∈ N := by
+  rfl
+
+/--
+If the first projection of a subgroup is already its first-axis kernel,
+then the subgroup splits as the product of its two axis kernels.  This
+is the final elementary reconstruction step after the common quotient
+has been shown trivial.
+-/
+theorem subgroup_eq_prod_axisKernels
+    (N : Subgroup (G × A))
+    (hproj : firstProjection N ≤ firstAxisKernel N) :
+    N = (firstAxisKernel N).prod (secondAxisKernel N) := by
+  apply Subgroup.ext
+  intro z
+  rcases z with ⟨g, a⟩
+  constructor
+  · intro hz
+    have hgproj : g ∈ firstProjection N := by
+      apply (Subgroup.mem_map).2
+      refine ⟨(g, a), hz, rfl⟩
+    have hgker : g ∈ firstAxisKernel N := hproj hgproj
+    have hga : (g, 1) ∈ N := hgker
+    have h1a : (1, a) ∈ N := by
+      have hinv : (g, 1)⁻¹ ∈ N := N.inv_mem hga
+      have hmul : (g, 1)⁻¹ * (g, a) ∈ N := N.mul_mem hinv hz
+      simpa using hmul
+    exact ⟨hgker, h1a⟩
+  · rintro ⟨hg, ha⟩
+    have hga : (g, 1) ∈ N := hg
+    have h1a : (1, a) ∈ N := ha
+    have hmul : (g, 1) * (1, a) ∈ N := N.mul_mem hga h1a
+    simpa using hmul
+
+
 end Leinster
