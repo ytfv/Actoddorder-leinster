@@ -198,6 +198,92 @@ theorem square_correction_forces_dvd_core
     r ^ 2 ∣ D₀ := by
   exact hcop.dvd_of_dvd_mul_left hdiv
 
+
+/--
+Subtracting the target coefficient from the augmented invariant leaves
+a sum with four strictly positive coefficients.  This identity exposes
+a global obstruction in the proposed p^4-core/Frobenius correction.
+-/
+theorem p4AugmentedL_minus_target_expansion
+    (p r U0 U2 U3 U4 : ℤ) :
+    p4AugmentedL p r (p ^ 4 * U4)
+        (p4CoreS p U0 U2 U3)
+        (p4CoreT1 p U0 U2 U3 U4)
+        (p4CoreT2 p U0 U2 U3 U4)
+        (p4CoreT3 p U0 U2 U3 U4)
+      - (p ^ 3 - p ^ 2 - p - 1) * (5 * r * p ^ 4 * U4)
+      =
+        6 * (r + 1) * (2 * p ^ 4 + 2 * p ^ 3 + 2 * p ^ 2 + p + 1) * U0
+        + 6 * (r + 1) * (p ^ 4 * (3 * p + 1)) * U2
+        + 6 * (r + 1) * (4 * p ^ 6) * U3
+        + 2 * p ^ 7 * (7 * r + 12) * U4 := by
+  rw [p4AugmentedL_expansion, p4CoreL_expansion]
+  ring
+
+/--
+The proposed p^4-core odd-Frobenius equation has no positive-parameter
+solutions.  Its compact form would force a sum of positive quantities
+to be zero.  Thus this entire one-block or multi-block profile family
+cannot be repaired merely by solving its profile lattice equation.
+-/
+theorem p4AugmentedFrobeniusEquation_impossible
+    (p r u U0 U2 U3 U4 : ℤ)
+    (hp : 1 < p) (hr : 0 < r) (hu : 0 < u)
+    (hU0 : 0 < U0) (hU2 : 0 < U2)
+    (hU3 : 0 < U3) (hU4 : 0 < U4) :
+    p4AugmentedS r (p ^ 4 * U4) (p4CoreS p U0 U2 U3)
+      + u * p4AugmentedL p r (p ^ 4 * U4)
+          (p4CoreS p U0 U2 U3)
+          (p4CoreT1 p U0 U2 U3 U4)
+          (p4CoreT2 p U0 U2 U3 U4)
+          (p4CoreT3 p U0 U2 U3 U4)
+      ≠ (u * (p ^ 3 - p ^ 2 - p - 1) - 1) *
+          (5 * r * p ^ 4 * U4) := by
+  intro heq
+  let B : ℤ := 5 * r * p ^ 4 * U4
+  let S : ℤ := p4AugmentedS r (p ^ 4 * U4) (p4CoreS p U0 U2 U3)
+  let L : ℤ := p4AugmentedL p r (p ^ 4 * U4)
+    (p4CoreS p U0 U2 U3)
+    (p4CoreT1 p U0 U2 U3 U4)
+    (p4CoreT2 p U0 U2 U3 U4)
+    (p4CoreT3 p U0 U2 U3 U4)
+  have hB : 0 < B := by
+    dsimp [B]
+    positivity
+  have hS : 0 < S := by
+    dsimp [S, p4AugmentedS, p4CoreS]
+    positivity
+  have hdiff : 0 < L - (p ^ 3 - p ^ 2 - p - 1) * B := by
+    dsimp [L, B]
+    rw [p4AugmentedL_minus_target_expansion]
+    positivity
+  have hUL : 0 < u * (L - (p ^ 3 - p ^ 2 - p - 1) * B) :=
+    mul_pos hu hdiff
+  have hzero : S + u * (L - (p ^ 3 - p ^ 2 - p - 1) * B) + B = 0 := by
+    dsimp [S, L, B] at *
+    calc
+      p4AugmentedS r (p ^ 4 * U4) (p4CoreS p U0 U2 U3)
+          + u * (p4AugmentedL p r (p ^ 4 * U4)
+              (p4CoreS p U0 U2 U3)
+              (p4CoreT1 p U0 U2 U3 U4)
+              (p4CoreT2 p U0 U2 U3 U4)
+              (p4CoreT3 p U0 U2 U3 U4)
+              - (p ^ 3 - p ^ 2 - p - 1) *
+                  (5 * r * p ^ 4 * U4))
+          + 5 * r * p ^ 4 * U4
+          =
+        p4AugmentedS r (p ^ 4 * U4) (p4CoreS p U0 U2 U3)
+          + u * p4AugmentedL p r (p ^ 4 * U4)
+              (p4CoreS p U0 U2 U3)
+              (p4CoreT1 p U0 U2 U3 U4)
+              (p4CoreT2 p U0 U2 U3 U4)
+              (p4CoreT3 p U0 U2 U3 U4)
+          - u * (p ^ 3 - p ^ 2 - p - 1) *
+              (5 * r * p ^ 4 * U4)
+          + 5 * r * p ^ 4 * U4 := by ring
+      _ = 0 := by rw [heq]; ring
+  nlinarith [hS, hB, hUL, hzero]
+
 end Leinster
 
 /-- If the auxiliary prime r is chosen with u | r+1, then u divides
