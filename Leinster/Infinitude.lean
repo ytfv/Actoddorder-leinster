@@ -100,11 +100,10 @@ theorem infinitelyMany_iff_unbounded :
     change Set.Infinite {n : ℕ | HasOddOrderNonabelianLeinster n}
     by_contra hnot
     have hfinite :
-        ({n : ℕ | HasOddOrderNonabelianLeinster n} : Set ℕ).Finite := by
-      change ¬¬ ({n : ℕ | HasOddOrderNonabelianLeinster n} : Set ℕ).Finite at hnot
-      exact not_not.mp hnot
+        ({n : ℕ | HasOddOrderNonabelianLeinster n} : Set ℕ).Finite :=
+      Classical.not_not.mp hnot
     obtain ⟨M, hM⟩ := hfinite.bddAbove
     obtain ⟨n, hn, hmem⟩ := h M
-    exact (not_lt_of_ge (hM hmem)) hn
+    exact (not_lt_of_ge (hM n hmem)) hn
 
 end Leinster
