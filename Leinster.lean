@@ -29,3 +29,5 @@ import Leinster.CandidateCoreNormalSubgroups
 import Leinster.CandidateCoreNormalSum
 
 import Leinster.CorrectionSearch
+
+import Leinster.PellPrimeScreen
