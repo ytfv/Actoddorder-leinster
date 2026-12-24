@@ -61,10 +61,14 @@ theorem normalSubgroupOrderSum_congr
     right_inv M := by
       apply Subtype.ext
       simp [Subgroup.map_map]
-  unfold normalSubgroupOrderSum
-  rw [Fintype.sum_equiv E]
-  congr 1
-  funext N
-  exact Nat.card_congr (e.subgroupMap N.1).toEquiv
+  calc
+    normalSubgroupOrderSum G =
+        ∑ N : {N : Subgroup G // N.Normal}, Nat.card N.1 := rfl
+    _ = ∑ M : {M : Subgroup H // M.Normal}, Nat.card M.1 := by
+      exact Fintype.sum_equiv E
+        (fun N => Nat.card N.1) (fun M => Nat.card M.1)
+        (by
+          intro N
+          exact Nat.card_congr (e.subgroupMap N.1).toEquiv)
 
 end Leinster
