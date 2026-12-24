@@ -1,4 +1,5 @@
 import Mathlib
+import Leinster.CyclicNormalSum
 import Leinster.Basic
 import Leinster.NormalSumProduct
 
@@ -28,6 +29,15 @@ def cyclicSquareCoreNormalSum (r : ℕ) : ℕ := 2 * r ^ 2
 
 /-- The divisor-order sum of the cyclic group of prime-square order. -/
 def cyclicSquareCorrectionSum (r : ℕ) : ℕ := 1 + r + r ^ 2
+
+/-- The actual cyclic group of prime-square order has correction sum
+1+r+r^2, not merely the corresponding formal arithmetic expression. -/
+theorem cyclicSquareCorrection_normalSubgroupOrderSum
+    (r : ℕ) (hr : Nat.Prime r) :
+    normalSubgroupOrderSum (Multiplicative (ZMod (r ^ 2))) =
+      cyclicSquareCorrectionSum r := by
+  rw [normalSubgroupOrderSum_cyclic]
+  simp [cyclicSquareCorrectionSum, Nat.divisors_prime_pow hr 2]
 
 /-- The cyclic-square construction has exactly the Leinster product identity. -/
 theorem cyclicSquare_product_leinster_identity (r : ℕ) :
