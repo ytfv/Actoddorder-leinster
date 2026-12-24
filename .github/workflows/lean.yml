@@ -6,7 +6,7 @@ concurrency:
 
 on:
   push:
-    branches: [main]
+    branches: [main, "research/infinitude-2026-12-24"]
   pull_request:
   workflow_dispatch:
 
