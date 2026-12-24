@@ -141,4 +141,30 @@ theorem candidateGroup_odd : Odd (Fintype.card CandidateGroup) := by
   rw [candidateGroup_card]
   norm_num
 
+
+/--
+The order-three scalar acts fixed-point-freely on the additive cyclic
+kernel C_1729.  Indeed, a fixed point is annihilated by 653 - 1 = 652,
+which is a unit modulo 1729.
+-/
+theorem candidateZMScalar_fixed_point_eq_one (x : CandidateV)
+    (h : candidateZMScalarAut x = x) : x = 1 := by
+  have h' : (653 : ZMod 1729) * x.toAdd = x.toAdd := by
+    have h'' := congrArg Multiplicative.toAdd h
+    simpa [candidateZMScalarAut, candidateZMScalarAddEquiv,
+      candidateZMScalarUnit] using h''
+  have hmul : (652 : ZMod 1729) * x.toAdd = 0 := by
+    calc
+      (652 : ZMod 1729) * x.toAdd =
+          (653 : ZMod 1729) * x.toAdd - x.toAdd := by ring
+      _ = 0 := by rw [h']; ring
+  have hu : IsUnit (652 : ZMod 1729) := by
+    rw [ZMod.isUnit_iff_coprime]
+    norm_num
+  rcases hu with ⟨u, rfl⟩
+  have hzero := congrArg (fun z : ZMod 1729 => (↑u⁻¹ : ZMod 1729) * z) hmul
+  have hx0 : x.toAdd = 0 := by
+    simpa [mul_assoc] using hzero
+  exact Multiplicative.toAdd_injective (by simpa using hx0)
+
 end Leinster
