@@ -102,13 +102,13 @@ theorem candidateZMScalarAut_order_dvd_generator :
 
 /-- A cyclic group of order 27 maps to the order-three scalar automorphism. -/
 noncomputable def candidateZMAction : CandidateK →* MulAut CandidateV :=
-  MonoidHom.monoidHomOfForallMemZpowers candidateKGenerator_generates
+  monoidHomOfForallMemZpowers candidateKGenerator_generates
     (g' := candidateZMScalarAut) candidateZMScalarAut_order_dvd_generator
 
 /-- The action sends the chosen complement generator to the scalar automorphism. -/
 theorem candidateZMAction_apply_generator :
     candidateZMAction candidateKGenerator = candidateZMScalarAut := by
-  exact MonoidHom.monoidHomOfForallMemZpowers_apply_gen
+  exact monoidHomOfForallMemZpowers_apply_gen
     candidateKGenerator_generates candidateZMScalarAut_order_dvd_generator
 
 /-- The concrete semidirect-product core ZM(1729,27,653). -/
