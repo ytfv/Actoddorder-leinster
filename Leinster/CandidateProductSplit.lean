@@ -5,6 +5,7 @@ import Leinster.GoursatKernel
 import Leinster.NormalSumProduct
 import Leinster.CandidateCoreNormalSum
 import Leinster.CyclicNormalSum
+import Leinster.Infinitude
 
 /-!
 # Goursat splitting for the concrete 38-million-order candidate
@@ -79,5 +80,15 @@ theorem candidateGroup_isOddOrderNonabelianLeinster :
       ∃ x y : CandidateGroup, x * y ≠ y * x := by
   exact ⟨⟨candidateGroup_isLeinster, candidateGroup_odd⟩,
     candidateGroup_nonabelian⟩
+
+
+/-- The concrete 38,886,939-order group inhabits the infinitude target's
+canonical-order predicate. -/
+theorem candidate_has_odd_order_nonabelian_leinster :
+    HasOddOrderNonabelianLeinster 38886939 := by
+  rcases candidateGroup_isOddOrderNonabelianLeinster with ⟨h, hnonabelian⟩
+  have h' := hasOddOrderNonabelianLeinster_of_group
+    CandidateGroup h hnonabelian
+  simpa [candidateGroup_card] using h'
 
 end Leinster
