@@ -72,10 +72,9 @@ If the largest conductor among those remaining modules is p^j and
 K/D. Consequently the p^s-torsion size is p^min(s,4-j-k).
 
 A direct partition of the allowed submodules by their largest remaining
-conductor gives the following exact expressions (the C_r and C_5 factors
-multiply each T_s by 6(r+1)):
+conductor gives the following exact expressions for B0:
 
-    S = D(B0)-|B0| = (1+p)U0+p^2 U2+p^3 U3,
+    S0 = D(B0)-|B0| = (1+p)U0+p^2 U2+p^3 U3,
 
     T1 = 2p U0 +(2p^2-p)U2 +(2p^3-p^2)U3 +(p^4-p^3)U4,
 
