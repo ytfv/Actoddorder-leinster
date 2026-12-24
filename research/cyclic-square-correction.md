@@ -78,6 +78,19 @@ particular cyclic preimage equation only if the groups B_r can be
 constructed directly; it does not by itself solve the structural or
 infinitude problem.
 
+## Pell-family caveat
+
+The Lean recurrence proves that there are infinitely many odd parameters r
+with r≡1 (mod 3) and r²+r+1=3s². It does **not** prove that infinitely
+many of these r are prime; in fact the displayed sequence already has
+composite terms (for example r=60817=61·997). The identity
+D(C_(r²))=1+r+r² used above requires r prime. Thus the Pell recurrence
+alone does not provide the cyclic correction factor for infinitely many
+terms. A viable continuation must either construct a different group H_r
+of order r² with D(H_r)=1+r+r² for composite r, or find a prime-producing
+subfamily by a genuinely new argument. Independently, the required
+nonabelian cores B_r have not yet been constructed.
+
 ## Lean status
 
 - \`Leinster/CyclicSquareTarget.lean\`: formalises the target order,
