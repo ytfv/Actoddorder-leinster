@@ -19,7 +19,9 @@ abbrev NormalSubgroups (G : Type*) [Group G] :=
 noncomputable def normalSubgroupOrderSumSubtype
     (G : Type*) [Group G] [Fintype G] : ℕ := by
   classical
-  letI : Fintype (NormalSubgroups G) := Fintype.ofFinite _
+  letI : Fintype (NormalSubgroups G) :=
+    Fintype.ofInjective (fun N : NormalSubgroups G => (N.1 : Subgroup G))
+      (fun _ _ h => Subtype.ext h)
   exact ∑ N : NormalSubgroups G, Nat.card N.1
 
 theorem normalSubgroupOrderSum_eq_subtype
@@ -27,7 +29,9 @@ theorem normalSubgroupOrderSum_eq_subtype
     normalSubgroupOrderSum G = normalSubgroupOrderSumSubtype G := by
   classical
   letI : Fintype (Subgroup G) := Fintype.ofFinite _
-  letI : Fintype (NormalSubgroups G) := Fintype.ofFinite _
+  letI : Fintype (NormalSubgroups G) :=
+    Fintype.ofInjective (fun N : NormalSubgroups G => (N.1 : Subgroup G))
+      (fun _ _ h => Subtype.ext h)
   unfold normalSubgroupOrderSum normalSubgroupOrderTerm
   simpa [normalSubgroupOrderSumSubtype] using
     (Fintype.sum_subtype_add_sum_subtype
@@ -63,7 +67,7 @@ private theorem firstAxisKernel_prod
     (H : Subgroup G) (K : Subgroup A) :
     firstAxisKernel (H.prod K) = H := by
   ext x
-  change ((x, 1) ∈ H.prod K) ↔ x ∈ H
+  change (x ∈ H ∧ (1 : A) ∈ K) ↔ x ∈ H
   simp
 
 private theorem secondAxisKernel_prod
@@ -71,7 +75,7 @@ private theorem secondAxisKernel_prod
     (H : Subgroup G) (K : Subgroup A) :
     secondAxisKernel (H.prod K) = K := by
   ext x
-  change ((1, x) ∈ H.prod K) ↔ x ∈ K
+  change ((1 : G) ∈ H ∧ x ∈ K) ↔ x ∈ K
   simp
 
 private def prodSubtypeEquiv
@@ -137,17 +141,20 @@ theorem normalSubgroupOrderSumSubtype_mul_of_split
             rfl
     _ = ∑ P : NormalSubgroups G × NormalSubgroups A,
           Nat.card P.1.1 * Nat.card P.2.1 := by
-            apply Fintype.sum_congr
-            intro P
-            exact natCard_prod_subgroup P.1.1 P.2.1
+            exact Fintype.sum_equiv e
+              (fun N => Nat.card N.1)
+              (fun P => Nat.card P.1.1 * Nat.card P.2.1)
+              (fun N => by
+                rw [hSplit N.1 N.2]
+                exact natCard_prod_subgroup _ _)
     _ =
         (∑ H : NormalSubgroups G, Nat.card H.1) *
           (∑ K : NormalSubgroups A, Nat.card K.1) := by
-            simpa using
-              (Finset.sum_mul_sum
-                (s := Finset.univ) (t := Finset.univ)
-                (f := fun H : NormalSubgroups G => Nat.card H.1)
-                (g := fun K : NormalSubgroups A => Nat.card K.1)).symm
+            rw [Fintype.sum_prod_type]
+            exact (Finset.sum_mul_sum
+              (s := Finset.univ) (t := Finset.univ)
+              (f := fun H : NormalSubgroups G => Nat.card H.1)
+              (g := fun K : NormalSubgroups A => Nat.card K.1)).symm
 
 theorem normalSubgroupOrderSum_mul_of_split
     {G A : Type*} [Group G] [Group A] [Fintype G] [Fintype A]
