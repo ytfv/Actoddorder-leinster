@@ -242,4 +242,54 @@ theorem cyclicSquare_product_is_leinster
     cyclicSquareCoreOrder, Fintype.card_prod]
   ring
 
+/--
+A squarefree order-three ZM core has even normal-subgroup sum factor
+a and odd kernel order factor b. Its abundancy correction cannot be a
+single cyclic prime square: the exact equation has 2-adic valuation
+one on the left and at least two on the right. This is uniform in the
+complement exponent.
+-/
+theorem orderThreeZM_cyclicSquare_correction_impossible
+    (t a b r : ℕ) (ha : 2 ∣ a) (hb : Odd b) (hr : Odd r)
+    (heq :
+      (r ^ 2 + r + 1) *
+          (2 * 3 ^ t * b + (3 ^ t - 1) * a) =
+        4 * 3 ^ t * b * r ^ 2) :
+    False := by
+  rcases ha with ⟨a₀, ha₀⟩
+  rcases hb with ⟨b₀, hb₀⟩
+  rcases hr with ⟨r₀, hr₀⟩
+  have h3 : Odd (3 ^ t) := (by norm_num : Odd 3).pow t
+  rcases h3 with ⟨k, hk⟩
+  let d : ℕ := 3 ^ t * b + k * a
+  have hd : Odd d := by
+    refine ⟨2 * (2 * k * b₀ + k + b₀ + k * a₀), ?_⟩
+    dsimp [d]
+    rw [hb₀, ha₀, hk]
+    ring
+  have hX : Odd (r ^ 2 + r + 1) := by
+    refine ⟨2 * (2 * r₀ ^ 2 + 3 * r₀ + 1), ?_⟩
+    rw [hr₀]
+    ring
+  have hcoeff :
+      2 * 3 ^ t * b + (3 ^ t - 1) * a = 2 * d := by
+    dsimp [d]
+    rw [hk, ha₀]
+    omega
+  have hmul :
+      2 * ((r ^ 2 + r + 1) * d) =
+        2 * (2 * 3 ^ t * b * r ^ 2) := by
+    calc
+      2 * ((r ^ 2 + r + 1) * d) =
+          (r ^ 2 + r + 1) * (2 * d) := by ring
+      _ = 4 * 3 ^ t * b * r ^ 2 := by rw [← hcoeff]; exact heq
+      _ = 2 * (2 * 3 ^ t * b * r ^ 2) := by ring
+  have hcancel :
+      (r ^ 2 + r + 1) * d = 2 * 3 ^ t * b * r ^ 2 :=
+    Nat.eq_of_mul_eq_mul_left (by omega) hmul
+  have hprodOdd : Odd ((r ^ 2 + r + 1) * d) := hX.mul hd
+  have hprodEven : Even ((r ^ 2 + r + 1) * d) :=
+    ⟨3 ^ t * b * r ^ 2, hcancel⟩
+  exact (Nat.not_even_iff_odd.mpr hprodOdd) hprodEven
+
 end Leinster
