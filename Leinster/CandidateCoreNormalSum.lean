@@ -117,4 +117,9 @@ theorem candidateCore_normalSubgroupOrderSum :
             rw [Nat.card_eq_fintype_card, candidateCore_card]
           omega
 
+/-- Named value form used by the candidate product certificate. -/
+theorem candidateCore_normalSubgroupOrderSum_value :
+    normalSubgroupOrderSum CandidateCore = 75803 :=
+  candidateCore_normalSubgroupOrderSum
+
 end Leinster
