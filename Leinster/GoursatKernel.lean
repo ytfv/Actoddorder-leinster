@@ -74,3 +74,22 @@ theorem firstProjection_commutator_mem_kernel
   simpa using hmul
 
 end Leinster
+
+/-- The image of the first projection is central in the quotient by the
+first-axis kernel.  This is the group-theoretic centrality input for the
+Goursat splitting argument. -/
+theorem firstProjection_map_le_center_quotient
+    (N : Subgroup (G × A)) (hN : N.Normal) :
+    (firstProjection N).map (QuotientGroup.mk' (firstAxisKernel N)) ≤
+      Subgroup.center (G ⧸ firstAxisKernel N) := by
+  letI : (firstAxisKernel N).Normal := firstAxisKernel_normal N hN
+  intro q hq
+  rcases (Subgroup.mem_map).1 hq with ⟨p, hp, rfl⟩
+  rw [Subgroup.mem_center_iff]
+  intro x
+  refine QuotientGroup.induction_on x ?_
+  intro g
+  rw [← QuotientGroup.mk_mul, ← QuotientGroup.mk_mul]
+  apply QuotientGroup.eq_iff_div_mem.mpr
+  simpa [div_eq_mul_inv, mul_assoc] using
+    firstProjection_commutator_mem_kernel N hN hp g
