@@ -1,4 +1,5 @@
 import Leinster.Basic
+import Leinster.Standard
 import Leinster.Arithmetic
 import Leinster.Candidate
 import Leinster.Scalars
