@@ -215,7 +215,64 @@ For this choice, all terms with \(s=1,2,3\) have valuation at least
 equation holds modulo \(p^8\). This still does not prove exact integer
 equality; the residual equation must be solved by an attainable profile
 pair.
-## 7. Remaining exact arithmetic
+
+## 7. A center-weight overflow obstruction: this Frobenius route is impossible
+
+There is a stronger obstruction than the residual lattice problem. For every
+admissible profile, \(c_1\geq1\), so
+\[
+U_0=(1+q)^{p+1}\geq U_4,\quad
+U_2=(1+q)^{p+1-c_3}q^{c_3}\geq U_4,\quad
+U_3=(1+q)^{c_1}q^{c_2+c_3}\geq U_4.
+\]
+The formula for \(T_3\) can therefore be rewritten as
+\[
+\begin{aligned}
+T_3={}&(3p^4+p^3)U_4
+ +2p(U_0-U_4)\\
+& +(3p^2-2p)(U_2-U_4)
+ +(4p^3-3p^2)(U_3-U_4).
+\end{aligned}
+\]
+All correction terms are nonnegative, and \(3p^4+p^3>p^4\). Hence
+\[
+T_3>B_0=p^4U_4.
+\]
+
+For \(B=B_0\times C_r\times C_5\), the corrected center sum is
+\[
+T_3^B=6(r+1)T_3+(r+6)B_0,
+\qquad |B|=5rB_0.
+\]
+It follows that
+\[
+\begin{aligned}
+T_3^B-|B|
+&=6(r+1)(T_3-B_0)+(2r+12)B_0\\
+&>0.
+\end{aligned}
+\]
+Thus \(T_3^B>|B|\) for every admissible profile and every positive \(r\).
+
+But the exact Goursat formula for the proposed \(F=C_u\rtimes C_{p^3}\)
+contains the positive summand
+\[
+u p^3(|B|+T_3^B)>2|B|up^3=2|B\times F|.
+\]
+The full normal-subgroup sum is at least this summand, so it is strictly
+larger than \(2|B\times F|\). Therefore **no choice of profile, primes,
+or lattice parameters can make this proposed Frobenius product a
+Leinster group**.
+
+The determinant and p-adic calculations above are valid arithmetic
+observations, but they cannot rescue this construction. The obstruction
+occurs before the residual equation is considered. The p^4-core /
+p^3-Frobenius route must be abandoned or redesigned so that its relevant
+center-weighted sum satisfies \(T_3^B\leq |B|\). The Lean file now
+formalises \(T_3>B_0\), \(T_3^B>|B|\), and the top-term overshoot.
+
+
+## 8. Remaining exact arithmetic
 
 The determinant calculation only proves that the profile map has rank
 two over the rationals. We still need a quantitative lattice-box theorem
