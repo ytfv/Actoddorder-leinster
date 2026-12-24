@@ -65,7 +65,9 @@ where S is the proper-normal-subgroup order sum and
     T_r=Σ_(N◁B, N≠B) |N| |Z(B/N)[p^r]|.
 
 The normal subgroups P and P⋊C_(p^3) alone imply T_r(B0)>|B0| for every
-r≥1. This remains true after adjoining coprime cyclic factors.
+r≥1. This remains true after adjoining coprime cyclic factors. Any
+additional Goursat subgroups with proper second projection only increase
+the normal-subgroup sum.
 
 The Leinster equation would then imply
 
