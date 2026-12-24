@@ -39,11 +39,9 @@ theorem candidateCore_complement_commutator (x : CandidateCore) :
       candidateKGenerator⁻¹ := by
     simp [mul_assoc, mul_comm, mul_left_comm]
   have hK :
-      SemidirectProduct.inr x.right *
-          SemidirectProduct.inr candidateKGenerator⁻¹ *
-          (SemidirectProduct.inr x.right)⁻¹ =
-        SemidirectProduct.inr candidateKGenerator⁻¹ := by
-    simpa [inrK] using congrArg inrK hK0
+      inrK x.right * inrK candidateKGenerator⁻¹ *
+          (inrK x.right)⁻¹ = inrK candidateKGenerator⁻¹ := by
+    simpa using congrArg inrK hK0
   calc
     SemidirectProduct.inr candidateKGenerator * x *
         SemidirectProduct.inr candidateKGenerator⁻¹ * x⁻¹ =
@@ -104,8 +102,10 @@ theorem candidateCore_central_mod_normal_pow_27
     simpa [pow_mul] using W.pow_mem hpow 358
   have hexp : x.left ^ (652 * 358) = x.left := by
     have hnum : 652 * 358 = 1 + 1729 * 135 := by norm_num
-    rw [hnum, pow_add, pow_mul, horder]
-    simp
+    calc
+      x.left ^ (652 * 358) = x.left ^ (1 + 1729 * 135) := by rw [hnum]
+      _ = x.left * (x.left ^ 1729) ^ 135 := by rw [pow_add, pow_mul]
+      _ = x.left := by simp [horder]
   have hleft : x.left ∈ W := by
     rw [← hexp]
     exact hpow'
@@ -113,18 +113,20 @@ theorem candidateCore_central_mod_normal_pow_27
   have hcoset :
       QuotientGroup.mk' K x =
         QuotientGroup.mk' K (SemidirectProduct.inr x.right) := by
-    apply (QuotientGroup.eq_iff_div_mem).2
-    rw [← SemidirectProduct.inl_left_mul_inr_right x]
-    simp [hinl]
+    calc
+      QuotientGroup.mk' K x =
+          QuotientGroup.mk' K
+            (SemidirectProduct.inl x.left * SemidirectProduct.inr x.right) := by
+              rw [← SemidirectProduct.inl_left_mul_inr_right x]
+      _ = QuotientGroup.mk' K (SemidirectProduct.inr x.right) := by
+            simp [hinl]
   have hright : x.right ^ 27 = 1 := by
     have hcard : Fintype.card CandidateK = 27 := by
       norm_num [CandidateK]
     have hdvd : orderOf x.right ∣ 27 := by
       have h : orderOf x.right ∣ Fintype.card CandidateK := orderOf_dvd_card
       simpa [hcard] using h
-    rcases hdvd with ⟨k, hk⟩
-    rw [hk, pow_mul]
-    simp
+    exact (orderOf_dvd_iff_pow_eq_one).mp hdvd
   have hq : QuotientGroup.mk' K (x ^ 27) = 1 := by
     calc
       QuotientGroup.mk' K (x ^ 27) =
