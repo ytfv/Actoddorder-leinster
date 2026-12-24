@@ -22,3 +22,4 @@ import Leinster.CoprimeNormalSum
 import Leinster.CandidateZM
 import Leinster.NormalSumProduct
 import Leinster.CandidateZMStructure
+import Leinster.CyclicSquarePell
