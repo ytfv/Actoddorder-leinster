@@ -42,3 +42,5 @@ import Leinster.FiniteCorrectionSearch
 import Leinster.PellTailObstruction
 
 import Leinster.TowerPrimeCorrection
+
+import Leinster.TowerDivisibility
