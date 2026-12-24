@@ -103,7 +103,11 @@ theorem second_zm_gcd_twentyseven :
 
 theorem second_zm_sigma_value :
     (Nat.divisors 87451).sum id = 111216 := by
-  norm_num [Nat.divisors]
+  have hdiv : Nat.divisors 87451 =
+      {1, 7, 13, 31, 91, 217, 403, 961, 2821, 6727, 12493, 87451} := by
+    decide
+  rw [hdiv]
+  norm_num
   decide
 
 /-- The ZM divisor formula gives the exact core normal-subgroup sum. -/
