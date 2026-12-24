@@ -64,7 +64,7 @@ end Leinster
 namespace Leinster
 
 /-- The denominator polynomial splits into the two natural factors. -/
-theorem cubeCoreDenominator_factorization (q : ℕ) :
+theorem cubeCoreDenominator_factorization (q : ℤ) :
     125 * q ^ 3 + 1 =
       (5 * q + 1) * (25 * q ^ 2 - 5 * q + 1) := by
   ring
