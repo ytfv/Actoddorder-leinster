@@ -83,3 +83,34 @@ No exact parameter family has been found yet. The next target is a
 constructive exact-product lemma, or a counterexample showing that this
 restricted product set misses the rational target. The p-complement
 center-chain no-go does not apply to this kernel-prime construction.
+
+## 4. Parity correction is necessary
+
+There is a parity issue in the correction product as stated above. For odd
+u_i and q_i,
+
+    D(F_i)=1+u_i+u_i q_i
+
+is odd. Thus a direct product of the F_i has odd normal-subgroup sum.
+But D(B_0) and |B_0| are odd, so the target
+2|B_0|/D(B_0) has 2-adic valuation exactly one in its numerator.
+A product of the F_i alone cannot realise it.
+
+Include one additional cyclic factor C_r, with r a new prime and
+r ≡ 1 (mod 4). Then σ(r)=r+1 has 2-adic valuation exactly one, and the
+corrected target equation is
+
+    (r+1)/r · Π_i (1+1/q_i+1/(u_i q_i)) = 2|B_0|/D(B_0).
+
+After removing (r+1)/r, the remaining target
+
+    2|B_0|r / (D(B_0)(r+1))
+
+has odd numerator and denominator after reduction. The cyclic factor does
+not spoil Goursat splitting: its order is chosen coprime to p, so the full
+correction group A remains a p'-group.
+
+This repairs the parity obstruction, but does not solve the exact finite
+product equation. The cyclic prime r and the Frobenius parameters must be
+chosen together so that the remaining denominator is supported by the
+correction order and the product is exact.
