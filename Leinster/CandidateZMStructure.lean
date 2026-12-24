@@ -139,11 +139,11 @@ theorem candidateZMAction_fixed_eq_one_of_not_mem_ker
     simpa [← hn] using h
   rcases hcases with h1 | h2
   · have heq : candidateZMScalarAut ^ n = candidateZMScalarAut := by
-      rw [zpow_mod_orderOf, candidateZMScalarAut_order]
+      rw [← zpow_mod_orderOf, candidateZMScalarAut_order]
       norm_num [h1]
     exact candidateZMScalar_fixed_eq_one x (by simpa [heq] using hAn)
   · have heq : candidateZMScalarAut ^ n = candidateZMScalarAut ^ 2 := by
-      rw [zpow_mod_orderOf, candidateZMScalarAut_order]
+      rw [← zpow_mod_orderOf, candidateZMScalarAut_order]
       norm_num [h2]
     exact candidateZMScalar_sq_fixed_eq_one x (by simpa [heq] using hAn)
 
