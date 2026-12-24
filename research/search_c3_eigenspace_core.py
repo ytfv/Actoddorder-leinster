@@ -154,8 +154,73 @@ def search(limit: int):
     return {"limit": limit, "candidate_count": tested, "hits": []}
 
 
+def search_prime_r(limit: int):
+    """Search the C3-eigenspace family by prime r, rather than by |H|."""
+    tested = 0
+    fixed_point_free_hits = []
+    nontrivial_fixed_part_candidates = []
+
+    for r in sp.primerange(7, limit + 1):
+        if r % 3 != 1:
+            continue
+        m = (r * r + r + 1) // 3
+        factors = [(int(p), int(e)) for p, e in sp.factorint(m).items()]
+        if any(p % 3 != 1 for p, _ in factors):
+            continue
+        tested += 1
+
+        # H0=1: the moving part splits into the two nontrivial characters.
+        moving_options = {1}
+        for p, exponent in factors:
+            local = {
+                d12
+                for d0, d12, _moving_order in local_splits(p, exponent)
+                if d0 == 1
+            }
+            moving_options = {
+                base * value for base in moving_options for value in local
+            }
+        target = r * r - r - 1
+        if target in moving_options:
+            fixed_point_free_hits.append((r, m, target))
+
+        # H0 nontrivial: the divisor argument forces D(H0)=r or 2r,
+        # and H0 must be a p-group. The moving order b then obeys
+        # b <= r/2 or b <= r/4, respectively.
+        for p, exponent in factors:
+            for f in range(1, exponent + 1):
+                a = p ** f
+                b = m // a
+                for lam in partitions(f):
+                    d0 = subgroup_order_sum(lam, p)
+                    if d0 == r and b <= r // 2:
+                        nontrivial_fixed_part_candidates.append(
+                            (r, p, f, lam, a, b, d0)
+                        )
+                    if d0 == 2 * r and b <= r // 4:
+                        nontrivial_fixed_part_candidates.append(
+                            (r, p, f, lam, a, b, d0)
+                        )
+
+    return {
+        "r_limit": limit,
+        "prime_r_values_tested": tested,
+        "fixed_point_free_hits": fixed_point_free_hits,
+        "nontrivial_fixed_part_candidates": nontrivial_fixed_part_candidates,
+    }
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int, default=1_000_000)
+    parser.add_argument(
+        "--r-limit",
+        type=int,
+        default=None,
+        help="search by prime r up to this bound instead of by |H|",
+    )
     args = parser.parse_args()
-    print(search(args.limit))
+    if args.r_limit is not None:
+        print(search_prime_r(args.r_limit))
+    else:
+        print(search(args.limit))
