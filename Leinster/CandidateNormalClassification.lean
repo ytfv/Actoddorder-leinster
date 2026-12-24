@@ -43,6 +43,7 @@ theorem candidateV_le_of_normal_not_le_H
   have hsurj := candidateZMActionCommutatorHom_surjective x.right hxker
   intro v
   obtain ⟨w, hw⟩ := hsurj v⁻¹
+  change candidateZMAction x.right w * w⁻¹ = v⁻¹ at hw
   have hconj : SemidirectProduct.inl w * x *
       (SemidirectProduct.inl w)⁻¹ ∈ N :=
     hN.conj_mem x hxN (SemidirectProduct.inl w)
