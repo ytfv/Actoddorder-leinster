@@ -1,7 +1,7 @@
 name: Lean build (including research modules)
 
 concurrency:
-  group: lean-${{ github.ref }}
+  group: lean-v2-${{ github.ref }}
   cancel-in-progress: false
 
 on:
