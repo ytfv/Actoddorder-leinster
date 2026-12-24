@@ -263,14 +263,11 @@ theorem candidateK_zpowers_eq_top_of_not_mem_kernel
     intro hdiv
     letI : Fintype CandidateL := Fintype.ofFinite _
     letI : Fintype (Subgroup.zpowers k) := Fintype.ofFinite _
-    have hcardL' : Fintype.card CandidateL = 9 := by
-      simpa [Nat.card_eq_fintype_card] using hcardL
-    have hcardZ' : Fintype.card (Subgroup.zpowers k) = orderOf k := by
-      simp
-    have hle : Subgroup.zpowers k ≤ CandidateL := by
-      apply (IsCyclic.subgroup_le_iff_card_dvd).2
-      rw [hcardZ', hcardL']
+    have hdiv' : Nat.card (Subgroup.zpowers k) ∣ Nat.card CandidateL := by
+      rw [Nat.card_zpowers, hcardL]
       exact hdiv
+    have hle : Subgroup.zpowers k ≤ CandidateL := by
+      exact (IsCyclic.subgroup_le_iff_card_dvd).2 hdiv'
     exact hk (hle (Subgroup.mem_zpowers_iff.mpr ⟨1, by simp⟩))
   have hle27 : orderOf k ≤ 27 := Nat.le_of_dvd (by norm_num) hdiv27
   have horder : orderOf k = 27 := by
@@ -278,7 +275,7 @@ theorem candidateK_zpowers_eq_top_of_not_mem_kernel
     have hlt : orderOf k < 27 := by omega
     interval_cases h : orderOf k <;> norm_num [h] at *
   have hcardZ : Nat.card (Subgroup.zpowers k) = 27 := by
-    simp [Nat.card_zpowers, horder]
+    rw [Nat.card_zpowers, horder]
   have hcardTop : Nat.card (⊤ : Subgroup CandidateK) = 27 := by
     simp [Nat.card_eq_fintype_card, hcardK]
   exact (IsCyclic.subgroup_eq_iff_card_eq).2 (by rw [hcardZ, hcardTop])
