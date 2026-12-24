@@ -75,16 +75,16 @@ theorem candidateCore_normal_eq_top_of_not_le_H
         simpa using hmul
       exact hDtop (Subgroup.eq_top_of_card_eq hcard)
     have h3dvd : 3 ∣ D.index := by
-    obtain ⟨k, hk, hpow⟩ :=
-      (Nat.dvd_prime_pow (by norm_num : Nat.Prime 3)).mp (by
-        simpa [CandidateK] using hDindexDiv)
-    have hkpos : 0 < k := by
-      by_contra h
-      have hk0 : k = 0 := by omega
-      subst k
-      simp at hpow
-      exact hDindexNe hpow
-    rw [hpow]
+      obtain ⟨k, hk, hpow⟩ :=
+        (Nat.dvd_prime_pow (by norm_num : Nat.Prime 3)).mp (by
+          simpa [CandidateK] using hDindexDiv)
+      have hkpos : 0 < k := by
+        by_contra h
+        have hk0 : k = 0 := by omega
+        subst k
+        simp at hpow
+        exact hDindexNe hpow
+      rw [hpow]
       exact dvd_pow_self 3 (Nat.ne_of_gt hkpos)
     have hDle : D ≤ candidateZMAction.ker := by
       rw [IsCyclic.subgroup_le_iff_index_dvd]
