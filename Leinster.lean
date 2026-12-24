@@ -11,6 +11,7 @@ import Leinster.OddModule
 import Leinster.Infinitude
 import Leinster.CyclicP4Blocks
 import Leinster.OddFrobeniusCorrection
+import Leinster.OddFrobeniusProfile
 import Leinster.CubeCoreArithmetic
 import Leinster.CoprimeProduct
 import Leinster.CorrectionNoGo
