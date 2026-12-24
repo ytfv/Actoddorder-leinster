@@ -30,6 +30,25 @@ This is an exact rational-abundancy preimage problem. De Medts–Maróti identif
 No infinite family has been proved here. The next computational task is a bounded exact backtracking search for A_t for t≠3, recording prime exclusions and 2-adic obstructions, then proving any pattern found. A finite list of hits would not establish infinitude.
 
 
+## Correction: Goursat splitting does not require disjoint prime sets
+
+The paragraph above that excludes every prime dividing 3·7·13·19 is too
+strong for this particular construction. The elementary multiplicativity
+theorem based on disjoint Jordan–Hölder decompositions does require
+coprimality, but Sections 2–3 of candidate-proof.md establish a stronger
+criterion for H_t: every center of every normal quotient of H_t is a
+3-group. Therefore, for any cyclic A=C_n with 3∤n, a normal subgroup
+N◁H_t×A has trivial Goursat common quotient and splits, even if n shares
+7, 13, or 19 with |H_t|. The candidate n=833 is precisely such an example:
+it shares 7 with the core, but not 3.
+
+Consequently the correction search must impose gcd(n,3)=1, not
+gcd(n,3·7·13·19)=1. The denominator of the reduced target must divide n,
+but its prime factors need not avoid 7, 13, or 19. This correction enlarges
+the search space and invalidates the overly restrictive filter in the
+following table's interpretation; the table itself remains just a list of
+reduced rational targets.
+
 ## Reduced targets and coprimality filter
 
 For the first parameters, reduce the target 2/δ(H_t) and factor its
