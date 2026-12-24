@@ -32,6 +32,6 @@ theorem correctionMatches_three : correctionMatches 3 833 := by
 /-- A bounded search over the correction factor for the known tower level. -/
 theorem correctionCandidates_three :
     correctionCandidates 3 1000 = {833} := by
-  decide
+  native_decide
 
 end Leinster
