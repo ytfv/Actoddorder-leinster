@@ -65,13 +65,15 @@ denominator:
 | 7 | 1080378/889949 | 683 · 1303 |
 | 8 | 3241134/2670167 | 2670167 |
 
-For a coprime cyclic correction, every prime divisor of this reduced
-denominator must divide its order. The t=3 target is excluded by the
-coprimality condition because 7 divides 833 and |H_3|. The other displayed
-denominators are coprime to 3·7·13·19 (the primality/factorisation claims
-should be checked by the search program before being used in a proof).
+For a cyclic correction A=C_n, the Goursat splitting criterion proved
+for this core is 3∤n; it does not require n to avoid 7, 13, or 19. Thus
+every prime divisor of the reduced denominator must divide n, and n must
+be odd and coprime to 3. The t=3 denominator 833 is compatible with this
+criterion, as the explicit candidate demonstrates. The displayed
+factorisations are search targets; primality and factorisation claims
+must be checked before they are used in a proof.
 
-The next exact-search task is therefore: for t ≠ 3, find odd n with
-gcd(n, 3·7·13·19)=1 and σ(n)/n equal to the reduced target. This is a
-necessary arithmetic subproblem for the coprime direct-product route, not
-yet a proof that any resulting group family is pairwise non-isomorphic.
+The next exact-search task is therefore: for each t, find odd n with
+gcd(n,3)=1 and σ(n)/n equal to the reduced target. This is a necessary
+arithmetic subproblem for the cyclic direct-product route, not yet a proof
+that any resulting group family is pairwise non-isomorphic.
