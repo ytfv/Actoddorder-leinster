@@ -1,5 +1,5 @@
 import Mathlib
-import Leinster.CandidateZMNormal
+import Leinster.CandidateCoreNormalSubgroups
 import Leinster.CyclicNormalSum
 import Leinster.NormalSumProduct
 
