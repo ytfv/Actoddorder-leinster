@@ -54,3 +54,26 @@ A viable construction must prove all of the following, in order.
 ## 5. Current conclusion
 
 The theta route gives a principled local-density framework, but the central bridge remains unproved: construct an actual theta/Eisenstein coefficient whose local factors are precisely the required divisor-sum factors, and then show that the resulting parameters yield infinitely many distinct odd-order nonabelian Leinster groups. Until that bridge and the group construction are proved, the infinitude theorem remains open in this project.
+
+## Update: exact finite-field type-II construction
+
+A more concrete route is now documented in
+\`research/finite-field-type-II-theta-orbit-count.md\`. For the natural
+matrix-space action of
+\(\mathrm{GL}(V)\times\mathrm{GL}(W)\) on
+\(\mathbb C[\operatorname{Hom}(W,V)]\), inducing from the stabiliser of a
+nonzero vector in \(W\) gives an aggregate big theta lift whose dimension is
+exactly
+\[
+\Phi_m(Q)=\sum_{j=0}^{m}{m\brack j}_Q Q^j.
+\]
+The proof is an orbit classification by pairs \((U,v)\), \(U\leq V\),
+\(v\in U\).
+
+This replaces the earlier speculative requirement to manufacture this
+particular polynomial from local representation densities. It does not
+remove the remaining obligations: identify every term of the full
+normal-subgroup-sum formula, connect the resulting polynomial factors to
+the exact Diophantine equation, and prove infinitely many admissible
+parameters. The action convention and possible determinant-character
+normalisations must be kept explicit.
