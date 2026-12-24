@@ -194,10 +194,14 @@ theorem two_mul_mixedConductorProfileCount (p : ℕ) :
     | zero => simp
     | succ n ih =>
         rw [Finset.sum_range_succ]
-        nlinarith
+        nlinarith [ih]
   cases p with
-  | zero => simp [mixedConductorProfileCount]
+  | zero => norm_num [mixedConductorProfileCount]
   | succ p =>
-      simpa [mixedConductorProfileCount, Nat.add_assoc] using hsum p
+      change 2 * (∑ k ∈ Finset.range p, (k + 3)) =
+        p * ((p + 1) + 4)
+      have hfour : (p + 1) + 4 = p + 5 := by omega
+      rw [hfour]
+      exact hsum p
 
 end Leinster
