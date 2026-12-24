@@ -23,6 +23,7 @@ import Leinster.CandidateZMStructure
 import Leinster.CyclicSquarePell
 import Leinster.ThetaArithmetic
 import Leinster.LocalValuation
+import Leinster.LocalGeomCongruences
 
 import Leinster.CandidateFixedAction
 import Leinster.CandidateRegrouping
