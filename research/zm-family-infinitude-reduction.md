@@ -76,3 +76,31 @@ The current Lean files prove the finite candidate arithmetic and the quotient-ce
 De Medts and Maróti's *Perfect numbers and finite groups*, Theorem 5.7, gives the normal-subgroup formula for ZM-groups used above. Their Section 4 cyclic-extension method reduces construction of further Leinster groups to finding integers with a prescribed abundancy index, and explicitly notes that this arithmetic problem is extremely hard and is related to questions such as odd perfect numbers. They report that they hoped to find infinite families but had only found finitely many examples at the time of writing.
 
 Reference: Tom De Medts and Attila Maróti, *Perfect numbers and finite groups*, especially Theorem 5.7 and Section 4.
+
+
+## 5. Bounded exact search over the core parameter
+
+A further exact search varied the core parameter m, rather than holding m fixed.
+It enumerated every odd m ≤ 1,000,000 whose prime factors are all 1 modulo 3.
+For each m it reduced
+\[
+R_m=\frac{54m}{27m+13\sigma(m)}=\frac{A_m}{B_m}
+\]
+to lowest terms, retained B_m ≤ 50,000, and tested n=B_m k for
+1 ≤ k ≤ 500, subject to n odd and 3 not dividing n. The test was the
+integer identity
+\[
+\sigma(n)=A_m k,
+\]
+with divisor sums evaluated from exact prime factorizations, not floating
+point approximations.
+
+Within these explicit bounds, the only hits were:
+- m=1729, n=833, with (A_m,B_m)=(1026,833);
+- m=87451, n=69725, with (A_m,B_m)=(17298,13945).
+
+This is a finite search result only. It does not prove that there are no
+other solutions outside the bounds, and it gives no evidence by itself
+that the two displayed solutions extend to an infinite family. It does,
+however, confirm that the two currently formalised arithmetic candidates
+are the only hits in this particular bounded region.
