@@ -43,7 +43,8 @@ theorem candidateCore_complement_commutator (x : CandidateCore) :
     calc
       inrK x.right * inrK candidateKGenerator⁻¹ *
           (inrK x.right)⁻¹ =
-        inrK (x.right * candidateKGenerator⁻¹ * x.right⁻¹) := by simp
+        inrK (x.right * candidateKGenerator⁻¹ * x.right⁻¹) := by
+          simp only [map_mul, map_inv]
       _ = inrK candidateKGenerator⁻¹ := by rw [hK0]
   change inrK candidateKGenerator * x *
       inrK candidateKGenerator⁻¹ * x⁻¹ =
@@ -59,7 +60,7 @@ theorem candidateCore_complement_commutator (x : CandidateCore) :
           (inrK x.right)⁻¹) *
         (SemidirectProduct.inl x.left)⁻¹ := by
           rw [hx]
-          simp only [map_inv]
+          simp only [map_inv, mul_inv_rev]
           group
     _ = inrK candidateKGenerator *
         SemidirectProduct.inl x.left *
@@ -67,7 +68,7 @@ theorem candidateCore_complement_commutator (x : CandidateCore) :
         (SemidirectProduct.inl x.left)⁻¹ := by rw [hK]
     _ = SemidirectProduct.inl
         (candidateZMAction candidateKGenerator x.left * x.left⁻¹) := by
-      simpa only [map_inv] using
+      simpa [inrK, map_inv] using
         (semidirect_inr_inl_commutator candidateZMAction
           candidateKGenerator x.left)
     _ = SemidirectProduct.inl
