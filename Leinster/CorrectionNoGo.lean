@@ -45,4 +45,26 @@ theorem one_prime_correction_forces_r
     _ = p ^ 4 * 2 := by rw [ht]
     _ = 2 * p ^ 4 := by omega
 
+
+/--
+The forced value r+1=2p⁴ is incompatible with a module prime q>p⁴
+that divides Q, when the CRT condition makes Q divide r-1.
+This isolates the final contradiction in the one-prime correction no-go.
+-/
+theorem one_prime_correction_module_prime_contradiction
+    (p r Q q : ℕ)
+    (hqLarge : p ^ 4 < q)
+    (hqCoprimeTwo : Nat.Coprime q 2)
+    (hqQ : q ∣ Q)
+    (hQ : Q ∣ r - 1)
+    (hr : r + 1 = 2 * p ^ 4)
+    (hpositive : 0 < p ^ 4 - 1) : False := by
+  have hqr : q ∣ r - 1 := dvd_trans hqQ hQ
+  have hfactor : r - 1 = 2 * (p ^ 4 - 1) := by omega
+  rw [hfactor] at hqr
+  have hsmall : q ∣ p ^ 4 - 1 :=
+    hqCoprimeTwo.dvd_of_dvd_mul_left (by simpa [Nat.mul_comm] using hqr)
+  have hle : q ≤ p ^ 4 - 1 := Nat.le_of_dvd hpositive hsmall
+  omega
+
 end Leinster
