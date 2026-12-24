@@ -109,6 +109,58 @@ theorem commonC3GraphKernels_card
   · simpa [Nat.card_prod] using h₁
   · simpa [Nat.card_prod] using h₂
 
+/-- The first projection of the identity graph kernel is onto. -/
+theorem commonC3GraphMapOne_ker_fst_surjective
+    (f : G →* CommonC3) (g : H →* CommonC3)
+    (hf : Function.Surjective f) (hg : Function.Surjective g) :
+    Function.Surjective
+      (fun z : ↥(commonC3GraphMapOne f g).ker => z.1.1) := by
+  intro x
+  obtain ⟨y, hy⟩ := hg (f x)
+  refine ⟨⟨(x, y), ?_⟩, rfl⟩
+  change f x * (g y)⁻¹ = 1
+  rw [hy]
+  simp
+
+/-- The second projection of the identity graph kernel is onto. -/
+theorem commonC3GraphMapOne_ker_snd_surjective
+    (f : G →* CommonC3) (g : H →* CommonC3)
+    (hf : Function.Surjective f) (hg : Function.Surjective g) :
+    Function.Surjective
+      (fun z : ↥(commonC3GraphMapOne f g).ker => z.1.2) := by
+  intro y
+  obtain ⟨x, hx⟩ := hf (g y)
+  refine ⟨⟨(x, y), ?_⟩, rfl⟩
+  change f x * (g y)⁻¹ = 1
+  rw [hx]
+  simp
+
+/-- The first projection of the inverse graph kernel is onto. -/
+theorem commonC3GraphMapInv_ker_fst_surjective
+    (f : G →* CommonC3) (g : H →* CommonC3)
+    (hf : Function.Surjective f) (hg : Function.Surjective g) :
+    Function.Surjective
+      (fun z : ↥(commonC3GraphMapInv f g).ker => z.1.1) := by
+  intro x
+  obtain ⟨y, hy⟩ := hg ((f x)⁻¹)
+  refine ⟨⟨(x, y), ?_⟩, rfl⟩
+  change f x * g y = 1
+  rw [hy]
+  simp
+
+/-- The second projection of the inverse graph kernel is onto. -/
+theorem commonC3GraphMapInv_ker_snd_surjective
+    (f : G →* CommonC3) (g : H →* CommonC3)
+    (hf : Function.Surjective f) (hg : Function.Surjective g) :
+    Function.Surjective
+      (fun z : ↥(commonC3GraphMapInv f g).ker => z.1.2) := by
+  intro y
+  obtain ⟨x, hx⟩ := hf ((g y)⁻¹)
+  refine ⟨⟨(x, y), ?_⟩, rfl⟩
+  change f x * g y = 1
+  rw [hx]
+  simp
+
 /-- The two graph kernels are distinct when both quotient maps are onto. -/
 theorem commonC3GraphKernels_ne
     (f : G →* CommonC3) (g : H →* CommonC3)
