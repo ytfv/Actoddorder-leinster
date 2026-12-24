@@ -91,6 +91,8 @@ theorem semidirect_center_card_dvd_action_kernel
     Nat.card (Subgroup.center (V ⋊[φ] K)) = Nat.card f.range :=
       Nat.card_congr e.toEquiv
     _ ∣ Nat.card φ.ker := by
-      simpa using (Subgroup.card_dvd_of_le (le_top : f.range ≤ ⊤))
+      simpa using (by
+        change Nat.card ↥f.range ∣ Nat.card ↥(φ.ker)
+        exact Subgroup.card_dvd_of_le (le_top : f.range ≤ ⊤))
 
 end Leinster
