@@ -93,3 +93,30 @@ must satisfy both the exact dimension equations and the exact normal-sum
 equation. The factorization of r^2+r+1 is not controlled by Dirichlet alone.
 This is the next Diophantine construction problem; it must not be described
 as solved.
+
+
+For a multiplicity-free collection of pairwise non-isomorphic simple
+constituents V_j, write |V_j|=q_j^{d_j} and let s_j be the conductor
+exponent: the action of a generator of C_{p^4} on V_j has exact order
+p^{s_j}, with 0≤s_j≤4 (s_j=0 denotes a trivial constituent). For
+D_k=C_{p^k}, a constituent is trivial on D_k exactly when s_j≤4-k.
+Consequently the normal-subgroup sum is
+
+    D(B) = Σ_{k=0}^4 p^k A_k,
+
+    A_k = (∏_{s_j≤4-k} (1+q_j^{d_j}))
+          (∏_{s_j>4-k} q_j^{d_j}).
+
+This follows because a normal subgroup projecting to D_k must contain
+every constituent on which D_k acts nontrivially, while it may include
+or omit each constituent on which D_k acts trivially. The coprime
+orders of P and D_k rule out nontrivial graph subgroups.
+
+For each q≠p, the available simple constituents of conductor p^s have
+dimension d_s=ord_{p^s}(q), and there are φ(p^s)/d_s distinct
+Frobenius orbits. Thus the exact order condition |P|=Q becomes a
+bounded coin problem: for every q_i^{e_i}||Q, choose distinct module
+constituents whose dimensions sum to e_i. If this cannot be done with
+nontrivial constituents alone, trivial constituents or repeated
+isotypic components require a separate submodule-sum calculation; they
+cannot simply be treated as independent Boolean choices.
