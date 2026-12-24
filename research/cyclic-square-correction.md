@@ -92,3 +92,19 @@ infinitude problem.
   order and normal-subgroup sum, and a proof that the family is unbounded.
 
 No infinitude theorem is claimed by this route at present.
+
+## Bounded search for semidirect square cores
+
+There is also a bounded search directly on the core equation. For each
+prime r<1,000,000, factor Q=r^2+r+1 and search direct products of
+pairwise-coprime components that are either cyclic p-groups or
+semidirect products V⋊A with V abelian, A an abelian q-group, and
+A acting through A/L≅C_q by a scalar automorphism with scalar−1
+invertible. Hall's formula gives the exact subgroup-order sums for
+the abelian factors. The search found no core with |B|=Q and D(B)=2r^2
+in this class.
+
+The calculation is reproducible with
+`python3 research/search_square_core_semidirect.py` (requires SymPy).
+It does not cover nonabelian kernels, nonabelian complements, or
+arbitrary solvable groups, and is not a nonexistence proof.
