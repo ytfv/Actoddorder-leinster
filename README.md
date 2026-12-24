@@ -58,3 +58,14 @@ normal-subgroup classification and Goursat argument remains outstanding.
 - [ ] Find a repeatable construction and prove infinitude.
 
 No infinitude claim is made until all structural steps are proved.
+
+
+## Reduction of the requested pair infinitude statement
+
+The cyclic factor is allowed to have order 1. Consequently the requested
+infinitude statement is equivalent to the existence of infinitely many
+pairwise non-isomorphic nonabelian Leinster groups of odd order: in one
+direction use the coprime direct-product normal-sum formula, and in the
+other take u=1. See research/infinitude-reduction.md. The exact correction
+factor search is still useful for constructing examples with u>1, but it
+is not logically required for the infinitude theorem.
