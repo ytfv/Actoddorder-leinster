@@ -1,6 +1,7 @@
 import Mathlib
 import Leinster.Basic
-import Leinster.CoprimeNormalSum
+import Leinster.GoursatNormalSum
+import Leinster.CoprimeProduct
 
 /-!
 # The cyclic-square correction target
@@ -92,11 +93,10 @@ theorem cyclicSquare_three_normal_subgroup_obstruction
   have hmpos : 0 < m := by rw [hmval]; omega
   have hdiff : 2 * r + 3 < m := by
     rw [hmval]
-    omega
+    nlinarith [hmul]
   have hN : cyclicSquareCoreOrder r = m + (2 * r + 3) := by
     rw [hmval]
     simp [cyclicSquareCoreOrder]
-    omega
   rcases hdiv with ⟨k, hk⟩
   have hkpos : 0 < k := by
     by_contra h
@@ -204,7 +204,7 @@ theorem cyclicSquare_core_correction_coprime (r : ℕ) :
   have h : Nat.Coprime r (r + 1) := by
     rw [Nat.coprime_self_add_right]
     exact (Nat.coprime_one_left r).symm
-  have hpow : Nat.Coprime (r ^ 2) (r + 1) := Nat.Coprime.pow_left 2 h
+  have hpow : Nat.Coprime (r ^ 2) (r + 1) := h.pow_left 2
   have hsum : Nat.Coprime (r ^ 2 + (r + 1)) (r ^ 2) :=
     (Nat.coprime_self_add_left).2 hpow.symm
   simpa [Nat.add_assoc] using hsum
@@ -235,8 +235,11 @@ theorem cyclicSquare_product_is_leinster
     (hDH : normalSubgroupOrderSum H = cyclicSquareCorrectionSum r) :
     IsLeinster (G × H) := by
   unfold IsLeinster
-  rw [normalSubgroupOrderSum_coprime_product
-    (cyclicSquare_group_orders_coprime r G H hG hH)]
+  rw [normalSubgroupOrderSum_of_normal_splitting
+    (G := G) (H := H) (by
+      intro N hN
+      exact subgroup_eq_prod_of_coprime_card N
+        (cyclicSquare_group_orders_coprime r G H hG hH))]
   rw [hDG, hDH, hG, hH]
   simp [cyclicSquareCoreNormalSum, cyclicSquareCorrectionSum,
     cyclicSquareCoreOrder, Fintype.card_prod]
