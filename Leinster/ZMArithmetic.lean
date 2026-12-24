@@ -124,9 +124,8 @@ theorem second_correction_cyclic_sigma :
 
 theorem second_correction_cyclic_square_sigma :
     (Nat.divisors 25).sum id = 31 := by
-  have hp : Nat.Prime 5 := by norm_num
-  change ((5 ^ 2 : ℕ).divisors).sum id = 31
-  rw [hp.divisors_sq]
+  have hdiv : Nat.divisors 25 = {1, 5, 25} := by decide
+  rw [hdiv]
   norm_num
 
 theorem second_correction_delta :
