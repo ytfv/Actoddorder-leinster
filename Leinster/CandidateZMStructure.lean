@@ -114,8 +114,9 @@ theorem candidateZMAction_fixed_eq_one_of_not_mem_ker
     (k : CandidateK) (hk : k ∉ candidateZMAction.ker)
     (x : CandidateV) (h : candidateZMAction k x = x) : x = 1 := by
   have hmem : candidateZMAction k ∈ Subgroup.zpowers candidateZMScalarAut := by
-    rw [candidateZMAction_range_eq]
-    exact ⟨k, rfl⟩
+    have hmem' : candidateZMAction k ∈ candidateZMAction.range := ⟨k, rfl⟩
+    rw [candidateZMAction_range_eq] at hmem'
+    exact hmem'
   rcases Subgroup.mem_zpowers_iff.mp hmem with ⟨n, hn⟩
   have hnot : candidateZMScalarAut ^ n ≠ 1 := by
     intro h1
