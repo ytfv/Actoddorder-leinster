@@ -70,7 +70,7 @@ theorem candidateZMScalarAut_ne_one :
       candidateZMScalarUnit]
   rw [hval] at h'
   have hcast : (653 : ZMod 1729) = 1 := by simpa using h'
-  exact (by decide : (653 : ZMod 1729) ≠ 1) hcast
+  norm_num at hcast
 
 /-- The scalar automorphism has exact order three. -/
 theorem candidateZMScalarAut_order :
@@ -230,7 +230,7 @@ theorem candidateZMScalarAut_moves_one :
   have hcast : (653 : ZMod 1729) = 1 := by
     simpa [candidateZMScalarAut, candidateZMScalarAddEquiv,
       candidateZMScalarUnit] using h'
-  exact (by decide : (653 : ZMod 1729) ≠ 1) hcast
+  norm_num at hcast
 
 /-- The semidirect-product core is genuinely nonabelian. -/
 theorem candidateCore_nonabelian :
@@ -248,7 +248,7 @@ theorem candidateCore_nonabelian :
           SemidirectProduct.inr (φ := candidateZMAction) candidateKGenerator *
             SemidirectProduct.inl (φ := candidateZMAction) (Multiplicative.ofAdd (1 : ZMod 1729)) *
             SemidirectProduct.inr (φ := candidateZMAction) candidateKGenerator⁻¹ :=
-        SemidirectProduct.inl_aut candidateKGenerator
+        SemidirectProduct.inl_aut (φ := candidateZMAction) candidateKGenerator
           (Multiplicative.ofAdd (1 : ZMod 1729))
       _ = SemidirectProduct.inl (φ := candidateZMAction) (Multiplicative.ofAdd (1 : ZMod 1729)) := by
         calc
