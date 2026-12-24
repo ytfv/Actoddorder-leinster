@@ -38,3 +38,5 @@ import Leinster.PellPrimeSquareExclusion
 import Leinster.TowerSearch
 
 import Leinster.FiniteCorrectionSearch
+
+import Leinster.PellTailObstruction
