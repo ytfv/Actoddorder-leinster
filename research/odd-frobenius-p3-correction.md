@@ -1,0 +1,135 @@
+# Odd Frobenius correction for the cyclic p^4 module core
+
+This note records a more promising route than the cyclic correction alone.
+It combines the mixed-conductor p^4 core with an odd Frobenius correction
+whose complement shares the p-primary center, while first repairing the
+necessary p-adic divisibility obstruction.
+
+## 1. The p^4 core
+
+Let p be an odd prime, q a prime with q ≡ 1 (mod p^3), and K=C_(p^4).
+Let P be the direct sum of p+1 pairwise nonisomorphic one-dimensional
+F_q[K]-modules, with c1 characters of conductor p, c2 of conductor p^2,
+and c3 of conductor p^3, where
+
+    c1+c2+c3=p+1,   1 ≤ c1 ≤ p-1,   c2+c3 ≥ 2.
+
+Put B0=P⋊K. Write
+
+    U0=(1+q)^(p+1),
+    U2=(1+q)^(p+1-c3) q^c3,
+    U3=(1+q)^c1 q^(c2+c3),
+    U4=q^(p+1).
+
+The normal-subgroup classification by the image D≤K gives
+
+    D(B0)=(1+p)U0+p^2 U2+p^3 U3+p^4 U4,
+    |B0|=p^4 U4.
+
+In particular D(B0) is odd: the first three terms are even, while the
+last is odd. Also D(B0)/|B0| tends to 1 as p grows (with the profile
+counts bounded as specified).
+
+## 2. Repairing the p-adic obstruction
+
+For this semisimple core,
+
+    D(B0) ≡ U0 ≡ 2^(p+1) (mod p),
+
+so p does not divide D(B0). If one tries to attach a Frobenius group
+C_u⋊C_(p^r), with p^r | u-1, the term (u+1)D(B0) is nonzero modulo p,
+whereas every other term and the required Leinster value are divisible
+by p. That correction cannot work with B0 alone.
+
+Choose a further prime r with r ≡ -1 (mod p), r distinct from p,q,5,
+and set
+
+    B = B0 × C_r × C_5.
+
+The direct factors have coprime orders. Thus
+
+    D(B)=6(r+1)D(B0),   |B|=5r|B0|.
+
+Now p divides D(B), while the p-primary centers of normal quotients are
+unchanged by the C_r and C_5 factors. Moreover
+
+    D(B)/|B| = (6/5)(1+1/r) D(B0)/|B0| → 6/5.
+
+This is the desired limiting ratio for a complement of order p^3.
+
+## 3. Center-weighted normal-subgroup sums
+
+For s=1,2,3 define
+
+    T_s = Σ_{N ◁ B, N≠B} |N| |Z(B/N)[p^s]|.
+
+The center of every quotient B0/N is a cyclic p-group: it is the common
+kernel in K/D of the characters on the modules that remain in P/W.
+If the largest conductor among those remaining modules is p^j and
+|D|=p^k, the center has order p^(4-j-k). If no module remains, it is
+K/D. Consequently the p^s-torsion size is p^min(s,4-j-k).
+
+A direct partition of the allowed submodules by their largest remaining
+conductor gives the following exact expressions (the C_r and C_5 factors
+multiply each T_s by 6(r+1)):
+
+    S = D(B0)-|B0| = (1+p)U0+p^2 U2+p^3 U3,
+
+    T1 = 2p U0 +(2p^2-p)U2 +(2p^3-p^2)U3 +(p^4-p^3)U4,
+
+    T2 = 2p U0 +(3p^2-2p)U2 +(3p^3-2p^2)U3 +(2p^4-2p^3)U4,
+
+    T3 = 2p U0 +(3p^2-2p)U2 +(4p^3-3p^2)U3 +(3p^4-3p^3)U4.
+
+The map from the two profile parameters (U2,U3) to (S,L), where
+
+    L=S+p T1+p^2 T2+p^3 T3,
+
+has coefficient matrix
+
+    [ p^2              p^3 ]
+    [ p^4(3p+1)        4p^6 ].
+
+Its determinant is p^7(p-1), which is nonzero. This is the first genuinely
+two-dimensional invariant map in this construction.
+
+## 4. Odd Frobenius correction
+
+Choose a prime u with p^3 | u-1 and let F=C_u⋊C_(p^3), with faithful
+fixed-point-free action. Its normal subgroups are
+
+    1, C_u, C_u⋊C_p, C_u⋊C_(p^2), F.
+
+For any finite B whose normal quotients have p-primary centers, Goursat's
+lemma gives
+
+    D(B×F) = (u+1)(|B|+S)
+             + u Σ_(s=1)^3 p^s (|B|+T_s).
+
+Thus the Leinster equation is
+
+    (u+1)S + u(p T1+p^2 T2+p^3 T3)
+      = (u(p^3-p^2-p-1)-1)|B|.
+
+Equivalently,
+
+    S + u L = (u(p^3-p^2-p-1)-1)|B|.
+
+The two independent profile parameters now enter through S and L. Since
+gcd(u+1,up)=1 when u ≡ 1 (mod p^3), there is no coefficient-gcd
+obstruction to solving the resulting lattice equation.
+
+## 5. Remaining gaps
+
+1. Prove the center formula and the T_s expressions from the group
+   construction, preferably in Lean.
+2. Prove that the attainable profile pairs (S,L), using several blocks
+   and suitable q_i in the required arithmetic progressions, contain a
+   sufficiently large lattice box.
+3. Choose u prime in the required residue class and inside the range
+   supplied by that lattice box.
+4. Formalise the prime-distribution input and prove the resulting family
+   has strictly increasing group orders.
+
+The determinant calculation is elementary and is being added to the Lean
+project. No infinitude theorem is claimed yet.
