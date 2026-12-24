@@ -1,0 +1,108 @@
+# Cube-core route: a sharper odd-order infinitude target
+
+This note records an alternative to the earlier (C_7\rtimes C_3) module
+candidate. It improves the arithmetic shape of the correction equation but
+does **not** solve that equation.
+
+## 1. A core with divisor sum a cube
+
+Let
+\[
+H=C_{31}\rtimes C_3=\langle a,b\mid a^{31}=b^3=1,\;bab^{-1}=a^5\rangle.
+\]
+The congruence (5^3\equiv1\pmod{31}) and (5\not\equiv1\pmod{31})
+make the action have exact order three. The normal subgroups of (H) are
+(1,\langle a\rangle,H), of orders (1,31,93). Therefore
+\[
+D(H)=1+31+93=125=5^3.
+\]
+
+## 2. A faithful irreducible module of dimension three
+
+For a prime (q\equiv1\pmod{31}), choose (z\in\mathbb F_q^\times)
+of order 31. On (V=\mathbb F_q^3), set
+\[
+A=\operatorname{diag}(z,z^5,z^{25}),
+\]
+and let (B) be the coordinate cycle
+(e_0\mapsto e_2\mapsto e_1\mapsto e_0).
+Then
+\[
+A^{31}=B^3=1,\qquad BA=A^5B.
+\]
+The eigenvalues of (A) are distinct, and (B) permutes their
+eigenspaces transitively. Thus the representation is absolutely
+irreducible. It is faithful: (A) and (B) have exact orders 31 and 3,
+and the resulting subgroup has order 93.
+
+Let (E_q=V\rtimes H). For (N\triangleleft E_q), irreducibility gives
+(N\cap V=0) or (V). In the first case, commutators with (V) force
+the image of (N) in (H) to act trivially; faithfulness then gives
+(N=1). In the second case, (N/V\triangleleft H). Hence the normal
+subgroups of (E_q) are exactly
+\[
+1,\quad V,\quad V\rtimes C_{31},\quad E_q.
+\]
+Consequently
+\[
+|E_q|=93q^3,\qquad D(E_q)=1+125q^3.
+\]
+
+## 3. Exact correction equation
+
+If (n) is coprime to (93q), normal subgroups split in
+(E_q\times C_n), and
+\[
+D(E_q\times C_n)=D(E_q)\sigma(n).
+\]
+Thus this product is Leinster exactly when
+\[
+\boxed{\frac{\sigma(n)}n=\frac{186q^3}{125q^3+1}},
+\qquad n\text{ odd},\quad \gcd(n,93q)=1.
+\]
+
+There are infinitely many prime parameters in the progression
+\[
+q\equiv125\pmod{744}
+\]
+by Dirichlet's theorem, since (\gcd(125,744)=1). This progression
+ensures
+\[
+q\equiv1\pmod{31},\quad q\equiv2\pmod3,\quad q\equiv5\pmod8.
+\]
+Writing (D_q=125q^3+1=(5q+1)(25q^2-5q+1)), these congruences give
+(v_2(D_q)=1), (3\nmid D_q), (31\nmid D_q), and (q\nmid D_q).
+Therefore
+\[
+\gcd(186q^3,D_q)=2,
+\]
+and the target in lowest terms is
+\[
+\frac{93q^3}{d_q},\qquad d_q=\frac{125q^3+1}{2}.
+\]
+In particular (d_q) is odd and coprime to (93q). Any correction
+(n) must satisfy (d_q\mid n).
+
+There is also a parity restriction. Since (n) is odd and the reduced
+numerator (93q^3) is odd, the equation forces (\sigma(n)) to be odd.
+For odd (n=\prod p^{e_p}), multiplicativity of (\sigma) shows that
+(\sigma(n)) is odd exactly when every (e_p) is even. Thus **every
+possible correction (n) is an odd square**, and
+\[
+\operatorname{rad}(d_q)^2\mid n.
+\]
+
+## 4. What remains open
+
+The Dirichlet progression supplies infinitely many eligible (q), but it
+does not supply even one (n) solving the exact abundancy equation for
+those (q). The remaining task is to find infinitely many pairs ((q,n))
+with
+\[
+q\equiv125\pmod{744},\qquad
+\frac{\sigma(n)}n=\frac{186q^3}{125q^3+1},\qquad
+n\text{ an odd square},\qquad \gcd(n,93q)=1.
+\]
+A finite search or a proof of the module and normal-subgroup calculations
+alone would not establish infinitude. No infinitude theorem is claimed
+here.
