@@ -6,30 +6,18 @@ import Leinster.CoprimeNormalSum
 # The cyclic-square correction target
 
 This file isolates a clean arithmetic reduction for a possible
-infinitude construction.  If an odd-order group B has
-
-  |B| = r^2 + r + 1,       D(B) = 2 r^2,
-
+infinitude construction. If an odd-order group B has
+  |B| = r^2 + r + 1, D(B) = 2 r^2,
 and its product with C_(r^2) has split normal subgroups, then the product
-is Leinster: the cyclic factor contributes 1+r+r^2.
-
-The file proves the exact arithmetic identity only.  It does NOT
-construct B, prove its normal-subgroup sum, or prove normal-subgroup
-splitting for the product.
+is Leinster. The file proves the exact arithmetic identity only.
 -/
 
 namespace Leinster
 
-/-- The order required of the proposed nonabelian core. -/
 def cyclicSquareCoreOrder (r : ℕ) : ℕ := r ^ 2 + r + 1
-
-/-- The proposed normal-subgroup sum of the core. -/
 def cyclicSquareCoreNormalSum (r : ℕ) : ℕ := 2 * r ^ 2
-
-/-- The divisor-order sum of the cyclic group of prime-square order. -/
 def cyclicSquareCorrectionSum (r : ℕ) : ℕ := 1 + r + r ^ 2
 
-/-- The cyclic-square construction has exactly the Leinster product identity. -/
 theorem cyclicSquare_product_leinster_identity (r : ℕ) :
     cyclicSquareCoreNormalSum r * cyclicSquareCorrectionSum r =
       2 * (cyclicSquareCoreOrder r * r ^ 2) := by
@@ -37,9 +25,6 @@ theorem cyclicSquare_product_leinster_identity (r : ℕ) :
     cyclicSquareCoreOrder]
   ring
 
-/-- Any core data with the proposed order and normal-subgroup sum
-satisfies the numerical product equation after the cyclic-square
-correction factor is included. -/
 theorem cyclicSquare_product_data_identity
     (r coreOrder coreNormalSum correctionNormalSum : ℕ)
     (hOrder : coreOrder = cyclicSquareCoreOrder r)
@@ -49,23 +34,18 @@ theorem cyclicSquare_product_data_identity
   rw [hCore, hCorrection, hOrder]
   exact cyclicSquare_product_leinster_identity r
 
-/-- The corresponding abundancy target for the core is
-2 r^2 / (r^2+r+1). -/
 theorem cyclicSquare_core_abundancy_target (r : ℕ) :
     (cyclicSquareCoreNormalSum r : ℚ) /
       cyclicSquareCoreOrder r =
         2 * (r : ℚ) ^ 2 / ((r : ℚ) ^ 2 + r + 1) := by
   simp [cyclicSquareCoreNormalSum, cyclicSquareCoreOrder]
 
-/-- The correction ratio is the reciprocal factor needed to turn
-the proposed core abundancy into 2. -/
 theorem cyclicSquare_correction_ratio (r : ℕ) :
     (cyclicSquareCorrectionSum r : ℚ) / (r : ℚ) ^ 2 =
       ((r : ℚ) ^ 2 + r + 1) / (r : ℚ) ^ 2 := by
   simp [cyclicSquareCorrectionSum]
   ring
 
-/-- A strict increase in r strictly increases the target core order. -/
 theorem cyclicSquareCoreOrder_strictMono :
     StrictMono cyclicSquareCoreOrder := by
   apply strictMono_nat_of_lt_succ
@@ -73,13 +53,6 @@ theorem cyclicSquareCoreOrder_strictMono :
   simp [cyclicSquareCoreOrder, pow_succ]
   nlinarith
 
-
-/--
-A core with exactly three normal subgroups (1, K, B) cannot meet the
-cyclic-square target once r ≥ 5.  The required middle order would be
-m = r^2-r-2, but m would have to divide |B| = r^2+r+1, whose
-difference from m is the smaller positive number 2r+3.
--/
 theorem cyclicSquare_three_normal_subgroup_obstruction
     (r m : ℕ) (hr : 5 ≤ r)
     (hsum : 1 + m + cyclicSquareCoreOrder r = 2 * r ^ 2)
@@ -119,24 +92,19 @@ theorem cyclicSquare_three_normal_subgroup_obstruction
   rw [hk] at hNlt
   omega
 
-
-/--
-The cyclic-square correction is automatically coprime to the proposed
-core order: any common divisor of r^2 and r^2+r+1 divides 1.
--/
+/-- The cyclic-square correction is automatically coprime to the proposed core order. -/
 theorem cyclicSquare_core_correction_coprime (r : ℕ) :
     Nat.Coprime (cyclicSquareCoreOrder r) (r ^ 2) := by
   unfold cyclicSquareCoreOrder
   have h : Nat.Coprime r (r + 1) := by
     rw [Nat.coprime_self_add_right]
     exact (Nat.coprime_one_left r).symm
-  have hpow : Nat.Coprime (r ^ 2) (r + 1) := Nat.Coprime.pow_left h 2
+  have hpow : Nat.Coprime (r ^ 2) (r + 1) :=
+    Nat.Coprime.pow_left 2 h
   have hsum : Nat.Coprime (r ^ 2 + (r + 1)) (r ^ 2) :=
     (Nat.coprime_self_add_left).2 hpow.symm
   simpa [Nat.add_assoc] using hsum
 
-/-- A group of the proposed core order and the cyclic-square correction
-have coprime cardinalities, so the coordinate-splitting theorem applies. -/
 theorem cyclicSquare_group_orders_coprime
     (r : ℕ) (G H : Type*) [Group G] [Group H] [Fintype G] [Fintype H]
     (hG : Fintype.card G = cyclicSquareCoreOrder r)
@@ -145,14 +113,6 @@ theorem cyclicSquare_group_orders_coprime
   rw [hG, hH]
   exact cyclicSquare_core_correction_coprime r
 
-
-/--
-Conditional group-level version of the cyclic-square construction.
-If a core has the target order and normal-subgroup sum, and a second
-factor has the cyclic-square order-sum, then their coprime direct product
-is Leinster.  The remaining construction problem is entirely in the
-existence of such cores.
--/
 theorem cyclicSquare_product_is_leinster
     (r : ℕ) (G H : Type*) [Group G] [Group H] [Fintype G] [Fintype H]
     (hG : Fintype.card G = cyclicSquareCoreOrder r)
@@ -163,9 +123,9 @@ theorem cyclicSquare_product_is_leinster
   unfold IsLeinster
   rw [normalSubgroupOrderSum_coprime_product
     (cyclicSquare_group_orders_coprime r G H hG hH)]
-  rw [hDG, hDH, hG, hH]
+  rw [Fintype.card_prod, hDG, hDH, hG, hH]
   simp [cyclicSquareCoreNormalSum, cyclicSquareCorrectionSum,
-    cyclicSquareCoreOrder, Fintype.card_prod]
+    cyclicSquareCoreOrder]
   ring
 
 end Leinster
