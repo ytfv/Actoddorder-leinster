@@ -75,8 +75,10 @@ theorem firstProjection_commutator_mem_kernel
   change (g * p * g⁻¹ * p⁻¹, 1) ∈ N
   simpa using hmul
 
-end Leinster
 
+namespace Leinster
+
+variable {G A : Type*} [Group G] [Group A]
 
 /--
 The image of a first-projection element is fixed by conjugation in the
@@ -94,3 +96,4 @@ theorem firstProjection_conj_eq_quotient
   change (g * p * g⁻¹) / p ∈ K
   simpa [div_eq_mul_inv] using hcomm
 
+end Leinster
