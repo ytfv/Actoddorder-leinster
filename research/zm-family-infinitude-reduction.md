@@ -99,7 +99,7 @@ Within these expanded explicit bounds, the only hits were:
 - m=1729, n=833, with (A_m,B_m)=(1026,833);
 - m=87451, n=69725, with (A_m,B_m)=(17298,13945).
 
-This is a finite search result only. It does not prove that there are no
+The exact search is reproducible with `python3 research/search_zm_family.py` (standard library only). This is a finite search result only. It does not prove that there are no
 other solutions outside the bounds, and it gives no evidence by itself
 that the two displayed solutions extend to an infinite family. It does,
 however, confirm that the two currently formalised arithmetic candidates
