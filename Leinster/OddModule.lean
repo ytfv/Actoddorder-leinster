@@ -122,3 +122,78 @@ theorem eigenvalues_distinct :
   decide
 
 end CubeCoreModule
+
+
+namespace Leinster
+
+/-!
+## Exact correction ratio for the odd-characteristic module family
+
+Conditional on the representation and normal-subgroup classification
+recorded in the research dossier, the proposed core has ratio
+(29 q^3 + 1)/(21 q^3).  The following arithmetic lemmas isolate the
+correction ratio and show that a fixed correction cannot serve two
+different field-size parameters.
+-/
+
+/-- Predicted normal-subgroup-order ratio of the F_q^3 extension. -/
+def oddModuleExtensionRatio (q : ℕ) : ℚ :=
+  (29 * (q : ℚ) ^ 3 + 1) / (21 * (q : ℚ) ^ 3)
+
+/-- The exact correction ratio required by the Leinster equation. -/
+def oddModuleCorrectionRatio (q : ℕ) : ℚ :=
+  2 / oddModuleExtensionRatio q
+
+/-- The correction equation in denominator-cleared form. -/
+theorem oddModuleCorrectionRatio_eq (q : ℕ) (hq : 0 < q) :
+    oddModuleCorrectionRatio q =
+      42 * (q : ℚ) ^ 3 / (29 * (q : ℚ) ^ 3 + 1) := by
+  have hqQ : (q : ℚ) ≠ 0 := by
+    exact_mod_cast (Nat.ne_of_gt hq)
+  have hden : 29 * (q : ℚ) ^ 3 + 1 ≠ 0 := by positivity
+  unfold oddModuleCorrectionRatio oddModuleExtensionRatio
+  field_simp
+  <;> ring
+
+/-- The q=29 correction target is an explicit reduced rational. -/
+theorem oddModuleCorrectionRatio_29 :
+    oddModuleCorrectionRatio 29 = (512169 : ℚ) / 353641 := by
+  norm_num [oddModuleCorrectionRatio, oddModuleExtensionRatio]
+
+/-- The correction target strictly increases with the field-size parameter. -/
+theorem oddModuleCorrectionRatio_strictMono :
+    StrictMono (fun q : ℕ => oddModuleCorrectionRatio q) := by
+  intro q r hqr
+  change oddModuleCorrectionRatio q < oddModuleCorrectionRatio r
+  by_cases hq : q = 0
+  · subst q
+    have hr : 0 < r := by omega
+    rw [oddModuleCorrectionRatio_eq r hr]
+    norm_num [oddModuleCorrectionRatio, oddModuleExtensionRatio]
+    positivity
+  · have hqpos : 0 < q := Nat.pos_of_ne_zero hq
+    have hrpos : 0 < r := by omega
+    rw [oddModuleCorrectionRatio_eq q hqpos,
+      oddModuleCorrectionRatio_eq r hrpos]
+    have hxy : (q : ℚ) < (r : ℚ) := by exact_mod_cast hqr
+    have hcube : (q : ℚ) ^ 3 < (r : ℚ) ^ 3 := by
+      have hfactor : 0 <
+          (r : ℚ) ^ 2 + (r : ℚ) * (q : ℚ) + (q : ℚ) ^ 2 := by
+        positivity
+      have hdiff : (0 : ℚ) < (r : ℚ) - (q : ℚ) := sub_pos.mpr hxy
+      nlinarith [mul_pos hdiff hfactor]
+    have hqden : (0 : ℚ) < 29 * (q : ℚ) ^ 3 + 1 := by positivity
+    have hrden : (0 : ℚ) < 29 * (r : ℚ) ^ 3 + 1 := by positivity
+    apply (div_lt_div_iff₀ hqden hrden).2
+    nlinarith [hcube]
+
+/-- A fixed correction ratio can match at most one field-size parameter. -/
+theorem oddModuleCorrectionRatio_eq_iff (q r : ℕ) :
+    oddModuleCorrectionRatio q = oddModuleCorrectionRatio r ↔ q = r := by
+  constructor
+  · intro h
+    exact oddModuleCorrectionRatio_strictMono.injective h
+  · rintro rfl
+    rfl
+
+end Leinster
