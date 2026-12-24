@@ -1,0 +1,82 @@
+import Mathlib
+import Leinster.Basic
+import Leinster.CandidateZMStructure
+
+/-!
+# Normal-subgroup order sum of a finite cyclic group
+
+In a finite cyclic group there is exactly one subgroup of each divisor
+order.  This identifies its normal-subgroup order sum with the ordinary
+sum of divisors.
+-/
+
+namespace Leinster
+
+/-- Subgroups of a finite cyclic group are parametrised by divisors of its order. -/
+noncomputable def cyclicSubgroupEquivDivisors
+    (G : Type*) [Group G] [Fintype G] [IsCyclic G] :
+    Subgroup G ≃ {d : ℕ // d ∈ Nat.divisors (Nat.card G)} := by
+  classical
+  let g : G := Classical.choose (IsCyclic.exists_generator (α := G))
+  have hg : ∀ x : G, x ∈ Subgroup.zpowers g :=
+    Classical.choose_spec (IsCyclic.exists_generator (α := G))
+  have horder : orderOf g = Nat.card G :=
+    orderOf_eq_card_of_forall_mem_zpowers hg
+  let subgroupOfDivisor
+      (d : {d : ℕ // d ∈ Nat.divisors (Nat.card G)}) : Subgroup G :=
+    Subgroup.zpowers (g ^ (orderOf g / d.1))
+  have hcard (d : {d : ℕ // d ∈ Nat.divisors (Nat.card G)}) :
+      Nat.card (subgroupOfDivisor d) = d.1 := by
+    dsimp [subgroupOfDivisor]
+    rw [Nat.card_zpowers]
+    have hdvd : d.1 ∣ orderOf g := by
+      rw [horder]
+      exact (Nat.mem_divisors.mp d.2).1
+    exact orderOf_pow_orderOf_div (by omega) hdvd
+  refine
+    { toFun := fun H =>
+        ⟨Nat.card H,
+          Nat.mem_divisors.mpr ⟨H.card_subgroup_dvd_card, Nat.card_pos.ne'⟩⟩
+      invFun := subgroupOfDivisor
+      left_inv := ?_
+      right_inv := ?_ }
+  · intro H
+    apply (IsCyclic.subgroup_eq_iff_card_eq).2
+    exact hcard ⟨Nat.card H,
+      Nat.mem_divisors.mpr ⟨H.card_subgroup_dvd_card, Nat.card_pos.ne'⟩⟩
+  · intro d
+    apply Subtype.ext
+    exact hcard d
+
+/-- The sum of the orders of all subgroups of a cyclic group is its divisor sum. -/
+theorem normalSubgroupOrderSum_cyclic
+    (G : Type*) [Group G] [Fintype G] [IsCyclic G] :
+    normalSubgroupOrderSum G = (Nat.divisors (Nat.card G)).sum id := by
+  classical
+  letI : CommGroup G :=
+    commGroupOfCyclicCenterQuotient (MonoidHom.id G) (by simp)
+  letI : Fintype (Subgroup G) := Fintype.ofFinite _
+  letI : Fintype {d : ℕ // d ∈ Nat.divisors (Nat.card G)} :=
+    Fintype.ofFinset (Nat.divisors (Nat.card G)) (by intro d; rfl)
+  have hnormal : ∀ H : Subgroup G, H.Normal := by
+    intro H
+    rw [Subgroup.normalizer_eq_top_iff]
+    exact CommGroup.normalizer_eq_top (H : Set G)
+  calc
+    normalSubgroupOrderSum G =
+        ∑ H : Subgroup G, Nat.card H := by
+          simp [normalSubgroupOrderSum, normalSubgroupOrderTerm, hnormal]
+    _ = ∑ d : {d : ℕ // d ∈ Nat.divisors (Nat.card G)}, d.1 := by
+          rw [Fintype.sum_equiv (cyclicSubgroupEquivDivisors G)]
+          rfl
+    _ = (Nat.divisors (Nat.card G)).sum id := by
+          conv_lhs => rw [← Finset.sum_attach, Finset.attach_eq_univ]
+          rfl
+
+/-- The cyclic index-three subgroup in the concrete core contributes 29,120. -/
+theorem candidateH_normalSubgroupOrderSum :
+    normalSubgroupOrderSum CandidateH = 29120 := by
+  rw [normalSubgroupOrderSum_cyclic, candidateH_card]
+  norm_num [Nat.divisors]
+
+end Leinster
