@@ -163,9 +163,9 @@ theorem cyclicSquare_product_is_leinster
   have hcop := cyclicSquare_group_orders_coprime r G H hG hH
   unfold IsLeinster
   rw [normalSubgroupOrderSum_mul_of_coprime_card hcop]
-  rw [hDG, hDH, hG, hH]
+  rw [hDG, hDH, Fintype.card_prod, hG, hH]
   simp [cyclicSquareCoreNormalSum, cyclicSquareCorrectionSum,
-    cyclicSquareCoreOrder, Fintype.card_prod]
+    cyclicSquareCoreOrder]
   ring
 
 end Leinster
