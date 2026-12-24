@@ -4,6 +4,16 @@ This note records a complete group-theoretic argument for the candidate. The
 Lean file Leinster/Candidate.lean currently checks the numerical identities;
 the structural lemmas below are the next formalisation target.
 
+## Intellectual provenance and attribution
+
+The broader strategy behind this research is deeply indebted to the work of **Alex Gu**, especially his paper *There Are Infinitely Many Leinster Groups*. That work is a major conceptual source for this project and deserves explicit, prominent credit. Its success in turning the Leinster condition into a tractable construction-and-arithmetic problem is the inspiration for pursuing a systematic family-based approach here. The project adopts the general lesson that one should design groups whose normal-subgroup data can be controlled, compress that data into exact numerical invariants, and then solve the resulting arithmetic constraints rather than search blindly among groups.
+
+Where the wider project uses or adapts Gu's specific methods—particularly the invariant-based reduction, the constructional viewpoint, and the conversion of prescribed subgroup data into an exact Diophantine/lattice problem—those ingredients are due to Gu and must be credited to him, not presented as original discoveries of this project. Any future lemma or theorem that directly imports one of those ingredients should say so locally at the point of use. The intellectual debt is substantial: Gu's work provides the principal blueprint and inspiration for this line of attack.
+
+The present odd-order candidate and the particular arguments below should nevertheless be distinguished carefully. The semidirect product with (C_{27}), its scalar actions on (C_7,C_{13},C_{19}), the (C_{833}) correction factor, the candidate-specific normal-subgroup classification, and the center-of-normal-quotients/Goursat argument are the odd-order route developed in this project. They are not being claimed as results of Gu's paper. This distinction is intended to give full credit without attributing to Gu claims that his paper does not establish.
+
+This repository and proof remain **anonymous with respect to the project author**. No social-media or GitHub account tag is intended; the attribution here is scholarly prose in the mathematical record.
+
 ## Construction
 
 Let
