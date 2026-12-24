@@ -73,7 +73,6 @@ theorem firstProjection_commutator_mem_kernel
   change (g * p * g⁻¹ * p⁻¹, 1) ∈ N
   simpa using hmul
 
-end Leinster
 
 /-- The image of the first projection is central in the quotient by the
 first-axis kernel.  This is the group-theoretic centrality input for the
@@ -93,3 +92,5 @@ theorem firstProjection_map_le_center_quotient
   apply QuotientGroup.eq_iff_div_mem.mpr
   simpa [div_eq_mul_inv, mul_assoc] using
     firstProjection_commutator_mem_kernel N hN hp g
+
+end Leinster
