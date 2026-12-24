@@ -12,6 +12,9 @@ subgroup classification of the core.
 
 namespace Leinster
 
+set_option maxRecDepth 1000000
+set_option maxHeartbeats 2000000
+
 noncomputable section
 
 /-- The order-nine kernel of the action C27 → Aut(C1729). -/
