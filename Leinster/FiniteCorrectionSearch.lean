@@ -38,6 +38,8 @@ theorem correctionCandidates_three_mem :
 end Leinster
 
 
+namespace Leinster
+
 /-- If a reduced rational abundancy target a/b is attained by sigma(n)/n,
 then its reduced denominator divides n. This is the key finite-search
 reduction: only multiples of the reduced denominator need be enumerated. -/
@@ -75,3 +77,6 @@ theorem correctionMatches_reduced_denominator_dvd (t n : ℕ)
     (fixedCoreCorrectionNumerator t)
     (fixedCoreCorrectionDenominator t)
     (correctionSigma n) n h.2.2.2
+
+
+end Leinster
