@@ -8,6 +8,7 @@ import Leinster.ZMArithmetic
 import Leinster.PrimeKernelTower
 import Leinster.GoursatKernel
 import Leinster.OddModule
+import Leinster.OddHeisenberg13
 import Leinster.Infinitude
 import Leinster.CyclicP4Blocks
 import Leinster.OddFrobeniusCorrection
