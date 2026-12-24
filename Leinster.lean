@@ -26,3 +26,5 @@ import Leinster.CyclicSquareCorrectionPrime
 import Leinster.CandidateCoreNormalSubgroups
 
 import Leinster.CandidateCoreNormalSum
+
+-- Stable CI snapshot: compile the complete candidate formalisation.
