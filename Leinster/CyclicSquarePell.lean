@@ -33,8 +33,12 @@ theorem cyclicSquarePellPair_pos (n : ℕ) :
   induction n with
   | zero => norm_num [cyclicSquarePellR, cyclicSquarePellS, cyclicSquarePellPair]
   | succ n ih =>
+      have ihr : 0 < (cyclicSquarePellPair n).1 := by
+        simpa [cyclicSquarePellR] using ih.1
+      have ihs : 0 < (cyclicSquarePellPair n).2 := by
+        simpa [cyclicSquarePellS] using ih.2
       simp only [cyclicSquarePellR, cyclicSquarePellS, cyclicSquarePellPair]
-      constructor <;> nlinarith [ih.1, ih.2]
+      constructor <;> nlinarith [ihr, ihs]
 
 /-- The Pell invariant is preserved by the recurrence. -/
 theorem cyclicSquarePell_identity (n : ℕ) :
@@ -43,8 +47,12 @@ theorem cyclicSquarePell_identity (n : ℕ) :
   induction n with
   | zero => norm_num [cyclicSquarePellR, cyclicSquarePellS, cyclicSquarePellPair]
   | succ n ih =>
+      have ih' :
+          (cyclicSquarePellPair n).1 ^ 2 + (cyclicSquarePellPair n).1 + 1 =
+            3 * (cyclicSquarePellPair n).2 ^ 2 := by
+        simpa [cyclicSquarePellR, cyclicSquarePellS] using ih
       simp only [cyclicSquarePellR, cyclicSquarePellS, cyclicSquarePellPair]
-      nlinarith [ih]
+      nlinarith [ih']
 
 /-- The first coordinate is always odd. -/
 theorem cyclicSquarePellR_odd (n : ℕ) :
@@ -53,9 +61,11 @@ theorem cyclicSquarePellR_odd (n : ℕ) :
   | zero => norm_num [cyclicSquarePellR, cyclicSquarePellPair, Odd]
   | succ n ih =>
       rcases ih with ⟨k, hk⟩
+      have hk' : (cyclicSquarePellPair n).1 = 2 * k + 1 := by
+        simpa [cyclicSquarePellR] using hk
       refine ⟨97 * k + 84 * cyclicSquarePellS n + 72, ?_⟩
       simp only [cyclicSquarePellR, cyclicSquarePellS, cyclicSquarePellPair]
-      rw [hk]
+      rw [hk']
       ring
 
 /-- Both coordinates are congruent to one modulo three. -/
@@ -65,6 +75,10 @@ theorem cyclicSquarePellPair_mod_three (n : ℕ) :
   | zero =>
       norm_num [cyclicSquarePellR, cyclicSquarePellS, cyclicSquarePellPair]
   | succ n ih =>
+      have ihr : (cyclicSquarePellPair n).1 % 3 = 1 := by
+        simpa [cyclicSquarePellR] using ih.1
+      have ihs : (cyclicSquarePellPair n).2 % 3 = 1 := by
+        simpa [cyclicSquarePellS] using ih.2
       simp only [cyclicSquarePellR, cyclicSquarePellS, cyclicSquarePellPair]
       constructor <;> omega
 
@@ -77,8 +91,12 @@ theorem cyclicSquarePellR_mod_three (n : ℕ) :
 theorem cyclicSquarePellR_succ_lt (n : ℕ) :
     cyclicSquarePellR n < cyclicSquarePellR (n + 1) := by
   have hp := cyclicSquarePellPair_pos n
+  have hr : 0 < (cyclicSquarePellPair n).1 := by
+    simpa [cyclicSquarePellR] using hp.1
+  have hs : 0 < (cyclicSquarePellPair n).2 := by
+    simpa [cyclicSquarePellS] using hp.2
   simp only [cyclicSquarePellR, cyclicSquarePellPair]
-  nlinarith [hp.1, hp.2]
+  nlinarith [hr, hs]
 
 /-- The candidate parameters form a strictly increasing sequence. -/
 theorem cyclicSquarePellR_strictMono :
