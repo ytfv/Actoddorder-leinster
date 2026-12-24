@@ -89,8 +89,14 @@ theorem fixedCoreCorrectionTarget (t : ℕ) :
   unfold fixedCoreTowerRatio fixedCoreCorrectionNumerator
     fixedCoreCorrectionDenominator
   have hp : (0 : ℚ) < (3 : ℚ) ^ t := by positivity
+  have hpow : (1 : ℚ) ≤ (3 : ℚ) ^ t := by
+    induction t with
+    | zero => norm_num
+    | succ t ih =>
+        rw [pow_succ]
+        nlinarith [ih]
   have hd : (0 : ℚ) < (2849 : ℚ) * (3 : ℚ) ^ t - 1120 := by
-    nlinarith [one_le_pow₀ (show (1 : ℚ) ≤ 3 by norm_num)]
+    nlinarith [hpow]
   field_simp
   <;> ring
 
