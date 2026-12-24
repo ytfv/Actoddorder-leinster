@@ -14,5 +14,4 @@ import Leinster.OddFrobeniusCorrection
 import Leinster.CubeCoreArithmetic
 import Leinster.CoprimeProduct
 import Leinster.CorrectionNoGo
-import Leinster.OddZMCorrection
 import Leinster.OddModuleCommonC3NoGo
