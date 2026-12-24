@@ -1,4 +1,5 @@
 import Mathlib
+import Leinster.CyclicSquareTarget
 
 /-!
 # Pell family for the cyclic-square target
@@ -133,5 +134,42 @@ theorem cyclicSquarePell_candidates :
   exact ⟨cyclicSquarePellR_odd n,
     cyclicSquarePellR_mod_three n,
     cyclicSquarePell_identity n⟩
+
+end Leinster
+
+
+/--
+The Pell identity makes the proposed core order exactly three times a
+square.  This is the arithmetic bridge from the recurrence to the
+cyclic-square normal-sum target.
+-/
+theorem cyclicSquarePell_core_order_eq (n : ℕ) :
+    cyclicSquareCoreOrder (cyclicSquarePellR n) =
+      3 * (cyclicSquarePellS n) ^ 2 := by
+  simpa [cyclicSquareCoreOrder] using cyclicSquarePell_identity n
+
+/-- The proposed core orders along the Pell sequence are strictly increasing. -/
+theorem cyclicSquarePell_core_orders_strictMono :
+    StrictMono (fun n =>
+      cyclicSquareCoreOrder (cyclicSquarePellR n)) :=
+  cyclicSquareCoreOrder_strictMono.comp cyclicSquarePellR_strictMono
+
+/-- The proposed core orders along the Pell sequence are unbounded. -/
+theorem cyclicSquarePell_core_orders_unbounded (M : ℕ) :
+    ∃ n, M < cyclicSquareCoreOrder (cyclicSquarePellR n) := by
+  have hstrict := cyclicSquarePell_core_orders_strictMono
+  have hzero :
+      cyclicSquareCoreOrder (cyclicSquarePellR 0) = 3 := by
+    norm_num [cyclicSquareCoreOrder, cyclicSquarePellR, cyclicSquarePellPair]
+  have hlower : ∀ n,
+      n ≤ cyclicSquareCoreOrder (cyclicSquarePellR n) := by
+    intro n
+    induction n with
+    | zero => omega
+    | succ n ih =>
+        have hstep := hstrict (Nat.lt_succ_self n)
+        omega
+  exact ⟨M + 1, by have := hlower (M + 1); omega⟩
+
 
 end Leinster
