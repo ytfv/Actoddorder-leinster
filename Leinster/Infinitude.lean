@@ -45,7 +45,8 @@ theorem infinitelyMany_of_strictMono_family
   change Set.Infinite { n : ℕ | HasOddOrderNonabelianLeinster n }
   have hsub : Set.range f ⊆ { n : ℕ | HasOddOrderNonabelianLeinster n } := by
     intro n hn
-    rcases Set.mem_range.mp hn with ⟨k, hk⟩
+    change ∃ k, f k = n at hn
+    rcases hn with ⟨k, hk⟩
     subst n
     exact hfamily k
   have hrange : (Set.range f).Infinite :=
