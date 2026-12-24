@@ -316,4 +316,21 @@ theorem normal_subgroup_eq_prod_axisKernels_of_center_card_dvd
     N hN k hcenterCard hexp
 
 
+
+/--
+If the central Goursat quotient is killed by m and the second factor is
+killed by a coprime exponent n, then every normal subgroup splits as the
+product of its two axis kernels.
+-/
+theorem normal_subgroup_splits_of_coprime_powers
+    (N : Subgroup (G × A)) (hN : N.Normal) (m n : ℕ)
+    (hcop : Nat.Coprime m n)
+    (hexp : ∀ a : A, a ^ n = 1)
+    (hcenter : ∀ p : G, p ∈ firstProjection N →
+      p ^ m ∈ firstAxisKernel N) :
+    N = (firstAxisKernel N).prod (secondAxisKernel N) := by
+  apply subgroup_eq_prod_axisKernels
+  exact firstProjection_le_kernel_of_coprime_powers
+    N hN m n hcop hexp hcenter
+
 end Leinster
