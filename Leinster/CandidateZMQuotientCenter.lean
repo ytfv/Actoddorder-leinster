@@ -53,7 +53,7 @@ theorem candidateCore_central_mod_normal_pow_27
   have hpow' : x.left ^ (652 * 358) ∈ W := by
     simpa [pow_mul] using W.pow_mem hpow 358
   have hexp : x.left ^ (652 * 358) = x.left := by
-    have hnum : 652 * 358 = 1 + 135 * 1729 := by norm_num
+    have hnum : 652 * 358 = 1 + 1729 * 135 := by norm_num
     rw [hnum, pow_add, pow_mul, horder]
     simp
   have hleft : x.left ∈ W := by
