@@ -67,6 +67,10 @@ def subgroup_order_sum(partition: tuple[int, ...], p: int) -> int:
     total = 0
     for exponent in range(sum(partition) + 1):
         for mu in partitions(exponent):
+            padded_lam = partition + (0,) * max(0, len(mu) - len(partition))
+            padded_mu = mu + (0,) * max(0, len(partition) - len(mu))
+            if any(a > b for a, b in zip(padded_mu, padded_lam)):
+                continue
             mu_conjugate = conjugate(mu)
             length = max(len(conjugate_partition), len(mu_conjugate))
             lam = conjugate_partition + (0,) * (length + 1 - len(conjugate_partition))
