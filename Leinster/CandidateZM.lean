@@ -47,7 +47,10 @@ theorem candidateZMScalarAut_cube :
       ((candidateZMScalarUnit : ZMod 1729) *
         ((candidateZMScalarUnit : ZMod 1729) * x.toAdd)) = x.toAdd
   have hscalar : (candidateZMScalarUnit : ZMod 1729) ^ 3 = 1 := by
-    norm_num [candidateZMScalarUnit]
+    have hunit : (candidateZMScalarUnit : ZMod 1729) = 653 := by
+      simp [candidateZMScalarUnit]
+    rw [hunit]
+    norm_num
   calc
     (candidateZMScalarUnit : ZMod 1729) *
         ((candidateZMScalarUnit : ZMod 1729) *
@@ -69,7 +72,8 @@ theorem candidateZMScalarAut_ne_one :
       candidateZMScalarUnit]
   rw [hval] at h'
   have hcast : (653 : ZMod 1729) = 1 := by simpa using h'
-  exact (by norm_num : (653 : ZMod 1729) ≠ 1) hcast
+  have hne : (653 : ZMod 1729) ≠ 1 := by decide
+  exact hne hcast
 
 /-- The scalar automorphism has exact order three. -/
 theorem candidateZMScalarAut_order :
@@ -106,13 +110,13 @@ theorem candidateZMScalarAut_order_dvd_generator :
 
 /-- A cyclic group of order 27 maps to the order-three scalar automorphism. -/
 noncomputable def candidateZMAction : CandidateK →* MulAut CandidateV :=
-  MonoidHom.monoidHomOfForallMemZpowers candidateKGenerator_generates
+  monoidHomOfForallMemZpowers candidateKGenerator_generates
     (g' := candidateZMScalarAut) candidateZMScalarAut_order_dvd_generator
 
 /-- The action sends the chosen complement generator to the scalar automorphism. -/
 theorem candidateZMAction_apply_generator :
     candidateZMAction candidateKGenerator = candidateZMScalarAut := by
-  exact MonoidHom.monoidHomOfForallMemZpowers_apply_gen
+  exact monoidHomOfForallMemZpowers_apply_gen
     candidateKGenerator_generates candidateZMScalarAut_order_dvd_generator
 
 /-- The concrete semidirect-product core ZM(1729,27,653). -/
@@ -147,7 +151,7 @@ theorem candidateZMScalar_fixed_eq_one
           ((u : (ZMod 1729)ˣ) : ZMod 1729) * x.toAdd := by
             simp [mul_assoc]
       _ = ((u⁻¹ : (ZMod 1729)ˣ) : ZMod 1729) *
-          ((652 : ZMod 1729) * x.toAdd) := by rw [hu]
+          ((652 : ZMod 1729) * x.toAdd) := by rw [hu]; ring
       _ = 0 := by rw [hmul]; simp
   change Multiplicative.ofAdd x.toAdd = Multiplicative.ofAdd 0
   rw [hzero]
@@ -156,12 +160,12 @@ theorem candidateZMScalar_fixed_eq_one
 /-- The square of the order-three scalar also has no nontrivial fixed point. -/
 theorem candidateZMScalar_sq_fixed_eq_one
     (x : CandidateV)
-    (h : candidateZMScalarAut ^ 2 x = x) : x = 1 := by
+    (h : (candidateZMScalarAut ^ 2) x = x) : x = 1 := by
   have h' : candidateZMScalarAut x = x := by
     calc
       candidateZMScalarAut x =
-          candidateZMScalarAut (candidateZMScalarAut ^ 2 x) := by rw [h]
-      _ = candidateZMScalarAut ^ 3 x := by
+          candidateZMScalarAut ((candidateZMScalarAut ^ 2) x) := by rw [h]
+      _ = (candidateZMScalarAut ^ 3) x := by
         simp [pow_succ, mul_assoc]
       _ = x := by simp [candidateZMScalarAut_cube]
   exact candidateZMScalar_fixed_eq_one x h'
