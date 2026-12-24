@@ -1,6 +1,7 @@
 import Mathlib
 import Leinster.Basic
-import Leinster.CoprimeNormalSum
+import Leinster.GoursatNormalSum
+import Leinster.CoprimeProduct
 
 /-!
 # The cyclic-square correction target
@@ -160,9 +161,15 @@ theorem cyclicSquare_product_is_leinster
     (hDG : normalSubgroupOrderSum G = cyclicSquareCoreNormalSum r)
     (hDH : normalSubgroupOrderSum H = cyclicSquareCorrectionSum r) :
     IsLeinster (G × H) := by
+  have hcop := cyclicSquare_group_orders_coprime r G H hG hH
+  have hsplit :
+      ∀ N : Subgroup (G × H), N.Normal →
+        N = (Subgroup.map (MonoidHom.fst G H) N).prod
+          (Subgroup.map (MonoidHom.snd G H) N) := by
+    intro N hN
+    exact subgroup_eq_prod_of_coprime_card N hcop
   unfold IsLeinster
-  rw [normalSubgroupOrderSum_coprime_product
-    (cyclicSquare_group_orders_coprime r G H hG hH)]
+  rw [normalSubgroupOrderSum_of_normal_splitting hsplit]
   rw [hDG, hDH, hG, hH]
   simp [cyclicSquareCoreNormalSum, cyclicSquareCorrectionSum,
     cyclicSquareCoreOrder, Fintype.card_prod]
