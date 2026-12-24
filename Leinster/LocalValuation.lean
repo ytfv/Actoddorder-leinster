@@ -95,7 +95,7 @@ theorem calibration_q_local_factor :
     localSigma 19 2 = 3 * 127 := by
   norm_num [localSigma]
 
-/-- The unique even local geometric sum is the factor from 3^4. -/
+/-- The unique even local geometric sum is the factor from 113^1. -/
 theorem calibration_unique_even_local_factor :
     localSigma 3 4 % 2 = 1 ∧
     localSigma 11 2 % 2 = 1 ∧
