@@ -83,9 +83,21 @@ theorem semidirect_center_card_dvd_action_kernel
   have hfr : Function.Injective f.rangeRestrict := by
     intro x y hxy
     exact hf (congrArg Subtype.val hxy)
+  have hsurj : Function.Surjective f.rangeRestrict := by
+    intro y
+    obtain ⟨x, hx⟩ := (MonoidHom.mem_range).1 y.2
+    refine ⟨x, ?_⟩
+    apply Subtype.ext
+    exact hx
+  have hbij : Function.Bijective f.rangeRestrict := ⟨hfr, hsurj⟩
   let e : Subgroup.center (V ⋊[φ] K) ≃* f.range :=
-    MulEquiv.ofBijective f.rangeRestrict
-      ⟨hfr, f.rangeRestrict_surjective⟩
+    MulEquiv.ofBijective f.rangeRestrict hbij
+  have eTop : (⊤ : Subgroup φ.ker) ≃ φ.ker :=
+    Equiv.ofBijective (fun x : (⊤ : Subgroup φ.ker) => x.1)
+      ⟨(fun _ _ h => Subtype.ext h),
+        (fun x => ⟨⟨x, by simp⟩, rfl⟩)⟩
+  have htop : Nat.card (⊤ : Subgroup φ.ker) = Nat.card φ.ker :=
+    Nat.card_congr eTop
   calc
     Nat.card (Subgroup.center (V ⋊[φ] K)) = Nat.card f.range :=
       Nat.card_congr e.toEquiv
@@ -93,7 +105,7 @@ theorem semidirect_center_card_dvd_action_kernel
       have hdiv : Nat.card f.range ∣
           Nat.card (⊤ : Subgroup φ.ker) :=
         Subgroup.card_dvd_of_le (le_top : f.range ≤ ⊤)
-      simpa using hdiv
+      simpa [htop] using hdiv
 
 
 /-- The commutator of a complement element with a kernel element is
