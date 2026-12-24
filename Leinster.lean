@@ -25,3 +25,5 @@ import Leinster.CyclicSquarePell
 import Leinster.CandidateZMQuotientCenter
 
 import Leinster.CyclicSquarePellAction
+
+import Leinster.KernelPrimeCorrectionArithmetic
