@@ -16,7 +16,6 @@ import Leinster.CoprimeProduct
 import Leinster.CorrectionNoGo
 import Leinster.CyclicSquareTarget
 import Leinster.CyclicSquareInfinitude
-
 import Leinster.SemidirectCenter
 import Leinster.CandidateZM
 import Leinster.CandidateProductSplit
@@ -25,5 +24,5 @@ import Leinster.CyclicSquarePell
 import Leinster.CyclicNormalSum
 import Leinster.CyclicSquareCorrectionPrime
 import Leinster.CandidateCoreNormalSubgroups
-
 import Leinster.CandidateCoreNormalSum
+import Leinster.CyclicSquarePrimeResidue
