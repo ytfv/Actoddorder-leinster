@@ -7,7 +7,6 @@ import Leinster.KernelTower
 import Leinster.ZMArithmetic
 import Leinster.PrimeKernelTower
 import Leinster.GoursatKernel
-import Leinster.GoursatNormalSum
 import Leinster.OddModule
 import Leinster.Infinitude
 import Leinster.CyclicP4Blocks
