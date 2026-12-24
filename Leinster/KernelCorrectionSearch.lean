@@ -4,10 +4,10 @@ namespace Leinster.KernelCorrectionSearch
 
 def sigma (n : ℕ) : ℕ := ∑ d ∈ n.divisors, d
 
-/-- Squarefree nontrivial kernel, with every prime factor 1 modulo 3. -/
+/-- Nontrivial kernel whose prime divisors are all 1 modulo 3.
+    Prime powers are allowed: the second exact search hit has 31^2 | m. -/
 def eligible (m : ℕ) : Bool :=
-  m > 1 && m.primeFactors.prod id == m &&
-    m.primeFactors.toList.all (fun p => p % 3 == 1)
+  m > 1 && m.primeFactors.toList.all (fun p => p % 3 == 1)
 
 /-- Reduced numerator and denominator of the required abundancy of n. -/
 def target (m t : ℕ) : ℕ × ℕ :=
