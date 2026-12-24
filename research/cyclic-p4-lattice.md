@@ -273,11 +273,18 @@ Because δ(v) can be chosen arbitrarily close to ρ and r arbitrarily large,
 δ(u) approaches ρ from below while satisfying exactly the p-adic
 valuation and residue conditions forced by the Leinster equation.
 
-This does not yet prove the exact Leinster equation: the remaining gap
-ρ-δ(u) must still be matched by the attainable mixed-profile lattice.
-But it shows that the correction-side approximation and p-adic constraints
-can be handled together, conditional on the standard reciprocal-prime
-divergence in the progression 1 modulo p.
+This does not yet prove the exact Leinster equation. In addition to
+matching the abundance gap ρ-δ(u) with the attainable mixed-profile
+lattice, exact equality requires the integrality/divisibility condition
+
+    σ(u) | 2 p^4 Q^(p+1) u,
+    equivalently s | 2 Q^(p+1) u for s=σ(u)/p^4.
+
+The construction above enforces the p-adic valuation and residue, but does
+not ensure this divisibility. The lattice argument must solve the exact
+integer equation and this divisibility simultaneously. The approximation
+argument is conditional on the standard reciprocal-prime divergence in
+the progression 1 modulo p.
 
 ## 8. A CRT choice making the global parameter pairs injective
 
