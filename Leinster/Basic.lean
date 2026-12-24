@@ -70,9 +70,7 @@ private def subgroupComapEquiv
   toFun y := ⟨e.symm y.1, by
     change e (e.symm y.1) ∈ M
     simpa using y.2⟩
-  invFun x := ⟨e x.1, by
-    change e.symm (e x.1) ∈ M
-    simpa using x.2⟩
+  invFun x := ⟨e x.1, x.2⟩
   left_inv y := by
     apply Subtype.ext
     simp
