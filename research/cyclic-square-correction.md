@@ -90,3 +90,35 @@ infinitude problem.
   strictly increasing family parameter r for which these hold.
 
 No infinitude theorem is claimed by this route at present.
+
+
+## 2026-12-24 audit: the Pell sequence does not yet supply correction factors
+
+The arithmetic Pell module proves an infinite strictly increasing sequence
+of odd parameters r with r^2+r+1=3s^2. This is not enough to instantiate the
+construction above. The identity D(C_(r^2))=1+r+r^2 uses that r is prime:
+C_(r^2) has exactly the three subgroup orders 1,r,r^2 only in that case.
+If r is composite, choose a proper divisor d of r with 1<d<r. Then d also
+divides r^2, so the divisor-order sum sigma(r^2) contains the four distinct
+terms 1,d,r,r^2 and is strictly larger than 1+r+r^2. Thus this correction
+identity holds exactly when r is prime.
+
+The recurrence in Leinster/CyclicSquarePell.lean proves infinitely many
+Pell parameters, but it does not prove that infinitely many first coordinates
+r_n are prime. Primality of infinitely many terms of this recurrence is not
+established by strict monotonicity, oddness, or r_n congruent to 1 modulo 3.
+The infinite sequence is therefore only an infinite sequence of possible
+core orders, not an infinite sequence of valid prime-square corrections.
+
+This is a second independent obstruction in the cyclic-square route:
+(1) construct B_r with the exact normal-subgroup sum, and (2) obtain
+infinitely many prime r in the Pell sequence, or replace C_(r^2) by a
+correction factor whose normal-subgroup sum is computable for composite
+parameters and still gives the exact identity. The next search should
+prioritise the replacement correction rather than treating prime values of
+this recurrence as an implicit consequence.
+
+No Lean theorem claims prime values of the Pell sequence. The formal
+statements cyclicSquarePell_candidates and
+cyclicSquarePell_core_orders_unbounded are limited to their proved
+arithmetic content.
