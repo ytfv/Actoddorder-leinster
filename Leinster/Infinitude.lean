@@ -112,4 +112,23 @@ theorem exists_order_above_of_strictMono_family
   exact exists_order_above_of_infinite
     (infinitelyMany_of_strictMono_family f hf hfamily) M
 
+
+/--
+A family of finite groups with strictly increasing orders proves the
+infinitude target once each member is odd-order, Leinster, and nonabelian.
+This is the final transport layer from concrete semidirect products to
+the canonical Fin n predicate.
+-/
+theorem infinitelyMany_of_finite_group_family
+    (G : ℕ → Type*) [∀ n, Group (G n)] [∀ n, Fintype (G n)]
+    (hcard : StrictMono (fun n => Fintype.card (G n)))
+    (hfamily : ∀ n, IsOddOrderLeinster (G n) ∧
+      ∃ x y : G n, x * y ≠ y * x) :
+    InfinitelyManyOddOrderNonabelianLeinsterGroups := by
+  apply infinitelyMany_of_strictMono_family
+    (fun n => Fintype.card (G n)) hcard
+  intro n
+  exact hasOddOrderNonabelianLeinster_of_group
+    (G n) (hfamily n).1 (hfamily n).2
+
 end Leinster
