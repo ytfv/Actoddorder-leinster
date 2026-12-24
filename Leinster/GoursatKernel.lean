@@ -1,4 +1,5 @@
 import Mathlib
+import Leinster.GoursatArithmetic
 
 /-!
 # Normal-subgroup kernel in a direct product
@@ -114,5 +115,34 @@ theorem firstProjection_pow_mem_kernel
   rw [hexp a] at hpow
   change (p ^ n, 1) ∈ N
   exact hpow
+
+/--
+If the first projection is killed in the quotient by two coprime powers,
+then the first projection is contained in the first-axis kernel. The
+second-factor exponent supplies one power; a center/exponent bound on
+the quotient supplies the other.
+-/
+theorem firstProjection_le_kernel_of_coprime_powers
+    (N : Subgroup (G × A)) (hN : N.Normal) (m n : ℕ)
+    (hcop : Nat.Coprime m n)
+    (hexp : ∀ a : A, a ^ n = 1)
+    (hcenter : ∀ p : G, p ∈ firstProjection N →
+      (QuotientGroup.mk' (firstAxisKernel N) p) ^ m = 1) :
+    firstProjection N ≤ firstAxisKernel N := by
+  let K := firstAxisKernel N
+  letI : K.Normal := firstAxisKernel_normal N hN
+  intro p hp
+  have hpn : p ^ n ∈ K := firstProjection_pow_mem_kernel N n hexp hp
+  have hqpn : QuotientGroup.mk' K (p ^ n) = QuotientGroup.mk' K 1 :=
+    (QuotientGroup.eq_iff_div_mem).2 (by simpa using hpn)
+  have hqpow : (QuotientGroup.mk' K p) ^ n = 1 := by
+    simpa using hqpn
+  have hqpowm : (QuotientGroup.mk' K p) ^ m = 1 := hcenter p hp
+  have hqone : QuotientGroup.mk' K p = 1 :=
+    eq_one_of_pow_eq_one_coprime (QuotientGroup.mk' K p) m n hcop hqpowm hqpow
+  have hqeq : QuotientGroup.mk' K p = QuotientGroup.mk' K 1 := by
+    simpa using hqone
+  have hmem : p / 1 ∈ K := (QuotientGroup.eq_iff_div_mem).1 hqeq
+  simpa using hmem
 
 end Leinster
