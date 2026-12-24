@@ -42,7 +42,7 @@ semidirect-product center argument.
 -/
 theorem scalar_seven_fixed_point_eq_zero (x : ZMod 7)
     (h : (2 : ZMod 7) * x = x) : x = 0 := by
-  fin_cases x <;> norm_num at h ⊢
+  decide
 
 /-- The nontrivial order-three scalar on F₁₃ has no nonzero fixed point. -/
 theorem scalar_thirteen_fixed_point_eq_zero (x : ZMod 13)
