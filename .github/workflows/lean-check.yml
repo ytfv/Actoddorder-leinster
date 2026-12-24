@@ -14,3 +14,4 @@ jobs:
       - run: lake env lean Leinster/DivisibilityObstruction.lean
       - run: lake env lean Leinster/KernelTower.lean
       - run: lake build Leinster.CyclicSquareInfinitude
+      - run: lake build Leinster.CandidateProductSplit
