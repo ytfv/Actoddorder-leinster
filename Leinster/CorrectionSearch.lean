@@ -31,8 +31,16 @@ def search (m tBound nBound : ℕ) : List (ℕ × ℕ) :=
         some (t, n)
       else none)
 
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
 example : sigma 1729 = 2240 := by decide
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
 example : sigma 833 = 1026 := by decide
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
 example : correctionMatches 1729 3 833 = true := by decide
 
 -- To run a larger bounded search in Lean:
