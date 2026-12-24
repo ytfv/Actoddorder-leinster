@@ -144,6 +144,11 @@ theorem semidirect_inl_commutator
     SemidirectProduct.inl (φ k v * v⁻¹)
   have hx : x = SemidirectProduct.inl a * SemidirectProduct.inr k := by
     simpa [a, k] using (SemidirectProduct.inl_left_mul_inr_right x).symm
+  have hinv : (SemidirectProduct.inr k)⁻¹ =
+      SemidirectProduct.inr k⁻¹ := by
+    apply SemidirectProduct.ext
+    · simp [SemidirectProduct.inr]
+    · simp
   calc
     x * SemidirectProduct.inl v * x⁻¹ *
         (SemidirectProduct.inl v)⁻¹ =
@@ -156,8 +161,8 @@ theorem semidirect_inl_commutator
           (SemidirectProduct.inr k)⁻¹) *
         (SemidirectProduct.inl a)⁻¹ *
         (SemidirectProduct.inl v)⁻¹ := by
-          rw [mul_inv_rev]
-          simp only [SemidirectProduct.inv_right, mul_assoc]
+          rw [mul_inv_rev, hinv]
+          simp only [mul_assoc]
     _ = SemidirectProduct.inl a *
         SemidirectProduct.inl (φ k v) *
         (SemidirectProduct.inl a)⁻¹ *
