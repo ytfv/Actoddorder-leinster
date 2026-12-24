@@ -57,7 +57,7 @@ theorem scalar_thirteen_fixed_point_eq_zero (x : ZMod 13)
       _ = 0 := sub_eq_zero.mpr h
   letI : Fact (Nat.Prime 13) := ⟨by norm_num⟩
   rcases mul_eq_zero.mp h' with htwo | hx
-  · exact (by decide : (2 : ZMod 13) ≠ 0) htwo
+  · norm_num at htwo
   · exact hx
 
 /-- The nontrivial order-three scalar on F₁₉ has no nonzero fixed point. -/
@@ -69,7 +69,7 @@ theorem scalar_nineteen_fixed_point_eq_zero (x : ZMod 19)
       _ = 0 := sub_eq_zero.mpr h
   letI : Fact (Nat.Prime 19) := ⟨by norm_num⟩
   rcases mul_eq_zero.mp h' with hsix | hx
-  · exact (by decide : (6 : ZMod 19) ≠ 0) hsix
+  · norm_num at hsix
   · exact hx
 
 /--
