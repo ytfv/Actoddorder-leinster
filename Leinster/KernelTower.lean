@@ -28,9 +28,11 @@ theorem fixedCoreTowerRatio_succ (t : ℕ) :
     fixedCoreTowerRatio t < fixedCoreTowerRatio (t + 1) := by
   unfold fixedCoreTowerRatio
   have hp : (0 : ℚ) < (3 : ℚ) ^ t := by positivity
+  have hpowge : (1 : ℚ) ≤ (3 : ℚ) ^ t :=
+    one_le_pow₀ (by norm_num : (1 : ℚ) ≤ 3) t
   have hpow : (3 : ℚ) ^ t < (3 : ℚ) ^ (t + 1) := by
     rw [pow_succ]
-    nlinarith
+    nlinarith [hpowge]
   have hinv : 1 / (3 : ℚ) ^ (t + 1) < 1 / (3 : ℚ) ^ t := by
     exact one_div_lt_one_div_of_lt hp hpow
   have hc : (0 : ℚ) < (1120 : ℚ) / 1729 := by norm_num
@@ -67,8 +69,7 @@ theorem fixedCoreTowerRatio_three :
 /-- The fixed correction factor has the reciprocal ratio needed at t=3. -/
 theorem candidate_correction_ratio :
     (1026 : ℚ) / 833 = 2 / fixedCoreTowerRatio 3 := by
-  rw [fixedCoreTowerRatio_three]
-  norm_num
+  norm_num [fixedCoreTowerRatio]
 
 
 /-- Numerator of the exact correction abundancy target for the fixed-core tower. -/
@@ -90,10 +91,10 @@ theorem fixedCoreCorrectionTarget (t : ℕ) :
     fixedCoreCorrectionDenominator
   have hp : (0 : ℚ) < (3 : ℚ) ^ t := by positivity
   have hpow : (1 : ℚ) ≤ (3 : ℚ) ^ t :=
-    one_le_pow₀ (by norm_num : (1 : ℚ) ≤ 3)
+    one_le_pow₀ (by norm_num : (1 : ℚ) ≤ 3) t
   have hd : (0 : ℚ) < (2849 : ℚ) * (3 : ℚ) ^ t - 1120 := by
     nlinarith [hpow]
-  field_simp
+  field_simp [ne_of_gt hp, ne_of_gt hd]
   <;> ring
 
 end Leinster
