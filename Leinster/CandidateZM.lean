@@ -278,7 +278,6 @@ theorem candidateCore_card : Fintype.card CandidateCore = 46683 := by
   rw [Fintype.card_congr
     (SemidirectProduct.equivProd : CandidateCore ≃ CandidateV × CandidateK)]
   simp only [Fintype.card_prod, Fintype.card_multiplicative, ZMod.card]
-  norm_num [CandidateV, CandidateK]
 
 /-- The core has odd order. -/
 theorem candidateCore_odd : Odd (Fintype.card CandidateCore) := by
@@ -296,7 +295,6 @@ abbrev CandidateGroup := CandidateCore × CandidateCorrection
 theorem candidateGroup_card : Fintype.card CandidateGroup = 38886939 := by
   simp only [CandidateGroup, Fintype.card_prod, candidateCore_card,
     Fintype.card_multiplicative, ZMod.card]
-  norm_num [CandidateCorrection]
 
 /-- The full candidate has odd order. -/
 theorem candidateGroup_odd : Odd (Fintype.card CandidateGroup) := by
