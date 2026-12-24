@@ -42,18 +42,10 @@ noncomputable def candidateZMScalarAut : MulAut CandidateV :=
 /-- The scalar action has order dividing three. -/
 theorem candidateZMScalarAut_cube :
     candidateZMScalarAut ^ 3 = 1 := by
-  ext x
-  change (candidateZMScalarUnit : ZMod 1729) *
-      ((candidateZMScalarUnit : ZMod 1729) *
-        ((candidateZMScalarUnit : ZMod 1729) * x.toAdd)) = x.toAdd
   have hscalar : (candidateZMScalarUnit : ZMod 1729) ^ 3 = 1 := by
     norm_num [candidateZMScalarUnit]
-  calc
-    (candidateZMScalarUnit : ZMod 1729) *
-        ((candidateZMScalarUnit : ZMod 1729) *
-          ((candidateZMScalarUnit : ZMod 1729) * x.toAdd)) =
-        (candidateZMScalarUnit : ZMod 1729) ^ 3 * x.toAdd := by ring
-    _ = x.toAdd := by rw [hscalar]; simp
+  ext x
+  simp [candidateZMScalarAut, candidateZMScalarAddEquiv, hscalar, mul_assoc]
 
 /-- The scalar automorphism is not the identity. -/
 theorem candidateZMScalarAut_ne_one :
@@ -85,16 +77,12 @@ theorem candidateZMScalarAut_order :
 
 /-- A chosen generator of the cyclic complement C27. -/
 noncomputable def candidateKGenerator : CandidateK :=
-  Classical.choose
-    (show ∃ g : CandidateK, ∀ x : CandidateK, x ∈ Subgroup.zpowers g from
-      IsCyclic.exists_generator)
+  Classical.choose (IsCyclic.exists_generator (α := CandidateK))
 
 /-- The chosen element generates the whole complement. -/
 theorem candidateKGenerator_generates :
     ∀ x : CandidateK, x ∈ Subgroup.zpowers candidateKGenerator :=
-  Classical.choose_spec
-    (show ∃ g : CandidateK, ∀ x : CandidateK, x ∈ Subgroup.zpowers g from
-      IsCyclic.exists_generator)
+  Classical.choose_spec (IsCyclic.exists_generator (α := CandidateK))
 
 /-- The chosen complement generator has order 27. -/
 theorem candidateKGenerator_order :
