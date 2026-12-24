@@ -85,13 +85,13 @@ centrality statement needed before applying the center-order bound.
 -/
 theorem firstProjection_conj_eq_quotient
     (N : Subgroup (G × A)) (hN : N.Normal)
-    (K := firstAxisKernel N)
     {p : G} (hp : p ∈ firstProjection N) (g : G) :
-    QuotientGroup.mk' K (g * p * g⁻¹) = QuotientGroup.mk' K p := by
-  letI : K.Normal := firstAxisKernel_normal N hN
+    QuotientGroup.mk' (firstAxisKernel N) (g * p * g⁻¹) =
+      QuotientGroup.mk' (firstAxisKernel N) p := by
+  letI : (firstAxisKernel N).Normal := firstAxisKernel_normal N hN
   have hcomm := firstProjection_commutator_mem_kernel N hN hp g
   apply (QuotientGroup.eq_iff_div_mem).2
-  change (g * p * g⁻¹) / p ∈ K
+  change (g * p * g⁻¹) / p ∈ firstAxisKernel N
   simpa [div_eq_mul_inv] using hcomm
 
 /--
@@ -178,18 +178,17 @@ the form required by the center-cardinality bound.
 -/
 theorem firstProjection_mem_center_quotient
     (N : Subgroup (G × A)) (hN : N.Normal)
-    (K := firstAxisKernel N)
     {p : G} (hp : p ∈ firstProjection N) :
-    QuotientGroup.mk' K p ∈
-      Subgroup.center (QuotientGroup.quotient K) := by
-  letI : K.Normal := firstAxisKernel_normal N hN
-  change ∀ y : QuotientGroup.quotient K,
-    QuotientGroup.mk' K p * y = y * QuotientGroup.mk' K p
+    QuotientGroup.mk' (firstAxisKernel N) p ∈
+      Subgroup.center (QuotientGroup.quotient (firstAxisKernel N)) := by
+  letI : (firstAxisKernel N).Normal := firstAxisKernel_normal N hN
+  change ∀ y : QuotientGroup.quotient (firstAxisKernel N),
+    QuotientGroup.mk' (firstAxisKernel N) p * y =
+      y * QuotientGroup.mk' (firstAxisKernel N) p
   intro y
   refine QuotientGroup.induction_on y ?_
   intro g
-  have hconj := firstProjection_conj_eq_quotient N hN
-    (K := K) hp g
+  have hconj := firstProjection_conj_eq_quotient N hN hp g
   have hcomm :
       QuotientGroup.mk' K p * QuotientGroup.mk' K g =
         QuotientGroup.mk' K g * QuotientGroup.mk' K p := by
