@@ -34,7 +34,11 @@ theorem fixedCoreTowerRatio_succ (t : ℕ) :
   have hinv : 1 / (3 : ℚ) ^ (t + 1) < 1 / (3 : ℚ) ^ t := by
     exact one_div_lt_one_div_of_lt hp hpow
   have hc : (0 : ℚ) < (1120 : ℚ) / 1729 := by norm_num
-  nlinarith
+  have hmul :
+      (1120 : ℚ) / 1729 * (1 / (3 : ℚ) ^ (t + 1)) <
+        (1120 : ℚ) / 1729 * (1 / (3 : ℚ) ^ t) :=
+    mul_lt_mul_of_pos_left hinv hc
+  linarith
 
 /-- The ratio is strictly monotone on the natural numbers. -/
 theorem fixedCoreTowerRatio_strictMono :
