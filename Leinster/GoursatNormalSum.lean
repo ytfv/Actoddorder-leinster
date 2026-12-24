@@ -157,4 +157,23 @@ theorem normalSubgroupOrderSum_of_normal_splitting
       simp only [← normalSubgroupOrderSum_eq_normalSubtype]
       rw [← Finset.mul_sum, ← Finset.sum_mul]
 
+
+/--
+A convenient arithmetic wrapper: if the central first-projection quotient
+is killed by m and the second factor is killed by a coprime exponent n,
+then the normal-subgroup order sum is multiplicative.
+-/
+theorem normalSubgroupOrderSum_of_coprime_exponents
+    (m n : ℕ) (hcop : Nat.Coprime m n)
+    (hexp : ∀ a : H, a ^ n = 1)
+    (hcenter : ∀ N : Subgroup (G × H), N.Normal →
+      ∀ p : G, p ∈ firstProjection N →
+        p ^ m ∈ firstAxisKernel N) :
+    normalSubgroupOrderSum (G × H) =
+      normalSubgroupOrderSum G * normalSubgroupOrderSum H := by
+  apply normalSubgroupOrderSum_of_normal_splitting
+  intro N hN
+  exact normal_subgroup_splits_of_coprime_powers
+    N hN m n hcop hexp (hcenter N hN)
+
 end Leinster
