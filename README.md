@@ -75,3 +75,5 @@ A shorter candidate-specific structural proof is now recorded in
 is cyclic of index three, so the normal-subgroup lattice can be described as
 all its cyclic subgroups together with the whole core. This also sharpens the
 normal-quotient center bound to an exponent dividing 27.
+
+The remaining infinitude barrier and a warning against the trivial cyclic-factor-transfer construction are documented in `research/infinitude-barrier.md`.
