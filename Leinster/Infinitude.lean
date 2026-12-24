@@ -42,7 +42,7 @@ theorem infinitelyMany_of_strictMono_family
     (f : ℕ → ℕ) (hf : StrictMono f)
     (hfamily : ∀ k, HasOddOrderNonabelianLeinster (f k)) :
     InfinitelyManyOddOrderNonabelianLeinsterGroups := by
-  unfold InfinitelyManyOddOrderNonabelianLeinsterGroups
+  change Set.Infinite { n : ℕ | HasOddOrderNonabelianLeinster n }
   apply Set.Infinite.mono
   · rintro n ⟨k, rfl⟩
     exact hfamily k
