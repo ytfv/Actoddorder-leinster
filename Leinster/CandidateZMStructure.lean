@@ -202,4 +202,35 @@ theorem normal_of_le_normal_cyclic
   exact hyN'
 
 
+
+/--
+Any element of C27 outside the order-nine action kernel is a generator.
+The kernel is the unique subgroup of order nine in this cyclic 3-group.
+-/
+theorem candidateK_zpowers_eq_top_of_not_mem_kernel
+    (k : CandidateK) (hk : k ∉ CandidateL) :
+    Subgroup.zpowers k = ⊤ := by
+  have hcardK : Fintype.card CandidateK = 27 := by
+    norm_num [CandidateK]
+  have hcardL : Nat.card CandidateL = 9 := candidateZMAction_kernel_card
+  have hdiv27 : orderOf k ∣ 27 := by
+    have h := orderOf_dvd_card (a := k)
+    simpa [hcardK] using h
+  have hnot9 : ¬ orderOf k ∣ 9 := by
+    intro hdiv
+    have hle : Subgroup.zpowers k ≤ CandidateL := by
+      apply (IsCyclic.subgroup_le_iff_card_dvd).2
+      simpa [Nat.card_zpowers, hcardL] using hdiv
+    exact hk (hle (Subgroup.mem_zpowers_iff.mpr ⟨1, by simp⟩))
+  have hle27 : orderOf k ≤ 27 := Nat.le_of_dvd (by norm_num) hdiv27
+  have horder : orderOf k = 27 := by
+    by_contra hneq
+    have hlt : orderOf k < 27 := by omega
+    interval_cases h : orderOf k <;> norm_num at hdiv27 hnot9 ⊢
+  have hcardZ : Nat.card (Subgroup.zpowers k) = 27 := by
+    simpa [Nat.card_zpowers, horder]
+  have hcardTop : Nat.card (⊤ : Subgroup CandidateK) = 27 := by
+    rw [Nat.card_congr Subgroup.topEquiv, hcardK]
+  exact (IsCyclic.subgroup_eq_iff_card_eq).2 (by rw [hcardZ, hcardTop])
+
 end Leinster
