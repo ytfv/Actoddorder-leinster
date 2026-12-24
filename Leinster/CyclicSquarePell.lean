@@ -157,19 +157,18 @@ theorem cyclicSquarePell_core_orders_strictMono :
 /-- The proposed core orders along the Pell sequence are unbounded. -/
 theorem cyclicSquarePell_core_orders_unbounded (M : ℕ) :
     ∃ n, M < cyclicSquareCoreOrder (cyclicSquarePellR n) := by
-  have hstrict := cyclicSquarePell_core_orders_strictMono
-  have hzero :
-      cyclicSquareCoreOrder (cyclicSquarePellR 0) = 3 := by
-    norm_num [cyclicSquareCoreOrder, cyclicSquarePellR, cyclicSquarePellPair]
-  have hlower : ∀ n,
-      n ≤ cyclicSquareCoreOrder (cyclicSquarePellR n) := by
+  let f := fun n =>
+    cyclicSquareCoreOrder (cyclicSquarePellR n)
+  have hstrict : StrictMono f := cyclicSquarePell_core_orders_strictMono
+  have hlower : ∀ n, n ≤ f n := by
     intro n
     induction n with
-    | zero => omega
+    | zero => exact Nat.zero_le _
     | succ n ih =>
-        have hstep := hstrict (Nat.lt_succ_self n)
-        omega
-  exact ⟨M + 1, by have := hlower (M + 1); omega⟩
+        have hstep : f n < f (Nat.succ n) :=
+          hstrict (Nat.lt_succ_self n)
+        exact le_trans (Nat.succ_le_succ ih) (Nat.le_of_lt hstep)
+  exact ⟨M + 1, by have h := hlower (M + 1); omega⟩
 
 
 end Leinster
