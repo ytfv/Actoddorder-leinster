@@ -48,3 +48,4 @@ import Leinster.TowerDivisibility
 import Leinster.TowerThreeAdic
 
 import Leinster.TowerGrowth
+import Leinster.TowerSmallSearch
