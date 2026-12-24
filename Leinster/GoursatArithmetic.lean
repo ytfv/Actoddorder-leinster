@@ -70,7 +70,7 @@ theorem subsingleton_of_three_power_and_833_exponents
     ∀ x y : T, x = y := by
   intro x y
   have hcop : Nat.Coprime (3 ^ k) 833 := by
-    exact Nat.Coprime.pow_left (by norm_num : Nat.Coprime 3 833) k
+    exact Nat.Coprime.pow_left k (by norm_num : Nat.Coprime 3 833)
   have hx3 : x ^ (3 ^ k) = 1 := h3 x
   have hx833 : x ^ 833 = 1 := h833 x
   have hx : x = 1 :=
