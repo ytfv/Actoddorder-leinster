@@ -86,11 +86,13 @@ theorem cyclicSquare_three_normal_subgroup_obstruction
     (hdiv : m ∣ cyclicSquareCoreOrder r) : False := by
   have hmval : m = r ^ 2 - r - 2 := by
     simp [cyclicSquareCoreOrder] at hsum
+    have hle : r + 2 ≤ r ^ 2 := by nlinarith [hr]
     omega
   have hmpos : 0 < m := by rw [hmval]; nlinarith [hr]
   have hdiff : 2 * r + 3 < m := by
     rw [hmval]
-    nlinarith [hr]
+    have hmul : 5 * r ≤ r ^ 2 := Nat.mul_le_mul_right r hr
+    nlinarith [hr, hmul]
   have hN : cyclicSquareCoreOrder r = m + (2 * r + 3) := by
     rw [hmval]
     simp [cyclicSquareCoreOrder]
