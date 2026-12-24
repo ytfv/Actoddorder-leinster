@@ -68,3 +68,13 @@ problem.
 The first several Pell parameters do not satisfy the general equation.
 The infinite Pell family alone does not prove it, and no infinitude claim
 is made here.
+
+
+## 4. Prime-parameter gap
+
+The Pell recurrence gives infinitely many integer pairs, but it does not
+show that the corresponding r values are prime. Since the cyclic-square
+correction identity uses σ(r²)=r²+r+1, the prime-r condition is an
+independent unresolved requirement. A proof of the divisor-sum identity
+on all Pell parameters would not by itself justify the cyclic correction
+for composite r.
