@@ -13,6 +13,7 @@ namespace Leinster
 noncomputable def normalSubgroupOrderTerm
     (G : Type*) [Group G] [Fintype G] (H : Subgroup G) : ℕ := by
   classical
+  letI : Decidable H.Normal := Classical.propDecidable _
   exact if H.Normal then Nat.card H else 0
 
 /-- The sum of the orders of all normal subgroups of a finite group. -/
