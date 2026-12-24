@@ -129,15 +129,16 @@ theorem firstProjection_le_kernel_of_coprime_powers
       p ^ m ∈ firstAxisKernel N) :
     firstProjection N ≤ firstAxisKernel N := by
   let K := firstAxisKernel N
-  letI : K.Normal := firstAxisKernel_normal N hN
+  letI : K.Normal := by simpa [K] using firstAxisKernel_normal N hN
   intro p hp
   have hpn : p ^ n ∈ K := firstProjection_pow_mem_kernel N n hexp hp
   have hqpn : QuotientGroup.mk' K (p ^ n) = QuotientGroup.mk' K 1 :=
     (QuotientGroup.eq_iff_div_mem).2 (by simpa using hpn)
   have hqpow : (QuotientGroup.mk' K p) ^ n = 1 := by
     simpa using hqpn
+  have hpm : p ^ m ∈ K := by simpa [K] using hcenter p hp
   have hqpm : QuotientGroup.mk' K (p ^ m) = QuotientGroup.mk' K 1 :=
-    (QuotientGroup.eq_iff_div_mem).2 (by simpa using hcenter p hp)
+    (QuotientGroup.eq_iff_div_mem).2 (by simpa using hpm)
   have hqpowm : (QuotientGroup.mk' K p) ^ m = 1 := by
     simpa using hqpm
   have hqone : QuotientGroup.mk' K p = 1 :=
@@ -145,7 +146,7 @@ theorem firstProjection_le_kernel_of_coprime_powers
   have hqeq : QuotientGroup.mk' K p = QuotientGroup.mk' K 1 := by
     simpa using hqone
   have hmem : p / 1 ∈ K := (QuotientGroup.eq_iff_div_mem).1 hqeq
-  simpa using hmem
+  simpa [K] using hmem
 
 
 /--
