@@ -78,8 +78,8 @@ theorem candidateCore_normalSubgroupOrderSum_eq :
               exact candidateCoreNormalSubgroupWeight_eq N
     _ = ∑ o : Option (Subgroup CandidateH),
           candidateCoreNormalSubgroupWeight o := by
-            exact Fintype.sum_equiv candidateCoreNormalSubgroupsEquiv
-              (fun o => candidateCoreNormalSubgroupWeight o)
+            rw [Fintype.sum_equiv candidateCoreNormalSubgroupsEquiv]
+            rfl
     _ = Nat.card CandidateCore +
           ∑ S : Subgroup CandidateH, Nat.card S := by
             simp [candidateCoreNormalSubgroupWeight, Fintype.sum_option]
