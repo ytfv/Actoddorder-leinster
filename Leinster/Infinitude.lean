@@ -4,6 +4,13 @@ import Leinster.Basic
 /-!
 # The infinitude target
 
+The pair formulation in the research problem permits u = 1.  Thus its
+infinitude assertion is equivalent to infinitude of nonabelian odd-order
+Leinster groups: the forward direction uses the coprime direct-product
+normal-sum theorem, and the reverse direction takes the trivial cyclic
+factor.  The arithmetic correction problem is only needed if one insists
+on u > 1.
+
 We encode a finite group of order n on the canonical carrier Fin n.
 Transport along an equivalence shows that this loses no finite groups.
 This file states the conjecture as a proposition; it deliberately does not
