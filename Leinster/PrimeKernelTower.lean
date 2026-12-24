@@ -68,6 +68,6 @@ theorem primeKernelThreeTowerRatio_eq_iff
     (ht : primeKernelThreeTowerRatio p t = q) :
     s = t := by
   have hmono := primeKernelThreeTowerRatio_strictMono p hp
-  exact hmono.injective (hs.symm.trans ht)
+  exact hmono.injective (hs.trans ht.symm)
 
 end Leinster
