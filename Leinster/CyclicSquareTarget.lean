@@ -237,7 +237,7 @@ theorem cyclicSquare_product_is_leinster
   have hcop := cyclicSquare_group_orders_coprime r G H hG hH
   unfold IsLeinster
   rw [normalSubgroupOrderSum_mul_of_coprime_card hcop]
-  rw [hDG, hDH, hG, hH]
+  rw [hDG, hDH, Fintype.card_prod, hG, hH]
   simp [cyclicSquareCoreNormalSum, cyclicSquareCorrectionSum,
     cyclicSquareCoreOrder, Fintype.card_prod]
   ring
@@ -259,7 +259,7 @@ theorem orderThreeZM_cyclicSquare_correction_impossible
   rcases ha with ⟨a₀, ha₀⟩
   rcases hb with ⟨b₀, hb₀⟩
   rcases hr with ⟨r₀, hr₀⟩
-  have h3 : Odd (3 ^ t) := (by norm_num : Odd 3).pow t
+  have h3 : Odd (3 ^ t) := (by norm_num : Odd 3).pow
   rcases h3 with ⟨k, hk⟩
   let d : ℕ := 3 ^ t * b + k * a
   have hd : Odd d := by
@@ -275,7 +275,7 @@ theorem orderThreeZM_cyclicSquare_correction_impossible
       2 * 3 ^ t * b + (3 ^ t - 1) * a = 2 * d := by
     dsimp [d]
     rw [hk, ha₀]
-    omega
+    ring
   have hmul :
       2 * ((r ^ 2 + r + 1) * d) =
         2 * (2 * 3 ^ t * b * r ^ 2) := by
@@ -289,7 +289,7 @@ theorem orderThreeZM_cyclicSquare_correction_impossible
     Nat.eq_of_mul_eq_mul_left (by omega) hmul
   have hprodOdd : Odd ((r ^ 2 + r + 1) * d) := hX.mul hd
   have hprodEven : Even ((r ^ 2 + r + 1) * d) :=
-    ⟨3 ^ t * b * r ^ 2, hcancel⟩
+    ⟨3 ^ t * b * r ^ 2, by simpa [two_mul, mul_assoc, mul_left_comm, mul_comm] using hcancel⟩
   exact (Nat.not_even_iff_odd.mpr hprodOdd) hprodEven
 
 end Leinster
