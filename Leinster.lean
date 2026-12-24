@@ -24,3 +24,5 @@ import Leinster.CyclicSquarePell
 import Leinster.CyclicNormalSum
 import Leinster.CyclicSquareCorrectionPrime
 import Leinster.CandidateZMNormal
+
+import Leinster.CandidateCoreNormalSum
