@@ -135,8 +135,6 @@ theorem cyclicSquarePell_candidates :
     cyclicSquarePellR_mod_three n,
     cyclicSquarePell_identity n⟩
 
-end Leinster
-
 
 /--
 The Pell identity makes the proposed core order exactly three times a
