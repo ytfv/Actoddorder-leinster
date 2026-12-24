@@ -55,20 +55,28 @@ theorem normalSubgroupOrderSum_cyclic
   classical
   letI : CommGroup G :=
     commGroupOfCyclicCenterQuotient (MonoidHom.id G) (by simp)
-  letI : Fintype (Subgroup G) := Fintype.ofFinite _
+  letI : Fintype {H : Subgroup G // H.Normal} := Fintype.ofFinite _
   letI : Fintype {d : ℕ // d ∈ Nat.divisors (Nat.card G)} :=
     Fintype.ofFinset (Nat.divisors (Nat.card G)) (by intro d; rfl)
   have hnormal : ∀ H : Subgroup G, H.Normal := by
     intro H
     rw [Subgroup.normalizer_eq_top_iff]
     exact CommGroup.normalizer_eq_top (H : Set G)
+  let e : {H : Subgroup G // H.Normal} ≃
+      {d : ℕ // d ∈ Nat.divisors (Nat.card G)} where
+    toFun H := cyclicSubgroupEquivDivisors G H.1
+    invFun d := ⟨(cyclicSubgroupEquivDivisors G).symm d, hnormal _⟩
+    left_inv H := by
+      apply Subtype.ext
+      exact (cyclicSubgroupEquivDivisors G).left_inv H.1
+    right_inv d := (cyclicSubgroupEquivDivisors G).right_inv d
   calc
     normalSubgroupOrderSum G =
-        ∑ H : Subgroup G, Nat.card H := by
-          simp [normalSubgroupOrderSum, normalSubgroupOrderTerm, hnormal]
+        ∑ H : {H : Subgroup G // H.Normal}, Nat.card H.1 := rfl
     _ = ∑ d : {d : ℕ // d ∈ Nat.divisors (Nat.card G)}, d.1 := by
-          rw [Fintype.sum_equiv (cyclicSubgroupEquivDivisors G)]
-          rfl
+          exact Fintype.sum_equiv e
+            (fun H => Nat.card H.1) (fun d => d.1)
+            (by intro H; rfl)
     _ = (Nat.divisors (Nat.card G)).sum id := by
           conv_lhs => rw [← Finset.sum_attach, Finset.attach_eq_univ]
           rfl
