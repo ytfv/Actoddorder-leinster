@@ -161,6 +161,70 @@ theorem commonC3GraphMapInv_ker_snd_surjective
   rw [hx]
   simp
 
+/-- An identity graph kernel is not a product subgroup. -/
+theorem commonC3GraphMapOne_ker_not_prod
+    (f : G →* CommonC3) (g : H →* CommonC3)
+    (hf : Function.Surjective f) (hg : Function.Surjective g)
+    (A : Subgroup G) (B : Subgroup H) :
+    (commonC3GraphMapOne f g).ker ≠ A.prod B := by
+  intro hEq
+  have hA : A = ⊤ := by
+    ext x
+    constructor
+    · intro _; trivial
+    · intro _
+      obtain ⟨z, hz⟩ :=
+        commonC3GraphMapOne_ker_fst_surjective f g hf hg x
+      have hprod : z.1 ∈ A.prod B := by simpa [hEq] using z.2
+      simpa [hz] using hprod.1
+  have hB : B = ⊤ := by
+    ext y
+    constructor
+    · intro _; trivial
+    · intro _
+      obtain ⟨z, hz⟩ :=
+        commonC3GraphMapOne_ker_snd_surjective f g hf hg y
+      have hprod : z.1 ∈ A.prod B := by simpa [hEq] using z.2
+      simpa [hz] using hprod.2
+  have htop : (commonC3GraphMapOne f g).ker = ⊤ := by
+    rw [hEq, hA, hB]
+    rfl
+  have hidx := (commonC3GraphKernels_index f g hf).1
+  rw [htop, Subgroup.index_top] at hidx
+  norm_num at hidx
+
+/-- An inverse graph kernel is not a product subgroup. -/
+theorem commonC3GraphMapInv_ker_not_prod
+    (f : G →* CommonC3) (g : H →* CommonC3)
+    (hf : Function.Surjective f) (hg : Function.Surjective g)
+    (A : Subgroup G) (B : Subgroup H) :
+    (commonC3GraphMapInv f g).ker ≠ A.prod B := by
+  intro hEq
+  have hA : A = ⊤ := by
+    ext x
+    constructor
+    · intro _; trivial
+    · intro _
+      obtain ⟨z, hz⟩ :=
+        commonC3GraphMapInv_ker_fst_surjective f g hf hg x
+      have hprod : z.1 ∈ A.prod B := by simpa [hEq] using z.2
+      simpa [hz] using hprod.1
+  have hB : B = ⊤ := by
+    ext y
+    constructor
+    · intro _; trivial
+    · intro _
+      obtain ⟨z, hz⟩ :=
+        commonC3GraphMapInv_ker_snd_surjective f g hf hg y
+      have hprod : z.1 ∈ A.prod B := by simpa [hEq] using z.2
+      simpa [hz] using hprod.2
+  have htop : (commonC3GraphMapInv f g).ker = ⊤ := by
+    rw [hEq, hA, hB]
+    rfl
+  have hidx := (commonC3GraphKernels_index f g hf).2
+  rw [htop, Subgroup.index_top] at hidx
+  norm_num at hidx
+
 /-- The two graph kernels are distinct when both quotient maps are onto. -/
 theorem commonC3GraphKernels_ne
     (f : G →* CommonC3) (g : H →* CommonC3)
