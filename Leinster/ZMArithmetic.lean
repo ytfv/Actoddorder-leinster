@@ -110,10 +110,11 @@ theorem second_zm_sigma_value :
     (by norm_num : Nat.Coprime 7 (13 * 31 ^ 2))]
   rw [Nat.Coprime.sum_divisors_mul
     (by norm_num : Nat.Coprime 13 (31 ^ 2))]
-  norm_num [Nat.divisors_prime_pow
-    (by norm_num : Nat.Prime 7) 1,
-    Nat.divisors_prime_pow (by norm_num : Nat.Prime 13) 1,
-    Nat.divisors_prime_pow (by norm_num : Nat.Prime 31) 2]
+  have h7 : Nat.divisors 7 = {1, 7} := by decide
+  have h13 : Nat.divisors 13 = {1, 13} := by decide
+  have h31 : Nat.divisors (31 ^ 2) = {1, 31, 961} := by decide
+  rw [h7, h13, h31]
+  norm_num
 
 /-- The ZM divisor formula gives the exact core normal-subgroup sum. -/
 theorem second_zm_delta_formula :
@@ -127,13 +128,15 @@ theorem second_correction_prime : Nat.Prime 2789 := by
 
 theorem second_correction_cyclic_sigma :
     (Nat.divisors 2789).sum id = 2790 := by
-  have hp : Nat.Prime 2789 := by norm_num
-  norm_num [Nat.divisors_prime_pow hp 1]
+  have hdiv : Nat.divisors 2789 = {1, 2789} := by decide
+  rw [hdiv]
+  norm_num
 
 theorem second_correction_cyclic_square_sigma :
     (Nat.divisors 25).sum id = 31 := by
-  have hp : Nat.Prime 5 := by norm_num
-  norm_num [Nat.divisors_prime_pow hp 2]
+  have hdiv : Nat.divisors 25 = {1, 5, 25} := by decide
+  rw [hdiv]
+  norm_num
 
 theorem second_correction_delta :
     (31 : ℚ) / 25 * (2790 : ℚ) / 2789 =
