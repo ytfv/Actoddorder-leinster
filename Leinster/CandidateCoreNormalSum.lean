@@ -1,0 +1,120 @@
+import Mathlib
+import Leinster.CandidateCoreNormalSubgroups
+import Leinster.CyclicNormalSum
+import Leinster.NormalSumProduct
+
+namespace Leinster
+
+/-- The subgroup of the core induced by a subgroup of CandidateH. -/
+def candidateHSubgroupMap (K : Subgroup CandidateH) : Subgroup CandidateCore :=
+  K.map CandidateH.subtype
+
+/-- Every subgroup of CandidateH maps into CandidateH. -/
+theorem candidateHSubgroupMap_le (K : Subgroup CandidateH) :
+    candidateHSubgroupMap K ≤ CandidateH := by
+  intro x hx
+  rcases (Subgroup.mem_map).1 hx with ⟨y, hy, rfl⟩
+  exact y.property
+
+/-- CandidateH is a proper subgroup of the core. -/
+theorem candidateH_ne_top : CandidateH ≠ ⊤ := by
+  intro h
+  have hcard : Nat.card CandidateH = Nat.card CandidateCore := by
+    rw [h]
+    simp
+  have hH : Nat.card CandidateH = 15561 := candidateH_card
+  have hG : Nat.card CandidateCore = 46683 := by
+    rw [Nat.card_eq_fintype_card, candidateCore_card]
+  omega
+
+/-- The image of a subgroup of CandidateH is normal in the core. -/
+theorem candidateHSubgroupMap_normal (K : Subgroup CandidateH) :
+    (candidateHSubgroupMap K).Normal :=
+  normal_of_le_normal_cyclic CandidateH candidateH_normal
+    (candidateHSubgroupMap K) (candidateHSubgroupMap_le K)
+
+/-- The image of a subgroup of CandidateH has the same cardinality. -/
+theorem candidateHSubgroupMap_card (K : Subgroup CandidateH) :
+    Nat.card (candidateHSubgroupMap K) = Nat.card K := by
+  let e : K ≃* candidateHSubgroupMap K :=
+    Subgroup.equivMapOfInjective K CandidateH.subtype
+      (by intro x y h; exact Subtype.ext h)
+  exact (Nat.card_congr e.toEquiv).symm
+
+/-- Normal subgroups of the core are the subgroups of CandidateH, plus the
+whole core. -/
+noncomputable def candidateCoreNormalSubgroupEquiv :
+    NormalSubgroups CandidateCore ≃ Option (Subgroup CandidateH) where
+  toFun N :=
+    if h : N.1 = ⊤ then none else some (N.1.subgroupOf CandidateH)
+  invFun
+    | none => ⟨⊤, inferInstance⟩
+    | some K =>
+        ⟨candidateHSubgroupMap K, candidateHSubgroupMap_normal K⟩
+  left_inv N := by
+    by_cases htop : N.1 = ⊤
+    · simp [candidateCoreNormalSubgroupEquiv, htop]
+    · have hle : N.1 ≤ CandidateH := by
+        rcases candidateCore_normal_le_H_or_top N.1 N.2 with hle | htop'
+        · exact hle
+        · exact (htop htop').elim
+      simp [candidateCoreNormalSubgroupEquiv, htop]
+      apply Subtype.ext
+      exact Subgroup.map_subgroupOf_eq_of_le hle
+  right_inv o := by
+    cases o with
+    | none =>
+        simp [candidateCoreNormalSubgroupEquiv, candidateH_ne_top]
+    | some K =>
+        have hne : candidateHSubgroupMap K ≠ ⊤ := by
+          intro htop
+          apply candidateH_ne_top
+          apply top_le_iff.mp
+          rw [← htop]
+          exact candidateHSubgroupMap_le K
+        simp [candidateCoreNormalSubgroupEquiv, hne]
+        apply Subgroup.ext
+        intro x
+        constructor
+        · intro hx
+          rcases (Subgroup.mem_map).1 hx with ⟨y, hy, hxy⟩
+          have hyx : y = x := Subtype.ext hxy
+          simpa [hyx] using hy
+        · intro hx
+          exact (Subgroup.mem_map).2 ⟨x, hx, rfl⟩
+
+/-- The exact normal-subgroup order sum of the ZM core is 75,803. -/
+theorem candidateCore_normalSubgroupOrderSum :
+    normalSubgroupOrderSum CandidateCore = 75803 := by
+  classical
+  letI : Fintype (NormalSubgroups CandidateCore) := Fintype.ofFinite _
+  letI : Fintype (Subgroup CandidateH) := Fintype.ofFinite _
+  let e := candidateCoreNormalSubgroupEquiv
+  have hsumOption :
+      (∑ o : Option (Subgroup CandidateH), Nat.card (e.symm o).1) =
+        Nat.card CandidateCore +
+          ∑ K : Subgroup CandidateH, Nat.card K := by
+    rw [Fintype.sum_option]
+    simp [e, candidateCoreNormalSubgroupEquiv,
+      candidateHSubgroupMap_card]
+  have hsumH :
+      (∑ K : Subgroup CandidateH, Nat.card K) =
+        normalSubgroupOrderSum CandidateH :=
+    (normalSubgroupOrderSum_eq_sum_all_subgroups_of_cyclic CandidateH).symm
+  calc
+    normalSubgroupOrderSum CandidateCore =
+        ∑ N : NormalSubgroups CandidateCore, Nat.card N.1 := rfl
+    _ = ∑ o : Option (Subgroup CandidateH), Nat.card (e.symm o).1 := by
+          exact Fintype.sum_equiv e
+            (fun N => Nat.card N.1)
+            (fun o => Nat.card (e.symm o).1)
+            (by intro N; simp)
+    _ = Nat.card CandidateCore + normalSubgroupOrderSum CandidateH := by
+          rw [hsumOption, hsumH]
+    _ = 75803 := by
+          rw [candidateH_normalSubgroupOrderSum]
+          have hcard : Nat.card CandidateCore = 46683 := by
+            rw [Nat.card_eq_fintype_card, candidateCore_card]
+          omega
+
+end Leinster
