@@ -30,3 +30,4 @@ import Leinster.CandidateRegrouping
 
 import Leinster.Abundancy450329
 import Leinster.ThetaFrobeniusBridge
+import Leinster.TwoBlockTheta
