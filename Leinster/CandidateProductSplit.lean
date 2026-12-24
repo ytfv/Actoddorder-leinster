@@ -91,4 +91,12 @@ theorem candidate_has_odd_order_nonabelian_leinster :
     CandidateGroup h hnonabelian
   simpa [candidateGroup_card] using h'
 
+/-- The verified candidate inhabits the canonical infinitude predicate. -/
+theorem candidateGroup_hasOddOrderNonabelianLeinster :
+    HasOddOrderNonabelianLeinster 38886939 := by
+  have h := hasOddOrderNonabelianLeinster_of_group
+    CandidateGroup candidateGroup_isOddOrderNonabelianLeinster.1
+      candidateGroup_isOddOrderNonabelianLeinster.2
+  simpa [candidateGroup_card] using h
+
 end Leinster
