@@ -67,8 +67,11 @@ The same proposed argument gives
     |E_q| = 21 q^3,
     delta(E_q) = (29 q^3 + 1)/(21 q^3).
 
-If a cyclic correction C_n is coprime to E_q and normal-subgroup sums
-multiply, the exact Leinster equation becomes
+The normal-quotient centers of E_q are 3-groups: for the normal subgroups
+1, V, V⋊C_7, E_q, the quotient centers are respectively trivial, trivial,
+C_3, and trivial. The Goursat centrality argument therefore shows that
+every normal subgroup of E_q×C_n splits whenever 3∤n, even if n shares
+the primes 7 or q with E_q. Thus the exact Leinster equation becomes
 
     sigma(n)/n = 42 q^3/(29 q^3 + 1).
 
@@ -87,7 +90,7 @@ an odd integer n. That exact arithmetic problem is the main obstruction.
    classification for E_q.
 5. Derive D(E_q) and the exact correction equation.
 6. Find, then prove, infinitely many q and n satisfying the correction
-   equation and the required coprimality conditions.
+   equation and the required oddness and coprimality-to-3 conditions.
 7. Prove pairwise non-isomorphism, for example using strictly increasing
    orders, and package the final theorem.
 
