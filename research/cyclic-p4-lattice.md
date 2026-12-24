@@ -465,3 +465,29 @@ differences. It is stronger than the fixed \(p^2\) congruence, but it still
 does **not** show that the finite set of attainable profile values fills an
 interval or a long consecutive segment of this lattice. That coverage
 problem remains open.
+
+
+### An additional integrality condition on the correction
+
+There is a separate issue to keep explicit when combining the abundance
+approximation with the profile lattice. The exact equation is
+
+    D(profile) * σ(u) = 2 * |B| * u.
+
+Thus an approximate abundance value δ(u)=σ(u)/u does not by itself give an
+integer target in the profile lattice. Equivalently, the rational number
+
+    T_u = 2 * |B| * u / σ(u)
+
+must actually be an integer, so one needs
+
+    σ(u) ∣ 2 * |B| * u.
+
+The 3-adic valuation and congruence conditions above constrain σ(u) at p,
+but do not establish this global divisibility. Likewise, knowing that all
+profile sums are congruent modulo p²∏(q_i+1), or even that their differences
+have exactly that gcd, does not imply T_u lies in that residue class as an
+integer. Any exact lattice-coverage argument must therefore include both:
+(i) global integrality/divisibility of T_u, and (ii) membership of T_u in the
+attainable profile set. This is an additional proof obligation, not a
+consequence of abundance approximation.
