@@ -184,10 +184,10 @@ mixed expression is odd and exceeds the group order, under c2+c3≤p.
 The representation-theoretic classification and the distinct-character
 existence conditions still need a formal proof.
 
-The reference to “Gu's Lemma 8.1” above is not yet bibliographically
-identified or independently checked. The construction must not rely on
-that approximation claim until the exact paper, statement, and hypotheses
-are located and verified.
+An approximation lemma mentioned in an earlier draft has not been
+bibliographically identified or independently checked. No step in this
+construction relies on it; the correction-side approximation is developed
+explicitly below with its own hypotheses.
 
 ## 6. The fixed p² residue forces a p-adic condition on the correction
 
