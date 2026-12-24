@@ -57,7 +57,8 @@ theorem oddModuleCorrectionRatio_strictMono :
       have hfactor : 0 <
           (r : ℚ) ^ 2 + (r : ℚ) * (q : ℚ) + (q : ℚ) ^ 2 := by
         positivity
-      nlinarith [mul_pos hxy hfactor]
+      have hdiff : (0 : ℚ) < (r : ℚ) - (q : ℚ) := by linarith
+      nlinarith [mul_pos hdiff hfactor]
     have hqden : (0 : ℚ) < 29 * (q : ℚ) ^ 3 + 1 := by positivity
     have hrden : (0 : ℚ) < 29 * (r : ℚ) ^ 3 + 1 := by positivity
     apply (div_lt_div_iff₀ hqden hrden).2
