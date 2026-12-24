@@ -268,7 +268,7 @@ theorem orderThreeZM_cyclicSquare_correction_impossible
     rw [hb₀, ha₀, hk]
     ring
   have hX : Odd (r ^ 2 + r + 1) := by
-    refine ⟨2 * (2 * r₀ ^ 2 + 3 * r₀ + 1), ?_⟩
+    refine ⟨2 * (2 * r₀ ^ 2 + 2 * r₀ + 1), ?_⟩
     rw [hr₀]
     ring
   have hcoeff :
