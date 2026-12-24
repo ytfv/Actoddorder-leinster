@@ -1,5 +1,6 @@
 import Mathlib
 import Leinster.ZMArithmetic
+import Mathlib.GroupTheory.SpecificGroups.Cyclic
 import Leinster.SemidirectCenter
 
 /-!
@@ -18,6 +19,8 @@ namespace Leinster
 
 abbrev CandidateV := Multiplicative (ZMod 1729)
 abbrev CandidateK := Multiplicative (ZMod 27)
+
+deriving instance Fintype for CandidateCore
 
 /-- The scalar 653 is a unit modulo 1729. -/
 noncomputable def candidateZMScalarUnit : (ZMod 1729)ˣ :=
@@ -42,15 +45,17 @@ noncomputable def candidateZMScalarAut : MulAut CandidateV :=
 theorem candidateZMScalarAut_cube :
     candidateZMScalarAut ^ 3 = 1 := by
   ext x
-  change Multiplicative.ofAdd
-    (candidateZMScalarAddEquiv
-      (candidateZMScalarAddEquiv
-        (candidateZMScalarAddEquiv x.toAdd))) =
-    Multiplicative.ofAdd x.toAdd
-  congr 1
-  have hscalar : (653 : ZMod 1729) ^ 3 = 1 := by norm_num
-  simp [candidateZMScalarAddEquiv, candidateZMScalarUnit,
-    mul_assoc, hscalar]
+  change (candidateZMScalarUnit : ZMod 1729) *
+      ((candidateZMScalarUnit : ZMod 1729) *
+        ((candidateZMScalarUnit : ZMod 1729) * x.toAdd)) = x.toAdd
+  have hscalar : (candidateZMScalarUnit : ZMod 1729) ^ 3 = 1 := by
+    norm_num [candidateZMScalarUnit]
+  calc
+    (candidateZMScalarUnit : ZMod 1729) *
+        ((candidateZMScalarUnit : ZMod 1729) *
+          ((candidateZMScalarUnit : ZMod 1729) * x.toAdd)) =
+        (candidateZMScalarUnit : ZMod 1729) ^ 3 * x.toAdd := by ring
+    _ = x.toAdd := by rw [hscalar]; simp
 
 /-- The scalar automorphism is not the identity. -/
 theorem candidateZMScalarAut_ne_one :
@@ -66,7 +71,7 @@ theorem candidateZMScalarAut_ne_one :
       candidateZMScalarUnit]
   rw [hval] at h'
   have hcast : (653 : ZMod 1729) = 1 := by simpa using h'
-  norm_num at hcast
+  exact (by norm_num : (653 : ZMod 1729) ≠ 1) hcast
 
 /-- The scalar automorphism has exact order three. -/
 theorem candidateZMScalarAut_order :
@@ -78,16 +83,16 @@ theorem candidateZMScalarAut_order :
     exact candidateZMScalarAut_ne_one (orderOf_eq_one_iff.mp h)
   rcases (Nat.dvd_prime (by norm_num : Nat.Prime 3)).1 hdvd with h | h
   · exact (hne h).elim
-  · exact h.symm
+  · exact h
 
 /-- A chosen generator of the cyclic complement C27. -/
 noncomputable def candidateKGenerator : CandidateK :=
-  Classical.choose (IsCyclic.exists_generator CandidateK)
+  Classical.choose (IsCyclic.exists_generator (α := CandidateK))
 
 /-- The chosen element generates the whole complement. -/
 theorem candidateKGenerator_generates :
     ∀ x : CandidateK, x ∈ Subgroup.zpowers candidateKGenerator :=
-  Classical.choose_spec (IsCyclic.exists_generator CandidateK)
+  Classical.choose_spec (IsCyclic.exists_generator (α := CandidateK))
 
 /-- The chosen complement generator has order 27. -/
 theorem candidateKGenerator_order :
@@ -120,15 +125,19 @@ theorem candidateZMScalar_fixed_eq_one
     (x : CandidateV)
     (h : candidateZMScalarAut x = x) : x = 1 := by
   have hscalar :
-      (653 : ZMod 1729) * x.toAdd = x.toAdd := by
+      (candidateZMScalarUnit : ZMod 1729) * x.toAdd = x.toAdd := by
     have h' := congrArg Multiplicative.toAdd h
-    simpa [candidateZMScalarAut, candidateZMScalarAddEquiv,
-      candidateZMScalarUnit] using h'
-  have hmul : (652 : ZMod 1729) * x.toAdd = 0 := by
+    simpa [candidateZMScalarAut, candidateZMScalarAddEquiv] using h'
+  have hmul :
+      ((candidateZMScalarUnit : ZMod 1729) - 1) * x.toAdd = 0 := by
     calc
-      (652 : ZMod 1729) * x.toAdd =
-          (653 : ZMod 1729) * x.toAdd - x.toAdd := by ring
+      ((candidateZMScalarUnit : ZMod 1729) - 1) * x.toAdd =
+          (candidateZMScalarUnit : ZMod 1729) * x.toAdd - x.toAdd := by ring
       _ = 0 := by rw [hscalar]; ring
+  have hcoef :
+      (candidateZMScalarUnit : ZMod 1729) - 1 = 652 := by
+    norm_num [candidateZMScalarUnit]
+  rw [hcoef] at hmul
   let u : (ZMod 1729)ˣ :=
     ZMod.unitOfCoprime 652 (by norm_num [Nat.Coprime])
   have hu : (u : ZMod 1729) = 652 := by simp [u]
