@@ -6,10 +6,11 @@ namespace Leinster
 /-- In multiplicative notation, the candidate scalar is the 653rd power map. -/
 theorem candidateZMScalarAut_apply (v : CandidateV) :
     candidateZMScalarAut v = v ^ 653 := by
-  apply Multiplicative.toAdd_injective
-  simp [candidateZMScalarAut, candidateZMScalarAddEquiv,
-    candidateZMScalarUnit]
-
+  change Multiplicative.ofAdd
+    ((candidateZMScalarUnit : ZMod 1729) * v.toAdd) =
+      Multiplicative.ofAdd (653 * v.toAdd)
+  congr 1
+  norm_num [candidateZMScalarUnit]
 
 /-- Conjugation by an arbitrary semidirect-product element acts on V
 through its complement coordinate. -/
@@ -18,13 +19,8 @@ theorem candidateCore_commutator_with_inl
     x * SemidirectProduct.inl v * x⁻¹ *
         (SemidirectProduct.inl v)⁻¹ =
       SemidirectProduct.inl
-        (candidateZMAction x.right v * v⁻¹) := by
-  apply SemidirectProduct.ext
-  · simp [SemidirectProduct.mul_left, SemidirectProduct.mul_right,
-      SemidirectProduct.inv_left, SemidirectProduct.inv_right,
-      mul_assoc, mul_comm, mul_left_comm]
-  · simp [SemidirectProduct.mul_right, SemidirectProduct.inv_right,
-      mul_assoc]
+        (candidateZMAction x.right v * v⁻¹) :=
+  semidirect_inl_commutator candidateZMAction x v
 
 /-- Commuting with the complement generator modulo K kills the V-coordinate. -/
 theorem candidateCore_complement_commutator (x : CandidateCore) :
@@ -32,12 +28,42 @@ theorem candidateCore_complement_commutator (x : CandidateCore) :
         SemidirectProduct.inr candidateKGenerator⁻¹ * x⁻¹ =
       SemidirectProduct.inl
         (candidateZMScalarAut x.left * x.left⁻¹) := by
-  apply SemidirectProduct.ext
-  · simp [SemidirectProduct.mul_left, SemidirectProduct.mul_right,
-      SemidirectProduct.inv_left, SemidirectProduct.inv_right,
-      candidateZMAction_apply_generator, mul_assoc]
-  · simp [SemidirectProduct.mul_right, SemidirectProduct.inv_right,
-      mul_assoc]
+  have hx : x = SemidirectProduct.inl x.left *
+      SemidirectProduct.inr x.right :=
+    SemidirectProduct.inl_left_mul_inr_right x
+  have hK0 : x.right * candidateKGenerator⁻¹ * x.right⁻¹ =
+      candidateKGenerator⁻¹ := by
+    simp [mul_assoc, mul_comm, mul_left_comm]
+  have hK :
+      SemidirectProduct.inr x.right *
+          SemidirectProduct.inr candidateKGenerator⁻¹ *
+          (SemidirectProduct.inr x.right)⁻¹ =
+        SemidirectProduct.inr candidateKGenerator⁻¹ := by
+    simpa using congrArg
+      (SemidirectProduct.inr (φ := candidateZMAction)) hK0
+  calc
+    SemidirectProduct.inr candidateKGenerator * x *
+        SemidirectProduct.inr candidateKGenerator⁻¹ * x⁻¹ =
+      SemidirectProduct.inr candidateKGenerator *
+        SemidirectProduct.inl x.left *
+        (SemidirectProduct.inr x.right *
+          SemidirectProduct.inr candidateKGenerator⁻¹ *
+          (SemidirectProduct.inr x.right)⁻¹) *
+        (SemidirectProduct.inl x.left)⁻¹ := by
+          rw [hx]
+          simp only [map_inv]
+          group
+    _ = SemidirectProduct.inr candidateKGenerator *
+        SemidirectProduct.inl x.left *
+        SemidirectProduct.inr candidateKGenerator⁻¹ *
+        (SemidirectProduct.inl x.left)⁻¹ := by rw [hK]
+    _ = SemidirectProduct.inl
+        (candidateZMAction candidateKGenerator x.left * x.left⁻¹) :=
+      semidirect_inr_inl_commutator candidateZMAction
+        candidateKGenerator x.left
+    _ = SemidirectProduct.inl
+        (candidateZMScalarAut x.left * x.left⁻¹) := by
+      rw [candidateZMAction_apply_generator]
 
 /--
 Every element central modulo a normal subgroup of the candidate core has
