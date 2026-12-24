@@ -2,12 +2,15 @@ import Mathlib
 
 namespace Leinster.KernelCorrectionSearch
 
+set_option maxRecDepth 100000
+set_option maxHeartbeats 2000000
+
 def sigma (n : ℕ) : ℕ := ∑ d ∈ n.divisors, d
 
 /-- Nontrivial kernel whose prime divisors are all 1 modulo 3.
     Prime powers are allowed: the second exact search hit has 31^2 | m. -/
 def eligible (m : ℕ) : Bool :=
-  m > 1 && m.primeFactors.toList.all (fun p => p % 3 == 1)
+  m > 1 && m.primeFactorsList.all (fun p => p % 3 == 1)
 
 /-- Reduced numerator and denominator of the required abundancy of n. -/
 def target (m t : ℕ) : ℕ × ℕ :=
