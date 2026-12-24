@@ -298,40 +298,5 @@ theorem firstProjection_le_kernel_of_center_card_dvd_of_goursat
   exact firstProjection_mem_center_quotient N hN hp
 
 
-/--
-The quotient-center membership required above follows from the
-commutator calculation for every element of the first projection.
-Thus only the 3-primary cardinality bound remains candidate-specific.
--/
-theorem firstProjection_le_kernel_of_center_card_dvd_of_commutator
-    (N : Subgroup (G × A)) (hN : N.Normal) (k : ℕ)
-    (hcenterCard :
-      Nat.card (Subgroup.center
-        (QuotientGroup.quotient (firstAxisKernel N))) ∣ 3 ^ k)
-    (hexp : ∀ a : A, a ^ 833 = 1) :
-    firstProjection N ≤ firstAxisKernel N := by
-  apply firstProjection_le_kernel_of_center_card_dvd
-    N hN k hcenterCard ?_ hexp
-  intro p hp
-  rw [Subgroup.mem_center_iff]
-  intro q
-  obtain ⟨g, rfl⟩ := QuotientGroup.mk'_surjective (firstAxisKernel N) q
-  have hconj := firstProjection_conj_eq_quotient N hN hp g
-  have hmul :
-      QuotientGroup.mk' (firstAxisKernel N) g *
-          QuotientGroup.mk' (firstAxisKernel N) p *
-          (QuotientGroup.mk' (firstAxisKernel N) g)⁻¹ =
-        QuotientGroup.mk' (firstAxisKernel N) p := by
-    simpa using hconj
-  calc
-    QuotientGroup.mk' (firstAxisKernel N) g *
-        QuotientGroup.mk' (firstAxisKernel N) p =
-      (QuotientGroup.mk' (firstAxisKernel N) g *
-        QuotientGroup.mk' (firstAxisKernel N) p *
-        (QuotientGroup.mk' (firstAxisKernel N) g)⁻¹) *
-        QuotientGroup.mk' (firstAxisKernel N) g := by group
-    _ = QuotientGroup.mk' (firstAxisKernel N) p *
-        QuotientGroup.mk' (firstAxisKernel N) g := by rw [hmul]
-
 
 end Leinster
