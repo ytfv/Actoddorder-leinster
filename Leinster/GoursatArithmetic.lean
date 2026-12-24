@@ -38,4 +38,21 @@ theorem candidate_three_coprime_correction :
     Nat.Coprime 3 833 := by
   norm_num [Nat.Coprime]
 
+/--
+An element whose powers at two coprime exponents are both trivial is
+itself trivial. This is the elementwise form of the common-quotient
+obstruction used with the 3-primary center and the 833-factor.
+-/
+theorem eq_one_of_pow_eq_one_coprime
+    {G : Type*} [Group G] (x : G) (m n : ℕ)
+    (hcop : Nat.Coprime m n)
+    (hm : x ^ m = 1) (hn : x ^ n = 1) : x = 1 := by
+  have horder_m : orderOf x ∣ m := orderOf_dvd_of_pow_eq_one hm
+  have horder_n : orderOf x ∣ n := orderOf_dvd_of_pow_eq_one hn
+  have hdiv : orderOf x ∣ Nat.gcd m n := Nat.dvd_gcd horder_m horder_n
+  have hgcd : Nat.gcd m n = 1 := hcop.gcd_eq_one
+  have horder_one : orderOf x = 1 :=
+    Nat.dvd_one.mp (by simpa [hgcd] using hdiv)
+  exact orderOf_eq_one_iff.mp horder_one
+
 end Leinster
