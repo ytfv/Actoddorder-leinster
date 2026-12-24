@@ -138,3 +138,27 @@ Reproduce with `python3 research/search_zm_square_cores.py`
 ZM class; in particular, when r^2+r+1 is squarefree, every group of
 that order is a ZM group, so no core exists for those r in the searched
 range. This is still a bounded computation, not a general theorem.
+
+## Necessary cyclic abelianization of any core
+
+There is a useful restriction that does not assume a ZM structure.
+If B has order Q=r^2+r+1 and D(B)=2r^2, then the sum of the
+orders of all proper normal subgroups (including 1) is
+
+    D(B)-|B| = r^2-r-1 < Q.
+
+Fix a prime p dividing Q. If B had p-rank at least two in its
+abelianization B/[B,B], then there would be at least p+1 distinct
+surjective homomorphisms B→C_p up to multiplication by a nonzero
+scalar, hence at least p+1 distinct normal subgroups of index p.
+Their orders alone would sum to
+
+    (p+1)Q/p > Q,
+
+contradicting the preceding proper-normal-subgroup mass. Therefore
+every Sylow subgroup of the abelianization is cyclic, so the
+abelianization itself must be cyclic.
+
+Thus a square-core candidate must be nonabelian with cyclic
+abelianization. This is a general necessary condition, independent of
+the bounded ZM searches.
