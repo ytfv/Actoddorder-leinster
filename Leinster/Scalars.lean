@@ -63,7 +63,7 @@ theorem scalar_thirteen_fixed_point_eq_zero (x : ZMod 13)
       intro hz
       have hdiv : 13 ∣ 2 := (ZMod.natCast_eq_zero_iff 2 13).1 hz
       norm_num at hdiv
-    exact htwo hzero
+    exact False.elim (htwo hzero)
   · exact hx
 
 /-- The nontrivial order-three scalar on F₁₉ has no nonzero fixed point. -/
@@ -80,7 +80,7 @@ theorem scalar_nineteen_fixed_point_eq_zero (x : ZMod 19)
       intro hz
       have hdiv : 19 ∣ 6 := (ZMod.natCast_eq_zero_iff 6 19).1 hz
       norm_num at hdiv
-    exact hsix hzero
+    exact False.elim (hsix hzero)
   · exact hx
 
 /--
