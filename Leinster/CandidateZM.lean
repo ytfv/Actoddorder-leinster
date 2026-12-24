@@ -20,8 +20,6 @@ namespace Leinster
 abbrev CandidateV := Multiplicative (ZMod 1729)
 abbrev CandidateK := Multiplicative (ZMod 27)
 
-deriving instance Fintype for CandidateCore
-
 /-- The scalar 653 is a unit modulo 1729. -/
 noncomputable def candidateZMScalarUnit : (ZMod 1729)ˣ :=
   ZMod.unitOfCoprime 653 (by norm_num [Nat.Coprime])
@@ -120,6 +118,8 @@ theorem candidateZMAction_apply_generator :
 /-- The concrete semidirect-product core ZM(1729,27,653). -/
 abbrev CandidateCore := CandidateV ⋊[candidateZMAction] CandidateK
 
+deriving instance Fintype for CandidateCore
+
 /-- A vector fixed by the order-three scalar must be zero. -/
 theorem candidateZMScalar_fixed_eq_one
     (x : CandidateV)
@@ -211,7 +211,7 @@ theorem candidateZMScalarAut_moves_one :
   have hcast : (653 : ZMod 1729) = 1 := by
     simpa [candidateZMScalarAut, candidateZMScalarAddEquiv,
       candidateZMScalarUnit] using h'
-  norm_num at hcast
+  exact (by norm_num : (653 : ZMod 1729) ≠ 1) hcast
 
 /-- The semidirect-product core is genuinely nonabelian. -/
 theorem candidateCore_nonabelian :
