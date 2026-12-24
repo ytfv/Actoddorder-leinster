@@ -29,7 +29,7 @@ theorem fixedCoreTowerRatio_succ (t : ℕ) :
   unfold fixedCoreTowerRatio
   have hp : (0 : ℚ) < (3 : ℚ) ^ t := by positivity
   have hpowge : (1 : ℚ) ≤ (3 : ℚ) ^ t :=
-    one_le_pow₀ (by norm_num : (1 : ℚ) ≤ 3) t
+    one_le_pow₀ (by norm_num : (1 : ℚ) ≤ 3)
   have hpow : (3 : ℚ) ^ t < (3 : ℚ) ^ (t + 1) := by
     rw [pow_succ]
     nlinarith [hpowge]
@@ -102,6 +102,6 @@ theorem fixedCoreCorrectionTarget (t : ℕ) :
   have hden : (2849 : ℚ) * (3 : ℚ) ^ t - 1120 ≠ 0 := ne_of_gt hd
   have hpowne : (3 : ℚ) ^ t ≠ 0 := ne_of_gt hp
   field_simp [hden, hpowne]
-  <;> ring
+  <;> ring_nf
 
 end Leinster
