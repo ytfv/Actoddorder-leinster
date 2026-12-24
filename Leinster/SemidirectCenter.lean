@@ -26,7 +26,7 @@ theorem semidirect_center_left_eq_one
   rw [Subgroup.mem_center_iff] at hx
   apply hfixed
   intro k
-  have hcomm := hx (SemidirectProduct.inr k)
+  have hcomm := hx (SemidirectProduct.inr (φ := φ) k)
   have hleft := congrArg SemidirectProduct.left hcomm
   simpa using hleft
 
@@ -41,7 +41,7 @@ theorem semidirect_center_right_mem_ker
     (by rwa [Subgroup.mem_center_iff])
   change φ x.right = 1
   ext v
-  have hcomm := hx (SemidirectProduct.inl v)
+  have hcomm := hx (SemidirectProduct.inl (φ := φ) v)
   have hcoord := congrArg SemidirectProduct.left hcomm
   have hv : v = φ x.right v := by
     simpa [hleft] using hcoord
