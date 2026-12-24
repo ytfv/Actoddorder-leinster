@@ -253,7 +253,7 @@ theorem oddModule_residual_ratio_not_frobenius
       apply (div_le_div_iff₀ (mul_pos hRposQ hmposQ) (by norm_num)).2
       have hmul : 379 * 380 ≤ R * m := by nlinarith
       have hmulQ : (379 : ℚ) * 380 ≤ (R : ℚ) * (m : ℚ) := by
-        exact_mod_cast hmul
+        simpa using (show (379 : ℚ) * 380 ≤ (R : ℚ) * (m : ℚ) by exact_mod_cast hmul)
       exact hmulQ
     have hleft :
         1 + 1 / (R : ℚ) + 1 / ((R : ℚ) * (m : ℚ)) ≤
