@@ -101,7 +101,7 @@ theorem infinitelyMany_iff_unbounded :
     by_contra hnot
     have hfinite :
         ({n : ℕ | HasOddOrderNonabelianLeinster n} : Set ℕ).Finite :=
-      Set.not_infinite_iff_finite.mp hnot
+      not_infinite_iff_finite.mp hnot
     obtain ⟨M, hM⟩ := hfinite.bddAbove
     obtain ⟨n, hn, hmem⟩ := h M
     exact (not_lt_of_ge (hM hmem)) hn
