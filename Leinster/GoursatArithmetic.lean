@@ -22,7 +22,8 @@ theorem zmod7_addHom_fixed_by_double_is_zero
       f (x + x) = f ((2 : ZMod 7) * x) := by congr 1 <;> ring
       _ = f x := h x
   rw [map_add] at hx
-  exact add_left_cancel hx
+  have hx' : f x + f x = f x + 0 := by simpa using hx
+  exact add_left_cancel hx'
 
 /-- The candidate factors have exactly one common prime factor. -/
 theorem candidate_order_gcd :
