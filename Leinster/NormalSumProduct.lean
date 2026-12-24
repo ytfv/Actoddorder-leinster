@@ -58,7 +58,11 @@ private theorem firstAxisKernel_prod
     firstAxisKernel (H.prod K) = H := by
   ext x
   change (x ∈ H ∧ (1 : A) ∈ K) ↔ x ∈ H
-  simp
+  constructor
+  · intro hx
+    exact hx.1
+  · intro hx
+    exact ⟨hx, one_mem K⟩
 
 private theorem secondAxisKernel_prod
     {G A : Type*} [Group G] [Group A]
@@ -66,7 +70,11 @@ private theorem secondAxisKernel_prod
     secondAxisKernel (H.prod K) = K := by
   ext x
   change ((1 : G) ∈ H ∧ x ∈ K) ↔ x ∈ K
-  simp
+  constructor
+  · intro hx
+    exact hx.2
+  · intro hx
+    exact ⟨one_mem H, hx⟩
 
 private def prodSubtypeEquiv
     {G A : Type*} [Group G] [Group A]
@@ -133,17 +141,22 @@ theorem normalSubgroupOrderSumSubtype_mul_of_split
               (secondAxisKernel N.1)
     _ = ∑ P : NormalSubgroups G × NormalSubgroups A,
           Nat.card P.1.1 * Nat.card P.2.1 := by
-            apply Fintype.sum_congr
-            intro P
-            exact natCard_prod_subgroup P.1.1 P.2.1
+            simp_rw [natCard_prod_subgroup]
     _ =
         (∑ H : NormalSubgroups G, Nat.card H.1) *
           (∑ K : NormalSubgroups A, Nat.card K.1) := by
             rw [Fintype.sum_prod_type]
-            exact (Finset.sum_mul_sum
-              (s := Finset.univ) (t := Finset.univ)
-              (f := fun H : NormalSubgroups G => Nat.card H.1)
-              (g := fun K : NormalSubgroups A => Nat.card K.1)).symm
+            calc
+              (∑ H : NormalSubgroups G,
+                  ∑ K : NormalSubgroups A, Nat.card H.1 * Nat.card K.1) =
+                ∑ H : NormalSubgroups G,
+                  Nat.card H.1 * (∑ K : NormalSubgroups A, Nat.card K.1) := by
+                    apply Finset.sum_congr rfl
+                    intro H hH
+                    rw [← Finset.mul_sum]
+              _ = (∑ H : NormalSubgroups G, Nat.card H.1) *
+                    (∑ K : NormalSubgroups A, Nat.card K.1) := by
+                    rw [Finset.sum_mul]
 
 theorem normalSubgroupOrderSum_mul_of_split
     {G A : Type*} [Group G] [Group A] [Fintype G] [Fintype A]
