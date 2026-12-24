@@ -263,12 +263,12 @@ theorem orderThreeZM_cyclicSquare_correction_impossible
   rcases h3 with ⟨k, hk⟩
   let d : ℕ := 3 ^ t * b + k * a
   have hd : Odd d := by
-    refine ⟨2 * (2 * k * b₀ + k + b₀ + k * a₀), ?_⟩
+    refine ⟨2 * k * b₀ + k + b₀ + k * a₀, ?_⟩
     dsimp [d]
     rw [hb₀, ha₀, hk]
     ring
   have hX : Odd (r ^ 2 + r + 1) := by
-    refine ⟨2 * (2 * r₀ ^ 2 + 2 * r₀ + 1), ?_⟩
+    refine ⟨2 * r₀ ^ 2 + 3 * r₀ + 1, ?_⟩
     rw [hr₀]
     ring
   have hcoeff :
