@@ -62,3 +62,48 @@ theorem dual_eigenvalues_disjoint :
   decide
 
 end Leinster.OddModule
+
+
+/-! ## Exact nontriviality and dual-character certificates
+
+The identities above show that the proposed generators have orders dividing
+7 and 3.  The following certificates rule out the identity cases.  Together
+with primality of 7 and 3, these are the elementary inputs needed to prove
+that the generated cyclic subgroups have exact orders 7 and 3.
+-/
+
+/-- The diagonal generator is not the identity. -/
+theorem A_ne_one : A ≠ 1 := by
+  decide
+
+/-- The coordinate permutation is not the identity. -/
+theorem B_ne_one : B ≠ 1 := by
+  decide
+
+/-- The inverse of the first eigenvalue is 25 in F_29. -/
+theorem eigenvalue_0_inverse : (7 : F) * 25 = 1 := by
+  norm_num
+
+/-- The inverse of the second eigenvalue is 16 in F_29. -/
+theorem eigenvalue_1_inverse : (20 : F) * 16 = 1 := by
+  norm_num
+
+/-- The inverse of the third eigenvalue is 24 in F_29. -/
+theorem eigenvalue_2_inverse : (23 : F) * 24 = 1 := by
+  norm_num
+
+/-- The proposed dual eigenvalues are exactly the coordinatewise inverses. -/
+theorem dual_eigenvalues_are_inverses :
+    (7 : F) * 25 = 1 ∧ (20 : F) * 16 = 1 ∧ (23 : F) * 24 = 1 := by
+  exact ⟨eigenvalue_0_inverse, eigenvalue_1_inverse, eigenvalue_2_inverse⟩
+
+/-- The three dual eigenvalues are pairwise distinct. -/
+theorem dual_eigenvalues_distinct :
+    (25 : F) ≠ 16 ∧ (25 : F) ≠ 24 ∧ (16 : F) ≠ 24 := by
+  norm_num
+
+/-- Neither the original nor dual eigenvalue set contains zero. -/
+theorem eigenvalues_nonzero :
+    (7 : F) ≠ 0 ∧ (20 : F) ≠ 0 ∧ (23 : F) ≠ 0 ∧
+    (25 : F) ≠ 0 ∧ (16 : F) ≠ 0 ∧ (24 : F) ≠ 0 := by
+  norm_num
