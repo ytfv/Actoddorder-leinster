@@ -21,6 +21,7 @@ theorem fixedCoreCorrection_prime_bound (t n : ℕ)
     Nat.sub_add_cancel hp'
   by_contra hnot
   have hn5 : 5 ≤ n := by omega
+  have hd' := congrArg (fun x : ℕ => n * x) hd
   nlinarith [Nat.mul_le_mul_right (3 ^ t) hn5]
 
 /-- The fixed-core tower admits no prime correction satisfying the
