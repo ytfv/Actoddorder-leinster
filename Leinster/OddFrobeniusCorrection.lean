@@ -71,4 +71,29 @@ theorem oddFrobeniusEquation_iff
         u * (p ^ 3 - p ^ 2 - p - 1) * B - B := by
   constructor <;> intro h <;> linarith
 
+/--
+The compact odd-Frobenius Leinster equation forces the complement prime
+(or, more generally, the complement parameter) to divide the total
+normal-subgroup sum S+B of the core.  This is the reduction modulo u
+that must be imposed when selecting the Frobenius kernel prime.
+-/
+theorem oddFrobeniusEquation_forces_dvd
+    (p u S L B : ℤ)
+    (h : S + u * L =
+      (u * (p ^ 3 - p ^ 2 - p - 1) - 1) * B) :
+    u ∣ S + B := by
+  refine ⟨(p ^ 3 - p ^ 2 - p - 1) * B - L, ?_⟩
+  nlinarith
+
+/--
+Equivalently, the total core normal-subgroup sum is zero modulo the
+Frobenius complement parameter.
+-/
+theorem oddFrobeniusEquation_mod
+    (p u S L B : ℤ)
+    (h : S + u * L =
+      (u * (p ^ 3 - p ^ 2 - p - 1) - 1) * B) :
+    S + B = u * ((p ^ 3 - p ^ 2 - p - 1) * B - L) := by
+  nlinarith
+
 end Leinster
