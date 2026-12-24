@@ -56,7 +56,9 @@ theorem oddModuleZM_denominator_dvd
     _ = 13 * oddModuleCorrectionDenominator q * pPow * m -
           29 * oddModuleCorrectionNumerator q * pPow * m := by ring
     _ = 13 * oddModuleCorrectionDenominator q * pPow * m -
-          29 * S * oddModuleCorrectionDenominator q * sigma := by
+          29 * (oddModuleCorrectionNumerator q * pPow * m) := by ring
+    _ = 13 * oddModuleCorrectionDenominator q * pPow * m -
+          29 * (S * oddModuleCorrectionDenominator q * sigma) := by
             rw [hEq']
     _ = oddModuleCorrectionDenominator q *
           (13 * pPow * m - 29 * S * sigma) := by ring
