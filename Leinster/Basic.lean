@@ -11,8 +11,9 @@ namespace Leinster
 
 /-- The contribution of a subgroup to the normal-subgroup order sum. -/
 noncomputable def normalSubgroupOrderTerm
-    (G : Type*) [Group G] [Fintype G] (H : Subgroup G) : ℕ :=
-  if H.Normal then Nat.card H else 0
+    (G : Type*) [Group G] [Fintype G] (H : Subgroup G) : ℕ := by
+  classical
+  exact if H.Normal then Nat.card H else 0
 
 /-- The sum of the orders of all normal subgroups of a finite group. -/
 noncomputable def normalSubgroupOrderSum
@@ -25,12 +26,14 @@ noncomputable def normalSubgroupOrderSum
 @[simp] theorem normalSubgroupOrderTerm_bot
     (G : Type*) [Group G] [Fintype G] :
     normalSubgroupOrderTerm G (⊥ : Subgroup G) = 1 := by
+  classical
   simp [normalSubgroupOrderTerm]
 
 /-- The whole group is normal and contributes exactly the order of the group. -/
 @[simp] theorem normalSubgroupOrderTerm_top
     (G : Type*) [Group G] [Fintype G] :
     normalSubgroupOrderTerm G (⊤ : Subgroup G) = Fintype.card G := by
+  classical
   simp [normalSubgroupOrderTerm]
 
 /-- A finite group is Leinster if its normal-subgroup order sum is twice its order. -/
