@@ -48,13 +48,13 @@ def search (mMax tMax nMax : ℕ) : List (ℕ × ℕ × ℕ) := Id.run do
   return out.reverse
 
 /-- A small numerical check for the known candidate. -/
-example : target 1729 3 = (1026, 833) := by decide
+example : target 1729 3 = (1026, 833) := by native_decide
 
 -- The prime-power kernel from the second independently found candidate.
-example : eligible 87451 = true := by decide
-example : target 87451 3 = (17298, 13945) := by decide
-example : sigma 69725 = 86490 := by decide
-example : 69725 ∈ corrections 87451 3 100000 := by decide
+example : eligible 87451 = true := by native_decide
+example : target 87451 3 = (17298, 13945) := by native_decide
+example : sigma 69725 = 86490 := by native_decide
+example : 69725 ∈ corrections 87451 3 100000 := by native_decide
 
 -- Exact bounded scan, including prime-power kernels:
 #eval search 100000 8 100000
