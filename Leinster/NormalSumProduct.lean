@@ -85,7 +85,9 @@ private theorem map_fst_prod
     rcases (Subgroup.mem_map).1 hx with ⟨z, hz, hzx⟩
     rcases z with ⟨g, a⟩
     have hz' := (Subgroup.mem_prod).1 hz
-    simpa using hz'.1
+    have hgx : g = x := by simpa using hzx
+    subst x
+    exact hz'.1
   · intro hx
     apply (Subgroup.mem_map).2
     refine ⟨(x, 1), (Subgroup.mem_prod).2 ⟨hx, one_mem K⟩, rfl⟩
@@ -100,7 +102,9 @@ private theorem map_snd_prod
     rcases (Subgroup.mem_map).1 hx with ⟨z, hz, hzx⟩
     rcases z with ⟨g, a⟩
     have hz' := (Subgroup.mem_prod).1 hz
-    simpa using hz'.2
+    have hay : a = x := by simpa using hzx
+    subst x
+    exact hz'.2
   · intro hx
     apply (Subgroup.mem_map).2
     refine ⟨(1, x), (Subgroup.mem_prod).2 ⟨one_mem H, hx⟩, rfl⟩
@@ -174,8 +178,12 @@ theorem normalSubgroupOrderSumSubtype_mul_of_split
     (∑ N : NormalSubgroups (G × A), Fintype.card N.1) =
         ∑ P : NormalSubgroups G × NormalSubgroups A,
           Fintype.card (P.1.1.prod P.2.1) := by
-            exact Equiv.sum_comp e.symm
+            exact Fintype.sum_equiv e
+              (fun N => Fintype.card N.1)
               (fun P => Fintype.card (P.1.1.prod P.2.1))
+              (fun N => by
+                rw [hSplit N]
+                exact card_prod_subgroup _ _)
     _ = ∑ P : NormalSubgroups G × NormalSubgroups A,
           Fintype.card P.1.1 * Fintype.card P.2.1 := by
             apply Fintype.sum_congr
@@ -184,7 +192,8 @@ theorem normalSubgroupOrderSumSubtype_mul_of_split
     _ =
         (∑ H : NormalSubgroups G, Fintype.card H.1) *
           (∑ K : NormalSubgroups A, Fintype.card K.1) := by
-            simp [Fintype.sum_prod_type, Finset.sum_mul_sum]
+            rw [Fintype.sum_prod_type]
+            rw [← Finset.mul_sum, ← Finset.sum_mul]
 
 /-- Multiplicativity for the original normal-subgroup order sum. -/
 theorem normalSubgroupOrderSum_mul_of_split
