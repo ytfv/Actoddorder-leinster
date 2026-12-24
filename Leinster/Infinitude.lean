@@ -53,4 +53,39 @@ theorem infinitelyMany_of_strictMono_family
   exact Set.Infinite.mono hsub hrange
 
 
+
+
+/--
+An infinite set of natural-number orders is unbounded.  This turns the
+set-theoretic infinitude target into the explicit "larger than any bound"
+form requested in the research problem.
+-/
+theorem exists_order_above_of_infinite
+    (h : InfinitelyManyOddOrderNonabelianLeinsterGroups) (M : ℕ) :
+    ∃ n, M < n ∧ HasOddOrderNonabelianLeinster n := by
+  change Set.Infinite {n : ℕ | HasOddOrderNonabelianLeinster n} at h
+  by_contra hnot
+  have hbound : ∀ n, HasOddOrderNonabelianLeinster n → n ≤ M := by
+    intro n hn
+    by_contra hgt
+    exact hnot ⟨n, Nat.lt_of_not_ge hgt, hn⟩
+  have hsub :
+      {n : ℕ | HasOddOrderNonabelianLeinster n} ⊆ Set.Iic M := by
+    intro n hn
+    exact hbound n hn
+  have hfinite : ({n : ℕ | HasOddOrderNonabelianLeinster n} : Set ℕ).Finite :=
+    (Set.finite_Iic M).subset hsub
+  exact h hfinite
+
+/--
+A strictly increasing family gives a qualifying odd-order nonabelian
+Leinster group above every prescribed order bound.
+-/
+theorem exists_order_above_of_strictMono_family
+    (f : ℕ → ℕ) (hf : StrictMono f)
+    (hfamily : ∀ k, HasOddOrderNonabelianLeinster (f k)) (M : ℕ) :
+    ∃ n, M < n ∧ HasOddOrderNonabelianLeinster n := by
+  exact exists_order_above_of_infinite
+    (infinitelyMany_of_strictMono_family f hf hfamily) M
+
 end Leinster
