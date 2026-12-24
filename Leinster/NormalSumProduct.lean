@@ -200,4 +200,25 @@ theorem normalSubgroupOrderSum_mul_of_split
     normalSubgroupOrderSum_eq_subtype]
   exact normalSubgroupOrderSumSubtype_mul_of_split hSplit
 
+
+/--
+Normal-subgroup order sums multiply when the central Goursat quotient is
+killed by m and the second factor has a coprime exponent n. This permits
+shared primes in the group orders, provided they do not survive in the
+common abelian quotient.
+-/
+theorem normalSubgroupOrderSum_mul_of_coprime_exponents
+    {G A : Type*} [Group G] [Group A] [Fintype G] [Fintype A]
+    (m n : ℕ) (hcop : Nat.Coprime m n)
+    (hexp : ∀ a : A, a ^ n = 1)
+    (hcenter : ∀ N : Subgroup (G × A), N.Normal →
+      ∀ g : G, g ∈ firstProjection N →
+        g ^ m ∈ firstAxisKernel N) :
+    normalSubgroupOrderSum (G × A) =
+      normalSubgroupOrderSum G * normalSubgroupOrderSum A := by
+  apply normalSubgroupOrderSum_mul_of_split
+  intro N
+  exact normal_subgroup_splits_of_coprime_powers
+    N.1 N.2 m n hcop hexp (hcenter N.1 N.2)
+
 end Leinster
