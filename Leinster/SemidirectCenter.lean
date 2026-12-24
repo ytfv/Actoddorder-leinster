@@ -68,4 +68,25 @@ theorem semidirectCenterRightHom_injective
     simp [hx, hy]
   · exact congrArg Subtype.val hxy
 
+
+/--
+The order of the center divides the order of the action kernel.
+The embedding above identifies the center with a subgroup of that
+kernel, so Lagrange's theorem applies.
+-/
+theorem semidirect_center_card_dvd_action_kernel
+    (hfixed : ∀ v : V, (∀ k : K, φ k v = v) → v = 1) :
+    Nat.card (Subgroup.center (V ⋊[φ] K)) ∣ Nat.card φ.ker := by
+  let f := semidirectCenterRightHom φ hfixed
+  have hf : Function.Injective f :=
+    semidirectCenterRightHom_injective φ hfixed
+  let e : Subgroup.center (V ⋊[φ] K) ≃* f.range :=
+    MulEquiv.ofBijective f.rangeRestrict
+      ⟨hf, f.rangeRestrict_surjective⟩
+  calc
+    Nat.card (Subgroup.center (V ⋊[φ] K)) = Nat.card f.range :=
+      Nat.card_congr e.toEquiv
+    _ ∣ Nat.card φ.ker :=
+      Subgroup.card_dvd_of_le (le_top : f.range ≤ ⊤)
+
 end Leinster
