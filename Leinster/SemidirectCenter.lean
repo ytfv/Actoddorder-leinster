@@ -167,7 +167,9 @@ theorem semidirect_inl_commutator
         (a * φ k v * a⁻¹ * v⁻¹) := by
           simp only [← map_mul, ← map_inv]
     _ = SemidirectProduct.inl (φ k v * v⁻¹) := by
-          congr 1
+          simp only [map_inv]
+          rw [← map_mul, ← map_mul, ← map_mul]
+          apply SemidirectProduct.inl_injective
           abel
 
 /-- The reverse semidirect commutator is the inverse of the forward one. -/
