@@ -168,7 +168,7 @@ theorem cyclicSquarePell_core_orders_unbounded (M : ℕ) :
     | zero => omega
     | succ n ih =>
         have hstep := hstrict (Nat.lt_succ_self n)
-        omega
+        exact le_trans (Nat.succ_le_succ ih) (Nat.succ_le_of_lt hstep)
   exact ⟨M + 1, by have := hlower (M + 1); omega⟩
 
 
