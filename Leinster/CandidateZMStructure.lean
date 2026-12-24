@@ -233,4 +233,71 @@ theorem candidateK_zpowers_eq_top_of_not_mem_kernel
     rw [Nat.card_congr Subgroup.topEquiv, hcardK]
   exact (IsCyclic.subgroup_eq_iff_card_eq).2 (by rw [hcardZ, hcardTop])
 
+
+/-- Conjugating a core element by a V-element isolates the action commutator. -/
+theorem candidateCore_left_commutator (x : CandidateCore) (v : CandidateV) :
+    SemidirectProduct.inl v * x * SemidirectProduct.inl v⁻¹ * x⁻¹ =
+      SemidirectProduct.inl
+        ((candidateZMActionCommutatorHom x.right v)⁻¹) := by
+  apply SemidirectProduct.ext
+  · simp [candidateZMActionCommutatorHom, SemidirectProduct.mul_left,
+      SemidirectProduct.mul_right, SemidirectProduct.inv_left,
+      SemidirectProduct.inv_right, mul_assoc, mul_comm, mul_left_comm]
+  · simp [SemidirectProduct.mul_right, SemidirectProduct.inv_right]
+
+/--
+A normal subgroup of the core which is not contained in the cyclic
+action-kernel preimage is the whole core.  Its element outside that
+preimage induces a surjective commutator map on V, forcing V into the
+normal subgroup; that complement element then generates C27.
+-/
+theorem candidateCore_normal_eq_top_of_not_le_H
+    (N : Subgroup CandidateCore) (hN : N.Normal)
+    (hnot : ¬ N ≤ CandidateH) : N = ⊤ := by
+  classical
+  have hexists : ∃ x : CandidateCore, x ∈ N ∧ x ∉ CandidateH := by
+    by_contra h
+    apply hnot
+    intro x hx
+    by_contra hxH
+    exact h ⟨x, hx, hxH⟩
+  obtain ⟨x, hx, hxH⟩ := hexists
+  have hk : x.right ∉ CandidateL := by
+    change x.right ∉ CandidateL
+    exact hxH
+  have hV : ∀ v : CandidateV, SemidirectProduct.inl v ∈ N := by
+    intro v
+    obtain ⟨w, hw⟩ :=
+      candidateZMActionCommutatorHom_surjective x.right hk v⁻¹
+    have hconj := hN.conj_mem x hx (SemidirectProduct.inl w)
+    have hmul := N.mul_mem hconj (N.inv_mem hx)
+    have hcomm :
+        SemidirectProduct.inl
+          ((candidateZMActionCommutatorHom x.right w)⁻¹) ∈ N := by
+      simpa [candidateCore_left_commutator] using hmul
+    simpa [hw] using hcomm
+  have hleft : SemidirectProduct.inl x.left⁻¹ ∈ N := hV _
+  have hmul := N.mul_mem hleft hx
+  have hright : SemidirectProduct.inr x.right ∈ N := by
+    rw [SemidirectProduct.inl_left_mul_inr_right x] at hmul
+    simpa using hmul
+  have hgenTop := candidateK_zpowers_eq_top_of_not_mem_kernel x.right hk
+  have hgenmem : candidateKGenerator ∈ Subgroup.zpowers x.right := by
+    rw [hgenTop]
+    exact Subgroup.mem_top _
+  have hinrGen : SemidirectProduct.inr candidateKGenerator ∈ N := by
+    rcases Subgroup.mem_zpowers_iff.mp hgenmem with ⟨n, hn⟩
+    rw [hn]
+    simpa using N.zpow_mem hright n
+  have hrightAll : ∀ k : CandidateK, SemidirectProduct.inr k ∈ N := by
+    intro k
+    rcases Subgroup.mem_zpowers_iff.mp (candidateKGenerator_generates k)
+      with ⟨n, hn⟩
+    rw [hn]
+    simpa using N.zpow_mem hinrGen n
+  apply le_antisymm le_top
+  intro z hz
+  rw [SemidirectProduct.inl_left_mul_inr_right z]
+  exact N.mul_mem (hV z.left) (hrightAll z.right)
+
 end Leinster
