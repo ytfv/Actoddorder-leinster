@@ -26,9 +26,11 @@ theorem primeKernelTowerRatio_succ (p t : ℕ) (hp : 2 ≤ p) :
   have hpQ : (0 : ℚ) < (p : ℚ) := by
     exact_mod_cast (show 0 < p by omega)
   have hpowpos : (0 : ℚ) < (3 : ℚ) ^ t := by positivity
+  have hpowge : (1 : ℚ) ≤ (3 : ℚ) ^ t :=
+    one_le_pow₀ (by norm_num : (1 : ℚ) ≤ 3) t
   have hpow : (3 : ℚ) ^ t < (3 : ℚ) ^ (t + 1) := by
     rw [pow_succ]
-    nlinarith [hpowpos]
+    nlinarith [hpowge] [hpowpos]
   have hinv : 1 / (3 : ℚ) ^ (t + 1) < 1 / (3 : ℚ) ^ t :=
     one_div_lt_one_div_of_lt hpowpos hpow
   have hcoef : (0 : ℚ) < ((p : ℚ) + 1) / (2 * (p : ℚ)) := by
