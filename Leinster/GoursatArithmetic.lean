@@ -19,7 +19,7 @@ theorem divisor_of_prime_power_and_coprime_eq_one
     (hpow : d ∣ p ^ k) (hn : d ∣ n) : d = 1 := by
   have hcop' : Nat.Coprime (p ^ k) n := hcop.pow_left k
   have hdg : d ∣ Nat.gcd (p ^ k) n := Nat.dvd_gcd hpow hn
-  have hg : Nat.gcd (p ^ k) n = 1 := hcop'.gcd_eq_one
+  have hg : Nat.gcd (p ^ k) n = 1 := hcop'
   exact Nat.dvd_one.mp (by simpa [hg] using hdg)
 
 /-- The candidate Goursat quotient has trivial order. -/
