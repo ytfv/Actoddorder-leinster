@@ -23,7 +23,7 @@ def HasOddOrderNonabelianLeinster (n : ℕ) : Prop :=
 /-- Any finite odd-order nonabelian Leinster group is a witness for its
 own order predicate. -/
 theorem hasOddOrderNonabelianLeinster_of_group
-    (G : Type*) [Group G] [Fintype G]
+    (G : Type) [Group G] [Fintype G]
     (h : IsOddOrderLeinster G)
     (hnonabelian : ∃ x y : G, x * y ≠ y * x) :
     HasOddOrderNonabelianLeinster (Fintype.card G) := by
@@ -79,7 +79,7 @@ theorem exists_order_above_of_strictMono_family
 /-- A family of finite groups with strictly increasing orders proves the
 infinitude target once each member is odd-order, Leinster, and nonabelian. -/
 theorem infinitelyMany_of_finite_group_family
-    (G : ℕ → Type*) [∀ n, Group (G n)] [∀ n, Fintype (G n)]
+    (G : ℕ → Type) [∀ n, Group (G n)] [∀ n, Fintype (G n)]
     (hcard : StrictMono (fun n => Fintype.card (G n)))
     (hfamily : ∀ n, IsOddOrderLeinster (G n) ∧
       ∃ x y : G n, x * y ≠ y * x) :
