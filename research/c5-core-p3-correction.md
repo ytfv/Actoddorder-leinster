@@ -130,3 +130,43 @@ abundancy target, its t=1 bounds, the Bezout identity, and the
 resulting denominator-divisibility lemma.  The group construction,
 the Goursat product argument for this family, and the exact
 abundancy equation remain to be formalised/proved.
+
+
+## 6. Simpler alternative: the C_7 ⋊ C_3 core with a cyclic correction
+
+There is a second route that avoids the restriction that every prime
+of the correction kernel be 1 modulo 3.
+
+Let F0 = C_7 ⋊ C_3, with the C_3 action of order 3, and let V be
+the standard irreducible 3-dimensional module over F_q for q ≡ 1
+(mod 7).  For E_q = V ⋊ F0, the normal-subgroup calculation gives
+
+    |E_q| = 21 q^3,
+    D(E_q) = 1 + 29 q^3.
+
+The normal quotient centres have prime divisors only 3.  If n is odd
+and coprime to 21q, then Goursat gives the coprime product formula for
+E_q × C_n.  The exact cyclic correction equation is
+
+    σ(n)/n = 42 q^3 / (29 q^3 + 1).                (†)
+
+For q = 29, which is prime and 1 modulo 7,
+
+    29 q^3 + 1 = 707282 = 2 · 353641,
+    42 q^3 / (29 q^3 + 1) = 512169 / 353641,
+    512169 = 3 · 7 · 29^3.
+
+The denominator 353641 is prime and coprime to 21·29.  Thus the
+remaining task is the concrete inverse abundancy problem
+
+    σ(n)/n = 512169/353641,
+    n odd, gcd(n, 21·29) = 1.
+
+Any such n must be a square (the reduced numerator is odd), and
+353641 must divide n.  This cyclic version is less restrictive than
+the ZM correction because n may use any odd prime except 3, 7, and
+29.  It is still not solved: no n satisfying (†) has been found.
+
+The Lean file `Leinster/PrimeKernelCyclicCorrection.lean` formalises
+the target ratio, its bounds, the q=29 identity, and the generic
+denominator-divisibility calculation.
