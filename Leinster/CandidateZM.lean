@@ -85,12 +85,16 @@ theorem candidateZMScalarAut_order :
 
 /-- A chosen generator of the cyclic complement C27. -/
 noncomputable def candidateKGenerator : CandidateK :=
-  Classical.choose (IsCyclic.exists_generator (α := CandidateK))
+  Classical.choose
+    (show ∃ g : CandidateK, ∀ x : CandidateK, x ∈ Subgroup.zpowers g from
+      IsCyclic.exists_generator)
 
 /-- The chosen element generates the whole complement. -/
 theorem candidateKGenerator_generates :
     ∀ x : CandidateK, x ∈ Subgroup.zpowers candidateKGenerator :=
-  Classical.choose_spec (IsCyclic.exists_generator (α := CandidateK))
+  Classical.choose_spec
+    (show ∃ g : CandidateK, ∀ x : CandidateK, x ∈ Subgroup.zpowers g from
+      IsCyclic.exists_generator)
 
 /-- The chosen complement generator has order 27. -/
 theorem candidateKGenerator_order :
