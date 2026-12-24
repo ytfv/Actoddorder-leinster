@@ -84,33 +84,41 @@ constructive exact-product lemma, or a counterexample showing that this
 restricted product set misses the rational target. The p-complement
 center-chain no-go does not apply to this kernel-prime construction.
 
-## 4. Parity correction is necessary
+## 4. Parity and denominator support
 
-There is a parity issue in the correction product as stated above. For odd
-u_i and q_i,
+There is a parity issue in the correction product as stated above. For
+odd u_i and q_i,
 
     D(F_i)=1+u_i+u_i q_i
 
 is odd. Thus a direct product of the F_i has odd normal-subgroup sum.
-But D(B_0) and |B_0| are odd, so the target
-2|B_0|/D(B_0) has 2-adic valuation exactly one in its numerator.
-A product of the F_i alone cannot realise it.
+But D(B_0) and |B_0| are odd, so the target 2|B_0|/D(B_0) has
+2-adic valuation exactly one in its numerator.
 
-Include one additional cyclic factor C_r, with r a new prime and
-r ≡ 1 (mod 4). Then σ(r)=r+1 has 2-adic valuation exactly one, and the
-corrected target equation is
+A natural repair is to include a cyclic prime factor C_ell with
+ell ≡ 1 (mod 4). Then σ(ell)=ell+1 has 2-adic valuation exactly one,
+while the Frobenius factors retain odd normal-subgroup sums. The cyclic
+factor is chosen coprime to p and to the other correction factors, so
+Goursat splitting is unaffected.
 
-    (r+1)/r · Π_i (1+1/q_i+1/(u_i q_i)) = 2|B_0|/D(B_0).
+There is also a denominator-support constraint. Let
 
-After removing (r+1)/r, the remaining target
+    d = D(B_0) / gcd(D(B_0), 2|B_0|)
 
-    2|B_0|r / (D(B_0)(r+1))
+be the reduced denominator of the target. Any correction group A must
+have d dividing |A|. One possible design is to include cyclic square
+factors C_(s^2) for primes s|d. Their divisor sums s^2+s+1 are odd,
+so they do not alter the 2-adic valuation. A Frobenius numerator
+1+u_i(q_i+1) can be forced to contain a prescribed s by imposing
 
-has odd numerator and denominator after reduction. The cyclic factor does
-not spoil Goursat splitting: its order is chosen coprime to p, so the full
-correction group A remains a p'-group.
+    u_i ≡ -(q_i+1)^(-1) (mod s),
 
-This repairs the parity obstruction, but does not solve the exact finite
-product equation. The cyclic prime r and the Frobenius parameters must be
-chosen together so that the remaining denominator is supported by the
-correction order and the product is exact.
+provided gcd(s,q_i+1)=1. This congruence can be combined with
+u_i ≡ 1 (mod q_i), and Dirichlet then supplies prime u_i in the
+resulting reduced residue class.
+
+This handles the first parity and support constraints, but it does not
+yet solve the exact magnitude equation: all extra prime factors of the
+Frobenius numerators must also be accounted for, and the product must
+equal the target exactly. The construction remains a research target,
+not an infinitude proof.
