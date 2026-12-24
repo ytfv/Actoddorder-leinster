@@ -94,8 +94,13 @@ D_B/|B| tend to 1. Hence the required correction abundancies
 lie between 1 and 2, have even numerator and odd denominator, and tend to
 2 as p grows. These are the parity and limiting conditions used in Gu's
 Lemma 8.1 to approximate the target by the abundancy ratio of an odd
-integer, with a prescribed 2-adic congruence. The correction integer must
-also be chosen coprime to p and q.
+integer, with a prescribed 2-adic congruence. The correction integer need only be coprime to p, not to the module primes q_i.
+Indeed, K acts nontrivially on every simple summand, so [P,K]=P and
+B_ab ≅ K ≅ C_(p^4). Every abelian quotient of B is therefore a p-group.
+For any N ⊴ B, every common quotient of B/N and C_u is abelian, hence a
+p-group; if p∤u it is also a quotient of a p'-group, so it is trivial.
+Goursat's lemma then forces every normal subgroup of B×C_u to split, even
+when u shares primes with the q_i. Consequently D(B×C_u)=D(B)σ(u).
 
 ## 4. Multiple blocks and the remaining lattice problem
 
@@ -258,7 +263,81 @@ pairs under the CRT choice. This is stronger than merely saying there are
 many choices, but it still does not imply that the pairs contain a lattice
 box or that the required linear functional hits the target.
 
-## 8. Status
+
+## 8. A 3-adic correction lemma adapted from the paper's Lemma 8.1
+
+The fixed residue calculation above suggests taking p=3. If
+\[
+  |B|=3^4 Q, \qquad 3\nmid D(B),
+\]
+then the exact direct-product Leinster equation
+\[
+  D(B)\sigma(u)=2|B|u
+\]
+forces \(v_3(\sigma(u))=4\), provided \(3\nmid u\). Equivalently, the
+target abundance \(\varrho=2|B|/D(B)\) has exact 3-adic valuation four.
+
+There is a plausible 3-adic version of the paper's odd-abundance lemma which
+retains its real approximation and logarithmic size bounds:
+
+1. Build \(t\) as a product of distinct odd primes \(r\ne3\), assigning
+   exponent 1 when \(r\equiv1\pmod3\), and exponent 2 when
+   \(r\equiv2\pmod3\). Each local abundance factor is a 3-adic unit:
+   \[
+     \rho(r)=1+1/r\equiv2\pmod3
+       \quad(r\equiv1\pmod3),
+   \]
+   while
+   \[
+     \rho(r^2)=1+1/r+1/r^2\equiv1\pmod3
+       \quad(r\equiv2\pmod3).
+   \]
+   Both factors lie between \(1+1/r\) and \(1+1/r+1/r^2\).
+
+2. The product of these factors over odd primes diverges, since it is
+   bounded below by the product of \(1+1/r\). Thus one can start with a
+   finite product below 2 and greedily multiply by the next prime factor.
+   The paper's short-interval prime input gives the same superlinear growth
+   of the reciprocal error parameter: for either exponent choice, if the
+   current relative error is \(1/x\) and
+   \(x+x^{39/40}<r\le x+3x^{39/40}\), the new relative error is positive
+   and at most \((r-x)/(rx)\). Hence the process reaches error
+   \(O(2^{-\Omega})\) with \(\log t=O(\Omega)\).
+
+3. Since \(\rho(t)\) is a 3-adic unit and \(v_3(\varrho)=4\), the number
+   \(\varrho/\rho(t)-1\) is a 3-adic unit. Choose a prime \(q'\) in an
+   odd reduced residue class modulo \(2\cdot3^{2\Omega}\) whose
+   3-adic reduction makes
+   \[
+      \rho(t)(1+1/q')\equiv\varrho\pmod{3^\Lambda}.
+   \]
+   The residue class can be lifted so its least positive representative
+   modulo \(3^{2\Omega}\) exceeds \(3^{2\Omega-1}\). The paper's
+   prime-in-arithmetic-progression bound then gives \(\log q'=O(\Omega)\),
+   and \(q'\) is larger than all primes in \(t\).
+
+Putting \(u=tq'\) gives an odd integer with \(3\nmid u\),
+\[
+  |\rho(u)-\varrho|\le 2^{-\Omega},\qquad
+  \rho(u)\equiv\varrho\pmod{3^\Lambda},\qquad
+  \log u=O(\Omega).
+\]
+Taking \(\Lambda\ge5\) forces \(v_3(\sigma(u))=4\).
+
+This is a proof plan, not yet a checked theorem: the short-interval and
+arithmetic-progression inputs must be stated with their exact hypotheses,
+and the error estimates for the mixed local factors need to be written out
+fully. It removes the 2-adic parity obstruction from the correction step
+without requiring \(u\) to be coprime to the q_i.
+
+## 9. Status update
+
+The correction step now has a plausible odd-order replacement. The main
+unresolved obstacle remains the exact lattice-coverage theorem for the
+mixed-conductor normal-subgroup sums, followed by a full formalisation of
+the semidirect-product normal-subgroup classification.
+
+## 10. Status
 
 - The two endpoint module configurations have equal order; mixed conductor profiles add a triangular set of local choices.
 - The normal-subgroup classification has a detailed conditional argument.
