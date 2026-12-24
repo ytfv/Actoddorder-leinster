@@ -137,7 +137,7 @@ theorem normalSubgroupOrderSumSubtype_mul_of_split
           Nat.card ((firstAxisKernel N.1).prod (secondAxisKernel N.1)) := by
             apply Finset.sum_congr rfl
             intro N hN
-            exact congrArg Nat.card (hSplit N)
+            rw [hSplit N]
     _ = ∑ P : NormalSubgroups G × NormalSubgroups A,
           Nat.card (P.1.1.prod P.2.1) := by
             change (∑ N : NormalSubgroups (G × A),
