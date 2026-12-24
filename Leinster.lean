@@ -10,3 +10,6 @@ import Leinster.GoursatKernel
 import Leinster.OddModule
 import Leinster.Infinitude
 import Leinster.CyclicP4Blocks
+
+import Leinster.OddModuleTower
+import Leinster.CoprimeProduct
