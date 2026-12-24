@@ -32,7 +32,8 @@ noncomputable def cyclicSubgroupEquivDivisors
     have hdvd : d.1 ∣ orderOf g := by
       rw [horder]
       exact (Nat.mem_divisors.mp d.2).1
-    exact orderOf_pow_orderOf_div (by omega) hdvd
+    have hpos : 0 < d.1 := (Nat.mem_divisors.mp d.2).2
+    exact orderOf_pow_orderOf_div hpos hdvd
   refine
     { toFun := fun H =>
         ⟨Nat.card H,
@@ -48,7 +49,6 @@ noncomputable def cyclicSubgroupEquivDivisors
     apply Subtype.ext
     exact hcard d
 
-/-- The sum of the orders of all subgroups of a cyclic group is its divisor sum. -/
 /-- In a finite cyclic group every subgroup is normal, so the normal
 subgroup sum is the sum over all subgroups. -/
 theorem normalSubgroupOrderSum_eq_sum_all_subgroups_of_cyclic
