@@ -221,7 +221,8 @@ theorem oddModule_residual_ratio_not_frobenius
   by_cases hsmall : R ≤ 377
   · have hrecip : (1 : ℚ) / 377 ≤ 1 / (R : ℚ) := by
       apply (div_le_div_iff₀ (by norm_num) hRposQ).2
-      exact_mod_cast hsmall
+      have hsmallQ : (R : ℚ) ≤ 377 := by exact_mod_cast hsmall
+      exact hsmallQ
     have hleft :
         1 + (1 : ℚ) / 377 ≤
           1 + 1 / (R : ℚ) + 1 / ((R : ℚ) * (m : ℚ)) := by
@@ -245,12 +246,15 @@ theorem oddModule_residual_ratio_not_frobenius
     have hmLarge : 380 ≤ m := by omega
     have hrecipR : 1 / (R : ℚ) ≤ (1 : ℚ) / 379 := by
       apply (div_le_div_iff₀ hRposQ (by norm_num)).2
-      exact_mod_cast hlarge
+      have hlargeQ : (379 : ℚ) ≤ (R : ℚ) := by exact_mod_cast hlarge
+      exact hlargeQ
     have hrecipRM :
         1 / ((R : ℚ) * (m : ℚ)) ≤ (1 : ℚ) / (379 * 380) := by
       apply (div_le_div_iff₀ (mul_pos hRposQ hmposQ) (by norm_num)).2
       have hmul : 379 * 380 ≤ R * m := by nlinarith
-      exact_mod_cast hmul
+      have hmulQ : (379 : ℚ) * 380 ≤ (R : ℚ) * (m : ℚ) := by
+        exact_mod_cast hmul
+      exact hmulQ
     have hleft :
         1 + 1 / (R : ℚ) + 1 / ((R : ℚ) * (m : ℚ)) ≤
           1 + (1 : ℚ) / 379 + 1 / (379 * 380) := by
