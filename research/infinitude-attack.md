@@ -109,7 +109,7 @@ The only hit was
 \]
 This search also used the necessary divisibility fact \(B_t\mid n\): since
 \(\gcd(A_t,B_t)=1\), the equality \(B_t\sigma(n)=A_tn\) forces \(B_t\mid n\).
-Among all \(1\le t\le500\), only the following exponents even have
+Among all \(1\le t\le10,000\), only the following exponents even have
 \(B_t\le2,000,000\):
 \[
 1,2,3,4,5,6,7,9.
