@@ -193,7 +193,7 @@ theorem semidirect_normal_eq_bot_of_trivial_intersection
       exact mul_inv_eq_one.mp (inv_eq_one.mp hval)
     have hright : x.right = 1 := hfaith x.right hfix
     have hxEq : x = SemidirectProduct.inl x.left := by
-      rw [← SemidirectProduct.inl_left_mul_inr_right x, hright]
+      rw [SemidirectProduct.inl_left_mul_inr_right x, hright]
       simp
     have hleft : x.left = 1 := by
       apply Subgroup.mem_bot.mp
