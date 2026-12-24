@@ -24,8 +24,8 @@ private theorem firstAxis_mem_of_mem
   let k := Nat.chineseRemainder horders 1 0
   have hk₁ : k.val ≡ 1 [MOD orderOf g] := k.property.1
   have hk₂ : k.val ≡ 0 [MOD orderOf h] := k.property.2
-  have hgpow : g ^ k.val = g :=
-    (pow_eq_pow_iff_modEq).2 hk₁
+  have hgpow : g ^ k.val = g := by
+    simpa using (pow_eq_pow_iff_modEq).2 hk₁
   have hhpow : h ^ k.val = 1 := by
     have hhpow' : h ^ k.val = h ^ 0 :=
       (pow_eq_pow_iff_modEq).2 hk₂
@@ -52,8 +52,8 @@ private theorem secondAxis_mem_of_mem
     have hgpow' : g ^ k.val = g ^ 0 :=
       (pow_eq_pow_iff_modEq).2 hk₁
     simpa using hgpow'
-  have hhpow : h ^ k.val = h :=
-    (pow_eq_pow_iff_modEq).2 hk₂
+  have hhpow : h ^ k.val = h := by
+    simpa using (pow_eq_pow_iff_modEq).2 hk₂
   have hp : (g ^ k.val, h ^ k.val) ∈ N := by
     simpa using N.pow_mem hz k.val
   rw [hgpow, hhpow] at hp
