@@ -3,11 +3,12 @@ import Mathlib
 /-!
 # Correct odd Frobenius correction arithmetic
 
-For F = C_u ⋊ C_(p^r), the normal-subgroup sum is not obtained by simply
-adding u p^s (|B|+T_s) for every s.  The Goursat graph subgroups must be
-counted by *isomorphisms* of cyclic common quotients.  Their total is
-u p^r (T_r-S), where S is the proper-normal-subgroup order sum and
-T_r weights each proper N by |Z(B/N)[p^r]|.
+For F = C_u ⋊ C_(p^r), the graph subgroups must be counted by
+*isomorphisms* of cyclic common quotients and by their second projections.
+The graphs with full second projection alone contribute
+u p^r (T_r-S); proper normal second projections contribute additional
+nonnegative terms. The full-projection contribution is enough for the
+center-chain obstruction formalised below.
 
 The center-chain inequality below then rules out this entire correction
 for the p^4 mixed-conductor core.
@@ -117,13 +118,14 @@ theorem oddFrobeniusLowerBound_rearranged
   rw [hsigma]
   constructor <;> intro h <;> nlinarith
 
-/-- The corrected Frobenius equation forces u to divide D(B)=B+S. -/
+/-- In the exact Goursat count, all graph terms are multiples of u.
+Consequently the Leinster equation forces u to divide D(B). -/
 theorem oddFrobeniusEquation_forces_dvd
-    (pPow sigma u B S T : ℤ)
-    (h : (1 + u * sigma) * (B + S) +
-      u * pPow * (T - S) = 2 * u * pPow * B) :
-    u ∣ B + S := by
-  refine ⟨2 * pPow * B - pPow * (T - S) - sigma * (B + S), ?_⟩
+    (u sigma D graphSum pPow B : ℤ)
+    (h : (1 + u * sigma) * D + u * graphSum =
+      2 * u * pPow * B) :
+    u ∣ D := by
+  refine ⟨2 * pPow * B - graphSum - sigma * D, ?_⟩
   nlinarith
 
 /-- The top-projection Goursat lower bound already rules out the
