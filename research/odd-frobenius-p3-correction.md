@@ -155,38 +155,66 @@ Thus u must divide D(B); it cannot be chosen independently. Choose u first,
 prime with u ≡ 1 (mod p^3), and exclude the finitely many primes dividing
 5p|B0|. We then choose r by the Chinese remainder theorem.
 
-There is a second p-adic issue, but the first attempted valuation
-argument was incorrect. The corrected weighted sums are
+There is a p-adic condition that follows from the *full* Frobenius
+normal-subgroup sum. It is important to keep the combination
+\`|B|+T_s^B\` intact: the term \`T_s^B\` alone has a summand not divisible
+by \`r+1\`, but that summand combines with \`|B|\` and cancels it.
 
-    T_s^B = 6(r+1)T_s + (r+6)|B0|,
+Indeed, with
+\[
+|B|=5r|B_0|,\qquad
+T_s^B=6(r+1)T_s+(r+6)|B_0|,
+\]
+we have the exact factorisation
+\[
+|B|+T_s^B
+=6(r+1)(|B_0|+T_s).
+\]
+This identity is now formalised as
+\`p4AugmentedOrderPlusT_factorization\` in
+\`Leinster/OddFrobeniusCorrection.lean\`.
 
-and the second summand is not divisible by r+1. If p>5, p∤U4, and
-v_p(r+1)=7, then
+Write \(a=v_p(r+1)\). Since \(p>5\), \(u\equiv1\pmod{p^3}\), and
+\(p\nmid D(B_0)\), the first term
+\((u+1)D(B)=6(u+1)(r+1)D(B_0)\) has valuation exactly \(a\).
+Every remaining term
+\[
+u p^s(|B|+T_s^B)
+=6u p^s(r+1)(|B_0|+T_s)
+\]
+has valuation at least \(a+s>a\). The required Leinster value
+\(2u p^3|B|=10urU_4p^7\) has valuation exactly seven. Therefore
+\[
+v_p(r+1)=7.
+\]
 
-    v_p((r+6)|B0|)=4,
-    v_p(|B|)=4.
+Write \(r+1=p^7t\), with \(p\nmid t\). Since
+\(D(B_0)\equiv2^{p+1}\pmod p\), \(U_4=q^{p+1}\equiv1\pmod p\),
+\(u\equiv1\pmod p\), and \(r\equiv-1\pmod p\), divide the full
+equation by \(p^7\) and reduce modulo \(p\). The remaining terms
+vanish modulo \(p\), giving
+\[
+12tD(B_0)\equiv-10U_4\pmod p.
+\]
+For \(p>5\), this determines a nonzero residue \(t_0\pmod p\).
 
-Consequently
+Choose \(u\) prime with \(u\equiv1\pmod{p^3}\), then choose \(r\)
+prime in the simultaneous reduced residue class
+\[
+r\equiv1\pmod4,\qquad
+r\equiv-1+p^7t_0\pmod{p^8},\qquad
+r\equiv-1\pmod u.
+\]
+The moduli \(4,p^8,u\) are pairwise coprime, and each residue is a unit
+modulo its modulus. Dirichlet's theorem supplies infinitely many such
+primes \(r\). This simultaneously gives \(u\mid D(B)\),
+\(v_p(r+1)=7\), and the required leading p-adic congruence.
 
-    v_p(u p^s(|B|+T_s^B)) ≥ 4+s,
-
-not v_p(r+1)+1+s as previously claimed. In particular the s=1 and s=2
-terms can contribute modulo p^8, and the s=3 term can contribute at
-valuation 7. They cannot be discarded when comparing the leading
-p^7 coefficients. The proposed congruence
-
-    12 t D(B0) ≡ -10 U4 (mod p)
-
-is therefore not established by the previous argument.
-
-The congruence conditions r ≡ -1 + p^7 t (mod p^8) and r ≡ -1
-(mod u) do still impose the indicated divisibilities on r+1, and the
-separate condition u | D(B) remains necessary. But the full p-adic
-equation must include the contributions from |B|+(r+6)|B0| and the
-three center-weighted sums. A corrected expansion modulo p^8 is needed
-before Dirichlet's theorem can be used to choose r. No p-adic alignment
-result is currently claimed.
-
+For this choice, all terms with \(s=1,2,3\) have valuation at least
+\(8+s\), so they vanish modulo \(p^8\). Thus the full Frobenius
+equation holds modulo \(p^8\). This still does not prove exact integer
+equality; the residual equation must be solved by an attainable profile
+pair.
 ## 7. Remaining exact arithmetic
 
 The determinant calculation only proves that the profile map has rank
