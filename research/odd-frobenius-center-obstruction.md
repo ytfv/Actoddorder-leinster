@@ -37,13 +37,21 @@ Therefore
 
     T_r(B0) > |B0|.
 
-If B is enlarged by coprime cyclic factors, the center p-torsion is
-unchanged and the full weighted sum scales by the divisor sums of those
-factors. In particular, for B=B0×C_a with gcd(a,|B0|)=1,
+If B is enlarged by a coprime cyclic factor C_a, the proper-normal
+sum S and the full weighted sum T_r each acquire an extra contribution
+from N₀=B₀ with a proper subgroup in C_a. Writing S₀=D(B₀)-|B₀| and
+T₀=T_r(B₀), the exact formulas are
 
-    T_r(B)/|B| = (σ(a)/a) T_r(B0)/|B0| > 1.
+    S(B)   = σ(a) S₀ + (σ(a)-a)|B₀|,
+    T_r(B) = σ(a) T₀ + (σ(a)-a)|B₀|.
 
-Hence T_r(B)>|B| for the augmented cores considered in this project.
+Thus the graph excess scales cleanly:
+
+    T_r(B)-S(B) = σ(a)(T₀-S₀).
+
+Also, since σ(a)>a and T₀>|B₀|, we still have
+T_r(B)>σ(a)|B₀|>a|B₀|=|B|. The strict center-chain obstruction therefore
+survives adjoining the coprime cyclic factors.
 
 ## Correct Goursat formula
 
