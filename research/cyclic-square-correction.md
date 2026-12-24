@@ -122,3 +122,19 @@ The calculation is reproducible with
 `python3 research/search_square_core_semidirect.py` (requires SymPy).
 It does not cover nonabelian kernels, nonabelian complements, or
 arbitrary solvable groups, and is not a nonexistence proof.
+
+## Exhaustive bounded search over all ZM cores
+
+The previous search over direct products of selected semidirect factors is
+subsumed by a more direct enumeration of ZM groups. For each prime
+r<1,000,000, the new search enumerates every coprime factorization
+r^2+r+1=m*n and every possible local action-order profile on the
+prime-power factors of the cyclic kernel m. It evaluates the exact
+De Medts--Maróti divisor formula, including mixed local conductors.
+No ZM group in this range satisfies the core equation.
+
+Reproduce with `python3 research/search_zm_square_cores.py`
+(requires SymPy). Thus any core in this range must lie outside the
+ZM class; in particular, when r^2+r+1 is squarefree, every group of
+that order is a ZM group, so no core exists for those r in the searched
+range. This is still a bounded computation, not a general theorem.
