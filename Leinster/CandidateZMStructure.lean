@@ -73,4 +73,35 @@ theorem candidateH_isCyclic : IsCyclic CandidateH := by
     candidateZMAction_kernel_card]
   norm_num [Nat.Coprime]
 
+
+/--
+The commutator map v ↦ [b,v] on the cyclic kernel is a group
+endomorphism. Its kernel is the fixed-point set of the scalar action.
+-/
+def candidateZMScalarCommutatorHom : CandidateV →* CandidateV where
+  toFun v := candidateZMScalarAut v * v⁻¹
+  map_one' := by simp
+  map_mul' x y := by
+    simp [mul_assoc, mul_comm, mul_left_comm]
+
+/-- The scalar commutator map is injective. -/
+theorem candidateZMScalarCommutatorHom_injective :
+    Function.Injective candidateZMScalarCommutatorHom := by
+  intro x y hxy
+  have hz : candidateZMScalarCommutatorHom (x * y⁻¹) = 1 := by
+    rw [map_mul, map_inv, hxy]
+    simp
+  have hfix : candidateZMScalarAut (x * y⁻¹) = x * y⁻¹ := by
+    have hmul :
+        candidateZMScalarAut (x * y⁻¹) * (x * y⁻¹)⁻¹ = 1 := by
+      simpa [candidateZMScalarCommutatorHom] using hz
+    exact (mul_inv_eq_one.mp hmul)
+  have h := candidateZMScalar_fixed_eq_one (x * y⁻¹) hfix
+  exact (mul_inv_eq_one.mp h)
+
+/-- The scalar commutator map is surjective because the kernel is finite. -/
+theorem candidateZMScalarCommutatorHom_surjective :
+    Function.Surjective candidateZMScalarCommutatorHom :=
+  Finite.surjective_of_injective candidateZMScalarCommutatorHom_injective
+
 end Leinster
