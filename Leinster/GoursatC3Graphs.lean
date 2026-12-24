@@ -21,7 +21,8 @@ def commonC3GraphMapOne
   toFun x := f x.1 * (g x.2)⁻¹
   map_one' := by simp
   map_mul' x y := by
-    simp [map_mul, mul_comm, mul_left_comm, mul_assoc]
+    simp only [Prod.fst_mul, Prod.snd_mul, map_mul, mul_inv_rev]
+    ac_rfl
 
 /-- Graph-kernel map corresponding to inversion on C3. -/
 def commonC3GraphMapInv
@@ -30,7 +31,8 @@ def commonC3GraphMapInv
   toFun x := f x.1 * g x.2
   map_one' := by simp
   map_mul' x y := by
-    simp [map_mul, mul_comm, mul_left_comm, mul_assoc]
+    simp only [Prod.fst_mul, Prod.snd_mul, map_mul]
+    ac_rfl
 
 /-- Both graph kernels are normal subgroups. -/
 theorem commonC3GraphKernels_normal
@@ -69,13 +71,16 @@ theorem commonC3GraphKernels_ne
   let u : CommonC3 := Multiplicative.ofAdd (1 : ZMod 3)
   obtain ⟨x, hx⟩ := hf u
   obtain ⟨y, hy⟩ := hg u
+  have hu2 : u * u ≠ (1 : CommonC3) := by
+    norm_num [u, Multiplicative.ofAdd]
   have hmem : (x, y) ∈ (commonC3GraphMapOne f g).ker := by
     change f x * (g y)⁻¹ = 1
     rw [hx, hy]
     simp
   have hnot : (x, y) ∉ (commonC3GraphMapInv f g).ker := by
-    change commonC3GraphMapInv f g (x, y) ≠ 1
-    simp [commonC3GraphMapInv, hx, hy, u, Multiplicative.ofAdd]
+    change f x * g y ≠ 1
+    rw [hx, hy]
+    exact hu2
   intro hEq
   have hmem' : (x, y) ∈ (commonC3GraphMapInv f g).ker := by
     rw [← hEq]
