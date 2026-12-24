@@ -47,6 +47,30 @@ and its abundancy is \(86,490/69,725=17,298/13,945\).
 
 The two resulting total orders are 38,886,939 and 164,633,066,325.
 
+
+
+## Complement-exponent extension
+
+I repeated the exact-ratio comparison for complement orders \(3^t\),
+for every \(1\le t\le7\), using the same bounded set of \(m\)'s and
+odd correction orders \(n\le500,000\) with \(3\nmid n\).  The geometric
+factor is now \(\sum_{j=1}^{t}3^{-j}\).  After excluding \(m=1\) (which
+does not give a nonabelian core), the counts of exact matches were:
+
+| \(t\) | matches |
+|---:|---:|
+| 1 | 0 |
+| 2 | 0 |
+| 3 | 2 |
+| 4 | 0 |
+| 5 | 0 |
+| 6 | 0 |
+| 7 | 0 |
+
+Thus the two recorded candidates are the only hits in this expanded
+bounded search as well.  This remains a finite computational observation,
+not a theorem for all \(t,m,n\).
+
 ## What this does and does not establish
 
 - It independently recovers the two exact arithmetic candidates already
