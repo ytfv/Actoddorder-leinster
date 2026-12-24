@@ -43,12 +43,14 @@ theorem infinitelyMany_of_strictMono_family
     (hfamily : ∀ k, HasOddOrderNonabelianLeinster (f k)) :
     InfinitelyManyOddOrderNonabelianLeinsterGroups := by
   change Set.Infinite { n : ℕ | HasOddOrderNonabelianLeinster n }
-  have hsubset : Set.range f ⊆ { n : ℕ | HasOddOrderNonabelianLeinster n } := by
-    rintro n ⟨k, rfl⟩
+  have hsub : Set.range f ⊆ { n : ℕ | HasOddOrderNonabelianLeinster n } := by
+    intro n hn
+    change ∃ k, f k = n at hn
+    rcases hn with ⟨k, rfl⟩
     exact hfamily k
   have hrange : (Set.range f).Infinite :=
     Set.infinite_range_of_injective hf.injective
-  exact Set.Infinite.mono hsubset hrange
+  exact Set.Infinite.mono hsub hrange
 
 
 end Leinster
