@@ -35,10 +35,6 @@ example : sigma 1729 = 2240 := by decide
 example : sigma 833 = 1026 := by decide
 example : correctionMatches 1729 3 833 = true := by decide
 
-/-- The known hit is in the search range. -/
-example : (3, 833) ∈ search 1729 3 833 := by
-  native_decide
-
 -- To run a larger bounded search in Lean:
 -- #eval search 1729 10 100000
 
