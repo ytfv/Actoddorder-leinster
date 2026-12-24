@@ -180,9 +180,9 @@ theorem firstProjection_mem_center_quotient
     (N : Subgroup (G × A)) (hN : N.Normal)
     {p : G} (hp : p ∈ firstProjection N) :
     QuotientGroup.mk' (firstAxisKernel N) p ∈
-      Subgroup.center (QuotientGroup.quotient (firstAxisKernel N)) := by
+      Subgroup.center (G ⧸ (firstAxisKernel N)) := by
   letI : (firstAxisKernel N).Normal := firstAxisKernel_normal N hN
-  change ∀ y : QuotientGroup.quotient (firstAxisKernel N),
+  change ∀ y : G ⧸ (firstAxisKernel N),
     QuotientGroup.mk' (firstAxisKernel N) p * y =
       y * QuotientGroup.mk' (firstAxisKernel N) p
   intro y
@@ -193,7 +193,7 @@ theorem firstProjection_mem_center_quotient
       QuotientGroup.mk' (firstAxisKernel N) p * QuotientGroup.mk' (firstAxisKernel N) g =
         QuotientGroup.mk' (firstAxisKernel N) g * QuotientGroup.mk' (firstAxisKernel N) p := by
     have hmul := congrArg
-      (fun x : QuotientGroup.quotient (firstAxisKernel N) =>
+      (fun x : G ⧸ (firstAxisKernel N) =>
         x * QuotientGroup.mk' (firstAxisKernel N) g)
       hconj
     simpa [mul_assoc] using hmul.symm
@@ -257,7 +257,7 @@ theorem firstProjection_le_kernel_of_center_card_dvd
     (N : Subgroup (G × A)) (hN : N.Normal) (k : ℕ)
     (hcenterCard :
       Nat.card (Subgroup.center
-        (QuotientGroup.quotient (firstAxisKernel N))) ∣ 3 ^ k)
+        (G ⧸ (firstAxisKernel N))) ∣ 3 ^ k)
     (hexp : ∀ a : A, a ^ 833 = 1) :
     firstProjection N ≤ firstAxisKernel N := by
   have hcop : Nat.Coprime (3 ^ k) 833 :=
@@ -266,7 +266,7 @@ theorem firstProjection_le_kernel_of_center_card_dvd
     hcop hexp
   intro p hp
   let K := firstAxisKernel N
-  let Q := QuotientGroup.quotient K
+  let Q := G ⧸ K
   have hqpow :
       (QuotientGroup.mk' K p) ^ (3 ^ k) = 1 :=
     pow_three_eq_one_of_mem_subgroup_card_dvd
@@ -291,7 +291,7 @@ theorem firstProjection_le_kernel_of_center_card_dvd_of_goursat
     (N : Subgroup (G × A)) (hN : N.Normal) (k : ℕ)
     (hcenterCard :
       Nat.card (Subgroup.center
-        (QuotientGroup.quotient (firstAxisKernel N))) ∣ 3 ^ k)
+        (G ⧸ (firstAxisKernel N))) ∣ 3 ^ k)
     (hexp : ∀ a : A, a ^ 833 = 1) :
     firstProjection N ≤ firstAxisKernel N := by
   exact firstProjection_le_kernel_of_center_card_dvd
@@ -310,7 +310,7 @@ theorem normal_subgroup_eq_prod_axisKernels_of_center_card_dvd
     (N : Subgroup (G × A)) (hN : N.Normal) (k : ℕ)
     (hcenterCard :
       Nat.card (Subgroup.center
-        (QuotientGroup.quotient (firstAxisKernel N))) ∣ 3 ^ k)
+        (G ⧸ (firstAxisKernel N))) ∣ 3 ^ k)
     (hexp : ∀ a : A, a ^ 833 = 1) :
     N = (firstAxisKernel N).prod (secondAxisKernel N) := by
   apply subgroup_eq_prod_axisKernels
