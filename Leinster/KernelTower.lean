@@ -94,9 +94,7 @@ theorem fixedCoreCorrectionTarget (t : ℕ) :
     | zero => norm_num
     | succ t ih =>
         rw [pow_succ]
-        have hpos : (0 : ℚ) < (3 : ℚ) ^ t := by positivity
-        have hge := ih hpos
-        nlinarith [hge]
+        nlinarith [ih]
   have hd : (0 : ℚ) < (2849 : ℚ) * (3 : ℚ) ^ t - 1120 := by
     nlinarith [hpowge]
   field_simp
