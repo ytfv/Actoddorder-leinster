@@ -6,3 +6,4 @@ import Leinster.GoursatArithmetic
 import Leinster.KernelTower
 import Leinster.ZMArithmetic
 import Leinster.PrimeKernelTower
+import Leinster.GoursatKernel
