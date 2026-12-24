@@ -1,6 +1,7 @@
 import Mathlib
 import Leinster.Basic
 import Leinster.GoursatKernel
+import Leinster.CoprimeProduct
 
 /-!
 # Multiplicativity of the normal-subgroup order sum under Goursat splitting
@@ -172,5 +173,43 @@ theorem normalSubgroupOrderSum_mul_of_coprime_exponents
   intro N
   exact normal_subgroup_splits_of_coprime_powers
     N.1 N.2 m n hcop hexp (hcenter N.1 N.2)
+
+
+private theorem axisKernels_eq_projections_of_prod
+    {G A : Type*} [Group G] [Group A]
+    (N : Subgroup (G × A))
+    (h : N =
+      (Subgroup.map (MonoidHom.fst G A) N).prod
+        (Subgroup.map (MonoidHom.snd G A) N)) :
+    firstAxisKernel N = Subgroup.map (MonoidHom.fst G A) N ∧
+      secondAxisKernel N = Subgroup.map (MonoidHom.snd G A) N := by
+  constructor
+  · apply le_antisymm
+    · exact firstAxisKernel_le_firstProjection N
+    · intro g hg
+      have hmem : (g, 1) ∈ N := by
+        rw [h]
+        exact (Subgroup.mem_prod).2 ⟨hg, one_mem _⟩
+      exact hmem
+  · apply le_antisymm
+    · exact secondAxisKernel_le_secondProjection N
+    · intro a ha
+      have hmem : (1, a) ∈ N := by
+        rw [h]
+        exact (Subgroup.mem_prod).2 ⟨one_mem _, ha⟩
+      exact hmem
+
+/-- Coprime factor orders force every subgroup, hence every normal subgroup,
+to split into its two axis kernels. -/
+theorem normalSubgroupOrderSum_mul_of_coprime_card
+    {G A : Type*} [Group G] [Group A] [Fintype G] [Fintype A]
+    (hcop : Nat.Coprime (Fintype.card G) (Fintype.card A)) :
+    normalSubgroupOrderSum (G × A) =
+      normalSubgroupOrderSum G * normalSubgroupOrderSum A := by
+  apply normalSubgroupOrderSum_mul_of_split
+  intro N
+  have hprod := subgroup_eq_prod_of_coprime_card N.1 hcop
+  have heq := axisKernels_eq_projections_of_prod N.1 hprod
+  simpa [heq.1, heq.2] using hprod
 
 end Leinster
