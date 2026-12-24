@@ -1,8 +1,8 @@
 # Pell core with a cyclic fixed-point-free kernel
 
-This is a more economical specialization of the cyclic-square correction
-target. It reduces the required group construction to one exact divisor-sum
-equation along a Pell sequence.
+This is a candidate group family for the cyclic-square correction, with
+the exact remaining arithmetic equation stated below. It is not yet an
+infinitude proof.
 
 ## 1. Infinite Pell parameters
 
@@ -13,11 +13,8 @@ strictly increasing odd pairs (r,s) satisfying
     r ≡ s ≡ 1 (mod 3).
 
 Every prime q dividing s is congruent to 1 modulo 3: q divides
-r^2+r+1, and r modulo q is a nontrivial cube root of unity. In particular
-3 does not divide s.
-
-Also gcd(r,3s)=1, since any common divisor of r and 3s divides
-r^2+r+1 and r, hence divides 1.
+r^2+r+1, and r modulo q is a nontrivial cube root of unity. Also 3 does
+not divide s. In particular gcd(r,3s)=1.
 
 ## 2. A simple nonabelian group of order 3s^2
 
@@ -43,25 +40,31 @@ lambda-1 is invertible. Consequently
 
     D(B_s) = σ(s^2) + 3s^2.
 
-## 3. Exact remaining equation
+## 3. Exact correction equation
 
-Since gcd(r^2,|B_s|)=1, the coprime-product theorem applies to
-B_s × C_(r^2). Its normal-subgroup sum is
+The correction factor C_(r^2) is coprime to B_s because
+gcd(r,3s)=1. The coprime-product theorem therefore gives
 
-    (σ(s^2)+3s^2) * σ(r^2)
-      = (σ(s^2)+3s^2) * (r^2+r+1).
+    D(B_s × C_(r^2)) = (σ(s^2)+3s^2) σ(r^2).
 
-As |B_s|=r^2+r+1, this product is Leinster exactly when
+The product has order 3s^2 r^2, so it is Leinster exactly when
 
-    σ(s^2) + 3s^2 = 2r^2,
+    (σ(s^2)+3s^2) σ(r^2) = 6 s^2 r^2,
 
-or, using r^2+r+1=3s^2,
+equivalently,
+
+    (σ(s^2)/s^2 + 3) * (σ(r^2)/r^2) = 6.
+
+This is the correct equation for composite as well as prime r. If r happens
+to be prime, then σ(r^2)=r^2+r+1=3s^2 and the condition simplifies to
 
     σ(s^2) = 3s^2 - 2r - 2.
 
-Thus the group-theoretic construction is explicit. The unresolved question
-is now a sharply stated arithmetic one: does the Pell sequence contain
-infinitely many (r,s) for which this divisor-sum identity holds?
+But the Pell recurrence does not prove that r is prime; requiring infinitely
+many prime values of this recurrence would be an additional, unjustified
+assumption. The general abundancy equation above is the actual remaining
+problem.
 
-The first several Pell parameters do not satisfy the identity. The infinite
-Pell family alone does not prove it, and no infinitude claim is made here.
+The first several Pell parameters do not satisfy the general equation.
+The infinite Pell family alone does not prove it, and no infinitude claim
+is made here.
