@@ -246,7 +246,7 @@ theorem candidateCore_nonabelian :
           SemidirectProduct.inr (φ := candidateZMAction) candidateKGenerator *
             SemidirectProduct.inl (φ := candidateZMAction) (Multiplicative.ofAdd (1 : ZMod 1729)) *
             SemidirectProduct.inr (φ := candidateZMAction) candidateKGenerator⁻¹ :=
-        SemidirectProduct.inl (φ := candidateZMAction)_aut candidateKGenerator
+        SemidirectProduct.inl_aut candidateKGenerator
           (Multiplicative.ofAdd (1 : ZMod 1729))
       _ = SemidirectProduct.inl (φ := candidateZMAction) (Multiplicative.ofAdd (1 : ZMod 1729)) := by
         calc
@@ -259,7 +259,7 @@ theorem candidateCore_nonabelian :
   have hscalar :
       candidateZMScalarAut (Multiplicative.ofAdd (1 : ZMod 1729)) =
         Multiplicative.ofAdd (1 : ZMod 1729) := by
-    apply SemidirectProduct.inl (φ := candidateZMAction)_injective (φ := candidateZMAction)
+    apply SemidirectProduct.inl_injective (φ := candidateZMAction)
     simpa [candidateZMAction_apply_generator] using hconj
   exact candidateZMScalarAut_moves_one hscalar
 
