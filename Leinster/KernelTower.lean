@@ -70,4 +70,28 @@ theorem candidate_correction_ratio :
   rw [fixedCoreTowerRatio_three]
   norm_num
 
+
+/-- Numerator of the exact correction abundancy target for the fixed-core tower. -/
+def fixedCoreCorrectionNumerator (t : ℕ) : ℕ := 3458 * 3 ^ t
+
+/-- Denominator of the exact correction abundancy target for the fixed-core tower. -/
+def fixedCoreCorrectionDenominator (t : ℕ) : ℕ := 2849 * 3 ^ t - 1120
+
+/--
+The correction factor required to turn the fixed-core group into a Leinster
+group has this exact rational abundancy. This is the parameterised
+Diophantine target; finding odd n with this abundancy remains open.
+-/
+theorem fixedCoreCorrectionTarget (t : ℕ) :
+    2 / fixedCoreTowerRatio t =
+      (fixedCoreCorrectionNumerator t : ℚ) /
+        fixedCoreCorrectionDenominator t := by
+  unfold fixedCoreTowerRatio fixedCoreCorrectionNumerator
+    fixedCoreCorrectionDenominator
+  have hp : (0 : ℚ) < (3 : ℚ) ^ t := by positivity
+  have hd : (0 : ℚ) < (2849 : ℚ) * (3 : ℚ) ^ t - 1120 := by
+    nlinarith [one_le_pow₀ (show (1 : ℚ) ≤ 3 by norm_num)]
+  field_simp
+  <;> ring
+
 end Leinster
