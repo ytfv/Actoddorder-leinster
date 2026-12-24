@@ -190,3 +190,36 @@ Q. The core equations become
 
 This formula is not yet formalised in Lean. It is the next general
 route beyond the abelian eigenspace search.
+
+
+### In fact, the fixed part must vanish
+
+There is a non-computational strengthening. The general core theorem
+already formalised in `CyclicSquareTarget.lean` says that the
+abelianization of a square core is cyclic. In this semidirect family,
+
+    B_ab ≅ H0 × C3,
+
+because [B,B]=H1×H2. Thus H0 is cyclic.
+
+If H0 is nontrivial, the divisor argument above shows H0=C_{p^f}
+for one prime p≡1 (mod 3), and
+
+    σ(p^f) = r  or  2r.
+
+But p divides r²+r+1. Reducing σ(p^f) modulo p gives 1.
+
+- If σ(p^f)=r, then r≡1 (mod p), whence
+  r²+r+1≡3 (mod p), impossible since p≥7.
+- If σ(p^f)=2r, then 2r≡1 (mod p), whence
+  4(r²+r+1)≡7 (mod p). Thus p=7. Now
+  σ(7^f)=2r is even, so f is odd. Modulo 3 it gives
+  f+1≡2 (mod 3), hence f≡1 (mod 6). Therefore
+  7^(f+1)≡1 (mod 48), so
+  σ(7^f)=(7^(f+1)-1)/6 is divisible by 8. This forces
+  4|r, contradicting that r is an odd prime.
+
+Therefore **H0=1 for every prime-parameter core in this abelian
+C3-eigenspace family**. The only remaining case is a fixed-point-free
+C3 action on the entire abelian Hall subgroup H. The bounded
+prime-parameter search in Section 6 addresses precisely that case.
