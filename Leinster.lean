@@ -18,15 +18,10 @@ import Leinster.CyclicSquareTarget
 import Leinster.CyclicSquareInfinitude
 
 import Leinster.SemidirectCenter
-import Leinster.CandidateZM
-import Leinster.CandidateProductSplit
-import Leinster.CandidateZMStructure
 import Leinster.CyclicSquarePell
 import Leinster.CyclicNormalSum
 import Leinster.CyclicSquareCorrectionPrime
-import Leinster.CandidateCoreNormalSubgroups
 
-import Leinster.CandidateCoreNormalSum
 
 import Leinster.CorrectionSearch
 
