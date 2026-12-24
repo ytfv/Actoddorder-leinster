@@ -67,11 +67,13 @@ theorem subsingleton_of_three_power_and_833_exponents
     (h833 : ∀ x : T, x ^ 833 = 1) :
     ∀ x y : T, x = y := by
   intro x y
+  have hcop : Nat.Coprime (3 ^ k) 833 :=
+    (by norm_num [Nat.Coprime] : Nat.Coprime 3 833).pow_left k
   have hx3 : x ^ (3 ^ k) = 1 := h3 x
   have hx833 : x ^ 833 = 1 := h833 x
   have hx : x = 1 :=
     eq_one_of_pow_eq_one_coprime x (3 ^ k) 833
-      (by norm_num [Nat.Coprime]) hx3 hx833
+      hcop hx3 hx833
   calc
     x = 1 := hx
     _ = y := by
@@ -79,7 +81,7 @@ theorem subsingleton_of_three_power_and_833_exponents
       have hy3 : y ^ (3 ^ k) = 1 := h3 y
       have hy833 : y ^ 833 = 1 := h833 y
       exact eq_one_of_pow_eq_one_coprime y (3 ^ k) 833
-        (by norm_num [Nat.Coprime]) hy3 hy833
+        hcop hy3 hy833
 
 
 end Leinster
