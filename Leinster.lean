@@ -21,6 +21,4 @@ import Leinster.CandidateZM
 import Leinster.CandidateProductSplit
 import Leinster.CandidateZMStructure
 import Leinster.CyclicSquarePell
-import Leinster.CandidateZMQuotientCenter
-
 import Leinster.CyclicNormalSum
