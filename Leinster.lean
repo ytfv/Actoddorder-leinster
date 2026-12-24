@@ -27,3 +27,5 @@ import Leinster.CyclicSquareCorrectionPrime
 import Leinster.CandidateCoreNormalSubgroups
 
 import Leinster.CandidateCoreNormalSum
+
+-- Isolated CI snapshot v9 after product-sum and kernel-inclusion fixes.
