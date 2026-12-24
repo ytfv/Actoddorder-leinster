@@ -25,3 +25,4 @@ import Leinster.CyclicSquareCorrectionPrime
 import Leinster.CandidateCoreNormalSubgroups
 import Leinster.CandidateCoreNormalSum
 import Leinster.PrimeThreeCorrection
+import Leinster.PrimeKernelCyclicCorrection
