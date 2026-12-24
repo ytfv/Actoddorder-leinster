@@ -5,8 +5,9 @@ import Leinster.Basic
 # Arithmetic for the current odd-order candidate
 
 The candidate under investigation is H = (C7 × C13 × C19) ⋊ C27,
-with C27 acting through its quotient C3 by nontrivial scalar characters,
-and A = C833.
+with C27 acting through its quotient C3 by the explicit scalars
+2 mod 7, 3 mod 13, and 7 mod 19, and A = C833. These scalars are
+certified in Leinster/Scalars.lean to be nontrivial cube roots of unity.
 
 The next structural tasks are to classify the normal subgroups of H and
 prove that normal subgroups of H × A split. The common prime 7 means that
@@ -42,6 +43,13 @@ theorem candidate_order_arithmetic :
 /-- Exact numerical identity needed for the Leinster equation. -/
 theorem candidate_leinster_arithmetic :
     75803 * 1026 = 2 * ((7 * 13 * 19 * 27) * 833) := by
+  norm_num
+
+/-- The same identity written as the two blocks in the full normal-sum count. -/
+theorem candidate_full_normal_sum_arithmetic :
+    13 * 8 * 14 * 20 * 57 * 18 +
+      27 * 7 * 13 * 19 * 57 * 18 =
+        2 * (7 * 13 * 19 * 49 * 17 * 27) := by
   norm_num
 
 end Leinster
