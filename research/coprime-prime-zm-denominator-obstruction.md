@@ -10,11 +10,13 @@ where q is prime and q≡1 (mod 7). Its abundancy ratio is
 \]
 
 To avoid the common-3-quotient issue of a 3-power ZM correction, take a
-prime p≠3 and a ZM group ZM(m,p^t,r), with r of exact order p modulo m.
-Every prime divisor of m is then 1 modulo p, so p∤m. In particular,
-the correction group has order coprime to 3. If the normal-quotient
-centres of E_q are indeed all 3-groups, the Goursat common quotient is
-trivial and the normal-subgroup sum is multiplicative.
+prime p≥5 and a ZM group ZM(m,p^t,r), with p∤m,
+\(r^p\equiv1\pmod m\), and \(\gcd(r-1,m)=1\). Thus r has exact
+order p on every prime-power component of m, so every prime divisor
+of m is 1 modulo p. In particular, 3∤m and the correction group has
+order coprime to 3. If the normal-quotient centres of E_q are indeed
+all 3-groups, the Goursat common quotient is trivial and the
+normal-subgroup order sum is multiplicative.
 
 The ZM formula gives
 \[
