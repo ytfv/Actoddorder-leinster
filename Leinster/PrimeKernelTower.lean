@@ -56,4 +56,86 @@ theorem primeKernelTowerRatio_1729_3 :
     primeKernelTowerRatio 1729 3 = (69173 : ℚ) / 46683 := by
   norm_num [primeKernelTowerRatio]
 
+
+/-- Rewriting the ZM ratio equality clears its denominators exactly. -/
+theorem primeKernelTowerRatio_eq_identity
+    (p t : ℕ) (q : ℚ) (hp : 2 ≤ p)
+    (h : primeKernelTowerRatio p t = q) :
+    (2 * q - 3) * (p : ℚ) +
+      ((p : ℚ) + 1) / (3 : ℚ) ^ t = 1 := by
+  have hpQ : (0 : ℚ) < (p : ℚ) := by
+    exact_mod_cast (show 0 < p by omega)
+  have hpowQ : (0 : ℚ) < (3 : ℚ) ^ t := by positivity
+  rw [← h]
+  unfold primeKernelTowerRatio
+  field_simp [ne_of_gt hpQ, ne_of_gt hpowQ]
+  <;> ring
+
+/--
+If a prime-kernel tower has a fixed ratio q > 3/2, then its kernel
+parameter p is bounded by 1/(2q-3). This is the first half of the
+fixed-correction finiteness obstruction.
+-/
+theorem primeKernelTowerRatio_eq_imp_kernel_bound
+    (p t : ℕ) (q : ℚ) (hp : 2 ≤ p)
+    (h : primeKernelTowerRatio p t = q)
+    (hq : (3 : ℚ) / 2 < q) :
+    (p : ℚ) < 1 / (2 * q - 3) := by
+  have hId := primeKernelTowerRatio_eq_identity p t q hp h
+  have hden : (0 : ℚ) < 2 * q - 3 := by linarith
+  have hlt : (2 * q - 3) * (p : ℚ) < 1 := by
+    have hpos : (0 : ℚ) < ((p : ℚ) + 1) / (3 : ℚ) ^ t := by
+      positivity
+    linarith
+  exact (lt_div_iff₀ hden).2 (by nlinarith [hlt])
+
+/-- A positive power of three has reciprocal strictly below one. -/
+theorem one_div_three_pow_lt_one (t : ℕ) (ht : 0 < t) :
+    1 / (3 : ℚ) ^ t < 1 := by
+  obtain ⟨k, hk⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : t ≠ 0)
+  have hpowpos : (0 : ℚ) < (3 : ℚ) ^ k := by positivity
+  have hpow : (1 : ℚ) < (3 : ℚ) ^ t := by
+    rw [hk, pow_succ]
+    nlinarith
+  have hden : (0 : ℚ) < (3 : ℚ) ^ t := by positivity
+  exact (div_lt_iff₀ hden).2 (by nlinarith [hpow])
+
+/--
+If a prime-kernel tower has fixed ratio q < 3/2, its exponent t is
+bounded independently of p. This is the other half of the obstruction.
+-/
+theorem primeKernelTowerRatio_eq_imp_exponent_bound
+    (p t : ℕ) (q : ℚ) (hp : 2 ≤ p) (ht : 0 < t)
+    (h : primeKernelTowerRatio p t = q)
+    (hq : q < (3 : ℚ) / 2) :
+    (3 : ℚ) ^ t < 1 / (3 - 2 * q) := by
+  have hId := primeKernelTowerRatio_eq_identity p t q hp h
+  have hpQ : (0 : ℚ) < (p : ℚ) := by
+    exact_mod_cast (show 0 < p by omega)
+  have hxpos : (0 : ℚ) < 1 / (3 : ℚ) ^ t := by positivity
+  have hxlt := one_div_three_pow_lt_one t ht
+  have hsolve :
+      (p : ℚ) * (2 * q - 3 + 1 / (3 : ℚ) ^ t) =
+        1 - 1 / (3 : ℚ) ^ t := by
+    nlinarith [hId]
+  have hprodpos :
+      (0 : ℚ) <
+        (p : ℚ) * (2 * q - 3 + 1 / (3 : ℚ) ^ t) := by
+    rw [hsolve]
+    linarith
+  have hfactorpos :
+      (0 : ℚ) < 2 * q - 3 + 1 / (3 : ℚ) ^ t := by
+    rcases mul_pos_iff.mp hprodpos with ⟨_, hy⟩ | ⟨hneg, _⟩
+    · exact hy
+    · linarith
+  have hbound :
+      3 - 2 * q < 1 / (3 : ℚ) ^ t := by
+    linarith
+  have hden : (0 : ℚ) < 3 - 2 * q := by linarith
+  have hmul :
+      (3 - 2 * q) * (3 : ℚ) ^ t < 1 :=
+    (lt_div_iff₀ (by positivity : (0 : ℚ) < (3 : ℚ) ^ t)).1 hbound
+  exact (lt_div_iff₀ hden).2 (by nlinarith [hmul])
+
+
 end Leinster
