@@ -111,6 +111,42 @@ theorem candidateZMAction_apply_generator :
   exact MonoidHom.monoidHomOfForallMemZpowers_apply_gen
     candidateKGenerator_generates candidateZMScalarAut_order_dvd_generator
 
+/-- A vector fixed by the order-three scalar must be zero. -/
+theorem candidateZMScalar_fixed_eq_one
+    (x : CandidateV)
+    (h : candidateZMScalarAut x = x) : x = 1 := by
+  have hscalar :
+      (653 : ZMod 1729) * x.toAdd = x.toAdd := by
+    have h' := congrArg Multiplicative.toAdd h
+    simpa [candidateZMScalarAut, candidateZMScalarAddEquiv,
+      candidateZMScalarUnit] using h'
+  have hmul : (652 : ZMod 1729) * x.toAdd = 0 := by
+    calc
+      (652 : ZMod 1729) * x.toAdd =
+          (653 : ZMod 1729) * x.toAdd - x.toAdd := by ring
+      _ = 0 := by rw [hscalar]; ring
+  let u : (ZMod 1729)ˣ :=
+    ZMod.unitOfCoprime 652 (by norm_num [Nat.Coprime])
+  have hu : (u : ZMod 1729) = 652 := by simp [u]
+  have hzero : x.toAdd = 0 := by
+    calc
+      x.toAdd = ((u⁻¹ : (ZMod 1729)ˣ) : ZMod 1729) *
+          ((u : (ZMod 1729)ˣ) : ZMod 1729) * x.toAdd := by
+            simp [mul_assoc]
+      _ = ((u⁻¹ : (ZMod 1729)ˣ) : ZMod 1729) *
+          ((652 : ZMod 1729) * x.toAdd) := by rw [hu]
+      _ = 0 := by rw [hmul]; simp
+  change Multiplicative.ofAdd x.toAdd = Multiplicative.ofAdd 0
+  rw [hzero]
+
+/-- The whole complement action has no nonidentity global fixed point. -/
+theorem candidateZMAction_global_fixed_trivial
+    (x : CandidateV)
+    (h : ∀ k : CandidateK, candidateZMAction k x = x) :
+    x = 1 := by
+  apply candidateZMScalar_fixed_eq_one
+  simpa [candidateZMAction_apply_generator] using h candidateKGenerator
+
 /-- The concrete semidirect-product core ZM(1729,27,653). -/
 abbrev CandidateCore := CandidateV ⋊[candidateZMAction] CandidateK
 
