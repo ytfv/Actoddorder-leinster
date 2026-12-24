@@ -122,7 +122,7 @@ theorem candidateZMAction_apply_generator :
 /-- The concrete semidirect-product core ZM(1729,27,653). -/
 abbrev CandidateCore := CandidateV ⋊[candidateZMAction] CandidateK
 
-noncomputable instance : Fintype CandidateCore :=
+noncomputable noncomputable instance : Fintype CandidateCore :=
   Fintype.ofEquiv (CandidateV × CandidateK)
     ((SemidirectProduct.equivProd :
       CandidateCore ≃ CandidateV × CandidateK).symm)
