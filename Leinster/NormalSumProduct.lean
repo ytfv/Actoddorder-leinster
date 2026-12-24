@@ -128,9 +128,8 @@ theorem normalSubgroupOrderSumSubtype_mul_of_split
               (fun P => Nat.card (P.1.1.prod P.2.1))
               (by
                 intro N
-                change Nat.card N.1 =
-                  Nat.card ((firstAxisKernel N.1).prod (secondAxisKernel N.1))
-                rw [hSplit N])
+                exact congrArg
+                  (fun S : Subgroup (G × A) => Nat.card S) (hSplit N))
     _ = ∑ P : NormalSubgroups G × NormalSubgroups A,
           Nat.card P.1.1 * Nat.card P.2.1 := by
             apply Fintype.sum_congr
@@ -139,12 +138,12 @@ theorem normalSubgroupOrderSumSubtype_mul_of_split
     _ =
         (∑ H : NormalSubgroups G, Nat.card H.1) *
           (∑ K : NormalSubgroups A, Nat.card K.1) := by
+            change
+              (∑ P : NormalSubgroups G × NormalSubgroups A,
+                (fun H : NormalSubgroups G => Nat.card H.1) P.1 *
+                  (fun K : NormalSubgroups A => Nat.card K.1) P.2) = _
             rw [Fintype.sum_prod_type]
-            simpa using
-              (Finset.sum_mul_sum
-                (s := Finset.univ) (t := Finset.univ)
-                (f := fun H : NormalSubgroups G => Nat.card H.1)
-                (g := fun K : NormalSubgroups A => Nat.card K.1)).symm
+            simp [Finset.mul_sum, Finset.sum_mul]
 
 theorem normalSubgroupOrderSum_mul_of_split
     {G A : Type*} [Group G] [Group A] [Fintype G] [Fintype A]
