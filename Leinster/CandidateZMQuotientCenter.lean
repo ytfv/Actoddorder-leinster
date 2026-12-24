@@ -9,10 +9,9 @@ set_option maxHeartbeats 2000000
 /-- In multiplicative notation, the candidate scalar is the 653rd power map. -/
 theorem candidateZMScalarAut_apply (v : CandidateV) :
     candidateZMScalarAut v = v ^ 653 := by
-  change Multiplicative.ofAdd
-    ((candidateZMScalarUnit : ZMod 1729) * v.toAdd) =
-      Multiplicative.ofAdd (653 * v.toAdd)
-  congr 1
+  apply Multiplicative.toAdd_injective
+  change (candidateZMScalarUnit : ZMod 1729) * v.toAdd =
+    (653 : ZMod 1729) * v.toAdd
   norm_num [candidateZMScalarUnit]
 
 /-- Conjugation by an arbitrary semidirect-product element acts on V
@@ -43,7 +42,8 @@ theorem candidateCore_complement_commutator (x : CandidateCore) :
           (SemidirectProduct.inr x.right)⁻¹ =
         SemidirectProduct.inr candidateKGenerator⁻¹ := by
     simpa using congrArg
-      (SemidirectProduct.inr (φ := candidateZMAction)) hK0
+      (@SemidirectProduct.inr CandidateV CandidateK inferInstance inferInstance
+        candidateZMAction) hK0
   calc
     SemidirectProduct.inr candidateKGenerator * x *
         SemidirectProduct.inr candidateKGenerator⁻¹ * x⁻¹ =
@@ -94,8 +94,14 @@ theorem candidateCore_central_mod_normal_pow_27
     rw [candidateZMScalarAut_apply] at hdiff
     simpa [pow_succ, mul_assoc] using hdiff
   have horder : x.left ^ 1729 = 1 := by
-    have h := pow_card_eq_one x.left
-    simpa [CandidateV] using h
+    have hcard : Fintype.card CandidateV = 1729 := by
+      norm_num [CandidateV]
+    have hdvd : orderOf x.left ∣ 1729 := by
+      have h : orderOf x.left ∣ Fintype.card CandidateV := orderOf_dvd_card
+      simpa [hcard] using h
+    rcases hdvd with ⟨k, hk⟩
+    rw [hk, pow_mul]
+    simp
   have hpow' : x.left ^ (652 * 358) ∈ W := by
     simpa [pow_mul] using W.pow_mem hpow 358
   have hexp : x.left ^ (652 * 358) = x.left := by
@@ -109,11 +115,17 @@ theorem candidateCore_central_mod_normal_pow_27
   have hcoset :
       QuotientGroup.mk' K x =
         QuotientGroup.mk' K (SemidirectProduct.inr x.right) := by
-    rw [SemidirectProduct.inl_left_mul_inr_right x]
+    rw [← SemidirectProduct.inl_left_mul_inr_right x]
     simp [hinl]
   have hright : x.right ^ 27 = 1 := by
-    have h := pow_card_eq_one x.right
-    simpa [CandidateK] using h
+    have hcard : Fintype.card CandidateK = 27 := by
+      norm_num [CandidateK]
+    have hdvd : orderOf x.right ∣ 27 := by
+      have h : orderOf x.right ∣ Fintype.card CandidateK := orderOf_dvd_card
+      simpa [hcard] using h
+    rcases hdvd with ⟨k, hk⟩
+    rw [hk, pow_mul]
+    simp
   have hq : QuotientGroup.mk' K (x ^ 27) = 1 := by
     calc
       QuotientGroup.mk' K (x ^ 27) =
@@ -128,12 +140,12 @@ theorem candidateCore_central_mod_normal_pow_27
 /-- The Goursat common quotient for the candidate product is annihilated by 27. -/
 theorem candidateGroup_first_projection_pow_27
     (N : Subgroup (CandidateCore × CandidateCorrection)) (hN : N.Normal) :
-    ∀ p : CandidateCore, p ∈ firstProjection N →
-      p ^ 27 ∈ firstAxisKernel N := by
+    ∀ p : CandidateCore,
+      (∀ g : CandidateCore, g * p * g⁻¹ * p⁻¹ ∈ firstAxisKernel N) →
+        p ^ 27 ∈ firstAxisKernel N := by
   intro p hp
-  apply candidateCore_central_mod_normal_pow_27
-  intro g
-  exact firstProjection_commutator_mem_kernel N hN hp g
+  exact candidateCore_central_mod_normal_pow_27
+    (firstAxisKernel N) (firstAxisKernel_normal N hN) p hp
 
 /-- Every normal subgroup of the proposed candidate splits across its axes. -/
 theorem candidateGroup_normal_subgroup_splits
@@ -141,8 +153,14 @@ theorem candidateGroup_normal_subgroup_splits
     N = (firstAxisKernel N).prod (secondAxisKernel N) := by
   have hexp : ∀ a : CandidateCorrection, a ^ 833 = 1 := by
     intro a
-    have h := pow_card_eq_one a
-    simpa [CandidateCorrection] using h
+    have hcard : Fintype.card CandidateCorrection = 833 := by
+      norm_num [CandidateCorrection]
+    have hdvd : orderOf a ∣ 833 := by
+      have h : orderOf a ∣ Fintype.card CandidateCorrection := orderOf_dvd_card
+      simpa [hcard] using h
+    rcases hdvd with ⟨k, hk⟩
+    rw [hk, pow_mul]
+    simp
   have hproj := firstProjection_le_kernel_of_commutator_exponent
     N hN 27 833 (by norm_num [Nat.Coprime]) hexp
     (candidateGroup_first_projection_pow_27 N hN)
