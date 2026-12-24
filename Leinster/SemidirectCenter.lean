@@ -82,6 +82,7 @@ theorem semidirect_center_card_dvd_action_kernel
     semidirectCenterRightHom_injective φ hfixed
   have hfr : Function.Injective f.rangeRestrict := by
     intro x y hxy
+    apply Subtype.ext
     exact hf (congrArg Subtype.val hxy)
   let e : Subgroup.center (V ⋊[φ] K) ≃* f.range :=
     MulEquiv.ofBijective f.rangeRestrict
