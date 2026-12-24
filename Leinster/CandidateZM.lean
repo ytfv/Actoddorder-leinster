@@ -122,9 +122,10 @@ theorem candidateZMAction_apply_generator :
 /-- The concrete semidirect-product core ZM(1729,27,653). -/
 abbrev CandidateCore := CandidateV ⋊[candidateZMAction] CandidateK
 
-instance : Fintype CandidateCore := by
-  change Fintype (CandidateV × CandidateK)
-  infer_instance
+instance : Fintype CandidateCore :=
+  Fintype.ofEquiv (CandidateV × CandidateK)
+    ((SemidirectProduct.equivProd :
+      CandidateCore ≃ CandidateV × CandidateK).symm)
 
 /-- A vector fixed by the order-three scalar must be zero. -/
 theorem candidateZMScalar_fixed_eq_one
