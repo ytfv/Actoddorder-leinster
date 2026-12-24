@@ -1,6 +1,7 @@
 import Mathlib
 import Leinster.CyclicNormalSum
 import Leinster.Basic
+import Leinster.Infinitude
 import Leinster.NormalSumProduct
 
 /-!
