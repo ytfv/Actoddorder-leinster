@@ -47,7 +47,7 @@ def IsOddOrderLeinster
   IsLeinster G ∧ Odd (Fintype.card G)
 
 /-- Normal-subgroup order sums are invariant under group isomorphism. -/
-noncomputable theorem normalSubgroupOrderSum_congr
+theorem normalSubgroupOrderSum_congr
     {G H : Type*} [Group G] [Group H] [Fintype G] [Fintype H]
     (e : G ≃* H) :
     normalSubgroupOrderSum G = normalSubgroupOrderSum H := by
