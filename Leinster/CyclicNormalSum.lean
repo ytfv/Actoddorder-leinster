@@ -69,7 +69,7 @@ theorem normalSubgroupOrderSum_eq_sum_all_subgroups_of_cyclic
     Equiv.ofBijective
       (fun H : {H : Subgroup G // H.Normal} => H.1)
       ⟨(fun A B h => Subtype.ext h),
-        (fun H => ⟨⟨H, hnormal H⟩, rfl⟩)⟩
+        (fun H : Subgroup G => ⟨⟨H, hnormal H⟩, rfl⟩)⟩
   calc
     normalSubgroupOrderSum G =
         ∑ H : {H : Subgroup G // H.Normal}, Nat.card H.1 := rfl
