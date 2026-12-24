@@ -24,4 +24,4 @@ jobs:
       - name: Fetch Mathlib cache
         run: lake exe cache get
       - name: Build Lean project
-        run: lake build
+        run: lake build Leinster
