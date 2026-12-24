@@ -134,3 +134,26 @@ whose subgroup-order sum is r or 2r while satisfying the corresponding
 bound on b.  This eliminates the nontrivial-H0 cases in that range
 for this C3-eigenspace family.  It does not eliminate H0=1 or
 nonabelian Hall complements.
+
+
+## 6. Prime-parameter search for the remaining H0=1 case
+
+The same script now has a `--r-limit` mode.  For H0=1, it
+enumerates every split of each p-primary factor of
+M=(r^2+r+1)/3 between the two nontrivial C3 characters and tests
+whether the invariant-subgroup sum is exactly r^2-r-1.  This is the
+full abelian fixed-point-free C3-module case, not just the scalar
+subcase.
+
+For H0 nontrivial, it checks every prime power p^f dividing M and
+every abelian p-group type of that order against the necessary
+D(H0)=r or 2r and b-bounds from Section 5.
+
+The exact search through prime r ≤ 1,000,000 tested 39,231 primes
+r ≡ 1 (mod 3) and found:
+- no H0=1 fixed-point-free abelian C3-module core;
+- no nontrivial H0 p-group satisfying the necessary conditions.
+
+Thus the entire abelian-Hall-subgroup C3-eigenspace family is excluded
+through this bound.  This is not a theorem for all r and does not
+cover nonabelian Hall subgroups or complements other than C3.
