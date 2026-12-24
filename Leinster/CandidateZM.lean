@@ -48,7 +48,7 @@ theorem candidateZMScalarAut_cube :
         ((candidateZMScalarUnit : ZMod 1729) * x.toAdd)) = x.toAdd
   have hscalar : (candidateZMScalarUnit : ZMod 1729) ^ 3 = 1 := by
     change (653 : ZMod 1729) ^ 3 = 1
-    decide
+    norm_num
   calc
     (candidateZMScalarUnit : ZMod 1729) *
         ((candidateZMScalarUnit : ZMod 1729) *
