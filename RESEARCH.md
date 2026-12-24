@@ -8,6 +8,26 @@ Find infinitely many pairwise non-isomorphic finite nonabelian groups of odd ord
 
 A proof must establish the exact normal-subgroup classification used to compute D and a genuinely infinite family (for example, unbounded orders or infinitely many distinct prime supports).
 
+## Known small odd-order example from our earlier search
+
+The project must use this as its baseline; it was supplied in an earlier conversation and was overlooked in the first version of these notes.
+
+Let
+    A = C_7 × C_13 × C_19 × C_49 × C_17
+and let C_27 act with image of order 3 on C_7, C_13, C_19, and trivially on C_49, C_17. Equivalently, write
+    G = ((C_7 × C_13 × C_19) ⋊ C_27) × C_833.
+
+The recorded order is
+    |G| = 7 · 13 · 19 · 49 · 17 · 27 = 38,886,939.
+
+The earlier normal-subgroup classification gave the sum as
+    D(G) = 13·8·14·20·57·18 + 27·7·13·19·57·18
+         = 29,877,120 + 47,896,758
+         = 77,773,878
+         = 2|G|.
+
+This is a concrete odd-order Leinster example, not merely a numerical ratio candidate. The next formalisation task is to encode the action explicitly in Lean and independently machine-check the normal-subgroup classification and the displayed sum. Do not treat the arithmetic identity alone as a proof of the classification.
+
 ## Literature checked
 
 1. **Joris Nieuwveld, A note on Leinster groups (2020 course note).** The note records two odd-order examples:
@@ -31,11 +51,13 @@ and proves that 7 divides both 46683 and 833. Thus this is only a numerical canc
 
 ## Formalisation priorities
 
-1. Make the definition of D unambiguous and prove elementary lower bounds from the trivial and whole subgroups.
-2. Formalise the parity obstruction: for odd-order G, a Leinster equality forces an even number of normal subgroups.
-3. Formalise the exact coprime/direct-product theorem with its precise hypotheses.
-4. Formalise the normal-subgroup lattice of relevant metacyclic groups C_m semidirect C_n, with explicit action data and all divisibility conditions.
-5. Only then formalise a cyclic-extension/recursion equation and search for an odd-order recursion preserving disjoint prime support.
+1. Encode the 38,886,939-order example explicitly as a semidirect product and prove the action laws.
+2. Formalise its normal subgroups and verify the exact sum D(G)=2|G| in Lean.
+3. Make the definition of D unambiguous and prove elementary lower bounds from the trivial and whole subgroups.
+4. Formalise the parity obstruction: for odd-order G, a Leinster equality forces an even number of normal subgroups.
+5. Formalise the exact coprime/direct-product theorem with its precise hypotheses.
+6. Formalise the normal-subgroup lattice of relevant metacyclic groups C_m semidirect C_n, with explicit action data and all divisibility conditions.
+7. Only then formalise a cyclic-extension/recursion equation and search for an odd-order recursion preserving disjoint prime support.
 
 ## Research discipline
 
