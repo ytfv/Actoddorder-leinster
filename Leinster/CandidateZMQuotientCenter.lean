@@ -113,7 +113,9 @@ theorem candidateCore_central_mod_normal_pow_27
     have hnum : 652 * 358 = 1 + 1729 * 135 := by norm_num
     calc
       x.left ^ (652 * 358) = x.left ^ (1 + 1729 * 135) := by rw [hnum]
-      _ = x.left * (x.left ^ 1729) ^ 135 := by simp [pow_add, pow_mul]
+      _ = x.left * (x.left ^ 1729) ^ 135 := by
+        rw [pow_add, pow_mul]
+        simp
       _ = x.left := by simp [horder]
   have hleft : x.left ∈ W := by
     rw [← hexp]
