@@ -44,23 +44,25 @@ theorem scalar_seven_fixed_point_eq_zero (x : ZMod 7)
     (h : (2 : ZMod 7) * x = x) : x = 0 := by
   have h' : ((2 : ZMod 7) - 1) * x = 0 := by
     linear_combination h
-  simpa using h'
+  norm_num at h'
 
 /-- The nontrivial order-three scalar on F₁₃ has no nonzero fixed point. -/
 theorem scalar_thirteen_fixed_point_eq_zero (x : ZMod 13)
     (h : (3 : ZMod 13) * x = x) : x = 0 := by
-  have h' : ((3 : ZMod 13) - 1) * x = 0 := by
+  letI : Fact (Nat.Prime 13) := ⟨by norm_num⟩
+  have h' : (2 : ZMod 13) * x = 0 := by
     linear_combination h
   have h2 : (2 : ZMod 13) ≠ 0 := by norm_num
-  exact (mul_eq_zero.mp (by simpa using h')).resolve_left h2
+  exact (mul_eq_zero.mp h').resolve_left h2
 
 /-- The nontrivial order-three scalar on F₁₉ has no nonzero fixed point. -/
 theorem scalar_nineteen_fixed_point_eq_zero (x : ZMod 19)
     (h : (7 : ZMod 19) * x = x) : x = 0 := by
-  have h' : ((7 : ZMod 19) - 1) * x = 0 := by
+  letI : Fact (Nat.Prime 19) := ⟨by norm_num⟩
+  have h' : (6 : ZMod 19) * x = 0 := by
     linear_combination h
   have h6 : (6 : ZMod 19) ≠ 0 := by norm_num
-  exact (mul_eq_zero.mp (by simpa using h')).resolve_left h6
+  exact (mul_eq_zero.mp h').resolve_left h6
 
 /--
 The simultaneous fixed points of the three coordinate scalars on
