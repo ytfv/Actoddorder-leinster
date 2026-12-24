@@ -134,7 +134,6 @@ theorem candidateCore_nonabelian :
           (candidateZMAction candidateKGenerator
             (Multiplicative.ofAdd (1 : ZMod 1729))) =
         SemidirectProduct.inl (Multiplicative.ofAdd (1 : ZMod 1729)) := by
-    apply SemidirectProduct.inl_injective
     calc
       SemidirectProduct.inl
           (candidateZMAction candidateKGenerator
@@ -155,8 +154,8 @@ theorem candidateCore_nonabelian :
   have hscalar :
       candidateZMScalarAut (Multiplicative.ofAdd (1 : ZMod 1729)) =
         Multiplicative.ofAdd (1 : ZMod 1729) := by
-    simpa [candidateZMAction_apply_generator] using
-      congrArg SemidirectProduct.inl_injective hconj
+    apply SemidirectProduct.inl_injective
+    simpa [candidateZMAction_apply_generator] using hconj
   exact candidateZMScalarAut_moves_one hscalar
 
 /-- The order of the semidirect-product core. -/
