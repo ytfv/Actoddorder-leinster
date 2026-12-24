@@ -42,35 +42,44 @@ semidirect-product center argument.
 -/
 theorem scalar_seven_fixed_point_eq_zero (x : ZMod 7)
     (h : (2 : ZMod 7) * x = x) : x = 0 := by
-  haveI : Fact (Nat.Prime 7) := ⟨by norm_num⟩
   have h' : (1 : ZMod 7) * x = 0 := by
     calc
       (1 : ZMod 7) * x = (2 : ZMod 7) * x - x := by ring
       _ = x - x := by rw [h]
       _ = 0 := by ring
-  exact (mul_eq_zero.mp h').resolve_left (by norm_num)
+  simpa using h'
 
 /-- The nontrivial order-three scalar on F₁₃ has no nonzero fixed point. -/
 theorem scalar_thirteen_fixed_point_eq_zero (x : ZMod 13)
     (h : (3 : ZMod 13) * x = x) : x = 0 := by
-  haveI : Fact (Nat.Prime 13) := ⟨by norm_num⟩
   have h' : (2 : ZMod 13) * x = 0 := by
     calc
       (2 : ZMod 13) * x = (3 : ZMod 13) * x - x := by ring
       _ = x - x := by rw [h]
       _ = 0 := by ring
-  exact (mul_eq_zero.mp h').resolve_left (by norm_num)
+  have hcoeff : (7 : ZMod 13) * 2 = 1 := by norm_num
+  calc
+    x = (1 : ZMod 13) * x := by simp
+    _ = ((7 : ZMod 13) * 2) * x := by rw [hcoeff]
+    _ = (7 : ZMod 13) * ((2 : ZMod 13) * x) := by ring
+    _ = (7 : ZMod 13) * 0 := by rw [h']
+    _ = 0 := by simp
 
 /-- The nontrivial order-three scalar on F₁₉ has no nonzero fixed point. -/
 theorem scalar_nineteen_fixed_point_eq_zero (x : ZMod 19)
     (h : (7 : ZMod 19) * x = x) : x = 0 := by
-  haveI : Fact (Nat.Prime 19) := ⟨by norm_num⟩
   have h' : (6 : ZMod 19) * x = 0 := by
     calc
       (6 : ZMod 19) * x = (7 : ZMod 19) * x - x := by ring
       _ = x - x := by rw [h]
       _ = 0 := by ring
-  exact (mul_eq_zero.mp h').resolve_left (by norm_num)
+  have hcoeff : (16 : ZMod 19) * 6 = 1 := by norm_num
+  calc
+    x = (1 : ZMod 19) * x := by simp
+    _ = ((16 : ZMod 19) * 6) * x := by rw [hcoeff]
+    _ = (16 : ZMod 19) * ((6 : ZMod 19) * x) := by ring
+    _ = (16 : ZMod 19) * 0 := by rw [h']
+    _ = 0 := by simp
 
 /--
 The simultaneous fixed points of the three coordinate scalars on
