@@ -258,9 +258,6 @@ theorem firstProjection_le_kernel_of_center_card_dvd
     (hcenterCard :
       Nat.card (Subgroup.center
         (QuotientGroup.quotient (firstAxisKernel N))) ∣ 3 ^ k)
-    (hcentral : ∀ p : G, p ∈ firstProjection N →
-      QuotientGroup.mk' (firstAxisKernel N) p ∈
-        Subgroup.center (QuotientGroup.quotient (firstAxisKernel N)))
     (hexp : ∀ a : A, a ^ 833 = 1) :
     firstProjection N ≤ firstAxisKernel N := by
   apply firstProjection_le_kernel_of_coprime_powers N hN (3 ^ k) 833
@@ -272,7 +269,8 @@ theorem firstProjection_le_kernel_of_center_card_dvd
       (QuotientGroup.mk' K p) ^ (3 ^ k) = 1 :=
     pow_three_eq_one_of_mem_subgroup_card_dvd
       (Subgroup.center Q) (QuotientGroup.mk' K p)
-      (hcentral p hp) k (by simpa [K, Q] using hcenterCard)
+      (firstProjection_mem_center_quotient N hN hp) k
+      (by simpa [K, Q] using hcenterCard)
   have hqeq :
       QuotientGroup.mk' K (p ^ (3 ^ k)) = QuotientGroup.mk' K 1 := by
     simpa using hqpow
