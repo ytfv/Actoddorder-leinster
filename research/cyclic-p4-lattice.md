@@ -1,9 +1,9 @@
-# A cyclic p^4 module block for an odd-order Gu-style construction
+# A cyclic p^4 module block for an odd-order construction
 
 This is a conditional construction and a research lead, not an infinitude
 proof. Its purpose is to create odd-order groups whose normal-subgroup sums
-have two adjustable parameters, while meeting the parity hypotheses of
-Gu's odd-abundancy approximation lemma.
+have two adjustable parameters, together with a correction-factor search
+that respects the exact parity and p-adic constraints.
 
 ## 1. The field and the cyclic complement
 
@@ -92,9 +92,8 @@ D_B/|B| tend to 1. Hence the required correction abundancies
     ρ_A = 2|B|/D_A,    ρ_B = 2|B|/D_B
 
 lie between 1 and 2, have even numerator and odd denominator, and tend to
-2 as p grows. These are the parity and limiting conditions used in Gu's
-Lemma 8.1 to approximate the target by the abundancy ratio of an odd
-integer, with a prescribed 2-adic congruence. The correction integer need only be coprime to p, not to the module primes q_i.
+2 as p grows. These limiting conditions make the correction abundance approach 2.
+The correction integer need only be coprime to p, not to the module primes q_i.
 Indeed, K acts nontrivially on every simple summand, so [P,K]=P and
 B_ab ≅ K ≅ C_(p^4). Every abelian quotient of B is therefore a p-group.
 For any N ⊴ B, every common quotient of B/N and C_u is abelian, hence a
@@ -227,64 +226,88 @@ its divisor sum must have exactly p-adic valuation four and satisfy this
 specific residue condition. This may be useful when selecting u, but it is
 not yet sufficient to solve the exact equation.
 
-## 7. Constructing odd correction integers with the required p-adic data
+## 7. Corrected correction-factor approximation with the required 2-adic and p-adic data
 
-The p-adic condition above can be met while approximating any target
-abundancy ρ>1 from below. This gives a direct replacement candidate for
-the currently unverified Gu approximation citation.
+There is a necessary 2-adic condition in addition to the p-adic residue
+condition. Since the base normal-subgroup sum D(B) and |B| are odd, and
+the exact equation is
+
+    D(B) σ(u) = 2 |B| u,
+
+every odd correction u must satisfy
+
+    v₂(σ(u)) = 1.
+
+A squarefree product with many prime factors does not satisfy this: each
+prime factor ℓ contributes an even factor ℓ+1 to σ(u). The earlier
+squarefree correction proposal is therefore invalid for this odd-D(B)
+construction.
+
+A corrected approximation can use a square times one prime. Fix an odd
+prime p and choose a residue a modulo p such that
+
+    a² + a + 1 ≠ 0 (mod p).
+
+For p=3, take a=2. Let w be a finite product of distinct primes ℓ with
+ℓ≡a (mod p), none dividing Q, and put v=w². Then
+
+    σ(v) = ∏_(ℓ|w) (ℓ²+ℓ+1)
+
+is odd and coprime to p. Also
+
+    δ(v) = ∏_(ℓ|w) (1+1/ℓ+1/ℓ²).
+
+The reciprocal sum of primes in the progression a modulo p diverges.
+Consequently these local factors, which tend to 1, can be multiplied
+greedily to approximate any prescribed ρ>1 from below, with arbitrarily
+small overshoot. This uses the standard Mertens theorem for primes in
+arithmetic progressions.
 
 Fix the blocks and put
 
     Q = ∏_i q_i,       C = (1+p) 2^(m(p+1)) (mod p²).
 
-Choose a finite squarefree product v of primes ℓ satisfying ℓ≡1 (mod p),
-with ℓ∤Q. Then p∤vσ(v), since every factor ℓ+1 in σ(v) is congruent to
-2 modulo p. The products
+Choose a unit b modulo p² satisfying
 
-    δ(v) = ∏_(ℓ|v) (1+1/ℓ)
+    C b σ(v) ≡ -2v (mod p²).
 
-can approach any prescribed ρ>1 from below: the reciprocal sum of primes
-ℓ≡1 (mod p) diverges, and a greedy finite subproduct has arbitrarily small
-overshoot when all selected primes are taken beyond a sufficiently large
-cutoff. This uses the standard Mertens theorem for primes in arithmetic
-progressions, not merely Dirichlet's theorem.
+This is possible because C, σ(v), and v are all p-adic units. By CRT,
+choose a residue class for a prime r satisfying
 
-Choose a unit a modulo p² satisfying
+    r ≡ -1 + p⁴b (mod p⁶),
+    r ≡ 1 (mod 4Qv).
 
-    C a σ(v) ≡ -2v (mod p²).
+The combined class is coprime to its modulus. Dirichlet's theorem gives
+arbitrarily large primes r in this class. Put u=rv, choosing r larger than
+all prime factors of Qv and sufficiently large that
 
-The factors on the right and Cσ(v) are units modulo p, so a is a unit.
-By CRT, the class
+    δ(u)=δ(v)(1+1/r)<ρ.
 
-    r ≡ -1 + p⁴a (mod p⁶),
-    r ≡ 1 (mod 2Qv)
+Then u is odd, gcd(u,pQ)=1, and
 
-is coprime to its modulus. Dirichlet gives arbitrarily large primes r in
-this class. Take r larger than every prime dividing Qv and large enough
-that δ(v)(1+1/r)<ρ, and put u=rv.
+    σ(u) = (r+1)σ(v),
+    v₂(σ(u)) = 1,
+    v_p(σ(u)) = 4,
+    C · (σ(u)/p⁴) ≡ 2u (mod p²).
 
-Then u is odd and coprime to pQ, while
+The 2-adic assertion follows because r≡1 mod 4, so v₂(r+1)=1,
+while σ(v) is odd. The p-adic assertions follow from
+r+1≡p⁴b (mod p⁶) and the choice of b.
 
-    σ(u) = (r+1)σ(v),       v_p(σ(u)) = 4,
-    C · (σ(u)/p⁴) ≡ 2u (mod p²),
-    δ(u) = δ(v)(1+1/r) < ρ.
+Thus the correction-side abundance can approach ρ from below while
+satisfying both the necessary 2-adic valuation and the p-adic valuation
+and residue constraints. No short-interval prime theorem is used here.
 
-Because δ(v) can be chosen arbitrarily close to ρ and r arbitrarily large,
-δ(u) approaches ρ from below while satisfying exactly the p-adic
-valuation and residue conditions forced by the Leinster equation.
+This still does not solve the exact Leinster equation. The target value
+for D(B) must lie in the attainable profile set, and exact equality also
+requires
 
-This does not yet prove the exact Leinster equation. In addition to
-matching the abundance gap ρ-δ(u) with the attainable mixed-profile
-lattice, exact equality requires the integrality/divisibility condition
+    σ(u) | 2 p⁴ Q^(p+1) u,
+    equivalently s | 2 Q^(p+1)u for s=σ(u)/p⁴.
 
-    σ(u) | 2 p^4 Q^(p+1) u,
-    equivalently s | 2 Q^(p+1) u for s=σ(u)/p^4.
-
-The construction above enforces the p-adic valuation and residue, but does
-not ensure this divisibility. The lattice argument must solve the exact
-integer equation and this divisibility simultaneously. The approximation
-argument is conditional on the standard reciprocal-prime divergence in
-the progression 1 modulo p.
+Neither the divisibility condition nor the required lattice coverage has
+yet been proved. The approximation argument is conditional on the
+standard reciprocal-prime divergence in the progression a modulo p.
 
 ## 8. A CRT choice making the global parameter pairs injective
 
@@ -323,77 +346,24 @@ many choices, but it still does not imply that the pairs contain a lattice
 box or that the required linear functional hits the target.
 
 
-## 8. A 3-adic correction lemma adapted from the paper's Lemma 8.1
+## 9. 2-adic audit and status of the correction construction
 
-The fixed residue calculation above suggests taking p=3. If
-\[
-  |B|=3^4 Q, \qquad 3\nmid D(B),
-\]
-then the exact direct-product Leinster equation
-\[
-  D(B)\sigma(u)=2|B|u
-\]
-forces \(v_3(\sigma(u))=4\), provided \(3\nmid u\). Equivalently, the
-target abundance \(\varrho=2|B|/D(B)\) has exact 3-adic valuation four.
+For any odd u, multiplicativity of σ shows that σ(u) is odd exactly when
+every prime exponent in u is even, i.e. when u is a square. More generally,
+if v₂(σ(u))=1, exactly one prime-power factor contributes a factor of 2,
+and that contribution itself must have 2-adic valuation one. The corrected
+choice u=rv above enforces this directly: v is a square and r≡1 mod 4.
 
-There is a plausible 3-adic version of the paper's odd-abundance lemma which
-retains its real approximation and logarithmic size bounds:
-
-1. Build \(t\) as a product of distinct odd primes \(r\ne3\), assigning
-   exponent 1 when \(r\equiv1\pmod3\), and exponent 2 when
-   \(r\equiv2\pmod3\). Each local abundance factor is a 3-adic unit:
-   \[
-     \rho(r)=1+1/r\equiv2\pmod3
-       \quad(r\equiv1\pmod3),
-   \]
-   while
-   \[
-     \rho(r^2)=1+1/r+1/r^2\equiv1\pmod3
-       \quad(r\equiv2\pmod3).
-   \]
-   Both factors lie between \(1+1/r\) and \(1+1/r+1/r^2\).
-
-2. The product of these factors over odd primes diverges, since it is
-   bounded below by the product of \(1+1/r\). Thus one can start with a
-   finite product below 2 and greedily multiply by the next prime factor.
-   The paper's short-interval prime input gives the same superlinear growth
-   of the reciprocal error parameter: for either exponent choice, if the
-   current relative error is \(1/x\) and
-   \(x+x^{39/40}<r\le x+3x^{39/40}\), the new relative error is positive
-   and at most \((r-x)/(rx)\). Hence the process reaches error
-   \(O(2^{-\Omega})\) with \(\log t=O(\Omega)\).
-
-3. Since \(\rho(t)\) is a 3-adic unit and \(v_3(\varrho)=4\), the number
-   \(\varrho/\rho(t)-1\) is a 3-adic unit. Choose a prime \(q'\) in an
-   odd reduced residue class modulo \(2\cdot3^{2\Omega}\) whose
-   3-adic reduction makes
-   \[
-      \rho(t)(1+1/q')\equiv\varrho\pmod{3^\Lambda}.
-   \]
-   The residue class can be lifted so its least positive representative
-   modulo \(3^{2\Omega}\) exceeds \(3^{2\Omega-1}\). The paper's
-   prime-in-arithmetic-progression bound then gives \(\log q'=O(\Omega)\),
-   and \(q'\) is larger than all primes in \(t\).
-
-Putting \(u=tq'\) gives an odd integer with \(3\nmid u\),
-\[
-  |\rho(u)-\varrho|\le 2^{-\Omega},\qquad
-  \rho(u)\equiv\varrho\pmod{3^\Lambda},\qquad
-  \log u=O(\Omega).
-\]
-Taking \(\Lambda\ge5\) forces \(v_3(\sigma(u))=4\).
-
-This is a proof plan, not yet a checked theorem: the short-interval and
-arithmetic-progression inputs must be stated with their exact hypotheses,
-and the error estimates for the mixed local factors need to be written out
-fully. It removes the 2-adic parity obstruction from the correction step
-without requiring \(u\) to be coprime to the q_i.
+The former proposal using many exponent-one prime factors was not valid for
+this construction, because it gives v₂(σ(u))>1. The corrected square-times-
+prime construction fixes this parity obstruction but does not resolve the
+exact divisibility or profile-coverage problem.
 
 ## 9. Status update
 
-The correction step now has a plausible odd-order replacement. The main
-unresolved obstacle remains the exact lattice-coverage theorem for the
-mixed-conductor normal-subgroup sums, followed by a full formalisation of
+The correction-side approximation now has a parity-compatible candidate.
+The main unresolved obstacles remain exact divisibility, lattice coverage
+for the mixed-conductor normal-subgroup sums, and a full formalisation of
 the semidirect-product normal-subgroup classification.
 
 ## 10. Status
@@ -402,7 +372,7 @@ the semidirect-product normal-subgroup classification.
 - The normal-subgroup classification has a detailed conditional argument.
 - The endpoint and mixed predicted sums, their oddness, and their strict excess over group order are checked by Lean arithmetic.
 - The multi-block formula still needs a lattice-coverage theorem; the mixed profiles may enlarge the attainable set.
-- The cited Gu approximation lemma has not yet been sourced or verified.
+- No external approximation lemma is assumed; the correction-side approximation uses reciprocal-prime divergence in an arithmetic progression.
 - The full Lean group formalisation and the resulting infinitude theorem remain open.
 
 ## 11. Exact gcd of all profile differences
