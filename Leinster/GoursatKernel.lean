@@ -76,8 +76,6 @@ theorem firstProjection_commutator_mem_kernel
   simpa using hmul
 
 
-namespace Leinster
-
 variable {G A : Type*} [Group G] [Group A]
 
 /--
