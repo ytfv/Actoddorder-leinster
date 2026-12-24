@@ -61,6 +61,8 @@ theorem cubeCoreTarget_numerator (q : ℚ) :
 end Leinster
 
 
+namespace Leinster
+
 /-- The denominator polynomial splits into the two natural factors. -/
 theorem cubeCoreDenominator_factorization (q : ℕ) :
     125 * q ^ 3 + 1 =
@@ -81,3 +83,6 @@ theorem cubeCoreCorrectionTarget_pos {q : ℕ} (hq : 0 < q) :
     0 < cubeCoreCorrectionTarget q := by
   unfold cubeCoreCorrectionTarget
   positivity
+
+
+end Leinster
