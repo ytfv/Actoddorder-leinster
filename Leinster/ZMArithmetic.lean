@@ -117,15 +117,11 @@ theorem second_correction_prime : Nat.Prime 2789 := by
 
 theorem second_correction_cyclic_sigma :
     (Nat.divisors 2789).sum id = 2790 := by
-  have hp : Nat.Prime 2789 := by norm_num
-  rw [hp.divisors]
-  norm_num
+  norm_num [Nat.divisors]
 
 theorem second_correction_cyclic_square_sigma :
     (Nat.divisors 25).sum id = 31 := by
-  have hp : Nat.Prime 5 := by norm_num
-  rw [hp.divisors_sq]
-  norm_num
+  norm_num [Nat.divisors]
 
 theorem second_correction_delta :
     (31 : ℚ) / 25 * (2790 : ℚ) / 2789 =
