@@ -47,7 +47,7 @@ example : target 87451 3 = (17298, 13945) := by decide
 example : sigma 69725 = 86490 := by decide
 example : 69725 ∈ corrections 87451 3 100000 := by decide
 
--- Larger searches can be run locally, e.g.
--- #eval search 100000 8 2000000
+-- Exact bounded scan, including prime-power kernels:
+#eval search 100000 8 100000
 
 end Leinster.KernelCorrectionSearch
