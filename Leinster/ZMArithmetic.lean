@@ -23,7 +23,7 @@ theorem candidate_zm_coprime_r_sub_one :
 
 theorem candidate_zm_action_order :
     (653 : ZMod 1729) ^ 27 = 1 := by
-  norm_num
+  decide
 
 theorem candidate_zm_gcd_one :
     Nat.gcd (653 ^ 1 - 1) 1729 = 1 := by
