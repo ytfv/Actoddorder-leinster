@@ -10,6 +10,23 @@ check that each scalar is nontrivial and has cube one.
 
 namespace Leinster
 
+/-- Multiplication by a scalar coprime to the modulus is injective on
+`ZMod`; the proof uses only the representative bound. -/
+theorem zmod_mul_eq_zero_of_coprime
+    {n c : ℕ} (hn : 0 < n) (hcop : Nat.Coprime c n)
+    (x : ZMod n) (h : (c : ZMod n) * x = 0) : x = 0 := by
+  have hval : (c * x.val) % n = 0 := by
+    simpa using congrArg ZMod.val h
+  have hdiv : n ∣ c * x.val := Nat.dvd_of_mod_eq_zero hval
+  have hdivx : n ∣ x.val :=
+    Nat.Coprime.dvd_of_dvd_mul_left hcop.symm hdiv
+  have hx0 : x.val = 0 := by
+    rcases hdivx with ⟨k, hk⟩
+    have hxlt := x.val_lt
+    omega
+  apply ZMod.val_injective
+  simpa [hx0]
+
 theorem scalar_seven_cube :
     (2 : ZMod 7) ^ 3 = 1 := by
   decide
@@ -57,13 +74,8 @@ theorem scalar_thirteen_fixed_point_eq_zero (x : ZMod 13)
       (2 : ZMod 13) * x = (3 : ZMod 13) * x - x := by ring
       _ = x - x := by rw [h]
       _ = 0 := by ring
-  have hcoeff : (7 : ZMod 13) * 2 = 1 := by decide
-  calc
-    x = (1 : ZMod 13) * x := by simp
-    _ = ((7 : ZMod 13) * 2) * x := by rw [hcoeff]
-    _ = (7 : ZMod 13) * ((2 : ZMod 13) * x) := by ring
-    _ = (7 : ZMod 13) * 0 := by rw [h']
-    _ = 0 := by simp
+  exact zmod_mul_eq_zero_of_coprime (by norm_num)
+    (by norm_num : Nat.Coprime 2 13) x h'
 
 /-- The nontrivial order-three scalar on F₁₉ has no nonzero fixed point. -/
 theorem scalar_nineteen_fixed_point_eq_zero (x : ZMod 19)
@@ -73,13 +85,8 @@ theorem scalar_nineteen_fixed_point_eq_zero (x : ZMod 19)
       (6 : ZMod 19) * x = (7 : ZMod 19) * x - x := by ring
       _ = x - x := by rw [h]
       _ = 0 := by ring
-  have hcoeff : (16 : ZMod 19) * 6 = 1 := by decide
-  calc
-    x = (1 : ZMod 19) * x := by simp
-    _ = ((16 : ZMod 19) * 6) * x := by rw [hcoeff]
-    _ = (16 : ZMod 19) * ((6 : ZMod 19) * x) := by ring
-    _ = (16 : ZMod 19) * 0 := by rw [h']
-    _ = 0 := by simp
+  exact zmod_mul_eq_zero_of_coprime (by norm_num)
+    (by norm_num : Nat.Coprime 6 19) x h'
 
 /--
 The simultaneous fixed points of the three coordinate scalars on
