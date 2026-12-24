@@ -154,7 +154,7 @@ theorem primeKernelTowerRatio_eq_imp_exponent_bound
   have hmul :
       (3 - 2 * q) * (3 : ℚ) ^ t < 1 :=
     (lt_div_iff₀ (by positivity : (0 : ℚ) < (3 : ℚ) ^ t)).1 hbound
-  exact (lt_div_iff₀ hden).2 hmul
+  exact (lt_div_iff₀ hden).2 (by simpa [mul_comm] using hmul)
 
 
 end Leinster
