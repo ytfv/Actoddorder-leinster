@@ -1,12 +1,12 @@
 name: Lean build (including research modules)
 
 concurrency:
-  group: lean-${{ github.ref }}-${{ github.sha }}
+  group: lean-${{ github.ref }}
   cancel-in-progress: false
 
 on:
   push:
-    branches: [main]
+    branches: [main, "research/infinitude-2026-12-24"]
   pull_request:
   workflow_dispatch:
 
