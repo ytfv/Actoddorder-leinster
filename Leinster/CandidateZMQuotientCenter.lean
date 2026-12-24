@@ -39,9 +39,17 @@ theorem candidateCore_complement_commutator (x : CandidateCore) :
       candidateKGenerator⁻¹ := by
     simp [mul_assoc, mul_comm, mul_left_comm]
   have hK :
+      SemidirectProduct.inr x.right *
+          SemidirectProduct.inr candidateKGenerator⁻¹ *
+          (SemidirectProduct.inr x.right)⁻¹ =
+        SemidirectProduct.inr candidateKGenerator⁻¹ := by
+    change inrK x.right * inrK candidateKGenerator⁻¹ *
+        (inrK x.right)⁻¹ = inrK candidateKGenerator⁻¹
+    calc
       inrK x.right * inrK candidateKGenerator⁻¹ *
-          (inrK x.right)⁻¹ = inrK candidateKGenerator⁻¹ := by
-    simpa using congrArg inrK hK0
+          (inrK x.right)⁻¹ =
+        inrK (x.right * candidateKGenerator⁻¹ * x.right⁻¹) := by simp
+      _ = inrK candidateKGenerator⁻¹ := by rw [hK0]
   calc
     SemidirectProduct.inr candidateKGenerator * x *
         SemidirectProduct.inr candidateKGenerator⁻¹ * x⁻¹ =
@@ -59,9 +67,10 @@ theorem candidateCore_complement_commutator (x : CandidateCore) :
         SemidirectProduct.inr candidateKGenerator⁻¹ *
         (SemidirectProduct.inl x.left)⁻¹ := by rw [hK]
     _ = SemidirectProduct.inl
-        (candidateZMAction candidateKGenerator x.left * x.left⁻¹) :=
-      semidirect_inr_inl_commutator candidateZMAction
-        candidateKGenerator x.left
+        (candidateZMAction candidateKGenerator x.left * x.left⁻¹) := by
+      simpa [inrK] using
+        (semidirect_inr_inl_commutator candidateZMAction
+          candidateKGenerator x.left)
     _ = SemidirectProduct.inl
         (candidateZMScalarAut x.left * x.left⁻¹) := by
       rw [candidateZMAction_apply_generator]
@@ -104,7 +113,7 @@ theorem candidateCore_central_mod_normal_pow_27
     have hnum : 652 * 358 = 1 + 1729 * 135 := by norm_num
     calc
       x.left ^ (652 * 358) = x.left ^ (1 + 1729 * 135) := by rw [hnum]
-      _ = x.left * (x.left ^ 1729) ^ 135 := by rw [pow_add, pow_mul]
+      _ = x.left * (x.left ^ 1729) ^ 135 := by simp [pow_add, pow_mul]
       _ = x.left := by simp [horder]
   have hleft : x.left ∈ W := by
     rw [← hexp]
@@ -113,13 +122,12 @@ theorem candidateCore_central_mod_normal_pow_27
   have hcoset :
       QuotientGroup.mk' K x =
         QuotientGroup.mk' K (SemidirectProduct.inr x.right) := by
-    calc
-      QuotientGroup.mk' K x =
-          QuotientGroup.mk' K
-            (SemidirectProduct.inl x.left * SemidirectProduct.inr x.right) := by
-              rw [← SemidirectProduct.inl_left_mul_inr_right x]
-      _ = QuotientGroup.mk' K (SemidirectProduct.inr x.right) := by
-            simp [hinl]
+    have hx : x = SemidirectProduct.inl x.left * SemidirectProduct.inr x.right :=
+      (SemidirectProduct.inl_left_mul_inr_right x).symm
+    rw [hx]
+    have hinlq : QuotientGroup.mk' K (SemidirectProduct.inl x.left) = 1 :=
+      (QuotientGroup.eq_one_iff _).2 hinl
+    simp [hinlq]
   have hright : x.right ^ 27 = 1 := by
     have hcard : Fintype.card CandidateK = 27 := by
       norm_num [CandidateK]
@@ -159,9 +167,7 @@ theorem candidateGroup_normal_subgroup_splits
     have hdvd : orderOf a ∣ 833 := by
       have h : orderOf a ∣ Fintype.card CandidateCorrection := orderOf_dvd_card
       simpa [hcard] using h
-    rcases hdvd with ⟨k, hk⟩
-    rw [hk, pow_mul]
-    simp
+    exact (orderOf_dvd_iff_pow_eq_one).mp hdvd
   have hproj := firstProjection_le_kernel_of_commutator_exponent
     N hN 27 833 (by norm_num [Nat.Coprime]) hexp
     (candidateGroup_first_projection_pow_27 N hN)
