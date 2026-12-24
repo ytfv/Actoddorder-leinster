@@ -194,9 +194,12 @@ route beyond the abelian eigenspace search.
 
 ### In fact, the fixed part must vanish
 
-There is a non-computational strengthening. The general core theorem
-already formalised in `CyclicSquareTarget.lean` says that the
-abelianization of a square core is cyclic. In this semidirect family,
+There is a non-computational strengthening. The known general
+restriction (recorded in `research/cyclic-square-correction.md`, based
+on the literature theorem that any abelian quotient of a group with
+D(G)≤2|G| is cyclic) says that the abelianization of a square core is
+cyclic. This restriction is not yet formalised in Lean. In this
+semidirect family,
 
     B_ab ≅ H0 × C3,
 
