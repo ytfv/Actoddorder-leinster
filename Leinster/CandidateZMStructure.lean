@@ -12,6 +12,8 @@ subgroup classification of the core.
 
 namespace Leinster
 
+noncomputable section
+
 /-- The order-nine kernel of the action C27 → Aut(C1729). -/
 abbrev CandidateL := candidateZMAction.ker
 
@@ -46,15 +48,15 @@ theorem candidateH_card : Nat.card CandidateH = 15561 := by
   have hV : Nat.card CandidateV = 1729 := by
     norm_num [CandidateV]
   rw [hV, candidateZMAction_kernel_card]
-  norm_num
 
 /-- The action-kernel preimage is normal in the full core. -/
 theorem candidateH_normal : CandidateH.Normal := by
   constructor
   intro x hx g
-  change (g.1 * x.1 * g.1⁻¹).right ∈ candidateZMAction.ker
+  change (g * x * g⁻¹).right ∈ candidateZMAction.ker
+  change x.right ∈ candidateZMAction.ker at hx
   have hker : candidateZMAction.ker.Normal := MonoidHom.normal_ker _
-  have h := hker.conj_mem x.1.right hx g.1.right
+  have h := hker.conj_mem x.right hx g.right
   simpa using h
 
 /-- The subgroup C1729 is cyclic. -/
@@ -187,8 +189,36 @@ theorem normal_of_le_normal_cyclic
   have hyH : g * x * g⁻¹ ∈ H := hH.conj_mem x hxH g
   let yH : H := ⟨g * x * g⁻¹, hyH⟩
   have hxN' : xH ∈ N' := hx
-  have horder : orderOf yH = orderOf xH := by
-    simp [xH, yH, orderOf_conj]
+  let f : H →* H where
+    toFun z := ⟨g * z.1 * g⁻¹, hH.conj_mem z.1 z.2 g⟩
+    map_one' := by
+      apply Subtype.ext
+      simp
+    map_mul' z w := by
+      apply Subtype.ext
+      group
+  let fInv : H →* H where
+    toFun z := ⟨g⁻¹ * z.1 * g, hH.conj_mem z.1 z.2 g⁻¹⟩
+    map_one' := by
+      apply Subtype.ext
+      simp
+    map_mul' z w := by
+      apply Subtype.ext
+      group
+  have hfy : f xH = yH := by
+    apply Subtype.ext
+    rfl
+  have horder₁ : orderOf yH ∣ orderOf xH := by
+    rw [← hfy]
+    exact orderOf_map_dvd f xH
+  have hInv : fInv yH = xH := by
+    apply Subtype.ext
+    simp [fInv, yH, xH, mul_assoc]
+  have horder₂ : orderOf xH ∣ orderOf yH := by
+    have h := orderOf_map_dvd fInv yH
+    simpa [hInv] using h
+  have horder : orderOf yH = orderOf xH :=
+    Nat.dvd_antisymm horder₁ horder₂
   have hdiv : orderOf yH ∣ Nat.card N' := by
     rw [horder]
     exact Subgroup.orderOf_dvd_natCard N' hxN'
@@ -226,7 +256,7 @@ theorem candidateK_zpowers_eq_top_of_not_mem_kernel
   have horder : orderOf k = 27 := by
     by_contra hneq
     have hlt : orderOf k < 27 := by omega
-    interval_cases h : orderOf k <;> norm_num at hdiv27 hnot9 ⊢
+    interval_cases h : orderOf k <;> norm_num [h] at *
   have hcardZ : Nat.card (Subgroup.zpowers k) = 27 := by
     simpa [Nat.card_zpowers, horder]
   have hcardTop : Nat.card (⊤ : Subgroup CandidateK) = 27 := by
