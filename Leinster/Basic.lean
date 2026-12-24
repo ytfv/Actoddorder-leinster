@@ -46,29 +46,5 @@ def IsOddOrderLeinster
     (G : Type*) [Group G] [Fintype G] : Prop :=
   IsLeinster G ∧ Odd (Fintype.card G)
 
-/-- Normal-subgroup order sums are invariant under group isomorphism. -/
-theorem normalSubgroupOrderSum_congr
-    {G H : Type*} [Group G] [Group H] [Fintype G] [Fintype H]
-    (e : G ≃* H) :
-    normalSubgroupOrderSum G = normalSubgroupOrderSum H := by
-  classical
-  let E : {N : Subgroup G // N.Normal} ≃ {M : Subgroup H // M.Normal} where
-    toFun N := ⟨N.1.map (e : G →* H), (e.normal_map_iff).2 N.2⟩
-    invFun M := ⟨M.1.map (e.symm : H →* G), (e.symm.normal_map_iff).2 M.2⟩
-    left_inv N := by
-      apply Subtype.ext
-      simp [Subgroup.map_map]
-    right_inv M := by
-      apply Subtype.ext
-      simp [Subgroup.map_map]
-  calc
-    normalSubgroupOrderSum G =
-        ∑ N : {N : Subgroup G // N.Normal}, Nat.card N.1 := rfl
-    _ = ∑ M : {M : Subgroup H // M.Normal}, Nat.card M.1 := by
-      exact Fintype.sum_equiv E
-        (fun N => Nat.card N.1) (fun M => Nat.card M.1)
-        (by
-          intro N
-          exact Nat.card_congr (e.subgroupMap N.1).toEquiv)
 
 end Leinster
