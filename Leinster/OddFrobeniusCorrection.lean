@@ -96,6 +96,52 @@ theorem oddFrobeniusEquation_mod
     S + B = u * ((p ^ 3 - p ^ 2 - p - 1) * B - L) := by
   nlinarith
 
+
+/--
+After adjoining the coprime factors C_r and C_5, the proper-normal sum
+acquires an extra contribution from N₀=B₀ with a proper cyclic-factor
+subgroup. Here S₀ is the proper-normal sum of B₀.
+-/
+def p4AugmentedS (r B0 S0 : ℤ) : ℤ :=
+  6 * (r + 1) * S0 + (r + 6) * B0
+
+/-- The corresponding correction to each p-center-weighted sum. -/
+def p4AugmentedT (r B0 T0 : ℤ) : ℤ :=
+  6 * (r + 1) * T0 + (r + 6) * B0
+
+/-- The combined center-weighted invariant for B₀ × C_r × C₅. -/
+def p4AugmentedL (p r B0 S0 T1 T2 T3 : ℤ) : ℤ :=
+  p4AugmentedS r B0 S0 +
+    p * p4AugmentedT r B0 T1 +
+    p ^ 2 * p4AugmentedT r B0 T2 +
+    p ^ 3 * p4AugmentedT r B0 T3
+
+/--
+Exact relation between the augmented invariant and the B₀ invariant.
+The added term is profile-independent because |B₀|=p⁴U₄.
+-/
+theorem p4AugmentedL_expansion (p r U0 U2 U3 U4 : ℤ) :
+    p4AugmentedL p r (p ^ 4 * U4)
+        (p4CoreS p U0 U2 U3)
+        (p4CoreT1 p U0 U2 U3 U4)
+        (p4CoreT2 p U0 U2 U3 U4)
+        (p4CoreT3 p U0 U2 U3 U4)
+      =
+    6 * (r + 1) * p4CoreL p U0 U2 U3 U4 +
+      (r + 6) * p ^ 4 * U4 * (1 + p + p ^ 2 + p ^ 3) := by
+  simp [p4AugmentedL, p4AugmentedS, p4AugmentedT, p4CoreL]
+  ring
+
+/--
+The profile coefficient matrix is scaled by 6(r+1) after adjoining
+C_r × C_5. Its determinant remains nonzero for p>1 and r≥0.
+-/
+theorem p4AugmentedProfileDeterminant (p r : ℤ) :
+    (6 * (r + 1) * p ^ 2) * (6 * (r + 1) * (4 * p ^ 6)) -
+      (6 * (r + 1) * p ^ 3) * (6 * (r + 1) * (p ^ 4 * (3 * p + 1))) =
+        (6 * (r + 1)) ^ 2 * p ^ 7 * (p - 1) := by
+  ring
+
 end Leinster
 
 /-- If the auxiliary prime r is chosen with u | r+1, then u divides
