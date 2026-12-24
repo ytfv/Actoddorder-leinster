@@ -171,7 +171,7 @@ theorem p4CoreT3_gt_order
           2 * p * (U0 - U4) +
           (3 * p ^ 2 - 2 * p) * (U2 - U4) +
           (4 * p ^ 3 - 3 * p ^ 2) * (U3 - U4) +
-          (3 * p ^ 4 + p ^ 3) * U4 := by
+          (2 * p ^ 4 + p ^ 3) * U4 := by
     simp [p4CoreT3]
     ring
   have hp0 : 0 < p := by linarith
@@ -183,7 +183,7 @@ theorem p4CoreT3_gt_order
     mul_nonneg hc2 (by linarith)
   have hterm3 : 0 ≤ (4 * p ^ 3 - 3 * p ^ 2) * (U3 - U4) :=
     mul_nonneg hc3 (by linarith)
-  have hterm4 : 0 < (3 * p ^ 4 + p ^ 3) * U4 :=
+  have hterm4 : 0 < (2 * p ^ 4 + p ^ 3) * U4 :=
     mul_pos (by positivity) hU4
   rw [← sub_pos]
   rw [hdecomp]
