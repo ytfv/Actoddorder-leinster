@@ -1,74 +1,74 @@
-# No-go for a single cyclic-square correction at complement order 27
+# Parity no-go for cyclic-square corrections to order-three ZM cores
 
-This note rules out one tempting infinite-family variant of the known
-(C_{1729}\rtimes C_{27}\) construction. It is an exact arithmetic
-obstruction, not a claim about all possible odd-order Leinster groups.
+This note rules out an entire tempting infinite-family variant of the
+known odd-order ZM construction. The obstruction is elementary and
+uniform in the complement exponent.
 
 ## Setup
 
-Let (m=q_1\cdots q_k) be squarefree, with distinct primes
-(q_i\equiv1\pmod 3). Suppose (C_{27}) acts fixed-point-freely on
-each (C_{q_i}) through an automorphism of exact order three, and put
+Let (m=q_1\cdots q_k) be squarefree, with (k\ge1) and distinct
+primes (q_i\equiv1\pmod 3). Suppose (C_{3^t}), for any (t\ge1),
+acts on (C_m) through an automorphism of exact order three that is
+fixed-point-free on every prime coordinate. Put
 [
-H=(C_m)\rtimes C_{27}.
+H_t=(C_m)\rtimes C_{3^t}.
 ]
-The standard normal-subgroup count for this Frobenius-type ZM group is
-[
-\delta(H)=\frac{D(H)}{|H|}
-=1+\delta(m)\left(\frac13+\frac19+\frac1{27}\right)
-=1+\frac{13}{27}\frac{a}{b},
-]
-where
+Write
 [
 a=\sigma(m)=\prod_i(q_i+1),\qquad b=m=\prod_iq_i.
 ]
-In particular (3\nmid a b).
+Then (a) is even and (b) is odd. The standard normal-subgroup
+count gives
+[
+\delta(H_t)=1+\frac{3^t-1}{2\cdot3^t}\frac ab
+=\frac{2\cdot3^t b+(3^t-1)a}{2\cdot3^t b}.
+]
 
-Try to correct (H) by a single cyclic square (A=C_{r^2}), where (r)
-is an odd prime distinct from 3. Since
+Try to correct (H_t) by a single cyclic square (A=C_{r^2}), with
+(r) an odd prime. Since
 [
 \delta(C_{r^2})=\frac{r^2+r+1}{r^2},
 ]
-the Leinster equation (\delta(H)\delta(A)=2) is equivalent to
+the Leinster equation (\delta(H_t)\delta(A)=2) is equivalent to
 [
-(r^2+r+1)(27b+13a)=54br^2. \tag{1}
+(r^2+r+1)\bigl(2\cdot3^t b+(3^t-1)a\bigr)
+=4\cdot3^t b r^2. \tag{1}
 ]
 
-## Contradiction modulo 9
+## Contradiction modulo 4
 
-Set (c=27b+13a). As (3\nmid a), we have
+Let
 [
-c\equiv 13a\equiv a\not\equiv0\pmod3,
+c=2\cdot3^t b+(3^t-1)a.
 ]
-so (c) is coprime to (27). Equation (1) therefore forces
+Because (3^t) and (b) are odd, the first term is congruent to
+(2\pmod4). Because (t\ge1), (3^t-1) is even; since (a) is
+even, the second term is divisible by (4). Hence
 [
-27\mid r^2+r+1.
+c\equiv2\pmod4.
 ]
-But for every integer (r), if (3\mid r^2+r+1), then
-(r\equiv1\pmod3). Writing (r=1+3s) gives
-[
-r^2+r+1=3(1+3s+3s^2)\equiv3\pmod9.
-]
-Thus (9\nmid r^2+r+1), a contradiction.
+For odd (r), the number (r^2+r+1) is odd. Thus the left-hand side
+of (1) is congruent to (2\pmod4), whereas the right-hand side is
+divisible by (4). Contradiction.
 
 ## Consequence and scope
 
-There is no correction of the form (C_{r^2}) for this entire
-squarefree (m\) / order-three-action / (C_{27})-complement family.
-The obstruction is independent of the number and sizes of the primes
-(q_i\equiv1\pmod3).
+There is no correction of the form (C_{r^2}) for any complement
+(C_{3^t}) in this whole squarefree (m\) / order-three-action
+family. The obstruction is independent of the number and sizes of the
+primes (q_i\equiv1\pmod3), and independent of (t\ge1).
 
 This does **not** rule out:
-- complement orders (3^t) with (t\ne3);
-- correction factors with more than one prime or with higher/mixed
+- correction factors with more than one prime or with mixed
   prime-power structure;
 - noncyclic correction groups;
-- changing the action order or the core architecture.
+- changing the action order or the core architecture;
+- other families whose core normal-subgroup sum has different parity.
 
-The known (m=1729), (A=C_{833}) candidate is not contradicted:
-(833=7^2\cdot17), not a prime square, and the argument above only
-excludes a single factor (C_{r^2}).
+The known (m=1729), (t=3), (A=C_{833}) candidate is not
+contradicted: (833=7^2\cdot17), not a prime square. The result
+specifically excludes the tempting (C_{r^2}) correction ansatz.
 
-The calculation is an exact filter for future searches. Any search for
-a (C_{27})-complement family should not waste time testing the
-single-cyclic-square correction ansatz.
+This is an exact filter for future searches. Any search based on these
+order-three ZM cores should not spend time testing a single cyclic
+prime-square correction.
