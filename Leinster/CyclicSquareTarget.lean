@@ -11,12 +11,10 @@ infinitude construction.  If an odd-order group B has
 
   |B| = r^2 + r + 1,       D(B) = 2 r^2,
 
-and its product with C_(r^2) has split normal subgroups, then the product
-is Leinster: the cyclic factor contributes 1+r+r^2.
-
-The file proves the exact arithmetic identity only.  It does NOT
-construct B, prove its normal-subgroup sum, or prove normal-subgroup
-splitting for the product.
+then B × C_(r^2) is Leinster.  The correction group is formally
+verified, and coprimality of the two factor orders makes the product
+normal-subgroup sum multiplicative.  The file does NOT construct B or
+prove that infinitely many such cores exist.
 -/
 
 namespace Leinster
@@ -58,18 +56,6 @@ theorem cyclicSquare_product_data_identity
     coreNormalSum * correctionNormalSum = 2 * (coreOrder * r ^ 2) := by
   rw [hCore, hCorrection, hOrder]
   exact cyclicSquare_product_leinster_identity r
-
-/-- The cyclic-square correction is automatically coprime to any
-core of the prescribed order. -/
-theorem cyclicSquareCoreOrder_coprime_correctionOrder (r : ℕ) :
-    Nat.Coprime (cyclicSquareCoreOrder r) (r ^ 2) := by
-  have hcoprime : Nat.Coprime (r ^ 2 + r + 1) r := by
-    rw [show r ^ 2 + r + 1 = (r ^ 2 + 1) + r by ring,
-      Nat.coprime_add_self_left,
-      show r ^ 2 + 1 = 1 + r * r by ring,
-      Nat.coprime_comm, Nat.coprime_add_mul_right_right]
-    simp
-  simpa [cyclicSquareCoreOrder] using hcoprime.pow_right 2
 
 /-- The corresponding abundancy target for the core is
 2 r^2 / (r^2+r+1). -/
@@ -189,5 +175,41 @@ theorem cyclicSquare_product_is_leinster
   simp [cyclicSquareCoreNormalSum, cyclicSquareCorrectionSum,
     cyclicSquareCoreOrder]
   ring
+
+/-- With a prime r, the actual cyclic correction C_(r^2) completes
+any core satisfying the two exact target equations. -/
+theorem cyclicSquare_product_with_cyclic_correction_isLeinster
+    (r : ℕ) (hr : Nat.Prime r)
+    (G : Type*) [Group G] [Fintype G]
+    (hG : Fintype.card G = cyclicSquareCoreOrder r)
+    (hDG : normalSubgroupOrderSum G = cyclicSquareCoreNormalSum r) :
+    IsLeinster (G × Multiplicative (ZMod (r ^ 2))) := by
+  have hH : Fintype.card (Multiplicative (ZMod (r ^ 2))) = r ^ 2 := by
+    simp
+  exact cyclicSquare_product_is_leinster r G
+    (Multiplicative (ZMod (r ^ 2))) hG hH hDG
+    (cyclicSquareCorrection_normalSubgroupOrderSum r hr)
+
+/-- For odd prime r, the cyclic-square construction preserves odd order. -/
+theorem cyclicSquare_product_with_cyclic_correction_isOddOrderLeinster
+    (r : ℕ) (hr : Nat.Prime r) (hrOdd : Odd r)
+    (G : Type*) [Group G] [Fintype G]
+    (hG : Fintype.card G = cyclicSquareCoreOrder r)
+    (hDG : normalSubgroupOrderSum G = cyclicSquareCoreNormalSum r) :
+    IsOddOrderLeinster (G × Multiplicative (ZMod (r ^ 2))) := by
+  refine ⟨cyclicSquare_product_with_cyclic_correction_isLeinster
+    r hr G hG hDG, ?_⟩
+  rw [Fintype.card_prod, hG]
+  have hr2 : Odd (r ^ 2) := by
+    rcases hrOdd with ⟨k, hk⟩
+    rw [hk]
+    refine ⟨2 * k ^ 2 + 2 * k, ?_⟩
+    ring
+  have hcore : Odd (r ^ 2 + r + 1) := by
+    rcases hrOdd with ⟨k, hk⟩
+    rw [hk]
+    refine ⟨2 * k ^ 2 + 3 * k + 1, ?_⟩
+    ring
+  exact hcore.mul hr2
 
 end Leinster
