@@ -93,13 +93,21 @@ D_B/|B| tend to 1. Hence the required correction abundancies
 
 lie between 1 and 2, have even numerator and odd denominator, and tend to
 2 as p grows. These limiting conditions make the correction abundance approach 2.
-The correction integer need only be coprime to p, not to the module primes q_i.
-Indeed, K acts nontrivially on every simple summand, so [P,K]=P and
-B_ab ≅ K ≅ C_(p^4). Every abelian quotient of B is therefore a p-group.
-For any N ⊴ B, every common quotient of B/N and C_u is abelian, hence a
-p-group; if p∤u it is also a quotient of a p'-group, so it is trivial.
-Goursat's lemma then forces every normal subgroup of B×C_u to split, even
-when u shares primes with the q_i. Consequently D(B×C_u)=D(B)σ(u).
+The correction integer need only be coprime to p, not to the module primes q_i,
+provided the quotient-centre condition is proved. Since K acts nontrivially
+on every simple summand, [P,K]=P and B_ab ≅ K ≅ C_(p^4). More importantly,
+for any N ⊴ B, write D for its image in K and W=N∩P. By the normal-subgroup
+classification, P/W is a direct sum of summands on which D acts trivially.
+Each surviving character descends to K/D and remains nontrivial. A central
+element of B/N must have its P/W-coordinate fixed by K/D, hence that
+coordinate is zero; its K/D-coordinate must lie in the intersection of the
+kernels of the surviving characters. Therefore Z(B/N) is a p-group.
+
+In the Goursat correspondence for a normal subgroup of B×C_u, the common
+quotient is central in some quotient B/N and is also a quotient of a
+subgroup of C_u. If p∤u, these two conditions force it to be trivial.
+Thus every normal subgroup splits even when u shares primes with the q_i,
+and D(B×C_u)=D(B)σ(u).
 
 ## 4. Multiple blocks and the remaining lattice problem
 
