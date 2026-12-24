@@ -212,4 +212,20 @@ theorem cyclicSquare_product_with_cyclic_correction_isOddOrderLeinster
     ring
   exact hcore.mul hr2
 
+/-- A nonabelian core of the required type yields a witness for the
+canonical odd-order nonabelian Leinster predicate. -/
+theorem cyclicSquare_product_hasOddOrderNonabelianLeinster
+    (r : ℕ) (hr : Nat.Prime r) (hrOdd : Odd r)
+    (G : Type*) [Group G] [Fintype G]
+    (hG : Fintype.card G = cyclicSquareCoreOrder r)
+    (hDG : normalSubgroupOrderSum G = cyclicSquareCoreNormalSum r)
+    (hnonab : ∃ x y : G, x * y ≠ y * x) :
+    HasOddOrderNonabelianLeinster
+      (Fintype.card (G × Multiplicative (ZMod (r ^ 2)))) := by
+  apply hasOddOrderNonabelianLeinster_of_group
+  · exact cyclicSquare_product_with_cyclic_correction_isOddOrderLeinster
+      r hr hrOdd G hG hDG
+  · rcases hnonab with ⟨x, y, hxy⟩
+    exact ⟨(x, 1), (y, 1), by simpa using hxy⟩
+
 end Leinster
