@@ -297,4 +297,23 @@ theorem firstProjection_le_kernel_of_center_card_dvd_of_goursat
 
 
 
+
+/--
+Normal subgroups of G × A split whenever the center of every relevant
+first-axis quotient has 3-power cardinality and A has exponent dividing
+833.  This composes the center-cardinality obstruction with the
+elementary axis reconstruction.
+-/
+theorem normal_subgroup_eq_prod_axisKernels_of_center_card_dvd
+    (N : Subgroup (G × A)) (hN : N.Normal) (k : ℕ)
+    (hcenterCard :
+      Nat.card (Subgroup.center
+        (QuotientGroup.quotient (firstAxisKernel N))) ∣ 3 ^ k)
+    (hexp : ∀ a : A, a ^ 833 = 1) :
+    N = (firstAxisKernel N).prod (secondAxisKernel N) := by
+  apply subgroup_eq_prod_axisKernels
+  exact firstProjection_le_kernel_of_center_card_dvd_of_goursat
+    N hN k hcenterCard hexp
+
+
 end Leinster
