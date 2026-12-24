@@ -59,6 +59,18 @@ theorem cyclicSquare_product_data_identity
   rw [hCore, hCorrection, hOrder]
   exact cyclicSquare_product_leinster_identity r
 
+/-- The cyclic-square correction is automatically coprime to any
+core of the prescribed order. -/
+theorem cyclicSquareCoreOrder_coprime_correctionOrder (r : ℕ) :
+    Nat.Coprime (cyclicSquareCoreOrder r) (r ^ 2) := by
+  have hcoprime : Nat.Coprime (r ^ 2 + r + 1) r := by
+    rw [show r ^ 2 + r + 1 = (r ^ 2 + 1) + r by ring,
+      Nat.coprime_add_self_left,
+      show r ^ 2 + 1 = 1 + r * r by ring,
+      Nat.coprime_comm, Nat.coprime_add_mul_right_right]
+    simp
+  simpa [cyclicSquareCoreOrder] using hcoprime.pow_right 2
+
 /-- The corresponding abundancy target for the core is
 2 r^2 / (r^2+r+1). -/
 theorem cyclicSquare_core_abundancy_target (r : ℕ) :
