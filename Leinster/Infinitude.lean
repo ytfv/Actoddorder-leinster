@@ -96,13 +96,15 @@ theorem infinitelyMany_iff_unbounded :
   constructor
   · exact exists_order_above_of_infinite
   · intro h
+    classical
     change Set.Infinite {n : ℕ | HasOddOrderNonabelianLeinster n}
     by_contra hnot
     have hfinite :
         ({n : ℕ | HasOddOrderNonabelianLeinster n} : Set ℕ).Finite := by
-      simpa [Set.Infinite] using hnot
+      by_contra hfinite
+      exact hnot hfinite
     obtain ⟨M, hM⟩ := hfinite.bddAbove
     obtain ⟨n, hn, hmem⟩ := h M
-    exact (not_lt_of_ge (hM n hmem)) hn
+    exact (not_lt_of_ge (hM hmem)) hn
 
 end Leinster
