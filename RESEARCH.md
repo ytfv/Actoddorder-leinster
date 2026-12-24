@@ -62,6 +62,22 @@ For C_833, D(C_833)=σ(833)=1026. Therefore, conditional on the two structural c
 
 The candidate has order 38,886,939, but it is not to be labelled formally verified until both structural arguments are proved.
 
+
+
+### Preferred Goursat argument (recorded in `research/candidate-proof.md`)
+
+There is a cleaner route than the direct 7-primary argument above. The dossier
+proves that for every normal subgroup K₀ of H, the center of H/K₀ is a
+3-group: if K₀=W×D with W<V, any central element must have complement
+coordinate in L/D and module coordinate fixed by the order-three action, hence
+zero; if W=V, the quotient itself is a 3-group. For N normal in H×C₈₃₃,
+Goursat's common quotient P/K_H ≅ Q/K_A is central in H/K_H by normality,
+so it is a 3-group. It is also a quotient of a subgroup of C₈₃₃, so its
+order divides 833. It must therefore be trivial. This proves every normal
+subgroup splits. This center-of-normal-quotients argument is the preferred
+formalisation target because it is shorter and does not rely on the special
+7-coordinate argument.
+
 ## Infinitude remains a separate problem
 
 One finite example does not imply infinitely many. The next construction search must find a parameterised extension preserving the exact normal-subgroup sum, or a second factor with the same required ratio and a rigorous splitting theorem. Taking powers of the candidate is not justified: the factors share primes and their normal-subgroup lattices need not split.
