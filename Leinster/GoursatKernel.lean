@@ -260,8 +260,10 @@ theorem firstProjection_le_kernel_of_center_card_dvd
         (QuotientGroup.quotient (firstAxisKernel N))) ∣ 3 ^ k)
     (hexp : ∀ a : A, a ^ 833 = 1) :
     firstProjection N ≤ firstAxisKernel N := by
+  have hcop : Nat.Coprime (3 ^ k) 833 :=
+    candidate_three_coprime_correction.pow_left k
   apply firstProjection_le_kernel_of_coprime_powers N hN (3 ^ k) 833
-    (by norm_num [Nat.Coprime]) hexp
+    hcop hexp
   intro p hp
   let K := firstAxisKernel N
   let Q := QuotientGroup.quotient K
