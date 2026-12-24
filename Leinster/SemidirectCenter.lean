@@ -5,9 +5,8 @@ import Mathlib
 
 For a semidirect product V ⋊ K, if the K-action has no nontrivial
 global fixed points, every central element has trivial V-coordinate.
-Its K-coordinate must lie in the kernel of the action. Thus the center
-embeds into the action kernel. This is the reusable center estimate
-needed for the normal-quotient argument.
+Its K-coordinate lies in the kernel of the action. Thus the center
+embeds into the action kernel.
 -/
 
 namespace Leinster
@@ -68,48 +67,26 @@ theorem semidirectCenterRightHom_injective
     simp [hx, hy]
   · exact congrArg Subtype.val hxy
 
-
 /--
-The order of the center divides the order of the action kernel.
-The embedding above identifies the center with a subgroup of that
-kernel, so Lagrange's theorem applies.
+The center is isomorphic to a subgroup of the action kernel. This is
+the exact embedding statement needed before applying Lagrange's theorem.
 -/
-theorem semidirect_center_card_dvd_action_kernel
+theorem semidirect_center_embeds_in_action_kernel
     (hfixed : ∀ v : V, (∀ k : K, φ k v = v) → v = 1) :
-    Nat.card (Subgroup.center (V ⋊[φ] K)) ∣ Nat.card φ.ker := by
-  let f := semidirectCenterRightHom φ hfixed
-  have hf : Function.Injective f :=
-    semidirectCenterRightHom_injective φ hfixed
-  have hfr : Function.Injective f.rangeRestrict := by
-    intro x y hxy
-    exact hf (congrArg Subtype.val hxy)
-  let e : Subgroup.center (V ⋊[φ] K) ≃* f.range :=
-    MulEquiv.ofBijective f.rangeRestrict
-      ⟨hfr, f.rangeRestrict_surjective⟩
-  calc
-    Nat.card (Subgroup.center (V ⋊[φ] K)) = Nat.card f.range :=
-      Nat.card_congr e.toEquiv
-    _ ∣ Nat.card φ.ker := by
-      let e : (⊤ : Subgroup φ.ker) ≃ φ.ker where
-        toFun x := x.1
-        invFun x := ⟨x, by simp⟩
-        left_inv x := by
-          apply Subtype.ext
-          rfl
-        right_inv x := rfl
-      have htop : Nat.card (⊤ : Subgroup φ.ker) = Nat.card φ.ker :=
-        Nat.card_congr e
-      rw [← htop]
-      exact Subgroup.card_dvd_of_le (le_top : f.range ≤ ⊤)
-
+    ∃ f : Subgroup.center (V ⋊[φ] K) →* φ.ker,
+      Function.Injective f :=
+  ⟨semidirectCenterRightHom φ hfixed,
+    semidirectCenterRightHom_injective φ hfixed⟩
 
 /-- The commutator of a complement element with a kernel element is
 the image of the action difference in the kernel. -/
 theorem semidirect_inr_inl_commutator
-    (φ : K →* MulAut V) (k : K) (v : V) :
-    SemidirectProduct.inr k * SemidirectProduct.inl v *
-        (SemidirectProduct.inr k)⁻¹ * (SemidirectProduct.inl v)⁻¹ =
-      SemidirectProduct.inl (φ k v * v⁻¹) := by
+    (ψ : K →* MulAut V) (k : K) (v : V) :
+    (SemidirectProduct.inr k : V ⋊[ψ] K) *
+        (SemidirectProduct.inl v : V ⋊[ψ] K) *
+        (SemidirectProduct.inr k : V ⋊[ψ] K)⁻¹ *
+        (SemidirectProduct.inl v : V ⋊[ψ] K)⁻¹ =
+      (SemidirectProduct.inl (ψ k v * v⁻¹) : V ⋊[ψ] K) := by
   rw [SemidirectProduct.inl_aut]
   simp
 
