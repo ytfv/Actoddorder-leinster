@@ -176,4 +176,26 @@ theorem cyclicP4MixedBlockSum_mod_p_sq (p q c2 c3 : ℕ) :
   simp [cyclicP4MixedBlockSum, Nat.add_mod, Nat.mul_mod,
     Nat.pow_succ, Nat.mod_mod_of_dvd]
 
+
+/--
+The number of local mixed-conductor profiles with
+2 ≤ c2 + c3 ≤ p is the sum of s+1 over 2 ≤ s ≤ p.
+Reindexing by k=s-2 gives the range sum below.
+-/
+def mixedConductorProfileCount (p : ℕ) : ℕ :=
+  ∑ k ∈ Finset.range (p - 1), (k + 3)
+
+/-- Closed doubled form of the mixed-conductor profile count. -/
+theorem two_mul_mixedConductorProfileCount (p : ℕ) :
+    2 * mixedConductorProfileCount p = (p - 1) * (p + 4) := by
+  have hsum (n : ℕ) :
+      2 * (∑ k ∈ Finset.range n, (k + 3)) = n * (n + 5) := by
+    induction n with
+    | zero => simp
+    | succ n ih =>
+        rw [Finset.sum_range_succ]
+        simp only [Finset.sum_singleton]
+        nlinarith
+  simpa [mixedConductorProfileCount] using hsum (p - 1)
+
 end Leinster
