@@ -50,7 +50,9 @@ theorem eq_one_of_pow_eq_one_coprime
   have horder_m : orderOf x ∣ m := orderOf_dvd_of_pow_eq_one hm
   have horder_n : orderOf x ∣ n := orderOf_dvd_of_pow_eq_one hn
   have hdiv : orderOf x ∣ Nat.gcd m n := Nat.dvd_gcd horder_m horder_n
-  have hgcd : Nat.gcd m n = 1 := hcop.gcd_eq_one
+  have hgcd : Nat.gcd m n = 1 := by
+    change Nat.gcd m n = 1 at hcop
+    exact hcop
   have horder_one : orderOf x = 1 :=
     Nat.dvd_one.mp (by simpa [hgcd] using hdiv)
   exact orderOf_eq_one_iff.mp horder_one
