@@ -214,17 +214,5 @@ theorem p4AugmentedT3_gt_order
   unfold p4AugmentedTheta
   nlinarith
 
-/--
-The top p^3-weighted Goursat contribution alone exceeds twice the
-order of B × (C_u ⋊ C_(p^3)) whenever T_3^B > |B|.
--/
-theorem frobenius_top_term_gt_twice_order
-    (B T3 u p : ℤ)
-    (hB : 0 < B) (hT : B < T3)
-    (hu : 0 < u) (hp : 0 < p) :
-    2 * B * u * p ^ 3 < u * p ^ 3 * (B + T3) := by
-  have hsum : 2 * B < B + T3 := by linarith
-  have hscale : 0 < u * p ^ 3 := mul_pos hu (pow_pos hp 3)
-  exact mul_lt_mul_of_pos_right hsum hscale
 
 end Leinster
