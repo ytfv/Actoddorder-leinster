@@ -235,8 +235,8 @@ theorem normal_of_le_normal_cyclic
   letI : Fintype N' := Fintype.ofFinite N'
   letI : Fintype (Subgroup.zpowers yH) := Fintype.ofFinite _
   have hdiv' : Nat.card (Subgroup.zpowers yH) ∣ Nat.card N' := by
-    rw [Nat.card_zpowers, horder]
-    exact hdiv
+    rw [Nat.card_zpowers]
+    simpa [horder] using hdiv
   have hle : Subgroup.zpowers yH ≤ N' := by
     exact (IsCyclic.subgroup_le_iff_card_dvd).2 hdiv'
   have hyZ : yH ∈ Subgroup.zpowers yH :=
