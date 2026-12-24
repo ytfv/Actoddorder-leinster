@@ -74,13 +74,25 @@ theorem p4ProfileDeterminant_pos {p : ℤ} (hp : 1 < p) :
   have hpow : 0 < p ^ 7 := by positivity
   exact mul_pos hpow (by linarith)
 
-/-- The center-threshold sums scale without an extra whole-group term
+/-- Center-threshold sums scale without an extra whole-group term
 when adjoining coprime cyclic factors C_r and C_5. -/
 def p4AugmentedTheta (r theta0 : ℤ) : ℤ :=
   6 * (r + 1) * theta0
 
 theorem p4AugmentedTheta_factorization (r theta0 : ℤ) :
     p4AugmentedTheta r theta0 = 6 * (r + 1) * theta0 := rfl
+
+/--
+The full weighted sum T_s=Σ|N|·|Z(B/N)[p^s]| has an extra contribution
+from N₀=B₀ with a proper subgroup in C_r×C_5. The graph excess T_s-S,
+unlike T_s alone, scales by 6(r+1).
+-/
+def p4AugmentedWeightedT (r B0 T0 : ℤ) : ℤ :=
+  6 * (r + 1) * T0 + (r + 6) * B0
+
+theorem p4AugmentedWeightedT_factorization (r B0 T0 : ℤ) :
+    p4AugmentedWeightedT r B0 T0 =
+      6 * (r + 1) * T0 + (r + 6) * B0 := rfl
 
 /-- Lower bound from all direct-product normal subgroups and the Goursat
 graphs whose second projection is the full Frobenius group.  Graphs with
@@ -208,12 +220,10 @@ theorem p4AugmentedT3_gt_order
     (h0 : U4 ≤ U0) (h2 : U4 ≤ U2) (h3 : U4 ≤ U3)
     (hU4 : 0 < U4) :
     5 * r * (p ^ 4 * U4) <
-      p4AugmentedTheta r (p ^ 4 * U4)
+      p4AugmentedWeightedT r (p ^ 4 * U4)
         (p4CoreT3 p U0 U2 U3 U4) := by
   have hcore := p4CoreT3_gt_order hp h0 h2 h3 hU4
-  have hscaled := mul_lt_mul_of_pos_left hcore
-    (show 0 < 6 * (r + 1) by positivity)
-  unfold p4AugmentedTheta
+  unfold p4AugmentedWeightedT
   nlinarith
 
 
