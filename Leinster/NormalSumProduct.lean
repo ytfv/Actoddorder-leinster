@@ -29,7 +29,7 @@ theorem normalSubgroupOrderSum_eq_subtype
   letI : Fintype (Subgroup G) := Fintype.ofFinite (Subgroup G)
   letI : Fintype (NormalSubgroups G) := Fintype.ofFinite (NormalSubgroups G)
   unfold normalSubgroupOrderSum normalSubgroupOrderTerm
-  rw [Fintype.sum_subtype_add_sum_subtype
+  rw [← Fintype.sum_subtype_add_sum_subtype
     (p := fun N : Subgroup G => N.Normal)
     (f := fun N => if N.Normal then Nat.card N else 0)]
   simp [normalSubgroupOrderSumSubtype, NormalSubgroups]
@@ -139,7 +139,7 @@ theorem normalSubgroupOrderSumSubtype_mul_of_split
               intro N
               change Nat.card N.1 =
                 Nat.card ((firstAxisKernel N.1).prod (secondAxisKernel N.1))
-              rw [hSplit N])
+              simpa [hSplit N, firstAxisKernel_prod, secondAxisKernel_prod])
     _ = ∑ P : NormalSubgroups G × NormalSubgroups A,
           Nat.card P.1.1 * Nat.card P.2.1 := by
             apply Fintype.sum_congr
