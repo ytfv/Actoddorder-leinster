@@ -260,4 +260,21 @@ theorem normal_subgroup_splits_of_three_power_and_833
     N hN (3 ^ k) 833
     ((by norm_num : Nat.Coprime 3 833).pow_left k) hexp hcenter
 
+
+/-- Centrality modulo a normal subgroup is preserved under powers. -/
+theorem commutator_pow_mem
+    (K : Subgroup G) (hK : K.Normal) {p : G}
+    (hcenter : ∀ g : G, g * p * g⁻¹ * p⁻¹ ∈ K)
+    (n : ℕ) (g : G) :
+    g * p ^ n * g⁻¹ * (p ^ n)⁻¹ ∈ K := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+      have h := hcenter g
+      have hconj :
+          p ^ n * (g * p * g⁻¹ * p⁻¹) * (p ^ n)⁻¹ ∈ K :=
+        hK.conj_mem (g * p * g⁻¹ * p⁻¹) h (p ^ n)
+      have hmul := K.mul_mem ih hconj
+      convert hmul using 1 <;> group
+
 end Leinster
