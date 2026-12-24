@@ -9,10 +9,9 @@ set_option maxHeartbeats 2000000
 /-- In multiplicative notation, the candidate scalar is the 653rd power map. -/
 theorem candidateZMScalarAut_apply (v : CandidateV) :
     candidateZMScalarAut v = v ^ 653 := by
-  apply Multiplicative.toAdd_injective
-  change (candidateZMScalarUnit : ZMod 1729) * v.toAdd =
-    (653 : ZMod 1729) * v.toAdd
-  norm_num [candidateZMScalarUnit]
+  ext
+  simp [candidateZMScalarAut, candidateZMScalarAddEquiv,
+    candidateZMScalarUnit]
 
 /-- Conjugation by an arbitrary semidirect-product element acts on V
 through its complement coordinate. -/
@@ -33,6 +32,9 @@ theorem candidateCore_complement_commutator (x : CandidateCore) :
   have hx : x = SemidirectProduct.inl x.left *
       SemidirectProduct.inr x.right :=
     (SemidirectProduct.inl_left_mul_inr_right x).symm
+  let inrK : CandidateK →* CandidateCore :=
+    @SemidirectProduct.inr CandidateV CandidateK inferInstance inferInstance
+      candidateZMAction
   have hK0 : x.right * candidateKGenerator⁻¹ * x.right⁻¹ =
       candidateKGenerator⁻¹ := by
     simp [mul_assoc, mul_comm, mul_left_comm]
@@ -41,9 +43,7 @@ theorem candidateCore_complement_commutator (x : CandidateCore) :
           SemidirectProduct.inr candidateKGenerator⁻¹ *
           (SemidirectProduct.inr x.right)⁻¹ =
         SemidirectProduct.inr candidateKGenerator⁻¹ := by
-    simpa using congrArg
-      (@SemidirectProduct.inr CandidateV CandidateK inferInstance inferInstance
-        candidateZMAction) hK0
+    simpa [inrK] using congrArg inrK hK0
   calc
     SemidirectProduct.inr candidateKGenerator * x *
         SemidirectProduct.inr candidateKGenerator⁻¹ * x⁻¹ =
@@ -99,9 +99,7 @@ theorem candidateCore_central_mod_normal_pow_27
     have hdvd : orderOf x.left ∣ 1729 := by
       have h : orderOf x.left ∣ Fintype.card CandidateV := orderOf_dvd_card
       simpa [hcard] using h
-    rcases hdvd with ⟨k, hk⟩
-    rw [hk, pow_mul]
-    simp
+    exact (orderOf_dvd_iff_pow_eq_one).mp hdvd
   have hpow' : x.left ^ (652 * 358) ∈ W := by
     simpa [pow_mul] using W.pow_mem hpow 358
   have hexp : x.left ^ (652 * 358) = x.left := by
@@ -115,6 +113,7 @@ theorem candidateCore_central_mod_normal_pow_27
   have hcoset :
       QuotientGroup.mk' K x =
         QuotientGroup.mk' K (SemidirectProduct.inr x.right) := by
+    apply (QuotientGroup.eq_iff_div_mem).2
     rw [← SemidirectProduct.inl_left_mul_inr_right x]
     simp [hinl]
   have hright : x.right ^ 27 = 1 := by
