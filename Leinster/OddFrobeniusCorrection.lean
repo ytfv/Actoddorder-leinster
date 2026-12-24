@@ -142,6 +142,19 @@ theorem p4AugmentedProfileDeterminant (p r : ℤ) :
         (6 * (r + 1)) ^ 2 * p ^ 7 * (p - 1) := by
   ring
 
+/--
+For the square correction parameter u = r^2, the necessary divisibility
+u | 6(r+1)D₀ forces r^2 | D₀ whenever r^2 is coprime to 6(r+1).
+For prime r > 3 this coprimality holds; the group-theoretic route must
+therefore arrange an unexpectedly strong square divisibility in D₀.
+-/
+theorem square_correction_forces_dvd_core
+    (r D₀ : ℕ)
+    (hcop : Nat.Coprime (r ^ 2) (6 * (r + 1)))
+    (hdiv : r ^ 2 ∣ 6 * (r + 1) * D₀) :
+    r ^ 2 ∣ D₀ := by
+  exact hcop.dvd_of_dvd_mul_left hdiv
+
 end Leinster
 
 /-- If the auxiliary prime r is chosen with u | r+1, then u divides
