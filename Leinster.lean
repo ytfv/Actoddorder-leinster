@@ -32,3 +32,4 @@ import Leinster.Abundancy450329
 import Leinster.ThetaFrobeniusBridge
 import Leinster.TwoBlockTheta
 import Leinster.DimensionFiveTheta
+import Leinster.DimensionsTwoToFour
