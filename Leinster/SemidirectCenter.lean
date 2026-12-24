@@ -90,8 +90,8 @@ theorem semidirect_center_card_dvd_action_kernel
     Nat.card (Subgroup.center (V ⋊[φ] K)) = Nat.card f.range :=
       Nat.card_congr e.toEquiv
     _ ∣ Nat.card φ.ker := by
-      have hdiv : Fintype.card f.range ∣
-          Fintype.card (⊤ : Subgroup φ.ker) :=
+      have hdiv : Nat.card f.range ∣
+          Nat.card (⊤ : Subgroup φ.ker) :=
         Subgroup.card_dvd_of_le (le_top : f.range ≤ ⊤)
       simpa using hdiv
 
@@ -100,9 +100,11 @@ theorem semidirect_center_card_dvd_action_kernel
 the image of the action difference in the kernel. -/
 theorem semidirect_inr_inl_commutator
     (φ : K →* MulAut V) (k : K) (v : V) :
-    SemidirectProduct.inr k * SemidirectProduct.inl v *
-        (SemidirectProduct.inr k)⁻¹ * (SemidirectProduct.inl v)⁻¹ =
-      SemidirectProduct.inl (φ k v * v⁻¹) := by
+    SemidirectProduct.inr (φ := φ) k *
+        SemidirectProduct.inl (φ := φ) v *
+        (SemidirectProduct.inr (φ := φ) k)⁻¹ *
+        (SemidirectProduct.inl (φ := φ) v)⁻¹ =
+      SemidirectProduct.inl (φ := φ) (φ k v * v⁻¹) := by
   rw [SemidirectProduct.inl_aut]
   simp
 
