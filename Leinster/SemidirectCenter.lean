@@ -92,10 +92,14 @@ theorem semidirect_center_card_dvd_action_kernel
     Nat.card (Subgroup.center (V ⋊[φ] K)) = Nat.card f.range :=
       Nat.card_congr e.toEquiv
     _ ∣ Nat.card φ.ker := by
+      letI : Fintype (⊤ : Subgroup φ.ker) := Fintype.ofFinite _
       have hdiv : Fintype.card f.range ∣
           Fintype.card (⊤ : Subgroup φ.ker) :=
-        Subgroup.card_dvd_of_le (le_top : f.range ≤ ⊤)
-      simpa using hdiv
+        Subgroup.card_dvd_of_le (le_top : f.range ≤ (⊤ : Subgroup φ.ker))
+      have htop : Fintype.card (⊤ : Subgroup φ.ker) =
+          Fintype.card φ.ker := by simp
+      rw [htop] at hdiv
+      exact_mod_cast hdiv
 
 
 /-- The commutator of a complement element with a kernel element is
