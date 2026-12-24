@@ -185,7 +185,44 @@ identified or independently checked. The construction must not rely on
 that approximation claim until the exact paper, statement, and hypotheses
 are located and verified.
 
-## 6. A CRT choice making the global parameter pairs injective
+## 6. The fixed p² residue forces a p-adic condition on the correction
+
+For m mixed-conductor blocks, write Q=∏_i q_i. The predicted sum has the
+shape
+
+    D = (1+p)∏_i(1+q_i)^(p+1) + p² S_2 + p³ S_3 + p⁴ Q^(p+1).
+
+The Lean lemma `cyclicP4MixedBlockSum_mod_p_sq` proves the local fixed
+residue; the same divisibility argument gives the multi-block residue
+
+    D ≡ (1+p)∏_i(1+q_i)^(p+1) (mod p²).
+
+Since q_i≡1+p³ (mod p⁴), this simplifies to
+
+    D ≡ (1+p) 2^(m(p+1)) (mod p²),
+
+which is a p-adic unit.
+
+Suppose a cyclic correction C_u is coprime to the base group and the exact
+Leinster equation holds:
+
+    D σ(u) = 2 p⁴ Q^(p+1) u.
+
+Because p∤Q u and p∤D, taking p-adic valuations forces
+
+    v_p(σ(u)) = 4.
+
+Writing s=σ(u)/p⁴, the same equation modulo p² gives the further necessary
+congruence
+
+    (1+p) 2^(m(p+1)) s ≡ 2u (mod p²).
+
+Thus the correction is not merely an arbitrary odd abundance approximation:
+its divisor sum must have exactly p-adic valuation four and satisfy this
+specific residue condition. This may be useful when selecting u, but it is
+not yet sufficient to solve the exact equation.
+
+## 7. A CRT choice making the global parameter pairs injective
 
 The multi-block primes can be chosen recursively to prevent cross-divisibility.
 After choosing q_1,...,q_(j-1), use the Chinese remainder theorem to choose
@@ -221,7 +258,7 @@ pairs under the CRT choice. This is stronger than merely saying there are
 many choices, but it still does not imply that the pairs contain a lattice
 box or that the required linear functional hits the target.
 
-## 7. Status
+## 8. Status
 
 - The two endpoint module configurations have equal order; mixed conductor profiles add a triangular set of local choices.
 - The normal-subgroup classification has a detailed conditional argument.
