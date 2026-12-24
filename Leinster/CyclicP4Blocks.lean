@@ -1,0 +1,111 @@
+import Mathlib
+
+/-!
+# Arithmetic certificate for the C_(p^4) two-configuration block
+
+Conditional group-theoretic construction described in
+research/cyclic-p4-lattice.md. The two predicted normal-subgroup sums are
+recorded here as exact natural-number expressions. This file proves their
+parity and that they exceed the common group order; it does not itself prove
+the representation-theoretic normal-subgroup classification.
+-/
+
+namespace Leinster
+
+/-- Odd powers preserve oddness modulo two. -/
+theorem odd_pow_mod_two (n k : ℕ) (hn : n % 2 = 1) :
+    n ^ k % 2 = 1 := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+      rw [pow_succ, Nat.mul_mod]
+      simp [hn, ih]
+
+/-- Positive powers of an even number are even. -/
+theorem even_pow_mod_two (n k : ℕ) (hn : n % 2 = 0) (hk : 0 < k) :
+    n ^ k % 2 = 0 := by
+  cases k with
+  | zero => omega
+  | succ k =>
+      rw [pow_succ, Nat.mul_mod]
+      simp [hn]
+
+/-- Common order of the two semidirect-product configurations. -/
+def cyclicP4BlockOrder (p q : ℕ) : ℕ :=
+  p ^ 4 * q ^ (p + 1)
+
+/--
+Predicted normal-subgroup-order sum when the high block is one faithful
+irreducible module of dimension p.
+-/
+def cyclicP4BlockSumA (p q : ℕ) : ℕ :=
+  (1 + q) * (1 + q ^ p) +
+    (p + p ^ 2 + p ^ 3) * (1 + q) * q ^ p +
+    p ^ 4 * q ^ (p + 1)
+
+/--
+Predicted normal-subgroup-order sum when the high block is p distinct
+one-dimensional modules of conductor p^3.
+-/
+def cyclicP4BlockSumB (p q : ℕ) : ℕ :=
+  (1 + p) * (1 + q) ^ (p + 1) +
+    (p ^ 2 + p ^ 3) * (1 + q) * q ^ p +
+    p ^ 4 * q ^ (p + 1)
+
+/-- The common group order is odd when p and q are odd. -/
+theorem cyclicP4BlockOrder_odd (p q : ℕ)
+    (hp : p % 2 = 1) (hq : q % 2 = 1) :
+    cyclicP4BlockOrder p q % 2 = 1 := by
+  unfold cyclicP4BlockOrder
+  simp [Nat.mul_mod, odd_pow_mod_two p 4 hp,
+    odd_pow_mod_two q (p + 1) hq]
+
+/-- The first predicted normal-subgroup sum is odd. -/
+theorem cyclicP4BlockSumA_odd (p q : ℕ)
+    (hp : p % 2 = 1) (hq : q % 2 = 1) :
+    cyclicP4BlockSumA p q % 2 = 1 := by
+  have hqplus : (1 + q) % 2 = 0 := by omega
+  have hterm₁ : ((1 + q) * (1 + q ^ p)) % 2 = 0 := by
+    simp [Nat.mul_mod, hqplus]
+  have hterm₂ :
+      ((p + p ^ 2 + p ^ 3) * (1 + q) * q ^ p) % 2 = 0 := by
+    simp [Nat.mul_mod, hqplus]
+  have hterm₃ : (p ^ 4 * q ^ (p + 1)) % 2 = 1 := by
+    simp [Nat.mul_mod, odd_pow_mod_two p 4 hp,
+      odd_pow_mod_two q (p + 1) hq]
+  unfold cyclicP4BlockSumA
+  simp [Nat.add_mod, hterm₁, hterm₂, hterm₃]
+
+/-- The second predicted normal-subgroup sum is odd. -/
+theorem cyclicP4BlockSumB_odd (p q : ℕ)
+    (hp : p % 2 = 1) (hq : q % 2 = 1) :
+    cyclicP4BlockSumB p q % 2 = 1 := by
+  have hqplus : (1 + q) % 2 = 0 := by omega
+  have hpow : (1 + q) ^ (p + 1) % 2 = 0 :=
+    even_pow_mod_two (1 + q) (p + 1) hqplus (by omega)
+  have hterm₁ : ((1 + p) * (1 + q) ^ (p + 1)) % 2 = 0 := by
+    simp [Nat.mul_mod, hpow]
+  have hterm₂ :
+      ((p ^ 2 + p ^ 3) * (1 + q) * q ^ p) % 2 = 0 := by
+    simp [Nat.mul_mod, hqplus]
+  have hterm₃ : (p ^ 4 * q ^ (p + 1)) % 2 = 1 := by
+    simp [Nat.mul_mod, odd_pow_mod_two p 4 hp,
+      odd_pow_mod_two q (p + 1) hq]
+  unfold cyclicP4BlockSumB
+  simp [Nat.add_mod, hterm₁, hterm₂, hterm₃]
+
+/-- Configuration A has a strictly larger subgroup sum than the group order. -/
+theorem cyclicP4BlockSumA_gt_order (p q : ℕ) :
+    cyclicP4BlockOrder p q < cyclicP4BlockSumA p q := by
+  have hpos : 0 < (1 + q) * (1 + q ^ p) := by positivity
+  unfold cyclicP4BlockOrder cyclicP4BlockSumA
+  omega
+
+/-- Configuration B has a strictly larger subgroup sum than the group order. -/
+theorem cyclicP4BlockSumB_gt_order (p q : ℕ) :
+    cyclicP4BlockOrder p q < cyclicP4BlockSumB p q := by
+  have hpos : 0 < (1 + p) * (1 + q) ^ (p + 1) := by positivity
+  unfold cyclicP4BlockOrder cyclicP4BlockSumB
+  omega
+
+end Leinster
