@@ -95,7 +95,7 @@ theorem semidirect_center_card_dvd_action_kernel
       have hdiv : Nat.card f.range ∣
           Nat.card (⊤ : Subgroup φ.ker) :=
         Subgroup.card_dvd_of_le (le_top : f.range ≤ (⊤ : Subgroup φ.ker))
-      simpa using hdiv
+      simpa only [Nat.card_eq_fintype_card] using hdiv
 
 
 /-- The commutator of a complement element with a kernel element is
