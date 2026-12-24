@@ -92,13 +92,13 @@ theorem semidirect_inr_inl_commutator
         (SemidirectProduct.inl v : V ⋊[ψ] K) *
         (SemidirectProduct.inr k : V ⋊[ψ] K)⁻¹ *
         (SemidirectProduct.inl v : V ⋊[ψ] K)⁻¹ =
-      ((SemidirectProduct.inr k : V ⋊[ψ] K) *
+      (SemidirectProduct.inr k : V ⋊[ψ] K) *
         (SemidirectProduct.inl v : V ⋊[ψ] K) *
-        (SemidirectProduct.inr k : V ⋊[ψ] K)⁻¹) *
-        (SemidirectProduct.inl v : V ⋊[ψ] K)⁻¹ := by simp [mul_assoc]
+        (SemidirectProduct.inr (k⁻¹) : V ⋊[ψ] K) *
+        (SemidirectProduct.inl (v⁻¹) : V ⋊[ψ] K) := by simp
     _ = (SemidirectProduct.inl (ψ k v) : V ⋊[ψ] K) *
-        (SemidirectProduct.inl v : V ⋊[ψ] K)⁻¹ := by
-          rw [SemidirectProduct.inl_aut]
+        (SemidirectProduct.inl (v⁻¹) : V ⋊[ψ] K) := by
+          rw [← SemidirectProduct.inl_aut]
     _ = (SemidirectProduct.inl (ψ k v * v⁻¹) : V ⋊[ψ] K) := by simp
 
 end Leinster
