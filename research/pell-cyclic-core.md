@@ -70,6 +70,40 @@ The infinite Pell family alone does not prove it, and no infinitude claim
 is made here.
 
 
+
+## 5. A mod-three obstruction to the Pell correction equation
+
+The prime-parameter special case requires
+
+    σ(s²) = 3s² - 2r - 2.
+
+Since r≡1 (mod 3), the right side is congruent to 2 modulo 3.
+Every prime q dividing s satisfies q≡1 (mod 3), from the Pell identity
+and the fact that r is a nontrivial cube root modulo q. Write
+
+    s = ∏ q^e.
+
+Multiplicativity of σ gives
+
+    σ(s²) = ∏ (1 + q + q² + ... + q^(2e)).
+
+Modulo 3, each local factor is 2e+1. Therefore a necessary condition
+for the exact equation is:
+
+- no prime exponent e in s is congruent to 1 modulo 3;
+- an odd number of prime exponents e are congruent to 2 modulo 3;
+- all remaining prime exponents are congruent to 0 modulo 3.
+
+In particular, **s cannot be squarefree**. If s is squarefree, every
+local factor is 1+q+q²≡0 (mod 3), so σ(s²)≡0 (mod 3), contradicting
+the required residue 2.
+
+This is a genuine obstruction to the naive Pell construction: any
+solution must occur at an index where the second Pell coordinate has
+a very special prime-factor exponent pattern. It does not prove that
+such indices do not exist.
+
+
 ## 4. Prime-parameter gap
 
 The Pell recurrence gives infinitely many integer pairs, but it does not
