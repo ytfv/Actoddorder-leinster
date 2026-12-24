@@ -180,57 +180,48 @@ theorem normal_of_le_normal_cyclic
     N.Normal := by
   classical
   let N' : Subgroup H := Subgroup.comap H.subtype N
+  obtain ⟨h, hh⟩ := IsCyclic.exists_generator (α := H)
+  have htop : Subgroup.zpowers h = ⊤ := by
+    apply Subgroup.eq_top_iff'.2
+    exact hh
+  have hle : N' ≤ Subgroup.zpowers h := by
+    rw [htop]
+    exact le_top
+  obtain ⟨d, hd⟩ := (Subgroup.le_zpowers_iff h N').1 hle
   constructor
   intro x hx g
   have hxH : x ∈ H := hN hx
   let xH : H := ⟨x, hxH⟩
-  have hyH : g * x * g⁻¹ ∈ H := hH.conj_mem x hxH g
-  let yH : H := ⟨g * x * g⁻¹, hyH⟩
-  have hxN' : xH ∈ N' := hx
-  have horderX : orderOf xH = orderOf x :=
-    orderOf_injective H.subtype Subtype.val_injective xH
-  have horderY : orderOf yH = orderOf (g * x * g⁻¹) :=
-    orderOf_injective H.subtype Subtype.val_injective yH
-  have horderConj : orderOf (g * x * g⁻¹) = orderOf x := by
-    simpa [MulAut.conj_apply] using (MulAut.conj g).orderOf_eq x
-  have horder : orderOf yH = orderOf xH := by
+  let f : H ≃* H where
+    toFun z := ⟨g * z * g⁻¹, hH.conj_mem z.1 z.2 g⟩
+    invFun z := ⟨g⁻¹ * z * g, hH.conj_mem z.1 z.2 g⁻¹⟩
+    left_inv z := by
+      apply Subtype.ext
+      group
+    right_inv z := by
+      apply Subtype.ext
+      group
+    map_mul' z w := by
+      apply Subtype.ext
+      group
+  have hfh : f h ∈ Subgroup.zpowers h := hh (f h)
+  obtain ⟨k, hk⟩ := Subgroup.mem_zpowers_iff.mp hfh
+  have hfhd : f (h ^ d) = (h ^ d) ^ k := by
     calc
-      orderOf yH = orderOf (g * x * g⁻¹) := horderY
-      _ = orderOf x := horderConj
-      _ = orderOf xH := horderX.symm
-  have hdiv : orderOf yH ∣ Nat.card N' := by
-    rw [horder]
-    exact Subgroup.orderOf_dvd_natCard N' hxN'
-  have hle : Subgroup.zpowers yH ≤ N' := by
-    apply (IsCyclic.subgroup_le_iff_card_dvd).2
-    simpa [Nat.card_zpowers] using hdiv
-  have hyZ : yH ∈ Subgroup.zpowers yH :=
-    Subgroup.mem_zpowers_iff.mpr ⟨1, by simp⟩
-  have hyN' : yH ∈ N' := hle hyZ
-  change (g * x * g⁻¹) ∈ N at hyN'
-  exact hyN'
-
-/--
-A subgroup of C27 which is not contained in the action kernel C9
-must be the whole complement.  This is the unique-subgroup property
-of a cyclic group, together with 27=3^3 and |ker(action)|=9.
--/
-theorem candidateK_subgroup_eq_top_of_not_le_kernel
-    (D : Subgroup CandidateK) (hD : ¬ D ≤ CandidateL) :
-    D = ⊤ := by
-  have hdiv : Nat.card D ∣ 27 := by
-    have h := Subgroup.card_dvd_of_le (le_top : D ≤ (⊤ : Subgroup CandidateK))
-    simpa [CandidateK] using h
-  have hnot : ¬ Nat.card D ∣ 9 := by
-    intro hcard
-    have hle : D ≤ CandidateL := by
-      apply (IsCyclic.subgroup_le_iff_card_dvd).2
-      simpa [candidateZMAction_kernel_card] using hcard
-    exact hD hle
-  have hle : Nat.card D ≤ 27 := Nat.le_of_dvd (by norm_num) hdiv
-  have hcard : Nat.card D = 27 := by
-    interval_cases h : Nat.card D <;> norm_num at hdiv hnot ⊢
-  apply (Subgroup.card_eq_iff_eq_top).mp
-  simpa [hcard, CandidateK]
+      f (h ^ d) = (f h) ^ d := map_zpow f h d
+      _ = (h ^ k) ^ d := by rw [hk]
+      _ = (h ^ d) ^ k := by rw [zpow_mul, zpow_mul, mul_comm]
+  have hfhd_mem : f (h ^ d) ∈ N' := by
+    rw [hd, hfhd]
+    exact Subgroup.mem_zpowers_iff.mpr ⟨k, rfl⟩
+  have hxN' : xH ∈ N' := hx
+  have hxZ : xH ∈ Subgroup.zpowers (h ^ d) := by
+    simpa [hd] using hxN'
+  obtain ⟨m, hm⟩ := Subgroup.mem_zpowers_iff.mp hxZ
+  have hfx : f xH ∈ N' := by
+    rw [← hm, map_zpow]
+    exact N'.zpow_mem hfhd_mem m
+  change (f xH).1 ∈ N at hfx
+  simpa [f, xH] using hfx
 
 end Leinster
