@@ -317,6 +317,19 @@ Neither the divisibility condition nor the required lattice coverage has
 yet been proved. The approximation argument is conditional on the
 standard reciprocal-prime divergence in the progression a modulo p.
 
+There is a sharper support obstruction for this particular form u=rv.
+Put t=(r+1)/p^4, so s=t\,\sigma(v). Since t\mid s\mid
+2Q^{p+1}rv and \gcd(t,r)=1, every odd prime divisor of t must divide
+Qv. Moreover, every prime divisor of \sigma(v) outside Qv must divide r.
+We may choose r larger than \sigma(v), as well as larger than the real
+approximation threshold, because Dirichlet gives arbitrarily large primes
+in the required CRT class. Then r\nmid\sigma(v), and consequently
+\sigma(v) itself must be Qv-smooth. Thus exactness requires both
+\sigma(v) to be supported on the primes dividing Qv and
+(r+1)/p^4 to have no odd prime factors outside Qv. These are necessary
+S-unit/prime-support conditions, not consequences of the p-adic
+congruences; they expose the remaining arithmetic bottleneck.
+
 ## 8. A CRT choice making the global parameter pairs injective
 
 The multi-block primes can be chosen recursively to prevent cross-divisibility.
