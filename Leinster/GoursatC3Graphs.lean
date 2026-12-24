@@ -39,8 +39,7 @@ theorem commonC3GraphKernels_normal
     (f : G →* CommonC3) (g : H →* CommonC3) :
     (commonC3GraphMapOne f g).ker.Normal ∧
       (commonC3GraphMapInv f g).ker.Normal := by
-  exact ⟨(commonC3GraphMapOne f g).ker_normal,
-    (commonC3GraphMapInv f g).ker_normal⟩
+  exact ⟨inferInstance, inferInstance⟩
 
 /-- The identity graph map is surjective if the first quotient map is. -/
 theorem commonC3GraphMapOne_surjective
