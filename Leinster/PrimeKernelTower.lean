@@ -18,7 +18,7 @@ namespace Leinster
 /-- The ZM ratio from Corollary 5.9 for prime kernel p and complement 3^t. -/
 def primeKernelTowerRatio (p t : ℕ) : ℚ :=
   (3 : ℚ) / 2 + 1 / (2 * (p : ℚ)) -
-    ((p : ℚ) + 1) / (2 * (p : ℚ) * (3 : ℚ) ^ t)
+    (((p : ℚ) + 1) / (2 * (p : ℚ))) * (1 / (3 : ℚ) ^ t)
 
 /-- For every prime-kernel parameter p ≥ 2, the ratio increases with t. -/
 theorem primeKernelTowerRatio_succ (p t : ℕ) (hp : 2 ≤ p) :
