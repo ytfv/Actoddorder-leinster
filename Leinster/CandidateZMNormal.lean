@@ -37,7 +37,7 @@ theorem candidateCore_normal_eq_top_of_not_le_H
     have hconj :
         SemidirectProduct.inl w * x⁻¹ *
           (SemidirectProduct.inl w)⁻¹ ∈ N :=
-      hN.conj_mem (N.inv_mem hxN) (SemidirectProduct.inl w)
+      hN.conj_mem x⁻¹ (N.inv_mem hxN) (SemidirectProduct.inl w)
     have hcomm :
         x * SemidirectProduct.inl w * x⁻¹ *
           (SemidirectProduct.inl w)⁻¹ ∈ N :=
@@ -65,15 +65,16 @@ theorem candidateCore_normal_eq_top_of_not_le_H
   have hDindexDiv : D.index ∣ 27 := by
     have h := Subgroup.index_dvd_card D
     simpa [CandidateK] using h
-  have hDindexNe : D.index ≠ 1 := by
-    intro hidx
-    have hmul := Subgroup.index_mul_card D
-    rw [hidx] at hmul
-    have hcard : Nat.card D = Nat.card CandidateK := by
-      simpa using hmul
-    have htop : D = ⊤ := Subgroup.eq_top_of_card_eq hcard
-    exact hDnot (by simpa [htop] using (le_top : D ≤ ⊤))
-  have h3dvd : 3 ∣ D.index := by
+  have hDtop : D = ⊤ := by
+    by_contra hDtop
+    have hDindexNe : D.index ≠ 1 := by
+      intro hidx
+      have hmul := Subgroup.index_mul_card D
+      rw [hidx] at hmul
+      have hcard : Nat.card D = Nat.card CandidateK := by
+        simpa using hmul
+      exact hDtop (Subgroup.eq_top_of_card_eq hcard)
+    have h3dvd : 3 ∣ D.index := by
     obtain ⟨k, hk, hpow⟩ :=
       (Nat.dvd_prime_pow (by norm_num : Nat.Prime 3)).mp (by
         simpa [CandidateK] using hDindexDiv)
@@ -84,12 +85,11 @@ theorem candidateCore_normal_eq_top_of_not_le_H
       simp at hpow
       exact hDindexNe hpow
     rw [hpow]
-    exact dvd_pow_self 3 (Nat.ne_of_gt hkpos)
-  have hDle : D ≤ candidateZMAction.ker := by
-    rw [IsCyclic.subgroup_le_iff_index_dvd]
-    rw [hLindex]
-    exact h3dvd
-  have hDtop : D = ⊤ := by
+      exact dvd_pow_self 3 (Nat.ne_of_gt hkpos)
+    have hDle : D ≤ candidateZMAction.ker := by
+      rw [IsCyclic.subgroup_le_iff_index_dvd]
+      rw [hLindex]
+      exact h3dvd
     exact (hDnot hDle).elim
   apply Subgroup.eq_top_iff'.2
   intro z
