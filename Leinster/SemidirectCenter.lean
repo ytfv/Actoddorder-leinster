@@ -28,7 +28,7 @@ theorem semidirect_center_left_eq_one
   intro k
   have hcomm := hx (SemidirectProduct.inr k)
   have hleft := congrArg SemidirectProduct.left hcomm
-  simpa using hleft.symm
+  simpa using hleft
 
 /-- A central element acts trivially on V through its K-coordinate. -/
 theorem semidirect_center_right_mem_ker
