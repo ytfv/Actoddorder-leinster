@@ -81,4 +81,32 @@ theorem kernelPrime_denominator_support_special
   exact kernelPrime_denominator_support_of_identity
     D (2 * p ^ 4 * P) P R U T hD hP h
 
+
+/--
+The reduced denominator of a rational target must divide the correction
+group order. If D*T = C*X, then D/gcd(D,C) divides X.
+-/
+theorem kernelPrime_reduced_denominator_support
+    (D C X T : ℕ)
+    (hD : 0 < D)
+    (h : D * T = C * X) :
+    D / Nat.gcd D C ∣ X := by
+  let g := Nat.gcd D C
+  have hg : 0 < g := Nat.gcd_pos_of_pos_left C hD
+  have hcop : Nat.Coprime (D / g) (C / g) :=
+    Nat.coprime_div_gcd_div_gcd hg
+  have hDmul : (D / g) * g = D :=
+    Nat.div_mul_cancel (Nat.gcd_dvd_left D C)
+  have hCmul : (C / g) * g = C :=
+    Nat.div_mul_cancel (Nat.gcd_dvd_right D C)
+  have hcancel : (D / g) * T = (C / g) * X := by
+    apply Nat.mul_left_cancel hg
+    calc
+      g * ((D / g) * T) = (g * (D / g)) * T := by ac_rfl
+      _ = D * T := by rw [Nat.mul_comm g (D / g), hDmul]
+      _ = C * X := h
+      _ = (g * (C / g)) * X := by rw [Nat.mul_comm g (C / g), hCmul]
+      _ = g * ((C / g) * X) := by ac_rfl
+  exact hcop.dvd_of_dvd_mul_left ⟨T, hcancel⟩
+
 end Leinster
