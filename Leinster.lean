@@ -23,3 +23,4 @@ import Leinster.CandidateZMStructure
 import Leinster.CyclicSquarePell
 
 import Leinster.CandidateFixedAction
+import Leinster.CandidateRegrouping
