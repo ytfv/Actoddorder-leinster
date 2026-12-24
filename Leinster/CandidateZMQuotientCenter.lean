@@ -109,7 +109,8 @@ theorem candidateCore_central_mod_normal_pow_27
       simpa [hcard] using h
     exact (orderOf_dvd_iff_pow_eq_one).mp hdvd
   have hpow' : x.left ^ (652 * 358) ∈ W := by
-    simpa [pow_mul] using W.pow_mem hpow 358
+    rw [pow_mul]
+    exact W.pow_mem hpow 358
   have hexp : x.left ^ (652 * 358) = x.left := by
     have hnum : 652 * 358 = 1 + 1729 * 135 := by norm_num
     calc
@@ -127,10 +128,15 @@ theorem candidateCore_central_mod_normal_pow_27
         QuotientGroup.mk' K (SemidirectProduct.inr x.right) := by
     have hx : x = SemidirectProduct.inl x.left * SemidirectProduct.inr x.right :=
       (SemidirectProduct.inl_left_mul_inr_right x).symm
-    rw [hx]
     have hinlq : QuotientGroup.mk' K (SemidirectProduct.inl x.left) = 1 :=
       (QuotientGroup.eq_one_iff _).2 hinl
-    simp [hinlq]
+    calc
+      QuotientGroup.mk' K x =
+          QuotientGroup.mk' K
+            (SemidirectProduct.inl x.left * SemidirectProduct.inr x.right) :=
+              congrArg (QuotientGroup.mk' K) hx
+      _ = QuotientGroup.mk' K (SemidirectProduct.inr x.right) := by
+            simp [hinlq]
   have hright : x.right ^ 27 = 1 := by
     have hcard : Fintype.card CandidateK = 27 := by
       norm_num [CandidateK]
