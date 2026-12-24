@@ -152,3 +152,48 @@ Since S is the sum of the proper normal-subgroup orders of the core and the whol
 In particular, the prime u cannot be selected independently by Dirichlet's theorem in the progression u ≡ 1 (mod p^3). It must be a prime divisor of the already-constructed integer D(B), and that divisor must also satisfy the required congruence. This is a substantial extra arithmetic constraint, not supplied by the determinant calculation or the proposed lattice coverage.
 
 The Lean file Leinster/OddFrobeniusCorrection.lean now proves the general integer divisibility statement oddFrobeniusEquation_forces_dvd and its exact factorization oddFrobeniusEquation_mod. This does not solve the prime-divisor problem, but it prevents future correction arguments from silently choosing an unrelated prime.
+
+## 6. Satisfying the newly formalised complement-prime divisibility condition
+
+Reducing the compact Leinster equation modulo the Frobenius complement prime
+u gives the necessary condition
+
+    u | S + |B| = D(B),
+
+where D(B) is the full normal-subgroup order sum of the core. This is now
+formalised as `oddFrobeniusEquation_forces_dvd` in
+`Leinster/OddFrobeniusCorrection.lean`.
+
+The condition can be built into the auxiliary prime r rather than left as
+an accidental constraint. First choose a prime u with
+
+    u ≡ 1 (mod p^3),
+
+using Dirichlet's theorem. Then choose r prime in the simultaneous
+congruence class
+
+    r ≡ 1 (mod 4),
+    r ≡ -1 (mod p),
+    r ≡ -1 (mod u).
+
+The moduli 4, p, and u are pairwise coprime (choose u distinct from p),
+so the Chinese remainder theorem gives a reduced residue class modulo
+4pu. Dirichlet then supplies infinitely many such r. Choose r distinct
+from the finitely many module primes and from 5 and u.
+
+For B = B0 × C_r × C_5, the coprime direct-product formula gives
+
+    D(B) = 6(r+1)D(B0).
+
+Thus both p | D(B) and u | D(B) hold by construction, while
+gcd(u, |B|)=1 can be maintained by excluding u from the finite set of
+prime divisors of |B0| and by r ≠ u. The condition r ≡ 1 (mod 4)
+also keeps v_2(r+1)=1, although the factor 6 in D(B) contributes its
+own 2-adic valuation.
+
+This removes one necessary congruence obstruction from the odd-Frobenius
+route. It does not solve the remaining exact equation: after imposing
+u | D(B), the residual equation still has to be solved by an attainable
+profile pair (S,L), and the profile-coverage theorem and the group-theoretic
+center classification remain unproved. In particular, Dirichlet chooses
+r after u, but does not make the two-dimensional profile equation hold.
