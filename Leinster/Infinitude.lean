@@ -19,6 +19,30 @@ def HasOddOrderNonabelianLeinster (n : ℕ) : Prop :=
     IsOddOrderLeinster (Fin n) ∧
       ∃ x y : Fin n, x * y ≠ y * x
 
+/-- Any finite odd-order nonabelian Leinster group yields a witness for its
+canonical order predicate on Fin n. -/
+theorem hasOddOrderNonabelianLeinster_of_group
+    (G : Type*) [Group G] [Fintype G]
+    (h : IsOddOrderLeinster G)
+    (hnonabelian : ∃ x y : G, x * y ≠ y * x) :
+    HasOddOrderNonabelianLeinster (Fintype.card G) := by
+  classical
+  let n := Fintype.card G
+  let e : G ≃ Fin n := Fintype.equivFinOfCardEq (by rfl)
+  letI : Group (Fin n) := e.symm.group
+  refine ⟨inferInstance, ?_, ?_⟩
+  · constructor
+    · change normalSubgroupOrderSum (Fin n) = 2 * Fintype.card (Fin n)
+      rw [← normalSubgroupOrderSum_congr e.mulEquiv]
+      simpa [n] using h.1
+    · simpa [n] using h.2
+  · rcases hnonabelian with ⟨x, y, hxy⟩
+    refine ⟨e x, e y, ?_⟩
+    intro hcomm
+    apply hxy
+    apply e.injective
+    simpa using hcomm
+
 /-- The desired infinitude statement: infinitely many distinct orders occur. -/
 def InfinitelyManyOddOrderNonabelianLeinsterGroups : Prop :=
   Set.Infinite { n : ℕ | HasOddOrderNonabelianLeinster n }
