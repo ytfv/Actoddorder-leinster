@@ -100,37 +100,48 @@ also be chosen coprime to p and q.
 ## 4. Multiple blocks and the remaining lattice problem
 
 Take distinct primes q_1,...,q_m, each in the same residue class
-1+p^3 modulo p^4, and choose configuration A or B independently at each
-prime. The K-invariant subgroup sums factor across the distinct Sylow
-q_i-components. Write s_(k,i) for the entry in row D=C_(p^k) of the table
-above for block i. Then
+1+p^3 modulo p^4. The K-invariant subgroup sums factor across the distinct
+Sylow q_i-components.
+
+For endpoint choices A/B, write s_(k,i) for the entry in row D=C_(p^k)
+of the table above for block i. Then
 
     D(B_ε) = S_0(ε) + p S_1(ε)
              + (p^2+p^3) ∏_i (1+q_i)q_i^p
              + p^4 ∏_i q_i^(p+1),
 
-where
+where S_0(ε)=∏_i s_(0,i) and S_1(ε)=∏_i s_(1,i). The last two
+terms are independent of the endpoint choices.
 
-    S_0(ε) = ∏_i s_(0,i),
-    S_1(ε) = ∏_i s_(1,i).
+For mixed-conductor blocks, let c_(2,i),c_(3,i) be the two conductor
+counts in block i. Then the first two contributions are fixed, while the
+last two variable contributions are
 
-The order p^4 ∏ q_i^(p+1) is independent of the choices. The final term
-in D(B_ε) is odd and all preceding terms are even, so D(B_ε) remains odd.
+    p^2 S_2(ε) + p^3 S_3(ε),
+
+with
+
+    S_2(ε) = ∏_i (1+q_i)^(p+1-c_(3,i)) q_i^c_(3,i),
+    S_3(ε) = ∏_i (1+q_i)^(p+1-c_(2,i)-c_(3,i))
+                 q_i^(c_(2,i)+c_(3,i)).
+
+Thus mixed profiles also produce a two-parameter lattice problem, now in
+(S_2,S_3), with a triangular local choice set rather than just two
+endpoints. There are on the order of p^2 admissible profiles per block.
 
 After adjoining a cyclic correction C_u coprime to B_ε, the Leinster
-equation is linear in the two parameters:
+equation is linear in the variable pair. For mixed profiles it becomes
 
-    S_0(ε) + p S_1(ε) = 2|B|u/σ(u) - C,
-
-where C is the fixed last-two-term contribution above.
+    p^2 S_2(ε) + p^3 S_3(ε)
+      = 2|B|u/σ(u) - (1+p)∏_i(1+q_i)^(p+1)
+        - p^4∏_i q_i^(p+1).
 
 **The missing theorem:** prove that, by choosing the q_i in suitable
-arithmetic progressions and intervals, the attainable pairs
-(S_0(ε),S_1(ε)) contain a sufficiently large lattice box (or that the
-linear functional S_0+pS_1 covers a long arithmetic progression). The
-binary choices give many distinct pairs, but that alone does not prove
-interval or lattice coverage. This is the main combinatorial gap before
-Gu's approximation lemma can produce exact equality.
+arithmetic progressions and intervals, the attainable pairs contain a
+sufficiently large lattice box (or that the relevant linear functional
+covers a long arithmetic progression). The number of choices alone does
+not prove interval or lattice coverage. This remains the main combinatorial
+gap before any approximation lemma can yield exact equality.
 
 ## 5. Mixed-conductor refinement
 
