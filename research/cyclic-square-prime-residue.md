@@ -69,3 +69,29 @@ Without one of these multiplicity hypotheses, the subset-sum and
 `Leinster/CyclicSquarePrimeResidue.lean` proves the arithmetic lemma
 that a prime dividing both r^2+r+1 and 2r^2-1 must equal 7.
 The group-theoretic interpretation of S_p remains a separate step.
+
+
+## 4. A broader C3-eigenspace search
+
+I also added `research/search_c3_eigenspace_core.py`. It searches
+cores of the form
+
+    B = (H0 × H1 × H2) ⋊ C3,
+
+where the three Hi are finite abelian groups, C3 acts trivially on H0,
+and acts by the two nontrivial scalar characters on H1 and H2. All
+prime divisors of the Hi are required to be 1 modulo 3, so these
+order-three scalar actions exist.
+
+Writing S(H) for the sum of the orders of all subgroups of an
+abelian group H, the invariant-subgroup decomposition gives
+
+    |B| = 3 |H0| |H1| |H2|,
+    D(B) = S(H0) [ S(H1) S(H2) + 3 |H1| |H2| ].
+
+The script enumerates all abelian p-primary types and all ways of
+splitting them among the three C3-eigenspaces. The exact search found
+no core in this family with |H0||H1||H2| ≤ 1,000,000 (so |B| ≤
+3,000,000). This is only a bounded exclusion of this specific
+semidirect-product family; it says nothing about nonabelian Hall
+subgroups or more general complements.
