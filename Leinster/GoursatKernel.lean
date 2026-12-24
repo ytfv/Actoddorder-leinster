@@ -280,4 +280,23 @@ theorem firstProjection_le_kernel_of_center_card_dvd
     (QuotientGroup.eq_iff_div_mem).1 hqeq
   simpa using hmem
 
+
+/--
+The Goursat common quotient is trivial as soon as the center of the
+first-axis quotient has 3-power cardinality and the second factor has
+exponent dividing 833.  Unlike the preceding general lemma, this
+corollary discharges the centrality premise internally.
+-/
+theorem firstProjection_le_kernel_of_center_card_dvd_of_goursat
+    (N : Subgroup (G × A)) (hN : N.Normal) (k : ℕ)
+    (hcenterCard :
+      Nat.card (Subgroup.center
+        (QuotientGroup.quotient (firstAxisKernel N))) ∣ 3 ^ k)
+    (hexp : ∀ a : A, a ^ 833 = 1) :
+    firstProjection N ≤ firstAxisKernel N := by
+  apply firstProjection_le_kernel_of_center_card_dvd N hN k hcenterCard
+    ?_ hexp
+  intro p hp
+  exact firstProjection_mem_center_quotient N hN hp
+
 end Leinster
