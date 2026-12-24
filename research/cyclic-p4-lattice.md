@@ -227,7 +227,59 @@ its divisor sum must have exactly p-adic valuation four and satisfy this
 specific residue condition. This may be useful when selecting u, but it is
 not yet sufficient to solve the exact equation.
 
-## 7. A CRT choice making the global parameter pairs injective
+## 7. Constructing odd correction integers with the required p-adic data
+
+The p-adic condition above can be met while approximating any target
+abundancy ρ>1 from below. This gives a direct replacement candidate for
+the currently unverified Gu approximation citation.
+
+Fix the blocks and put
+
+    Q = ∏_i q_i,       C = (1+p) 2^(m(p+1)) (mod p²).
+
+Choose a finite squarefree product v of primes ℓ satisfying ℓ≡1 (mod p),
+with ℓ∤Q. Then p∤vσ(v), since every factor ℓ+1 in σ(v) is congruent to
+2 modulo p. The products
+
+    δ(v) = ∏_(ℓ|v) (1+1/ℓ)
+
+can approach any prescribed ρ>1 from below: the reciprocal sum of primes
+ℓ≡1 (mod p) diverges, and a greedy finite subproduct has arbitrarily small
+overshoot when all selected primes are taken beyond a sufficiently large
+cutoff. This uses the standard Mertens theorem for primes in arithmetic
+progressions, not merely Dirichlet's theorem.
+
+Choose a unit a modulo p² satisfying
+
+    C a σ(v) ≡ -2v (mod p²).
+
+The factors on the right and Cσ(v) are units modulo p, so a is a unit.
+By CRT, the class
+
+    r ≡ -1 + p⁴a (mod p⁶),
+    r ≡ 1 (mod 2Qv)
+
+is coprime to its modulus. Dirichlet gives arbitrarily large primes r in
+this class. Take r larger than every prime dividing Qv and large enough
+that δ(v)(1+1/r)<ρ, and put u=rv.
+
+Then u is odd and coprime to pQ, while
+
+    σ(u) = (r+1)σ(v),       v_p(σ(u)) = 4,
+    C · (σ(u)/p⁴) ≡ 2u (mod p²),
+    δ(u) = δ(v)(1+1/r) < ρ.
+
+Because δ(v) can be chosen arbitrarily close to ρ and r arbitrarily large,
+δ(u) approaches ρ from below while satisfying exactly the p-adic
+valuation and residue conditions forced by the Leinster equation.
+
+This does not yet prove the exact Leinster equation: the remaining gap
+ρ-δ(u) must still be matched by the attainable mixed-profile lattice.
+But it shows that the correction-side approximation and p-adic constraints
+can be handled together, conditional on the standard reciprocal-prime
+divergence in the progression 1 modulo p.
+
+## 8. A CRT choice making the global parameter pairs injective
 
 The multi-block primes can be chosen recursively to prevent cross-divisibility.
 After choosing q_1,...,q_(j-1), use the Chinese remainder theorem to choose
