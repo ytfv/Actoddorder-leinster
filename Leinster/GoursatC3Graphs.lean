@@ -105,7 +105,9 @@ theorem commonC3GraphKernels_card
   have h₂ := Subgroup.card_mul_index (commonC3GraphMapInv f g).ker
   rw [(commonC3GraphKernels_index f g hf).1] at h₁
   rw [(commonC3GraphKernels_index f g hf).2] at h₂
-  constructor <;> simpa [Nat.card_prod] using ‹_›
+  constructor
+  · simpa [Nat.card_prod] using h₁
+  · simpa [Nat.card_prod] using h₂
 
 /-- The two graph kernels are distinct when both quotient maps are onto. -/
 theorem commonC3GraphKernels_ne
