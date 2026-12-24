@@ -269,15 +269,15 @@ theorem candidateCore_nonabelian :
   have hscalar :
       candidateZMScalarAut (Multiplicative.ofAdd (1 : ZMod 1729)) =
         Multiplicative.ofAdd (1 : ZMod 1729) := by
-    apply (@SemidirectProduct.inl_injective CandidateV CandidateK inferInstance inferInstance
-      candidateZMAction)
-    simpa [candidateZMAction_apply_generator] using hconj
+    apply SemidirectProduct.inl_inj.mp
+    simpa [inlV, candidateZMAction_apply_generator] using hconj
   exact candidateZMScalarAut_moves_one hscalar
 
 /-- The order of the semidirect-product core. -/
 theorem candidateCore_card : Fintype.card CandidateCore = 46683 := by
-  change Fintype.card (CandidateV × CandidateK) = 46683
-  simp [CandidateV, CandidateK, Fintype.card_prod]
+  rw [Fintype.card_congr
+    (SemidirectProduct.equivProd : CandidateCore ≃ CandidateV × CandidateK)]
+  simp [CandidateV, CandidateK]
 
 /-- The core has odd order. -/
 theorem candidateCore_odd : Odd (Fintype.card CandidateCore) := by
@@ -294,7 +294,6 @@ abbrev CandidateGroup := CandidateCore × CandidateCorrection
 /-- The full candidate has the claimed order 38,886,939. -/
 theorem candidateGroup_card : Fintype.card CandidateGroup = 38886939 := by
   simp [CandidateGroup, CandidateCorrection, candidateCore_card]
-  norm_num
 
 /-- The full candidate has odd order. -/
 theorem candidateGroup_odd : Odd (Fintype.card CandidateGroup) := by
