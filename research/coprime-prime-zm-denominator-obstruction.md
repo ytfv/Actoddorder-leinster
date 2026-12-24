@@ -75,6 +75,25 @@ candidate complement prime p must divide
 It must also divide ℓ−1 for every prime ℓ dividing that quotient. This
 is a strong finite filter on p for each fixed q.
 
+## A global parity restriction on q
+
+The exact equation (1) also forces q≡1 mod 4. Indeed, q is odd. If
+q≡3 mod 4, then
+\[
+A=29q^3+1\equiv0\pmod4,
+\qquad
+B=13q^3-1\equiv2\pmod4.
+\]
+The left side of the cleared equation S_t A σ(m)=p^t m B is then
+divisible by 4, while the right side is congruent to 2 modulo 4,
+because p and m are odd. This is impossible. Together with the
+module condition q≡1 mod 7, every viable q must satisfy
+\[
+\boxed{q\equiv1\pmod{28}.}
+\]
+This is a necessary condition for the coprime-prime ZM correction
+route, not an existence result.
+
 ## Infinite excluded congruence classes for each fixed p
 
 For every fixed prime p≥11, choose primes q in the arithmetic
