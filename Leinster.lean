@@ -21,6 +21,4 @@ import Leinster.SemidirectCenter
 import Leinster.CoprimeNormalSum
 import Leinster.CandidateZM
 import Leinster.NormalSumProduct
-
-import Leinster.CandidateKernel
 import Leinster.CandidateZMStructure
