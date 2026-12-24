@@ -109,6 +109,49 @@ def p4AugmentedS (r B0 S0 : ℤ) : ℤ :=
 def p4AugmentedT (r B0 T0 : ℤ) : ℤ :=
   6 * (r + 1) * T0 + (r + 6) * B0
 
+
+/--
+The full order term and the augmented center-weighted term share the
+factor 6(r+1). This is the key factorization for the p-adic valuation
+argument; considering T_s^B alone would miss the cancellation.
+-/
+theorem p4AugmentedOrderPlusT_factorization
+    (r B0 T0 : ℤ) :
+    5 * r * B0 + p4AugmentedT r B0 T0 =
+      6 * (r + 1) * (B0 + T0) := by
+  simp [p4AugmentedT]
+  ring
+
+/-- The proper-normal sum has the analogous full-sum factorization. -/
+theorem p4AugmentedOrderPlusS_factorization
+    (r B0 S0 : ℤ) :
+    5 * r * B0 + p4AugmentedS r B0 S0 =
+      6 * (r + 1) * (B0 + S0) := by
+  simp [p4AugmentedS]
+  ring
+
+/-- Each core center-weighted sum is divisible by p. -/
+theorem p_dvd_p4CoreT1 (p U0 U2 U3 U4 : ℤ) :
+    p ∣ p4CoreT1 p U0 U2 U3 U4 := by
+  refine ⟨2 * U0 + (2 * p - 1) * U2 +
+    (2 * p ^ 2 - p) * U3 + (p ^ 3 - p ^ 2) * U4, ?_⟩
+  unfold p4CoreT1
+  ring
+
+theorem p_dvd_p4CoreT2 (p U0 U2 U3 U4 : ℤ) :
+    p ∣ p4CoreT2 p U0 U2 U3 U4 := by
+  refine ⟨2 * U0 + (3 * p - 2) * U2 +
+    (3 * p ^ 2 - 2 * p) * U3 + (2 * p ^ 3 - 2 * p ^ 2) * U4, ?_⟩
+  unfold p4CoreT2
+  ring
+
+theorem p_dvd_p4CoreT3 (p U0 U2 U3 U4 : ℤ) :
+    p ∣ p4CoreT3 p U0 U2 U3 U4 := by
+  refine ⟨2 * U0 + (3 * p - 2) * U2 +
+    (4 * p ^ 2 - 3 * p) * U3 + (3 * p ^ 3 - 3 * p ^ 2) * U4, ?_⟩
+  unfold p4CoreT3
+  ring
+
 /-- The combined center-weighted invariant for B₀ × C_r × C₅. -/
 def p4AugmentedL (p r B0 S0 T1 T2 T3 : ℤ) : ℤ :=
   p4AugmentedS r B0 S0 +
