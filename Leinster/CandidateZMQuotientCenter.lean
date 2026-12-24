@@ -25,13 +25,12 @@ theorem candidateCore_commutator_with_inl
 
 /-- Commuting with the complement generator modulo K kills the V-coordinate. -/
 theorem candidateCore_complement_commutator (x : CandidateCore) :
-    SemidirectProduct.inr candidateKGenerator * x *
-        SemidirectProduct.inr candidateKGenerator⁻¹ * x⁻¹ =
+    inrK candidateKGenerator * x *
+        inrK candidateKGenerator⁻¹ * x⁻¹ =
       SemidirectProduct.inl
         (candidateZMScalarAut x.left * x.left⁻¹) := by
-  have hx : x = SemidirectProduct.inl x.left *
-      SemidirectProduct.inr x.right :=
-    (SemidirectProduct.inl_left_mul_inr_right x).symm
+  have hx : x = SemidirectProduct.inl x.left * inrK x.right := by
+    simpa [inrK] using (SemidirectProduct.inl_left_mul_inr_right x).symm
   let inrK : CandidateK →* CandidateCore :=
     @SemidirectProduct.inr CandidateV CandidateK inferInstance inferInstance
       candidateZMAction
@@ -39,36 +38,36 @@ theorem candidateCore_complement_commutator (x : CandidateCore) :
       candidateKGenerator⁻¹ := by
     simp [mul_assoc, mul_comm, mul_left_comm]
   have hK :
-      SemidirectProduct.inr x.right *
-          SemidirectProduct.inr candidateKGenerator⁻¹ *
-          (SemidirectProduct.inr x.right)⁻¹ =
-        SemidirectProduct.inr candidateKGenerator⁻¹ := by
-    change inrK x.right * inrK candidateKGenerator⁻¹ *
-        (inrK x.right)⁻¹ = inrK candidateKGenerator⁻¹
+      inrK x.right * inrK candidateKGenerator⁻¹ *
+          (inrK x.right)⁻¹ = inrK candidateKGenerator⁻¹ := by
     calc
       inrK x.right * inrK candidateKGenerator⁻¹ *
           (inrK x.right)⁻¹ =
         inrK (x.right * candidateKGenerator⁻¹ * x.right⁻¹) := by simp
       _ = inrK candidateKGenerator⁻¹ := by rw [hK0]
+  change inrK candidateKGenerator * x *
+      inrK candidateKGenerator⁻¹ * x⁻¹ =
+    SemidirectProduct.inl
+      (candidateZMScalarAut x.left * x.left⁻¹)
   calc
-    SemidirectProduct.inr candidateKGenerator * x *
-        SemidirectProduct.inr candidateKGenerator⁻¹ * x⁻¹ =
-      SemidirectProduct.inr candidateKGenerator *
+    inrK candidateKGenerator * x *
+        inrK candidateKGenerator⁻¹ * x⁻¹ =
+      inrK candidateKGenerator *
         SemidirectProduct.inl x.left *
-        (SemidirectProduct.inr x.right *
-          SemidirectProduct.inr candidateKGenerator⁻¹ *
-          (SemidirectProduct.inr x.right)⁻¹) *
+        (inrK x.right *
+          inrK candidateKGenerator⁻¹ *
+          (inrK x.right)⁻¹) *
         (SemidirectProduct.inl x.left)⁻¹ := by
           rw [hx]
           simp only [map_inv]
           group
-    _ = SemidirectProduct.inr candidateKGenerator *
+    _ = inrK candidateKGenerator *
         SemidirectProduct.inl x.left *
-        SemidirectProduct.inr candidateKGenerator⁻¹ *
+        inrK candidateKGenerator⁻¹ *
         (SemidirectProduct.inl x.left)⁻¹ := by rw [hK]
     _ = SemidirectProduct.inl
         (candidateZMAction candidateKGenerator x.left * x.left⁻¹) := by
-      simpa [inrK] using
+      simpa only [map_inv] using
         (semidirect_inr_inl_commutator candidateZMAction
           candidateKGenerator x.left)
     _ = SemidirectProduct.inl
