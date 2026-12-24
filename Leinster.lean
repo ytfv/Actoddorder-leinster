@@ -21,4 +21,6 @@ import Leinster.CandidateZM
 import Leinster.CandidateProductSplit
 import Leinster.CandidateZMStructure
 import Leinster.CyclicSquarePell
-import Leinster.CyclicNormalSumimport Leinster.CyclicSquareCorrectionPrime
+import Leinster.CyclicNormalSum
+import Leinster.CyclicSquareCorrectionPrime
+import Leinster.CandidateCoreNormalSubgroups
