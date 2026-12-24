@@ -45,6 +45,7 @@ theorem scalar_seven_fixed_point_eq_zero (x : ZMod 7)
   have h' : ((2 : ZMod 7) - 1) * x = 0 := by
     linear_combination h
   norm_num at h'
+  exact h'
 
 /-- The nontrivial order-three scalar on F₁₃ has no nonzero fixed point. -/
 theorem scalar_thirteen_fixed_point_eq_zero (x : ZMod 13)
@@ -52,7 +53,7 @@ theorem scalar_thirteen_fixed_point_eq_zero (x : ZMod 13)
   letI : Fact (Nat.Prime 13) := ⟨by norm_num⟩
   have h' : (2 : ZMod 13) * x = 0 := by
     linear_combination h
-  have h2 : (2 : ZMod 13) ≠ 0 := by norm_num
+  have h2 : (2 : ZMod 13) ≠ 0 := by decide
   exact (mul_eq_zero.mp h').resolve_left h2
 
 /-- The nontrivial order-three scalar on F₁₉ has no nonzero fixed point. -/
@@ -61,7 +62,7 @@ theorem scalar_nineteen_fixed_point_eq_zero (x : ZMod 19)
   letI : Fact (Nat.Prime 19) := ⟨by norm_num⟩
   have h' : (6 : ZMod 19) * x = 0 := by
     linear_combination h
-  have h6 : (6 : ZMod 19) ≠ 0 := by norm_num
+  have h6 : (6 : ZMod 19) ≠ 0 := by decide
   exact (mul_eq_zero.mp h').resolve_left h6
 
 /--
