@@ -126,18 +126,18 @@ theorem candidateZMAction_fixed_eq_one_of_not_mem_ker
   have hmod : n % 3 ≠ 0 := by
     intro hz
     apply hnot
-    rw [zpow_mod_orderOf, candidateZMScalarAut_order_three]
+    rw [zpow_mod_orderOf, candidateZMScalarAut_order]
     simp [hz]
   have hcases : n % 3 = 1 ∨ n % 3 = 2 := by omega
   have hAn : candidateZMScalarAut ^ n x = x := by
     simpa [← hn] using h
   rcases hcases with h1 | h2
   · have heq : candidateZMScalarAut ^ n = candidateZMScalarAut := by
-      rw [zpow_mod_orderOf, candidateZMScalarAut_order_three]
+      rw [zpow_mod_orderOf, candidateZMScalarAut_order]
       norm_num [h1]
     exact candidateZMScalar_fixed_eq_one x (by simpa [heq] using hAn)
   · have heq : candidateZMScalarAut ^ n = candidateZMScalarAut ^ 2 := by
-      rw [zpow_mod_orderOf, candidateZMScalarAut_order_three]
+      rw [zpow_mod_orderOf, candidateZMScalarAut_order]
       norm_num [h2]
     exact candidateZMScalar_sq_fixed_eq_one x (by simpa [heq] using hAn)
 
