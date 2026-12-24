@@ -1,33 +1,41 @@
 import Mathlib
 
 /-!
-# The local Goursat obstruction at the shared prime 7
+# Arithmetic kernel for the central-quotient Goursat argument
 
-In the candidate direct product, the only possible common quotient has order
-dividing 7.  Conjugation by the complement acts on the C_7-coordinate by 2.
-Normality forces the induced map to a Goursat quotient to be invariant under
-this action.  This lemma formalises the resulting elementary obstruction.
+For a normal subgroup of H × C_n, Goursat produces a common quotient T.
+The structural argument in research/candidate-proof.md places T inside the
+center of a normal quotient of H.  If those centers are 3-groups, then
+|T| is a power of 3.  On the cyclic side, |T| divides 833 = 7^2 * 17.
+This file isolates and proves the coprime-order contradiction used at the
+last step.  It does not pretend to formalise Goursat or the center bound.
 -/
 
 namespace Leinster
 
-/-- An additive homomorphism out of C_7 fixed by doubling is trivial. -/
-theorem zmod7_addHom_fixed_by_double_is_zero
-    {A : Type*} [AddGroup A] (f : ZMod 7 →+ A)
-    (h : ∀ x : ZMod 7, f ((2 : ZMod 7) * x) = f x) :
-    ∀ x, f x = 0 := by
-  intro x
-  have hx : f (x + x) = f x := by
-    calc
-      f (x + x) = f ((2 : ZMod 7) * x) := by congr 1 <;> ring
-      _ = f x := h x
-  rw [map_add] at hx
-  have hx' : f x + f x = f x + 0 := by simpa using hx
-  exact add_left_cancel hx'
+/-- A divisor of a prime-power and of a coprime integer must be one. -/
+theorem divisor_of_prime_power_and_coprime_eq_one
+    (p n k d : ℕ) (hcop : Nat.Coprime p n)
+    (hpow : d ∣ p ^ k) (hn : d ∣ n) : d = 1 := by
+  have hcop' : Nat.Coprime (p ^ k) n := hcop.pow_left k
+  have hdg : d ∣ Nat.gcd (p ^ k) n := Nat.dvd_gcd hpow hn
+  have hg : Nat.gcd (p ^ k) n = 1 := hcop'.gcd_eq_one
+  exact Nat.dvd_one.mp (by simpa [hg] using hdg)
 
-/-- The candidate factors have exactly one common prime factor. -/
+/-- The candidate Goursat quotient has trivial order. -/
+theorem candidate_common_quotient_order_one
+    (d k : ℕ) (hpow : d ∣ 3 ^ k) (h833 : d ∣ 833) : d = 1 := by
+  exact divisor_of_prime_power_and_coprime_eq_one
+    3 833 k d (by norm_num [Nat.Coprime]) hpow h833
+
+/-- The prime divisors of the two candidate factor orders meet only at 7. -/
 theorem candidate_order_gcd :
     Nat.gcd (7 * 13 * 19 * 27) 833 = 7 := by
   norm_num
+
+/-- The only common prime between the candidate factors is not 3. -/
+theorem candidate_three_coprime_correction :
+    Nat.Coprime 3 833 := by
+  norm_num [Nat.Coprime]
 
 end Leinster
