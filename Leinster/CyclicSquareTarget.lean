@@ -130,7 +130,7 @@ theorem cyclicSquare_core_correction_coprime (r : ℕ) :
   have h : Nat.Coprime r (r + 1) := by
     rw [Nat.coprime_self_add_right]
     exact (Nat.coprime_one_left r).symm
-  have hpow : Nat.Coprime (r ^ 2) (r + 1) := Nat.Coprime.pow_left h 2
+  have hpow : Nat.Coprime (r ^ 2) (r + 1) := Nat.Coprime.pow_left 2 h
   have hsum : Nat.Coprime (r ^ 2 + (r + 1)) (r ^ 2) :=
     (Nat.coprime_self_add_left).2 hpow.symm
   simpa [Nat.add_assoc] using hsum
