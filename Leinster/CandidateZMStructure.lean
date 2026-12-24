@@ -227,4 +227,106 @@ theorem normal_of_le_normal_cyclic
 
 
 
+/-- A general commutator with a kernel element records the action of the
+complement coordinate of an arbitrary semidirect-product element. -/
+theorem candidateCore_inl_commutator (x : CandidateCore) (v : CandidateV) :
+    x * SemidirectProduct.inl v * x⁻¹ *
+        (SemidirectProduct.inl v)⁻¹ =
+      SemidirectProduct.inl
+        (candidateZMAction x.right v * v⁻¹) := by
+  apply SemidirectProduct.ext
+  · simp [SemidirectProduct.mul_left, SemidirectProduct.mul_right,
+      SemidirectProduct.inv_left, SemidirectProduct.inv_right,
+      mul_assoc, mul_comm, mul_left_comm]
+  · simp [SemidirectProduct.mul_right, SemidirectProduct.inv_right,
+      mul_assoc]
+
+/-- An element outside the order-nine action kernel generates C27. -/
+theorem candidateK_outside_kernel_generates
+    (k : CandidateK) (hk : k ∉ CandidateL) :
+    Subgroup.zpowers k = ⊤ := by
+  have hdiv : orderOf k ∣ 27 := by
+    have h := orderOf_dvd_card k
+    simpa [CandidateK] using h
+  have horder : orderOf k = 27 := by
+    by_contra hne
+    have hdiv9 : orderOf k ∣ 9 := by
+      have hle : orderOf k ≤ 27 := Nat.le_of_dvd (by norm_num) hdiv
+      interval_cases hcase : orderOf k <;> norm_num at hdiv hne ⊢
+    have hle : Subgroup.zpowers k ≤ CandidateL := by
+      apply (IsCyclic.subgroup_le_iff_card_dvd).2
+      rw [Nat.card_zpowers, candidateZMAction_kernel_card]
+      exact hdiv9
+    exact hk (hle (Subgroup.mem_zpowers_iff.mpr ⟨1, by simp⟩))
+  apply (IsCyclic.subgroup_eq_iff_card_eq).2
+  rw [Nat.card_zpowers, horder]
+  simp [CandidateK]
+
+/--
+Every normal subgroup of the candidate core either lies in the cyclic
+index-three subgroup (C_{1729}\times C_9), or is the whole core.
+The key point is that an element outside the action kernel has a
+surjective commutator map on the (C_{1729}) kernel.
+-/
+theorem candidateCore_normal_subgroup_classification
+    (N : Subgroup CandidateCore) (hN : N.Normal) :
+    N ≤ CandidateH ∨ N = ⊤ := by
+  by_cases hsubset : N ≤ CandidateH
+  · exact Or.inl hsubset
+  · right
+    have hexists : ∃ x : CandidateCore, x ∈ N ∧ x ∉ CandidateH := by
+      by_contra h
+      apply hsubset
+      intro x hx
+      by_contra hxH
+      exact h ⟨x, hx, hxH⟩
+    obtain ⟨x, hx, hxH⟩ := hexists
+    have hk : x.right ∉ CandidateL := by
+      intro hk
+      exact hxH hk
+    have hcomm :
+        ∀ v : CandidateV,
+          SemidirectProduct.inl
+              (candidateZMAction x.right v * v⁻¹) ∈ N := by
+      intro v
+      have hconj :
+          SemidirectProduct.inl v * x⁻¹ *
+              (SemidirectProduct.inl v)⁻¹ ∈ N :=
+        hN.conj_mem (inv_mem hx) (SemidirectProduct.inl v)
+      have hmul := N.mul_mem hx hconj
+      simpa [candidateCore_inl_commutator] using hmul
+    have hV : ∀ w : CandidateV, SemidirectProduct.inl w ∈ N := by
+      intro w
+      obtain ⟨v, hv⟩ :=
+        candidateZMActionCommutatorHom_surjective x.right hk w
+      have h := hcomm v
+      simpa [candidateZMActionCommutatorHom, hv] using h
+    have hleft : SemidirectProduct.inl x.left ∈ N := hV x.left
+    have hmul : (SemidirectProduct.inl x.left)⁻¹ * x ∈ N :=
+      N.mul_mem (inv_mem hleft) hx
+    have hdecomp :
+        SemidirectProduct.inr x.right =
+          (SemidirectProduct.inl x.left)⁻¹ * x := by
+      rw [← SemidirectProduct.inl_left_mul_inr_right x]
+      group
+    have hright : SemidirectProduct.inr x.right ∈ N := by
+      rw [hdecomp]
+      exact hmul
+    have hK : ∀ k : CandidateK, SemidirectProduct.inr k ∈ N := by
+      intro k
+      have hgen := candidateK_outside_kernel_generates x.right hk
+      have hkz : k ∈ Subgroup.zpowers x.right := by
+        rw [hgen]
+        exact Subgroup.mem_top
+      obtain ⟨n, hn⟩ := Subgroup.mem_zpowers_iff.mp hkz
+      rw [← hn]
+      exact N.zpow_mem hright n
+    apply top_le_iff.mpr
+    intro y hy
+    have hyV : SemidirectProduct.inl y.left ∈ N := hV y.left
+    have hyK : SemidirectProduct.inr y.right ∈ N := hK y.right
+    have hprod := N.mul_mem hyV hyK
+    simpa [SemidirectProduct.inl_left_mul_inr_right] using hprod
+
+
 end Leinster
