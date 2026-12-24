@@ -292,10 +292,8 @@ theorem firstProjection_le_kernel_of_center_card_dvd_of_goursat
         (QuotientGroup.quotient (firstAxisKernel N))) ∣ 3 ^ k)
     (hexp : ∀ a : A, a ^ 833 = 1) :
     firstProjection N ≤ firstAxisKernel N := by
-  apply firstProjection_le_kernel_of_center_card_dvd N hN k hcenterCard
-    ?_ hexp
-  intro p hp
-  exact firstProjection_mem_center_quotient N hN hp
+  exact firstProjection_le_kernel_of_center_card_dvd
+    N hN k hcenterCard hexp
 
 
 
