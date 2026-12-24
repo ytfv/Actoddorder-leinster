@@ -18,6 +18,7 @@ import Leinster.CyclicSquareTarget
 
 import Leinster.SemidirectCenter
 import Leinster.CandidateZM
+import Leinster.CandidateCenterBound
 import Leinster.CandidateZMStructure
 import Leinster.CyclicSquarePell
 
