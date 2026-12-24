@@ -86,6 +86,8 @@ C_31 ⋊ C_3 cube-core construction.
 
 namespace CubeCoreModule
 
+set_option maxRecDepth 10000
+
 abbrev F := ZMod 311
 abbrev I := Fin 3
 
