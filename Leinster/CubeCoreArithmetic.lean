@@ -59,3 +59,25 @@ theorem cubeCoreTarget_numerator (q : ℚ) :
   ring
 
 end Leinster
+
+
+/-- The denominator polynomial splits into the two natural factors. -/
+theorem cubeCoreDenominator_factorization (q : ℕ) :
+    125 * q ^ 3 + 1 =
+      (5 * q + 1) * (25 * q ^ 2 - 5 * q + 1) := by
+  ring
+
+/-- The cube-core correction ratio is always strictly below its limit 186/125. -/
+theorem cubeCoreCorrectionTarget_lt_limit (q : ℕ) :
+    cubeCoreCorrectionTarget q < (186 : ℚ) / 125 := by
+  unfold cubeCoreCorrectionTarget
+  have hq : (0 : ℚ) ≤ (q : ℚ) ^ 3 := by positivity
+  have hden : (0 : ℚ) < 125 * (q : ℚ) ^ 3 + 1 := by positivity
+  apply (div_lt_div_iff₀ hden (by norm_num : (0 : ℚ) < 125)).2
+  nlinarith [hq]
+
+/-- For positive q, the correction target is positive. -/
+theorem cubeCoreCorrectionTarget_pos {q : ℕ} (hq : 0 < q) :
+    0 < cubeCoreCorrectionTarget q := by
+  unfold cubeCoreCorrectionTarget
+  positivity
