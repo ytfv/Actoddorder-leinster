@@ -229,38 +229,41 @@ theorem candidateZMScalarAut_moves_one :
   have hcast : (653 : ZMod 1729) = 1 := by
     simpa [candidateZMScalarAut, candidateZMScalarAddEquiv,
       candidateZMScalarUnit] using h'
-  exact (by norm_num : (653 : ZMod 1729) ≠ 1) hcast
+  have hne : (653 : ZMod 1729) ≠ 1 := by decide
+  exact hne hcast
 
 /-- The semidirect-product core is genuinely nonabelian. -/
 theorem candidateCore_nonabelian :
     ¬ ∀ x y : CandidateCore, x * y = y * x := by
   intro hcomm
+  let inlV : CandidateV →* CandidateCore :=
+    @SemidirectProduct.inl CandidateV CandidateK candidateZMAction
+  let inrK : CandidateK →* CandidateCore :=
+    @SemidirectProduct.inr CandidateV CandidateK candidateZMAction
   have hconj :
-      SemidirectProduct.inl
-          (candidateZMAction candidateKGenerator
-            (Multiplicative.ofAdd (1 : ZMod 1729))) =
-        SemidirectProduct.inl (Multiplicative.ofAdd (1 : ZMod 1729)) := by
+      inlV (candidateZMAction candidateKGenerator
+          (Multiplicative.ofAdd (1 : ZMod 1729))) =
+        inlV (Multiplicative.ofAdd (1 : ZMod 1729)) := by
     calc
-      SemidirectProduct.inl
-          (candidateZMAction candidateKGenerator
-            (Multiplicative.ofAdd (1 : ZMod 1729))) =
-          SemidirectProduct.inr candidateKGenerator *
-            SemidirectProduct.inl (Multiplicative.ofAdd (1 : ZMod 1729)) *
-            SemidirectProduct.inr candidateKGenerator⁻¹ :=
-        SemidirectProduct.inl_aut candidateKGenerator
-          (Multiplicative.ofAdd (1 : ZMod 1729))
-      _ = SemidirectProduct.inl (Multiplicative.ofAdd (1 : ZMod 1729)) := by
+      inlV (candidateZMAction candidateKGenerator
+          (Multiplicative.ofAdd (1 : ZMod 1729))) =
+          inrK candidateKGenerator *
+            inlV (Multiplicative.ofAdd (1 : ZMod 1729)) *
+            inrK candidateKGenerator⁻¹ :=
+        @SemidirectProduct.inl_aut CandidateV CandidateK candidateZMAction
+          candidateKGenerator (Multiplicative.ofAdd (1 : ZMod 1729))
+      _ = inlV (Multiplicative.ofAdd (1 : ZMod 1729)) := by
         calc
-          _ = (SemidirectProduct.inl (Multiplicative.ofAdd (1 : ZMod 1729)) *
-                SemidirectProduct.inr candidateKGenerator) *
-                SemidirectProduct.inr candidateKGenerator⁻¹ := by
-                  rw [hcomm (SemidirectProduct.inr candidateKGenerator)
-                    (SemidirectProduct.inl (Multiplicative.ofAdd (1 : ZMod 1729)))]
-          _ = SemidirectProduct.inl (Multiplicative.ofAdd (1 : ZMod 1729)) := by simp
+          _ = (inlV (Multiplicative.ofAdd (1 : ZMod 1729)) *
+                inrK candidateKGenerator) *
+                inrK candidateKGenerator⁻¹ := by
+                  rw [hcomm (inrK candidateKGenerator)
+                    (inlV (Multiplicative.ofAdd (1 : ZMod 1729)))]
+          _ = inlV (Multiplicative.ofAdd (1 : ZMod 1729)) := by simp [inlV, inrK]
   have hscalar :
       candidateZMScalarAut (Multiplicative.ofAdd (1 : ZMod 1729)) =
         Multiplicative.ofAdd (1 : ZMod 1729) := by
-    apply SemidirectProduct.inl_injective
+    apply (@SemidirectProduct.inl_injective CandidateV CandidateK candidateZMAction)
     simpa [candidateZMAction_apply_generator] using hconj
   exact candidateZMScalarAut_moves_one hscalar
 
