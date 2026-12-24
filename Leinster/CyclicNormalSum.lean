@@ -65,14 +65,11 @@ theorem normalSubgroupOrderSum_eq_sum_all_subgroups_of_cyclic
     intro H
     rw [← Subgroup.normalizer_eq_top_iff]
     exact CommGroup.normalizer_eq_top (H : Set G)
-  let e : {H : Subgroup G // H.Normal} ≃ Subgroup G where
-    toFun H := H.1
-    invFun := fun H =>
-      (⟨H, hnormal H⟩ : {H : Subgroup G // H.Normal})
-    left_inv := fun H => by
-      apply Subtype.ext
-      rfl
-    right_inv := fun H => rfl
+  let e : {H : Subgroup G // H.Normal} ≃ Subgroup G :=
+    Equiv.ofBijective
+      (fun H : {H : Subgroup G // H.Normal} => H.1)
+      ⟨(fun A B h => Subtype.ext h),
+        (fun H => ⟨⟨H, hnormal H⟩, rfl⟩)⟩
   calc
     normalSubgroupOrderSum G =
         ∑ H : {H : Subgroup G // H.Normal}, Nat.card H.1 := rfl
@@ -86,31 +83,16 @@ theorem normalSubgroupOrderSum_cyclic
     (G : Type*) [Group G] [Fintype G] [IsCyclic G] :
     normalSubgroupOrderSum G = (Nat.divisors (Nat.card G)).sum id := by
   classical
-  letI : CommGroup G :=
-    commGroupOfCyclicCenterQuotient (MonoidHom.id G) (by simp)
-  letI : Fintype {H : Subgroup G // H.Normal} := Fintype.ofFinite _
+  rw [normalSubgroupOrderSum_eq_sum_all_subgroups_of_cyclic]
+  letI : Fintype (Subgroup G) := Fintype.ofFinite _
   letI : Fintype {d : ℕ // d ∈ Nat.divisors (Nat.card G)} :=
     Fintype.ofFinset (Nat.divisors (Nat.card G)) (by intro d; rfl)
-  have hnormal : ∀ H : Subgroup G, H.Normal := by
-    intro H
-    rw [← Subgroup.normalizer_eq_top_iff]
-    exact CommGroup.normalizer_eq_top (H : Set G)
-  let e : {H : Subgroup G // H.Normal} ≃
-      {d : ℕ // d ∈ Nat.divisors (Nat.card G)} where
-    toFun H := cyclicSubgroupEquivDivisors G H.1
-    invFun := fun d =>
-      ⟨(cyclicSubgroupEquivDivisors G).symm d, hnormal _⟩
-    left_inv := fun H => by
-      apply Subtype.ext
-      exact (cyclicSubgroupEquivDivisors G).left_inv H.1
-    right_inv := fun d =>
-      (cyclicSubgroupEquivDivisors G).right_inv d
+  let e := cyclicSubgroupEquivDivisors G
   calc
-    normalSubgroupOrderSum G =
-        ∑ H : {H : Subgroup G // H.Normal}, Nat.card H.1 := rfl
-    _ = ∑ d : {d : ℕ // d ∈ Nat.divisors (Nat.card G)}, d.1 := by
+    (∑ H : Subgroup G, Nat.card H) =
+        ∑ d : {d : ℕ // d ∈ Nat.divisors (Nat.card G)}, d.1 := by
           exact Fintype.sum_equiv e
-            (fun H : {H : Subgroup G // H.Normal} => Nat.card H.1)
+            (fun H : Subgroup G => Nat.card H)
             (fun d : {d : ℕ // d ∈ Nat.divisors (Nat.card G)} => d.1)
             (by intro H; rfl)
     _ = (Nat.divisors (Nat.card G)).sum id := by
