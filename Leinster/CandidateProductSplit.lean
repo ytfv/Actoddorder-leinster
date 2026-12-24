@@ -1,6 +1,6 @@
 import Mathlib
 import Leinster.CandidateZM
-import Leinster.CandidateCenterBound
+import Leinster.CandidateZMQuotientCenter
 import Leinster.GoursatKernel
 import Leinster.NormalSumProduct
 
@@ -37,7 +37,7 @@ theorem candidateGroup_normalSum_mul :
         x * g * x⁻¹ * g⁻¹ ∈ firstAxisKernel N := by
       intro x
       exact firstProjection_commutator_mem_kernel N hN hg x
-    exact candidateCore_central_pow_27_mem
+    exact candidateCore_central_mod_normal_pow_27
       (firstAxisKernel N) hK g hcenter
 
 end Leinster
