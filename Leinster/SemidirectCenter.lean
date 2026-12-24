@@ -138,9 +138,9 @@ theorem semidirect_inl_commutator
         (SemidirectProduct.inl v)⁻¹ =
       SemidirectProduct.inl (φ x.right v * v⁻¹) := by
   apply SemidirectProduct.ext
-  · simp [SemidirectProduct.mul_left, SemidirectProduct.mul_right,
-      SemidirectProduct.inv_left, SemidirectProduct.inv_right,
-      mul_assoc, mul_comm, mul_left_comm]
+  · simp only [SemidirectProduct.mul_left, SemidirectProduct.mul_right,
+      SemidirectProduct.inv_left, SemidirectProduct.inv_right]
+    group
   · simp [SemidirectProduct.mul_right, SemidirectProduct.inv_right,
       mul_assoc]
 
@@ -155,7 +155,7 @@ theorem semidirect_inl_reverse_commutator
         (x * SemidirectProduct.inl v * x⁻¹ *
           (SemidirectProduct.inl v)⁻¹)⁻¹ := by group
     _ = (SemidirectProduct.inl (φ x.right v * v⁻¹))⁻¹ := by
-      rw [semidirect_inl_commutator]
+      exact congrArg Inv.inv (semidirect_inl_commutator φ x v)
     _ = SemidirectProduct.inl ((φ x.right v * v⁻¹)⁻¹) := by simp
 
 /--
@@ -185,7 +185,7 @@ theorem semidirect_normal_eq_bot_of_trivial_intersection
           (φ x.right v * v⁻¹)⁻¹ ∈
             Subgroup.comap SemidirectProduct.inl N := by
         change SemidirectProduct.inl ((φ x.right v * v⁻¹)⁻¹) ∈ N
-        rw [semidirect_inl_reverse_commutator] at hcomm
+        rw [semidirect_inl_reverse_commutator φ x v] at hcomm
         exact hcomm
       rw [hinter] at hW
       have hval : (φ x.right v * v⁻¹)⁻¹ = 1 :=
@@ -193,16 +193,14 @@ theorem semidirect_normal_eq_bot_of_trivial_intersection
       exact mul_inv_eq_one.mp (inv_eq_one.mp hval)
     have hright : x.right = 1 := hfaith x.right hfix
     have hxEq : x = SemidirectProduct.inl x.left := by
-      rw [SemidirectProduct.inl_left_mul_inr_right x, hright]
+      rw [← SemidirectProduct.inl_left_mul_inr_right x, hright]
       simp
-    have hleftMem :
-        x.left ∈ Subgroup.comap SemidirectProduct.inl N := by
+    have hleft : x.left = 1 := by
+      apply Subgroup.mem_bot.mp
+      rw [← hinter]
       change SemidirectProduct.inl x.left ∈ N
       rw [← hxEq]
       exact hx
-    have hleft : x.left = 1 := by
-      rw [hinter] at hleftMem
-      exact Subgroup.mem_bot.mp hleftMem
     have hxone : x = 1 := by
       apply SemidirectProduct.ext <;> simpa [hleft, hright]
     exact Subgroup.mem_bot.mpr hxone
