@@ -461,3 +461,17 @@ integer. Any exact lattice-coverage argument must therefore include both:
 (i) global integrality/divisibility of T_u, and (ii) membership of T_u in the
 attainable profile set. This is an additional proof obligation, not a
 consequence of abundance approximation.
+
+
+For the specific proposed squarefree form u=rv with r≡1 (mod v), there is
+an immediate sharpened test: gcd(r+1,u)=1. Hence the exact equation would
+force
+
+    r+1 ∣ 2|B|.
+
+The construction currently chooses r by Dirichlet after fixing v and Q, but
+does not arrange this divisibility. In particular, choosing r merely to
+satisfy the p-adic residue and abundance approximation is not enough.
+Any repair must either build the prime factors of r+1 into |B|, or alter the
+correction construction so the numerator of σ(u)/u is supported on primes
+already dividing 2|B|.
