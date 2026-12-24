@@ -90,3 +90,38 @@ n = 833. In particular, no additional cyclic correction appears for
 t = 1,2,4,…,10 in this enlarged range. This remains a finite computational
 observation: it neither proves nonexistence for any fixed t nor addresses
 other choices of the core parameter m.
+
+
+## Independent exact screen through tower exponent 500 and correction order 2,000,000
+
+A second exact-divisor-sum screen was run with a divisor-sum sieve through
+\(N=2,000,000\). For every odd \(n\le N\) with \(3\nmid n\), it stored the
+reduced rational \(\sigma(n)/n\), then compared it against the exact reduced
+target
+\[
+(A_t,B_t)=\operatorname{red}(3458\cdot3^t,\,2849\cdot3^t-1120)
+\]
+for every \(1\le t\le500\). No floating-point arithmetic was used.
+
+The only hit was
+\[
+(t,A_t,B_t,n)=(3,1026,833,833).
+\]
+This search also used the necessary divisibility fact \(B_t\mid n\): since
+\(\gcd(A_t,B_t)=1\), the equality \(B_t\sigma(n)=A_tn\) forces \(B_t\mid n\).
+Among all \(1\le t\le500\), only the following exponents even have
+\(B_t\le2,000,000\):
+\[
+1,2,3,4,5,6,7,9.
+\]
+Thus all other exponents are excluded from this bounded search immediately
+by denominator divisibility, not by a truncated scan of all n. For the eight
+remaining exponents, the full odd, 3-free range through 2,000,000 was
+checked by exact divisor sums.
+
+This is stronger computational evidence against the *fixed-core cyclic
+correction tower* as an easy infinitude route. It is emphatically not a proof
+that no further correction exists, not a proof about varying cores, and not
+a proof of infinitude or finiteness. The computation is not yet a Lean
+certificate; the Lean development still needs to formalise the denominator
+divisibility reduction and, if desired, a verified finite sieve certificate.
