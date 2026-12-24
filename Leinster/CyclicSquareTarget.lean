@@ -29,6 +29,80 @@ def cyclicSquareCoreNormalSum (r : ℕ) : ℕ := 2 * r ^ 2
 /-- The divisor-order sum of the cyclic group of prime-square order. -/
 def cyclicSquareCorrectionSum (r : ℕ) : ℕ := 1 + r + r ^ 2
 
+/-- The target core order is odd whenever the correction prime is odd. -/
+theorem cyclicSquareCoreOrder_odd {r : ℕ} (hr : Odd r) :
+    Odd (cyclicSquareCoreOrder r) := by
+  rcases hr with ⟨k, hk⟩
+  refine ⟨2 * k ^ 2 + 3 * k + 1, ?_⟩
+  rw [cyclicSquareCoreOrder, hk]
+  ring
+
+/--
+Every proper divisor of an odd number is at most one third of it.
+The quotient is an odd integer greater than one, hence at least three.
+-/
+theorem proper_odd_divisor_le_third
+    {N d : ℕ} (hN : Odd N) (hd : d ∣ N) (hproper : d < N) :
+    3 * d ≤ N := by
+  rcases hd with ⟨k, hk⟩
+  have hkpos : 0 < k := by
+    by_contra h
+    have hk0 : k = 0 := by omega
+    rw [hk0] at hk
+    simp at hk
+    rcases hN with ⟨j, hj⟩
+    omega
+  have hkne1 : k ≠ 1 := by
+    intro h
+    subst k
+    simp at hk
+    omega
+  have hkne2 : k ≠ 2 := by
+    intro h
+    subst k
+    rcases hN with ⟨j, hj⟩
+    omega
+  have hkge3 : 3 ≤ k := by omega
+  have hmul := Nat.mul_le_mul_left d hkge3
+  calc
+    3 * d = d * 3 := by omega
+    _ ≤ d * k := hmul
+    _ = N := hk.symm
+
+/--
+A core with exactly four normal subgroups cannot meet the cyclic-square
+target for odd r≥7.  Its two nontrivial proper normal subgroups would
+have orders a,b dividing the odd core order, so each is at most |B|/3.
+Their sum is then too small to reach the required proper-normal sum.
+-/
+theorem cyclicSquare_four_normal_subgroup_obstruction
+    (r a b : ℕ) (hr : 7 ≤ r) (hrodd : Odd r)
+    (haDiv : a ∣ cyclicSquareCoreOrder r)
+    (haProper : a < cyclicSquareCoreOrder r)
+    (hbDiv : b ∣ cyclicSquareCoreOrder r)
+    (hbProper : b < cyclicSquareCoreOrder r)
+    (hsum : 1 + a + b + cyclicSquareCoreOrder r = 2 * r ^ 2) :
+    False := by
+  have hNodd : Odd (cyclicSquareCoreOrder r) :=
+    cyclicSquareCoreOrder_odd hrodd
+  have ha3 := proper_odd_divisor_le_third hNodd haDiv haProper
+  have hb3 := proper_odd_divisor_le_third hNodd hbDiv hbProper
+  have hsum' : a + b = r ^ 2 - r - 2 := by
+    simp [cyclicSquareCoreOrder] at hsum
+    omega
+  have hr2 : 7 * r ≤ r ^ 2 := by
+    have h := Nat.mul_le_mul_left r hr
+    nlinarith
+  have hquad : 0 < r ^ 2 - 5 * r - 8 := by omega
+  have hbound : 3 * (a + b) ≤ 2 * cyclicSquareCoreOrder r := by
+    nlinarith
+  have hstrict : 2 * cyclicSquareCoreOrder r < 3 * (a + b) := by
+    rw [hsum']
+    simp [cyclicSquareCoreOrder]
+    omega
+  exact (Nat.not_lt_of_ge hbound) hstrict
+
+
 /-- The cyclic-square construction has exactly the Leinster product identity. -/
 theorem cyclicSquare_product_leinster_identity (r : ℕ) :
     cyclicSquareCoreNormalSum r * cyclicSquareCorrectionSum r =
