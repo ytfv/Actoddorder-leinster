@@ -70,6 +70,20 @@ is formalised in \`cyclicSquare_three_normal_subgroup_obstruction\`.
 
 Thus any successful core needs a richer normal-subgroup lattice.
 
+There is a stronger numerical restriction for r≥7. The sum of the
+nontrivial proper normal subgroup orders would have to be
+`r^2-r-2`, and the Lean lemma
+`cyclicSquare_properNormalSum_gt_twoThirds` proves
+[
+3(r^2-r-2)>2(r^2+r+1).
+]
+In an odd-order group every proper subgroup has index at least three,
+so each proper normal subgroup has order at most one-third of the group
+order. Consequently, two nontrivial proper normal subgroups cannot
+supply the required sum: any such core must have at least three
+nontrivial proper normal subgroups (at least five normal subgroups in
+total, counting 1 and the whole group).
+
 ## Relation to the known cyclic-extension method
 
 De Medts–Maróti's cyclic-extension method reduces many constructions to
