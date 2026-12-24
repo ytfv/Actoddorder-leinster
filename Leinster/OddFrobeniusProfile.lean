@@ -34,11 +34,11 @@ theorem p4ProfileMap_injective {p U0 U4 : ℤ} (hp : 1 < p) :
   ring_nf at hS hL
   have hS' :
       p ^ 2 * (x.1 - y.1) + p ^ 3 * (x.2 - y.2) = 0 := by
-    linarith [hS]
+    linear_combination hS
   have hL' :
       p ^ 4 * (3 * p + 1) * (x.1 - y.1) +
         4 * p ^ 6 * (x.2 - y.2) = 0 := by
-    linarith [hL]
+    linear_combination hL
   have hdet : p ^ 7 * (p - 1) ≠ 0 :=
     ne_of_gt (p4ProfileDeterminant_pos hp)
   have hdy : p ^ 7 * (p - 1) * (x.2 - y.2) = 0 := by
@@ -117,7 +117,7 @@ theorem p4AugmentedProfileMap_injective
                 (r + 6) * p ^ 4 * U4) -
               (6 * (r + 1) * p4CoreS p U0 y.1 y.2 +
                 (r + 6) * p ^ 4 * U4) := by ring
-        _ = 0 := by linarith [hS]
+        _ = 0 := by linear_combination hS
     have hdiff := (mul_eq_zero.mp hmul).resolve_left hfac
     exact sub_eq_zero.mp hdiff
   have hL0 : p4CoreL p U0 x.1 x.2 U4 =
@@ -132,7 +132,7 @@ theorem p4AugmentedProfileMap_injective
                 (r + 6) * p ^ 4 * U4 * (1 + p + p ^ 2 + p ^ 3)) -
               (6 * (r + 1) * p4CoreL p U0 y.1 y.2 U4 +
                 (r + 6) * p ^ 4 * U4 * (1 + p + p ^ 2 + p ^ 3)) := by ring
-        _ = 0 := by linarith [hL]
+        _ = 0 := by linear_combination hL
     have hdiff := (mul_eq_zero.mp hmul).resolve_left hfac
     exact sub_eq_zero.mp hdiff
   have hxy : p4ProfileMap p U0 U4 x = p4ProfileMap p U0 U4 y := by
