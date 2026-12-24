@@ -116,4 +116,69 @@ theorem semidirect_inr_inl_commutator
           rw [← SemidirectProduct.inl_aut (φ := φ) k v]
     _ = SemidirectProduct.inl (φ := φ) (φ k v * v⁻¹) := by simp
 
+
+/-- Conjugation by a semidirect-product element acts on the left factor
+through its right coordinate. -/
+theorem semidirect_inl_commutator
+    {V K : Type*} [CommGroup V] [Group K]
+    (φ : K →* MulAut V) (x : V ⋊[φ] K) (v : V) :
+    x * SemidirectProduct.inl v * x⁻¹ *
+        (SemidirectProduct.inl v)⁻¹ =
+      SemidirectProduct.inl (φ x.right v * v⁻¹) := by
+  apply SemidirectProduct.ext
+  · simp [SemidirectProduct.mul_left, SemidirectProduct.mul_right,
+      SemidirectProduct.inv_left, SemidirectProduct.inv_right,
+      mul_assoc, mul_comm, mul_left_comm]
+  · simp [SemidirectProduct.mul_right, SemidirectProduct.inv_right,
+      mul_assoc]
+
+/--
+A normal subgroup of a semidirect product that intersects the abelian
+kernel trivially must itself be trivial, provided the action is faithful.
+-/
+theorem semidirect_normal_eq_bot_of_trivial_intersection
+    {V K : Type*} [CommGroup V] [Group K]
+    (φ : K →* MulAut V)
+    (N : Subgroup (V ⋊[φ] K)) (hN : N.Normal)
+    (hinter : Subgroup.comap SemidirectProduct.inl N = ⊥)
+    (hfaith : ∀ k : K, (∀ v : V, φ k v = v) → k = 1) :
+    N = ⊥ := by
+  apply le_antisymm
+  · intro x hx
+    have hfix : ∀ v : V, φ x.right v = v := by
+      intro v
+      have hconj :
+          SemidirectProduct.inl v * x *
+            (SemidirectProduct.inl v)⁻¹ ∈ N :=
+        hN.conj_mem x hx (SemidirectProduct.inl v)
+      have hcomm :
+          SemidirectProduct.inl v * x *
+            (SemidirectProduct.inl v)⁻¹ * x⁻¹ ∈ N :=
+        N.mul_mem hconj (N.inv_mem hx)
+      have hW :
+          (φ x.right v * v⁻¹)⁻¹ ∈
+            Subgroup.comap SemidirectProduct.inl N := by
+        rw [semidirect_inl_commutator] at hcomm
+        exact hcomm
+      rw [hinter] at hW
+      have hval : (φ x.right v * v⁻¹)⁻¹ = 1 :=
+        Subgroup.mem_bot.mp hW
+      exact mul_inv_eq_one.mp (inv_eq_one.mp hval)
+    have hright : x.right = 1 := hfaith x.right hfix
+    have hleftMem :
+        x.left ∈ Subgroup.comap SemidirectProduct.inl N := by
+      have hxEq : x = SemidirectProduct.inl x.left := by
+        rw [SemidirectProduct.inl_left_mul_inr_right x, hright]
+        simp
+      rw [hinter]
+      change SemidirectProduct.inl x.left ∈ N
+      rw [← hxEq]
+      exact hx
+    have hleft : x.left = 1 := Subgroup.mem_bot.mp (by simpa [hinter] using hleftMem)
+    have hxone : x = 1 := by
+      apply SemidirectProduct.ext <;> simpa [hleft, hright]
+    exact Subgroup.mem_bot.mpr hxone
+  · exact bot_le
+
+
 end Leinster
