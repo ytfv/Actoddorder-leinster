@@ -35,6 +35,16 @@ theorem correctionCandidates_three_mem :
     833 ∈ correctionCandidates 3 1000 := by
   simp [correctionCandidates, correctionMatches_three]
 
+/-- At the known level t=3, every exact correction is a multiple of 833.
+This is a global divisibility theorem, not merely a bounded-search result. -/
+theorem correctionMatches_three_dvd (n : ℕ)
+    (h : correctionMatches 3 n) : 833 ∣ n := by
+  have hd := correctionMatches_reduced_denominator_dvd 3 n h
+  norm_num [fixedCoreCorrectionNumerator,
+    fixedCoreCorrectionDenominator] at hd
+  exact hd
+
+
 end Leinster
 
 
