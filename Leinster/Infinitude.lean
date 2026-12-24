@@ -14,7 +14,7 @@ namespace Leinster
 
 /-- There is a nonabelian odd-order Leinster group of order n. -/
 def HasOddOrderNonabelianLeinster (n : ℕ) : Prop :=
-  ∃ (G : Type*) (instG : Group G) (instF : Fintype G),
+  ∃ (G : Type) (instG : Group G) (instF : Fintype G),
     letI : Group G := instG
     letI : Fintype G := instF
     Fintype.card G = n ∧ IsOddOrderLeinster G ∧
