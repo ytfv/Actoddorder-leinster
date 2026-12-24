@@ -97,3 +97,13 @@ theorem oddFrobeniusEquation_mod
   nlinarith
 
 end Leinster
+
+/-- If the auxiliary prime r is chosen with u | r+1, then u divides
+the full normal-subgroup sum 6(r+1)D₀ of B₀ × C_r × C₅. -/
+theorem oddFrobenius_auxiliary_prime_dvd_core_sum
+    (u r D₀ : ℤ) (h : u ∣ r + 1) :
+    u ∣ 6 * (r + 1) * D₀ := by
+  rcases h with ⟨k, hk⟩
+  refine ⟨6 * k * D₀, ?_⟩
+  rw [hk]
+  ring
