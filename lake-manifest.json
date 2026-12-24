@@ -111,7 +111,7 @@
       "configFile": "lakefile.toml"
     }
   ],
-  "name": "odd-order-leinster",
+  "name": "odd_order_leinster",
   "lakeDir": ".lake",
   "fixedToolchain": true
 }
