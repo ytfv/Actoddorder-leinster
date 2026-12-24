@@ -74,3 +74,49 @@ theorem dual_eigenvalues_disjoint :
   decide
 
 end Leinster.OddModule
+
+/-!
+## Concrete cube-core module over F_311
+
+The prime 311 satisfies 311 ≡ 1 (mod 31).  The element 7 has order
+31 in F_311, so the diagonal character orbit
+7, 7^5, 7^25 supports the three-dimensional module used in the
+C_31 ⋊ C_3 cube-core construction.
+-/
+
+namespace CubeCoreModule
+
+abbrev F := ZMod 311
+abbrev I := Fin 3
+
+/-- The diagonal action of the order-31 generator. -/
+def A : Matrix I I F :=
+  fun i j =>
+    if i = j then
+      if i = 0 then 7 else if i = 1 then 13 else 270
+    else 0
+
+/-- The coordinate cycle implementing exponentiation by five. -/
+def B : Matrix I I F :=
+  fun i j =>
+    if (i = 2 ∧ j = 0) ∨ (i = 0 ∧ j = 1) ∨ (i = 1 ∧ j = 2)
+    then 1 else 0
+
+/-- The diagonal generator has order dividing 31. -/
+theorem A_pow_31 : A ^ 31 = 1 := by
+  decide
+
+/-- The coordinate cycle has order dividing three. -/
+theorem B_pow_three : B ^ 3 = 1 := by
+  decide
+
+/-- The semidirect-product relation for C_31 ⋊ C_3. -/
+theorem B_A_relation : B * A = A ^ 5 * B := by
+  decide
+
+/-- The three eigenvalues are pairwise distinct. -/
+theorem eigenvalues_distinct :
+    (7 : F) ≠ 13 ∧ (7 : F) ≠ 270 ∧ (13 : F) ≠ 270 := by
+  decide
+
+end CubeCoreModule
