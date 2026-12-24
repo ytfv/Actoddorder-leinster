@@ -22,6 +22,37 @@ private theorem natCard_prodSubgroup (A : Subgroup G) (B : Subgroup H) :
     Nat.card (A.prod B) = Nat.card A * Nat.card B := by
   rw [Nat.card_congr (prodSubgroupEquiv A B), Nat.card_prod]
 
+
+private theorem map_fst_prod (A : Subgroup G) (B : Subgroup H) :
+    Subgroup.map (MonoidHom.fst G H) (A.prod B) = A := by
+  ext x
+  constructor
+  · intro hx
+    rcases (Subgroup.mem_map).1 hx with ⟨z, hz, hzx⟩
+    rcases z with ⟨a, b⟩
+    have hm := (Subgroup.mem_prod).1 hz
+    have hax : a = x := by simpa using hzx
+    subst x
+    exact hm.1
+  · intro hx
+    apply (Subgroup.mem_map).2
+    refine ⟨(x, 1), (Subgroup.mem_prod).2 ⟨hx, one_mem B⟩, rfl⟩
+
+private theorem map_snd_prod (A : Subgroup G) (B : Subgroup H) :
+    Subgroup.map (MonoidHom.snd G H) (A.prod B) = B := by
+  ext y
+  constructor
+  · intro hy
+    rcases (Subgroup.mem_map).1 hy with ⟨z, hz, hzy⟩
+    rcases z with ⟨a, b⟩
+    have hm := (Subgroup.mem_prod).1 hz
+    have hby : b = y := by simpa using hzy
+    subst y
+    exact hm.2
+  · intro hy
+    apply (Subgroup.mem_map).2
+    refine ⟨(1, y), (Subgroup.mem_prod).2 ⟨one_mem A, hy⟩, rfl⟩
+
 private theorem normal_map_fst (N : Subgroup (G × H)) (hN : N.Normal) :
     (Subgroup.map (MonoidHom.fst G H) N).Normal := by
   constructor
@@ -122,7 +153,7 @@ theorem normalSubgroupOrderTerm_coprime_product
   · have hproj := (normal_iff_projections_normal N hcop).1 hN
     have hprod : N = A.prod B := subgroup_eq_prod_of_coprime_card N hcop
     simp only [normalSubgroupOrderTerm, hN, hproj.1, hproj.2, if_pos]
-    rw [hprod, natCard_prodSubgroup]
+    rw [hprod, natCard_prodSubgroup, map_fst_prod, map_snd_prod]
   · have hnot : ¬ A.Normal ∨ ¬ B.Normal := by
       by_contra hh
       push_neg at hh
@@ -152,7 +183,6 @@ theorem normalSubgroupOrderSum_coprime_product
         (fun N => normalSubgroupOrderTerm_coprime_product N hcop)
     _ = normalSubgroupOrderSum G * normalSubgroupOrderSum H := by
       rw [Fintype.sum_prod_type]
-      simp only [normalSubgroupOrderSum]
-      rw [← Finset.mul_sum, ← Finset.sum_mul]
+      simp [normalSubgroupOrderSum, Finset.sum_mul_sum]
 
 end Leinster
