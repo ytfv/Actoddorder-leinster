@@ -120,8 +120,9 @@ theorem normalSubgroupOrderTerm_coprime_product
   let B := Subgroup.map (MonoidHom.snd G H) N
   by_cases hN : N.Normal
   · have hproj := (normal_iff_projections_normal N hcop).1 hN
-    simp [normalSubgroupOrderTerm, hN, hproj.1, hproj.2, A, B,
-      subgroup_eq_prod_of_coprime_card N hcop, natCard_prodSubgroup]
+    have hprod : N = A.prod B := subgroup_eq_prod_of_coprime_card N hcop
+    simp only [normalSubgroupOrderTerm, hN, hproj.1, hproj.2, if_pos]
+    rw [hprod, natCard_prodSubgroup]
   · have hnot : ¬ A.Normal ∨ ¬ B.Normal := by
       by_contra hh
       push_neg at hh
