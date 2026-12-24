@@ -194,8 +194,10 @@ theorem two_mul_mixedConductorProfileCount (p : ℕ) :
     | zero => simp
     | succ n ih =>
         rw [Finset.sum_range_succ]
-        simp only [Finset.sum_singleton]
         nlinarith
-  simpa [mixedConductorProfileCount] using hsum (p - 1)
+  cases p with
+  | zero => simp [mixedConductorProfileCount]
+  | succ p =>
+      simpa [mixedConductorProfileCount] using hsum p
 
 end Leinster
