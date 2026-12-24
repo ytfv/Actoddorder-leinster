@@ -52,9 +52,6 @@ theorem infinitelyMany_of_strictMono_family
     Set.infinite_range_of_injective hf.injective
   exact Set.Infinite.mono hsub hrange
 
-
-
-
 /--
 An infinite set of natural-number orders is unbounded.  This turns the
 set-theoretic infinitude target into the explicit "larger than any bound"
@@ -87,5 +84,25 @@ theorem exists_order_above_of_strictMono_family
     ∃ n, M < n ∧ HasOddOrderNonabelianLeinster n := by
   exact exists_order_above_of_infinite
     (infinitelyMany_of_strictMono_family f hf hfamily) M
+
+/--
+The infinitude statement is equivalent to unboundedness of the set of
+orders.  This is the exact form used when extracting a new example above
+an arbitrary finite-search or construction bound.
+-/
+theorem infinitelyMany_iff_unbounded :
+    InfinitelyManyOddOrderNonabelianLeinsterGroups ↔
+      ∀ M, ∃ n, M < n ∧ HasOddOrderNonabelianLeinster n := by
+  constructor
+  · exact exists_order_above_of_infinite
+  · intro h
+    change Set.Infinite {n : ℕ | HasOddOrderNonabelianLeinster n}
+    by_contra hnot
+    have hfinite :
+        ({n : ℕ | HasOddOrderNonabelianLeinster n} : Set ℕ).Finite := by
+      simpa [Set.Infinite] using hnot
+    obtain ⟨M, hM⟩ := hfinite.bddAbove
+    obtain ⟨n, hn, hmem⟩ := h M
+    exact (not_lt_of_ge (hM n hmem)) hn
 
 end Leinster
