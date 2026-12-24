@@ -21,3 +21,5 @@ import Leinster.CoprimeNormalSum
 import Leinster.CandidateZM
 import Leinster.CandidateZMStructure
 import Leinster.CyclicSquarePell
+
+import Leinster.CandidateFixedAction
