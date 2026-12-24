@@ -8,3 +8,4 @@ import Leinster.ZMArithmetic
 import Leinster.PrimeKernelTower
 import Leinster.GoursatKernel
 import Leinster.OddModule
+import Leinster.Infinitude
