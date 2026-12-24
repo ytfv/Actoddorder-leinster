@@ -53,7 +53,7 @@ theorem B_A_relation : B * A = A ^ 2 * B := by
 /-- The three eigenvalues of A are pairwise distinct. -/
 theorem eigenvalues_distinct :
     (7 : F) ≠ 20 ∧ (7 : F) ≠ 23 ∧ (20 : F) ≠ 23 := by
-  norm_num
+  decide
 
 /-- The eigenvalues of the dual action are disjoint from those of A. -/
 theorem dual_eigenvalues_disjoint :
