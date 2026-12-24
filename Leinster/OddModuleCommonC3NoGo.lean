@@ -25,19 +25,21 @@ def cubeCoreRatio (q : ℚ) : ℚ :=
 theorem oddModuleCoreRatio_gt_four_thirds
     (q : ℚ) (hq : 0 < q) :
     4 / 3 < oddModuleCoreRatio q := by
+  have hx : (0 : ℚ) < q ^ 3 := by positivity
   have hden : (0 : ℚ) < 21 * q ^ 3 := by positivity
   unfold oddModuleCoreRatio
   apply (lt_div_iff₀ hden).2
-  nlinarith [sq_nonneg (q ^ 3)]
+  nlinarith [hx]
 
 /-- The C31⋊C3 cube core also has ratio strictly larger than 4/3. -/
 theorem cubeCoreRatio_gt_four_thirds
     (q : ℚ) (hq : 0 < q) :
     4 / 3 < cubeCoreRatio q := by
+  have hx : (0 : ℚ) < q ^ 3 := by positivity
   have hden : (0 : ℚ) < 93 * q ^ 3 := by positivity
   unfold cubeCoreRatio
   apply (lt_div_iff₀ hden).2
-  nlinarith [sq_nonneg (q ^ 3)]
+  nlinarith [hx]
 
 /--
 The lower bound contributed by the product-normal subgroups and the
@@ -48,6 +50,8 @@ theorem oddModule_goursat_lower_bound_gt_two
     (hq : 0 < q) (hcorr : 1 ≤ correctionRatio) :
     oddModuleCoreRatio q * correctionRatio + 2 / 3 > 2 := by
   have hcore := oddModuleCoreRatio_gt_four_thirds q hq
+  have hcorepos : 0 < oddModuleCoreRatio q := by positivity
+  have hmul := mul_le_mul_of_nonneg_left hcorr (le_of_lt hcorepos)
   nlinarith
 
 /-- The same common-C3 obstruction applies to the C31 cube core. -/
@@ -56,6 +60,8 @@ theorem cubeCore_goursat_lower_bound_gt_two
     (hq : 0 < q) (hcorr : 1 ≤ correctionRatio) :
     cubeCoreRatio q * correctionRatio + 2 / 3 > 2 := by
   have hcore := cubeCoreRatio_gt_four_thirds q hq
+  have hcorepos : 0 < cubeCoreRatio q := by positivity
+  have hmul := mul_le_mul_of_nonneg_left hcorr (le_of_lt hcorepos)
   nlinarith
 
 end Leinster
