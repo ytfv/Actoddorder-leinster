@@ -114,4 +114,17 @@ theorem subsingleton_of_card_dvd_three_power_and_833
   exact ⟨fun x y => subsingleton_of_three_power_and_833_exponents
     T k h3 hpow833 x y⟩
 
+/--
+An element lying in a subgroup whose cardinality divides a power of
+three is killed by that power. This version is useful when the
+3-primary bound is known only for the center subgroup, not for the
+whole quotient group.
+-/
+theorem pow_three_eq_one_of_mem_subgroup_card_dvd
+    {G : Type*} [Group G] (S : Subgroup G) (x : G) (hx : x ∈ S)
+    (k : ℕ) (hcard : Nat.card S ∣ 3 ^ k) :
+    x ^ (3 ^ k) = 1 := by
+  apply orderOf_dvd_iff_pow_eq_one.mp
+  exact dvd_trans (S.orderOf_dvd_natCard hx) hcard
+
 end Leinster
