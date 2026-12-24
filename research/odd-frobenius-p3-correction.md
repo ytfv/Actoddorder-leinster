@@ -155,44 +155,37 @@ Thus u must divide D(B); it cannot be chosen independently. Choose u first,
 prime with u ≡ 1 (mod p^3), and exclude the finitely many primes dividing
 5p|B0|. We then choose r by the Chinese remainder theorem.
 
-There is a second, stronger condition. Since
+There is a second p-adic issue, but the first attempted valuation
+argument was incorrect. The corrected weighted sums are
 
-    D(B)=6(r+1)D(B0),   |B|=5r p^4 U4,
+    T_s^B = 6(r+1)T_s + (r+6)|B0|,
 
-and D(B0) is a p-adic unit, the first term (u+1)D(B) in the Frobenius
-normal-subgroup sum has p-adic valuation v_p(r+1). For every s=1,2,3,
-the other terms u p^s(|B|+T_s^B) have valuation at least
-v_p(r+1)+1+s, because T_s(B0) is divisible by p. The required value
-2u p^3|B| has valuation 7. Therefore a necessary condition is
+and the second summand is not divisible by r+1. If p>5, p∤U4, and
+v_p(r+1)=7, then
 
-    v_p(r+1)=7.
+    v_p((r+6)|B0|)=4,
+    v_p(|B|)=4.
 
-Write r+1=p^7 t with p not dividing t. Since q ≡ 1 (mod p^3),
+Consequently
 
-    D(B0) ≡ 2^(p+1) (mod p),    U4=q^(p+1) ≡ 1 (mod p).
+    v_p(u p^s(|B|+T_s^B)) ≥ 4+s,
 
-Also u ≡ 1 (mod p^3). Comparing the leading p^7 units on the two sides
-of the Leinster equation gives the further necessary congruence
+not v_p(r+1)+1+s as previously claimed. In particular the s=1 and s=2
+terms can contribute modulo p^8, and the s=3 term can contribute at
+valuation 7. They cannot be discarded when comparing the leading
+p^7 coefficients. The proposed congruence
 
-    12 t D(B0) ≡ -10 U4 (mod p).
+    12 t D(B0) ≡ -10 U4 (mod p)
 
-For p>5, this determines a nonzero residue t0 modulo p. Hence choose r
-in the simultaneous reduced residue class
+is therefore not established by the previous argument.
 
-    r ≡ 1 (mod 4),
-    r ≡ -1 + p^7 t0 (mod p^8),
-    r ≡ -1 (mod u).
-
-The moduli 4, p^8, and u are pairwise coprime. Dirichlet's theorem gives
-infinitely many primes r in this class. This simultaneously ensures
-u | D(B), v_p(D(B))=7, and the required leading p-adic unit congruence.
-It also makes r distinct from p,q,5,u.
-
-For this choice, the terms u p^s(|B|+T_s^B) have valuation at least 9,
-so they vanish modulo p^8. The congruence above therefore makes the full
-Frobenius equation hold modulo p^8. It does not establish the exact
-integer equality; the residual equation is what the two-dimensional
-profile lattice must solve.
+The congruence conditions r ≡ -1 + p^7 t (mod p^8) and r ≡ -1
+(mod u) do still impose the indicated divisibilities on r+1, and the
+separate condition u | D(B) remains necessary. But the full p-adic
+equation must include the contributions from |B|+(r+6)|B0| and the
+three center-weighted sums. A corrected expansion modulo p^8 is needed
+before Dirichlet's theorem can be used to choose r. No p-adic alignment
+result is currently claimed.
 
 ## 7. Remaining exact arithmetic
 
