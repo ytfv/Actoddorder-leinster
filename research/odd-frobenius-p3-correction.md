@@ -227,3 +227,48 @@ The Lean file Leinster/OddFrobeniusCorrection.lean checks the linear
 rearrangement and the necessary divisibility by u. The center classification,
 the T_s formulas, the p-adic alignment, and the lattice-box theorem are
 not yet fully formalised. No infinitude theorem is claimed.
+
+## 8. Fatal positivity obstruction: this correction route is impossible
+
+The compact equation in Section 4 is not merely an unsolved lattice
+problem. Substituting the exact formulas for the augmented invariant and
+the group order gives the identity
+
+[
+egin{aligned}
+L_B-(p^3-p^2-p-1)|B|
+={}&6(r+1)(2p^4+2p^3+2p^2+p+1)U_0\
+&+6(r+1)p^4(3p+1)U_2\
+&+24(r+1)p^6U_3\
+&+2p^7(7r+12)U_4.
+end{aligned}
+]
+
+Every term on the right is strictly positive for the intended parameters
+(p>1), (r>0), and (U_0,U_2,U_3,U_4>0). Hence
+(L_B>(p^3-p^2-p-1)|B|). But the required equation
+
+[
+S_B+uL_B=(u(p^3-p^2-p-1)-1)|B|
+]
+
+would imply
+
+[
+S_B+uigl(L_B-(p^3-p^2-p-1)|B|igr)+|B|=0,
+]
+
+which is impossible because all three summands are positive. This rules
+out the proposed (p^4)-core with the (C_utimes C_{p^3}) correction,
+independently of the profile choices, the determinant, or any prime
+distribution input. The lattice-box task in Sections 4–7 is therefore
+superseded and should not be pursued for this construction.
+
+The exact identity and the impossibility theorem are formalised as
+`p4AugmentedL_minus_target_expansion` and
+`p4AugmentedFrobeniusEquation_impossible` in
+`Leinster/OddFrobeniusCorrection.lean`. The Lean file compiled these
+theorems successfully in the branch build; the overall library build at
+that revision still had separate errors in `GoursatArithmetic.lean`
+and `Infinitude.lean`, which are being repaired.
+
