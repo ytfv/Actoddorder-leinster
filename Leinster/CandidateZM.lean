@@ -79,4 +79,21 @@ theorem candidateCore_odd : Odd (Fintype.card CandidateCore) := by
   rw [candidateCore_card]
   norm_num
 
+
+/-- The cyclic correction factor C_833. -/
+abbrev CandidateCorrection := Multiplicative (ZMod 833)
+
+/-- The proposed 38,886,939-order odd-order candidate. -/
+abbrev CandidateGroup := CandidateCore × CandidateCorrection
+
+/-- The full candidate has the claimed order 38,886,939. -/
+theorem candidateGroup_card : Fintype.card CandidateGroup = 38886939 := by
+  simp [CandidateGroup, CandidateCorrection, candidateCore_card]
+  norm_num
+
+/-- The full candidate has odd order. -/
+theorem candidateGroup_odd : Odd (Fintype.card CandidateGroup) := by
+  rw [candidateGroup_card]
+  norm_num
+
 end Leinster
