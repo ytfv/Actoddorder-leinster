@@ -156,7 +156,7 @@ theorem semidirect_inl_commutator
         (x.left * φ x.right v * x.left⁻¹ * v⁻¹) := by simp
     _ = SemidirectProduct.inl (φ x.right v * v⁻¹) := by
           congr 1
-          ac_rfl
+          abel
 
 /-- The reverse semidirect commutator is the inverse of the forward one. -/
 theorem semidirect_inl_reverse_commutator
