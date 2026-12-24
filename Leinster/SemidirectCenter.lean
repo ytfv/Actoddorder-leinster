@@ -99,13 +99,13 @@ theorem semidirect_center_card_dvd_action_kernel
 /-- The commutator of a complement element with a kernel element is
 the image of the action difference in the kernel. -/
 theorem semidirect_inr_inl_commutator
-    (φ : K →* MulAut V) (k : K) (v : V) :
+    (k : K) (v : V) :
     SemidirectProduct.inr (φ := φ) k *
         SemidirectProduct.inl (φ := φ) v *
         (SemidirectProduct.inr (φ := φ) k)⁻¹ *
         (SemidirectProduct.inl (φ := φ) v)⁻¹ =
       SemidirectProduct.inl (φ := φ) (φ k v * v⁻¹) := by
-  rw [SemidirectProduct.inl_aut]
+  rw [← SemidirectProduct.inl_aut]
   simp
 
 end Leinster
