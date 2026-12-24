@@ -17,7 +17,7 @@ namespace Leinster.CorrectionSearch
 def sigma (n : ℕ) : ℕ := n.divisors.sum id
 
 /-- Cross-multiplied equation for the proposed correction. -/
-def matches (m t n : ℕ) : Bool :=
+def correctionMatches (m t n : ℕ) : Bool :=
   sigma n * (2 * m * 3^t + sigma m * (3^t - 1)) ==
     4 * m * 3^t * n
 
@@ -27,13 +27,13 @@ def search (m tBound nBound : ℕ) : List (ℕ × ℕ) :=
     (List.range nBound).filterMap fun j =>
       let t := i + 1
       let n := j + 1
-      if n % 2 == 1 && n % 3 != 0 && matches m t n then
+      if n % 2 == 1 && n % 3 != 0 && correctionMatches m t n then
         some (t, n)
       else none)
 
 example : sigma 1729 = 2240 := by decide
 example : sigma 833 = 1026 := by decide
-example : matches 1729 3 833 = true := by decide
+example : correctionMatches 1729 3 833 = true := by decide
 
 /-- The known hit is in the search range. -/
 example : (3, 833) ∈ search 1729 3 833 := by
