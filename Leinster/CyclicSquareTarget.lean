@@ -115,4 +115,31 @@ theorem cyclicSquare_three_normal_subgroup_obstruction
   rw [hk] at hNlt
   omega
 
+
+
+/--
+The cyclic-square correction is automatically coprime to the proposed
+core order: any common divisor of r^2 and r^2+r+1 divides 1.
+-/
+theorem cyclicSquare_core_correction_coprime (r : ℕ) :
+    Nat.Coprime (cyclicSquareCoreOrder r) (r ^ 2) := by
+  unfold cyclicSquareCoreOrder
+  have h : Nat.Coprime r (r + 1) := by
+    rw [Nat.coprime_self_add_right]
+    exact (Nat.coprime_one_left r).symm
+  have hpow : Nat.Coprime (r ^ 2) (r + 1) := h.pow_left
+  have hsum : Nat.Coprime (r ^ 2 + (r + 1)) (r ^ 2) :=
+    (Nat.coprime_self_add_left).2 hpow.symm
+  simpa [Nat.add_assoc] using hsum
+
+/-- A group of the proposed core order and the cyclic-square correction
+have coprime cardinalities, so the coordinate-splitting theorem applies. -/
+theorem cyclicSquare_group_orders_coprime
+    (r : ℕ) (G H : Type*) [Group G] [Group H] [Fintype G] [Fintype H]
+    (hG : Fintype.card G = cyclicSquareCoreOrder r)
+    (hH : Fintype.card H = r ^ 2) :
+    Nat.Coprime (Fintype.card G) (Fintype.card H) := by
+  rw [hG, hH]
+  exact cyclicSquare_core_correction_coprime r
+
 end Leinster
