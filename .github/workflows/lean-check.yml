@@ -13,7 +13,7 @@ jobs:
       - run: lake build Leinster.Basic Leinster.ArithmeticObstruction
       - run: lake env lean Leinster/DivisibilityObstruction.lean
       - run: lake env lean Leinster/KernelTower.lean
-      - run: lake build Leinster
       - run: lake build Leinster.CandidateProductSplit
       - run: lake build Leinster.KernelCorrectionSearch
+      - run: lake build Leinster
 
