@@ -132,7 +132,7 @@ theorem candidateZMAction_fixed_eq_one_of_not_mem_ker
     rw [zpow_mod_orderOf, candidateZMScalarAut_order]
     simp [hz]
   have hcases : n % 3 = 1 ∨ n % 3 = 2 := by omega
-  have hAn : candidateZMScalarAut ^ n x = x := by
+  have hAn : (candidateZMScalarAut ^ n) x = x := by
     simpa [← hn] using h
   rcases hcases with h1 | h2
   · have heq : candidateZMScalarAut ^ n = candidateZMScalarAut := by
@@ -189,7 +189,7 @@ theorem normal_of_le_normal_cyclic
   have hyH : g * x * g⁻¹ ∈ H := hH.conj_mem x hxH g
   let yH : H := ⟨g * x * g⁻¹, hyH⟩
   have hxN' : xH ∈ N' := hx
-  let f : H →* H where
+  let f : H →* H := {
     toFun z := ⟨g * z.1 * g⁻¹, hH.conj_mem z.1 z.2 g⟩
     map_one' := by
       apply Subtype.ext
@@ -197,7 +197,8 @@ theorem normal_of_le_normal_cyclic
     map_mul' z w := by
       apply Subtype.ext
       group
-  let fInv : H →* H where
+  }
+  let fInv : H →* H := {
     toFun z := ⟨g⁻¹ * z.1 * g, hH.conj_mem z.1 z.2 g⁻¹⟩
     map_one' := by
       apply Subtype.ext
@@ -205,6 +206,7 @@ theorem normal_of_le_normal_cyclic
     map_mul' z w := by
       apply Subtype.ext
       group
+  }
   have hfy : f xH = yH := by
     apply Subtype.ext
     rfl
