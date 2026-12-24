@@ -80,13 +80,17 @@ theorem semidirect_center_card_dvd_action_kernel
   let f := semidirectCenterRightHom φ hfixed
   have hf : Function.Injective f :=
     semidirectCenterRightHom_injective φ hfixed
+  have hfr : Function.Injective f.rangeRestrict := by
+    intro x y hxy
+    apply Subtype.ext
+    exact hf (congrArg Subtype.val hxy)
   let e : Subgroup.center (V ⋊[φ] K) ≃* f.range :=
     MulEquiv.ofBijective f.rangeRestrict
-      ⟨hf, f.rangeRestrict_surjective⟩
+      ⟨hfr, f.rangeRestrict_surjective⟩
   calc
     Nat.card (Subgroup.center (V ⋊[φ] K)) = Nat.card f.range :=
       Nat.card_congr e.toEquiv
-    _ ∣ Nat.card φ.ker :=
-      Subgroup.card_dvd_of_le (le_top : f.range ≤ ⊤)
+    _ ∣ Nat.card φ.ker := by
+      simpa using (Subgroup.card_dvd_of_le (le_top : f.range ≤ ⊤))
 
 end Leinster
