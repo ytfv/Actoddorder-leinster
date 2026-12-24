@@ -140,7 +140,7 @@ theorem semidirect_inl_commutator
   apply SemidirectProduct.ext
   · simp only [SemidirectProduct.mul_left, SemidirectProduct.mul_right,
       SemidirectProduct.inv_left, SemidirectProduct.inv_right]
-    group
+    abel
   · simp [SemidirectProduct.mul_right, SemidirectProduct.inv_right,
       mul_assoc]
 
