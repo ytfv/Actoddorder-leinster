@@ -17,7 +17,6 @@ import Leinster.CorrectionNoGo
 import Leinster.CyclicSquareTarget
 
 import Leinster.SemidirectCenter
-import Leinster.CoprimeNormalSum
 import Leinster.CandidateZM
 import Leinster.CandidateZMStructure
 import Leinster.CyclicSquarePell
