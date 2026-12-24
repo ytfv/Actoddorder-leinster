@@ -48,7 +48,7 @@ theorem candidateZMScalarAut_cube :
         ((candidateZMScalarUnit : ZMod 1729) * x.toAdd)) = x.toAdd
   have hscalar : (candidateZMScalarUnit : ZMod 1729) ^ 3 = 1 := by
     change (653 : ZMod 1729) ^ 3 = 1
-    norm_num
+    decide
   calc
     (candidateZMScalarUnit : ZMod 1729) *
         ((candidateZMScalarUnit : ZMod 1729) *
@@ -119,7 +119,7 @@ theorem candidateZMAction_apply_generator :
 /-- The concrete semidirect-product core ZM(1729,27,653). -/
 abbrev CandidateCore := CandidateV ⋊[candidateZMAction] CandidateK
 
-deriving instance Fintype for CandidateCore
+noncomputable instance : Fintype CandidateCore := Fintype.ofFinite CandidateCore
 
 /-- A vector fixed by the order-three scalar must be zero. -/
 theorem candidateZMScalar_fixed_eq_one
@@ -162,9 +162,11 @@ theorem candidateZMScalar_sq_fixed_eq_one
     calc
       candidateZMScalarAut x =
           candidateZMScalarAut ((candidateZMScalarAut ^ 2) x) := by rw [h]
-      _ = candidateZMScalarAut ^ 3 x := by
+      _ = (candidateZMScalarAut ^ 3) x := by
         simp [pow_succ, mul_assoc]
-      _ = x := by simp [candidateZMScalarAut_cube]
+      _ = x := by
+        rw [candidateZMScalarAut_cube]
+        rfl
   exact candidateZMScalar_fixed_eq_one x h'
 
 /-- The whole complement action has no nonidentity global fixed point. -/
@@ -226,7 +228,7 @@ theorem candidateZMScalarAut_moves_one :
   have hcast : (653 : ZMod 1729) = 1 := by
     simpa [candidateZMScalarAut, candidateZMScalarAddEquiv,
       candidateZMScalarUnit] using h'
-  exact (by norm_num : (653 : ZMod 1729) ≠ 1) hcast
+  exact (by decide : (653 : ZMod 1729) ≠ 1) hcast
 
 /-- The semidirect-product core is genuinely nonabelian. -/
 theorem candidateCore_nonabelian :
@@ -277,6 +279,8 @@ abbrev CandidateCorrection := Multiplicative (ZMod 833)
 
 /-- The proposed 38,886,939-order odd-order candidate. -/
 abbrev CandidateGroup := CandidateCore × CandidateCorrection
+
+noncomputable instance : Fintype CandidateGroup := Fintype.ofFinite CandidateGroup
 
 /-- The full candidate has the claimed order 38,886,939. -/
 theorem candidateGroup_card : Fintype.card CandidateGroup = 38886939 := by
