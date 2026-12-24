@@ -121,7 +121,7 @@ theorem second_correction_cyclic_sigma :
 
 theorem second_correction_cyclic_square_sigma :
     (Nat.divisors 25).sum id = 31 := by
-  norm_num [Nat.divisors]
+  decide
 
 theorem second_correction_delta :
     (31 : ℚ) / 25 * (2790 : ℚ) / 2789 =
