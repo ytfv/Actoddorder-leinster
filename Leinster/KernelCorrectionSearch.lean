@@ -5,7 +5,13 @@ namespace Leinster.KernelCorrectionSearch
 set_option maxRecDepth 100000
 set_option maxHeartbeats 2000000
 
-def sigma (n : ℕ) : ℕ := ∑ d ∈ n.divisors, d
+/-- Executable divisor sum via the prime-power factorisation formula. -/
+def sigma (n : ℕ) : ℕ :=
+  if n = 0 then 0 else
+    (n.primeFactorsList.eraseDups).foldl
+      (fun acc p =>
+        acc * ((List.range (n.primeFactorsList.count p + 1)).foldl
+          (fun s i => s + p ^ i) 0)) 1
 
 /-- Nontrivial kernel whose prime divisors are all 1 modulo 3.
     Prime powers are allowed: the second exact search hit has 31^2 | m. -/
