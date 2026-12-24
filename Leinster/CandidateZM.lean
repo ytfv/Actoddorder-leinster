@@ -51,20 +51,65 @@ theorem candidateZMScalarAut_cube :
   simp [candidateZMScalarAddEquiv, candidateZMScalarUnit,
     mul_assoc, hscalar]
 
-/-- A cyclic group of order 27 maps to the order-three scalar automorphism. -/
-noncomputable def candidateZMAction : CandidateK →* MulAut CandidateV := by
-  classical
-  obtain ⟨g, hg⟩ := IsCyclic.exists_generator CandidateK
-  have hcard : orderOf g = 27 := by
-    rw [orderOf_eq_card_of_forall_mem_zpowers hg]
-    norm_num [CandidateK]
-  have hdiv3 : orderOf candidateZMScalarAut ∣ 3 :=
+/-- The scalar automorphism is not the identity. -/
+theorem candidateZMScalarAut_ne_one :
+    candidateZMScalarAut ≠ 1 := by
+  intro h
+  have h' := congrArg
+    (fun f : MulAut CandidateV =>
+      (f (Multiplicative.ofAdd (1 : ZMod 1729))).toAdd) h
+  have hval :
+      (candidateZMScalarAut
+        (Multiplicative.ofAdd (1 : ZMod 1729))).toAdd = 653 := by
+    simp [candidateZMScalarAut, candidateZMScalarAddEquiv,
+      candidateZMScalarUnit]
+  rw [hval] at h'
+  have hcast : (653 : ZMod 1729) = 1 := by simpa using h'
+  norm_num at hcast
+
+/-- The scalar automorphism has exact order three. -/
+theorem candidateZMScalarAut_order :
+    orderOf candidateZMScalarAut = 3 := by
+  have hdvd : orderOf candidateZMScalarAut ∣ 3 :=
     orderOf_dvd_of_pow_eq_one candidateZMScalarAut_cube
-  have hdiv27 : orderOf candidateZMScalarAut ∣ orderOf g := by
-    rw [hcard]
-    exact hdiv3.trans (by norm_num)
-  exact MonoidHom.monoidHomOfForallMemZpowers hg
-    (g' := candidateZMScalarAut) hdiv27
+  have hne : orderOf candidateZMScalarAut ≠ 1 := by
+    intro h
+    exact candidateZMScalarAut_ne_one (orderOf_eq_one_iff.mp h)
+  rcases (Nat.dvd_prime (by norm_num : Nat.Prime 3)).1 hdvd with h | h
+  · exact (hne h).elim
+  · exact h.symm
+
+/-- A chosen generator of the cyclic complement C27. -/
+noncomputable def candidateKGenerator : CandidateK :=
+  Classical.choose (IsCyclic.exists_generator CandidateK)
+
+/-- The chosen element generates the whole complement. -/
+theorem candidateKGenerator_generates :
+    ∀ x : CandidateK, x ∈ Subgroup.zpowers candidateKGenerator :=
+  Classical.choose_spec (IsCyclic.exists_generator CandidateK)
+
+/-- The chosen complement generator has order 27. -/
+theorem candidateKGenerator_order :
+    orderOf candidateKGenerator = 27 := by
+  rw [orderOf_eq_card_of_forall_mem_zpowers candidateKGenerator_generates]
+  norm_num [CandidateK]
+
+/-- The order of the scalar automorphism divides the order of the complement generator. -/
+theorem candidateZMScalarAut_order_dvd_generator :
+    orderOf candidateZMScalarAut ∣ orderOf candidateKGenerator := by
+  rw [candidateKGenerator_order, candidateZMScalarAut_order]
+  norm_num
+
+/-- A cyclic group of order 27 maps to the order-three scalar automorphism. -/
+noncomputable def candidateZMAction : CandidateK →* MulAut CandidateV :=
+  MonoidHom.monoidHomOfForallMemZpowers candidateKGenerator_generates
+    (g' := candidateZMScalarAut) candidateZMScalarAut_order_dvd_generator
+
+/-- The action sends the chosen complement generator to the scalar automorphism. -/
+theorem candidateZMAction_apply_generator :
+    candidateZMAction candidateKGenerator = candidateZMScalarAut := by
+  exact MonoidHom.monoidHomOfForallMemZpowers_apply_gen
+    candidateKGenerator_generates candidateZMScalarAut_order_dvd_generator
 
 /-- The concrete semidirect-product core ZM(1729,27,653). -/
 abbrev CandidateCore := CandidateV ⋊[candidateZMAction] CandidateK
