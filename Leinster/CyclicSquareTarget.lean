@@ -1,4 +1,6 @@
 import Mathlib
+import Leinster.Basic
+import Leinster.CoprimeNormalSum
 
 /-!
 # The cyclic-square correction target
@@ -140,5 +142,28 @@ theorem cyclicSquare_group_orders_coprime
     Nat.Coprime (Fintype.card G) (Fintype.card H) := by
   rw [hG, hH]
   exact cyclicSquare_core_correction_coprime r
+
+
+/--
+Conditional group-level version of the cyclic-square construction.
+If a core has the target order and normal-subgroup sum, and a second
+factor has the cyclic-square order-sum, then their coprime direct product
+is Leinster.  The remaining construction problem is entirely in the
+existence of such cores.
+-/
+theorem cyclicSquare_product_is_leinster
+    (r : ℕ) (G H : Type*) [Group G] [Group H] [Fintype G] [Fintype H]
+    (hG : Fintype.card G = cyclicSquareCoreOrder r)
+    (hH : Fintype.card H = r ^ 2)
+    (hDG : normalSubgroupOrderSum G = cyclicSquareCoreNormalSum r)
+    (hDH : normalSubgroupOrderSum H = cyclicSquareCorrectionSum r) :
+    IsLeinster (G × H) := by
+  unfold IsLeinster
+  rw [normalSubgroupOrderSum_coprime_product
+    (cyclicSquare_group_orders_coprime r G H hG hH)]
+  rw [hDG, hDH, hG, hH]
+  simp [cyclicSquareCoreNormalSum, cyclicSquareCorrectionSum,
+    cyclicSquareCoreOrder, Fintype.card_prod]
+  ring
 
 end Leinster
