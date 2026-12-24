@@ -128,25 +128,30 @@ theorem normalSubgroupOrderSumSubtype_mul_of_split
     normalSubgroupOrderSumSubtype (G × A) =
       normalSubgroupOrderSumSubtype G * normalSubgroupOrderSumSubtype A := by
   classical
-  letI : Fintype (NormalSubgroups (G × A)) := Fintype.ofFinite _
-  letI : Fintype (NormalSubgroups G) := Fintype.ofFinite _
-  letI : Fintype (NormalSubgroups A) := Fintype.ofFinite _
+  letI : Fintype (NormalSubgroups (G × A)) :=
+    Fintype.ofInjective (fun N : NormalSubgroups (G × A) => (N.1 : Subgroup (G × A)))
+      (fun _ _ h => Subtype.ext h)
+  letI : Fintype (NormalSubgroups G) :=
+    Fintype.ofInjective (fun N : NormalSubgroups G => (N.1 : Subgroup G))
+      (fun _ _ h => Subtype.ext h)
+  letI : Fintype (NormalSubgroups A) :=
+    Fintype.ofInjective (fun N : NormalSubgroups A => (N.1 : Subgroup A))
+      (fun _ _ h => Subtype.ext h)
   let e := normalSubgroupProdEquiv hSplit
   unfold normalSubgroupOrderSumSubtype
   calc
     (∑ N : NormalSubgroups (G × A), Nat.card N.1) =
         ∑ P : NormalSubgroups G × NormalSubgroups A,
           Nat.card (P.1.1.prod P.2.1) := by
-            rw [Fintype.sum_equiv e]
-            rfl
+      exact Fintype.sum_equiv e
+        (fun N => Nat.card N.1)
+        (fun P => Nat.card (P.1.1.prod P.2.1))
+        (fun _ => rfl)
     _ = ∑ P : NormalSubgroups G × NormalSubgroups A,
           Nat.card P.1.1 * Nat.card P.2.1 := by
-            exact Fintype.sum_equiv e
-              (fun N => Nat.card N.1)
-              (fun P => Nat.card P.1.1 * Nat.card P.2.1)
-              (fun N => by
-                rw [hSplit N.1 N.2]
-                exact natCard_prod_subgroup _ _)
+      apply Fintype.sum_congr
+      intro P
+      exact natCard_prod_subgroup P.1.1 P.2.1
     _ =
         (∑ H : NormalSubgroups G, Nat.card H.1) *
           (∑ K : NormalSubgroups A, Nat.card K.1) := by
