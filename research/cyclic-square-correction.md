@@ -41,8 +41,10 @@ The coprimality statement is now formalised as
 \`Leinster/CyclicSquareTarget.lean\`, and the group-cardinality version
 is \`cyclicSquare_group_orders_coprime\`. The coordinate-splitting
 theorem is already available in \`Leinster/CoprimeProduct.lean\`.
-The multiplicativity of the normal-subgroup sum should be connected
-formally to that splitting theorem.
+The multiplicativity is now connected formally by
+`cyclicSquare_product_is_leinster`, and the specialized prime-square
+correction is assembled in
+`cyclicSquare_product_with_cyclic_correction_isLeinster`.
 
 ## Actual bottleneck
 
@@ -86,7 +88,7 @@ infinitude problem.
   the factor orders are coprime.
 - \`Leinster/Infinitude.lean\`: formalises that a strictly increasing
   family of qualifying group orders implies the infinitude statement.
-- Missing: a construction of B_r, its normal-subgroup sum, and a
-  strictly increasing family parameter r for which these hold.
+- Missing: a construction of infinitely many cores B_r with the exact
+  order and normal-subgroup sum, and a proof that the family is unbounded.
 
 No infinitude theorem is claimed by this route at present.
