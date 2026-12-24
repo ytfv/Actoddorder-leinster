@@ -31,6 +31,7 @@ theorem p4ProfileMap_injective {p U0 U4 : ℤ} (hp : 1 < p) :
     simpa [p4ProfileMap] using congrArg Prod.snd h
   rw [p4CoreL_expansion] at hL
   unfold p4CoreS at hS
+  ring_nf at hS hL
   have hS' :
       p ^ 2 * (x.1 - y.1) + p ^ 3 * (x.2 - y.2) = 0 := by
     linarith [hS]
@@ -101,8 +102,9 @@ theorem p4AugmentedProfileMap_injective
           (p4CoreT1 p U0 y.1 y.2 U4)
           (p4CoreT2 p U0 y.1 y.2 U4) (p4CoreT3 p U0 y.1 y.2 U4) := by
     simpa [p4AugmentedProfileMap] using congrArg Prod.snd h
-  rw [p4AugmentedS] at hS
-  rw [p4AugmentedL_expansion] at hL
+  simp [p4AugmentedS] at hS
+  simp [p4AugmentedL_expansion] at hL
+  ring_nf at hS hL
   have hfac : 6 * (r + 1) ≠ 0 := by positivity
   have hS0 : p4CoreS p U0 x.1 x.2 = p4CoreS p U0 y.1 y.2 := by
     have hmul :
