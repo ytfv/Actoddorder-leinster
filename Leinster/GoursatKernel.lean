@@ -88,6 +88,7 @@ theorem firstProjection_conj_eq_quotient
     (K := firstAxisKernel N)
     {p : G} (hp : p ∈ firstProjection N) (g : G) :
     QuotientGroup.mk' K (g * p * g⁻¹) = QuotientGroup.mk' K p := by
+  letI : K.Normal := firstAxisKernel_normal N hN
   have hcomm := firstProjection_commutator_mem_kernel N hN hp g
   apply (QuotientGroup.eq_iff_div_mem).2
   change (g * p * g⁻¹) / p ∈ K
