@@ -498,15 +498,38 @@ attainable profile set. This is an additional proof obligation, not a
 consequence of abundance approximation.
 
 
-For the specific proposed square-times-prime form u=rv with r≡1 (mod v), there is
-an immediate sharpened test: gcd(r+1,u)=1. Hence the exact equation would
-force
+For this specific CRT construction there is a stronger no-go. Write
+\[
+t=(r+1)/p^4.
+\]
+The exact equation, after cancelling p⁴, gives
+\[
+D(B)\,t\,\sigma(v)=2Q^{p+1}rv,
+\]
+so \(t\sigma(v)\mid 2Q^{p+1}rv\). In particular, every odd prime
+divisor of \(t\) must divide \(Qv\): it cannot divide \(r\), since
+\(\gcd(t,r)=1\), and these are all the odd prime factors on the right.
 
-    r+1 ∣ 2|B|.
+But the CRT condition in the approximation construction is
+\[
+r\equiv1\pmod{Qv}.
+\]
+For every odd prime \(s\mid Qv\), this gives \(r+1\equiv2\pmod s\),
+so \(s\nmid t\). Thus \(t\) has no odd prime factors. The other CRT
+condition is \(r\equiv1\pmod4\), which gives \(v_2(r+1)=1\); since
+p⁴ is odd, \(v_2(t)=1\). Therefore
+\[
+t=2,\qquad r=2p^4-1.
+\]
 
-The construction currently chooses r by Dirichlet after fixing v and Q, but
-does not arrange this divisibility. In particular, choosing r merely to
-satisfy the p-adic residue and abundance approximation is not enough.
-Any repair must either build the prime factors of r+1 into |B|, or alter the
-correction construction so the numerator of σ(u)/u is supported on primes
-already dividing 2|B|.
+So the exact equation forces the purportedly freely chosen prime \(r\)
+to be one fixed integer. For \(p=3\), it is \(161=7\cdot23\), not
+prime. For other p it is still a single fixed candidate, not an
+arbitrarily large prime supplied by Dirichlet. The real-approximation
+argument and exact divisibility cannot both hold for this CRT construction.
+
+This rules out the particular \(u=rv\) construction, not the whole
+\(p^4\)-module strategy. A different correction shape must be found;
+the remaining options include changing the support of \(u\), relaxing
+the CRT condition \(r\equiv1\pmod{Qv}\), or designing the module primes
+to absorb the correction's divisor-sum factors.
