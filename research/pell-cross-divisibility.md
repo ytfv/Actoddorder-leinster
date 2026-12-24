@@ -75,8 +75,11 @@ p_imid sigma(p_j^{2a_j})
 quad	ext{for some }j
 e i.
 ]
-Equivalently, the multiplicative order of (p_j) modulo (p_i)
-is a nontrivial divisor of (2a_j+1).
+There are two cases. If (p_j\not\equiv1\pmod {p_i}), then the
+multiplicative order of (p_j) modulo (p_i) is a nontrivial divisor
+of (2a_j+1). If (p_j\equiv1\pmod {p_i}), the quotient formula and
+the lifting-the-exponent lemma instead give
+(p_i\mid 2a_j+1).
 
 This gives a concrete next search target: composite Pell parameters
 can only survive the integrality test if their prime factors form
