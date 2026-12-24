@@ -101,4 +101,15 @@ theorem semidirect_inr_inl_commutator
           rw [← SemidirectProduct.inl_aut]
     _ = (SemidirectProduct.inl (ψ k v * v⁻¹) : V ⋊[ψ] K) := by simp
 
+/-- The center of a finite semidirect product has order dividing the action kernel
+when the action has no nontrivial global fixed points. -/
+theorem semidirect_center_card_dvd_action_kernel
+    {V K : Type*} [Group V] [Group K] [Fintype V] [Fintype K]
+    (φ : K →* MulAut V)
+    (hfixed : ∀ v : V, (∀ k : K, φ k v = v) → v = 1) :
+    Nat.card (Subgroup.center (V ⋊[φ] K)) ∣ Nat.card φ.ker := by
+  exact Subgroup.card_dvd_of_injective
+    (semidirectCenterRightHom φ hfixed)
+    (semidirectCenterRightHom_injective φ hfixed)
+
 end Leinster
