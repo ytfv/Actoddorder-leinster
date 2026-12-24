@@ -19,6 +19,13 @@ kernel of the complement cannot produce an infinite family.
 
 namespace Leinster
 
+private theorem one_le_three_pow (t : ℕ) : (1 : ℚ) ≤ (3 : ℚ) ^ t := by
+  induction t with
+  | zero => norm_num
+  | succ t ih =>
+      rw [pow_succ]
+      nlinarith
+
 /-- The normal-subgroup-sum ratio predicted by the fixed-core tower. -/
 def fixedCoreTowerRatio (t : ℕ) : ℚ :=
   1 + (1120 : ℚ) / 1729 * (1 - 1 / (3 : ℚ) ^ t)
@@ -28,8 +35,7 @@ theorem fixedCoreTowerRatio_succ (t : ℕ) :
     fixedCoreTowerRatio t < fixedCoreTowerRatio (t + 1) := by
   unfold fixedCoreTowerRatio
   have hp : (0 : ℚ) < (3 : ℚ) ^ t := by positivity
-  have hpowge : (1 : ℚ) ≤ (3 : ℚ) ^ t :=
-    one_le_pow₀ (by norm_num : (1 : ℚ) ≤ 3)
+  have hpowge : (1 : ℚ) ≤ (3 : ℚ) ^ t := one_le_three_pow t
   have hpow : (3 : ℚ) ^ t < (3 : ℚ) ^ (t + 1) := by
     rw [pow_succ]
     nlinarith [hpowge]
@@ -90,8 +96,7 @@ theorem fixedCoreCorrectionTarget (t : ℕ) :
   unfold fixedCoreTowerRatio fixedCoreCorrectionNumerator
     fixedCoreCorrectionDenominator
   have hp : (0 : ℚ) < (3 : ℚ) ^ t := by positivity
-  have hpow : (1 : ℚ) ≤ (3 : ℚ) ^ t :=
-    one_le_pow₀ (by norm_num : (1 : ℚ) ≤ 3)
+  have hpow : (1 : ℚ) ≤ (3 : ℚ) ^ t := one_le_three_pow t
   have hnat : 1120 ≤ 2849 * 3 ^ t := by
     have hq : (1120 : ℚ) ≤ 2849 * (3 : ℚ) ^ t := by nlinarith [hpow]
     exact_mod_cast hq
