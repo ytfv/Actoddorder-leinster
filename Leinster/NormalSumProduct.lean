@@ -135,7 +135,7 @@ theorem normalSubgroupOrderSumSubtype_mul_of_split
     (∑ N : NormalSubgroups (G × A), Nat.card N.1) =
         ∑ P : NormalSubgroups G × NormalSubgroups A,
           Nat.card (P.1.1.prod P.2.1) := by
-            rw [Fintype.sum_equiv e]
+            apply Fintype.sum_equiv e
             intro N
             change Nat.card N.1 =
               Nat.card ((firstAxisKernel N.1).prod
