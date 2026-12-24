@@ -168,7 +168,10 @@ theorem semidirect_inl_commutator
           simp only [← map_mul, ← map_inv]
     _ = SemidirectProduct.inl (φ k v * v⁻¹) := by
           congr 1
-          group
+          calc
+            a * φ k v * a⁻¹ * v⁻¹ =
+                φ k v * (a * a⁻¹) * v⁻¹ := by ac_rfl
+            _ = φ k v * v⁻¹ := by simp
 
 /-- The reverse semidirect commutator is the inverse of the forward one. -/
 theorem semidirect_inl_reverse_commutator
