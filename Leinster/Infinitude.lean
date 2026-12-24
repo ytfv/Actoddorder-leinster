@@ -32,4 +32,21 @@ theorem has_odd_order_nonabelian_leinster_iff (n : ℕ) :
           ∃ x y : Fin n, x * y ≠ y * x := by
   rfl
 
+/--
+A strictly increasing family of odd-order nonabelian Leinster groups
+immediately proves the infinitude target.  This isolates the final
+packaging step: the remaining mathematical work is to construct such a
+family and prove each member has the required normal-subgroup sum.
+-/
+theorem infinitelyMany_of_strictMono_family
+    (f : ℕ → ℕ) (hf : StrictMono f)
+    (hfamily : ∀ k, HasOddOrderNonabelianLeinster (f k)) :
+    InfinitelyManyOddOrderNonabelianLeinsterGroups := by
+  unfold InfinitelyManyOddOrderNonabelianLeinster
+  apply Set.Infinite.mono
+  · rintro n ⟨k, rfl⟩
+    exact hfamily k
+  · exact Set.infinite_range_of_injective hf.injective
+
+
 end Leinster
