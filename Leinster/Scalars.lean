@@ -55,8 +55,12 @@ theorem scalar_thirteen_fixed_point_eq_zero (x : ZMod 13)
     calc
       (2 : ZMod 13) * x = (3 : ZMod 13) * x - x := by ring
       _ = 0 := sub_eq_zero.mpr h
-  have h2unit : IsUnit (2 : ZMod 13) := by norm_num
-  exact h2unit.mul_right_eq_zero.mp h'
+  let u : (ZMod 13)ˣ := ZMod.unitOfCoprime 2 (by norm_num [Nat.Coprime])
+  have hmul : (u : ZMod 13) * x = 0 := by
+    simpa [u] using h'
+  calc
+    x = (u⁻¹ : ZMod 13) * ((u : ZMod 13) * x) := by simp [mul_assoc]
+    _ = 0 := by simp [hmul]
 
 /-- The nontrivial order-three scalar on F₁₉ has no nonzero fixed point. -/
 theorem scalar_nineteen_fixed_point_eq_zero (x : ZMod 19)
@@ -65,8 +69,12 @@ theorem scalar_nineteen_fixed_point_eq_zero (x : ZMod 19)
     calc
       (6 : ZMod 19) * x = (7 : ZMod 19) * x - x := by ring
       _ = 0 := sub_eq_zero.mpr h
-  have h6unit : IsUnit (6 : ZMod 19) := by norm_num
-  exact h6unit.mul_right_eq_zero.mp h'
+  let u : (ZMod 19)ˣ := ZMod.unitOfCoprime 6 (by norm_num [Nat.Coprime])
+  have hmul : (u : ZMod 19) * x = 0 := by
+    simpa [u] using h'
+  calc
+    x = (u⁻¹ : ZMod 19) * ((u : ZMod 19) * x) := by simp [mul_assoc]
+    _ = 0 := by simp [hmul]
 
 /--
 The simultaneous fixed points of the three coordinate scalars on
