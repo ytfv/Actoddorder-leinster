@@ -85,10 +85,13 @@ theorem candidateCore_normalSubgroupOrderSum_eq :
             simp [candidateCoreNormalSubgroupWeight, Fintype.sum_option]
     _ = Nat.card CandidateCore + normalSubgroupOrderSum CandidateH := by
             congr 1
-            classical
             letI : CommGroup CandidateH :=
               commGroupOfCyclicCenterQuotient (MonoidHom.id CandidateH) (by simp)
-            simp [normalSubgroupOrderSum, normalSubgroupOrderTerm]
+            have hnormal : ∀ S : Subgroup CandidateH, S.Normal := by
+              intro S
+              rw [Subgroup.normalizer_eq_top_iff]
+              exact CommGroup.normalizer_eq_top (S : Set CandidateH)
+            simp [normalSubgroupOrderSum, normalSubgroupOrderTerm, hnormal]
 
 /-- The concrete semidirect-product core has normal-subgroup sum 75,803. -/
 theorem candidateCore_normalSubgroupOrderSum :
