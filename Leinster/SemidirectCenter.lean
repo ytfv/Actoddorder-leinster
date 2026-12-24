@@ -95,11 +95,16 @@ theorem semidirect_center_card_dvd_action_kernel
       have hdiv : Nat.card f.range ∣
           Nat.card (⊤ : Subgroup φ.ker) :=
         Subgroup.card_dvd_of_le (le_top : f.range ≤ (⊤ : Subgroup φ.ker))
-      have e : (⊤ : Subgroup φ.ker) ≃ φ.ker where
-        toFun x := x.1
-        invFun x := ⟨x, by simp⟩
-        left_inv x := by ext; rfl
-        right_inv x := rfl
+      let e : (⊤ : Subgroup φ.ker) ≃ φ.ker where
+        toFun := fun (x : (⊤ : Subgroup φ.ker)) => x.1
+        invFun := fun (x : φ.ker) => ⟨x, by simp⟩
+        left_inv := by
+          intro x
+          apply Subtype.ext
+          rfl
+        right_inv := by
+          intro x
+          rfl
       rw [Nat.card_congr e] at hdiv
       exact hdiv
 
@@ -113,10 +118,13 @@ theorem semidirect_inr_inl_commutator
         (SemidirectProduct.inl (φ := φ) v)⁻¹ =
       SemidirectProduct.inl (φ := φ) (φ k v * v⁻¹) := by
   calc
+    _ = (SemidirectProduct.inr (φ := φ) k *
+        SemidirectProduct.inl (φ := φ) v *
+        (SemidirectProduct.inr (φ := φ) k)⁻¹) *
+        (SemidirectProduct.inl (φ := φ) v)⁻¹ := by rfl
     _ = SemidirectProduct.inl (φ k v) *
         SemidirectProduct.inl v⁻¹ := by
-          rw [← SemidirectProduct.inl_aut (φ := φ) k v]
-    _ = SemidirectProduct.inl (φ k v * v⁻¹) := by
-          simp
+          rw [SemidirectProduct.inl_aut (φ := φ) k v]
+    _ = SemidirectProduct.inl (φ k v * v⁻¹) := by simp
 
 end Leinster
