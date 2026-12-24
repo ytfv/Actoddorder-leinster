@@ -143,43 +143,7 @@ covers a long arithmetic progression). The number of choices alone does
 not prove interval or lattice coverage. This remains the main combinatorial
 gap before any approximation lemma can yield exact equality.
 
-## 5. A CRT choice making the global parameter pairs injective
-
-The multi-block primes can be chosen recursively to prevent cross-divisibility.
-After choosing q_1,...,q_(j-1), use the Chinese remainder theorem to choose
-a residue class r modulo p^4 q_1...q_(j-1) satisfying
-
-    r ≡ 1+p^3 (mod p^4),
-    r ≡ 1 (mod q_i) for every i<j.
-
-This residue is coprime to the modulus. Dirichlet's theorem therefore gives
-arbitrarily large primes q_j in this class. Choose q_j larger than all
-previous q_i. Then for every i≠j,
-
-    q_i ∤ q_j+1  and  q_i ∤ q_j.
-
-For i<j, the first assertion follows from q_j≡1 mod q_i, so q_j+1≡2
-mod q_i; for i>j it follows from q_i>q_j+1. Consequently, in the mixed
-profile products,
-
-    v_(q_i)(S_2) = c_(3,i),
-    v_(q_i)(S_3) = c_(2,i)+c_(3,i).
-
-Thus the pair (S_2,S_3) uniquely determines every local profile
-(c_(2,i),c_(3,i)). This proves injectivity of the profile-to-pair map,
-provided the mixed-conductor module classification is valid.
-
-For each block, the admissible profiles satisfy
-2≤c2+c3≤p, with c3 ranging from 0 to c2+c3. Their number is
-
-    sum_(s=2)^p (s+1) = (p-1)(p+4)/2.
-
-Hence m such blocks yield exactly ((p-1)(p+4)/2)^m distinct parameter
-pairs under the CRT choice. This is stronger than merely saying there are
-many choices, but it still does not imply that the pairs contain a lattice
-box or that the required linear functional hits the target.
-
-## 6. Mixed-conductor refinement
+## 5. Mixed-conductor refinement
 
 The p additional one-dimensional summands need not all have conductor p^3.
 Choose c2 of conductor p^2 and c3 of conductor p^3, with the remaining
@@ -220,6 +184,42 @@ The reference to “Gu's Lemma 8.1” above is not yet bibliographically
 identified or independently checked. The construction must not rely on
 that approximation claim until the exact paper, statement, and hypotheses
 are located and verified.
+
+## 6. A CRT choice making the global parameter pairs injective
+
+The multi-block primes can be chosen recursively to prevent cross-divisibility.
+After choosing q_1,...,q_(j-1), use the Chinese remainder theorem to choose
+a residue class r modulo p^4 q_1...q_(j-1) satisfying
+
+    r ≡ 1+p^3 (mod p^4),
+    r ≡ 1 (mod q_i) for every i<j.
+
+This residue is coprime to the modulus. Dirichlet's theorem therefore gives
+arbitrarily large primes q_j in this class. Choose q_j larger than all
+previous q_i. Then for every i≠j,
+
+    q_i ∤ q_j+1  and  q_i ∤ q_j.
+
+For i<j, the first assertion follows from q_j≡1 mod q_i, so q_j+1≡2
+mod q_i; for i>j it follows from q_i>q_j+1. Consequently, in the mixed
+profile products,
+
+    v_(q_i)(S_2) = c_(3,i),
+    v_(q_i)(S_3) = c_(2,i)+c_(3,i).
+
+Thus the pair (S_2,S_3) uniquely determines every local profile
+(c_(2,i),c_(3,i)). This proves injectivity of the profile-to-pair map,
+provided the mixed-conductor module classification is valid.
+
+For each block, the admissible profiles satisfy
+2≤c2+c3≤p, with c3 ranging from 0 to c2+c3. Their number is
+
+    sum_(s=2)^p (s+1) = (p-1)(p+4)/2.
+
+Hence m such blocks yield exactly ((p-1)(p+4)/2)^m distinct parameter
+pairs under the CRT choice. This is stronger than merely saying there are
+many choices, but it still does not imply that the pairs contain a lattice
+box or that the required linear functional hits the target.
 
 ## 7. Status
 
