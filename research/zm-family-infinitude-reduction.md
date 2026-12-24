@@ -81,7 +81,7 @@ Reference: Tom De Medts and Attila Maróti, *Perfect numbers and finite groups*,
 ## 5. Bounded exact search over the core parameter
 
 A further exact search varied the core parameter m, rather than holding m fixed.
-It enumerated every odd m ≤ 1,000,000 whose prime factors are all 1 modulo 3.
+It enumerated every odd m ≤ 10,000,000 whose prime factors are all 1 modulo 3.
 For each m it reduced
 \[
 R_m=\frac{54m}{27m+13\sigma(m)}=\frac{A_m}{B_m}
@@ -95,7 +95,7 @@ integer identity
 with divisor sums evaluated from exact prime factorizations, not floating
 point approximations.
 
-Within these explicit bounds, the only hits were:
+Within these expanded explicit bounds, the only hits were:
 - m=1729, n=833, with (A_m,B_m)=(1026,833);
 - m=87451, n=69725, with (A_m,B_m)=(17298,13945).
 
