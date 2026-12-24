@@ -46,6 +46,18 @@ theorem A_pow_seven : A ^ 7 = 1 := by
 theorem B_pow_three : B ^ 3 = 1 := by
   decide
 
+/-- A is nontrivial, so its order is exactly seven. -/
+theorem A_ne_one : A ≠ 1 := by
+  decide
+
+/-- B is nontrivial, so its order is exactly three. -/
+theorem B_ne_one : B ≠ 1 := by
+  decide
+
+/-- The square of B is not the identity (a second exact-order certificate). -/
+theorem B_sq_ne_one : B ^ 2 ≠ 1 := by
+  decide
+
 /-- The defining semidirect-product relation. -/
 theorem B_A_relation : B * A = A ^ 2 * B := by
   decide
