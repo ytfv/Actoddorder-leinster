@@ -50,7 +50,7 @@ theorem candidateZMScalarAut_cube :
     have hunit : (candidateZMScalarUnit : ZMod 1729) = 653 := by
       simp [candidateZMScalarUnit]
     rw [hunit]
-    norm_num
+    decide
   calc
     (candidateZMScalarUnit : ZMod 1729) *
         ((candidateZMScalarUnit : ZMod 1729) *
@@ -122,7 +122,9 @@ theorem candidateZMAction_apply_generator :
 /-- The concrete semidirect-product core ZM(1729,27,653). -/
 abbrev CandidateCore := CandidateV ⋊[candidateZMAction] CandidateK
 
-deriving instance Fintype for CandidateCore
+instance : Fintype CandidateCore := by
+  change Fintype (CandidateV × CandidateK)
+  infer_instance
 
 /-- A vector fixed by the order-three scalar must be zero. -/
 theorem candidateZMScalar_fixed_eq_one
@@ -237,9 +239,11 @@ theorem candidateCore_nonabelian :
     ¬ ∀ x y : CandidateCore, x * y = y * x := by
   intro hcomm
   let inlV : CandidateV →* CandidateCore :=
-    @SemidirectProduct.inl CandidateV CandidateK candidateZMAction
+    @SemidirectProduct.inl CandidateV CandidateK inferInstance inferInstance
+      candidateZMAction
   let inrK : CandidateK →* CandidateCore :=
-    @SemidirectProduct.inr CandidateV CandidateK candidateZMAction
+    @SemidirectProduct.inr CandidateV CandidateK inferInstance inferInstance
+      candidateZMAction
   have hconj :
       inlV (candidateZMAction candidateKGenerator
           (Multiplicative.ofAdd (1 : ZMod 1729))) =
@@ -250,8 +254,9 @@ theorem candidateCore_nonabelian :
           inrK candidateKGenerator *
             inlV (Multiplicative.ofAdd (1 : ZMod 1729)) *
             inrK candidateKGenerator⁻¹ :=
-        @SemidirectProduct.inl_aut CandidateV CandidateK candidateZMAction
-          candidateKGenerator (Multiplicative.ofAdd (1 : ZMod 1729))
+        @SemidirectProduct.inl_aut CandidateV CandidateK inferInstance inferInstance
+          candidateZMAction candidateKGenerator
+          (Multiplicative.ofAdd (1 : ZMod 1729))
       _ = inlV (Multiplicative.ofAdd (1 : ZMod 1729)) := by
         calc
           _ = (inlV (Multiplicative.ofAdd (1 : ZMod 1729)) *
@@ -263,14 +268,15 @@ theorem candidateCore_nonabelian :
   have hscalar :
       candidateZMScalarAut (Multiplicative.ofAdd (1 : ZMod 1729)) =
         Multiplicative.ofAdd (1 : ZMod 1729) := by
-    apply (@SemidirectProduct.inl_injective CandidateV CandidateK candidateZMAction)
+    apply (@SemidirectProduct.inl_injective CandidateV CandidateK inferInstance inferInstance
+      candidateZMAction)
     simpa [candidateZMAction_apply_generator] using hconj
   exact candidateZMScalarAut_moves_one hscalar
 
 /-- The order of the semidirect-product core. -/
 theorem candidateCore_card : Fintype.card CandidateCore = 46683 := by
-  simp [CandidateCore, CandidateV, CandidateK, Fintype.card_prod]
-  norm_num
+  change Fintype.card (CandidateV × CandidateK) = 46683
+  simp [CandidateV, CandidateK, Fintype.card_prod]
 
 /-- The core has odd order. -/
 theorem candidateCore_odd : Odd (Fintype.card CandidateCore) := by
