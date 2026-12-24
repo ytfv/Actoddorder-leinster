@@ -15,7 +15,7 @@ Fix a prime p dividing N, and define
 
     S_p = sum{|H| : H normal in B and p does not divide |H|}.
 
-All other normal-subgroup orders are divisible by p.  Therefore
+All other normal-subgroup orders are divisible by p. Therefore
 
     S_p ≡ D(B) ≡ 2 r^2 (mod p).
 
@@ -23,8 +23,8 @@ Since p divides r^2+r+1, we also have r^2 ≡ -r-1 (mod p), so
 
     S_p ≡ -2(r+1) (mod p).                         (1)
 
-In particular, if S_p=1, then p divides 2r^2-1.  Together with
-p | r^2+r+1 this forces p=7.  The exact identities are
+In particular, if S_p=1, then p divides 2r^2-1. Together with
+p | r^2+r+1 this forces p=7. The exact identities are
 
     2(r^2+r+1) - (2r^2-1) = 2r+3,
 
@@ -38,20 +38,31 @@ normal subgroup whose order is coprime to p.**
 This is a necessary structural condition on any candidate core, not
 an existence result.
 
-## 2. A useful bound when the p-free part is small
+## 2. When a divisor-sum bound is valid
 
-Write N=p^e M with p not dividing M.  Then S_p is bounded above by
-the divisor sum σ(M), since each term is the order of a subgroup whose
-order divides M (with multiplicities potentially present).
+Write N=p^e M with p not dividing M. The p-coprime normal subgroups
+have orders dividing M. However, in general there can be several
+normal subgroups of the same order, so one must NOT automatically
+bound S_p by the ordinary divisor sum σ(M).
 
-If σ(M)<p, equation (1) forces S_p to be the least positive residue
-of 2r^2 modulo p.  Thus a candidate is impossible whenever
+There are two useful cases where the bound is valid:
 
-    2r^2 mod p > σ(M).
+- If the p-coprime normal subgroups have at most one subgroup of each
+  possible order (in particular, if the p'-core is cyclic), then
+  S_p ≤ σ(M).
+- If M is squarefree, there is at most one normal subgroup of B of
+  each order dividing M. Indeed, two distinct normal subgroups H,K
+  of the same order d would have HK normal and
+  |HK|=d²/|H∩K|; since H∩K is proper in H, some prime square would
+  divide |HK|, contradicting squarefreeness of M.
 
-This test eliminates many small candidate orders.  It is only a
-necessary test: when the residue is at most σ(M), the normal-subgroup
-lattice still has to be analysed.
+In either case, S_p is a subset sum of divisors of M. Thus if the
+least positive residue of 2r² modulo p is not a subset sum of the
+divisors of M, the proposed core is impossible. The simpler inequality
+2r² mod p > σ(M) is one sufficient obstruction in these cases.
+
+Without one of these multiplicity hypotheses, the subset-sum and
+σ(M) tests are not justified.
 
 ## 3. Formalisation
 
