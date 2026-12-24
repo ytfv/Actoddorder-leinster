@@ -15,6 +15,7 @@ namespace Leinster
 /-- There is a nonabelian odd-order Leinster group of order n. -/
 def HasOddOrderNonabelianLeinster (n : ℕ) : Prop :=
   ∃ inst : Group (Fin n),
+    letI : Group (Fin n) := inst
     @IsOddOrderLeinster (Fin n) inst inferInstance ∧
       ∃ x y : Fin n, x * y ≠ y * x
 
@@ -26,6 +27,7 @@ def InfinitelyManyOddOrderNonabelianLeinsterGroups : Prop :=
 theorem has_odd_order_nonabelian_leinster_iff (n : ℕ) :
     HasOddOrderNonabelianLeinster n ↔
       ∃ inst : Group (Fin n),
+        letI : Group (Fin n) := inst
         @IsOddOrderLeinster (Fin n) inst inferInstance ∧
           ∃ x y : Fin n, x * y ≠ y * x := by
   rfl
