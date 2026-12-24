@@ -132,11 +132,53 @@ binary choices give many distinct pairs, but that alone does not prove
 interval or lattice coverage. This is the main combinatorial gap before
 Gu's approximation lemma can produce exact equality.
 
+## 5. Mixed-conductor refinement
+
+The p additional one-dimensional summands need not all have conductor p^3.
+Choose c2 of conductor p^2 and c3 of conductor p^3, with the remaining
+p-c2-c3 of conductor p. Keep the distinguished U_1 summand of conductor p.
+For distinct characters, it is enough to impose
+
+    2 ≤ c2+c3 ≤ p.
+
+The lower bound leaves at most p-2 additional conductor-p characters,
+because there are only p-1 nontrivial characters of order p. There are
+enough characters of orders p^2 and p^3 for the other summands.
+
+The allowed-W sums for D=1 and D=C_p are both (1+q)^(p+1). For
+D=C_(p^2), the c3 conductor-p^3 summands are forced into W, giving
+
+    (1+q)^(p+1-c3) q^c3.
+
+For D=C_(p^3), all c2+c3 summands of conductor at least p^2 are forced
+into W, giving
+
+    (1+q)^(p+1-c2-c3) q^(c2+c3).
+
+For D=C_(p^4), every summand is forced into W, giving q^(p+1).
+Thus the predicted normal-subgroup sum is
+
+    D_mix = (1+p)(1+q)^(p+1)
+          + p^2 (1+q)^(p+1-c3) q^c3
+          + p^3 (1+q)^(p+1-c2-c3) q^(c2+c3)
+          + p^4 q^(p+1).
+
+This strictly enlarges the local choice set from two endpoints to a
+triangular parameter set in (c2,c3). The Lean file now checks that this
+mixed expression is odd and exceeds the group order, under c2+c3≤p.
+The representation-theoretic classification and the distinct-character
+existence conditions still need a formal proof.
+
+The reference to “Gu's Lemma 8.1” above is not yet bibliographically
+identified or independently checked. The construction must not rely on
+that approximation claim until the exact paper, statement, and hypotheses
+are located and verified.
+
 ## 5. Status
 
-- The two module configurations have equal order.
+- The two endpoint module configurations have equal order; mixed conductor profiles add a triangular set of local choices.
 - The normal-subgroup classification has a detailed conditional argument.
-- The exact predicted sums and parity are checked by Lean arithmetic.
-- The multi-block formula reduces the final equation to two parameters.
-- The lattice-coverage theorem, the full Lean group formalisation, and the
-  resulting infinitude theorem remain open.
+- The endpoint and mixed predicted sums, their oddness, and their strict excess over group order are checked by Lean arithmetic.
+- The multi-block formula still needs a lattice-coverage theorem; the mixed profiles may enlarge the attainable set.
+- The cited Gu approximation lemma has not yet been sourced or verified.
+- The full Lean group formalisation and the resulting infinitude theorem remain open.
