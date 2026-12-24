@@ -234,7 +234,7 @@ its divisor sum must have exactly p-adic valuation four and satisfy this
 specific residue condition. This may be useful when selecting u, but it is
 not yet sufficient to solve the exact equation.
 
-## 7. Corrected correction-factor approximation with the required 2-adic and p-adic data
+## 7. Failed one-prime correction: local congruences are not enough
 
 There is a necessary 2-adic condition in addition to the p-adic residue
 condition. Since the base normal-subgroup sum D(B) and |B| are odd, and
@@ -328,7 +328,19 @@ in the required CRT class. Then r\nmid\sigma(v), and consequently
 \sigma(v) to be supported on the primes dividing Qv and
 (r+1)/p^4 to have no odd prime factors outside Qv. These are necessary
 S-unit/prime-support conditions, not consequences of the p-adic
-congruences; they expose the remaining arithmetic bottleneck.
+congruences. In fact, the particular CRT choice above has a stronger
+obstruction: because \(r\equiv1\pmod{Qv}\), the exact Leinster equation
+implies
+\[
+r+1\mid 2p^4Q^{p+1}rv.
+\]
+But \(\gcd(r+1,Qv)=\gcd(r+1,r)=1\), so \(r+1\mid2p^4\).
+Since \(v_p(r+1)=4\) and \(r+1\) is even, this forces
+\(r+1=2p^4\). On the other hand \(Q\mid r-1=2(p^4-1)\), impossible
+because every module prime \(q_i\mid Q\) is odd and greater than \(p^4\).
+Thus **no choice of \(v\) or \(r\) in this one-prime CRT construction can
+satisfy the exact equation**. The local approximation is not an exact
+correction. The separate one-prime no-go note records this argument.
 
 ## 8. A CRT choice making the global parameter pairs injective
 
@@ -382,10 +394,12 @@ exact divisibility or profile-coverage problem.
 
 ## 9. Status update
 
-The correction-side approximation now has a parity-compatible candidate.
-The main unresolved obstacles remain exact divisibility, lattice coverage
-for the mixed-conductor normal-subgroup sums, and a full formalisation of
-the semidirect-product normal-subgroup classification.
+The square-times-prime approximation satisfies the local parity and p-adic
+constraints but is ruled out by the exact divisibility no-go. A different
+correction structure is required. The remaining obstacles are lattice
+coverage for the mixed-conductor normal-subgroup sums, a viable exact
+correction, and a full formalisation of the semidirect-product
+normal-subgroup classification.
 
 ## 10. Status
 
@@ -393,7 +407,7 @@ the semidirect-product normal-subgroup classification.
 - The normal-subgroup classification has a detailed conditional argument.
 - The endpoint and mixed predicted sums, their oddness, and their strict excess over group order are checked by Lean arithmetic.
 - The multi-block formula still needs a lattice-coverage theorem; the mixed profiles may enlarge the attainable set.
-- No external approximation lemma is assumed; the correction-side approximation uses reciprocal-prime divergence in an arithmetic progression.
+- The reciprocal-prime approximation is proved only as an approximation; its one-prime CRT implementation is ruled out for exactness by the divisibility obstruction.
 - The full Lean group formalisation and the resulting infinitude theorem remain open.
 
 ## 11. Exact gcd of all profile differences
