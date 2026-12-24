@@ -76,3 +76,20 @@ theorem firstProjection_commutator_mem_kernel
   simpa using hmul
 
 end Leinster
+
+
+/--
+The image of a first-projection element is fixed by conjugation in the
+quotient by the first-axis kernel.  This is the concrete quotient-level
+centrality statement needed before applying the center-order bound.
+-/
+theorem firstProjection_conj_eq_quotient
+    (N : Subgroup (G × A)) (hN : N.Normal)
+    (K := firstAxisKernel N)
+    {p : G} (hp : p ∈ firstProjection N) (g : G) :
+    QuotientGroup.mk' K (g * p * g⁻¹) = QuotientGroup.mk' K p := by
+  have hcomm := firstProjection_commutator_mem_kernel N hN hp g
+  apply (QuotientGroup.eq_iff_div_mem).2
+  change (g * p * g⁻¹) / p ∈ K
+  simpa [div_eq_mul_inv] using hcomm
+
