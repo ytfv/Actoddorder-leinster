@@ -114,6 +114,51 @@ theorem candidateZMAction_apply_generator :
 /-- The concrete semidirect-product core ZM(1729,27,653). -/
 abbrev CandidateCore := CandidateV ⋊[candidateZMAction] CandidateK
 
+/-- The chosen scalar moves the additive generator of V. -/
+theorem candidateZMScalarAut_moves_one :
+    candidateZMScalarAut (Multiplicative.ofAdd (1 : ZMod 1729)) ≠
+      Multiplicative.ofAdd (1 : ZMod 1729) := by
+  intro h
+  have h' := congrArg Multiplicative.toAdd h
+  have hcast : (653 : ZMod 1729) = 1 := by
+    simpa [candidateZMScalarAut, candidateZMScalarAddEquiv,
+      candidateZMScalarUnit] using h'
+  norm_num at hcast
+
+/-- The semidirect-product core is genuinely nonabelian. -/
+theorem candidateCore_nonabelian :
+    ¬ ∀ x y : CandidateCore, x * y = y * x := by
+  intro hcomm
+  have hconj :
+      SemidirectProduct.inl
+          (candidateZMAction candidateKGenerator
+            (Multiplicative.ofAdd (1 : ZMod 1729))) =
+        SemidirectProduct.inl (Multiplicative.ofAdd (1 : ZMod 1729)) := by
+    apply SemidirectProduct.inl_injective
+    calc
+      SemidirectProduct.inl
+          (candidateZMAction candidateKGenerator
+            (Multiplicative.ofAdd (1 : ZMod 1729))) =
+          SemidirectProduct.inr candidateKGenerator *
+            SemidirectProduct.inl (Multiplicative.ofAdd (1 : ZMod 1729)) *
+            SemidirectProduct.inr candidateKGenerator⁻¹ :=
+        SemidirectProduct.inl_aut candidateKGenerator
+          (Multiplicative.ofAdd (1 : ZMod 1729))
+      _ = SemidirectProduct.inl (Multiplicative.ofAdd (1 : ZMod 1729)) := by
+        calc
+          _ = (SemidirectProduct.inl (Multiplicative.ofAdd (1 : ZMod 1729)) *
+                SemidirectProduct.inr candidateKGenerator) *
+                SemidirectProduct.inr candidateKGenerator⁻¹ := by
+                  rw [hcomm (SemidirectProduct.inr candidateKGenerator)
+                    (SemidirectProduct.inl (Multiplicative.ofAdd (1 : ZMod 1729)))]
+          _ = SemidirectProduct.inl (Multiplicative.ofAdd (1 : ZMod 1729)) := by simp
+  have hscalar :
+      candidateZMScalarAut (Multiplicative.ofAdd (1 : ZMod 1729)) =
+        Multiplicative.ofAdd (1 : ZMod 1729) := by
+    simpa [candidateZMAction_apply_generator] using
+      congrArg SemidirectProduct.inl_injective hconj
+  exact candidateZMScalarAut_moves_one hscalar
+
 /-- The order of the semidirect-product core. -/
 theorem candidateCore_card : Fintype.card CandidateCore = 46683 := by
   simp [CandidateCore, CandidateV, CandidateK, Fintype.card_prod]
