@@ -10,6 +10,22 @@ theorem candidateZMScalarAut_apply (v : CandidateV) :
   simp [candidateZMScalarAut, candidateZMScalarAddEquiv,
     candidateZMScalarUnit]
 
+
+/-- Conjugation by an arbitrary semidirect-product element acts on V
+through its complement coordinate. -/
+theorem candidateCore_commutator_with_inl
+    (x : CandidateCore) (v : CandidateV) :
+    x * SemidirectProduct.inl v * x⁻¹ *
+        (SemidirectProduct.inl v)⁻¹ =
+      SemidirectProduct.inl
+        (candidateZMAction x.right v * v⁻¹) := by
+  apply SemidirectProduct.ext
+  · simp [SemidirectProduct.mul_left, SemidirectProduct.mul_right,
+      SemidirectProduct.inv_left, SemidirectProduct.inv_right,
+      mul_assoc, mul_comm, mul_left_comm]
+  · simp [SemidirectProduct.mul_right, SemidirectProduct.inv_right,
+      mul_assoc]
+
 /-- Commuting with the complement generator modulo K kills the V-coordinate. -/
 theorem candidateCore_complement_commutator (x : CandidateCore) :
     SemidirectProduct.inr candidateKGenerator * x *
