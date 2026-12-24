@@ -392,7 +392,7 @@ this construction, because it gives v₂(σ(u))>1. The corrected square-times-
 prime construction fixes this parity obstruction but does not resolve the
 exact divisibility or profile-coverage problem.
 
-## 9. Status update
+## 10. Current status
 
 The square-times-prime approximation satisfies the local parity and p-adic
 constraints but is ruled out by the exact divisibility no-go. A different
@@ -401,7 +401,7 @@ coverage for the mixed-conductor normal-subgroup sums, a viable exact
 correction, and a full formalisation of the semidirect-product
 normal-subgroup classification.
 
-## 10. Status
+## 11. Remaining proof obligations
 
 - The two endpoint module configurations have equal order; mixed conductor profiles add a triangular set of local choices.
 - The normal-subgroup classification has a detailed conditional argument.
@@ -410,7 +410,7 @@ normal-subgroup classification.
 - The reciprocal-prime approximation is proved only as an approximation; its one-prime CRT implementation is ruled out for exactness by the divisibility obstruction.
 - The full Lean group formalisation and the resulting infinitude theorem remain open.
 
-## 11. Exact gcd of all profile differences
+## 12. Exact gcd of all profile differences
 
 There is a stronger lattice statement than the fixed residue modulo \(p^2\).
 Assume \(p\geq3\) and that \(q_1,\ldots,q_m\) are pairwise coprime. Put
