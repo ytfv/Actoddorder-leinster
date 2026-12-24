@@ -1,5 +1,6 @@
 import Mathlib
 import Leinster.ZMArithmetic
+import Leinster.SemidirectCenter
 
 /-!
 # The concrete odd-order ZM core
@@ -111,6 +112,9 @@ theorem candidateZMAction_apply_generator :
   exact MonoidHom.monoidHomOfForallMemZpowers_apply_gen
     candidateKGenerator_generates candidateZMScalarAut_order_dvd_generator
 
+/-- The concrete semidirect-product core ZM(1729,27,653). -/
+abbrev CandidateCore := CandidateV ⋊[candidateZMAction] CandidateK
+
 /-- A vector fixed by the order-three scalar must be zero. -/
 theorem candidateZMScalar_fixed_eq_one
     (x : CandidateV)
@@ -188,9 +192,6 @@ theorem candidateCore_center_card_dvd_nine :
     candidateZMAction candidateZMAction_global_fixed_trivial
   rw [candidateZMAction_kernel_card] at h
   exact h
-
-/-- The concrete semidirect-product core ZM(1729,27,653). -/
-abbrev CandidateCore := CandidateV ⋊[candidateZMAction] CandidateK
 
 /-- The chosen scalar moves the additive generator of V. -/
 theorem candidateZMScalarAut_moves_one :
