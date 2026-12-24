@@ -170,7 +170,7 @@ theorem semidirect_inl_commutator
           simp only [map_inv]
           rw [← map_mul, ← map_mul, ← map_mul]
           apply SemidirectProduct.inl_injective
-          abel
+          group
 
 /-- The reverse semidirect commutator is the inverse of the forward one. -/
 theorem semidirect_inl_reverse_commutator
