@@ -44,3 +44,5 @@ import Leinster.PellTailObstruction
 import Leinster.TowerPrimeCorrection
 
 import Leinster.TowerDivisibility
+
+import Leinster.TowerThreeAdic
