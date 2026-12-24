@@ -67,10 +67,12 @@ private def subgroupComapEquiv
     {G H : Type*} [Group G] [Group H]
     (e : G ≃* H) (M : Subgroup H) :
     M ≃ Subgroup.comap e.toMonoidHom M where
-  toFun y := ⟨e.symm y.1, by
-    change e (e.symm y.1) ∈ M
-    simpa using y.2⟩
-  invFun x := ⟨e x.1, x.2⟩
+  toFun := fun y : M =>
+    (⟨e.symm y.1, by
+      change e (e.symm y.1) ∈ M
+      simpa using y.2⟩ : Subgroup.comap e.toMonoidHom M)
+  invFun := fun x : Subgroup.comap e.toMonoidHom M =>
+    (⟨e x.1, x.2⟩ : M)
   left_inv y := by
     apply Subtype.ext
     simp
