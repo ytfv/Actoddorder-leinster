@@ -90,3 +90,27 @@ n = 833. In particular, no additional cyclic correction appears for
 t = 1,2,4,…,10 in this enlarged range. This remains a finite computational
 observation: it neither proves nonexistence for any fixed t nor addresses
 other choices of the core parameter m.
+
+
+## Odd-module route: correction obstruction
+
+The alternative module calculation gives a proposed core abundancy ratio
+\[
+\delta(E_q)=\frac{29q^3+1}{21q^3},
+\]
+so the required correction ratio is
+\[
+\frac{2}{\delta(E_q)}=\frac{42q^3}{29q^3+1}.
+\]
+Factoring off a cyclic \(C_9\) correction (abundancy \(13/9\)) leaves
+\[
+R_q=\frac{378q^3}{13(29q^3+1)}.
+\]
+For every \(q\ge29\), the Lean lemma
+\texttt{oddModule\_residual\_ratio\_not\_frobenius} proves that \(R_q\) cannot equal
+\[
+1+\frac1r+\frac1{rm}
+\]
+for odd \(r\) and \(m>r\). This is exactly the normal-subgroup ratio of a group whose only normal subgroups are \(1\), its Frobenius kernel of order \(m\), and the whole group of order \(rm\). The proof separates odd \(r\) into \(r\le377\) and \(r\ge379\), while the target lies strictly between the corresponding bounds.
+
+This only rules out that minimal three-normal-subgroup correction shape. It does **not** rule out corrections with more normal subgroups, nor does it formalize the proposed odd-module core group itself. The latter still needs a Lean representation of the acting group and a proof of the invariant-submodule classification. The monotonicity lemma for \(R_q\) also shows that a single fixed correction cannot serve two distinct parameters.
