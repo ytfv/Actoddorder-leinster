@@ -197,3 +197,42 @@ result. Varying m is the next useful degree of freedom.
   Subgroup.goursatFst, goursatSnd, normal_goursatFst, normal_goursatSnd,
   and goursat_surjective are available. The next Lean proof should use these
   rather than rebuilding Goursat from scratch.
+
+
+## 7. Regrouping to obtain the required coprime pair
+
+The factorisation in Section 4 can be regrouped. Since
+\[
+833=49\cdot17,\qquad \gcd(49,17)=1,
+\]
+the cyclic group C_833 is isomorphic to C_49 × C_17. Set
+\[
+A=H\times C_{49},\qquad u=17.
+\]
+Then A is nonabelian of odd order and
+\[
+|A|=46683\cdot49=2287467,\qquad \gcd(|A|,17)=1.
+\]
+
+The normal-subgroup splitting proof of Section 3 applies verbatim with
+C_49 in place of C_833: the Goursat common quotient has order dividing
+a power of 3 (because it is central in a quotient of H) and also dividing
+49. Hence it is trivial. Therefore every normal subgroup of H × C_49
+splits, and
+\[
+D(A)=D(H)\sigma(49)=75803\cdot57=4320771.
+\]
+As σ(17)=18, we get the exact identity
+\[
+D(A)\sigma(17)=4320771\cdot18
+=2\cdot2287467\cdot17=2|A|u.
+\]
+Thus the candidate supplies a valid coprime pair for the problem, provided
+the normal-subgroup classification and quotient-center argument in
+Sections 1–3 are accepted. This regrouping changes no group: it is simply
+the CRT decomposition of the original cyclic correction factor.
+
+The Lean file Leinster/CandidateRegrouping.lean formalises the factor
+orders, oddness, nonabelianness, coprimality, and numerical identity. The
+remaining structural step is to formalise the normal-subgroup splitting
+argument and identify the computed normal-subgroup sum with D(A).
