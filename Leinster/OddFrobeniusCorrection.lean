@@ -82,23 +82,26 @@ def p4AugmentedTheta (r theta0 : ℤ) : ℤ :=
 theorem p4AugmentedTheta_factorization (r theta0 : ℤ) :
     p4AugmentedTheta r theta0 = 6 * (r + 1) * theta0 := rfl
 
-/-- Correct Goursat normal-subgroup sum for F=C_u ⋊ C_(p^r).
+/-- Lower bound from all direct-product normal subgroups and the Goursat
+graphs whose second projection is the full Frobenius group.  Graphs with
+proper normal second projection give additional nonnegative terms.
 
 Here sigma is 1+p+...+p^r, S is the proper-normal-subgroup order sum,
-and T is the sum weighted by |Z(B/N)[p^r]|. -/
+and T is weighted by |Z(B/N)[p^r]|. -/
 def oddFrobeniusNormalSum
     (pPow sigma u D S T : ℤ) : ℤ :=
   (1 + u * sigma) * D + u * pPow * (T - S)
 
-/-- Rewriting the correct product equation in terms of S and T. -/
-theorem oddFrobeniusEquation_rearranged
+/-- If the direct-product terms and full-projection graphs fit below the
+Leinster target, their rearranged inequality must hold. -/
+theorem oddFrobeniusLowerBound_rearranged
     (pPow sigma sigmaPrev u S T B : ℤ)
     (hsigma : sigma = sigmaPrev + pPow) :
-    (1 + u * sigma) * (B + S) + u * pPow * (T - S) =
+    (1 + u * sigma) * (B + S) + u * pPow * (T - S) ≤
         2 * u * pPow * B
       ↔
-    (1 + u * sigmaPrev) * S + u * pPow * T =
-        (2 * u * pPow - (1 + u * sigma)) * B := by
+    (1 + u * sigmaPrev) * S + u * pPow * T + B ≤
+        u * (pPow - sigmaPrev) * B := by
   rw [hsigma]
   constructor <;> intro h <;> nlinarith
 
@@ -111,28 +114,27 @@ theorem oddFrobeniusEquation_forces_dvd
   refine ⟨2 * pPow * B - pPow * (T - S) - sigma * (B + S), ?_⟩
   nlinarith
 
-/-- The geometric coefficient A_r is strictly smaller than p^r.
-The prime-power complement equation therefore has no solution whenever
-the center-weighted sum T_r exceeds the core order B. -/
+/-- The top-projection Goursat lower bound already rules out the
+Leinster equation when the p^r-center sum exceeds |B|. -/
 theorem oddFrobeniusCenterChain_no_solution
     (pPow sigmaPrev A u B S T : ℕ)
     (hu : 0 < u) (hB : 0 < B)
     (hA : A < pPow) (hT : B < T)
-    (hEq :
-      (1 + u * sigmaPrev) * S + u * pPow * T + B =
+    (hLe :
+      (1 + u * sigmaPrev) * S + u * pPow * T + B ≤
         u * A * B) :
     False := by
+  have hpPow : 0 < pPow := by omega
   have hmul : u * pPow * B < u * pPow * T :=
-    Nat.mul_lt_mul_of_pos_left hT (by positivity)
+    Nat.mul_lt_mul_of_pos_left hT (Nat.mul_pos hu hpPow)
   have hleft :
       u * pPow * B <
         (1 + u * sigmaPrev) * S + u * pPow * T + B := by
     omega
   have hmul' : A * (u * B) < pPow * (u * B) :=
-    Nat.mul_lt_mul_of_pos_right hA (by positivity)
+    Nat.mul_lt_mul_of_pos_right hA (Nat.mul_pos hu hB)
   have hright : u * A * B < u * pPow * B := by
     simpa [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm] using hmul'
-  rw [hEq] at hleft
   omega
 
 /-- The two unavoidable normal subgroups P and P⋊C_(p^3) already
