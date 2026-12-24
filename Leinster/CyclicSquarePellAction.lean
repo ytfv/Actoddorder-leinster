@@ -280,6 +280,81 @@ theorem cyclicSquarePellCore_order (n : ℕ) :
       (cyclicSquarePell_identity (n + 1)).symm
 
 
+/--
+The Pell identity forces r-1 to be coprime to s^2.  Indeed, a common
+divisor of r-1 and s^2 divides both r^2+r+1 and (r-1)(r+2), hence
+divides their difference 3; but s is 1 modulo 3.
+-/
+theorem cyclicSquarePellR_sub_one_coprime_modulus (n : ℕ) :
+    Nat.Coprime (cyclicSquarePellRPos n - 1)
+      (cyclicSquarePellModulus n) := by
+  let r := cyclicSquarePellRPos n
+  let s := cyclicSquarePellSPos n
+  let d := Nat.gcd (r - 1) (s ^ 2)
+  have hrpos : 1 ≤ r := by
+    have hp := cyclicSquarePellPair_pos (n + 1)
+    have hr : 0 < r := by
+      simpa [r, cyclicSquarePellRPos, cyclicSquarePellR] using hp.1
+    omega
+  have hsmod : s % 3 = 1 := by
+    simpa [s, cyclicSquarePellSPos, cyclicSquarePellS] using
+      (cyclicSquarePellPair_mod_three (n + 1)).2
+  have hident : r ^ 2 + r + 1 = 3 * s ^ 2 := by
+    simpa [r, s, cyclicSquarePellRPos, cyclicSquarePellSPos,
+      cyclicSquarePellR, cyclicSquarePellS] using
+      cyclicSquarePell_identity (n + 1)
+  have hdleft : d ∣ r - 1 := Nat.gcd_dvd_left _ _
+  have hdright : d ∣ s ^ 2 := Nat.gcd_dvd_right _ _
+  have hpoly : d ∣ r ^ 2 + r + 1 := by
+    rw [hident]
+    exact dvd_mul_of_dvd_right hdright 3
+  have hprod : d ∣ (r - 1) * (r + 2) :=
+    dvd_mul_of_dvd_left hdleft _
+  have hEq : r ^ 2 + r + 1 = (r - 1) * (r + 2) + 3 := by
+    have hrsub : r - 1 + 1 = r := Nat.sub_add_cancel hrpos
+    nlinarith
+  have hd3 : d ∣ 3 := by
+    have htmp := Nat.dvd_sub' hpoly hprod
+    simpa [hEq] using htmp
+  have hprime3 : Nat.Prime 3 := by norm_num
+  have hd : d = 1 := by
+    rcases (Nat.dvd_prime hprime3).mp hd3 with hone | hthree
+    · exact hone
+    · have hthreeSq : 3 ∣ s ^ 2 := by
+        simpa [d] using hthree ▸ hdright
+      have hthreeS : 3 ∣ s := hprime3.dvd_of_dvd_pow hthreeSq
+      rcases hthreeS with ⟨k, hk⟩
+      omega
+  change Nat.gcd (r - 1) (s ^ 2) = 1
+  simpa [d] using hd
+
+/-- Multiplication by the Pell scalar has no nonzero fixed points. -/
+theorem cyclicSquarePellScalar_fixed_point_eq_zero (n : ℕ)
+    (x : ZMod (cyclicSquarePellModulus n))
+    (h : (cyclicSquarePellRPos n : ZMod (cyclicSquarePellModulus n)) * x = x) :
+    x = 0 := by
+  let r := cyclicSquarePellRPos n
+  let m := cyclicSquarePellModulus n
+  have hrpos : 1 ≤ r := by
+    have hp := cyclicSquarePellPair_pos (n + 1)
+    have hr : 0 < r := by
+      simpa [r, cyclicSquarePellRPos, cyclicSquarePellR] using hp.1
+    omega
+  have hunit : IsUnit ((r - 1 : ℕ) : ZMod m) := by
+    apply (ZMod.isUnit_iff_coprime (r - 1) m).2
+    simpa [r, m, cyclicSquarePellModulus, cyclicSquarePellSPos] using
+      cyclicSquarePellR_sub_one_coprime_modulus n
+  have hcast : ((r - 1 : ℕ) : ZMod m) = (r : ZMod m) - 1 := by
+    exact Nat.cast_sub hrpos
+  have hmul : ((r - 1 : ℕ) : ZMod m) * x = 0 := by
+    rw [hcast]
+    calc
+      ((r : ZMod m) - 1) * x = (r : ZMod m) * x - x := by ring
+      _ = 0 := sub_eq_zero.mpr h
+  rcases mul_eq_zero.mp hmul with hcoeff | hx
+  · exact False.elim (hunit.ne_zero hcoeff)
+  · exact hx
+
 /-- The Pell semidirect-product core is nonabelian. -/
 theorem cyclicSquarePellCore_not_commutative (n : ℕ) :
     ¬ ∀ x y : cyclicSquarePellCore n, x * y = y * x := by
@@ -300,12 +375,10 @@ theorem cyclicSquarePellCore_not_commutative (n : ℕ) :
           (SemidirectProduct.inr g)⁻¹ := by
             rw [hcomm]
       _ = SemidirectProduct.inl v := by simp
-  have hconj' := hconj
-  rw [← SemidirectProduct.inl_aut] at hconj'
-  have hfix :
-      f v = v := by
-    have h := SemidirectProduct.inl_injective hconj'
-    simpa [K, f] using h
+  have hfix : f v = v := by
+    apply SemidirectProduct.inl_injective
+    rw [SemidirectProduct.inl_aut]
+    exact hconj
   have hscalar :
       (cyclicSquarePellRPos n :
         ZMod (cyclicSquarePellModulus n)) = 1 := by
