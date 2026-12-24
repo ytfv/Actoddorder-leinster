@@ -3,6 +3,9 @@ import Mathlib
 
 namespace Leinster
 
+set_option maxRecDepth 100000
+set_option maxHeartbeats 2000000
+
 /-- Sum of the positive divisors, including the number itself. -/
 def correctionSigma (n : ℕ) : ℕ :=
   (n.divisors).sum id
@@ -26,7 +29,6 @@ theorem mem_correctionCandidates (t bound n : ℕ) :
   simp [correctionCandidates, and_assoc]
 
 /-- The known correction is recovered by the integer search predicate. -/
-set_option maxRecDepth 100000 in
 theorem correctionMatches_three : correctionMatches 3 833 := by
   decide
 
@@ -34,21 +36,6 @@ theorem correctionMatches_three : correctionMatches 3 833 := by
 theorem correctionCandidates_three_mem :
     833 ∈ correctionCandidates 3 1000 := by
   simp [correctionCandidates, correctionMatches_three]
-
-/-- At the known level t=3, every exact correction is a multiple of 833.
-This is a global divisibility theorem, not merely a bounded-search result. -/
-theorem correctionMatches_three_dvd (n : ℕ)
-    (h : correctionMatches 3 n) : 833 ∣ n := by
-  have hd := correctionMatches_reduced_denominator_dvd 3 n h
-  norm_num [fixedCoreCorrectionNumerator,
-    fixedCoreCorrectionDenominator] at hd
-  exact hd
-
-
-end Leinster
-
-
-namespace Leinster
 
 /-- If a reduced rational abundancy target a/b is attained by sigma(n)/n,
 then its reduced denominator divides n. This is the key finite-search
@@ -92,5 +79,13 @@ theorem correctionMatches_reduced_denominator_dvd (t n : ℕ)
     positivity
   · exact h.2.2.2
 
+/-- At the known level t=3, every exact correction is a multiple of 833.
+This is a global divisibility theorem, not merely a bounded-search result. -/
+theorem correctionMatches_three_dvd (n : ℕ)
+    (h : correctionMatches 3 n) : 833 ∣ n := by
+  have hd := correctionMatches_reduced_denominator_dvd 3 n h
+  norm_num [fixedCoreCorrectionNumerator,
+    fixedCoreCorrectionDenominator] at hd
+  exact hd
 
 end Leinster
