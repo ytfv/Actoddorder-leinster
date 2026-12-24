@@ -76,25 +76,25 @@ theorem dual_eigenvalues_disjoint :
 
 /-- The inverse of the first eigenvalue is 25 in F_29. -/
 theorem eigenvalue_0_inverse : (7 : F) * 25 = 1 := by
-  decide
+  norm_num [ZMod.natCast_eq_natCast_iff']
 
 /-- The inverse of the second eigenvalue is 16 in F_29. -/
 theorem eigenvalue_1_inverse : (20 : F) * 16 = 1 := by
-  decide
+  norm_num [ZMod.natCast_eq_natCast_iff']
 
 /-- The inverse of the third eigenvalue is 24 in F_29. -/
 theorem eigenvalue_2_inverse : (23 : F) * 24 = 1 := by
-  decide
+  norm_num [ZMod.natCast_eq_natCast_iff']
 
 /-- The three dual eigenvalues are pairwise distinct. -/
 theorem dual_eigenvalues_distinct :
     (25 : F) ≠ 16 ∧ (25 : F) ≠ 24 ∧ (16 : F) ≠ 24 := by
-  decide
+  norm_num [ZMod.natCast_eq_natCast_iff']
 
 /-- Neither the original nor dual eigenvalue set contains zero. -/
 theorem eigenvalues_nonzero :
     (7 : F) ≠ 0 ∧ (20 : F) ≠ 0 ∧ (23 : F) ≠ 0 ∧
     (25 : F) ≠ 0 ∧ (16 : F) ≠ 0 ∧ (24 : F) ≠ 0 := by
-  decide
+  norm_num [ZMod.natCast_eq_natCast_iff']
 
 end Leinster.OddModule
