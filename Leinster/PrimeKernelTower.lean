@@ -127,12 +127,16 @@ theorem primeKernelTowerRatio_eq_imp_exponent_bound
       (0 : ℚ) <
         (p : ℚ) * (2 * q - 3 + 1 / (3 : ℚ) ^ t) := by
     rw [hsolve]
-    linarith
+    exact sub_pos.mpr hxlt
   have hfactorpos :
       (0 : ℚ) < 2 * q - 3 + 1 / (3 : ℚ) ^ t := by
-    rcases mul_pos_iff.mp hprodpos with ⟨_, hy⟩ | ⟨hneg, _⟩
-    · exact hy
-    · linarith
+    by_contra hnot
+    have hnonpos : 2 * q - 3 + 1 / (3 : ℚ) ^ t ≤ 0 :=
+      le_of_not_gt hnot
+    have hmul_nonpos :
+        (p : ℚ) * (2 * q - 3 + 1 / (3 : ℚ) ^ t) ≤ 0 :=
+      mul_nonpos_of_nonneg_of_nonpos (le_of_lt hpQ) hnonpos
+    linarith
   have hbound :
       3 - 2 * q < 1 / (3 : ℚ) ^ t := by
     linarith
@@ -140,7 +144,7 @@ theorem primeKernelTowerRatio_eq_imp_exponent_bound
   have hmul :
       (3 - 2 * q) * (3 : ℚ) ^ t < 1 :=
     (lt_div_iff₀ (by positivity : (0 : ℚ) < (3 : ℚ) ^ t)).1 hbound
-  exact (lt_div_iff₀ hden).2 (by nlinarith [hmul])
+  exact (lt_div_iff₀ hden).2 hmul
 
 
 end Leinster
