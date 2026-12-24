@@ -148,6 +148,28 @@ theorem firstProjection_le_kernel_of_coprime_powers
   simpa using hmem
 
 
+/--
+If the center of the first-factor quotient has exponent dividing m,
+then the Goursat common quotient is trivial whenever m is coprime to
+the exponent of the second factor.  The center hypothesis is expressed
+without quotient notation: an element is central modulo K precisely
+when all its commutators lie in K.
+-/
+theorem firstProjection_le_kernel_of_commutator_exponent
+    (N : Subgroup (G × A)) (hN : N.Normal) (m n : ℕ)
+    (hcop : Nat.Coprime m n)
+    (hexpA : ∀ a : A, a ^ n = 1)
+    (hcenterExp : ∀ p : G,
+      (∀ g : G, g * p * g⁻¹ * p⁻¹ ∈ firstAxisKernel N) →
+        p ^ m ∈ firstAxisKernel N) :
+    firstProjection N ≤ firstAxisKernel N := by
+  apply firstProjection_le_kernel_of_coprime_powers
+    N hN m n hcop hexpA
+  intro p hp
+  apply hcenterExp p
+  intro g
+  exact firstProjection_commutator_mem_kernel N hN hp g
+
 /-- Embed the second factor as the second coordinate. -/
 def secondAxisHom : A →* G × A where
   toFun a := (1, a)
