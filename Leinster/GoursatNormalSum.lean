@@ -154,8 +154,9 @@ theorem normalSubgroupOrderSum_of_normal_splitting
           exact natCard_normalProd _ _)
     _ = normalSubgroupOrderSum G * normalSubgroupOrderSum H := by
       rw [Fintype.sum_prod_type]
-      simp only [← normalSubgroupOrderSum_eq_normalSubtype]
       rw [← Finset.mul_sum, ← Finset.sum_mul]
+      rw [← normalSubgroupOrderSum_eq_normalSubtype G,
+        ← normalSubgroupOrderSum_eq_normalSubtype H]
 
 
 /--
