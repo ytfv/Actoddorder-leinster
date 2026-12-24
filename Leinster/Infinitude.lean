@@ -42,11 +42,13 @@ theorem infinitelyMany_of_strictMono_family
     (f : ℕ → ℕ) (hf : StrictMono f)
     (hfamily : ∀ k, HasOddOrderNonabelianLeinster (f k)) :
     InfinitelyManyOddOrderNonabelianLeinsterGroups := by
-  unfold InfinitelyManyOddOrderNonabelianLeinsterGroups
-  apply Set.Infinite.mono (s := Set.range f) (t := {n | HasOddOrderNonabelianLeinster n})
-  · rintro n ⟨k, rfl⟩
+  change Set.Infinite { n : ℕ | HasOddOrderNonabelianLeinster n }
+  have hsubset : Set.range f ⊆ { n : ℕ | HasOddOrderNonabelianLeinster n } := by
+    rintro n ⟨k, rfl⟩
     exact hfamily k
-  · exact Set.infinite_range_of_injective hf.injective
+  have hrange : (Set.range f).Infinite :=
+    Set.infinite_range_of_injective hf.injective
+  exact Set.Infinite.mono hsubset hrange
 
 
 end Leinster
