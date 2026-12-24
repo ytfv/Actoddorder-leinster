@@ -71,4 +71,48 @@ theorem cyclicSquareCoreOrder_strictMono :
   simp [cyclicSquareCoreOrder, pow_succ]
   nlinarith
 
+
+/--
+A core with exactly three normal subgroups (1, K, B) cannot meet the
+cyclic-square target once r ≥ 5.  The required middle order would be
+m = r^2-r-2, but m would have to divide |B| = r^2+r+1, whose
+difference from m is the smaller positive number 2r+3.
+-/
+theorem cyclicSquare_three_normal_subgroup_obstruction
+    (r m : ℕ) (hr : 5 ≤ r)
+    (hsum : 1 + m + cyclicSquareCoreOrder r = 2 * r ^ 2)
+    (hdiv : m ∣ cyclicSquareCoreOrder r) : False := by
+  have hmval : m = r ^ 2 - r - 2 := by
+    simp [cyclicSquareCoreOrder] at hsum
+    omega
+  have hmpos : 0 < m := by rw [hmval]; omega
+  have hdiff : 2 * r + 3 < m := by
+    rw [hmval]
+    nlinarith
+  have hN : cyclicSquareCoreOrder r = m + (2 * r + 3) := by
+    rw [hmval]
+    simp [cyclicSquareCoreOrder]
+    omega
+  rcases hdiv with ⟨k, hk⟩
+  have hkpos : 0 < k := by
+    by_contra h
+    have hk0 : k = 0 := by omega
+    rw [hk0] at hk
+    simp [cyclicSquareCoreOrder] at hk
+    omega
+  have hkne : k ≠ 1 := by
+    intro hk1
+    rw [hk1] at hk
+    rw [hN] at hk
+    omega
+  have hkge : 2 ≤ k := by omega
+  have hmul : 2 * m ≤ m * k := by
+    nlinarith [mul_nonneg (show 0 ≤ m by omega)
+      (show 0 ≤ k - 2 by omega)]
+  have hNlt : cyclicSquareCoreOrder r < 2 * m := by
+    rw [hN]
+    omega
+  rw [hk] at hNlt
+  omega
+
 end Leinster
