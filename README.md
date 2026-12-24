@@ -39,12 +39,12 @@ and the numerical identity
 \]
 holds exactly.
 
-**This is not yet a proof that the candidate is Leinster.** The factors
-share the prime 7, so the coprime direct-product theorem does not apply.
-The missing step is to prove that every normal subgroup of H × A splits
-as a product. A Goursat-type diagonal subgroup would have to be compatible
-with conjugation by the complement; the nontrivial scalar action on the
-7-primary part is the key obstruction to investigate.
+**A group-theoretic proof is now recorded in research/candidate-proof.md.**
+It classifies the normal subgroups of H and proves that every normal subgroup
+of H × A splits, using the fact that the relevant central quotients of H are
+3-groups. This is not the coprime direct-product theorem: the factors share
+7. The Lean file currently checks the exact arithmetic; formalising the
+normal-subgroup classification and Goursat argument remains outstanding.
 
 ## Formalisation status
 
