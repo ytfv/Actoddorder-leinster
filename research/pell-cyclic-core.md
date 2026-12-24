@@ -69,9 +69,14 @@ The first several Pell parameters do not satisfy the general equation.
 The infinite Pell family alone does not prove it, and no infinitude claim
 is made here.
 
+## 4. Prime-parameter gap
 
+The Pell recurrence gives infinitely many integer pairs, but it does not
+show that the corresponding r values are prime. Since the cyclic-square
+correction identity uses σ(r²)=r²+r+1, the prime-r condition is an
+independent unresolved requirement.
 
-## 5. A mod-three obstruction to the Pell correction equation
+## 5. A mod-three obstruction to the prime-parameter equation
 
 The prime-parameter special case requires
 
@@ -103,12 +108,42 @@ solution must occur at an index where the second Pell coordinate has
 a very special prime-factor exponent pattern. It does not prove that
 such indices do not exist.
 
+## 6. Stronger obstruction: any correction group of order r^2 forces r prime
 
-## 4. Prime-parameter gap
+The prime restriction is not merely an artefact of choosing the correction
+group to be cyclic. Suppose H is *any* finite group of odd order r^2 with
 
-The Pell recurrence gives infinitely many integer pairs, but it does not
-show that the corresponding r values are prime. Since the cyclic-square
-correction identity uses σ(r²)=r²+r+1, the prime-r condition is an
-independent unresolved requirement. A proof of the divisor-sum identity
-on all Pell parameters would not by itself justify the cyclic correction
-for composite r.
+    D(H) = 1 + r + r^2,    r > 1.
+
+The trivial subgroup and H itself already contribute 1+r^2 to D(H).
+Thus the sum of the orders of all proper nontrivial normal subgroups is
+exactly r.
+
+By the Feit--Thompson odd-order theorem, H is solvable. It cannot be simple,
+since a simple group of odd order is cyclic of prime order, whereas |H|=r^2.
+Choose a maximal proper normal subgroup M. The quotient H/M is simple
+and has odd order, so it is cyclic of prime order p. Hence
+
+    |H| = p |M|,    p | r^2.
+
+Since M is a proper nontrivial normal subgroup, its order is one of the
+positive terms in the sum r, so |M|≤r. Therefore
+
+    r^2 = p |M| ≤ p r,
+
+which gives r≤p. On the other hand p is a prime divisor of r^2, so p≤r.
+Consequently p=r, and **r must be prime**. Moreover |M|=r, exhausting
+the entire proper-normal-subgroup sum; H has exactly three normal
+subgroups. Since a group of order p^2 is abelian, H must be cyclic.
+
+The elementary arithmetic implication is formalized in
+`Leinster/CyclicSquareCorrectionPrime.lean`. The extraction of M and
+the fact that its simple odd-order quotient is cyclic of prime order use
+Feit--Thompson; that theorem is not currently formalized in Mathlib.
+
+Thus *any* correction group of order r^2 with normal-subgroup sum
+1+r+r^2 forces r to be prime. This square-order correction route would
+therefore require infinitely many prime values of the Pell r-sequence,
+or a different correction group whose order is not r^2. The latter
+remains open and is the more promising way to avoid the prime-value
+bottleneck.
