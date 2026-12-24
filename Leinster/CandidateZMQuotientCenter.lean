@@ -33,7 +33,10 @@ theorem candidateCore_complement_commutator (x : CandidateCore) :
     @SemidirectProduct.inr CandidateV CandidateK inferInstance inferInstance
       candidateZMAction
   have hx : x = SemidirectProduct.inl x.left * inrK x.right := by
-    simpa [inrK] using (SemidirectProduct.inl_left_mul_inr_right x).symm
+    simp [inrK]
+  have hx_inv : x⁻¹ =
+      (SemidirectProduct.inl x.left * inrK x.right)⁻¹ :=
+    congrArg Inv.inv hx
   have hK0 : x.right * candidateKGenerator⁻¹ * x.right⁻¹ =
       candidateKGenerator⁻¹ := by
     simp [mul_assoc, mul_comm, mul_left_comm]
@@ -59,8 +62,14 @@ theorem candidateCore_complement_commutator (x : CandidateCore) :
           inrK candidateKGenerator⁻¹ *
           (inrK x.right)⁻¹) *
         (SemidirectProduct.inl x.left)⁻¹ := by
-          nth_rewrite 1 [hx]
-          nth_rewrite 1 [hx]
+          conv_lhs =>
+            arg 1
+            arg 1
+            arg 2
+            rw [hx]
+          conv_lhs =>
+            arg 2
+            rw [hx_inv]
           simp only [map_inv, mul_inv_rev]
           group
     _ = inrK candidateKGenerator *
@@ -136,7 +145,8 @@ theorem candidateCore_central_mod_normal_pow_27
             (SemidirectProduct.inl x.left * SemidirectProduct.inr x.right) :=
               congrArg (QuotientGroup.mk' K) hx
       _ = QuotientGroup.mk' K (SemidirectProduct.inr x.right) := by
-            simp [hinlq]
+            rw [map_mul, hinlq]
+            simp
   have hright : x.right ^ 27 = 1 := by
     have hcard : Fintype.card CandidateK = 27 := by
       norm_num [CandidateK]
