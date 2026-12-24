@@ -42,23 +42,21 @@ noncomputable def candidateZMScalarAut : MulAut CandidateV :=
 /-- The scalar action has order dividing three. -/
 theorem candidateZMScalarAut_cube :
     candidateZMScalarAut ^ 3 = 1 := by
-  have hscalar : (candidateZMScalarUnit : ZMod 1729) ^ 3 = 1 := by
-    change (653 : ZMod 1729) ^ 3 = 1
-    decide
   ext x
-  change Multiplicative.ofAdd
+  change (candidateZMScalarUnit : ZMod 1729) *
       ((candidateZMScalarUnit : ZMod 1729) *
-        ((candidateZMScalarUnit : ZMod 1729) *
-          ((candidateZMScalarUnit : ZMod 1729) * x.toAdd))) =
-    Multiplicative.ofAdd x.toAdd
-  apply congrArg Multiplicative.ofAdd
+        ((candidateZMScalarUnit : ZMod 1729) * x.toAdd)) = x.toAdd
+  have hscalar : (candidateZMScalarUnit : ZMod 1729) ^ 3 = 1 := by
+    have hunit : (candidateZMScalarUnit : ZMod 1729) = 653 := by
+      simp [candidateZMScalarUnit]
+    rw [hunit]
+    decide
   calc
     (candidateZMScalarUnit : ZMod 1729) *
         ((candidateZMScalarUnit : ZMod 1729) *
           ((candidateZMScalarUnit : ZMod 1729) * x.toAdd)) =
         (candidateZMScalarUnit : ZMod 1729) ^ 3 * x.toAdd := by ring
-    _ = 1 * x.toAdd := by rw [hscalar]
-    _ = x.toAdd := by simp
+    _ = x.toAdd := by rw [hscalar]; simp
 
 /-- The scalar automorphism is not the identity. -/
 theorem candidateZMScalarAut_ne_one :
@@ -74,7 +72,8 @@ theorem candidateZMScalarAut_ne_one :
       candidateZMScalarUnit]
   rw [hval] at h'
   have hcast : (653 : ZMod 1729) = 1 := by simpa using h'
-  exact (by decide : (653 : ZMod 1729) ≠ 1) hcast
+  have hne : (653 : ZMod 1729) ≠ 1 := by decide
+  exact hne hcast
 
 /-- The scalar automorphism has exact order three. -/
 theorem candidateZMScalarAut_order :
@@ -123,7 +122,9 @@ theorem candidateZMAction_apply_generator :
 /-- The concrete semidirect-product core ZM(1729,27,653). -/
 abbrev CandidateCore := CandidateV ⋊[candidateZMAction] CandidateK
 
-deriving instance Fintype for CandidateCore
+instance : Fintype CandidateCore := by
+  change Fintype (CandidateV × CandidateK)
+  infer_instance
 
 /-- A vector fixed by the order-three scalar must be zero. -/
 theorem candidateZMScalar_fixed_eq_one
@@ -152,7 +153,7 @@ theorem candidateZMScalar_fixed_eq_one
           ((u : (ZMod 1729)ˣ) : ZMod 1729) * x.toAdd := by
             simp [mul_assoc]
       _ = ((u⁻¹ : (ZMod 1729)ˣ) : ZMod 1729) *
-          ((652 : ZMod 1729) * x.toAdd) := by rfl
+          ((652 : ZMod 1729) * x.toAdd) := by rw [hu]; ring
       _ = 0 := by rw [hmul]; simp
   change Multiplicative.ofAdd x.toAdd = Multiplicative.ofAdd 0
   rw [hzero]
@@ -161,12 +162,12 @@ theorem candidateZMScalar_fixed_eq_one
 /-- The square of the order-three scalar also has no nontrivial fixed point. -/
 theorem candidateZMScalar_sq_fixed_eq_one
     (x : CandidateV)
-    (h : candidateZMScalarAut ^ 2 x = x) : x = 1 := by
+    (h : (candidateZMScalarAut ^ 2) x = x) : x = 1 := by
   have h' : candidateZMScalarAut x = x := by
     calc
       candidateZMScalarAut x =
-          candidateZMScalarAut (candidateZMScalarAut ^ 2 x) := by rw [h]
-      _ = candidateZMScalarAut ^ 3 x := by
+          candidateZMScalarAut ((candidateZMScalarAut ^ 2) x) := by rw [h]
+      _ = (candidateZMScalarAut ^ 3) x := by
         simp [pow_succ, mul_assoc]
       _ = x := by simp [candidateZMScalarAut_cube]
   exact candidateZMScalar_fixed_eq_one x h'
@@ -230,45 +231,52 @@ theorem candidateZMScalarAut_moves_one :
   have hcast : (653 : ZMod 1729) = 1 := by
     simpa [candidateZMScalarAut, candidateZMScalarAddEquiv,
       candidateZMScalarUnit] using h'
-  exact (by norm_num : (653 : ZMod 1729) ≠ 1) hcast
+  have hne : (653 : ZMod 1729) ≠ 1 := by decide
+  exact hne hcast
 
 /-- The semidirect-product core is genuinely nonabelian. -/
 theorem candidateCore_nonabelian :
     ¬ ∀ x y : CandidateCore, x * y = y * x := by
   intro hcomm
+  let inlV : CandidateV →* CandidateCore :=
+    @SemidirectProduct.inl CandidateV CandidateK inferInstance inferInstance
+      candidateZMAction
+  let inrK : CandidateK →* CandidateCore :=
+    @SemidirectProduct.inr CandidateV CandidateK inferInstance inferInstance
+      candidateZMAction
   have hconj :
-      SemidirectProduct.inl
-          (candidateZMAction candidateKGenerator
-            (Multiplicative.ofAdd (1 : ZMod 1729))) =
-        SemidirectProduct.inl (Multiplicative.ofAdd (1 : ZMod 1729)) := by
+      inlV (candidateZMAction candidateKGenerator
+          (Multiplicative.ofAdd (1 : ZMod 1729))) =
+        inlV (Multiplicative.ofAdd (1 : ZMod 1729)) := by
     calc
-      SemidirectProduct.inl
-          (candidateZMAction candidateKGenerator
-            (Multiplicative.ofAdd (1 : ZMod 1729))) =
-          SemidirectProduct.inr candidateKGenerator *
-            SemidirectProduct.inl (Multiplicative.ofAdd (1 : ZMod 1729)) *
-            SemidirectProduct.inr candidateKGenerator⁻¹ :=
-        SemidirectProduct.inl_aut candidateKGenerator
+      inlV (candidateZMAction candidateKGenerator
+          (Multiplicative.ofAdd (1 : ZMod 1729))) =
+          inrK candidateKGenerator *
+            inlV (Multiplicative.ofAdd (1 : ZMod 1729)) *
+            inrK candidateKGenerator⁻¹ :=
+        @SemidirectProduct.inl_aut CandidateV CandidateK inferInstance inferInstance
+          candidateZMAction candidateKGenerator
           (Multiplicative.ofAdd (1 : ZMod 1729))
-      _ = SemidirectProduct.inl (Multiplicative.ofAdd (1 : ZMod 1729)) := by
+      _ = inlV (Multiplicative.ofAdd (1 : ZMod 1729)) := by
         calc
-          _ = (SemidirectProduct.inl (Multiplicative.ofAdd (1 : ZMod 1729)) *
-                SemidirectProduct.inr candidateKGenerator) *
-                SemidirectProduct.inr candidateKGenerator⁻¹ := by
-                  rw [hcomm (SemidirectProduct.inr candidateKGenerator)
-                    (SemidirectProduct.inl (Multiplicative.ofAdd (1 : ZMod 1729)))]
-          _ = SemidirectProduct.inl (Multiplicative.ofAdd (1 : ZMod 1729)) := by simp
+          _ = (inlV (Multiplicative.ofAdd (1 : ZMod 1729)) *
+                inrK candidateKGenerator) *
+                inrK candidateKGenerator⁻¹ := by
+                  rw [hcomm (inrK candidateKGenerator)
+                    (inlV (Multiplicative.ofAdd (1 : ZMod 1729)))]
+          _ = inlV (Multiplicative.ofAdd (1 : ZMod 1729)) := by simp [inlV, inrK]
   have hscalar :
       candidateZMScalarAut (Multiplicative.ofAdd (1 : ZMod 1729)) =
         Multiplicative.ofAdd (1 : ZMod 1729) := by
-    apply SemidirectProduct.inl_injective
+    apply (@SemidirectProduct.inl_injective CandidateV CandidateK inferInstance inferInstance
+      candidateZMAction)
     simpa [candidateZMAction_apply_generator] using hconj
   exact candidateZMScalarAut_moves_one hscalar
 
 /-- The order of the semidirect-product core. -/
 theorem candidateCore_card : Fintype.card CandidateCore = 46683 := by
-  simp [CandidateCore, CandidateV, CandidateK, Fintype.card_prod]
-  norm_num
+  change Fintype.card (CandidateV × CandidateK) = 46683
+  simp [CandidateV, CandidateK, Fintype.card_prod]
 
 /-- The core has odd order. -/
 theorem candidateCore_odd : Odd (Fintype.card CandidateCore) := by
