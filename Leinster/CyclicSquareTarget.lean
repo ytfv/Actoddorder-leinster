@@ -84,12 +84,14 @@ theorem cyclicSquare_three_normal_subgroup_obstruction
     (r m : ℕ) (hr : 5 ≤ r)
     (hsum : 1 + m + cyclicSquareCoreOrder r = 2 * r ^ 2)
     (hdiv : m ∣ cyclicSquareCoreOrder r) : False := by
-  have hmul : 5 * r ≤ r ^ 2 := Nat.mul_le_mul_right r hr
+  have hmul : 5 * r ≤ r ^ 2 := by
+    nlinarith [Nat.mul_le_mul_right r hr]
   have hmval : m = r ^ 2 - r - 2 := by
     simp [cyclicSquareCoreOrder] at hsum
     have hle : r + 2 ≤ r ^ 2 := by omega
     omega
   have hmpos : 0 < m := by rw [hmval]; omega
+  have hlarge : 3 * r + 5 < r ^ 2 := by nlinarith
   have hdiff : 2 * r + 3 < m := by
     rw [hmval]
     omega
@@ -101,23 +103,21 @@ theorem cyclicSquare_three_normal_subgroup_obstruction
   have hkpos : 0 < k := by
     by_contra h
     have hk0 : k = 0 := by omega
-    rw [hk0] at hk
+    subst k
     simp [cyclicSquareCoreOrder] at hk
   have hkne : k ≠ 1 := by
     intro hk1
-    rw [hk1] at hk
+    subst k
     rw [hN] at hk
     omega
   have hkge : 2 ≤ k := by omega
-  have hmul : 2 * m ≤ m * k := by
-    nlinarith [mul_nonneg (show 0 ≤ m by omega)
-      (show 0 ≤ k - 2 by omega)]
+  have hmul2 : 2 * m ≤ m * k := by
+    simpa [Nat.mul_comm] using Nat.mul_le_mul_left m hkge
   have hNlt : cyclicSquareCoreOrder r < 2 * m := by
     rw [hN]
     omega
   rw [hk] at hNlt
   omega
-
 
 
 /--
@@ -130,7 +130,7 @@ theorem cyclicSquare_core_correction_coprime (r : ℕ) :
   have h : Nat.Coprime r (r + 1) := by
     rw [Nat.coprime_self_add_right]
     exact (Nat.coprime_one_left r).symm
-  have hpow : Nat.Coprime (r ^ 2) (r + 1) := Nat.Coprime.pow_left 2 h
+  have hpow : Nat.Coprime (r ^ 2) (r + 1) := Nat.Coprime.pow_left h 2
   have hsum : Nat.Coprime (r ^ 2 + (r + 1)) (r ^ 2) :=
     (Nat.coprime_self_add_left).2 hpow.symm
   simpa [Nat.add_assoc] using hsum
