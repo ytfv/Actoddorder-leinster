@@ -484,7 +484,7 @@ attainable profile set. This is an additional proof obligation, not a
 consequence of abundance approximation.
 
 
-For the specific proposed squarefree form u=rv with r≡1 (mod v), there is
+For the specific proposed square-times-prime form u=rv with r≡1 (mod v), there is
 an immediate sharpened test: gcd(r+1,u)=1. Hence the exact equation would
 force
 
