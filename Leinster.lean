@@ -26,3 +26,5 @@ import Leinster.CyclicSquareCorrectionPrime
 import Leinster.CandidateCoreNormalSubgroups
 
 import Leinster.CandidateCoreNormalSum
+
+-- Isolated CI snapshot v8 after final semidirect commutator repair.
