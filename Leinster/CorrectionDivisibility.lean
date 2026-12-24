@@ -17,7 +17,8 @@ theorem denominator_dvd_of_exact_abundancy
     {a b n s : ℕ} (hab : Nat.Coprime a b)
     (heq : b * s = a * n) : b ∣ n := by
   have hdiv : b ∣ a * n := ⟨s, heq⟩
-  exact (Nat.Coprime.dvd_mul_left_cancel hab).mp hdiv
+  apply hab.symm.dvd_of_dvd_mul_right
+  simpa [Nat.mul_comm] using hdiv
 
 /-- The correction search can restrict to multiples of the reduced
 denominator without losing any exact solutions. -/
