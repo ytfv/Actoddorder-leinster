@@ -44,3 +44,5 @@ import Leinster.TowerThreeAdic
 
 import Leinster.TowerGrowth
 import Leinster.TowerSmallSearch
+
+import Leinster.TowerScan
