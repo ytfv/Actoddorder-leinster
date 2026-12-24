@@ -104,6 +104,7 @@ theorem second_zm_gcd_twentyseven :
 theorem second_zm_sigma_value :
     (Nat.divisors 87451).sum id = 111216 := by
   norm_num [Nat.divisors]
+  decide
 
 /-- The ZM divisor formula gives the exact core normal-subgroup sum. -/
 theorem second_zm_delta_formula :
@@ -118,10 +119,12 @@ theorem second_correction_prime : Nat.Prime 2789 := by
 theorem second_correction_cyclic_sigma :
     (Nat.divisors 2789).sum id = 2790 := by
   norm_num [Nat.divisors]
+  decide
 
 theorem second_correction_cyclic_square_sigma :
     (Nat.divisors 25).sum id = 31 := by
   norm_num [Nat.divisors]
+  decide
 
 theorem second_correction_delta :
     (31 : ℚ) / 25 * (2790 : ℚ) / 2789 =
