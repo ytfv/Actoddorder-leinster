@@ -51,9 +51,17 @@ theorem primeKernelTowerRatio_eq_iff (p t u : ℕ) (hp : 2 ≤ p) :
   · rintro rfl
     rfl
 
-/-- Exact prime-kernel ratio at the known p=1729, t=3 parameter. -/
-theorem primeKernelTowerRatio_1729_3 :
+/--
+Arithmetic evaluation at p=1729 and t=3 only. Since 1729 is composite,
+this is not an instance of the prime-kernel group theorem.
+-/
+theorem primeKernelTowerRatio_1729_3_arithmetic_only :
     primeKernelTowerRatio 1729 3 = (69173 : ℚ) / 46683 := by
+  norm_num [primeKernelTowerRatio]
+
+/-- A genuine prime-kernel example: p=13 and t=1. -/
+theorem primeKernelTowerRatio_13_1 :
+    primeKernelTowerRatio 13 1 = (53 : ℚ) / 39 := by
   norm_num [primeKernelTowerRatio]
 
 
