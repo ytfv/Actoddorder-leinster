@@ -94,9 +94,16 @@ theorem one_div_three_pow_lt_one (t : ℕ) (ht : 0 < t) :
     1 / (3 : ℚ) ^ t < 1 := by
   obtain ⟨k, hk⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : t ≠ 0)
   have hpowpos : (0 : ℚ) < (3 : ℚ) ^ k := by positivity
+  have hpowge : ∀ k : ℕ, (1 : ℚ) ≤ (3 : ℚ) ^ k := by
+    intro k
+    induction k with
+    | zero => norm_num
+    | succ k ih =>
+        rw [pow_succ]
+        nlinarith
   have hpow : (1 : ℚ) < (3 : ℚ) ^ t := by
     rw [hk, pow_succ]
-    nlinarith
+    nlinarith [hpowge k]
   have hden : (0 : ℚ) < (3 : ℚ) ^ t := by positivity
   exact (div_lt_iff₀ hden).2 (by nlinarith [hpow])
 
@@ -117,6 +124,8 @@ theorem primeKernelTowerRatio_eq_imp_exponent_bound
   have hsolve :
       (p : ℚ) * (2 * q - 3 + 1 / (3 : ℚ) ^ t) =
         1 - 1 / (3 : ℚ) ^ t := by
+    have hpowne : (3 : ℚ) ^ t ≠ 0 := by positivity
+    field_simp [hpowne] at hId ⊢
     nlinarith [hId]
   have hprodpos :
       (0 : ℚ) <
