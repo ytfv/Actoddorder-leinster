@@ -106,9 +106,9 @@ theorem fixedCoreCorrectionTarget (t : ℕ) :
         ((2849 : ℚ) * (3 : ℚ) ^ t - 1120) /
           (1729 * (3 : ℚ) ^ t) := by
     field_simp [hpowne]
-    <;> ring
+    <;> ring_nf
   rw [hcore]
   field_simp [hden, hpowne]
-  <;> ring
+  <;> ring_nf
 
 end Leinster
