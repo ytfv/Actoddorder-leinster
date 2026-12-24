@@ -133,12 +133,17 @@ theorem normalSubgroupOrderSumSubtype_mul_of_split
   unfold normalSubgroupOrderSumSubtype
   calc
     (∑ N : NormalSubgroups (G × A), Nat.card N.1) =
-        ∑ P : NormalSubgroups G × NormalSubgroups A,
+        ∑ N : NormalSubgroups (G × A),
+          Nat.card ((firstAxisKernel N.1).prod (secondAxisKernel N.1)) := by
+            apply Finset.sum_congr rfl
+            intro N hN
+            exact congrArg Nat.card (hSplit N)
+    _ = ∑ P : NormalSubgroups G × NormalSubgroups A,
           Nat.card (P.1.1.prod P.2.1) := by
-            exact Fintype.sum_equiv e
-              (fun N => Nat.card N.1)
+            change (∑ N : NormalSubgroups (G × A),
+              Nat.card ((e N).1.1.prod (e N).2.1)) = _
+            exact Equiv.sum_comp e
               (fun P => Nat.card (P.1.1.prod P.2.1))
-              (fun N => congrArg Nat.card (hSplit N))
     _ = ∑ P : NormalSubgroups G × NormalSubgroups A,
           Nat.card P.1.1 * Nat.card P.2.1 := by
             simp_rw [natCard_prod_subgroup]
