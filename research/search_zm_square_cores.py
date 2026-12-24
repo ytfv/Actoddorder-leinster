@@ -68,10 +68,11 @@ def local_order_profiles(kernel_factors, complement_factors):
             return
         for d in choices[i]:
             new_lcm = lcm(current_lcm, d)
-            if all(
-                (q ** exponent) % new_lcm == 0
+            complement_order = prod(
+                q ** exponent
                 for q, exponent in complement_factors.items()
-            ):
+            )
+            if complement_order % new_lcm == 0:
                 yield from recurse(i + 1, new_lcm, selected + [d])
 
     yield from recurse(0, 1, [])
