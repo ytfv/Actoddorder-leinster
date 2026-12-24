@@ -70,6 +70,6 @@ theorem cyclicSquareCoreOrder_strictMono :
   apply strictMono_nat_of_lt_succ
   intro r
   simp [cyclicSquareCoreOrder, pow_succ]
-  omega
+  nlinarith
 
 end Leinster
