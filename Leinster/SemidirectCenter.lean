@@ -95,7 +95,13 @@ theorem semidirect_center_card_dvd_action_kernel
       have hdiv : Nat.card f.range ∣
           Nat.card (⊤ : Subgroup φ.ker) :=
         Subgroup.card_dvd_of_le (le_top : f.range ≤ (⊤ : Subgroup φ.ker))
-      simpa only [Nat.card_eq_fintype_card] using hdiv
+      have e : (⊤ : Subgroup φ.ker) ≃ φ.ker where
+        toFun x := x.1
+        invFun x := ⟨x, by simp⟩
+        left_inv x := by ext; rfl
+        right_inv x := rfl
+      rw [Nat.card_congr e] at hdiv
+      exact hdiv
 
 
 /-- The commutator of a complement element with a kernel element is
@@ -106,7 +112,11 @@ theorem semidirect_inr_inl_commutator
         (SemidirectProduct.inr (φ := φ) k)⁻¹ *
         (SemidirectProduct.inl (φ := φ) v)⁻¹ =
       SemidirectProduct.inl (φ := φ) (φ k v * v⁻¹) := by
-  rw [← SemidirectProduct.inl_aut]
-  simp
+  calc
+    _ = SemidirectProduct.inl (φ k v) *
+        SemidirectProduct.inl v⁻¹ := by
+          rw [← SemidirectProduct.inl_aut (φ := φ) k v]
+    _ = SemidirectProduct.inl (φ k v * v⁻¹) := by
+          simp
 
 end Leinster
