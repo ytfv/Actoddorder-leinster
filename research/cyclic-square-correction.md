@@ -7,60 +7,86 @@ of orders 1, r, and r^2. Its normal-subgroup order sum is therefore
 
     D(C_(r^2)) = 1 + r + r^2.
 
-Consequently, if a finite group B satisfies
+The proposed core B has
 
     |B| = r^2 + r + 1,
-    D(B) = 2 r^2,
+    D(B) = 2 r^2.
 
-and every normal subgroup of B × C_(r^2) splits as a product of
-coordinate normal subgroups, then
+The correction is automatically coprime to the core:
+\[
+\gcd(r^2,r^2+r+1)=1,
+\]
+because any common divisor divides r^2 and r^2+r+1, hence divides
+r+1, and \(\gcd(r,r+1)=1\).
 
-    D(B × C_(r^2))
-      = D(B) D(C_(r^2))
-      = 2 r^2 (1+r+r^2)
-      = 2 |B| r^2
-      = 2 |B × C_(r^2)|.
+Therefore every subgroup of B×C_(r^2) splits as a product of its
+coordinate projections by the coprime-order splitting theorem in
+Leinster/CoprimeProduct.lean. In particular, normal subgroups split,
+and the normal-subgroup order sum is multiplicative across the two
+factors. Consequently,
 
-Thus the product is Leinster. If B is nonabelian and both factors
-have odd order, this gives an odd-order nonabelian Leinster group.
+\[
+D(B\times C_{r^2})
+ =D(B)D(C_{r^2})
+ =2r^2(1+r+r^2)
+ =2|B|r^2
+ =2|B\times C_{r^2}|.
+\]
 
-The exact arithmetic identity is formalised in
-`Leinster/CyclicSquareTarget.lean`, imported by the root `Leinster.lean`.
-This formalisation is conditional: it does not construct B or establish
-the normal-subgroup splitting hypothesis.
+If B is nonabelian and both factors have odd order, this gives an
+odd-order nonabelian Leinster group.
+
+The coprimality statement is now formalised as
+\`cyclicSquare_core_correction_coprime\` in
+\`Leinster/CyclicSquareTarget.lean\`, and the group-cardinality version
+is \`cyclicSquare_group_orders_coprime\`. The coordinate-splitting
+theorem is already available in \`Leinster/CoprimeProduct.lean\`.
+The multiplicativity of the normal-subgroup sum should be connected
+formally to that splitting theorem.
 
 ## Actual bottleneck
 
 The unresolved problem is now sharply stated:
 
 > Find infinitely many primes r and nonabelian odd-order groups B_r
-> with |B_r| = r^2+r+1 and D(B_r)=2r^2, and prove that the normal
-> subgroups of B_r × C_(r^2) split.
+> with |B_r| = r^2+r+1 and D(B_r)=2r^2.
 
-The order condition forces r^2+r+1 to be odd for odd r, as required.
-The correction factor C_(r^2) is not coprime to B_r in general, so the
-ordinary coprime direct-product theorem is not available. A Goursat
-argument, or a direct classification of normal subgroups in the product,
-is essential.
+There is no remaining Goursat obstruction in the product with C_(r^2).
+The difficulty is constructing the cores B_r with the exact order and
+normal-subgroup sum, and proving that they form an infinite family.
+
+## A small structural obstruction
+
+A core B with exactly three normal subgroups 1, K, B cannot meet the
+target for r≥5. The required middle order is
+\[
+|K|=r^2-r-2=(r-2)(r+1),
+\]
+but it would have to divide |B|=r²+r+1, and the difference between
+these two numbers is 2r+3, strictly between 0 and |K|. This obstruction
+is formalised in \`cyclicSquare_three_normal_subgroup_obstruction\`.
+
+Thus any successful core needs a richer normal-subgroup lattice.
 
 ## Relation to the known cyclic-extension method
 
 De Medts–Maróti's cyclic-extension method reduces many constructions to
-the exact rational abundancy preimage problem `δ(n)=q`. They explicitly
-note that even special rational targets can encode difficult open
-problems related to odd perfect numbers. The present cyclic-square route
-avoids that particular cyclic preimage equation only if the groups B_r
-can be constructed directly; it does not by itself solve the structural
-or infinitude problem.
+the exact rational abundancy preimage problem \(\delta(n)=q\). They note
+that even special rational targets can encode difficult open problems
+related to odd perfect numbers. The cyclic-square route avoids that
+particular cyclic preimage equation only if the groups B_r can be
+constructed directly; it does not by itself solve the structural or
+infinitude problem.
 
 ## Lean status
 
-- `Leinster/CyclicSquareTarget.lean`: formalises the target order,
-  normal-sum identity, and correction ratio.
-- `Leinster/Infinitude.lean`: formalises that a strictly increasing
+- \`Leinster/CyclicSquareTarget.lean\`: formalises the target order,
+  normal-sum identity, correction ratio, and automatic coprimality.
+- \`Leinster/CoprimeProduct.lean\`: proves every subgroup splits when
+  the factor orders are coprime.
+- \`Leinster/Infinitude.lean\`: formalises that a strictly increasing
   family of qualifying group orders implies the infinitude statement.
-- Missing: a construction of B_r, a proof of its normal-subgroup sum,
-  the product splitting theorem for this family, and a strictly
-  increasing family parameter r for which all these hold.
+- Missing: a construction of B_r, its normal-subgroup sum, and a
+  strictly increasing family parameter r for which these hold.
 
 No infinitude theorem is claimed by this route at present.
