@@ -109,4 +109,44 @@ theorem kernelPrime_reduced_denominator_support
       _ = g * ((C / g) * X) := by ac_rfl
   exact hcop.dvd_of_dvd_mul_left ⟨T, hcancel⟩
 
+
+/--
+A product of two odd normal-subgroup sums cannot satisfy the Leinster
+equation, since the right side is even. This is the parity obstruction
+for a correction made solely from odd-kernel Frobenius factors.
+-/
+theorem odd_normal_sum_product_not_leinster
+    (Dcore Dcorr order : ℕ)
+    (hcore : Odd Dcore)
+    (hcorr : Odd Dcorr)
+    (h : Dcore * Dcorr = 2 * order) :
+    False := by
+  rcases hcore with ⟨a, ha⟩
+  rcases hcorr with ⟨b, hb⟩
+  rw [ha, hb] at h
+  omega
+
+/--
+The normal-subgroup sum 1+u(1+q) of a prime-kernel Frobenius factor
+is odd when both kernel and complement orders are odd.
+-/
+theorem frobenius_prime_kernel_sum_odd
+    (u q : ℕ) (hu : Odd u) (hq : Odd q) :
+    Odd (1 + u * (1 + q)) := by
+  rcases hu with ⟨a, ha⟩
+  rcases hq with ⟨b, hb⟩
+  refine ⟨a + (2 * a + 1) * b, ?_⟩
+  rw [ha, hb]
+  omega
+
+/--
+A cyclic prime correction of odd order has even normal-subgroup sum.
+-/
+theorem cyclic_odd_prime_correction_sum_even
+    (ell : ℕ) (hell : Odd ell) :
+    Even (ell + 1) := by
+  rcases hell with ⟨k, hk⟩
+  refine ⟨k + 1, ?_⟩
+  omega
+
 end Leinster
