@@ -7,9 +7,7 @@ variable {G H : Type*} [Group G] [Group H] [Fintype G] [Fintype H]
 
 private def prodSubgroupEquiv (A : Subgroup G) (B : Subgroup H) :
     A.prod B ≃ A × B where
-  toFun x := by
-    change x.1.1 ∈ A ∧ x.1.2 ∈ B at x.2
-    exact (⟨⟨x.1.1, x.2.1⟩, ⟨x.1.2, x.2.2⟩⟩)
+  toFun x := ⟨⟨x.1.1, x.2.1⟩, ⟨x.1.2, x.2.2⟩⟩
   invFun x := by
     refine ⟨(x.1.1, x.2.1), ?_⟩
     exact ⟨x.1.2, x.2.2⟩
@@ -78,7 +76,7 @@ private def subgroupEquivOfCoprimeCard
   toFun N := (Subgroup.map (MonoidHom.fst G H) N,
     Subgroup.map (MonoidHom.snd G H) N)
   invFun P := P.1.prod P.2
-  left_inv N := subgroup_eq_prod_of_coprime_card N hcop
+  left_inv N := (subgroup_eq_prod_of_coprime_card N hcop).symm
   right_inv P := by
     rcases P with ⟨A, B⟩
     apply Prod.ext
@@ -88,7 +86,9 @@ private def subgroupEquivOfCoprimeCard
         rcases (Subgroup.mem_map).1 hx with ⟨z, hz, hzx⟩
         rcases z with ⟨a, b⟩
         have hm : a ∈ A ∧ b ∈ B := (Subgroup.mem_prod).1 hz
-        simpa [hzx] using hm.1
+        have hax : a = x := by simpa using hzx
+        subst x
+        exact hm.1
       · intro hx
         apply (Subgroup.mem_map).2
         refine ⟨(x, 1), ?_, ?_⟩
@@ -100,7 +100,9 @@ private def subgroupEquivOfCoprimeCard
         rcases (Subgroup.mem_map).1 hy with ⟨z, hz, hzy⟩
         rcases z with ⟨a, b⟩
         have hm : a ∈ A ∧ b ∈ B := (Subgroup.mem_prod).1 hz
-        simpa [hzy] using hm.2
+        have hby : b = y := by simpa using hzy
+        subst y
+        exact hm.2
       · intro hy
         apply (Subgroup.mem_map).2
         refine ⟨(1, y), ?_, ?_⟩
@@ -149,6 +151,7 @@ theorem normalSubgroupOrderSum_coprime_product
         (fun N => normalSubgroupOrderTerm_coprime_product N hcop)
     _ = normalSubgroupOrderSum G * normalSubgroupOrderSum H := by
       rw [Fintype.sum_prod_type]
-      simp [normalSubgroupOrderSum, Finset.mul_sum]
+      simp only [normalSubgroupOrderSum]
+      rw [← Finset.mul_sum, ← Finset.sum_mul]
 
 end Leinster
