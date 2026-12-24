@@ -68,6 +68,21 @@ theorem cyclicSquarePellR_odd (n : ℕ) :
       rw [hk']
       ring
 
+
+/-- The second Pell coordinate is always odd as well. -/
+theorem cyclicSquarePellS_odd (n : ℕ) :
+    Odd (cyclicSquarePellS n) := by
+  induction n with
+  | zero => norm_num [cyclicSquarePellS, cyclicSquarePellPair, Odd]
+  | succ n ih =>
+      rcases ih with ⟨k, hk⟩
+      have hk' : (cyclicSquarePellPair n).2 = 2 * k + 1 := by
+        simpa [cyclicSquarePellS] using hk
+      refine ⟨28 * (cyclicSquarePellPair n).1 + 97 * k + 62, ?_⟩
+      simp only [cyclicSquarePellS, cyclicSquarePellPair]
+      rw [hk']
+      ring
+
 /-- Both coordinates are congruent to one modulo three. -/
 theorem cyclicSquarePellPair_mod_three (n : ℕ) :
     cyclicSquarePellR n % 3 = 1 ∧ cyclicSquarePellS n % 3 = 1 := by
@@ -81,6 +96,15 @@ theorem cyclicSquarePellPair_mod_three (n : ℕ) :
         simpa [cyclicSquarePellS] using ih.2
       simp only [cyclicSquarePellR, cyclicSquarePellS, cyclicSquarePellPair]
       constructor <;> omega
+
+
+/-- The Pell denominator s is never divisible by three. -/
+theorem cyclicSquarePellS_not_dvd_three (n : ℕ) :
+    ¬ 3 ∣ cyclicSquarePellS n := by
+  have hs := (cyclicSquarePellPair_mod_three n).2
+  intro h
+  have hzero : cyclicSquarePellS n % 3 = 0 := Nat.dvd_iff_mod_eq_zero.mp h
+  omega
 
 /-- The candidate parameter r is always 1 modulo three. -/
 theorem cyclicSquarePellR_mod_three (n : ℕ) :
