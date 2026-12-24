@@ -187,8 +187,17 @@ theorem normal_of_le_normal_cyclic
   have hyH : g * x * g⁻¹ ∈ H := hH.conj_mem x hxH g
   let yH : H := ⟨g * x * g⁻¹, hyH⟩
   have hxN' : xH ∈ N' := hx
+  have horderX : orderOf xH = orderOf x :=
+    orderOf_injective H.subtype Subtype.val_injective xH
+  have horderY : orderOf yH = orderOf (g * x * g⁻¹) :=
+    orderOf_injective H.subtype Subtype.val_injective yH
+  have horderConj : orderOf (g * x * g⁻¹) = orderOf x := by
+    simpa [MulAut.conj_apply] using (MulAut.conj g).orderOf_eq x
   have horder : orderOf yH = orderOf xH := by
-    simp [xH, yH, orderOf_conj]
+    calc
+      orderOf yH = orderOf (g * x * g⁻¹) := horderY
+      _ = orderOf x := horderConj
+      _ = orderOf xH := horderX.symm
   have hdiv : orderOf yH ∣ Nat.card N' := by
     rw [horder]
     exact Subgroup.orderOf_dvd_natCard N' hxN'
