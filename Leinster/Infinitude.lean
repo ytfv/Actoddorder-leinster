@@ -28,12 +28,15 @@ theorem hasOddOrderNonabelianLeinster_of_group
     HasOddOrderNonabelianLeinster (Fintype.card G) := by
   classical
   let n := Fintype.card G
-  let e : G ≃ Fin n := Fintype.equivFinOfCardEq (by rfl)
-  letI : Group (Fin n) := e.symm.group
+  let e₀ : G ≃ Fin n := Fintype.equivFinOfCardEq (by rfl)
+  letI : Group (Fin n) := e₀.symm.group
+  let e : G ≃* Fin n :=
+    { toEquiv := e₀
+      map_mul' := by intro x y; rfl }
   refine ⟨inferInstance, ?_, ?_⟩
   · constructor
     · change normalSubgroupOrderSum (Fin n) = 2 * Fintype.card (Fin n)
-      rw [← normalSubgroupOrderSum_congr e.mulEquiv]
+      rw [← normalSubgroupOrderSum_congr e]
       simpa [n] using h.1
     · simpa [n] using h.2
   · rcases hnonabelian with ⟨x, y, hxy⟩
