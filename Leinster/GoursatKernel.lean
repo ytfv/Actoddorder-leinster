@@ -94,4 +94,25 @@ theorem firstProjection_conj_eq_quotient
   change (g * p * g⁻¹) / p ∈ K
   simpa [div_eq_mul_inv] using hcomm
 
+/--
+If the second factor has exponent dividing n, then every element of the
+first projection has its n-th power in the first-axis kernel. This is
+the elementary exponent half of the common-quotient argument.
+-/
+theorem firstProjection_pow_mem_kernel
+    (N : Subgroup (G × A)) (n : ℕ)
+    (hexp : ∀ a : A, a ^ n = 1)
+    {p : G} (hp : p ∈ firstProjection N) :
+    p ^ n ∈ firstAxisKernel N := by
+  rcases (Subgroup.mem_map).1 hp with ⟨z, hz, hzp⟩
+  rcases z with ⟨x, a⟩
+  change (x, a) ∈ N at hz
+  change x = p at hzp
+  subst x
+  have hpow : (p, a) ^ n ∈ N := N.pow_mem hz n
+  change (p ^ n, a ^ n) ∈ N at hpow
+  rw [hexp a] at hpow
+  change (p ^ n, 1) ∈ N
+  exact hpow
+
 end Leinster
