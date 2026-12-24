@@ -12,9 +12,20 @@ necessary arithmetic condition before any prime-search argument.
 namespace Leinster
 
 /--
-Euclid cancellation in the form needed for the kernel-prime correction:
-if D is coprime to C and P, and D divides C * (R * U * P), then
-D divides R * U.
+The reduced-denominator form of Euclid cancellation: if D is coprime to
+the fixed numerator C and D divides C * (R * U * P), then D divides
+the correction order R * U * P. This is the form needed when the
+denominator has first been reduced by its gcd with the target numerator.
+-/
+theorem kernelPrime_denominator_support_general
+    (D C P R U : ℕ)
+    (hDC : Nat.Coprime D C)
+    (hdiv : D ∣ C * (R * U * P)) :
+    D ∣ R * U * P :=
+  hDC.dvd_of_dvd_mul_left hdiv
+
+/--
+If D is also coprime to P, the module-prime part can be cancelled too.
 -/
 theorem kernelPrime_denominator_support
     (D C P R U : ℕ)
@@ -23,8 +34,24 @@ theorem kernelPrime_denominator_support
     (hdiv : D ∣ C * (R * U * P)) :
     D ∣ R * U := by
   have h₁ : D ∣ R * U * P :=
-    hDC.dvd_of_dvd_mul_left hdiv
+    kernelPrime_denominator_support_general D C P R U hDC hdiv
   exact hDP.dvd_of_dvd_mul_right h₁
+
+/--
+Cross-multiplying the prime-kernel correction equation gives the
+reduced-denominator support conclusion. Here T stands for the product
+of the correction numerators, while U is the product of their kernel
+primes. The denominator D is assumed already coprime to the fixed
+numerator C.
+-/
+theorem kernelPrime_denominator_support_general_of_identity
+    (D C P R U T : ℕ)
+    (hDC : Nat.Coprime D C)
+    (h : D * T = C * (R * U * P)) :
+    D ∣ R * U * P := by
+  apply kernelPrime_denominator_support_general D C P R U hDC
+  refine ⟨T, ?_⟩
+  simpa [Nat.mul_assoc] using h.symm
 
 /--
 Cross-multiplying the prime-kernel correction equation gives the
