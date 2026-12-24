@@ -209,6 +209,8 @@ theorem p4AugmentedT3_gt_order
       p4AugmentedTheta r (p ^ 4 * U4)
         (p4CoreT3 p U0 U2 U3 U4) := by
   have hcore := p4CoreT3_gt_order hp h0 h2 h3 hU4
+  have hscaled := mul_lt_mul_of_pos_left hcore
+    (show 0 < 6 * (r + 1) by positivity)
   unfold p4AugmentedTheta
   nlinarith
 
