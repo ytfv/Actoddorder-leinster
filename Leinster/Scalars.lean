@@ -57,7 +57,7 @@ theorem scalar_thirteen_fixed_point_eq_zero (x : ZMod 13)
       (2 : ZMod 13) * x = (3 : ZMod 13) * x - x := by ring
       _ = x - x := by rw [h]
       _ = 0 := by ring
-  have hcoeff : (7 : ZMod 13) * 2 = 1 := by norm_num
+  have hcoeff : (7 : ZMod 13) * 2 = 1 := by decide
   calc
     x = (1 : ZMod 13) * x := by simp
     _ = ((7 : ZMod 13) * 2) * x := by rw [hcoeff]
@@ -73,7 +73,7 @@ theorem scalar_nineteen_fixed_point_eq_zero (x : ZMod 19)
       (6 : ZMod 19) * x = (7 : ZMod 19) * x - x := by ring
       _ = x - x := by rw [h]
       _ = 0 := by ring
-  have hcoeff : (16 : ZMod 19) * 6 = 1 := by norm_num
+  have hcoeff : (16 : ZMod 19) * 6 = 1 := by decide
   calc
     x = (1 : ZMod 19) * x := by simp
     _ = ((16 : ZMod 19) * 6) * x := by rw [hcoeff]

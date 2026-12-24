@@ -1,5 +1,7 @@
 import Mathlib
 
+set_option maxRecDepth 1000000
+
 /-!
 # Arithmetic for the Zassenhaus metacyclic presentation of the core
 

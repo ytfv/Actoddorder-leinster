@@ -105,15 +105,27 @@ theorem semidirect_inr_inl_commutator
         (SemidirectProduct.inr (φ := φ) k)⁻¹ *
         (SemidirectProduct.inl (φ := φ) v)⁻¹ =
       SemidirectProduct.inl (φ := φ) (φ k v * v⁻¹) := by
+  have hkinv :
+      (SemidirectProduct.inr (φ := φ) k)⁻¹ =
+        SemidirectProduct.inr (φ := φ) k⁻¹ := by simp
+  have hvinv :
+      (SemidirectProduct.inl (φ := φ) v)⁻¹ =
+        SemidirectProduct.inl (φ := φ) v⁻¹ := by simp
   calc
     SemidirectProduct.inr (φ := φ) k *
         SemidirectProduct.inl (φ := φ) v *
         (SemidirectProduct.inr (φ := φ) k)⁻¹ *
         (SemidirectProduct.inl (φ := φ) v)⁻¹ =
-      SemidirectProduct.inl (φ := φ) (φ k v) *
-        (SemidirectProduct.inl (φ := φ) v)⁻¹ := by
-          rw [← SemidirectProduct.inl_aut (φ := φ) k v]
+      (SemidirectProduct.inr (φ := φ) k *
+        SemidirectProduct.inl (φ := φ) v *
+        SemidirectProduct.inr (φ := φ) k⁻¹) *
+        SemidirectProduct.inl (φ := φ) v⁻¹ := by
+          rw [hkinv, hvinv]
+          group
+    _ = SemidirectProduct.inl (φ := φ) (φ k v) *
+        SemidirectProduct.inl (φ := φ) v⁻¹ := by
+          rw [SemidirectProduct.inl_aut]
     _ = SemidirectProduct.inl (φ := φ) (φ k v * v⁻¹) := by
-          exact ((SemidirectProduct.inl (φ := φ)).map_mul _ _).symm
+          rw [← (SemidirectProduct.inl (φ := φ)).map_mul]
 
 end Leinster
