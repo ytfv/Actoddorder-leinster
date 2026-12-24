@@ -1,0 +1,27 @@
+name: Research arithmetic modules
+
+on:
+  pull_request:
+    paths:
+      - 'Leinster/PrimeThreeCorrection.lean'
+      - 'Leinster/PrimeKernelCyclicCorrection.lean'
+      - 'lakefile.lean'
+      - 'lean-toolchain'
+      - '.github/workflows/research-modules.yml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify locked toolchain
+        run: lake --version
+      - name: Fetch Mathlib cache
+        run: lake exe cache get
+      - name: Build focused arithmetic modules
+        run: lake build Leinster.PrimeThreeCorrection Leinster.PrimeKernelCyclicCorrection
