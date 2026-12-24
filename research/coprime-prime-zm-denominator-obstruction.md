@@ -93,8 +93,32 @@ module condition q≡1 mod 7, every viable q must satisfy
 \[
 \boxed{q\equiv1\pmod{28}.}
 \]
-This is a necessary condition for the coprime-prime ZM correction
-route, not an existence result.
+
+## A pairwise-distinguishability restriction
+
+Fix p≥11. Suppose a solution had q≡1 mod p. Since q≡1 mod 28,
+the gcd in (2) is either 6 (if q≡1 mod 3) or 2 (if q≡2 mod 3);
+p does not divide A. Hence
+\[
+k\equiv 5\pmod p
+\quad\text{or}\quad
+k\equiv15\pmod p.
+\]
+Neither residue is 1 for any prime p≥11, contradicting (3).
+Therefore every solution for fixed p≥11 must satisfy
+\[
+q\not\equiv1\pmod p.
+\]
+But every prime divisor of m is 1 modulo p, so q∤m. If also q≠p,
+the prime q occurs in the total group order
+\(21q^3mp^t\) with exponent exactly three. For a family with fixed p
+and distinct q-parameters, each q is absent from every other
+correction kernel m, so the resulting group orders are pairwise
+distinct. Thus the pairwise-nonisomorphism part would follow
+automatically from an infinite solution family for one fixed p≥11.
+
+This removes a packaging obstacle; it does not produce the required
+infinite set of solutions.
 
 ## Infinite excluded congruence classes for each fixed p
 
@@ -125,12 +149,12 @@ Dirichlet supplies infinitely many such q.
 
 ## What this does and does not prove
 
-This rules out infinitely many q-parameters in each fixed p-family,
-and gives a necessary divisibility/congruence test for every proposed
-(q,p,t,m). It does **not** rule out the remaining q residue classes,
-does not show that no pairs (q,p,t,m) exist, and certainly does not
+This gives a necessary divisibility/congruence test for every proposed
+(q,p,t,m), and rules out infinitely many q-parameters in each fixed
+p-family. It does **not** rule out the remaining q residue classes,
+does not show that any tuples (q,p,t,m) exist, and certainly does not
 prove infinitude or finiteness of odd-order Leinster groups.
 
-The unresolved task is now especially concrete: determine whether any
-remaining q can make A/gcd(A,42p^t) have all prime factors congruent
-to 1 modulo p, and then satisfy the full exact abundancy equation (1).
+The unresolved task is to determine whether any remaining q can make
+A/gcd(A,42p^t) have all prime factors congruent to 1 modulo p, and then
+satisfy the full exact abundancy equation (1).
