@@ -46,4 +46,5 @@ import Leinster.TowerGrowth
 import Leinster.TowerSmallSearch
 
 import Leinster.TowerScan
+import Leinster.CandidateGroupCertificate
 import Leinster.CorrectionDivisibility
