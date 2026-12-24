@@ -91,7 +91,7 @@ theorem fixedCoreCorrectionTarget (t : ℕ) :
     fixedCoreCorrectionDenominator
   have hp : (0 : ℚ) < (3 : ℚ) ^ t := by positivity
   have hpow : (1 : ℚ) ≤ (3 : ℚ) ^ t :=
-    one_le_pow₀ (by norm_num : (1 : ℚ) ≤ 3) t
+    one_le_pow₀ (by norm_num : (1 : ℚ) ≤ 3)
   have hnat : 1120 ≤ 2849 * 3 ^ t := by
     have hq : (1120 : ℚ) ≤ 2849 * (3 : ℚ) ^ t := by nlinarith [hpow]
     exact_mod_cast hq
@@ -102,6 +102,6 @@ theorem fixedCoreCorrectionTarget (t : ℕ) :
   have hden : (2849 : ℚ) * (3 : ℚ) ^ t - 1120 ≠ 0 := ne_of_gt hd
   have hpowne : (3 : ℚ) ^ t ≠ 0 := ne_of_gt hp
   field_simp [hden, hpowne]
-  <;> ring_nf
+  <;> ring_nf_nf
 
 end Leinster
