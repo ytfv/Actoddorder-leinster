@@ -6,7 +6,7 @@ concurrency:
 
 on:
   push:
-    branches: [main]
+    branches: [main, "cyclic-square-pell-action-v2"]
   pull_request:
   workflow_dispatch:
 
