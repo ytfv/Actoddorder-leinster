@@ -3,6 +3,9 @@ import Leinster.GoursatKernel
 
 namespace Leinster
 
+set_option maxRecDepth 1000000
+set_option maxHeartbeats 2000000
+
 /-- In multiplicative notation, the candidate scalar is the 653rd power map. -/
 theorem candidateZMScalarAut_apply (v : CandidateV) :
     candidateZMScalarAut v = v ^ 653 := by
@@ -30,7 +33,7 @@ theorem candidateCore_complement_commutator (x : CandidateCore) :
         (candidateZMScalarAut x.left * x.left⁻¹) := by
   have hx : x = SemidirectProduct.inl x.left *
       SemidirectProduct.inr x.right :=
-    SemidirectProduct.inl_left_mul_inr_right x
+    (SemidirectProduct.inl_left_mul_inr_right x).symm
   have hK0 : x.right * candidateKGenerator⁻¹ * x.right⁻¹ =
       candidateKGenerator⁻¹ := by
     simp [mul_assoc, mul_comm, mul_left_comm]
@@ -83,8 +86,9 @@ theorem candidateCore_central_mod_normal_pow_27
   have hcomm :
       SemidirectProduct.inl
           (candidateZMScalarAut x.left * x.left⁻¹) ∈ K := by
-    simpa [candidateCore_complement_commutator] using
-      hcentral (SemidirectProduct.inr candidateKGenerator)
+    have hh := hcentral (SemidirectProduct.inr candidateKGenerator)
+    rw [← map_inv, candidateCore_complement_commutator] at hh
+    exact hh
   have hdiff : candidateZMScalarAut x.left * x.left⁻¹ ∈ W := hcomm
   have hpow : x.left ^ 652 ∈ W := by
     rw [candidateZMScalarAut_apply] at hdiff
