@@ -236,7 +236,7 @@ theorem p4AugmentedT3_gt_order
   have hextra : 0 ≤ (r + 6) * (p ^ 4 * U4) := by
     positivity
   unfold p4AugmentedWeightedT
-  linarith
+  nlinarith [hscale, hbase, hextra]
 
 
 end Leinster
