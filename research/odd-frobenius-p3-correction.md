@@ -133,3 +133,22 @@ obstruction to solving the resulting lattice equation.
 
 The determinant calculation is elementary and is being added to the Lean
 project. No infinitude theorem is claimed yet.
+
+
+## 6. A necessary divisibility condition on the Frobenius prime
+
+The compact equation
+
+    S+uL=(u(p^3-p^2-p-1)-1)|B|
+
+has a strong immediate consequence on reducing modulo u:
+
+    S+|B| ≡ 0 (mod u).
+
+Since S is the sum of the proper normal-subgroup orders of the core and the whole group contributes |B|, the left side is precisely the full normal-subgroup sum D(B). Thus
+
+    u | D(B).
+
+In particular, the prime u cannot be selected independently by Dirichlet's theorem in the progression u ≡ 1 (mod p^3). It must be a prime divisor of the already-constructed integer D(B), and that divisor must also satisfy the required congruence. This is a substantial extra arithmetic constraint, not supplied by the determinant calculation or the proposed lattice coverage.
+
+The Lean file Leinster/OddFrobeniusCorrection.lean now proves the general integer divisibility statement oddFrobeniusEquation_forces_dvd and its exact factorization oddFrobeniusEquation_mod. This does not solve the prime-divisor problem, but it prevents future correction arguments from silently choosing an unrelated prime.
