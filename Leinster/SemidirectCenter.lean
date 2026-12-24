@@ -157,14 +157,14 @@ theorem semidirect_inl_commutator
         (SemidirectProduct.inl a)⁻¹ *
         (SemidirectProduct.inl v)⁻¹ := by
           rw [mul_inv_rev]
-          simp only [← map_inv, mul_assoc]
+          simp only [SemidirectProduct.inv_right, mul_assoc]
     _ = SemidirectProduct.inl a *
         SemidirectProduct.inl (φ k v) *
         (SemidirectProduct.inl a)⁻¹ *
         (SemidirectProduct.inl v)⁻¹ := by
           rw [SemidirectProduct.inl_aut]
     _ = SemidirectProduct.inl (φ k v * v⁻¹) := by
-          simp only [← map_inv, ← map_mul]
+          simp only [SemidirectProduct.inv_left, SemidirectProduct.mul_left]
           congr 1
           abel
 
