@@ -23,27 +23,28 @@ def oddZMKernelTarget (q : ℚ) (t : ℕ) : ℚ :=
     (42 * q ^ 3 / (29 * q ^ 3 + 1) - 1)
 
 /-- Closed form of the only remaining candidate, t = 1. -/
-theorem oddZMKernelTarget_one (q : ℚ) :
+theorem oddZMKernelTarget_one (q : ℚ)
+    (hden : 29 * q ^ 3 + 1 ≠ 0) :
     oddZMKernelTarget q 1 =
       3 * (13 * q ^ 3 - 1) / (29 * q ^ 3 + 1) := by
-  have hden : (29 : ℚ) * q ^ 3 + 1 ≠ 0 := by positivity
+  have hden' : 1 + q ^ 3 * 29 ≠ 0 := by nlinarith [hden]
   unfold oddZMKernelTarget
   norm_num
-  field_simp [hden]
+  field_simp [hden, hden']
   <;> ring
 
 /-- For q ≥ 1, the t = 1 target is strictly between 1 and 39/29. -/
 theorem oddZMKernelTarget_one_bounds (q : ℚ) (hq : 1 ≤ q) :
     1 < oddZMKernelTarget q 1 ∧
       oddZMKernelTarget q 1 < 39 / 29 := by
-  rw [oddZMKernelTarget_one]
-  have hx : 1 ≤ q ^ 3 := by nlinarith [hq]
   have hden : (0 : ℚ) < 29 * q ^ 3 + 1 := by positivity
+  rw [oddZMKernelTarget_one q (ne_of_gt hden)]
+  have hx : 1 ≤ q ^ 3 := one_le_pow₀ hq 3
   constructor
   · apply (lt_div_iff₀ hden).2
     nlinarith [hx]
   · apply (div_lt_iff₀ hden).2
-    nlinarith
+    nlinarith [hx]
 
 /-- The t = 2 target is always strictly below 8/7. -/
 theorem oddZMKernelTarget_two_lt_eight_sevenths
