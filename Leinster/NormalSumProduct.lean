@@ -192,7 +192,9 @@ private theorem axisKernels_eq_projections_of_prod
         exact (Subgroup.mem_prod).2 ⟨hg, one_mem _⟩
       exact hmem
   · apply le_antisymm
-    · exact secondAxisKernel_le_secondProjection N
+    · intro a ha
+      apply (Subgroup.mem_map).2
+      exact ⟨(1, a), ha, rfl⟩
     · intro a ha
       have hmem : (1, a) ∈ N := by
         rw [h]
