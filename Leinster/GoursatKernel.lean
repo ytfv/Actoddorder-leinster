@@ -217,4 +217,38 @@ theorem subgroup_eq_prod_axisKernels
     simpa using hmul
 
 
+/--
+A 3-primary bound on the center of the first-axis quotient supplies
+the missing exponent hypothesis in the coprime-kernel argument.
+The explicit central-membership premise isolates the remaining
+candidate-specific task: proving that the projected elements really
+lie in this center.
+-/
+theorem firstProjection_le_kernel_of_center_card_dvd
+    (N : Subgroup (G × A)) (hN : N.Normal) (k : ℕ)
+    (hcenterCard :
+      Nat.card (Subgroup.center
+        (QuotientGroup.quotient (firstAxisKernel N))) ∣ 3 ^ k)
+    (hcentral : ∀ p : G, p ∈ firstProjection N →
+      QuotientGroup.mk' (firstAxisKernel N) p ∈
+        Subgroup.center (QuotientGroup.quotient (firstAxisKernel N)))
+    (hexp : ∀ a : A, a ^ 833 = 1) :
+    firstProjection N ≤ firstAxisKernel N := by
+  apply firstProjection_le_kernel_of_coprime_powers N hN (3 ^ k) 833
+    (by norm_num [Nat.Coprime]) hexp
+  intro p hp
+  let K := firstAxisKernel N
+  let Q := QuotientGroup.quotient K
+  have hqpow :
+      (QuotientGroup.mk' K p) ^ (3 ^ k) = 1 :=
+    pow_three_eq_one_of_mem_subgroup_card_dvd
+      (Subgroup.center Q) (QuotientGroup.mk' K p)
+      (hcentral p hp) k (by simpa [K, Q] using hcenterCard)
+  have hqeq :
+      QuotientGroup.mk' K (p ^ (3 ^ k)) = QuotientGroup.mk' K 1 := by
+    simpa using hqpow
+  have hmem : p ^ (3 ^ k) / 1 ∈ K :=
+    (QuotientGroup.eq_iff_div_mem).1 hqeq
+  simpa using hmem
+
 end Leinster
