@@ -44,15 +44,16 @@ namespace Leinster
 then its reduced denominator divides n. This is the key finite-search
 reduction: only multiples of the reduced denominator need be enumerated. -/
 theorem reduced_denominator_dvd_of_sigma_equation
-    (a b s n : ℕ) (h : s * b = a * n) :
+    (a b s n : ℕ) (ha : 0 < a) (h : s * b = a * n) :
     b / Nat.gcd a b ∣ n := by
   let g := Nat.gcd a b
   have hga : g ∣ a := Nat.gcd_dvd_left a b
   have hgb : g ∣ b := Nat.gcd_dvd_right a b
+  have hg : 0 < g := Nat.gcd_pos_of_pos_left ha
   have hared : a = g * (a / g) := (Nat.mul_div_cancel' hga).symm
   have hbred : b = g * (b / g) := (Nat.mul_div_cancel' hgb).symm
   have hcancel : s * (b / g) = n * (a / g) := by
-    apply Nat.mul_left_cancel (n := g)
+    apply Nat.eq_of_mul_eq_mul_left hg
     calc
       g * (s * (b / g)) = s * (g * (b / g)) := by ac_rfl
       _ = s * b := by rw [hbred]
@@ -73,10 +74,13 @@ theorem correctionMatches_reduced_denominator_dvd (t n : ℕ)
     fixedCoreCorrectionDenominator t /
       Nat.gcd (fixedCoreCorrectionNumerator t)
         (fixedCoreCorrectionDenominator t) ∣ n := by
-  exact reduced_denominator_dvd_of_sigma_equation
+  apply reduced_denominator_dvd_of_sigma_equation
     (fixedCoreCorrectionNumerator t)
     (fixedCoreCorrectionDenominator t)
-    (correctionSigma n) n h.2.2.2
+    (correctionSigma n) n
+  · unfold fixedCoreCorrectionNumerator
+    positivity
+  · exact h.2.2.2
 
 
 end Leinster
