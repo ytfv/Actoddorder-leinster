@@ -11,7 +11,6 @@ import Leinster.OddModule
 import Leinster.Infinitude
 import Leinster.CyclicP4Blocks
 import Leinster.OddFrobeniusCorrection
-import Leinster.OddFrobeniusProfile
 import Leinster.CubeCoreArithmetic
 import Leinster.CoprimeProduct
 import Leinster.CorrectionNoGo
@@ -20,6 +19,5 @@ import Leinster.CyclicSquareTarget
 import Leinster.SemidirectCenter
 import Leinster.CoprimeNormalSum
 import Leinster.CandidateZM
-import Leinster.NormalSumProduct
 import Leinster.CandidateZMStructure
 import Leinster.CyclicSquarePell
