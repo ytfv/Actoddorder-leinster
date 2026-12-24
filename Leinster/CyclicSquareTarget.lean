@@ -130,6 +130,20 @@ theorem cyclicSquare_three_normal_subgroup_obstruction
 
 
 /--
+The target sum of nontrivial proper normal subgroups is more than
+two-thirds of the core order for r ≥ 7.  In an odd-order core every
+proper subgroup has index at least three, so two proper normal
+subgroups cannot supply the required sum.
+-/
+theorem cyclicSquare_properNormalSum_gt_twoThirds
+    (r : ℕ) (hr : 7 ≤ r) :
+    2 * cyclicSquareCoreOrder r < 3 * (r ^ 2 - r - 2) := by
+  have hmul : 7 * r ≤ r ^ 2 := by
+    nlinarith [Nat.mul_le_mul_right r hr]
+  unfold cyclicSquareCoreOrder
+  nlinarith
+
+/--
 The cyclic-square correction is automatically coprime to the proposed
 core order: any common divisor of r^2 and r^2+r+1 divides 1.
 -/
