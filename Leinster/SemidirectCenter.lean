@@ -124,7 +124,7 @@ theorem semidirect_inr_inl_commutator
           group
     _ = SemidirectProduct.inl (φ := φ) (φ k v) *
         SemidirectProduct.inl (φ := φ) v⁻¹ := by
-          rw [SemidirectProduct.inl_aut]
+          rw [← SemidirectProduct.inl_aut]
     _ = SemidirectProduct.inl (φ := φ) (φ k v * v⁻¹) := by
           rw [← (SemidirectProduct.inl (φ := φ)).map_mul]
 
