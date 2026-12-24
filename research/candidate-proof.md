@@ -6,13 +6,13 @@ the structural lemmas below are the next formalisation target.
 
 ## Intellectual provenance and attribution
 
-This project builds on an earlier published construction proving the
-existence of infinitely many Leinster groups. The broad methodological
-lesson taken from that work is to control normal-subgroup data through
-carefully chosen group constructions, reduce the Leinster condition to
-exact arithmetic, and then solve the resulting Diophantine problem.
-That prior contribution is acknowledged here as the source of the general
-construction-and-arithmetic strategy.
+This project builds on earlier published work on Leinster groups,
+especially the cyclic-extension method and the normal-subgroup-sum
+formulas for Zassenhaus metacyclic groups. That work supplies useful
+construction and arithmetic techniques; it is not a proof that infinitely
+many Leinster groups exist. The infinitude question remains open in the
+general literature. The present project adapts those techniques to
+odd-order candidates and investigates a separate infinitude argument.
 
 The present odd-order candidate and the particular arguments below are
 separate contributions of this project: the semidirect product with
