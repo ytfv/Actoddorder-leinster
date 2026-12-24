@@ -58,9 +58,14 @@ theorem scalar_thirteen_fixed_point_eq_zero (x : ZMod 13)
   let u : (ZMod 13)ˣ := ZMod.unitOfCoprime 2 (by norm_num [Nat.Coprime])
   have hmul : (u : ZMod 13) * x = 0 := by
     simpa [u] using h'
+  have hu : (u : ZMod 13) = 2 := by simp [u]
   calc
-    x = (u⁻¹ : ZMod 13) * ((u : ZMod 13) * x) := by simp [mul_assoc]
-    _ = 0 := by simp [hmul]
+    x = ((u⁻¹ : (ZMod 13)ˣ) : ZMod 13) *
+        ((u : (ZMod 13)ˣ) : ZMod 13) * x := by simp [mul_assoc]
+    _ = ((u⁻¹ : (ZMod 13)ˣ) : ZMod 13) * ((2 : ZMod 13) * x) := by
+      rw [hu]
+      ring
+    _ = 0 := by rw [hmul]; simp
 
 /-- The nontrivial order-three scalar on F₁₉ has no nonzero fixed point. -/
 theorem scalar_nineteen_fixed_point_eq_zero (x : ZMod 19)
@@ -72,9 +77,14 @@ theorem scalar_nineteen_fixed_point_eq_zero (x : ZMod 19)
   let u : (ZMod 19)ˣ := ZMod.unitOfCoprime 6 (by norm_num [Nat.Coprime])
   have hmul : (u : ZMod 19) * x = 0 := by
     simpa [u] using h'
+  have hu : (u : ZMod 19) = 6 := by simp [u]
   calc
-    x = (u⁻¹ : ZMod 19) * ((u : ZMod 19) * x) := by simp [mul_assoc]
-    _ = 0 := by simp [hmul]
+    x = ((u⁻¹ : (ZMod 19)ˣ) : ZMod 19) *
+        ((u : (ZMod 19)ˣ) : ZMod 19) * x := by simp [mul_assoc]
+    _ = ((u⁻¹ : (ZMod 19)ˣ) : ZMod 19) * ((6 : ZMod 19) * x) := by
+      rw [hu]
+      ring
+    _ = 0 := by rw [hmul]; simp
 
 /--
 The simultaneous fixed points of the three coordinate scalars on
