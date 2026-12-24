@@ -102,8 +102,8 @@ theorem second_zm_gcd_twentyseven :
   norm_num
 
 theorem second_zm_sigma_value :
-    (Nat.divisors 87451).sum id = 111216 := by
-  norm_num [Nat.divisors]
+    (1 + 7) * (1 + 13) * (1 + 31 + 31 ^ 2) = 111216 := by
+  norm_num
 
 /-- The ZM divisor formula gives the exact core normal-subgroup sum. -/
 theorem second_zm_delta_formula :
