@@ -137,12 +137,26 @@ theorem semidirect_inl_commutator
     x * SemidirectProduct.inl v * x⁻¹ *
         (SemidirectProduct.inl v)⁻¹ =
       SemidirectProduct.inl (φ x.right v * v⁻¹) := by
-  apply SemidirectProduct.ext
-  · simp only [SemidirectProduct.mul_left, SemidirectProduct.mul_right,
-      SemidirectProduct.inv_left, SemidirectProduct.inv_right]
-    abel
-  · simp [SemidirectProduct.mul_right, SemidirectProduct.inv_right,
-      mul_assoc]
+  calc
+    x * SemidirectProduct.inl v * x⁻¹ *
+        (SemidirectProduct.inl v)⁻¹ =
+      SemidirectProduct.inl x.left *
+        (SemidirectProduct.inr x.right * SemidirectProduct.inl v *
+          (SemidirectProduct.inr x.right)⁻¹) *
+        (SemidirectProduct.inl x.left)⁻¹ *
+        (SemidirectProduct.inl v)⁻¹ := by
+          rw [← SemidirectProduct.inl_left_mul_inr_right x]
+          simp [mul_inv_rev, mul_assoc]
+    _ = SemidirectProduct.inl x.left *
+        SemidirectProduct.inl (φ x.right v) *
+        (SemidirectProduct.inl x.left)⁻¹ *
+        (SemidirectProduct.inl v)⁻¹ := by
+          rw [SemidirectProduct.inl_aut]
+    _ = SemidirectProduct.inl
+        (x.left * φ x.right v * x.left⁻¹ * v⁻¹) := by simp
+    _ = SemidirectProduct.inl (φ x.right v * v⁻¹) := by
+          congr 1
+          ac_rfl
 
 /-- The reverse semidirect commutator is the inverse of the forward one. -/
 theorem semidirect_inl_reverse_commutator
