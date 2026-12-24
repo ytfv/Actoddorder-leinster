@@ -23,3 +23,4 @@ import Leinster.CandidateZM
 import Leinster.NormalSumProduct
 
 import Leinster.CandidateKernel
+import Leinster.CandidateZMStructure
