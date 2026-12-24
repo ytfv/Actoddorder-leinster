@@ -172,3 +172,18 @@ nilpotent group with abundancy at most 2 must be cyclic. Hence a
 nonabelian square-core B cannot be nilpotent. This is consistent with
 the cyclic-abelianization restriction above: any successful core must
 be a nonnilpotent group with cyclic abelianization.
+
+## Why the known 38,886,939 example does not scale by a fixed core
+
+The concrete core has order 46,683 and normal-subgroup sum 75,803;
+its cyclic correction is C_833, with
+`sigma(833)=1026`. Any further cyclic correction C_n that made the
+same core into a Leinster group would have to satisfy
+
+    sigma(n)/n = 1026/833.
+
+Here gcd(1026,833)=1, so the reduced denominator forces 833|n.
+Since the abundancy index is multiplicative over prime powers and
+strictly increases when any exponent is increased or a new prime is
+introduced, the only solution is n=833 itself. Thus this fixed-core
+scaling route cannot produce an infinite family.
