@@ -1,0 +1,47 @@
+import Mathlib
+
+namespace Leinster.KernelCorrectionSearch
+
+def sigma (n : ℕ) : ℕ := ∑ d ∈ n.divisors, d
+
+/-- Squarefree nontrivial kernel, with every prime factor 1 modulo 3. -/
+def eligible (m : ℕ) : Bool :=
+  m > 1 && m.primeFactors.prod id == m &&
+    m.primeFactors.toList.all (fun p => p % 3 == 1)
+
+/-- Reduced numerator and denominator of the required abundancy of n. -/
+def target (m t : ℕ) : ℕ × ℕ :=
+  let a := 4 * 3^t * m
+  let b := 2 * 3^t * m + sigma m * (3^t - 1)
+  let g := Nat.gcd a b
+  (a / g, b / g)
+
+/-- Search corrections using the necessary divisibility of the reduced
+    denominator into n. Bounds are inclusive. -/
+def corrections (m t nMax : ℕ) : List ℕ := Id.run do
+  let (a,b) := target m t
+  if b == 0 || b > nMax || b % 2 == 0 || b % 3 == 0 || a ≤ b then
+    return []
+  if sigma b * b > a * b then
+    return []
+  return ((List.range (nMax / b)).map (fun i => b * (i+1))).filter
+    (fun n => n % 2 == 1 && n % 3 != 0 && sigma n * b == a * n)
+
+/-- Enumerate all eligible kernels and complement exponents.
+    This is a finite search, not an infinitude theorem. -/
+def search (mMax tMax nMax : ℕ) : List (ℕ × ℕ × ℕ) := Id.run do
+  let mut out := []
+  for m in [2:mMax+1] do
+    if eligible m then
+      for t in [1:tMax+1] do
+        for n in corrections m t nMax do
+          out := (m,t,n) :: out
+  return out.reverse
+
+/-- A small numerical check for the known candidate. -/
+example : target 1729 3 = (1026, 833) := by decide
+
+-- Larger searches can be run locally, e.g.
+-- #eval search 100000 8 2000000
+
+end Leinster.KernelCorrectionSearch
