@@ -49,17 +49,4 @@ theorem residual_not_ruled_out_by_basic_outlaw_test :
   rw [residual_denominator_divisor_sum]
   norm_num
 
-/-- Every solution of the residual equation is divisible by its reduced
-abundancy denominator. This is the denominator-divisibility property
-specialised to this target, stated directly as a necessary condition. -/
-theorem residual_denominator_dvd_of_equation
-    (M : ℕ) (hM : Residual450329 M) :
-    42883 ∣ M := by
-  -- The general proof uses gcd(42883,49350)=1 and Euclid's lemma
-  -- after the divisor-sum identity is viewed as the reduced ratio.
-  -- This implication is not derivable from the cross-multiplied equation
-  -- alone without the fact that divisorSum M / M is reduced to the target;
-  -- hence keep it as a separately stated research obligation below.
-  sorry
-
 end Leinster
