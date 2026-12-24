@@ -95,3 +95,42 @@ no core in this family with |H0||H1||H2| ≤ 1,000,000 (so |B| ≤
 3,000,000). This is only a bounded exclusion of this specific
 semidirect-product family; it says nothing about nonabelian Hall
 subgroups or more general complements.
+
+
+## 5. Further reduction in the abelian C3-eigenspace family
+
+Put a=|H0|, b=|H1||H2|, d0=S(H0), and
+e=S(H1)S(H2)+3b.  The core equations become
+
+    3ab = r^2+r+1,
+    d0 e = 2r^2.
+
+Since S(H1)S(H2) ≥ b, we have e ≥ 4b.  Also d0 ≥ a, and if
+H0 is nontrivial then d0 ≥ 1+a ≥ 8 (all its prime divisors are
+1 modulo 3).
+
+As r is an odd prime, d0 divides 2r^2, so
+
+    d0 ∈ {1, 2, r, 2r, r^2, 2r^2}.
+
+The bound e≥4 excludes d0=r^2 and d0=2r^2; the nontriviality
+bound excludes d0=2.  Thus only
+
+    d0 = 1, r, or 2r
+
+can occur.  If d0=1 then H0 is trivial.  If d0=r or 2r, multiplicativity
+of subgroup-order sums over distinct Sylow factors forces H0 to be a
+p-group: a product of two nontrivial odd p-group subgroup sums cannot
+be r or 2r.
+
+In the last two cases the moving order b must satisfy
+
+    d0=r:   b ≤ r/2,
+    d0=2r:  b ≤ r/4.
+
+I ran the resulting exact p-power/type search for prime r ≤ 1,000,000:
+there is no p^f | (r^2+r+1)/3 and no abelian p-group of order p^f
+whose subgroup-order sum is r or 2r while satisfying the corresponding
+bound on b.  This eliminates the nontrivial-H0 cases in that range
+for this C3-eigenspace family.  It does not eliminate H0=1 or
+nonabelian Hall complements.
