@@ -4,60 +4,35 @@ import Mathlib
 # Explicit order-three scalar data for the candidate action
 
 The generator of C_27 acts on the C_7, C_13, and C_19 coordinates by
-multiplication by 2, 3, and 7 respectively.  These elementary certificates
+multiplication by 2, 3, and 7 respectively. These elementary certificates
 check that each scalar is nontrivial and has cube one.
 -/
 
 namespace Leinster
 
-theorem scalar_seven_cube :
-    (2 : ZMod 7) ^ 3 = 1 := by
-  decide
+theorem scalar_seven_cube : (2 : ZMod 7) ^ 3 = 1 := by decide
+theorem scalar_seven_ne_one : (2 : ZMod 7) ≠ 1 := by decide
+theorem scalar_thirteen_cube : (3 : ZMod 13) ^ 3 = 1 := by decide
+theorem scalar_thirteen_ne_one : (3 : ZMod 13) ≠ 1 := by decide
+theorem scalar_nineteen_cube : (7 : ZMod 19) ^ 3 = 1 := by decide
+theorem scalar_nineteen_ne_one : (7 : ZMod 19) ≠ 1 := by decide
 
-theorem scalar_seven_ne_one :
-    (2 : ZMod 7) ≠ 1 := by
-  decide
-
-theorem scalar_thirteen_cube :
-    (3 : ZMod 13) ^ 3 = 1 := by
-  decide
-
-theorem scalar_thirteen_ne_one :
-    (3 : ZMod 13) ≠ 1 := by
-  decide
-
-theorem scalar_nineteen_cube :
-    (7 : ZMod 19) ^ 3 = 1 := by
-  decide
-
-theorem scalar_nineteen_ne_one :
-    (7 : ZMod 19) ≠ 1 := by
-  decide
-
-
-/--
-The nontrivial order-three scalar on F₇ has no nonzero fixed point.
-This is the coordinate-level fixed-point-free fact used by the
-semidirect-product center argument.
--/
+/-- The nontrivial order-three scalar on F₇ has no nonzero fixed point. -/
 theorem scalar_seven_fixed_point_eq_zero (x : ZMod 7)
     (h : (2 : ZMod 7) * x = x) : x = 0 := by
-  fin_cases x <;> norm_num at h ⊢
+  fin_cases x <;> norm_num at h ⊢ <;> rfl
 
 /-- The nontrivial order-three scalar on F₁₃ has no nonzero fixed point. -/
 theorem scalar_thirteen_fixed_point_eq_zero (x : ZMod 13)
     (h : (3 : ZMod 13) * x = x) : x = 0 := by
-  fin_cases x <;> norm_num at h ⊢
+  fin_cases x <;> norm_num at h ⊢ <;> rfl
 
 /-- The nontrivial order-three scalar on F₁₉ has no nonzero fixed point. -/
 theorem scalar_nineteen_fixed_point_eq_zero (x : ZMod 19)
     (h : (7 : ZMod 19) * x = x) : x = 0 := by
-  fin_cases x <;> norm_num at h ⊢
+  fin_cases x <;> norm_num at h ⊢ <;> rfl
 
-/--
-The simultaneous fixed points of the three coordinate scalars on
-C₇ × C₁₃ × C₁₉ are trivial.
--/
+/-- The simultaneous fixed points of the three coordinate scalars are trivial. -/
 theorem candidate_coordinate_action_fixed_points
     (x : ZMod 7 × ZMod 13 × ZMod 19)
     (h7 : (2 : ZMod 7) * x.1 = x.1)
