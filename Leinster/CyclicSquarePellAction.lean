@@ -279,4 +279,42 @@ theorem cyclicSquarePellCore_order (n : ℕ) :
     cyclicSquarePellRPos] using
       (cyclicSquarePell_identity (n + 1)).symm
 
+
+/-- The Pell semidirect-product core is nonabelian. -/
+theorem cyclicSquarePellCore_not_commutative (n : ℕ) :
+    ¬ ∀ x y : cyclicSquarePellCore n, x * y = y * x := by
+  intro hcomm
+  let f := cyclicSquarePellScalarMulAut n
+  let K := cyclicSquarePellActionSubgroup n
+  let g : K := ⟨f, by simp [K]⟩
+  let v : Multiplicative (ZMod (cyclicSquarePellModulus n)) :=
+    Multiplicative.ofAdd (1 : ZMod (cyclicSquarePellModulus n))
+  have hconj :
+      SemidirectProduct.inr g * SemidirectProduct.inl v *
+          (SemidirectProduct.inr g)⁻¹ =
+        SemidirectProduct.inl v := by
+    calc
+      SemidirectProduct.inr g * SemidirectProduct.inl v *
+          (SemidirectProduct.inr g)⁻¹ =
+        SemidirectProduct.inl v * SemidirectProduct.inr g *
+          (SemidirectProduct.inr g)⁻¹ := by
+            rw [hcomm]
+      _ = SemidirectProduct.inl v := by simp
+  have hconj' := hconj
+  rw [← SemidirectProduct.inl_aut] at hconj'
+  have hfix :
+      f v = v := by
+    have h := SemidirectProduct.inl_injective hconj'
+    simpa [K, f] using h
+  have hscalar :
+      (cyclicSquarePellRPos n :
+        ZMod (cyclicSquarePellModulus n)) = 1 := by
+    have h := congrArg Multiplicative.toAdd hfix
+    simpa [f, cyclicSquarePellScalarMulAut,
+      cyclicSquarePellScalarAddEquiv, v] using h
+  have hu : cyclicSquarePellScalarUnit n = 1 := by
+    apply Units.ext
+    exact hscalar
+  exact cyclicSquarePellScalarUnit_ne_one n hu
+
 end Leinster
