@@ -32,8 +32,10 @@ noncomputable def cyclicSubgroupEquivDivisors
     have hdvd : d.1 ∣ orderOf g := by
       rw [horder]
       exact (Nat.mem_divisors.mp d.2).1
-    have hpos : 0 < d.1 := (Nat.mem_divisors.mp d.2).2
-    exact orderOf_pow_orderOf_div (orderOf_ne_zero g) hdvd
+    have horder_ne : orderOf g ≠ 0 := by
+      rw [horder]
+      exact Nat.card_pos.ne'
+    exact orderOf_pow_orderOf_div horder_ne hdvd
   refine
     { toFun := fun H =>
         ⟨Nat.card H,
@@ -65,12 +67,12 @@ theorem normalSubgroupOrderSum_eq_sum_all_subgroups_of_cyclic
     exact CommGroup.normalizer_eq_top (H : Set G)
   let e : {H : Subgroup G // H.Normal} ≃ Subgroup G where
     toFun H := H.1
-    invFun (H : Subgroup G) :=
+    invFun := fun H =>
       (⟨H, hnormal H⟩ : {H : Subgroup G // H.Normal})
-    left_inv (H : {H : Subgroup G // H.Normal}) := by
+    left_inv := fun H => by
       apply Subtype.ext
       rfl
-    right_inv (H : Subgroup G) := rfl
+    right_inv := fun H => rfl
   calc
     normalSubgroupOrderSum G =
         ∑ H : {H : Subgroup G // H.Normal}, Nat.card H.1 := rfl
@@ -96,12 +98,12 @@ theorem normalSubgroupOrderSum_cyclic
   let e : {H : Subgroup G // H.Normal} ≃
       {d : ℕ // d ∈ Nat.divisors (Nat.card G)} where
     toFun H := cyclicSubgroupEquivDivisors G H.1
-    invFun (d : {d : ℕ // d ∈ Nat.divisors (Nat.card G)}) :=
+    invFun := fun d =>
       ⟨(cyclicSubgroupEquivDivisors G).symm d, hnormal _⟩
-    left_inv (H : {H : Subgroup G // H.Normal}) := by
+    left_inv := fun H => by
       apply Subtype.ext
       exact (cyclicSubgroupEquivDivisors G).left_inv H.1
-    right_inv (d : {d : ℕ // d ∈ Nat.divisors (Nat.card G)}) :=
+    right_inv := fun d =>
       (cyclicSubgroupEquivDivisors G).right_inv d
   calc
     normalSubgroupOrderSum G =
