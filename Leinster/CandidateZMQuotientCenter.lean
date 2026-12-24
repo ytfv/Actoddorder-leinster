@@ -1,0 +1,105 @@
+import Leinster.CandidateZM
+import Leinster.GoursatKernel
+
+namespace Leinster
+
+/-- In multiplicative notation, the candidate scalar is the 653rd power map. -/
+theorem candidateZMScalarAut_apply (v : CandidateV) :
+    candidateZMScalarAut v = v ^ 653 := by
+  apply Multiplicative.toAdd_injective
+  simp [candidateZMScalarAut, candidateZMScalarAddEquiv,
+    candidateZMScalarUnit]
+
+/-- Commuting with the complement generator modulo K kills the V-coordinate. -/
+theorem candidateCore_complement_commutator (x : CandidateCore) :
+    SemidirectProduct.inr candidateKGenerator * x *
+        SemidirectProduct.inr candidateKGenerator⁻¹ * x⁻¹ =
+      SemidirectProduct.inl
+        (candidateZMScalarAut x.left * x.left⁻¹) := by
+  apply SemidirectProduct.ext
+  · simp [SemidirectProduct.mul_left, SemidirectProduct.mul_right,
+      SemidirectProduct.inv_left, SemidirectProduct.inv_right,
+      candidateZMAction_apply_generator, mul_assoc]
+  · simp [SemidirectProduct.mul_right, SemidirectProduct.inv_right,
+      mul_assoc]
+
+/--
+Every element central modulo a normal subgroup of the candidate core has
+27th power in that subgroup.  The complement generator acts on the cyclic
+kernel by the fixed-point-free scalar 653, whose difference from 1 is the
+unit 652 modulo 1729.  Thus the V-coordinate of a central coset vanishes;
+the coset is represented by an element of C27.
+-/
+theorem candidateCore_central_mod_normal_pow_27
+    (K : Subgroup CandidateCore) (hK : K.Normal)
+    (x : CandidateCore)
+    (hcentral : ∀ g : CandidateCore, g * x * g⁻¹ * x⁻¹ ∈ K) :
+    x ^ 27 ∈ K := by
+  classical
+  letI : K.Normal := hK
+  let W : Subgroup CandidateV := Subgroup.comap SemidirectProduct.inl K
+  have hcomm :
+      SemidirectProduct.inl
+          (candidateZMScalarAut x.left * x.left⁻¹) ∈ K := by
+    simpa [candidateCore_complement_commutator] using
+      hcentral (SemidirectProduct.inr candidateKGenerator)
+  have hdiff : candidateZMScalarAut x.left * x.left⁻¹ ∈ W := hcomm
+  have hpow : x.left ^ 652 ∈ W := by
+    rw [candidateZMScalarAut_apply] at hdiff
+    simpa [pow_succ, mul_assoc] using hdiff
+  have horder : x.left ^ 1729 = 1 := by
+    have h := pow_card_eq_one x.left
+    simpa [CandidateV] using h
+  have hpow' : x.left ^ (652 * 358) ∈ W := by
+    simpa [pow_mul] using W.pow_mem hpow 358
+  have hexp : x.left ^ (652 * 358) = x.left := by
+    have hnum : 652 * 358 = 1 + 135 * 1729 := by norm_num
+    rw [hnum, pow_add, pow_mul, horder]
+    simp
+  have hleft : x.left ∈ W := by
+    rw [← hexp]
+    exact hpow'
+  have hinl : SemidirectProduct.inl x.left ∈ K := hleft
+  have hcoset :
+      QuotientGroup.mk' K x =
+        QuotientGroup.mk' K (SemidirectProduct.inr x.right) := by
+    rw [SemidirectProduct.inl_left_mul_inr_right x]
+    simp [hinl]
+  have hright : x.right ^ 27 = 1 := by
+    have h := pow_card_eq_one x.right
+    simpa [CandidateK] using h
+  have hq : QuotientGroup.mk' K (x ^ 27) = 1 := by
+    calc
+      QuotientGroup.mk' K (x ^ 27) =
+          (QuotientGroup.mk' K x) ^ 27 := by simp
+      _ = (QuotientGroup.mk' K
+          (SemidirectProduct.inr x.right)) ^ 27 := by rw [hcoset]
+      _ = QuotientGroup.mk' K
+          (SemidirectProduct.inr (x.right ^ 27)) := by simp
+      _ = 1 := by rw [hright]; simp
+  exact (QuotientGroup.eq_one_iff (x ^ 27)).mp hq
+
+/-- The Goursat common quotient for the candidate product is annihilated by 27. -/
+theorem candidateGroup_first_projection_pow_27
+    (N : Subgroup (CandidateCore × CandidateCorrection)) (hN : N.Normal) :
+    ∀ p : CandidateCore, p ∈ firstProjection N →
+      p ^ 27 ∈ firstAxisKernel N := by
+  intro p hp
+  apply candidateCore_central_mod_normal_pow_27
+  intro g
+  exact firstProjection_commutator_mem_kernel N hN hp g
+
+/-- Every normal subgroup of the proposed candidate splits across its axes. -/
+theorem candidateGroup_normal_subgroup_splits
+    (N : Subgroup CandidateGroup) (hN : N.Normal) :
+    N = (firstAxisKernel N).prod (secondAxisKernel N) := by
+  have hexp : ∀ a : CandidateCorrection, a ^ 833 = 1 := by
+    intro a
+    have h := pow_card_eq_one a
+    simpa [CandidateCorrection] using h
+  have hproj := firstProjection_le_kernel_of_commutator_exponent
+    N hN 27 833 (by norm_num [Nat.Coprime]) hexp
+    (candidateGroup_first_projection_pow_27 N hN)
+  exact subgroup_eq_prod_axisKernels N hproj
+
+end Leinster
