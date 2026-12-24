@@ -25,15 +25,15 @@ theorem candidateCore_commutator_with_inl
 
 /-- Commuting with the complement generator modulo K kills the V-coordinate. -/
 theorem candidateCore_complement_commutator (x : CandidateCore) :
-    inrK candidateKGenerator * x *
-        inrK candidateKGenerator⁻¹ * x⁻¹ =
+    SemidirectProduct.inr candidateKGenerator * x *
+        SemidirectProduct.inr candidateKGenerator⁻¹ * x⁻¹ =
       SemidirectProduct.inl
         (candidateZMScalarAut x.left * x.left⁻¹) := by
-  have hx : x = SemidirectProduct.inl x.left * inrK x.right := by
-    simpa [inrK] using (SemidirectProduct.inl_left_mul_inr_right x).symm
   let inrK : CandidateK →* CandidateCore :=
     @SemidirectProduct.inr CandidateV CandidateK inferInstance inferInstance
       candidateZMAction
+  have hx : x = SemidirectProduct.inl x.left * inrK x.right := by
+    simpa [inrK] using (SemidirectProduct.inl_left_mul_inr_right x).symm
   have hK0 : x.right * candidateKGenerator⁻¹ * x.right⁻¹ =
       candidateKGenerator⁻¹ := by
     simp [mul_assoc, mul_comm, mul_left_comm]
