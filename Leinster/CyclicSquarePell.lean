@@ -1,5 +1,6 @@
 import Mathlib
 import Leinster.CyclicSquareTarget
+import Leinster.CyclicSquareTarget
 
 /-!
 # Pell family for the cyclic-square target
@@ -126,6 +127,7 @@ it does not yet establish the required normal-subgroup sum.
 theorem cyclicSquarePell_candidates :
     StrictMono cyclicSquarePellR ∧
       ∀ n, Odd (cyclicSquarePellR n) ∧
+        Odd (cyclicSquarePellS n) ∧
         cyclicSquarePellR n % 3 = 1 ∧
         cyclicSquarePellR n ^ 2 + cyclicSquarePellR n + 1 =
           3 * cyclicSquarePellS n ^ 2 := by
