@@ -153,9 +153,9 @@ theorem normalSubgroupOrderSum_of_normal_splitting
           rw [hSplit N.1 N.2]
           exact natCard_normalProd _ _)
     _ = normalSubgroupOrderSum G * normalSubgroupOrderSum H := by
-      rw [Fintype.sum_prod_type]
-      simp only [← normalSubgroupOrderSum_eq_normalSubtype]
-      rw [← Finset.mul_sum, ← Finset.sum_mul]
+      rw [Fintype.sum_prod_type, ← Finset.sum_mul_sum,
+        ← normalSubgroupOrderSum_eq_normalSubtype G,
+        ← normalSubgroupOrderSum_eq_normalSubtype H]
 
 
 /--
@@ -173,7 +173,30 @@ theorem normalSubgroupOrderSum_of_coprime_exponents
       normalSubgroupOrderSum G * normalSubgroupOrderSum H := by
   apply normalSubgroupOrderSum_of_normal_splitting
   intro N hN
-  exact normal_subgroup_splits_of_coprime_powers
+  have hproj : firstProjection N ≤ firstAxisKernel N :=
+    firstProjection_le_kernel_of_coprime_powers
+      N hN m n hcop hexp (hcenter N hN)
+  have hsplit := normal_subgroup_splits_of_coprime_powers
     N hN m n hcop hexp (hcenter N hN)
+  have hfirst : firstAxisKernel N = firstProjection N :=
+    le_antisymm hproj (firstAxisKernel_le_firstProjection N)
+  have hsecond : secondAxisKernel N =
+      Subgroup.map (MonoidHom.snd G H) N := by
+    apply le_antisymm
+    · intro a ha
+      apply (Subgroup.mem_map).2
+      exact ⟨(1, a), ha, rfl⟩
+    · intro a ha
+      rcases (Subgroup.mem_map).1 ha with ⟨⟨g, b⟩, hb, rfl⟩
+      have hg : g ∈ firstProjection N := by
+        apply (Subgroup.mem_map).2
+        exact ⟨(g, b), hb, rfl⟩
+      have hgk : g ∈ firstAxisKernel N := hproj hg
+      have hga : (g, 1) ∈ N := hgk
+      have hmul : (1, b) ∈ N := by
+        have h := N.mul_mem (N.inv_mem hga) hb
+        simpa using h
+      exact hmul
+  rw [hsplit, hfirst, hsecond]
 
 end Leinster
