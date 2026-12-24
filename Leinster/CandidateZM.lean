@@ -152,6 +152,20 @@ theorem candidateZMScalar_fixed_eq_one
   change Multiplicative.ofAdd x.toAdd = Multiplicative.ofAdd 0
   rw [hzero]
 
+
+/-- The square of the order-three scalar also has no nontrivial fixed point. -/
+theorem candidateZMScalar_sq_fixed_eq_one
+    (x : CandidateV)
+    (h : candidateZMScalarAut ^ 2 x = x) : x = 1 := by
+  have h' : candidateZMScalarAut x = x := by
+    calc
+      candidateZMScalarAut x =
+          candidateZMScalarAut (candidateZMScalarAut ^ 2 x) := by rw [h]
+      _ = candidateZMScalarAut ^ 3 x := by
+        simp [pow_succ, mul_assoc]
+      _ = x := by simp [candidateZMScalarAut_cube]
+  exact candidateZMScalar_fixed_eq_one x h'
+
 /-- The whole complement action has no nonidentity global fixed point. -/
 theorem candidateZMAction_global_fixed_trivial
     (x : CandidateV)
