@@ -26,7 +26,7 @@ The earlier normal-subgroup classification gave the sum as
          = 77,773,878
          = 2|G|.
 
-This is a concrete odd-order Leinster example, not merely a numerical ratio candidate. The next formalisation task is to encode the action explicitly in Lean and independently machine-check the normal-subgroup classification and the displayed sum. Do not treat the arithmetic identity alone as a proof of the classification.
+This is a concrete odd-order Leinster example, not merely a numerical ratio candidate. The action is now specified explicitly by the scalars 2 mod 7, 3 mod 13, and 7 mod 19; Lean checks their nontriviality and cube-one identities in Leinster/Scalars.lean. The arithmetic is also checked in Leinster/Candidate.lean. The normal-subgroup classification remains to be formalised and independently verified.
 
 ## Literature checked
 
@@ -41,13 +41,30 @@ This is a concrete odd-order Leinster example, not merely a numerical ratio cand
 
 4. **Google DeepMind FormalConjectures, Wikipedia/LeinsterGroup.lean.** This contains an open Lean statement of infinitude of Leinster groups, but it is not a proof and is not specific to odd order. It is useful as a comparison for statement design only.
 
-## Current exploratory arithmetic: a warning
+## Structural route for the shared-prime direct product
 
-Leinster/Arithmetic.lean currently proves
+The factors H and C_833 share the prime 7, so the ordinary coprime-order product theorem cannot be invoked. The needed splitting statement should instead be proved directly using Goursat.
 
-    (75803 / 46683) * (1026 / 833) = 2,
+Let X be normal in H×C_833. Write P and Q for its two projections, and let T be the common quotient supplied by Goursat. Since Q is a subgroup of a cyclic group, T is cyclic. Its order divides both |P| (hence |H|=3^3·7·13·19) and |Q| (hence 7^2·17). Therefore the only possible prime divisor of |T| is 7.
 
-and proves that 7 divides both 46683 and 833. Thus this is only a numerical cancellation. The coprime-factor multiplicativity theorem does not justify multiplying corresponding group ratios for factors of these orders. No group construction follows from this identity.
+Normality of X under conjugation by H forces H to act trivially on T: conjugation changes the first coordinate but leaves the central C_833 coordinate fixed. The 7-primary part of P lies in the C_7-coordinate of V, because H/V≅C_27 has order coprime to 7. On that coordinate the chosen complement generator acts by multiplication by 2 mod 7. Since the induced action on T is trivial, every element coming from that C_7-coordinate is killed by 2−1; this scalar is nonzero mod 7, so the 7-part of T is trivial. Thus T=1, and Goursat forces X=P×Q.
+
+This is the key correction to the earlier warning: it is not enough to note H_ab≅C_27, because Goursat uses quotients of normal projections P≤H. The argument above uses the H-conjugation action on the Goursat quotient itself. It still needs a fully detailed proof that the 7-primary part of P is contained in the module coordinate and that triviality of the induced action kills the common quotient. Once formalised, all normal subgroups of H×C_833 split, and D(H×C_833)=D(H)D(C_833).
+
+The normal-subgroup classification of H itself is as follows. For N⊴H, let W=N∩V and let K be its projection to C_27. If K≤C_9, then the induced subgroup N/W is a graph of a homomorphism K→V/W. Normality under the complement forces the graph image to be fixed by the scalar action. Each scalar is nontrivial, so the fixed-point subgroup of V/W is trivial; hence N=W×K. If K is not contained in C_9, then K=C_27 and [V,K]=V, forcing W=V and N=H. The eight possible W are the coordinate subproducts. This gives
+
+    D(H) = (1+3+9)(1+7)(1+13)(1+19) + |H|
+         = 13·2240 + 46683 = 75803.
+
+For C_833, D(C_833)=σ(833)=1026. Therefore, conditional on the two structural classifications above,
+
+    D(H×C_833)=75803·1026=77773878=2·38886939.
+
+The candidate has order 38,886,939, but it is not to be labelled formally verified until both structural arguments are proved.
+
+## Infinitude remains a separate problem
+
+One finite example does not imply infinitely many. The next construction search must find a parameterised extension preserving the exact normal-subgroup sum, or a second factor with the same required ratio and a rigorous splitting theorem. Taking powers of the candidate is not justified: the factors share primes and their normal-subgroup lattices need not split.
 
 ## Formalisation priorities
 
