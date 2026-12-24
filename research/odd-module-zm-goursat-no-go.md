@@ -93,11 +93,14 @@ the correction order, exactly as in the original Goursat-splitting
 argument. That returns us to the exact cyclic abundancy problem; it
 does not solve it.
 
-The Lean file `Leinster/OddModuleCommonC3NoGo.lean` formalises the
-strict inequalities delta(E)>4/3 and the resulting numerical lower
-bound. The construction and distinctness of the two graph subgroups
-are proved here at the group-theoretic level but have not yet been
-formalised in Lean.
+The Lean file `Leinster/GoursatC3Graphs.lean` now defines both graph
+homomorphisms and proves that their kernels are normal, distinct,
+surjective quotients of order three, and have cardinality exactly
+|E||Z|/3. The arithmetic file `Leinster/OddModuleCommonC3NoGo.lean`
+proves both proposed core ratios exceed 4/3 and the resulting strict
+numerical lower bound. The final finite-sum inequality comparing the
+full normal-subgroup sum with the product-normal and graph terms is
+documented above but has not yet been connected as a single Lean theorem.
 
 This is an obstruction to one correction strategy, not an infinitude
 proof.
