@@ -198,6 +198,6 @@ theorem two_mul_mixedConductorProfileCount (p : ℕ) :
   cases p with
   | zero => simp [mixedConductorProfileCount]
   | succ p =>
-      simpa [mixedConductorProfileCount] using hsum p
+      simpa [mixedConductorProfileCount, Nat.add_assoc] using hsum p
 
 end Leinster
