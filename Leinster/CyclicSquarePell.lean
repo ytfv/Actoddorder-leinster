@@ -168,7 +168,7 @@ theorem cyclicSquarePell_core_orders_unbounded (M : ℕ) :
         have hstep : f n < f (Nat.succ n) :=
           hstrict (Nat.lt_succ_self n)
         exact le_trans (Nat.succ_le_succ ih) (Nat.le_of_lt hstep)
-  exact ⟨M + 1, by have h := hlower (M + 1); omega⟩
+  exact ⟨M + 1, lt_of_lt_of_le (Nat.lt_succ_self M) (hlower (M + 1))⟩
 
 
 end Leinster
