@@ -23,8 +23,36 @@ To get infinitely many groups from this template, one must vary A_t and solve
 \[
 \frac{\sigma(|A_t|)}{|A_t|}=\frac{2}{\delta(H_t)}=\frac{3458\,3^t}{2849\,3^t-1120},
 \]
-while ensuring the normal-subgroup splitting argument still applies. The central quotients of H_t are 3-groups, so it is sufficient for A_t to have order coprime to 3; sharing 7, 13, or 19 is not itself an obstruction.
+while ensuring the normal-subgroup splitting argument still applies. **Correction to the earlier note:** the easy multiplicativity theorem for direct products requires gcd(|A_t|, |H_t|)=1, hence A_t must avoid every prime dividing |H_t|, namely 3, 7, 13, and 19. Coprimality with 3 alone is not sufficient. If A_t shares 7, 13, or 19, one needs a separate Goursat/subdirect-product analysis and a new normal-subgroup-sum formula; the displayed correction target by itself does not justify the product construction. In particular, the t=3 arithmetic target 1026/833 is not automatically a valid direct-product correction by C_833, since 7 divides both |H_3| and 833.
 
 This is an exact rational-abundancy preimage problem. De Medts–Maróti identify this as difficult and note that even special rational targets are tied to open problems about odd perfect numbers. Their cyclic-extension algorithm is a search method, not an infinitude theorem: https://cage.ugent.be/~tdemedts/preprints/leinster.pdf
 
 No infinite family has been proved here. The next computational task is a bounded exact backtracking search for A_t for t≠3, recording prime exclusions and 2-adic obstructions, then proving any pattern found. A finite list of hits would not establish infinitude.
+
+
+## Reduced targets and coprimality filter
+
+For the first parameters, reduce the target 2/δ(H_t) and factor its
+denominator:
+
+| t | reduced target | denominator factorisation |
+|---:|---:|---:|
+| 1 | 1482/1061 | 1061 |
+| 2 | 4446/3503 | 31 · 113 |
+| 3 | 1026/833 | 7² · 17 |
+| 4 | 40014/32807 | 53 · 619 |
+| 5 | 120042/98741 | 293 · 337 |
+| 6 | 27702/22811 | 22811 |
+| 7 | 1080378/889949 | 683 · 1303 |
+| 8 | 3241134/2670167 | 2670167 |
+
+For a coprime cyclic correction, every prime divisor of this reduced
+denominator must divide its order. The t=3 target is excluded by the
+coprimality condition because 7 divides 833 and |H_3|. The other displayed
+denominators are coprime to 3·7·13·19 (the primality/factorisation claims
+should be checked by the search program before being used in a proof).
+
+The next exact-search task is therefore: for t ≠ 3, find odd n with
+gcd(n, 3·7·13·19)=1 and σ(n)/n equal to the reduced target. This is a
+necessary arithmetic subproblem for the coprime direct-product route, not
+yet a proof that any resulting group family is pairwise non-isomorphic.
