@@ -17,22 +17,21 @@ divisors are among the q_i instead.
 
 ## 1. Goursat splitting despite shared primes
 
-Let A be a finite group whose abelianization has order coprime to p.
-Every normal subgroup N of B_0×A has a Goursat common quotient which is
-central in the relevant normal quotients, hence abelian. It is therefore
-a quotient of both B_0^ab (a p-group) and A^ab (a p'-group), so it is
+Let A be a finite p'-group. Every normal subgroup N of B_0×A has a
+Goursat common quotient which is central in the relevant normal quotient
+of B_0, hence a p-group. It is also a quotient of A, so its exponent
+divides |A|, which is coprime to p. The common quotient is therefore
 trivial. Thus every normal subgroup splits as a product of its two axis
-kernels, and one expects
+kernels, and
 \[
 D(B_0\times A)=D(B_0)D(A).
 \]
 
 This does **not** require gcd(|B_0|,|A|)=1. In particular, A may share
-the q_i primes with B_0. The new Lean theorem
+the q_i primes with B_0, provided none of them is p. The Lean theorem
 normal_subgroup_splits_of_coprime_powers packages the group-theoretic
-kernel argument once the central quotient exponent bound is supplied.
-The remaining formal step is to turn this splitting bijection into
-multiplicativity of normalSubgroupOrderSum.
+kernel argument; NormalSumProduct.lean now formalises the resulting
+multiplicativity of the normal-subgroup order sum.
 
 ## 2. Candidate correction factors
 
