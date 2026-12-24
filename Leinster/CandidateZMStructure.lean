@@ -104,4 +104,66 @@ theorem candidateZMScalarCommutatorHom_surjective :
     Function.Surjective candidateZMScalarCommutatorHom :=
   Finite.surjective_of_injective candidateZMScalarCommutatorHom_injective
 
+
+/--
+Every nontrivial value of the complement action is fixed-point-free on V.
+The action image is cyclic of order three, so its nonidentity elements are
+the scalar and its square.
+-/
+theorem candidateZMAction_fixed_eq_one_of_not_mem_ker
+    (k : CandidateK) (hk : k ∉ candidateZMAction.ker)
+    (x : CandidateV) (h : candidateZMAction k x = x) : x = 1 := by
+  have hmem : candidateZMAction k ∈ Subgroup.zpowers candidateZMScalarAut := by
+    rw [candidateZMAction_range_eq]
+    exact ⟨k, rfl⟩
+  rcases Subgroup.mem_zpowers_iff.mp hmem with ⟨n, hn⟩
+  have hnot : candidateZMScalarAut ^ n ≠ 1 := by
+    intro h1
+    apply hk
+    change candidateZMAction k = 1
+    rw [← hn]
+    exact h1
+  have hmod : n % 3 ≠ 0 := by
+    intro hz
+    apply hnot
+    rw [zpow_mod_orderOf, candidateZMScalarAut_order_three]
+    simp [hz]
+  have hcases : n % 3 = 1 ∨ n % 3 = 2 := by omega
+  have hAn : candidateZMScalarAut ^ n x = x := by
+    simpa [← hn] using h
+  rcases hcases with h1 | h2
+  · have heq : candidateZMScalarAut ^ n = candidateZMScalarAut := by
+      rw [zpow_mod_orderOf, candidateZMScalarAut_order_three]
+      norm_num [h1]
+    exact candidateZMScalar_fixed_eq_one x (by simpa [heq] using hAn)
+  · have heq : candidateZMScalarAut ^ n = candidateZMScalarAut ^ 2 := by
+      rw [zpow_mod_orderOf, candidateZMScalarAut_order_three]
+      norm_num [h2]
+    exact candidateZMScalar_sq_fixed_eq_one x (by simpa [heq] using hAn)
+
+/-- The commutator map for any complement element outside the action kernel. -/
+def candidateZMActionCommutatorHom (k : CandidateK) : CandidateV →* CandidateV where
+  toFun v := candidateZMAction k v * v⁻¹
+  map_one' := by simp
+  map_mul' x y := by
+    simp [mul_assoc, mul_comm, mul_left_comm]
+
+/-- The commutator map is bijective whenever the complement acts nontrivially. -/
+theorem candidateZMActionCommutatorHom_surjective
+    (k : CandidateK) (hk : k ∉ candidateZMAction.ker) :
+    Function.Surjective (candidateZMActionCommutatorHom k) := by
+  apply Finite.surjective_of_injective
+  intro x y hxy
+  have hz : candidateZMActionCommutatorHom k (x * y⁻¹) = 1 := by
+    rw [map_mul, map_inv, hxy]
+    simp
+  have hfix : candidateZMAction k (x * y⁻¹) = x * y⁻¹ := by
+    have hmul :
+        candidateZMAction k (x * y⁻¹) * (x * y⁻¹)⁻¹ = 1 := by
+      simpa [candidateZMActionCommutatorHom] using hz
+    exact (mul_inv_eq_one.mp hmul)
+  have h := candidateZMAction_fixed_eq_one_of_not_mem_ker k hk
+    (x * y⁻¹) hfix
+  exact (mul_inv_eq_one.mp h)
+
 end Leinster
