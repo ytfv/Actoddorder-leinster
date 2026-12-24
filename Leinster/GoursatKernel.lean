@@ -77,7 +77,6 @@ theorem firstProjection_commutator_mem_kernel
   simpa using hmul
 
 
-variable {G A : Type*} [Group G] [Group A]
 
 /--
 The image of a first-projection element is fixed by conjugation in the
