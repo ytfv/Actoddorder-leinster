@@ -22,7 +22,7 @@ theorem prime_of_square_index_bound
     (hindex : p * m = r ^ 2)
     (hm : m ≤ r) :
     Nat.Prime r := by
-  have hdiv : p ∣ r ^ 2 := ⟨m, hindex.symm⟩
+  have hdiv : p ∣ r ^ 2 := ⟨m, hindex⟩
   have hpr : p ∣ r := hp.dvd_of_dvd_pow hdiv
   have hp_le_r : p ≤ r := Nat.le_of_dvd hr hpr
   have hmul : r * r ≤ p * r := by
