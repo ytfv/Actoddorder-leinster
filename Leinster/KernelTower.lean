@@ -101,7 +101,14 @@ theorem fixedCoreCorrectionTarget (t : ℕ) :
   push_cast
   have hden : (2849 : ℚ) * (3 : ℚ) ^ t - 1120 ≠ 0 := ne_of_gt hd
   have hpowne : (3 : ℚ) ^ t ≠ 0 := ne_of_gt hp
+  have hcore :
+      1 + (1120 : ℚ) / 1729 * (1 - 1 / (3 : ℚ) ^ t) =
+        ((2849 : ℚ) * (3 : ℚ) ^ t - 1120) /
+          (1729 * (3 : ℚ) ^ t) := by
+    field_simp [hpowne]
+    <;> ring
+  rw [hcore]
   field_simp [hden, hpowne]
-  <;> ring_nf_nf
+  <;> ring
 
 end Leinster
