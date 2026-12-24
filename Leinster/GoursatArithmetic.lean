@@ -55,4 +55,31 @@ theorem eq_one_of_pow_eq_one_coprime
     Nat.dvd_one.mp (by simpa [hgcd] using hdiv)
   exact orderOf_eq_one_iff.mp horder_one
 
+
+/--
+If every element is killed by a power of 3 and by 833, then the group
+is trivial. This is the elementwise bridge from the central 3-primary
+Goursat quotient to the cyclic correction factor C_833.
+-/
+theorem subsingleton_of_three_power_and_833_exponents
+    (T : Type*) [Group T] (k : ℕ)
+    (h3 : ∀ x : T, x ^ (3 ^ k) = 1)
+    (h833 : ∀ x : T, x ^ 833 = 1) :
+    ∀ x y : T, x = y := by
+  intro x y
+  have hx3 : x ^ (3 ^ k) = 1 := h3 x
+  have hx833 : x ^ 833 = 1 := h833 x
+  have hx : x = 1 :=
+    eq_one_of_pow_eq_one_coprime x (3 ^ k) 833
+      (by norm_num [Nat.Coprime]) hx3 hx833
+  calc
+    x = 1 := hx
+    _ = y := by
+      symm
+      have hy3 : y ^ (3 ^ k) = 1 := h3 y
+      have hy833 : y ^ 833 = 1 := h833 y
+      exact eq_one_of_pow_eq_one_coprime y (3 ^ k) 833
+        (by norm_num [Nat.Coprime]) hy3 hy833
+
+
 end Leinster
