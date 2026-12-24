@@ -160,4 +160,73 @@ theorem cyclicSquarePellScalarUnit_ne_one (n : ℕ) :
   have hmle : m ≤ 3 := Nat.le_of_dvd (by norm_num) hdiv3
   omega
 
+
+/-- Multiplication by the Pell unit as an additive automorphism. -/
+def cyclicSquarePellScalarAddEquiv (n : ℕ) :
+    ZMod (cyclicSquarePellModulus n) ≃+
+      ZMod (cyclicSquarePellModulus n) where
+  toFun x := (cyclicSquarePellScalarUnit n : ZMod (cyclicSquarePellModulus n)) * x
+  invFun x :=
+    ((cyclicSquarePellScalarUnit n)⁻¹ :
+      ZMod (cyclicSquarePellModulus n)ˣ) * x
+  left_inv x := by
+    simp [mul_assoc]
+  right_inv x := by
+    simp [mul_assoc]
+  map_add' x y := by
+    simp [mul_add]
+
+/-- The additive automorphism has order dividing three. -/
+theorem cyclicSquarePellScalarAddEquiv_cube (n : ℕ) :
+    cyclicSquarePellScalarAddEquiv n ^ 3 = 1 := by
+  ext x
+  simp [cyclicSquarePellScalarAddEquiv, mul_assoc,
+    cyclicSquarePellScalarUnit_cube]
+
+/-- The additive automorphism is nontrivial. -/
+theorem cyclicSquarePellScalarAddEquiv_ne_one (n : ℕ) :
+    cyclicSquarePellScalarAddEquiv n ≠ 1 := by
+  intro h
+  have h1 := congrArg (fun f => f (1 : ZMod (cyclicSquarePellModulus n))) h
+  have hr :
+      (cyclicSquarePellRPos n :
+        ZMod (cyclicSquarePellModulus n)) = 1 := by
+    simpa [cyclicSquarePellScalarAddEquiv] using h1
+  have hu : cyclicSquarePellScalarUnit n = 1 := by
+    apply Units.ext
+    exact hr
+  exact cyclicSquarePellScalarUnit_ne_one n hu
+
+/-- The corresponding multiplicative automorphism of the additive cyclic group. -/
+def cyclicSquarePellScalarMulAut (n : ℕ) :
+    MulAut (Multiplicative (ZMod (cyclicSquarePellModulus n))) :=
+  (cyclicSquarePellScalarAddEquiv n).toMultiplicative
+
+/-- The multiplicative automorphism has cube one. -/
+theorem cyclicSquarePellScalarMulAut_cube (n : ℕ) :
+    cyclicSquarePellScalarMulAut n ^ 3 = 1 := by
+  ext x
+  change Multiplicative.ofAdd
+    ((cyclicSquarePellScalarUnit n : ZMod (cyclicSquarePellModulus n)) ^ 3 *
+      Multiplicative.toAdd x) = x
+  rw [cyclicSquarePellScalarUnit_cube]
+  simp
+
+/-- The multiplicative automorphism is nontrivial. -/
+theorem cyclicSquarePellScalarMulAut_ne_one (n : ℕ) :
+    cyclicSquarePellScalarMulAut n ≠ 1 := by
+  intro h
+  have h1 := congrArg
+    (fun f : MulAut (Multiplicative (ZMod (cyclicSquarePellModulus n))) =>
+      f (Multiplicative.ofAdd (1 : ZMod (cyclicSquarePellModulus n)))) h
+  have hr :
+      (cyclicSquarePellRPos n :
+        ZMod (cyclicSquarePellModulus n)) = 1 := by
+    have h2 := congrArg Multiplicative.toAdd h1
+    simpa [cyclicSquarePellScalarMulAut, cyclicSquarePellScalarAddEquiv] using h2
+  have hu : cyclicSquarePellScalarUnit n = 1 := by
+    apply Units.ext
+    exact hr
+  exact cyclicSquarePellScalarUnit_ne_one n hu
+
 end Leinster
