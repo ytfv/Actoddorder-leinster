@@ -47,9 +47,15 @@ theorem candidateZMScalarAut_cube :
         (candidateZMScalarAddEquiv x.toAdd))) =
     Multiplicative.ofAdd x.toAdd
   congr 1
-  have hscalar : (653 : ZMod 1729) ^ 3 = 1 := by norm_num
-  simp [candidateZMScalarAddEquiv, candidateZMScalarUnit,
-    mul_assoc, hscalar]
+  have hscalar : (653 : ZMod 1729) ^ 3 = 1 := by decide
+  have hunit : candidateZMScalarUnit ^ 3 = 1 := by
+    apply Units.ext
+    simpa [candidateZMScalarUnit] using hscalar
+  simp only [candidateZMScalarAddEquiv]
+  rw [← mul_assoc, ← mul_assoc, ← Units.val_mul, ← Units.val_mul]
+  rw [show (candidateZMScalarUnit : ZMod 1729) ^ 3 = 1 by
+    simpa using congrArg (fun u : (ZMod 1729)ˣ => (u : ZMod 1729)) hunit]
+  simp
 
 /-- The scalar automorphism is not the identity. -/
 theorem candidateZMScalarAut_ne_one :
@@ -65,7 +71,7 @@ theorem candidateZMScalarAut_ne_one :
       candidateZMScalarUnit]
   rw [hval] at h'
   have hcast : (653 : ZMod 1729) = 1 := by simpa using h'
-  norm_num at hcast
+  exact (by decide : (653 : ZMod 1729) ≠ 1) hcast
 
 /-- The scalar automorphism has exact order three. -/
 theorem candidateZMScalarAut_order :
@@ -77,11 +83,11 @@ theorem candidateZMScalarAut_order :
     exact candidateZMScalarAut_ne_one (orderOf_eq_one_iff.mp h)
   rcases (Nat.dvd_prime (by norm_num : Nat.Prime 3)).1 hdvd with h | h
   · exact (hne h).elim
-  · exact h.symm
+  · exact h
 
 /-- A chosen generator of the cyclic complement C27. -/
 noncomputable def candidateKGenerator : CandidateK :=
-  Classical.choose (IsCyclic.exists_generator CandidateK)
+  Classical.choose (IsCyclic.exists_generator (α := CandidateK))
 
 /-- The chosen element generates the whole complement. -/
 theorem candidateKGenerator_generates :
