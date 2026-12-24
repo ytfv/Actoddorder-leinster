@@ -152,4 +152,73 @@ theorem p4AugmentedCenterSum_excess
     5 * r * B0 < 6 * (r + 1) * T0 := by
   nlinarith
 
+
+
+/--
+For every admissible mixed-conductor profile, the third center-weighted
+sum of the p^4 core exceeds its order.  The hypotheses U0,U2,U3 ≥ U4
+are satisfied by the profile products because each has at least one
+factor (1+q) in place of q.
+-/
+theorem p4CoreT3_gt_order
+    {p U0 U2 U3 U4 : ℤ}
+    (hp : 1 ≤ p) (h0 : U4 ≤ U0) (h2 : U4 ≤ U2)
+    (h3 : U4 ≤ U3) (hU4 : 0 < U4) :
+    p ^ 4 * U4 < p4CoreT3 p U0 U2 U3 U4 := by
+  have hdecomp :
+      p4CoreT3 p U0 U2 U3 U4 =
+        p ^ 4 * U4 +
+          2 * p * (U0 - U4) +
+          (3 * p ^ 2 - 2 * p) * (U2 - U4) +
+          (4 * p ^ 3 - 3 * p ^ 2) * (U3 - U4) +
+          (3 * p ^ 4 + p ^ 3) * U4 := by
+    simp [p4CoreT3]
+    ring
+  have hp0 : 0 < p := by linarith
+  have hc2 : 0 ≤ 3 * p ^ 2 - 2 * p := by nlinarith
+  have hc3 : 0 ≤ 4 * p ^ 3 - 3 * p ^ 2 := by nlinarith
+  have hterm0 : 0 ≤ 2 * p * (U0 - U4) :=
+    mul_nonneg (by positivity) (by linarith)
+  have hterm2 : 0 ≤ (3 * p ^ 2 - 2 * p) * (U2 - U4) :=
+    mul_nonneg hc2 (by linarith)
+  have hterm3 : 0 ≤ (4 * p ^ 3 - 3 * p ^ 2) * (U3 - U4) :=
+    mul_nonneg hc3 (by linarith)
+  have hterm4 : 0 < (3 * p ^ 4 + p ^ 3) * U4 :=
+    mul_pos (by positivity) hU4
+  rw [← sub_pos]
+  rw [hdecomp]
+  linarith
+
+/--
+After adjoining C_r × C_5, the third center-weighted sum still exceeds
+the augmented core order.  This makes the p^3 Frobenius correction
+overshoot the Leinster target before any other normal subgroups are counted.
+-/
+theorem p4AugmentedT3_gt_order
+    {p r U0 U2 U3 U4 : ℤ}
+    (hp : 1 ≤ p) (hr : 0 ≤ r)
+    (h0 : U4 ≤ U0) (h2 : U4 ≤ U2) (h3 : U4 ≤ U3)
+    (hU4 : 0 < U4) :
+    5 * r * (p ^ 4 * U4) <
+      p4AugmentedT r (p ^ 4 * U4)
+        (p4CoreT3 p U0 U2 U3 U4) := by
+  have hcore := p4CoreT3_gt_order hp h0 h2 h3 hU4
+  have hscaled := mul_lt_mul_of_pos_left hcore
+    (show 0 < 6 * (r + 1) by positivity)
+  unfold p4AugmentedT
+  nlinarith
+
+/--
+The top p^3-weighted Goursat contribution alone exceeds twice the
+order of B × (C_u ⋊ C_(p^3)) whenever T_3^B > |B|.
+-/
+theorem frobenius_top_term_gt_twice_order
+    (B T3 u p : ℤ)
+    (hB : 0 < B) (hT : B < T3)
+    (hu : 0 < u) (hp : 0 < p) :
+    2 * B * u * p ^ 3 < u * p ^ 3 * (B + T3) := by
+  have hsum : 2 * B < B + T3 := by linarith
+  have hscale : 0 < u * p ^ 3 := mul_pos hu (pow_pos hp 3)
+  exact mul_lt_mul_of_pos_right hsum hscale
+
 end Leinster
