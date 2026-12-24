@@ -210,4 +210,27 @@ theorem normal_of_le_normal_cyclic
   change (g * x * g⁻¹) ∈ N at hyN'
   exact hyN'
 
+/--
+A subgroup of C27 which is not contained in the action kernel C9
+must be the whole complement.  This is the unique-subgroup property
+of a cyclic group, together with 27=3^3 and |ker(action)|=9.
+-/
+theorem candidateK_subgroup_eq_top_of_not_le_kernel
+    (D : Subgroup CandidateK) (hD : ¬ D ≤ CandidateL) :
+    D = ⊤ := by
+  have hdiv : Nat.card D ∣ 27 := by
+    have h := Subgroup.card_dvd_of_le (le_top : D ≤ (⊤ : Subgroup CandidateK))
+    simpa [CandidateK] using h
+  have hnot : ¬ Nat.card D ∣ 9 := by
+    intro hcard
+    have hle : D ≤ CandidateL := by
+      apply (IsCyclic.subgroup_le_iff_card_dvd).2
+      simpa [candidateZMAction_kernel_card] using hcard
+    exact hD hle
+  have hle : Nat.card D ≤ 27 := Nat.le_of_dvd (by norm_num) hdiv
+  have hcard : Nat.card D = 27 := by
+    interval_cases h : Nat.card D <;> norm_num at hdiv hnot ⊢
+  apply (Subgroup.card_eq_iff_eq_top).mp
+  simpa [hcard, CandidateK]
+
 end Leinster
