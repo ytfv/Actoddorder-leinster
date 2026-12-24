@@ -41,6 +41,7 @@ theorem oddModuleCorrectionRatio_29 :
 theorem oddModuleCorrectionRatio_strictMono :
     StrictMono (fun q : ℕ => oddModuleCorrectionRatio q) := by
   intro q r hqr
+  change oddModuleCorrectionRatio q < oddModuleCorrectionRatio r
   by_cases hq : q = 0
   · subst q
     have hr : 0 < r := by omega
