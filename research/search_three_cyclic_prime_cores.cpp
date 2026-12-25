@@ -71,12 +71,13 @@ int main() {
   for (int i = 0; i < (int)cores.size(); ++i)
     by_ratio[cores[i].ratio].push_back(i);
 
-  // sigma(n) for every possible correction.  The loose bound 133 is
-  // safe; it follows already from a lower bound 21*55*253 on a
-  // pairwise-support-disjoint triple.
-  vector<u64> sigma(134);
-  for (u64 d = 1; d < sigma.size(); ++d)
-    for (u64 n = d; n < sigma.size(); n += d)
+  // Every core has order at least 21, and any pair with disjoint prime
+  // supports has product at least 21*55. Thus a disjoint triple has
+  // product at least 21*55*21, giving this safe correction bound.
+  constexpr u64 CORRECTION_LIMIT = LIMIT / (21 * 55 * 21);
+  vector<u64> sigma(CORRECTION_LIMIT + 1);
+  for (u64 d = 1; d <= CORRECTION_LIMIT; ++d)
+    for (u64 n = d; n <= CORRECTION_LIMIT; n += d)
       sigma[n] += d;
 
   u64 pair_checks = 0, ratio_lookups = 0;
@@ -85,7 +86,7 @@ int main() {
 
   // For a correction n, sigma(n)/n = 2/(R1 R2 R3), where
   // Ri = D(Hi)/|Hi|.  Thus R1 R2 R3 = 2n/sigma(n).
-  for (u64 n = 1; n <= 133; n += 2) {
+  for (u64 n = 1; n <= CORRECTION_LIMIT; n += 2) {
     if (n % 3 == 0 || n % 7 == 0) continue;
     u64 target_num = 2 * n, target_den = sigma[n];
     u64 target_gcd = gcd64(target_num, target_den);
