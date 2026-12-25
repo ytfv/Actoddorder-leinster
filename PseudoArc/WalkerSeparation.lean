@@ -87,11 +87,15 @@ theorem one_side_has_at_least_half
     ext x
     simp only [L, R, Finset.mem_union, Finset.mem_filter,
       Finset.mem_univ, true_and]
-    have hx := havoid x
-    by_cases hlt : p x < q
-    · exact Or.inl hlt
-    · right
-      omega
+    constructor
+    · intro _
+      trivial
+    · intro _
+      have hx := havoid x
+      by_cases hlt : p x < q
+      · exact Or.inl hlt
+      · right
+        omega
   have hsum : Fintype.card α = L.card + R.card := by
     calc
       Fintype.card α = (Finset.univ : Finset α).card := by simp
