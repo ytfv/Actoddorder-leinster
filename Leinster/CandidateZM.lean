@@ -48,9 +48,11 @@ theorem candidateZMScalarAut_cube :
         ((candidateZMScalarUnit : ZMod 1729) * x.toAdd)) = x.toAdd
   have hscalar : (candidateZMScalarUnit : ZMod 1729) ^ 3 = 1 := by
     change (653 : ZMod 1729) ^ 3 = 1
-    rw [← Nat.cast_pow]
-    exact (ZMod.natCast_eq_natCast_iff (653 ^ 3) 1 1729).2
-      (by norm_num [Nat.ModEq])
+    have hmod : 653 ^ 3 ≡ 1 [MOD 1729] := by
+      norm_num [Nat.ModEq]
+    have hcast : (↑(653 ^ 3) : ZMod 1729) = 1 :=
+      (ZMod.natCast_eq_natCast_iff (653 ^ 3) 1 1729).2 hmod
+    simpa only [Nat.cast_pow] using hcast
   calc
     (candidateZMScalarUnit : ZMod 1729) *
         ((candidateZMScalarUnit : ZMod 1729) *
@@ -275,7 +277,7 @@ theorem candidateCore_card : Fintype.card CandidateCore = 46683 := by
     Fintype.card CandidateCore = Fintype.card (CandidateV × CandidateK) :=
       Fintype.card_congr (SemidirectProduct.equivProd (φ := candidateZMAction))
     _ = Fintype.card CandidateV * Fintype.card CandidateK := by
-      exact Fintype.card_prod
+      exact Fintype.card_prod CandidateV CandidateK
     _ = 1729 * 27 := by
       rw [← Nat.card_eq_fintype_card, ← Nat.card_eq_fintype_card]
       norm_num [CandidateV, CandidateK]
@@ -300,7 +302,7 @@ theorem candidateGroup_card : Fintype.card CandidateGroup = 38886939 := by
   calc
     Fintype.card CandidateGroup =
         Fintype.card CandidateCore * Fintype.card CandidateCorrection :=
-      Fintype.card_prod
+      Fintype.card_prod CandidateCore CandidateCorrection
     _ = 46683 * 833 := by
       rw [candidateCore_card, ← Nat.card_eq_fintype_card]
       norm_num [CandidateCorrection] 
