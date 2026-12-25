@@ -131,10 +131,11 @@ int main() {
       }
 
       // Dv is the sum of subgroup orders of the abelian kernel V.
-      // Since sigma(p^(t-1))/p^t >= 1/p, Dv >= p*m implies
-      // D(H)/|H| >= 2, which cannot be corrected by sigma(n)/n > 1.
+      // Since sigma(p^(t-1))/p^t >= 1/p, Dv > p*m implies
+      // D(H)/|H| > 2, which no cyclic correction can reduce.
+      // Retain Dv = p*m: for t=1 it makes the core itself Leinster (n=1).
       function<void(int, u128)> rec = [&](int i, u128 Dv) {
-        if (Dv >= u128(ell) * u64(m)) return;
+        if (Dv > u128(ell) * u64(m)) return;
         if (i == (int)options.size()) {
           ++configurations;
           u64 z = u64(ell);
@@ -166,7 +167,7 @@ int main() {
           return;
         }
 
-        const u128 remaining = u128(ell) * u64(m) - 1;
+        const u128 remaining = u128(ell) * u64(m);
         for (u128 local_sum : options[i])
           if (local_sum <= remaining / Dv)
             rec(i + 1, Dv * local_sum);
