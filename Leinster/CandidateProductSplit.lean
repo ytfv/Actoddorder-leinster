@@ -6,6 +6,7 @@ import Leinster.NormalSumProduct
 import Leinster.CandidateCoreNormalSum
 import Leinster.CyclicNormalSum
 import Leinster.Infinitude
+import Leinster.SecondCandidateArithmetic
 
 /-!
 # Goursat splitting for the concrete 38-million-order candidate
