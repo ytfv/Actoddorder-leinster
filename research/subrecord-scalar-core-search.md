@@ -479,3 +479,17 @@ The exact target is
 The complete individual-core cutoff is \(p_iq_i\le 38,886,939/(21\cdot55)=33,668\): any pair of distinct-support cores has product order at least \(21\cdot55\). The enumeration gives 1,141 eligible cores. Among their pairwise-coprime triples, the minimum core-product order is 435,435, attained by \((p,q)=(3,13),(5,11),(7,29)\). Hence the correction satisfies \(n\le89\). The meet-in-the-middle search checked 17,718,345 exact rational-ratio pair lookups, requiring full pairwise coprimality of core orders and \(\gcd(n,|H_1H_2H_3|)=1\). It found **zero exact hits**.
 
 Reproducible source: research/search_three_cyclic_prime_cores.cpp. This is an independent exclusion only for three prime-kernel, exponent-one Frobenius cores within the stated total-order bound. It does not settle the corrected broader search over arbitrary abelian kernels or higher complement exponents.
+
+
+## Corrected three-arbitrary-abelian-core rerun
+
+The corrected `research/search_three_abelian_scalar_cores.cpp` was compiled with g++ -O3 and rerun after adding the full-order coprimality filters described above. The run reports:
+- abelian-kernel configurations: 4,167;
+- retained core records: 5,979;
+- pairs with coprime full core orders inside the pair bound: 17,043;
+- triples with pairwise coprime full core orders and product at most 38,886,939: 3,814;
+- triples whose reduced correction denominator exceeds the maximum possible correction order: **3,814**;
+- correction multiples tested: 0;
+- exact hits: **zero**.
+
+For every admissible triple, if the reduced target is \(a/b\), then \(b\mid n\). In all 3,814 cases, \(b\) exceeds \(\min(38,886,939/(|H_1H_2H_3|),4,200)\), so no cyclic correction can fit the total-order bound. Unlike the withdrawn run, this rerun enforces pairwise coprimality of the full core orders and coprimality of the correction with the full core product. This is a valid bounded exclusion for the enumerated three-factor scalar-action family, subject to the stated normal-subgroup classification and exact arithmetic implementation; it is not an infinitude proof or a universal lower bound.
