@@ -182,3 +182,10 @@ pairwise coprime full core orders and a correction coprime to their product;
 the corrected run is pending. See
 research/search_three_abelian_scalar_cores.cpp and
 research/subrecord-scalar-core-search.md.
+
+
+A separate ratio-indexed search of three coprime prime-kernel Frobenius cores
+(with complement order exactly prime) checked all admissible corrections up
+to the order bound and found no matching third-core ratios. The exact scope
+and counts are in research/subrecord-scalar-core-search.md and the program is
+research/search_three_cyclic_prime_cores.cpp.
