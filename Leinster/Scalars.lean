@@ -33,8 +33,9 @@ theorem scalar_thirteen_fixed_point_eq_zero (x : ZMod 13)
   have hu : (u : ZMod 13) = 2 := by rfl
   have hmul : (u : ZMod 13) * x = 0 := by rw [hu]; exact h'
   calc
-    x = (u⁻¹ : ZMod 13) * ((u : ZMod 13) * x) := by simp [mul_assoc]
-    _ = 0 := by rw [hmul]; simp
+    x = (u⁻¹ : ZMod 13) * ((u : ZMod 13) * x) := by
+      rw [← mul_assoc, inv_mul_cancel, one_mul]
+    _ = 0 := by rw [hmul, mul_zero]
 
 /-- The nontrivial order-three scalar on F₁₉ has no nonzero fixed point. -/
 theorem scalar_nineteen_fixed_point_eq_zero (x : ZMod 19)
@@ -45,8 +46,9 @@ theorem scalar_nineteen_fixed_point_eq_zero (x : ZMod 19)
   have hu : (u : ZMod 19) = 6 := by rfl
   have hmul : (u : ZMod 19) * x = 0 := by rw [hu]; exact h'
   calc
-    x = (u⁻¹ : ZMod 19) * ((u : ZMod 19) * x) := by simp [mul_assoc]
-    _ = 0 := by rw [hmul]; simp
+    x = (u⁻¹ : ZMod 19) * ((u : ZMod 19) * x) := by
+      rw [← mul_assoc, inv_mul_cancel, one_mul]
+    _ = 0 := by rw [hmul, mul_zero]
 
 /-- The simultaneous fixed points of the three coordinate scalars are trivial. -/
 theorem candidate_coordinate_action_fixed_points
