@@ -72,7 +72,7 @@ theorem reduced_denominator_dvd_of_sigma_equation
   have hcop : Nat.Coprime (b / g) (a / g) := hcop'.symm
   have hd : b / g ∣ n * (a / g) := by
     refine ⟨s, ?_⟩
-    simpa [Nat.mul_comm] using hcancel.symm
+    simpa [Nat.mul_comm] using hcancel
   exact hcop.dvd_of_dvd_mul_right hd
 
 /-- Every exact fixed-core correction has its reduced target denominator
