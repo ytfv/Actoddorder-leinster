@@ -6,6 +6,9 @@ import Leinster.NormalSumProduct
 
 namespace Leinster
 
+set_option maxRecDepth 1000000
+set_option maxHeartbeats 2000000
+
 /-- The subgroup of the core induced by a subgroup of SecondCandidateH. -/
 def secondCandidateHSubgroupMap (K : Subgroup SecondCandidateH) : Subgroup SecondCandidateCore :=
   K.map SecondCandidateH.subtype
