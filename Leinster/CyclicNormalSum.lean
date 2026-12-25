@@ -76,14 +76,18 @@ theorem normalSubgroupOrderSum_eq_sum_all_subgroups_of_cyclic
       exact Subtype.ext h
     · intro H
       exact ⟨⟨H, hnormal H⟩, rfl⟩
+  let e : {H : Subgroup G // H.Normal} ≃ Subgroup G :=
+    Equiv.ofBijective eFun hbij
   calc
     normalSubgroupOrderSum G =
         ∑ H : {H : Subgroup G // H.Normal}, Nat.card H.1 := by
           unfold normalSubgroupOrderSum
           congr 1
     _ = ∑ H : Subgroup G, Nat.card H := by
-      exact Function.Bijective.sum_comp hbij
+      exact Fintype.sum_equiv e
+        (fun H : {H : Subgroup G // H.Normal} => Nat.card H.1)
         (fun H : Subgroup G => Nat.card H)
+        (by intro H; rfl)
 
 theorem normalSubgroupOrderSum_cyclic
     (G : Type*) [Group G] [Fintype G] [IsCyclic G] :
