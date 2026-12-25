@@ -6,7 +6,7 @@ import Leinster.NormalSumProduct
 namespace Leinster
 
 /-- The subgroup of the core induced by a subgroup of CandidateH. -/
-def candidateHSubgroupMap (K : Subgroup CandidateH) : Subgroup CandidateCore :=
+noncomputable def candidateHSubgroupMap (K : Subgroup CandidateH) : Subgroup CandidateCore :=
   K.map CandidateH.subtype
 
 /-- Every subgroup of CandidateH maps into CandidateH. -/
@@ -29,8 +29,9 @@ theorem candidateH_ne_top : CandidateH ≠ ⊤ := by
 
 /-- The image of a subgroup of CandidateH is normal in the core. -/
 theorem candidateHSubgroupMap_normal (K : Subgroup CandidateH) :
-    (candidateHSubgroupMap K).Normal :=
-  normal_of_le_normal_cyclic CandidateH candidateH_normal
+    (candidateHSubgroupMap K).Normal := by
+  letI : IsCyclic CandidateH := candidateH_isCyclic
+  exact normal_of_le_normal_cyclic CandidateH candidateH_normal
     (candidateHSubgroupMap K) (candidateHSubgroupMap_le K)
 
 /-- The image of a subgroup of CandidateH has the same cardinality. -/
@@ -88,7 +89,6 @@ theorem candidateCore_normalSubgroupOrderSum :
     normalSubgroupOrderSum CandidateCore = 75803 := by
   classical
   letI : Fintype (NormalSubgroups CandidateCore) := Fintype.ofFinite _
-  letI : Fintype (Subgroup CandidateH) := Fintype.ofFinite _
   let e := candidateCoreNormalSubgroupEquiv
   have hsumOption :
       (∑ o : Option (Subgroup CandidateH), Nat.card (e.symm o).1) =
