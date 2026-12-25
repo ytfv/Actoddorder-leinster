@@ -169,6 +169,12 @@ exact rearrangement is
 \\[
 r=\\frac{29\\sigma(u)}{42u-29\\sigma(u)}.
 \\]
+For prime r≠29, reducing the cleared equation
+\\(42ru=29(r+1)\\sigma(u)\\) modulo r and modulo 29 gives
+\\(r\\mid\\sigma(u)\\) and \\(29\\mid u\\), respectively. Thus
+\\(29^2\\mid u\\) because u is a square. These are necessary conditions
+in addition to r≡1 (mod 4) and u being an odd square.
+
 The program `research/search_frobenius_square_correction.cpp` found no
 integral r at all among 5,714,286 eligible k values. The exceptional r=29
 equation \\(5\\sigma(u)=7u\\) had no solution among 5,517,242 eligible k
