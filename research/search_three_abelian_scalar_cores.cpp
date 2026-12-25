@@ -182,15 +182,18 @@ int main() {
     for (size_t j = i + 1;
          j < cores.size() && a.order * cores[j].order * 21 <= LIMIT; ++j) {
       const Core& b = cores[j];
-      if (a.action_prime == b.action_prime) continue;
+      // Goursat splitting requires the full core orders to be coprime,
+      // not merely distinct complement primes. This excludes shared
+      // kernel primes and complement/kernel cross-overlaps as well.
+      if (gcd(a.order, b.order) != 1) continue;
       ++pairs;
 
       for (size_t k = j + 1;
            k < cores.size() && a.order * b.order * cores[k].order <= LIMIT;
            ++k) {
         const Core& c = cores[k];
-        if (c.action_prime == a.action_prime ||
-            c.action_prime == b.action_prime)
+        if (gcd(a.order, c.order) != 1 ||
+            gcd(b.order, c.order) != 1)
           continue;
         ++triples;
 
@@ -221,9 +224,9 @@ int main() {
 
         // sigma(n)/n = aa/bb forces n=bb*h and sigma(n)=aa*h.
         for (u64 h = 1, n = bb; n <= max_n; ++h, n += bb) {
-          if (!(n & 1U) || n % (u64)a.action_prime == 0 ||
-              n % (u64)b.action_prime == 0 ||
-              n % (u64)c.action_prime == 0)
+          // The cyclic correction must be coprime to every prime in
+          // all three cores, not just to their complement primes.
+          if (!(n & 1U) || gcd(n, core_product) != 1)
             continue;
           ++corrections_tested;
           if (sigma[n] == aa * h)
