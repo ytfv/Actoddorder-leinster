@@ -3,6 +3,11 @@ using namespace std;
 using u64 = uint64_t;
 using u128 = __uint128_t;
 
+static u128 gcd128(u128 a, u128 b) {
+  while (b != 0) { u128 r = a % b; a = b; b = r; }
+  return a;
+}
+
 static u128 upow(u64 p, int e) {
   u128 x = 1;
   for (int i = 0; i < e; ++i) x *= p;
@@ -125,17 +130,21 @@ int main() {
     }
 
     function<void(int, u128)> rec = [&](int i, u128 Dv) {
-      if (Dv > N) return;
+      if (Dv > (u128)6 * m * N) return;
       if (i == (int)options.size()) {
         ++configurations;
         u64 q = 3;
         for (int t = 1; t <= T; ++t, q *= 3) {
           u128 aa = (u128)4 * m * q;
           u128 bb = (u128)2 * m * q + Dv * (q - 1);
-          if (bb > N) continue;
-          u64 a = (u64)aa, b = (u64)bb;
-          u64 g = gcd(a, b);
-          a /= g; b /= g;
+          // Since gcd(aa,bb) <= aa, bb > aa*N safely implies
+          // that the reduced denominator is still greater than N.
+          if (bb > aa * (u128)N) continue;
+          u128 g = gcd128(aa, bb);
+          u128 ar = aa / g, br = bb / g;
+          if (br > N || ar > numeric_limits<u64>::max()) continue;
+          u64 a = (u64)ar, b = (u64)br;
+          if (a < b || b % 2 == 0 || b % 3 == 0 || sigma[b] > a) continue;
           ++active;
           for (u64 n = b; n <= N; n += b) {
             if (!(n & 1) || n % 3 == 0) continue;
@@ -146,7 +155,11 @@ int main() {
         }
         return;
       }
-      for (u128 local_sum : options[i]) rec(i + 1, Dv * local_sum);
+      u128 limit = (u128)6 * m * N;
+      for (u128 local_sum : options[i]) {
+        if (local_sum > limit / Dv) continue;
+        rec(i + 1, Dv * local_sum);
+      }
     };
     rec(0, 1);
   }
