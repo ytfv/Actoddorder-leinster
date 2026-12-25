@@ -153,8 +153,7 @@ int main() {
 
   cerr << "eligible=" << eligible << " configurations=" << configurations
        << " active=" << active << " tested=" << tested
-       << " hits=" << hits.size() << "
-";
+       << " hits=" << hits.size() << "\n";
   for (auto [m, t, n, a, b, dv] : hits)
     cout << m << " t=" << t << " n=" << n << " target=" << a << "/" << b
          << " D(V)=" << dv << "
