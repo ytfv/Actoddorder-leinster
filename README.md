@@ -158,3 +158,11 @@ The search now also covers all finite abelian scalar kernels for every odd
 prime action order, and products of two coprime prime-kernel Frobenius cores.
 Neither search found a smaller example. Full exact search scopes, counts and
 programs are in research/subrecord-scalar-core-search.md.
+
+
+A further search now checks products of two arbitrary finite abelian-module
+scalar semidirect cores, with disjoint prime supports and a coprime cyclic
+correction. It found no examples up to the current 38,886,939 bound. The
+program and exact scope are documented in
+research/search_two_abelian_scalar_cores.cpp and
+research/subrecord-scalar-core-search.md.
