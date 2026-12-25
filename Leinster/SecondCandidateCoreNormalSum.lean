@@ -90,8 +90,10 @@ local instance : IsCyclic SecondCandidateH := secondCandidateH_isCyclic
 /-- The cyclic index-three subgroup contributes 1,445,808. -/
 theorem secondCandidateH_normalSubgroupOrderSum :
     normalSubgroupOrderSum SecondCandidateH = 1445808 := by
-  rw [normalSubgroupOrderSum_cyclic, secondCandidateH_card]
-  norm_num [Nat.divisors]
+  have hcard : Fintype.card SecondCandidateH = 787059 := by
+    simpa [Nat.card_eq_fintype_card] using secondCandidateH_card
+  rw [normalSubgroupOrderSum_cyclic, hcard]
+  native_decide
 
 /-- The exact normal-subgroup order sum of the second ZM core is 3,806,985. -/
 theorem secondCandidateCore_normalSubgroupOrderSum :
