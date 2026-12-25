@@ -123,10 +123,12 @@ theorem candidateCore_normalSubgroupOrderSum :
           ∑ K : Subgroup CandidateH, Nat.card K := by
     rw [Fintype.sum_option (M := ℕ)]
     have hnone : Nat.card (e.symm none).1 = Nat.card CandidateCore := by
-      simp [e, candidateCoreNormalSubgroupEquiv]
+      change Nat.card (⊤ : Subgroup CandidateCore) = Nat.card CandidateCore
+      simp
     have hsome (K : Subgroup CandidateH) :
         Nat.card (e.symm (some K)).1 = Nat.card K := by
-      simp [e, candidateCoreNormalSubgroupEquiv, candidateHSubgroupMap_card]
+      change Nat.card (candidateHSubgroupMap K) = Nat.card K
+      exact candidateHSubgroupMap_card K
     rw [hnone]
     simp_rw [hsome]
   have hsumHval :
