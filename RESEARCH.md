@@ -204,6 +204,12 @@ cyclic-core hits and the new elementary-module hit, with no fourth
 arithmetic solution in the stated box. The reproducible implementation
 is research/search_all_abelian_module_towers.cpp.
 
+A second sweep over all abelian p-group kernel types allowed the action
+prime r to vary. With m≤1,000,000 and n≤20,000,000, it tested every
+odd prime r≤31 with t≤10, and every odd prime 31<r≤101 with t≤6.
+Only the same three r=3 matches appeared; no r>3 match was found in
+these bounds.
+
 Search scope and caveat: these are exhaustive finite-box arithmetic
 screens, not proofs that no other parameters work and not an infinitude
 proof. They identify promising structural families and exact identities;
