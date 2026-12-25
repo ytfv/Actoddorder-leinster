@@ -57,13 +57,25 @@ theorem normalSubgroupOrderSum_eq_sum_all_subgroups_of_cyclic
     (G : Type*) [Group G] [Fintype G] [IsCyclic G] :
     normalSubgroupOrderSum G = ∑ H : Subgroup G, Nat.card H := by
   classical
-  letI : CommGroup G :=
-    commGroupOfCyclicCenterQuotient (MonoidHom.id G) (by simp)
   have hnormal : ∀ H : Subgroup G, H.Normal := by
     intro H
     rw [← Subgroup.normalizer_eq_top_iff]
+    letI : CommGroup G :=
+      commGroupOfCyclicCenterQuotient (MonoidHom.id G) (by simp)
     exact CommGroup.normalizer_eq_top (H : Set G)
-  simp [normalSubgroupOrderSum, hnormal]
+  let e : {H : Subgroup G // H.Normal} ≃ Subgroup G where
+    toFun H := H.1
+    invFun H := ⟨H, hnormal H⟩
+    left_inv H := by
+      apply Subtype.ext
+      rfl
+    right_inv H := by rfl
+  change (∑ H : {H : Subgroup G // H.Normal}, Nat.card H.1) =
+    ∑ H : Subgroup G, Nat.card H
+  exact Fintype.sum_equiv e
+    (fun H : {H : Subgroup G // H.Normal} => Nat.card H.1)
+    (fun H : Subgroup G => Nat.card H)
+    (by intro H; rfl)
 
 theorem normalSubgroupOrderSum_cyclic
     (G : Type*) [Group G] [Fintype G] [IsCyclic G] :
@@ -87,6 +99,7 @@ theorem normalSubgroupOrderSum_cyclic
 /-- The cyclic index-three subgroup in the concrete core contributes 29,120. -/
 theorem candidateH_normalSubgroupOrderSum :
     normalSubgroupOrderSum CandidateH = 29120 := by
+  letI : Fintype CandidateCore := Fintype.ofFinite _
   letI : Fintype CandidateH := Fintype.ofFinite _
   rw [normalSubgroupOrderSum_cyclic, candidateH_card]
   norm_num [Nat.divisors]
