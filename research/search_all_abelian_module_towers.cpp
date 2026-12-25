@@ -133,7 +133,7 @@ int main() {
           u128 ar = aa / g, br = bb / g;
           if (br > N || ar > numeric_limits<u64>::max()) continue;
           u64 a = (u64)ar, b = (u64)br;
-          if (b % 2 == 0 || b % 3 == 0 || a <= b) continue;
+          if (b % 2 == 0 || b % 3 == 0 || a < b) continue;
           ++active;
 
           // gcd(a,b)=1 and b*sigma(n)=a*n imply b | n.
