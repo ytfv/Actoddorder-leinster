@@ -180,6 +180,15 @@ This is a third arithmetic candidate, of order 3,765,134,373.
 Here the correction is coprime to the core order. Again, the module
 normal-subgroup classification and full group proof remain to be formalised.
 
+The search was then extended to the full elementary-module tower
+V⋊C_(3^t), with the action factoring through C_3. The core sum formula is
+  D(H)=D(V) sigma(3^(t-1)) + |V| 3^t.
+An exact SPF/divisor-sieve search with |V|≤100,000,000,
+n≤100,000,000, and t≤15 found exactly two matches:
+- (|V|,t,n)=(1729,3,833), the earlier cyclic-kernel candidate;
+- (|V|,t,n)=(12103,1,103697), the elementary-module candidate above.
+The reproducible C++ search is research/search_module_tower.cpp.
+
 Search scope and caveat: these are exhaustive finite-box arithmetic
 screens, not proofs that no other parameters work and not an infinitude
 proof. They identify promising structural families and exact identities;
