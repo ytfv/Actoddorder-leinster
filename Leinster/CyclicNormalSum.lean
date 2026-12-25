@@ -26,7 +26,7 @@ noncomputable def cyclicSubgroupEquivDivisors
   have horder : orderOf g = Fintype.card G := by
     calc
       orderOf g = Nat.card G := orderOf_eq_card_of_forall_mem_zpowers hg
-      _ = Fintype.card G := Nat.card_eq_fintype_card
+      _ = Fintype.card G := Nat.card_eq_fintype_card (α := G)
   have hcard_pos : 0 < Fintype.card G := Fintype.card_pos
   let subgroupOfDivisor
       (d : {d : ℕ // d ∈ Nat.divisors (Fintype.card G)}) : Subgroup G :=
@@ -106,11 +106,12 @@ theorem normalSubgroupOrderSum_cyclic
     simp [e, cyclicSubgroupEquivDivisors]
   calc
     (∑ H : Subgroup G, Nat.card H) =
-        ∑ d : {d : ℕ // d ∈ Nat.divisors (Fintype.card G)}, d.1 := by
-          exact Fintype.sum_equiv e
-            (fun H : Subgroup G => Nat.card H)
-            (fun d : {d : ℕ // d ∈ Nat.divisors (Fintype.card G)} => d.1)
-            (by intro H; exact hcard' H)
+        ∑ H : Subgroup G, (e H).1 := by
+          apply Finset.sum_congr rfl
+          intro H hH
+          exact hcard' H
+    _ = ∑ d : {d : ℕ // d ∈ Nat.divisors (Fintype.card G)}, d.1 := by
+          exact Equiv.sum_comp e (fun d : {d : ℕ // d ∈ Nat.divisors (Fintype.card G)} => d.1)
     _ = (Nat.divisors (Fintype.card G)).sum id := by
           exact Finset.sum_attach (Nat.divisors (Fintype.card G)) (fun d : ℕ => d)
 
