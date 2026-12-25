@@ -128,14 +128,11 @@ theorem candidateCore_normalSubgroupOrderSum :
         Nat.card (e.symm (some K)).1 = Nat.card K := by
       simp [e, candidateCoreNormalSubgroupEquiv, candidateHSubgroupMap_card]
     rw [hnone]
-    congr 1
-    apply Finset.sum_congr rfl
-    intro K hK
-    exact hsome K
-  have hsumH :
-      (∑ K : Subgroup CandidateH, Nat.card K) =
-        normalSubgroupOrderSum CandidateH :=
-    (normalSubgroupOrderSum_eq_sum_all_subgroups_of_cyclic CandidateH).symm
+    simp_rw [hsome]
+  have hsumHval :
+      (∑ K : Subgroup CandidateH, Nat.card K) = 29120 := by
+    rw [← normalSubgroupOrderSum_eq_sum_all_subgroups_of_cyclic CandidateH]
+    exact candidateH_normalSubgroupOrderSum
   calc
     normalSubgroupOrderSum CandidateCore =
         ∑ N : NormalSubgroups CandidateCore, Nat.card N.1 := rfl
@@ -144,10 +141,9 @@ theorem candidateCore_normalSubgroupOrderSum :
             (fun N => Nat.card N.1)
             (fun o => Nat.card (e.symm o).1)
             (by intro N; simp)
-    _ = Nat.card CandidateCore + normalSubgroupOrderSum CandidateH := by
-          rw [hsumOption, hsumH]
+    _ = Nat.card CandidateCore + 29120 := by
+          rw [hsumOption, hsumHval]
     _ = 75803 := by
-          rw [candidateH_normalSubgroupOrderSum]
           have hcard : Nat.card CandidateCore = 46683 := by
             rw [Nat.card_eq_fintype_card, candidateCore_card]
           omega
