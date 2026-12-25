@@ -31,7 +31,10 @@ theorem scalar_thirteen_fixed_point_eq_zero (x : ZMod 13)
   have h' : (2 : ZMod 13) * x = 0 := by linear_combination h
   let u : (ZMod 13)ˣ := ZMod.unitOfCoprime 2 (by norm_num [Nat.Coprime])
   have hu : (u : ZMod 13) = 2 := by rfl
-  have hne : (2 : ZMod 13) ≠ 0 := by norm_num
+  have hne : (2 : ZMod 13) ≠ 0 := by
+    intro h
+    have hm := (ZMod.natCast_eq_natCast_iff 2 0 13).mp h
+    norm_num [Nat.ModEq] at hm
   calc
     x = (2 : ZMod 13)⁻¹ * ((2 : ZMod 13) * x) := by
       rw [← mul_assoc, inv_mul_cancel₀ hne, one_mul]
@@ -44,7 +47,10 @@ theorem scalar_nineteen_fixed_point_eq_zero (x : ZMod 19)
   have h' : (6 : ZMod 19) * x = 0 := by linear_combination h
   let u : (ZMod 19)ˣ := ZMod.unitOfCoprime 6 (by norm_num [Nat.Coprime])
   have hu : (u : ZMod 19) = 6 := by rfl
-  have hne : (6 : ZMod 19) ≠ 0 := by norm_num
+  have hne : (6 : ZMod 19) ≠ 0 := by
+    intro h
+    have hm := (ZMod.natCast_eq_natCast_iff 6 0 19).mp h
+    norm_num [Nat.ModEq] at hm
   calc
     x = (6 : ZMod 19)⁻¹ * ((6 : ZMod 19) * x) := by
       rw [← mul_assoc, inv_mul_cancel₀ hne, one_mul]
