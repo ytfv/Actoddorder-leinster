@@ -41,13 +41,10 @@ def cyclicSquareCorrectionSum (r : ℕ) : ℕ := 1 + r + r ^ 2
 /-- The actual cyclic group of prime-square order has correction sum
 1+r+r^2, not merely the corresponding formal arithmetic expression. -/
 theorem cyclicSquareCorrection_normalSubgroupOrderSum
-    (r : ℕ) (hr : Nat.Prime r) :
+    (r : ℕ) (hr : Nat.Prime r) [NeZero (r ^ 2)] :
     normalSubgroupOrderSum (Multiplicative (ZMod (r ^ 2))) =
       cyclicSquareCorrectionSum r := by
   classical
-  letI : NeZero (r ^ 2) := ⟨pow_ne_zero 2 hr.ne_zero⟩
-  letI : Fintype (ZMod (r ^ 2)) := Fintype.ofFinite _
-  letI : Fintype (Multiplicative (ZMod (r ^ 2))) := Fintype.ofFinite _
   rw [normalSubgroupOrderSum_cyclic]
   have hcard : Nat.card (Multiplicative (ZMod (r ^ 2))) = r ^ 2 := by
     rw [Nat.card_eq_fintype_card]
@@ -223,8 +220,6 @@ theorem cyclicSquare_product_with_cyclic_correction_isLeinster
     (hDG : normalSubgroupOrderSum G = cyclicSquareCoreNormalSum r) :
     IsLeinster (G × Multiplicative (ZMod (r ^ 2))) := by
   letI : NeZero (r ^ 2) := ⟨pow_ne_zero 2 hr.ne_zero⟩
-  letI : Fintype (ZMod (r ^ 2)) := Fintype.ofFinite _
-  letI : Fintype (Multiplicative (ZMod (r ^ 2))) := Fintype.ofFinite _
   have hH : Fintype.card (Multiplicative (ZMod (r ^ 2))) = r ^ 2 := by
     rw [Fintype.card_congr
       (Multiplicative.toAdd : Multiplicative (ZMod (r ^ 2)) ≃ ZMod (r ^ 2))]
