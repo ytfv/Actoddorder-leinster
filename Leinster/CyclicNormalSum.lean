@@ -79,9 +79,10 @@ theorem normalSubgroupOrderSum_eq_sum_all_subgroups_of_cyclic
           unfold normalSubgroupOrderSum
           congr 1
     _ = ∑ H : Subgroup G, Nat.card H := by
-      exact Fintype.sum_equiv e
-        (fun H : {H : Subgroup G // H.Normal} => Nat.card H.1)
+      symm
+      exact Fintype.sum_equiv e.symm
         (fun H : Subgroup G => Nat.card H)
+        (fun H : {H : Subgroup G // H.Normal} => Nat.card H.1)
         (by intro H; rfl)
 
 theorem normalSubgroupOrderSum_cyclic
@@ -102,7 +103,9 @@ theorem normalSubgroupOrderSum_cyclic
             (fun d : {d : ℕ // d ∈ Nat.divisors (Nat.card G)} => d.1)
             (by intro H; exact hcard' H)
     _ = (Nat.divisors (Nat.card G)).sum id := by
-          exact Fintype.sum_finset_coe
+          simpa using
+            (Fintype.sum_finset_coe
+              (s := Nat.divisors (Nat.card G)) (f := id))
 
 noncomputable section
 
