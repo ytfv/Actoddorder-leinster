@@ -75,7 +75,7 @@ static void generate_partitions(int n, int max_part, vector<int>& current,
 }
 
 int main() {
-  constexpr int M = 100'000'000, N = 100'000'000, T = 15;
+  constexpr int M = 100'000'000, N = 100'000'000, T = 34;
   vector<uint32_t> spf(M + 1);
   iota(spf.begin(), spf.end(), 0);
   for (int p = 2; 1LL * p * p <= M; ++p)
@@ -116,6 +116,9 @@ int main() {
       // For q=3^t >= 3, the reduced denominator b satisfies
       // b >= Dv*(q-1)/(4*m*q) >= Dv/(6*m).  Hence Dv>6*m*N
       // is a safe rejection for every t>=1.
+      // Also g=gcd(4*m*q, (2*m+Dv)*q-Dv) divides 4*m*Dv,
+      // so b > (q-1)/(4*m). Since b<=N and m<=M, t<=34
+      // is exhaustive for M=N=10^8 (3^35 > 4*M*N).
       if (Dv > (u128)6 * m * N) return;
       if (i == (int)options.size()) {
         ++configurations;
