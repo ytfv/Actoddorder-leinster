@@ -57,9 +57,9 @@ theorem normalSubgroupOrderSum_eq_sum_all_subgroups_of_cyclic
     (G : Type*) [Group G] [Fintype G] [IsCyclic G] :
     normalSubgroupOrderSum G = ∑ H : Subgroup G, Nat.card H := by
   classical
-  letI : CommGroup G :=
-    commGroupOfCyclicCenterQuotient (MonoidHom.id G) (by simp)
   have hnormal : ∀ H : Subgroup G, H.Normal := by
+    letI : CommGroup G :=
+      commGroupOfCyclicCenterQuotient (MonoidHom.id G) (by simp)
     intro H
     rw [← Subgroup.normalizer_eq_top_iff]
     exact CommGroup.normalizer_eq_top (H : Set G)
@@ -100,7 +100,7 @@ theorem normalSubgroupOrderSum_cyclic
             (by intro H; exact hcard' H)
     _ = (Nat.divisors (Nat.card G)).sum id := by
           simpa using
-            (Finset.sum_attach (Nat.divisors (Nat.card G)) id).symm
+            (Finset.sum_attach (Nat.divisors (Nat.card G)) id)
 
 noncomputable section
 
