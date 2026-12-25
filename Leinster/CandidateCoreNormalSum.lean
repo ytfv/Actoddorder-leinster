@@ -36,7 +36,6 @@ theorem candidateHSubgroupMap_normal (K : Subgroup CandidateH) :
 /-- The image of a subgroup of CandidateH has the same cardinality. -/
 theorem candidateHSubgroupMap_card (K : Subgroup CandidateH) :
     Nat.card (candidateHSubgroupMap K) = Nat.card K := by
-  letI : IsCyclic CandidateH := candidateH_isCyclic
   let e : K ≃* candidateHSubgroupMap K :=
     Subgroup.equivMapOfInjective K CandidateH.subtype
       (by intro x y h; exact Subtype.ext h)
@@ -98,6 +97,7 @@ theorem candidateCore_normalSubgroupOrderSum :
     rw [Fintype.sum_option]
     simp [e, candidateCoreNormalSubgroupEquiv,
       candidateHSubgroupMap_card]
+  letI : IsCyclic CandidateH := candidateH_isCyclic
   have hsumH :
       (∑ K : Subgroup CandidateH, Nat.card K) =
         normalSubgroupOrderSum CandidateH :=
