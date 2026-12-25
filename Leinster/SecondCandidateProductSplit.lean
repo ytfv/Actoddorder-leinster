@@ -1,6 +1,5 @@
 import Mathlib
 import Leinster.SecondCandidateZM
-import Leinster.SecondCandidateZMQuotientCenter
 import Leinster.GoursatKernel
 import Leinster.NormalSumProduct
 import Leinster.SecondCandidateCoreNormalSum
