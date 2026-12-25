@@ -151,8 +151,11 @@ theorem cyclicSquare_properNormalSum_gt_twoThirds
     2 * cyclicSquareCoreOrder r < 3 * (r ^ 2 - r - 2) := by
   have hmul : 7 * r ≤ r ^ 2 := by
     nlinarith [Nat.mul_le_mul_right r hr]
+  have hle : r + 2 ≤ r ^ 2 := by omega
+  have hsub : r ^ 2 - r - 2 = r ^ 2 - (r + 2) := by omega
   unfold cyclicSquareCoreOrder
-  nlinarith
+  rw [hsub]
+  omega
 
 /--
 The cyclic-square correction is automatically coprime to the proposed
