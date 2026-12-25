@@ -75,13 +75,13 @@ theorem moduleKernelScalarAut_cube :
       (moduleKernelScalarAddEquiv
         (moduleKernelScalarAddEquiv x.toAdd)) = x.toAdd
   have h7 : (moduleKernelUnit7 : ZMod 7) ^ 3 = 1 := by
-    simpa [moduleKernelUnit7, moduleKernel_common_scalar] using
+    simpa [moduleKernelUnit7, moduleKernel_common_scalar.1] using
       moduleKernel_scalar_cube.1
   have h13 : (moduleKernelUnit13 : ZMod 13) ^ 3 = 1 := by
-    simpa [moduleKernelUnit13, moduleKernel_common_scalar] using
+    simpa [moduleKernelUnit13, moduleKernel_common_scalar.2.1] using
       moduleKernel_scalar_cube.2.1
   have h19 : (moduleKernelUnit19 : ZMod 19) ^ 3 = 1 := by
-    simpa [moduleKernelUnit19, moduleKernel_common_scalar] using
+    simpa [moduleKernelUnit19, moduleKernel_common_scalar.2.2] using
       moduleKernel_scalar_cube.2.2
   rcases x.toAdd with ⟨⟨x₁, x₂⟩, ⟨y, z⟩⟩
   ext <;> simp only [moduleKernelScalarAddEquiv]
@@ -103,7 +103,8 @@ theorem moduleKernelScalarAut_ne_one :
         ((2, 0), (0, 0)) := by
     simp [moduleKernelScalarAut, moduleKernelScalarAddEquiv,
       moduleKernelUnit7, moduleKernelUnit13, moduleKernelUnit19,
-      moduleKernel_common_scalar]
+      moduleKernel_common_scalar.1, moduleKernel_common_scalar.2.1,
+      moduleKernel_common_scalar.2.2]
   have hcast : (2 : ZMod 7) = 1 := by
     have := congrArg (fun x : ModuleKernelAdd => x.1.1) h'
     simpa [hval] using this
