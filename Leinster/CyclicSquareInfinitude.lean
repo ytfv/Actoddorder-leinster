@@ -58,6 +58,7 @@ theorem infinitelyMany_of_cyclicSquare_core_family
   have hfamily : ∀ i, IsOddOrderLeinster (P i) ∧
       ∃ x y : P i, x * y ≠ y * x := by
     intro i
+    letI : NeZero ((r i) ^ 2) := ⟨pow_ne_zero 2 (hprime i).ne_zero⟩
     refine ⟨cyclicSquare_product_with_cyclic_correction_isOddOrderLeinster
       (r i) (hprime i) (hodd i) (G i) (hG i) (hD i), ?_⟩
     rcases hnonab i with ⟨x, y, hxy⟩
