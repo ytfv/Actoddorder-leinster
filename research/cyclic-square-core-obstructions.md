@@ -159,3 +159,28 @@ The product construction is formally verified conditionally. The abelian
 case for the core is now eliminated using the cited exponential-Diophantine
 theorem. The remaining task is to construct a nonabelian core (or rule out
 all such cores) and then address the prime/Pell-family infinitude issue.
+
+
+## The correction group cannot avoid primality at order \(r^2\)
+
+The prime condition is not merely an artefact of choosing a cyclic
+correction. Suppose an arbitrary finite odd-order group \(K\) satisfies
+\[
+|K|=r^2,\qquad D(K)=1+r+r^2.
+\]
+The sum of the orders of its nontrivial proper normal subgroups is then
+exactly \(r\). Choose a maximal proper normal subgroup \(M\). By the
+Feit--Thompson odd-order theorem, the simple quotient \(K/M\) is cyclic
+of prime order \(p\). Writing \(m=|M|\), we have
+\[
+pm=r^2,\qquad m\le r.
+\]
+The Lean arithmetic lemma
+\[
+\texttt{prime\_of\_square\_index\_bound}
+\]
+in Leinster/CyclicSquareCorrectionPrime.lean proves from these conditions
+that \(r\) itself is prime. Thus no arbitrary odd-order correction group
+of order \(r^2\) with the required normal-subgroup sum can rescue a
+composite Pell parameter. This application uses Feit--Thompson; the
+elementary index arithmetic is what the Lean file formalizes.
