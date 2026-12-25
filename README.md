@@ -108,6 +108,12 @@ It examined 6,992,352 eligible kernel orders and 7,310,147 abelian-kernel
 configurations, with 3,962,479 active target cases and 47,791,189 correction
 multiples. It found exactly the three arithmetic hits listed above.
 
+A second fixed-point-free C3-module scan also allowed non-scalar
+representations (both nontrivial eigenspaces for p ≡ 1 mod 3, and
+irreducible quadratic modules for p ≡ 2 mod 3). With m ≤ 1,000,000,
+n ≤ 20,000,000, and t ≤ 29, it found the same three hits and no additional
+ones.
+
 This is a finite, construction-specific search. It is not a proof that no
 other examples exist, and it does not establish infinitude.
 
