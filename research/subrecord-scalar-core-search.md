@@ -373,3 +373,35 @@ prime factors, and allows the correction to share kernel primes as well.
 It still excludes pairs with the same action prime, non-scalar actions,
 nonabelian kernels, and products with three or more nonabelian factors.
 It is a bounded result, not a universal lower bound or an infinitude proof.
+
+
+## Family VII: three arbitrary abelian-module cores with distinct action primes
+
+The same center-of-quotients argument extends to three cores with pairwise
+distinct action primes. If H_i has action prime p_i, every normal quotient
+H_i/N has p_i-group center. First the pairwise Goursat argument splits
+H_2 × H_3. Any p_1-group quotient of that product must then be trivial:
+its restrictions to H_2 and H_3 would be p_1-group quotients, but a
+nontrivial p_1-group quotient of H_j would be its own center, contradicting
+that its quotient center is a p_j-group. Thus H_1 also splits from the
+product, and the normal-subgroup sum factors across all three cores.
+A cyclic correction C_n splits if none of p_1,p_2,p_3 divides n.
+The kernels may share prime factors with one another and with n.
+
+The exact search program is **research/search_three_abelian_scalar_cores.cpp**.
+It checks every triple of arbitrary abelian scalar cores with pairwise
+distinct odd action primes and every possible odd cyclic correction, subject
+to total order at most 38,886,939. It found:
+- eligible abelian-kernel configurations: 4,167;
+- core records: 5,979;
+- distinct-action-prime core pairs that can extend to a third core:
+  18,363;
+- admissible triples: 6,187;
+- triples whose reduced correction denominator fits the order bound:
+  **zero** (all 6,187 have denominator larger than the maximum possible n);
+- correction multiples tested: zero;
+- exact hits: **zero**.
+
+This is a denominator obstruction within the stated finite search, not a
+universal lower bound. The search excludes equal action primes, non-scalar
+actions, nonabelian kernels, and four-or-more nonabelian factors.
