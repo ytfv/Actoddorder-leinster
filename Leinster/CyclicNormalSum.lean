@@ -65,13 +65,16 @@ theorem normalSubgroupOrderSum_eq_sum_all_subgroups_of_cyclic
     exact CommGroup.normalizer_eq_top (H : Set G)
   letI : Fintype {H : Subgroup G // H.Normal} := Fintype.ofFinite _
   letI : Fintype (Subgroup G) := Fintype.ofFinite _
-  let e : {H : Subgroup G // H.Normal} ≃ Subgroup G where
-    toFun (H : {H : Subgroup G // H.Normal}) := H.1
-    invFun (H : Subgroup G) := ⟨H, hnormal H⟩
-    left_inv H := by
-      apply Subtype.ext
-      rfl
-    right_inv H := rfl
+  let eFun : {H : Subgroup G // H.Normal} → Subgroup G :=
+    fun H => H.1
+  have hbij : Function.Bijective eFun := by
+    constructor
+    · intro H K h
+      exact Subtype.ext h
+    · intro H
+      exact ⟨⟨H, hnormal H⟩, rfl⟩
+  let e : {H : Subgroup G // H.Normal} ≃ Subgroup G :=
+    Equiv.ofBijective eFun hbij
   calc
     normalSubgroupOrderSum G =
         ∑ H : {H : Subgroup G // H.Normal}, Nat.card H.1 := rfl
@@ -81,12 +84,12 @@ theorem normalSubgroupOrderSum_eq_sum_all_subgroups_of_cyclic
         (fun H => Nat.card H)
         (by
           intro H
-          change Nat.card H.1 = Nat.card H.1
+          change Nat.card H.1 = Nat.card (eFun H)
           rfl)
 
 theorem normalSubgroupOrderSum_cyclic
     (G : Type*) [Group G] [Fintype G] [IsCyclic G] :
-    normalSubgroupOrderSum G = (Nat.divisors (Nat.card G)).sum id := by
+    normalSubgroupOrderSum G = (Nat.divisors (Fintype.card G)).sum id := by
   classical
   rw [normalSubgroupOrderSum_eq_sum_all_subgroups_of_cyclic]
   letI : Fintype {d : ℕ // d ∈ Nat.divisors (Nat.card G)} :=
@@ -101,10 +104,9 @@ theorem normalSubgroupOrderSum_cyclic
             (fun H : Subgroup G => Nat.card H)
             (fun d : {d : ℕ // d ∈ Nat.divisors (Nat.card G)} => d.1)
             (by intro H; exact hcard' H)
-    _ = (Nat.divisors (Nat.card G)).sum id := by
-          rw [Nat.card_eq_fintype_card]
+    _ = (Nat.divisors (Fintype.card G)).sum id := by
           simpa using
-            (Finset.sum_attach (Nat.divisors (Fintype.card G)) id)
+            (Finset.sum_attach (Nat.divisors (Nat.card G)) id)
 
 noncomputable section
 
@@ -117,8 +119,10 @@ theorem candidateH_normalSubgroupOrderSum :
     normalSubgroupOrderSum CandidateH = 29120 := by
   letI : Fintype CandidateCore := Fintype.ofFinite _
   letI : IsCyclic CandidateH := candidateH_isCyclic
-  rw [normalSubgroupOrderSum_cyclic, candidateH_card]
-  norm_num [Nat.divisors]
+  have hcard : Fintype.card CandidateH = 15561 := by
+    simpa [Nat.card_eq_fintype_card] using candidateH_card
+  rw [normalSubgroupOrderSum_cyclic, hcard]
+  native_decide
 
 end
 
