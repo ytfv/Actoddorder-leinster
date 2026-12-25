@@ -53,6 +53,7 @@ import Leinster.CorrectionDivisibility
 
 import Leinster.VariableCoreScan
 import Leinster.ModuleKernelArithmetic
+import Leinster.ModuleKernelGroup
 
 import Leinster.SecondCandidateArithmetic
 
