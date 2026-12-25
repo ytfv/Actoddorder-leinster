@@ -98,7 +98,11 @@ theorem fixedCoreCorrectionDenominator_succ (t : ℕ) :
     Nat.mul_lt_mul_of_pos_left hp (by omega)
   have hbase : 1120 ≤ 2849 * (3 : ℕ) ^ t := by
     have hpow : 1 ≤ (3 : ℕ) ^ t := by
-      positivity
+      induction t with
+      | zero => norm_num
+      | succ t ih =>
+          rw [pow_succ]
+          nlinarith
     nlinarith
   omega
 
