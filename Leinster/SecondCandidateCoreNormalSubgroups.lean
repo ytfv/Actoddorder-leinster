@@ -60,7 +60,10 @@ theorem secondCandidateCore_normal_le_H_or_top
             (SemidirectProduct.inl w)⁻¹ * x⁻¹ ∈ N :=
         N.mul_mem hconj (N.inv_mem hxN)
       rw [secondCandidateCore_inl_reverse_commutator] at hcomm
-      simpa [secondCandidateZMActionCommutatorHom, hw] using hcomm
+      have hw' : secondCandidateZMAction x.right w * w⁻¹ = v⁻¹ := by
+        simpa [secondCandidateZMActionCommutatorHom] using hw
+      rw [hw'] at hcomm
+      simpa using hcomm
     have hxR :
         x.right ∈ Subgroup.map SemidirectProduct.rightHom N :=
       Subgroup.mem_map.mpr ⟨x, hxN, rfl⟩
@@ -83,7 +86,7 @@ theorem secondCandidateCore_normal_le_H_or_top
         SemidirectProduct.rightHom y ∈
           Subgroup.map SemidirectProduct.rightHom N := by
       rw [hR]
-      exact Subgroup.mem_top
+      exact Subgroup.mem_top _
     obtain ⟨n, hn, hny⟩ := (Subgroup.mem_map).1 hyR
     have hker :
         y * n⁻¹ ∈ (SemidirectProduct.rightHom).ker := by
