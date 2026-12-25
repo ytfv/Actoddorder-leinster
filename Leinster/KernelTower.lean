@@ -84,6 +84,28 @@ def fixedCoreCorrectionNumerator (t : ℕ) : ℕ := 3458 * 3 ^ t
 /-- Denominator of the exact correction abundancy target for the fixed-core tower. -/
 def fixedCoreCorrectionDenominator (t : ℕ) : ℕ := 2849 * 3 ^ t - 1120
 
+/-- The required correction denominator increases at every tower step. -/
+theorem fixedCoreCorrectionDenominator_succ (t : ℕ) :
+    fixedCoreCorrectionDenominator t <
+      fixedCoreCorrectionDenominator (t + 1) := by
+  unfold fixedCoreCorrectionDenominator
+  have hp : (3 : ℕ) ^ t < (3 : ℕ) ^ (t + 1) := by
+    rw [pow_succ]
+    have hpos : 0 < (3 : ℕ) ^ t := by positivity
+    nlinarith
+  have hmul :
+      2849 * (3 : ℕ) ^ t < 2849 * (3 : ℕ) ^ (t + 1) :=
+    Nat.mul_lt_mul_of_pos_left hp (by omega)
+  have hbase : 1120 ≤ 2849 * (3 : ℕ) ^ t := by
+    have hpow : 1 ≤ (3 : ℕ) ^ t := by positivity
+    nlinarith
+  omega
+
+/-- The required correction denominators form a strictly increasing sequence. -/
+theorem fixedCoreCorrectionDenominator_strictMono :
+    StrictMono fixedCoreCorrectionDenominator :=
+  strictMono_nat_of_lt_succ fixedCoreCorrectionDenominator_succ
+
 /--
 The correction factor required to turn the fixed-core group into a Leinster
 group has this exact rational abundancy. This is the parameterised
