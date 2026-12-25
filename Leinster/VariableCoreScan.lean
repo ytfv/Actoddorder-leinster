@@ -34,6 +34,7 @@ private theorem sig_mul_of_coprime {m n : ℕ}
     sig (m * n) = sig m * sig n := by
   unfold sig
   rw [Nat.Coprime.divisors_mul h]
+  rw [Finset.sum_attach]
   simp [Finset.sum_product, Finset.mul_sum, Finset.sum_mul]
 
 /-- Exhaustive over the specified finite box, not an infinitude proof. -/
