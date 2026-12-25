@@ -195,3 +195,35 @@ development.
 The tree commutator lemma is established in the cited literature; the
 remaining work is to verify the path/track hypotheses in this construction
 and formalise the finite-tree action.
+
+
+## 9. Avoiding the orientation-reversal gap for the A₅ target
+
+The original argument tried to prove that every relative element
+γ=γ_f⁻¹γ_g preserves the orientation of L, in order to place all of S in a
+coset of the translation subgroup. That is stronger than needed to rule out
+A₅. We can retain the full line stabilizer, including reflections.
+
+Let DΓ be the stabilizer of L in Γ, and let D be its image in G under the
+projection π from lifts to the original finite group. Let CΓ be the
+orientation-preserving subgroup of DΓ, and let C=π(CΓ)≤D. Since L is a
+simplicial line, its orientation-preserving isometry group is a subgroup of
+the integer translations, hence cyclic. Therefore C is cyclic. The
+orientation homomorphism DΓ→C₂ has kernel CΓ, so [D:C]≤2.
+
+The commutator argument above proves γ_f⁻¹γ_g∈DΓ for all g∈S, with f fixed
+in S. Applying π, every element of S lies in one coset of D. Thus
+|S|≤|D|. Since |G|≤2|S|, we get [G:D]≤2.
+
+Now specialize to G=A₅. If D is proper, it has index exactly two and is
+normal, contradicting simplicity of A₅. Hence D=G. But then C≤A₅ is cyclic
+and [A₅:C]=[D:C]≤2, also impossible: an index-two subgroup is normal, and
+A₅ is nonabelian simple (while C=A₅ would make A₅ cyclic).
+
+This proves the A₅ contradiction without proving that γ preserves the
+orientation of L. It is a strictly weaker conclusion than the proposed
+general theorem “G has a cyclic subgroup of index at most two”; the
+weaker conclusion is enough for the stated A₅ nonexistence problem. The
+first-crossing time comparison in §5 can therefore be removed from the
+A₅ proof, although it would still be needed to establish the stronger
+general cyclic-index theorem.
