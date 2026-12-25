@@ -221,3 +221,8 @@ This rules out the cyclic-prime Frobenius test family in this finite box,
 conditional on the Goursat normal-subgroup formula above. It does not
 rule out larger corrections, other choices of \((\ell,p_0)\), or
 noncyclic choices of \(B\).
+
+
+## Extended square scan to \(4\times10^{14}\)
+
+The same exact integer search was rerun with \(1\le k\le20,000,000\), so \(u=k^2\le4\times10^{14}\). The source now uses this bound. It checked 11,428,572 values satisfying \(\gcd(k,21)=1\), found no integral value of the reconstructed parameter \(r\), and found no exceptional \(r=29\) correction among 11,034,484 eligible values. This is a tenfold extension in the square bound over the previous run; it remains computational evidence for this single test family, not a proof for unbounded \(u\).
