@@ -153,3 +153,42 @@ integer factors whose prime supports must both occur to even exponent in
 every correction. It may be useful for a factor-support sieve or for
 ruling out restricted factorisation patterns. No claim is made that either
 factor is prime or squarefree.
+
+
+## 7. A monotone lower-bound sieve from the square condition
+
+For any positive integer (d), let
+\[
+M(d)=\prod_{p^e\parallel d}p^{2\lceil e/2\rceil}
+\]
+be the least perfect square divisible by (d). If (n) is a square and
+(d\mid n), then (M(d)\mid n), and (n/M(d)) is also a square.
+
+The abundancy ratio is multiplicative on coprime factors. For a fixed
+prime (p), the local factor
+\[
+\frac{\sigma(p^{2e})}{p^{2e}}
+=1+\frac1p+\cdots+\frac1{p^{2e}}
+\]
+strictly increases with (e). Adding new prime factors also increases
+the ratio. Consequently
+\[
+d\mid n,\quad n\text{ a square}
+\quad\Longrightarrow\quad
+\frac{\sigma(M(d))}{M(d)}
+\le\frac{\sigma(n)}n.
+\]
+For the cube-core correction, every solution must therefore satisfy the
+exact necessary inequality
+\[
+\boxed{
+\frac{\sigma(M(d_q))}{M(d_q)}
+\le \frac{93q^3}{d_q}.
+}
+\]
+If the left side exceeds the right side for a particular (q), that
+parameter is ruled out without searching over any larger correction
+(n). This gives a factorisation-based exact prefilter: factor (d_q),
+construct its least square multiple, and compare the two rational
+numbers by cross multiplication. It is only a necessary condition; if
+the inequality holds, the correction equation still has to be solved.
