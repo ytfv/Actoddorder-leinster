@@ -1,5 +1,5 @@
 name: Lean build (research libraries)
-# Includes independent research tracks; the branch also runs the same checks.
+# Includes independent research tracks; this branch validates their current source.
 
 concurrency:
   group: lean-${{ github.ref }}
