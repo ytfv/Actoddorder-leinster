@@ -36,11 +36,11 @@ theorem candidateHSubgroupMap_normal (K : Subgroup CandidateH) :
 
 /-- The image of a subgroup of CandidateH has the same cardinality. -/
 theorem candidateHSubgroupMap_card (K : Subgroup CandidateH) :
-    Nat.card (candidateHSubgroupMap K) = Nat.card K := by
+    Fintype.card (candidateHSubgroupMap K) = Fintype.card K := by
   let e : K ≃* candidateHSubgroupMap K :=
     Subgroup.equivMapOfInjective K CandidateH.subtype
       (by intro x y h; exact Subtype.ext h)
-  exact (Nat.card_congr e.toEquiv).symm
+  exact Fintype.card_congr e.toEquiv
 
 /-- Normal subgroups of the core are the subgroups of CandidateH, plus the
 whole core. -/
