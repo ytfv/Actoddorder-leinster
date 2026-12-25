@@ -15,12 +15,16 @@ noncomputable def normalSubgroupOrderTerm
   classical
   exact if H.Normal then Nat.card H else 0
 
+/- A single canonical finite enumeration of the normal subgroups.  Keeping this
+instance explicit makes sums over normal subgroups stable under equivalences. -/
+noncomputable instance normalSubgroupFintype
+    (G : Type*) [Group G] [Fintype G] :
+    Fintype {H : Subgroup G // H.Normal} := Fintype.ofFinite _
+
 /-- The sum of the orders of all normal subgroups of a finite group. -/
 noncomputable def normalSubgroupOrderSum
-    (G : Type*) [Group G] [Fintype G] : ℕ := by
-  classical
-  letI : Fintype {H : Subgroup G // H.Normal} := Fintype.ofFinite _
-  exact ∑ H : {H : Subgroup G // H.Normal}, Nat.card H.1
+    (G : Type*) [Group G] [Fintype G] : ℕ :=
+  ∑ H : {H : Subgroup G // H.Normal}, Nat.card H.1
 
 /-- The trivial subgroup is normal and contributes exactly one. -/
 @[simp] theorem normalSubgroupOrderTerm_bot
