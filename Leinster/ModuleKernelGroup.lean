@@ -115,13 +115,13 @@ theorem moduleKernelKGenerator_order :
 noncomputable def moduleKernelAction : ModuleKernelK →* MulAut ModuleKernelV :=
   monoidHomOfForallMemZpowers moduleKernelKGenerator_generates
     (g' := moduleKernelScalarAut)
-    (by rw [moduleKernelKGenerator_order, moduleKernelScalarAut_order])
+    (by rw [moduleKernelKGenerator_order, moduleKernelScalarAut_order]; norm_num)
 
 theorem moduleKernelAction_apply_generator :
     moduleKernelAction moduleKernelKGenerator = moduleKernelScalarAut :=
   monoidHomOfForallMemZpowers_apply_gen
     moduleKernelKGenerator_generates
-    (by rw [moduleKernelKGenerator_order, moduleKernelScalarAut_order])
+    (by rw [moduleKernelKGenerator_order, moduleKernelScalarAut_order]; norm_num)
 
 /-- The concrete semidirect-product core of order 36,309. -/
 abbrev ModuleKernelCore := ModuleKernelV ⋊[moduleKernelAction] ModuleKernelK
