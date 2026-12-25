@@ -108,13 +108,22 @@ noncomputable def candidateCoreNormalSubgroupEquiv :
         · intro hx
           exact (Subgroup.mem_map).2 ⟨x, hx, rfl⟩
 
+local instance : Fintype CandidateH := Fintype.ofFinite _
+local instance : IsCyclic CandidateH := candidateH_isCyclic
+
+/-- The cyclic subgroup CandidateH contributes 29,120. -/
+theorem candidateH_normalSubgroupOrderSum :
+    normalSubgroupOrderSum CandidateH = 29120 := by
+  have hcard : Fintype.card CandidateH = 15561 := by
+    simpa [Nat.card_eq_fintype_card] using candidateH_card
+  rw [normalSubgroupOrderSum_cyclic, hcard]
+  decide
+
 /-- The exact normal-subgroup order sum of the ZM core is 75,803. -/
 theorem candidateCore_normalSubgroupOrderSum :
     normalSubgroupOrderSum CandidateCore = 75803 := by
   classical
-  letI : Fintype CandidateH := Fintype.ofFinite _
   letI : Fintype (Subgroup CandidateH) := SetLike.instFintype
-  haveI : IsCyclic CandidateH := candidateH_isCyclic
   let e : NormalSubgroups CandidateCore ≃ Option (Subgroup CandidateH) :=
     candidateCoreNormalSubgroupEquiv
   have hsumOption :
