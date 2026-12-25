@@ -78,7 +78,6 @@ theorem normalSubgroupOrderSum_eq_sum_all_subgroups_of_cyclic
         ∑ H : {H : Subgroup G // H.Normal}, Nat.card H.1 := by
           unfold normalSubgroupOrderSum
           congr 1
-          exact Subsingleton.elim _ _
     _ = ∑ H : Subgroup G, Nat.card H := by
       exact Fintype.sum_equiv e
         (fun H : {H : Subgroup G // H.Normal} => Nat.card H.1)
