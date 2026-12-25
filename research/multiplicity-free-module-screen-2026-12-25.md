@@ -62,3 +62,33 @@ A future Lean certificate could formalise:
 - Infinite family: not proved.
 
 Next mathematical direction: vary the core by combining distinct irreducible module blocks and/or use nontrivial iterated actions, while searching exact rational abundancy preimages. Do not infer infinitude from the existence of infinitely many cores.
+
+
+## 2-adic restriction on odd cyclic corrections
+
+For the explicit (q,m,r)=(19,5,2) target, the reduced numerator is
+1303210 = 2*5*19^4, so v_2(1303210)=1. If an odd n satisfies
+sigma(n)/n=1303210/782649, then v_2(sigma(n))=1 because n and the
+denominator are odd.
+
+For odd n=product p_i^(e_i), multiplicativity gives
+sigma(n)=product sigma(p_i^(e_i)). The local sum sigma(p^e) is even
+exactly when e is odd. Thus exactly one prime exponent e is odd, and
+its local divisor sum has 2-adic valuation exactly one. By LTE, for
+odd p and odd e,
+
+  v_2(sigma(p^e)) = v_2(p+1) + v_2(e+1) - 1.
+
+Equality to one forces p ≡ 1 (mod 4) and e ≡ 1 (mod 4).
+Consequently every hypothetical correction has the shape
+
+  n = p^(4a+1) * z^2,
+
+where p is prime, p ≡ 1 (mod 4), and gcd(z,p)=1. The denominator
+782649 must divide n, so its prime factors 3,7,41,101 must occur
+among p and the prime factors of z.
+
+This is a rigorous necessary condition, not a nonexistence proof. It
+provides a sharper next search: enumerate the exceptional prime p
+and square part z under the exact abundance equation, instead of
+searching arbitrary exponent vectors.
