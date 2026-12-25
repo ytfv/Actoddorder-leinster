@@ -336,76 +336,92 @@ construction family, not a universal lower bound and not an infinitude proof.
 
 ## Family VI: two arbitrary abelian-module cores with distinct action primes
 
-The disjoint-support restriction in Family V can be removed when the two
-cores have **different action primes**. Let
+The correct splitting argument uses the derived subgroup, not just the
+center of quotients. For
 \[
-H_i=V_i\rtimes C_{p_i^{t_i}},\qquad p_1\ne p_2,
+H_i=V_i\rtimes C_{p_i^{t_i}},
 \]
-with the same scalar fixed-point-free hypotheses on each abelian kernel.
-For every normal quotient H_i/N_i, its center is a p_i-group. A Goursat
-common quotient between H_1 and H_2 is therefore both a p_1-group and a
-p_2-group, hence trivial. The same argument shows that a cyclic correction
-C_n splits from both cores whenever p_1 and p_2 do not divide n. No
-coprimality is required between the kernel orders |V_1|, |V_2|, or between
-n and those kernel orders. Thus this search includes overlapping kernel
-prime supports and corrections sharing kernel primes.
+the scalar action is fixed-point-free, so \([V_i,C_{p_i^{t_i}}]=V_i\) and
+\[
+H_i'=V_i,\qquad H_i/H_i'\cong C_{p_i^{t_i}}.
+\]
+If \(Q\) is a common quotient of \(H_1\) and \(H_2\), then \(Q'\)
+is an image of either abelian kernel and is therefore abelian. Moreover,
+\(Q/Q'\) is a quotient of both \(C_{p_1^{t_1}}\) and
+\(C_{p_2^{t_2}}\). For distinct action primes this quotient is trivial.
+Thus \(Q=Q'\) is abelian, forcing \(Q'=1\) and \(Q=1\). Goursat
+therefore gives splitting even when the kernels share primes.
+
+A common quotient of \(H_i\) and a cyclic group \(C_n\) is abelian,
+hence a quotient of \(H_i/H_i'\cong C_{p_i^{t_i}}\). It is trivial
+whenever \(p_i\nmid n\). Thus the correction may share kernel primes;
+it only needs to avoid the action primes.
 
 The exact target remains
 \[
 \frac{\sigma(n)}n=
 \frac{2|H_1||H_2|}{D(H_1)D(H_2)},
 \]
-but now only the distinct-action-prime condition and
-gcd(n,p_1p_2)=1 are imposed.
+with distinct action primes and \(\gcd(n,p_1p_2)=1\).
 
 The reproducible program is
 **research/search_two_abelian_scalar_cores_distinct_actions.cpp**. It
-generates the same 479,193 eligible abelian-kernel configurations and
-686,759 core records as Family V, then checks all pairs with distinct
-action primes and all admissible cyclic corrections. It checked:
-- pairs with distinct action primes and product order within the bound:
-  471,585;
-- exact correction multiples tested: 65;
-- exact hits: **zero**.
+generates 479,193 eligible abelian-kernel configurations and 686,759
+core records, then checks 471,585 pairs with distinct action primes and
+the admissible cyclic corrections. It tested 65 exact correction multiples
+and found **zero** hits.
 
-This strictly broadens Family V: it allows the two kernels to share any
-prime factors, and allows the correction to share kernel primes as well.
-It still excludes pairs with the same action prime, non-scalar actions,
-nonabelian kernels, and products with three or more nonabelian factors.
-It is a bounded result, not a universal lower bound or an infinitude proof.
-
+This allows shared kernel primes between the two cores and between the
+correction and the kernels. It still excludes equal action primes,
+non-scalar actions, nonabelian kernels, and products with three or more
+nonabelian factors. It is a bounded result, not an infinitude proof.
 
 ## Family VII: three arbitrary abelian-module cores with distinct action primes
 
-The same center-of-quotients argument extends to three cores with pairwise
-distinct action primes. If H_i has action prime p_i, every normal quotient
-H_i/N has p_i-group center. First the pairwise Goursat argument splits
-H_2 × H_3. Any p_1-group quotient of that product must then be trivial:
-its restrictions to H_2 and H_3 would be p_1-group quotients, but a
-nontrivial p_1-group quotient of H_j would be its own center, contradicting
-that its quotient center is a p_j-group. Thus H_1 also splits from the
-product, and the normal-subgroup sum factors across all three cores.
-A cyclic correction C_n splits if none of p_1,p_2,p_3 divides n.
-The kernels may share prime factors with one another and with n.
+The derived-subgroup argument also proves splitting for three cores with
+pairwise distinct action primes. Let
+\[
+H_i=V_i\rtimes C_{p_i^{t_i}},\qquad p_1,p_2,p_3\text{ distinct}.
+\]
+For \(B=H_2\times H_3\), one has
+\[
+B'=V_2\times V_3
+\]
+which is abelian, while
+\[
+B/B'\cong C_{p_2^{t_2}}\times C_{p_3^{t_3}}.
+\]
+If \(Q\) is a common quotient of \(H_1\) and \(B\), then \(Q'\)
+is abelian, and \(Q/Q'\) is a quotient both of the
+\(p_1\)-group \(H_1/H_1'\) and of the product of the
+\(p_2\)- and \(p_3\)-groups \(B/B'\). Since the action primes are
+pairwise distinct, \(Q/Q'=1\). Hence \(Q=Q'\) is abelian and therefore
+trivial. This splits \(H_1\) from \(H_2\times H_3\); the same
+two-factor argument splits \(H_2\) and \(H_3\). A cyclic correction
+\(C_n\) splits if none of \(p_1,p_2,p_3\) divides \(n\), since a
+common quotient would be abelian and simultaneously a quotient of
+incompatible action-prime cyclic groups. Kernel primes may be shared
+between the cores and with \(n\).
 
 The exact search program is **research/search_three_abelian_scalar_cores.cpp**.
 It checks every triple of arbitrary abelian scalar cores with pairwise
-distinct odd action primes and every possible odd cyclic correction, subject
-to total order at most 38,886,939. It found:
+distinct odd action primes and every possible odd cyclic correction,
+subject to total order at most 38,886,939. The corrected run reports:
 - eligible abelian-kernel configurations: 4,167;
 - core records: 5,979;
 - distinct-action-prime core pairs that can extend to a third core:
   18,363;
 - admissible triples: 6,187;
-- triples whose reduced correction denominator fits the order bound:
-  **zero** (all 6,187 have denominator larger than the maximum possible n);
-- correction multiples tested: zero;
+- triples whose reduced correction denominator exceeds the maximum
+  possible correction order: **6,187**;
+- correction multiples tested: 0;
 - exact hits: **zero**.
 
-This is a denominator obstruction within the stated finite search, not a
-universal lower bound. The search excludes equal action primes, non-scalar
-actions, nonabelian kernels, and four-or-more nonabelian factors.
-
+For each triple, if the reduced target is \(a/b\), then \(b\mid n\).
+In all 6,187 cases, the denominator exceeds the maximum possible correction
+order under the total-order bound, so no correction can work. This is a
+bounded denominator obstruction for the stated scalar-action family,
+not a universal lower bound or an infinitude proof.
 
 ## Family VII: three pairwise-coprime cyclic prime-kernel Frobenius cores
 
@@ -454,46 +470,48 @@ shared-support triples, non-scalar actions, or four or more nonabelian factors,
 and it is not a universal lower bound.
 
 
-## Audit correction: three-core support coprimality
+## Audit correction: common-quotient argument for distinct action primes
 
-An audit of `research/search_three_abelian_scalar_cores.cpp` found that the earlier version checked only that the complement/action primes were distinct. That did **not** ensure pairwise coprimality of the full core orders: distinct action primes can still have a shared kernel prime, or a kernel prime in one core can equal the complement prime in another. It also checked the cyclic correction against the action primes only, rather than against the full core product. Consequently the earlier three-core zero-hit result and its denominator-filter conclusion are withdrawn as a valid exclusion.
+An earlier audit correctly noticed that the statement “the center of every
+quotient is a \(p_i\)-group” does not by itself imply that a common quotient
+is a \(p_i\)-group: a centerless nonabelian quotient is not ruled out by
+that observation alone. The earlier Family VI/VII explanation was therefore
+incomplete.
 
-The search has now been corrected to require \(\gcd(|H_i|,|H_j|)=1\) for every pair of cores and \(\gcd(n,|H_1H_2H_3|)=1\) for the cyclic correction. These are the full coprimality hypotheses needed for the Goursat splitting and normal-sum multiplicativity used by the target equation. The corrected run has not yet been completed; no replacement count or conclusion is claimed here.
-
-
-## Independent exact check: three cyclic prime-kernel cores
-
-To cross-check the three-core arithmetic with a separate implementation, I searched all triples
-\[
-H_i=C_{q_i}\rtimes C_{p_i},\qquad p_i<q_i\text{ prime},\quad p_i\mid(q_i-1),
-\]
-with pairwise coprime full core orders, together with an odd cyclic correction \(C_n\) coprime to all three cores. For each core,
-\[
-|H_i|=p_iq_i,\qquad D(H_i)=1+q_i+p_iq_i.
-\]
-The exact target is
-\[
-\frac{\sigma(n)}n=\frac{2|H_1||H_2||H_3|}{D(H_1)D(H_2)D(H_3)}.
-\]
-
-The complete individual-core cutoff is \(p_iq_i\le 38,886,939/(21\cdot55)=33,668\): any pair of distinct-support cores has product order at least \(21\cdot55\). The enumeration gives 1,141 eligible cores. Among their pairwise-coprime triples, the minimum core-product order is 435,435, attained by \((p,q)=(3,13),(5,11),(7,29)\). Hence the correction satisfies \(n\le89\). The meet-in-the-middle search checked 17,718,345 exact rational-ratio pair lookups, requiring full pairwise coprimality of core orders and \(\gcd(n,|H_1H_2H_3|)=1\). It found **zero exact hits**.
-
-Reproducible source: research/search_three_cyclic_prime_cores.cpp. This is an independent exclusion only for three prime-kernel, exponent-one Frobenius cores within the stated total-order bound. It does not settle the corrected broader search over arbitrary abelian kernels or higher complement exponents.
-
+For the scalar fixed-point-free cores used here, the conclusion is rescued
+by the stronger fact \(H_i'=V_i\), with \(V_i\) abelian and
+\(H_i/H_i'\cong C_{p_i^{t_i}}\). The derived-subgroup argument now
+written in Families VI and VII proves that any common quotient for distinct
+action primes is trivial. Accordingly, the search conditions of pairwise
+distinct action primes and correction coprime only to those action primes
+are valid; full core-order coprimality is sufficient but unnecessarily
+restrictive. The three-core search has been restored to these broader,
+correct filters and rerun.
 
 ## Corrected three-arbitrary-abelian-core rerun
 
-The corrected `research/search_three_abelian_scalar_cores.cpp` was compiled with g++ -O3 and rerun after adding the full-order coprimality filters described above. The run reports:
+The three-core program was rerun using the derived-subgroup splitting
+criterion. It allows shared kernel primes across cores and between the
+correction and kernels, while requiring pairwise distinct action primes
+and requiring the correction to avoid those action primes. The compiled
+g++ -O3 run reports:
 - abelian-kernel configurations: 4,167;
 - retained core records: 5,979;
-- pairs with coprime full core orders inside the pair bound: 17,043;
-- triples with pairwise coprime full core orders and product at most 38,886,939: 3,814;
-- triples whose reduced correction denominator exceeds the maximum possible correction order: **3,814**;
+- pairs with distinct action primes inside the pair bound: 18,363;
+- triples with pairwise distinct action primes and product at most
+  38,886,939: 6,187;
+- triples whose reduced correction denominator exceeds the maximum
+  possible correction order: **6,187**;
 - correction multiples tested: 0;
 - exact hits: **zero**.
 
-For every admissible triple, if the reduced target is \(a/b\), then \(b\mid n\). In all 3,814 cases, \(b\) exceeds \(\min(38,886,939/(|H_1H_2H_3|),4,200)\), so no cyclic correction can fit the total-order bound. Unlike the withdrawn run, this rerun enforces pairwise coprimality of the full core orders and coprimality of the correction with the full core product. This is a valid bounded exclusion for the enumerated three-factor scalar-action family, subject to the stated normal-subgroup classification and exact arithmetic implementation; it is not an infinitude proof or a universal lower bound.
-
+For every triple, the reduced target \(a/b\) forces \(b\mid n\).
+All 6,187 denominators exceed the available correction bound, so the
+entire enumerated three-factor scalar-action family is excluded within
+the stated total-order range. This result depends on the derived-subgroup
+common-quotient lemma above; it does not assert anything about equal action
+primes, non-scalar actions, nonabelian kernels, or constructions outside
+this family.
 
 ## Family VIII: ratio-key search for three coprime prime-kernel cores
 
