@@ -533,9 +533,8 @@ For a correction \(n\), the exact target is
 The program indexes reduced core abundancy ratios and looks up the exact
 third ratio required by each pair and each possible correction. It does not
 pre-exclude any correction prime: coprimality is checked against the selected
-full core product. This matters because, for example, the pairwise-coprime
-cores \((p,q)=(5,11),(7,19),(17,103)\) admit \(n=3\) under the total-order
-bound, even though that triple does not satisfy the Leinster identity.
+full core product, avoiding any unproved global assumption about which primes
+must occur in every admissible triple.
 
 A pair of pairwise-coprime cores has order product at least \(21\cdot55\),
 so each core is at most \(N_0/(21\cdot55)=33,668\). A third core has order
