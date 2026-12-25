@@ -28,7 +28,7 @@ static u64 elementary_subspace_sum(u64 p, int d) {
 }
 
 int main() {
-  constexpr int M = 10'000'000, N = 100'000'000;
+  constexpr int M = 100'000'000, N = 100'000'000;
   spf.resize(M + 1);
   iota(spf.begin(), spf.end(), 0);
   for (int p = 2; 1LL * p * p <= M; ++p)
