@@ -73,7 +73,10 @@ theorem one_side_has_at_least_half
     simp only [L, R, Finset.mem_union, Finset.mem_filter,
       Finset.mem_univ, true_and]
     have hx := havoid x
-    omega
+    by_cases hlt : p x < q
+    · exact Or.inl hlt
+    · right
+      omega
   have hsum : Fintype.card α = L.card + R.card := by
     calc
       Fintype.card α = (Finset.univ : Finset α).card := by simp
@@ -81,8 +84,10 @@ theorem one_side_has_at_least_half
       _ = L.card + R.card := Finset.card_union_of_disjoint hdisj
   rcases le_total L.card R.card with hLR | hRL
   · right
-    omega
+    have hlarge : Fintype.card α ≤ 2 * R.card := by omega
+    simpa [R] using hlarge
   · left
-    omega
+    have hlarge : Fintype.card α ≤ 2 * L.card := by omega
+    simpa [L] using hlarge
 
 end PseudoArc
