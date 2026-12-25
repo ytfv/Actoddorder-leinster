@@ -166,16 +166,16 @@ D(H_p)=1301p^2+280p+280,
 \frac{\sigma(n)}n=
 \frac{1482p^2}{1301p^2+280p+280}.
 \]
-For every admissible prime (p>7), this fraction is already in
-lowest terms. To see this, write (B_p=1301p^2+280p+280).
-First, (\gcd(p,B_p)=\gcd(p,280)=1). Also (B_p) is odd and
-(B_p\equiv1\pmod3). Modulo 13, the polynomial defining (B_p)
-is (p^2+7p+7), whose discriminant is (8\pmod{13}), a
-quadratic nonresidue. Modulo 19 it is (9p^2+14p+14), whose
-discriminant is (-4\pmod{19}), also a quadratic nonresidue because
-(19\equiv3\pmod4). Thus none of (2,3,13,19) divides (B_p).
-Since (1482=2\cdot3\cdot13\cdot19), we obtain
-(\gcd(1482p^2,B_p)=1). The exceptional (p=7) has gcd 7.
+For every admissible prime \(p>7\), this fraction is already in
+lowest terms. To see this, write \(B_p=1301p^2+280p+280\).
+First, \(\gcd(p,B_p)=\gcd(p,280)=1\). Also \(B_p\) is odd and
+\(B_p\equiv1\pmod3\). Modulo 13, the polynomial defining \(B_p\)
+is \(p^2+7p+7\), whose discriminant is \(8\pmod{13}\), a
+quadratic nonresidue. Modulo 19 it is \(9p^2+14p+14\), whose
+discriminant is \(-4\pmod{19}\), also a quadratic nonresidue because
+\(19\equiv3\pmod4\). Thus none of \(2,3,13,19\) divides \(B_p\).
+Since \(1482=2\cdot3\cdot13\cdot19\), we obtain
+\(\gcd(1482p^2,B_p)=1\). The exceptional \(p=7\) has gcd 7.
 
 For the right-hand side in lowest terms, put
 [
