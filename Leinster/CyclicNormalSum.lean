@@ -98,13 +98,14 @@ theorem normalSubgroupOrderSum_cyclic
             (fun d : {d : ℕ // d ∈ Nat.divisors (Nat.card G)} => d.1)
             (by intro H; rfl)
     _ = (Nat.divisors (Nat.card G)).sum id := by
-          simp [Fintype.sum, Finset.sum_attach]
+          change (∑ d ∈ (Nat.divisors (Nat.card G)).attach, d.1) =
+            (Nat.divisors (Nat.card G)).sum id
+          rw [Finset.sum_attach]
 
 /-- The cyclic index-three subgroup in the concrete core contributes 29,120. -/
 theorem candidateH_normalSubgroupOrderSum :
     normalSubgroupOrderSum CandidateH = 29120 := by
-  letI : Fintype CandidateH :=
-    Fintype.ofEquiv (CandidateV × CandidateL) candidateHEquivProd.symm
+  letI : IsCyclic CandidateH := candidateH_isCyclic
   rw [normalSubgroupOrderSum_cyclic, candidateH_card]
   norm_num [Nat.divisors]
 
