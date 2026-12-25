@@ -30,7 +30,7 @@ theorem brunault_correction_sigma :
 
 theorem brunault_correction_divisor_sum :
     (Nat.divisors 3538161).sum id = 6131433 := by
-  native_decide
+  norm_num [Nat.divisors]
 
 theorem brunault_core_order :
     113 * 127 * 7 = 100457 := by norm_num
