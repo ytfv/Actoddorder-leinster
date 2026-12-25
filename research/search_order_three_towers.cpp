@@ -4,7 +4,7 @@ using u64 = uint64_t;
 using u128 = __uint128_t;
 
 int main() {
-  constexpr int M = 10'000'000, N = 100'000'000, T = 15;
+  constexpr int M = 100'000'000, N = 100'000'000, T = 15;
   vector<uint32_t> spf(M + 1);
   iota(spf.begin(), spf.end(), 0);
   for (int p = 2; 1LL * p * p <= M; ++p)
