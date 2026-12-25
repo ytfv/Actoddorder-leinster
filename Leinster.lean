@@ -11,6 +11,7 @@ import Leinster.PrimeKernelTower
 import Leinster.GoursatKernel
 import Leinster.OddModule
 import Leinster.Infinitude
+import Leinster.FourthCandidateArithmetic
 import Leinster.CyclicP4Blocks
 import Leinster.OddFrobeniusCorrection
 import Leinster.CubeCoreArithmetic
