@@ -83,9 +83,9 @@ theorem secondCandidateGroup_isOddOrderNonabelianLeinster :
     secondCandidateGroup_nonabelian⟩
 
 
-/-- The concrete 38,886,939-order group inhabits the infinitude target's
+/-- The concrete 164,633,066,325-order group inhabits the infinitude target's
 canonical-order predicate. -/
-theorem candidate_has_odd_order_nonabelian_leinster :
+theorem secondCandidate_has_odd_order_nonabelian_leinster :
     HasOddOrderNonabelianLeinster 164633066325 := by
   rcases secondCandidateGroup_isOddOrderNonabelianLeinster with ⟨h, hnonabelian⟩
   have h' := hasOddOrderNonabelianLeinster_of_group
