@@ -59,7 +59,9 @@ noncomputable def moduleKernelScalarAut : MulAut ModuleKernelV :=
 /-- The common scalar is of order dividing three on every coordinate. -/
 theorem moduleKernelScalarAut_cube :
     moduleKernelScalarAut ^ 3 = 1 := by
-  ext x
+  apply DFunLike.ext
+  intro x
+  apply (Equiv.injective Multiplicative.toAdd)
   change moduleKernelScalarAddEquiv
       (moduleKernelScalarAddEquiv
         (moduleKernelScalarAddEquiv x.toAdd)) = x.toAdd
@@ -122,7 +124,7 @@ theorem moduleKernelKGenerator_order :
 noncomputable def moduleKernelAction : ModuleKernelK →* MulAut ModuleKernelV :=
   monoidHomOfForallMemZpowers moduleKernelKGenerator_generates
     (g' := moduleKernelScalarAut)
-    (by rw [moduleKernelKGenerator_order, moduleKernelScalarAut_order]; norm_num)
+    (by rw [moduleKernelKGenerator_order, moduleKernelScalarAut_order])
 
 theorem moduleKernelAction_apply_generator :
     moduleKernelAction moduleKernelKGenerator = moduleKernelScalarAut :=
