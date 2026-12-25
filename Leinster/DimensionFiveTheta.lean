@@ -26,7 +26,18 @@ theorem thetaPhiFive_gt_sixth (s : ℤ) (hs : 2 ≤ s) :
     s^6 < thetaPhiFive s := by
   unfold thetaPhiFive
   have hspos : 0 < s := by omega
-  positivity
+  have hsminus : 0 < s - 1 := by omega
+  have hfactor : 0 < (s - 1) * (s^2 + s + 1) :=
+    mul_pos hsminus (by positivity)
+  have hcube : 1 < s^3 := by nlinarith [hfactor]
+  have hsix : 0 < s^6 := by positivity
+  have hpow : s^6 < s^9 := by
+    have hfactor' : 0 < s^6 * (s^3 - 1) :=
+      mul_pos hsix (by linarith)
+    nlinarith [hfactor']
+  have hrest : 0 < 3*s^8 + 4*s^7 + 4*s^6 + 7*s^5 +
+      5*s^4 + 3*s^3 + 2*s^2 + s + 1 := by positivity
+  linarith
 
 /--
 No dimension-five first block can satisfy the two-block theta equation
@@ -47,7 +58,7 @@ theorem twoBlock_dimensionFive_no_solution
   have hfactor0 : 0 < p*r^5 := by positivity
   have hr6pos : 0 < r^6 := by positivity
   have hrPhiPos : 0 < thetaPhiFive r := lt_trans hr6pos hrPhi
-  have hfactor1 : 0 < thetaPhiFive r + p*r^5 := by positivity
+  have hfactor1 : 0 < thetaPhiFive r + p*r^5 := by linarith
   have hlarge1 :
       q^6 * (p*r^5) < thetaPhiFive q * (p*r^5) := by
     exact mul_lt_mul_of_pos_right hqPhi hfactor0
