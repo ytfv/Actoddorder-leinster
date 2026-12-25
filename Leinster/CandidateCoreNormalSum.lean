@@ -3,6 +3,8 @@ import Leinster.CandidateCoreNormalSubgroups
 import Leinster.CyclicNormalSum
 import Leinster.NormalSumProduct
 
+set_option maxRecDepth 10000
+
 namespace Leinster
 
 /-- The subgroup of the core induced by a subgroup of CandidateH. -/
@@ -55,14 +57,14 @@ noncomputable def candidateCoreNormalSubgroupEquiv :
     | some K =>
         ⟨candidateHSubgroupMap K, candidateHSubgroupMap_normal K⟩
   left_inv N := by
+    apply Subtype.ext
     by_cases htop : N.1 = ⊤
-    · simp [htop]
+    · exact htop.symm
     · have hle : N.1 ≤ CandidateH := by
         rcases candidateCore_normal_le_H_or_top N.1 N.2 with hle | htop'
         · exact hle
         · exact (htop htop').elim
       simp [htop]
-      apply Subtype.ext
       exact Subgroup.map_subgroupOf_eq_of_le hle
   right_inv o := by
     cases o with
@@ -96,9 +98,18 @@ theorem candidateCore_normalSubgroupOrderSum :
       (∑ o : Option (Subgroup CandidateH), Nat.card (e.symm o).1) =
         Nat.card CandidateCore +
           ∑ K : Subgroup CandidateH, Nat.card K := by
-    rw [Fintype.sum_option]
-    simp [e, candidateCoreNormalSubgroupEquiv,
-      candidateHSubgroupMap_card]
+    calc
+      (∑ o : Option (Subgroup CandidateH), Nat.card (e.symm o).1) =
+          Nat.card CandidateCore +
+            ∑ K : Subgroup CandidateH, Nat.card (candidateHSubgroupMap K) := by
+              rw [Fintype.sum_option]
+              simp [e, candidateCoreNormalSubgroupEquiv]
+      _ = Nat.card CandidateCore +
+            ∑ K : Subgroup CandidateH, Nat.card K := by
+              congr 1
+              exact Finset.sum_congr rfl (by
+                intro K hK
+                exact candidateHSubgroupMap_card K)
   letI : IsCyclic CandidateH := candidateH_isCyclic
   have hsumH :
       (∑ K : Subgroup CandidateH, Nat.card K) =
