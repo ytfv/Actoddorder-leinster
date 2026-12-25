@@ -29,7 +29,7 @@ def target (m t : ℕ) : ℕ × ℕ :=
     denominator into n. Bounds are inclusive. -/
 def corrections (m t nMax : ℕ) : List ℕ := Id.run do
   let (a,b) := target m t
-  if b == 0 || b > nMax || b % 2 == 0 || b % 3 == 0 || a ≤ b then
+  if b == 0 || b > nMax || b % 2 == 0 || b % 3 == 0 || a < b then
     return []
   if sigma b * b > a * b then
     return []
