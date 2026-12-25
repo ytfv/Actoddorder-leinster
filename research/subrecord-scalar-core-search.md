@@ -296,10 +296,10 @@ For m=|V|, d=D(V), and z=p^t, the normal-subgroup classification gives
 \[
 D(V\rtimes C_{p^t})=d\frac{z-1}{p-1}+zm.
 \]
-The center of every quotient of H is a p-group. Consequently, if two cores
-have disjoint prime supports, Goursat's common quotient is trivial; the same
-holds between either core and a cyclic correction C_n whose order is
-coprime to both supports. Therefore all normal subgroups of
+If two cores have disjoint prime supports, their full orders are coprime.
+Any common Goursat quotient has order dividing both core orders, so it is
+trivial. The same order argument splits a cyclic correction C_n whose order
+is coprime to both full core orders. Therefore all normal subgroups of
 H_1 × H_2 × C_n split, and the exact target is
 \[
 \frac{\sigma(n)}n=
