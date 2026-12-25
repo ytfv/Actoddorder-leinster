@@ -90,10 +90,7 @@ theorem normalSubgroupOrderSum_cyclic
     Fintype.ofFinset (Nat.divisors (Nat.card G)) (by intro d; rfl)
   let e := cyclicSubgroupEquivDivisors G
   have hcard' (H : Subgroup G) : Nat.card H = (e H).1 := by
-    have hh := (cyclicSubgroupEquivDivisors G).right_inv (e H)
-    have hc := hcard (e H)
-    rw [← hh] at hc
-    exact hc
+    rfl
   calc
     (∑ H : Subgroup G, Nat.card H) =
         ∑ d : {d : ℕ // d ∈ Nat.divisors (Nat.card G)}, d.1 := by
