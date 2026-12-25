@@ -98,9 +98,15 @@ theorem normalSubgroupOrderSum_cyclic
   letI : Fintype (Subgroup G) := SetLike.instFintype
   letI : Fintype {d : ℕ // d ∈ Nat.divisors (Fintype.card G)} :=
     Fintype.ofFinset (Nat.divisors (Fintype.card G)) (by intro d; rfl)
-  let e := cyclicSubgroupEquivDivisors G
+  have hdiv (d : ℕ) :
+      d ∈ Nat.divisors (Nat.card G) ↔ d ∈ Nat.divisors (Fintype.card G) := by
+    rw [hcard]
+  let e : Subgroup G ≃
+      {d : ℕ // d ∈ Nat.divisors (Fintype.card G)} :=
+    (cyclicSubgroupEquivDivisors G).trans
+      (Equiv.subtypeEquivRight hdiv)
   have hcard' (H : Subgroup G) : Nat.card H = (e H).1 := by
-    rfl
+    simp [e, cyclicSubgroupEquivDivisors]
   calc
     (∑ H : Subgroup G, Nat.card H) =
         ∑ d : {d : ℕ // d ∈ Nat.divisors (Fintype.card G)}, d.1 := by
