@@ -6,7 +6,7 @@ concurrency:
 
 on:
   push:
-    branches: [main]
+    branches: [main, discrete-conformal-subdivision]
   workflow_dispatch:
 
 jobs:
@@ -26,3 +26,5 @@ jobs:
         run: lake build Leinster
       - name: Build ultracategory research library
         run: lake build Ultracategories
+      - name: Build discrete-conformal research library
+        run: lake build DiscreteConformal
