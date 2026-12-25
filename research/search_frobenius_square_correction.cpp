@@ -64,5 +64,5 @@ int main() {
        << " integral_r=" << integral_r
        << " admissible_integer_r=" << admissible_integer_hits
        << " exceptional_r29_checked=" << exceptional_checked
-       << " exceptional_r29_hits=" << exceptional_hits << "\\n";
+       << " exceptional_r29_hits=" << exceptional_hits << "\n";
 }
