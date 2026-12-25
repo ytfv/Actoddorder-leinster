@@ -166,3 +166,10 @@ correction. It found no examples up to the current 38,886,939 bound. The
 program and exact scope are documented in
 research/search_two_abelian_scalar_cores.cpp and
 research/subrecord-scalar-core-search.md.
+
+
+The two-core search has now been broadened further: arbitrary abelian scalar
+kernels may share prime factors, provided the two action primes differ.
+The cyclic correction may also share kernel primes (but not either action
+prime). No examples were found below 38,886,939; see
+research/search_two_abelian_scalar_cores_distinct_actions.cpp.
