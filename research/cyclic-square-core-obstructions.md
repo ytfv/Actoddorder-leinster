@@ -90,14 +90,12 @@ impossibility theorem.
 
 ## Existing Lean obstructions
 
-The Lean file also proves:
-
-- A core with exactly three normal subgroups cannot meet the target once
-  \(r\ge5\).
-- For \(r\ge7\), the required sum of proper normal subgroup orders is
-  \(r^2-r-1>2|B|/3\). Since every proper subgroup of an odd-order
-  group has order at most \(|B|/3\), there must be at least three
-  proper normal subgroups (including the trivial subgroup).
+The Lean file proves that a core with exactly three normal subgroups
+cannot meet the target once \(r\ge5\). Independently, the target equations
+imply that the sum of proper normal subgroup orders is
+\(r^2-r-1>2|B|/3\) for \(r\ge7\). Since every proper subgroup of an
+odd-order group has order at most \(|B|/3\), there must be at least three
+proper normal subgroups (including the trivial subgroup).
 
 Thus the core cannot have exactly three normal subgroups.
 
