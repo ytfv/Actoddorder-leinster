@@ -88,23 +88,27 @@ theorem normalSubgroupOrderSum_cyclic
     (G : Type*) [Group G] [Fintype G] [IsCyclic G] :
     normalSubgroupOrderSum G = (Nat.divisors (Nat.card G)).sum id := by
   classical
+  have hcard : Nat.card G = Fintype.card G := Nat.card_eq_fintype_card
+  rw [hcard]
   rw [normalSubgroupOrderSum_eq_sum_all_subgroups_of_cyclic]
-  letI : Fintype {d : ℕ // d ∈ Nat.divisors (Nat.card G)} :=
-    Fintype.ofFinset (Nat.divisors (Nat.card G)) (by intro d; rfl)
-  let e := cyclicSubgroupEquivDivisors G
+  letI : Fintype {d : ℕ // d ∈ Nat.divisors (Fintype.card G)} :=
+    Fintype.ofFinset (Nat.divisors (Fintype.card G)) (by intro d; rfl)
+  letI : Fintype (Subgroup G) := Fintype.ofFinite _
+  let e : Subgroup G ≃ {d : ℕ // d ∈ Nat.divisors (Fintype.card G)} := by
+    simpa [hcard] using (cyclicSubgroupEquivDivisors G)
   have hcard' (H : Subgroup G) : Nat.card H = (e H).1 := by
     rfl
   calc
     (∑ H : Subgroup G, Nat.card H) =
-        ∑ d : {d : ℕ // d ∈ Nat.divisors (Nat.card G)}, d.1 := by
+        ∑ d : {d : ℕ // d ∈ Nat.divisors (Fintype.card G)}, d.1 := by
           exact Fintype.sum_equiv e
             (fun H : Subgroup G => Nat.card H)
-            (fun d : {d : ℕ // d ∈ Nat.divisors (Nat.card G)} => d.1)
+            (fun d : {d : ℕ // d ∈ Nat.divisors (Fintype.card G)} => d.1)
             (by intro H; exact hcard' H)
-    _ = (Nat.divisors (Nat.card G)).sum id := by
+    _ = (Nat.divisors (Fintype.card G)).sum id := by
           change
-            (∑ d ∈ (Nat.divisors (Nat.card G)).attach, d.1) =
-              (Nat.divisors (Nat.card G)).sum id
+            (∑ d ∈ (Nat.divisors (Fintype.card G)).attach, d.1) =
+              (Nat.divisors (Fintype.card G)).sum id
           exact Finset.sum_attach _ _
 
 noncomputable section
