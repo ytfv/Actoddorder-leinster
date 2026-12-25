@@ -9,76 +9,113 @@ D(G)=\sum_{N\triangleleft G}|N|=2|G|.
 
 ## Strategy status
 
-**Theta lifting is shelved and is not an active research direction.** Do not spend further time on theta lifts, theta-style prime recovery, or Lean formalisation of that route unless this decision is explicitly reversed. Existing notes or experimental artifacts, if any, are archival only and must not be treated as current proof obligations. The infinitude problem remains open in this repository; pursue independent structural constructions or obstructions instead.
+**Theta lifting is shelved and is not an active research direction.** Do not
+spend further time on theta lifts, theta-style prime recovery, or Lean
+formalisation of that route unless this decision is explicitly reversed.
+The infinitude problem remains open in this repository; pursue independent
+structural constructions or obstructions instead.
 
-See [`research/strategy-status.md`](research/strategy-status.md) for the standing decision.
+See research/strategy-status.md for the standing decision.
 
-## Build
+## Lean-formalised odd-order examples
 
-The project pins Lean and Mathlib to v4.38.0-rc2. GitHub Actions resolves
-the Lake manifest, fetches the Mathlib cache, and runs lake build.
+### First example: order 38,886,939
 
-## Current candidate under investigation
+Take
+\[
+H=(C_7\times C_{13}\times C_{19})\rtimes C_{27},
+\qquad G=H\times C_{833},
+\]
+where the complement acts through its quotient of order 3 by a nontrivial
+scalar on each prime-order factor.
+
+The normal-subgroup sums are
+\[
+D(H)=75803,\qquad D(C_{833})=\sigma(833)=1026,
+\]
+and
+\[
+75803\cdot1026=2\cdot38886939.
+\]
+The normal-subgroup classification and product splitting are formalised in
+Leinster.CandidateProductSplit and its imported modules.
+
+### Second example: order 164,633,066,325
+
+Take
+\[
+H=C_{87451}\rtimes C_{27},\qquad G=H\times C_{69725},
+\]
+where the action is scalar multiplication by 69631 modulo 87451. The exact
+normal-subgroup sums are
+\[
+D(H)=3806985,\qquad \sigma(69725)=86490,
+\]
+and
+\[
+3806985\cdot86490=2\cdot164633066325.
+\]
+The core normal-subgroup classification and the resulting Leinster identity
+are formalised in Leinster.SecondCandidateProductSplit and its imports.
+The two formalised examples have different orders, so they are non-isomorphic.
+
+## Third arithmetic candidate (group proof outstanding)
 
 Let
 \[
-H=(C_7\times C_{13}\times C_{19})\rtimes C_{27},
+V=(C_7)^2\times C_{13}\times C_{19},\qquad
+H=V\rtimes C_3,\qquad G=H\times C_{103697},
 \]
-where the complement acts through its quotient of order 3 by a nontrivial
-scalar on each of the three prime-order factors, and let A=C833.
+with a fixed-point-free scalar action on each Sylow component. The proposed
+normal-subgroup sum is
+\[
+D(H)=65989,
+\]
+while
+\[
+\sigma(103697)=114114.
+\]
+The exact identity is
+\[
+65989\cdot114114=2\cdot3765134373.
+\]
+The arithmetic is recorded in Leinster.ModuleKernelArithmetic and
+research/module-kernel-candidate.md; the group-theoretic classification
+has not yet been formalised in Lean. This is a candidate, not yet a proved
+Leinster group.
 
-The proposed normal-subgroup sum for H is
-\[
-D(H)=13(1+7)(1+13)(1+19)+27(7\cdot13\cdot19)=75803.
-\]
-For the cyclic correction factor,
-\[
-D(A)=\sigma(833)=(1+7+49)(1+17)=1026.
-\]
-The orders satisfy
-\[
-|H||A|=(7\cdot13\cdot19\cdot27)\cdot833=38886939,
-\]
-and the numerical identity
-\[
-75803\cdot1026=2\cdot38886939
-\]
-holds exactly.
+## Finite search results
 
-**A group-theoretic proof is now recorded in research/candidate-proof.md.**
-It classifies the normal subgroups of H and proves that every normal subgroup
-of H × A splits, using the fact that the relevant central quotients of H are
-3-groups. This is not the coprime direct-product theorem: the factors share
-7. The Lean file currently checks the exact arithmetic; formalising the
-normal-subgroup classification and Goursat argument remains outstanding.
+research/search_all_abelian_module_towers.cpp searches the following
+restricted construction:
 
-## Additional finite candidate
+- kernel order (m\le 10^8), with every prime divisor (p\equiv1\pmod3);
+- every abelian (p)-group type for each primary order (p^e), using
+  Birkhoff's subgroup-count formula;
+- complement (C_{3^t}), (1\le t\le15), acting through a quotient of
+  order 3;
+- odd cyclic correction order (n\le10^8), coprime to 3.
 
-A third arithmetic target uses
-\[
-H=\big((C_7)^2\times C_{13}\times C_{19}\big)\rtimes C_3,
-\qquad G=H\times C_{103697}.
-\]
-Its proposed normal-subgroup sum is (D(H)=65,989), and
-\[
-\sigma(103697)=114,114,\qquad
-65,989\cdot114,114=2\cdot3,765,134,373.
-\]
-The explicit normal-subgroup classification and calculation are recorded in
-[`research/module-kernel-candidate.md`](research/module-kernel-candidate.md).
-The arithmetic is checked in `Leinster/ModuleKernelArithmetic.lean`;
-the group-theoretic classification is not yet formalised in Lean. This is
-another finite target, not an infinitude construction.
+The corrected search reduces the target fraction before applying denominator
+bounds. It examined 6,992,352 eligible kernel orders, 7,310,147 abelian-kernel
+configurations, and 47,791,181 correction multiples. It found exactly the
+three arithmetic hits listed above.
 
-## Formalisation status
+This is a finite, construction-specific search. It is not a proof that no
+other examples exist, and it does not establish infinitude.
+
+## Build
+
+The project pins Lean and Mathlib to v4.38.0-rc2. GitHub Actions runs the
+Lean checks and the full lake build Leinster target.
+
+## Remaining goals
 
 - [x] Define the normal-subgroup order sum and Leinster predicates.
-- [x] Prove the trivial and whole subgroup contributions.
-- [x] Pin Lean/Mathlib and get the GitHub Actions build running.
-- [x] Check the candidate's exact integer arithmetic in Lean.
-- [ ] Formalise the normal-subgroup classification of H.
-- [ ] Prove the required normal-subgroup splitting theorem for H × C833.
-- [ ] Conclude or reject the candidate as an actual odd-order Leinster group.
+- [x] Formalise the first nonabelian odd-order Leinster group.
+- [x] Formalise a second, different-order nonabelian odd-order Leinster group.
+- [ ] Formalise the third elementary-module candidate.
 - [ ] Find a repeatable construction and prove infinitude.
 
-No infinitude claim is made until all structural steps are proved.
+No infinitude claim is made until a genuine unbounded construction and all
+group-theoretic steps are proved.
