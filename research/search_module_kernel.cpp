@@ -3,6 +3,11 @@ using namespace std;
 using u64 = uint64_t;
 using u128 = __uint128_t;
 
+static u128 gcd128(u128 a, u128 b) {
+  while (b != 0) { u128 r = a % b; a = b; b = r; }
+  return a;
+}
+
 static vector<uint32_t> spf;
 
 static u64 elementary_subspace_sum(u64 p, int d) {
@@ -52,7 +57,8 @@ int main() {
       int e = 0;
       while (x % p == 0) { x /= p; ++e; }
       u64 local_sum = elementary_subspace_sum(p, e);
-      if (local_sum == numeric_limits<u64>::max()) {
+      if (local_sum == numeric_limits<u64>::max() ||
+          Dv > ((u128)6 * m * N) / local_sum) {
         ok = false; break;
       }
       Dv *= local_sum;
@@ -64,10 +70,13 @@ int main() {
     // elementary-abelian subgroup-order sums for its Sylow modules.
     u128 aa = (u128)6 * m;
     u128 bb = (u128)3 * m + Dv;
-    if (bb > N) continue;
-    u64 a = (u64)aa, b = (u64)bb;
-    u64 g = gcd(a, b);
-    a /= g; b /= g;
+    // Reduce before applying the bound; a large common factor can make
+    // the reduced denominator small even when bb itself exceeds N.
+    u128 g = gcd128(aa, bb);
+    u128 ar = aa / g, br = bb / g;
+    if (br > N || ar > numeric_limits<u64>::max()) continue;
+    u64 a = (u64)ar, b = (u64)br;
+    if (b % 2 == 0 || b % 3 == 0 || a <= b) continue;
 
     // gcd(a,b)=1 and b*sigma(n)=a*n imply b | n.
     for (u64 n = b; n <= N; n += b) {
