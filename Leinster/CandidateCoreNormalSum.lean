@@ -1,10 +1,10 @@
-set_option maxRecDepth 1000000
-set_option maxHeartbeats 2000000
-
 import Mathlib
 import Leinster.CandidateCoreNormalSubgroups
 import Leinster.CyclicNormalSum
 import Leinster.NormalSumProduct
+
+set_option maxRecDepth 1000000
+set_option maxHeartbeats 2000000
 
 namespace Leinster
 
