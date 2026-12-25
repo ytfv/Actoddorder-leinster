@@ -47,34 +47,42 @@ whole core. -/
 noncomputable def candidateCoreNormalSubgroupEquiv :
     NormalSubgroups CandidateCore ≃ Option (Subgroup CandidateH) := by
   classical
-  exact {
-  toFun N := by
-    by_cases htop : N.1 = ⊤
-    · exact none
-    · have hle : N.1 ≤ CandidateH := by
-        rcases candidateCore_normal_le_H_or_top N.1 N.2 with hle | htop'
-        · exact hle
-        · exact (htop htop').elim
-      exact some (N.1.subgroupOf CandidateH)
-  invFun
+  let toCore : NormalSubgroups CandidateCore → Option (Subgroup CandidateH) :=
+    fun N => by
+      by_cases htop : N.1 = ⊤
+      · exact none
+      · have hle : N.1 ≤ CandidateH := by
+          rcases candidateCore_normal_le_H_or_top N.1 N.2 with hle | htop'
+          · exact hle
+          · exact (htop htop').elim
+        letI : N.1 ≤ CandidateH := hle
+        exact some (N.1.subgroupOf CandidateH)
+  let fromCore : Option (Subgroup CandidateH) → NormalSubgroups CandidateCore
     | none => ⟨⊤, inferInstance⟩
-    | some K =>
-        ⟨candidateHSubgroupMap K, candidateHSubgroupMap_normal K⟩
-  left_inv N := by
+    | some K => ⟨candidateHSubgroupMap K, candidateHSubgroupMap_normal K⟩
+  refine
+    { toFun := toCore
+      invFun := fromCore
+      left_inv := ?_
+      right_inv := ?_ }
+  · intro N
+    dsimp [toCore, fromCore]
     by_cases htop : N.1 = ⊤
-    · simp [htop]
+    · apply Subtype.ext
+      exact htop.symm
     · have hle : N.1 ≤ CandidateH := by
         rcases candidateCore_normal_le_H_or_top N.1 N.2 with hle | htop'
         · exact hle
         · exact (htop htop').elim
-      simp [htop]
       apply Subtype.ext
       exact Subgroup.map_subgroupOf_eq_of_le hle
-  right_inv o := by
+  · intro o
     cases o with
     | none =>
-        simp [candidateH_ne_top]
+        dsimp [toCore, fromCore]
+        simp
     | some K =>
+        dsimp [toCore, fromCore]
         have hne : candidateHSubgroupMap K ≠ ⊤ := by
           intro htop
           apply candidateH_ne_top
@@ -91,7 +99,6 @@ noncomputable def candidateCoreNormalSubgroupEquiv :
           simpa [hyx] using hy
         · intro hx
           exact (Subgroup.mem_map).2 ⟨x, hx, rfl⟩
-  }
 
 /-- The exact normal-subgroup order sum of the ZM core is 75,803. -/
 theorem candidateCore_normalSubgroupOrderSum :
@@ -105,7 +112,7 @@ theorem candidateCore_normalSubgroupOrderSum :
       (∑ o : Option (Subgroup CandidateH), Nat.card (e.symm o).1) =
         Nat.card CandidateCore +
           ∑ K : Subgroup CandidateH, Nat.card K := by
-    rw [Fintype.sum_option]
+    rw [Fintype.sum_option (M := ℕ)]
     simp only [e, candidateCoreNormalSubgroupEquiv, Subgroup.card_top]
     congr 1
     apply Finset.sum_congr rfl
