@@ -66,8 +66,7 @@ theorem normalSubgroupOrderSum_eq_sum_all_subgroups_of_cyclic
     intro H
     rw [← Subgroup.normalizer_eq_top_iff]
     exact CommGroup.normalizer_eq_top (H : Set G)
-  letI : Fintype {H : Subgroup G // H.Normal} := Fintype.ofFinite _
-  letI : Fintype (Subgroup G) := Fintype.ofFinite _
+  letI : Fintype (Subgroup G) := SetLike.instFintype
   let eFun : {H : Subgroup G // H.Normal} → Subgroup G :=
     fun H => H.1
   have hbij : Function.Bijective eFun := by
