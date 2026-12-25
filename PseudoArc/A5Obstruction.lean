@@ -1,4 +1,5 @@
 import Mathlib.GroupTheory.SpecificGroups.Alternating.Simple
+import PseudoArc.ClosedCase
 
 /-!
 # The final A₅ obstruction
@@ -42,5 +43,19 @@ theorem a5_no_cyclic_subgroup_index_le_two
       norm_num at htwo
     · rw [htop, Subgroup.index_top] at htwo
       norm_num at htwo
+
+/-- Fully formal finite-group endpoint of the drifting-axis argument:
+if a half-sized set of A₅ elements has all pairwise relative differences
+inside a cyclic subgroup, that cyclic subgroup would have index at most two,
+which is impossible in A₅. -/
+theorem a5_obstruction_of_cyclic_relative_stabilizer
+    (S : Finset (alternatingGroup (Fin 5)))
+    (H : Subgroup (alternatingGroup (Fin 5)))
+    (hS : S.Nonempty)
+    (hpair : ∀ g ∈ S, ∀ f ∈ S, f⁻¹ * g ∈ H)
+    (hhalf : Fintype.card (alternatingGroup (Fin 5)) ≤ 2 * S.card)
+    (hcyclic : IsCyclic H) : False := by
+  apply a5_no_cyclic_subgroup_index_le_two H hcyclic
+  exact subgroup_index_le_two_of_pairwise_relative_mem S H hS hpair hhalf
 
 end PseudoArc
