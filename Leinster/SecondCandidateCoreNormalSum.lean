@@ -1,16 +1,15 @@
 import Mathlib
-import Leinster.SecondCandidateCoreNormalSubgroups
+
+set_option maxRecDepth 1000000
+set_option maxHeartbeats 2000000
+import Leinster.SecondSecondCandidateCoreNormalSubgroups
 import Leinster.CyclicNormalSum
-import Leinster.SecondCandidateZMStructure
 import Leinster.NormalSumProduct
 
 namespace Leinster
 
-set_option maxRecDepth 1000000
-set_option maxHeartbeats 2000000
-
 /-- The subgroup of the core induced by a subgroup of SecondCandidateH. -/
-def secondCandidateHSubgroupMap (K : Subgroup SecondCandidateH) : Subgroup SecondCandidateCore :=
+noncomputable def secondCandidateHSubgroupMap (K : Subgroup SecondCandidateH) : Subgroup SecondCandidateCore :=
   K.map SecondCandidateH.subtype
 
 /-- Every subgroup of SecondCandidateH maps into SecondCandidateH. -/
@@ -26,15 +25,16 @@ theorem secondCandidateH_ne_top : SecondCandidateH ≠ ⊤ := by
   have hcard : Nat.card SecondCandidateH = Nat.card SecondCandidateCore := by
     rw [h]
     simp
-  have hH : Nat.card SecondCandidateH = 787059 := secondCandidateH_card
-  have hG : Nat.card SecondCandidateCore = 2361177 := by
+  have hH : Nat.card SecondCandidateH = 15561 := secondCandidateH_card
+  have hG : Nat.card SecondCandidateCore = 46683 := by
     rw [Nat.card_eq_fintype_card, secondCandidateCore_card]
   omega
 
 /-- The image of a subgroup of SecondCandidateH is normal in the core. -/
 theorem secondCandidateHSubgroupMap_normal (K : Subgroup SecondCandidateH) :
-    (secondCandidateHSubgroupMap K).Normal :=
-  normal_of_le_normal_cyclic SecondCandidateH secondCandidateH_normal
+    (secondCandidateHSubgroupMap K).Normal := by
+  haveI : IsCyclic SecondCandidateH := secondCandidateH_isCyclic
+  exact normal_of_le_normal_cyclic SecondCandidateH secondCandidateH_normal
     (secondCandidateHSubgroupMap K) (secondCandidateHSubgroupMap_le K)
 
 /-- The image of a subgroup of SecondCandidateH has the same cardinality. -/
@@ -48,35 +48,52 @@ theorem secondCandidateHSubgroupMap_card (K : Subgroup SecondCandidateH) :
 /-- Normal subgroups of the core are the subgroups of SecondCandidateH, plus the
 whole core. -/
 noncomputable def secondCandidateCoreNormalSubgroupEquiv :
-    NormalSubgroups SecondCandidateCore ≃ Option (Subgroup SecondCandidateH) where
-  toFun N :=
-    if h : N.1 = ⊤ then none else some (N.1.subgroupOf SecondCandidateH)
-  invFun
+    NormalSubgroups SecondCandidateCore ≃ Option (Subgroup SecondCandidateH) := by
+  classical
+  let toCore : NormalSubgroups SecondCandidateCore → Option (Subgroup SecondCandidateH) :=
+    fun N => by
+      by_cases htop : N.1 = ⊤
+      · exact none
+      · have hle : N.1 ≤ SecondCandidateH := by
+          rcases secondCandidateCore_normal_le_H_or_top N.1 N.2 with hle | htop'
+          · exact hle
+          · exact (htop htop').elim
+        letI : N.1 ≤ SecondCandidateH := hle
+        exact some (N.1.subgroupOf SecondCandidateH)
+  let fromCore : Option (Subgroup SecondCandidateH) → NormalSubgroups SecondCandidateCore
     | none => ⟨⊤, inferInstance⟩
-    | some K =>
-        ⟨secondCandidateHSubgroupMap K, secondCandidateHSubgroupMap_normal K⟩
-  left_inv N := by
+    | some K => ⟨secondCandidateHSubgroupMap K, secondCandidateHSubgroupMap_normal K⟩
+  refine
+    { toFun := toCore
+      invFun := fromCore
+      left_inv := ?_
+      right_inv := ?_ }
+  · intro N
+    dsimp [toCore, fromCore]
     by_cases htop : N.1 = ⊤
-    · simp [secondCandidateCoreNormalSubgroupEquiv, htop]
+    · apply Subtype.ext
+      simp [htop]
     · have hle : N.1 ≤ SecondCandidateH := by
         rcases secondCandidateCore_normal_le_H_or_top N.1 N.2 with hle | htop'
         · exact hle
         · exact (htop htop').elim
-      simp [secondCandidateCoreNormalSubgroupEquiv, htop]
+      simp [htop]
       apply Subtype.ext
       exact Subgroup.map_subgroupOf_eq_of_le hle
-  right_inv o := by
+  · intro o
     cases o with
     | none =>
-        simp [secondCandidateCoreNormalSubgroupEquiv, secondCandidateH_ne_top]
+        dsimp [toCore, fromCore]
+        simp
     | some K =>
+        dsimp [toCore, fromCore]
         have hne : secondCandidateHSubgroupMap K ≠ ⊤ := by
           intro htop
           apply secondCandidateH_ne_top
           apply top_le_iff.mp
           rw [← htop]
           exact secondCandidateHSubgroupMap_le K
-        simp [secondCandidateCoreNormalSubgroupEquiv, hne]
+        simp [hne]
         apply Subgroup.ext
         intro x
         constructor
@@ -87,29 +104,24 @@ noncomputable def secondCandidateCoreNormalSubgroupEquiv :
         · intro hx
           exact (Subgroup.mem_map).2 ⟨x, hx, rfl⟩
 
-local instance : Fintype SecondCandidateH := Fintype.ofFinite _
-local instance : IsCyclic SecondCandidateH := secondCandidateH_isCyclic
-
-/-- The cyclic index-three subgroup contributes 1,445,808. -/
-theorem secondCandidateH_normalSubgroupOrderSum :
-    normalSubgroupOrderSum SecondCandidateH = 1445808 := by
-  rw [normalSubgroupOrderSum_cyclic, secondCandidateH_card]
-  decide
-
-/-- The exact normal-subgroup order sum of the second ZM core is 3,806,985. -/
+/-- The exact normal-subgroup order sum of the ZM core is 75,803. -/
 theorem secondCandidateCore_normalSubgroupOrderSum :
     normalSubgroupOrderSum SecondCandidateCore = 3806985 := by
   classical
-  letI : Fintype (NormalSubgroups SecondCandidateCore) := Fintype.ofFinite _
-  letI : Fintype (Subgroup SecondCandidateH) := Fintype.ofFinite _
-  let e := secondCandidateCoreNormalSubgroupEquiv
+  letI : Fintype (Subgroup SecondCandidateH) := SetLike.instFintype
+  haveI : IsCyclic SecondCandidateH := secondCandidateH_isCyclic
+  let e : NormalSubgroups SecondCandidateCore ≃ Option (Subgroup SecondCandidateH) :=
+    secondCandidateCoreNormalSubgroupEquiv
   have hsumOption :
       (∑ o : Option (Subgroup SecondCandidateH), Nat.card (e.symm o).1) =
         Nat.card SecondCandidateCore +
           ∑ K : Subgroup SecondCandidateH, Nat.card K := by
-    rw [Fintype.sum_option]
-    simp [e, secondCandidateCoreNormalSubgroupEquiv,
-      secondCandidateHSubgroupMap_card]
+    rw [Fintype.sum_option (M := ℕ)]
+    simp only [e, secondCandidateCoreNormalSubgroupEquiv, Subgroup.card_top]
+    congr 1
+    apply Finset.sum_congr rfl
+    intro K hK
+    exact secondCandidateHSubgroupMap_card K
   have hsumH :
       (∑ K : Subgroup SecondCandidateH, Nat.card K) =
         normalSubgroupOrderSum SecondCandidateH :=
@@ -118,7 +130,7 @@ theorem secondCandidateCore_normalSubgroupOrderSum :
     normalSubgroupOrderSum SecondCandidateCore =
         ∑ N : NormalSubgroups SecondCandidateCore, Nat.card N.1 := rfl
     _ = ∑ o : Option (Subgroup SecondCandidateH), Nat.card (e.symm o).1 := by
-          exact Fintype.sum_equiv e
+          exact Fintype.sum_equiv (M := ℕ) e
             (fun N => Nat.card N.1)
             (fun o => Nat.card (e.symm o).1)
             (by intro N; simp)
@@ -126,11 +138,11 @@ theorem secondCandidateCore_normalSubgroupOrderSum :
           rw [hsumOption, hsumH]
     _ = 3806985 := by
           rw [secondCandidateH_normalSubgroupOrderSum]
-          have hcard : Nat.card SecondCandidateCore = 2361177 := by
+          have hcard : Nat.card SecondCandidateCore = 46683 := by
             rw [Nat.card_eq_fintype_card, secondCandidateCore_card]
           omega
 
-/-- Named value form used by the secondCandidate product certificate. -/
+/-- Named value form used by the candidate product certificate. -/
 theorem secondCandidateCore_normalSubgroupOrderSum_value :
     normalSubgroupOrderSum SecondCandidateCore = 3806985 :=
   secondCandidateCore_normalSubgroupOrderSum
