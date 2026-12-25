@@ -84,9 +84,8 @@ theorem twoBlock_dimensionFour_no_solution
   have hq5pos : 0 < q^5 := by positivity
   have hfirst : 0 < thetaPhiFour q := lt_trans hq5pos hqPhi
   have hA : 0 < p*r^4 := by positivity
-  have hB : p*r^4 < thetaPhiFour r + p*r^4 := by
-    unfold thetaPhiFour
-    positivity
+  have hrThetaPos : 0 < thetaPhiFour r := lt_trans (by positivity : 0 < r^5) hrPhi
+  have hB : p*r^4 < thetaPhiFour r + p*r^4 := by linarith
   have hC : q^5*(p*r^4) < thetaPhiFour q*(p*r^4) := by
     exact mul_lt_mul_of_pos_right hqPhi hA
   have hD : thetaPhiFour q*(p*r^4) <
