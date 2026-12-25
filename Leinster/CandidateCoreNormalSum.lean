@@ -118,7 +118,7 @@ theorem candidateCore_normalSubgroupOrderSum :
     normalSubgroupOrderSum CandidateCore =
         ∑ N : NormalSubgroups CandidateCore, Nat.card N.1 := rfl
     _ = ∑ o : Option (Subgroup CandidateH), Nat.card (e.symm o).1 := by
-          exact Fintype.sum_equiv e
+          exact Fintype.sum_equiv (M := ℕ) e
             (fun N => Nat.card N.1)
             (fun o => Nat.card (e.symm o).1)
             (by intro N; simp)
