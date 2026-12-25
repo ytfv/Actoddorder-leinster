@@ -82,7 +82,7 @@ theorem normalSubgroupOrderSum_eq_sum_all_subgroups_of_cyclic
         (fun H => Nat.card H)
         (by
           intro H
-          simp [e])
+          rfl)
 
 theorem normalSubgroupOrderSum_cyclic
     (G : Type*) [Group G] [Fintype G] [IsCyclic G] :
