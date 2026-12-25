@@ -152,3 +152,9 @@ the current 38,886,939 bound is the existing first example. See
 research/subrecord-scalar-core-search.md and
 research/search_all_abelian_scalar_modules.cpp. This remains a
 construction-specific computational result, not a universal lower bound.
+
+
+The search now also covers all finite abelian scalar kernels for every odd
+prime action order, and products of two coprime prime-kernel Frobenius cores.
+Neither search found a smaller example. Full exact search scopes, counts and
+programs are in research/subrecord-scalar-core-search.md.
