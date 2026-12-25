@@ -295,22 +295,20 @@ abbrev CandidateCorrection := Multiplicative (ZMod 833)
 /-- The proposed 38,886,939-order odd-order candidate. -/
 abbrev CandidateGroup := CandidateCore × CandidateCorrection
 
-noncomputable instance : Fintype CandidateGroup := Fintype.ofFinite CandidateGroup
-
 /-- The full candidate has the claimed order 38,886,939. -/
 theorem candidateGroup_card : Fintype.card CandidateGroup = 38886939 := by
+  change Fintype.card (CandidateCore × CandidateCorrection) = 38886939
+  have hC : Nat.card CandidateCorrection = 833 := by
+    calc
+      Nat.card CandidateCorrection = Nat.card (ZMod 833) :=
+        Nat.card_congr Multiplicative.toAdd
+      _ = 833 := Nat.card_zmod 833
   calc
-    Fintype.card CandidateGroup =
+    Fintype.card (CandidateCore × CandidateCorrection) =
         Fintype.card CandidateCore * Fintype.card CandidateCorrection :=
       Fintype.card_prod CandidateCore CandidateCorrection
     _ = 46683 * 833 := by
-      rw [candidateCore_card, ← Nat.card_eq_fintype_card]
-      have hC : Nat.card CandidateCorrection = 833 := by
-        calc
-          Nat.card CandidateCorrection = Nat.card (ZMod 833) :=
-            Nat.card_congr Multiplicative.toAdd
-          _ = 833 := Nat.card_zmod 833
-      rw [hC]
+      rw [candidateCore_card, ← Nat.card_eq_fintype_card, hC]
       norm_num
     _ = 38886939 := by norm_num
 
