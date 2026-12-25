@@ -83,11 +83,14 @@ noncomputable def secondCandidateCoreNormalSubgroupEquiv :
         · intro hx
           exact (Subgroup.mem_map).2 ⟨x, hx, rfl⟩
 
-/-- The exact normal-subgroup order sum of the ZM core is 75,803. -/
+/-- The exact normal-subgroup order sum of the second ZM core is 3,806,985. -/
 theorem secondCandidateCore_normalSubgroupOrderSum :
     normalSubgroupOrderSum SecondCandidateCore = 3806985 := by
   classical
   letI : Fintype (NormalSubgroups SecondCandidateCore) := Fintype.ofFinite _
+  letI : Fintype SecondCandidateH :=
+    Fintype.ofEquiv (SecondCandidateV × SecondCandidateL)
+      secondCandidateHEquivProd.symm
   letI : Fintype (Subgroup SecondCandidateH) := Fintype.ofFinite _
   let e := secondCandidateCoreNormalSubgroupEquiv
   have hsumOption :
