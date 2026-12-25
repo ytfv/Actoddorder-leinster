@@ -55,7 +55,9 @@ theorem candidateCorrection_normalSubgroupOrderSum :
     rw [show 833 = 7 ^ 2 * 17 by norm_num]
     rw [Nat.Coprime.divisors_mul
       (by norm_num [Nat.Coprime] : Nat.Coprime (7 ^ 2) 17)]
-    simp [Nat.sum_divisors_prime_pow, Finset.sum_product]
+    simp [Finset.sum_product,
+      Nat.sum_divisors_prime_pow (by norm_num : Nat.Prime 7),
+      Nat.sum_divisors_prime_pow (by norm_num : Nat.Prime 17)]
   rw [hcard, hdivsum]
 
 /-- The 38,886,939-order candidate is a Leinster group. -/
