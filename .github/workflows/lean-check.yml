@@ -2,7 +2,7 @@ name: Lean check (parallel)
 
 concurrency:
   group: lean-check-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 on:
   push:
