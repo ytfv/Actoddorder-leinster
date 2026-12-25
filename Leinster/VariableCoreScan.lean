@@ -38,6 +38,26 @@ def scan (M T N : ℕ) : List (ℕ × ℕ × ℕ) :=
 
 /-- The existing candidate lies in the arithmetic search space. -/
 theorem known_match : coreMatches 1729 3 833 := by
-  native_decide
+  unfold coreMatches
+  constructor
+  · refine ⟨by norm_num, ?_⟩
+    intro p hp hdiv
+    have hfac : 1729 = 7 * 13 * 19 := by norm_num
+    rw [hfac] at hdiv
+    rcases hp.dvd_mul.mp hdiv with h7 | h1319
+    · rcases (Nat.dvd_prime (by norm_num : Nat.Prime 7)).1 h7 with h1 | h7
+      · omega
+      · rw [h7]
+        norm_num
+    · rcases hp.dvd_mul.mp h1319 with h13 | h19
+      · rcases (Nat.dvd_prime (by norm_num : Nat.Prime 13)).1 h13 with h1 | h13
+        · omega
+        · rw [h13]
+          norm_num
+      · rcases (Nat.dvd_prime (by norm_num : Nat.Prime 19)).1 h19 with h1 | h19
+        · omega
+        · rw [h19]
+          norm_num
+  · norm_num [sig, Nat.divisors]
 
 end Leinster.VariableCoreScan
