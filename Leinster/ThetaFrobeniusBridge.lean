@@ -38,7 +38,6 @@ theta formula, not merely an analogous expression. -/
 theorem frobenius_eq_theta_rank_one (p q : ℕ) :
     frobeniusNormalSum p q = thetaRankOneNormalSum p q := by
   simp [frobeniusNormalSum, thetaRankOneNormalSum, thetaPhiOne]
-  ring
 
 /-- The order of the Frobenius group C_q ⋊ C_p. -/
 def frobeniusOrder (p q : ℕ) : ℕ := p * q
@@ -49,7 +48,6 @@ theorem frobenius_leinster_iff_theta_rank_one
     frobeniusNormalSum p q = 2 * frobeniusOrder p q ↔
       thetaPhiOne q + p * q = 2 * (p * q) := by
   simp [frobeniusNormalSum, frobeniusOrder, thetaPhiOne]
-  omega
 
 /-- The rank-one theta term is strictly smaller than the complement
 weighted term for p,q >= 2; hence the uncorrected rank-one group
@@ -70,7 +68,6 @@ theorem frobenius_not_leinster
   have h' := (frobenius_leinster_iff_theta_rank_one p q).mp h
   have hg := rank_one_theta_gap p q hp hq
   unfold thetaPhiOne at h'
-  unfold frobeniusOrder at h'
   omega
 
 end Leinster
