@@ -5,38 +5,34 @@ or modify the Leinster formalisation.
 
 ## Current status
 
-- [x] Formalise the finite counting argument in the closed-periodic case:
-      pairwise relative translates of walkers in a subgroup of order at most
-      two imply that a set containing at least half the group has at most two
-      elements.
+- [x] Formalise the finite counting argument in the closed-periodic case.
 - [x] Formalise the finite-subset/equal-cardinality step.
-- [x] Formalise the discrete no-crossing principle: a unit-step walker cannot
-      change sides of a letter it never occupies; see WalkerSeparation.lean.
-- [x] Formalise the finite pigeonhole step selecting one side containing at
-      least half of all walkers; see WalkerSeparation.lean.
-- [x] Isolate a quantitative tree-axis overlap argument conditional on the
-      path-neighbourhood and inclusion estimates; see AxisArgument.md.
-- [ ] Derive from the height estimates that the chosen low central letter is
-      unoccupied throughout the enlarged tent interval.
-- [ ] Verify that the letter-index sequence of each walker has unit steps
-      and that the selected letter separates the two sides used in the N(x)
-      comparison.
-- [ ] Formalise the actual lifted tree action and prove every nonidentity
-      deck transformation fixes no vertex.
-- [ ] Prove the finite-tree centre stabilizer has order at most two for the
-      relevant action.
-- [ ] Derive the ordered-axis-time comparison needed to exclude orientation
-      reversal.
-- [ ] Verify the within-period 2P neighbourhood bound from the exact
-      parameterisation.
-- [ ] Assemble the periodic-word theorem only after all preceding items
-      have machine-checked proofs.
+- [x] Formalise the discrete no-crossing principle for a unit-step walker
+      avoiding a separating letter.
+- [x] Formalise the finite pigeonhole step selecting a side containing at
+      least half of all walkers.
+- [x] Formalise the finite-group implication that pairwise relative
+      stabilizers in H and a half-sized set force H.index ≤ 2.
+- [x] Formalise the group-theoretic A₅ contradiction: A₅ is simple of order
+      60 and has no cyclic subgroup of index at most two.
+- [x] Isolate the quantitative tree-axis overlap and commutator argument;
+      see AxisArgument.md.
+- [ ] Verify the actual low central letter is a separator in the common
+      ordered track and that the height inequality applies to every walker
+      throughout I'.
+- [ ] Prove the actual lifted deck action has trivial vertex stabilizers.
+- [ ] Verify the high-central-height case traps the lifted path in at most
+      two vertices.
+- [ ] Verify the 2P neighbourhood bound and the first-crossing time bounds
+      from the exact parameterisation.
+- [ ] Connect the geometric axis stabilizer to the cyclic subgroup H≤A₅.
+- [ ] Assemble the periodic-word theorem only after all preceding geometric
+      inputs have machine-checked proofs.
 
-No sorry, axiom, or unproved geometric assertion is used in the current
-Lean files. The closed-case theorem is explicitly conditional on the
-relative-stabilizer and half-cardinality hypotheses; it is not yet the
-sawtooth theorem. The axis note is a paper-level conditional derivation, not
-a Lean proof of the missing geometric inputs.
+The Lean results contain no sorry or added axioms. The current formalised
+A₅ endpoint is conditional on the geometric hypotheses that produce H and
+the half-sized walker set; it is not yet a formal proof of the
+sawtooth/pseudo-arc theorem.
 
 Build with:
 
