@@ -46,6 +46,10 @@ noncomputable def secondCandidateHEquivProd :
       simp
     · rfl
 
+/-- The action-kernel subgroup is finite. -/
+noncomputable instance : Fintype SecondCandidateH :=
+  Fintype.ofEquiv (SecondCandidateV × SecondCandidateL) secondCandidateHEquivProd.toEquiv.symm
+
 /-- The action-kernel preimage has order 787059. -/
 theorem secondCandidateH_card : Nat.card SecondCandidateH = 787059 := by
   rw [Nat.card_congr secondCandidateHEquivProd.toEquiv, Nat.card_prod]
