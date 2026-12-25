@@ -64,3 +64,5 @@ import Leinster.SecondCandidateProductSplit
 import Leinster.SecondCandidateArithmetic
 
 -- The second variable-kernel candidate is included above.
+
+-- Re-run CI after cyclic normal-sum proof repairs.
