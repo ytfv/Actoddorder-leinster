@@ -15,7 +15,7 @@ namespace Leinster
 noncomputable section
 
 abbrev ModuleKernelAdd :=
-  (ZMod 7 × ZMod 7) × ZMod 13 × ZMod 19
+  (ZMod 7 × ZMod 7) × (ZMod 13 × ZMod 19)
 
 abbrev ModuleKernelV := Multiplicative ModuleKernelAdd
 abbrev ModuleKernelK := Multiplicative (ZMod 3)
@@ -36,15 +36,15 @@ noncomputable def moduleKernelScalarAddEquiv :
   toFun x :=
     (((moduleKernelUnit7 : ZMod 7) * x.1.1,
        (moduleKernelUnit7 : ZMod 7) * x.1.2),
-      (moduleKernelUnit13 : ZMod 13) * x.2.1,
-      (moduleKernelUnit19 : ZMod 19) * x.2.2)
+      ((moduleKernelUnit13 : ZMod 13) * x.2.1,
+       (moduleKernelUnit19 : ZMod 19) * x.2.2))
   invFun x :=
     (((moduleKernelUnit7⁻¹ : ZMod 7) * x.1.1,
        (moduleKernelUnit7⁻¹ : ZMod 7) * x.1.2),
-      (moduleKernelUnit13⁻¹ : ZMod 13) * x.2.1,
-      (moduleKernelUnit19⁻¹ : ZMod 19) * x.2.2)
+      ((moduleKernelUnit13⁻¹ : ZMod 13) * x.2.1,
+       (moduleKernelUnit19⁻¹ : ZMod 19) * x.2.2))
   left_inv x := by
-    rcases x with ⟨⟨x₁, x₂⟩, y, z⟩
+    rcases x with ⟨⟨x₁, x₂⟩, ⟨y, z⟩⟩
     simp [mul_assoc]
   right_inv x := by
     rcases x with ⟨⟨x₁, x₂⟩, y, z⟩
@@ -83,11 +83,11 @@ theorem moduleKernelScalarAut_ne_one :
   intro h
   have h' := congrArg
     (fun f : MulAut ModuleKernelV =>
-      (f (Multiplicative.ofAdd (((1 : ZMod 7), 0), 0, 0))).toAdd) h
+      (f (Multiplicative.ofAdd (((1 : ZMod 7), 0), (0, 0)))).toAdd) h
   have hval :
       (moduleKernelScalarAut
-        (Multiplicative.ofAdd (((1 : ZMod 7), 0), 0, 0))).toAdd =
-        ((2, 0), 0, 0) := by
+        (Multiplicative.ofAdd (((1 : ZMod 7), 0), (0, 0)))).toAdd =
+        ((2, 0), (0, 0)) := by
     simp [moduleKernelScalarAut, moduleKernelScalarAddEquiv,
       moduleKernelUnit7, moduleKernelUnit13, moduleKernelUnit19]
   have hcast : (2 : ZMod 7) = 1 := by
@@ -130,7 +130,7 @@ theorem moduleKernelAction_apply_generator :
     moduleKernelAction moduleKernelKGenerator = moduleKernelScalarAut :=
   monoidHomOfForallMemZpowers_apply_gen
     moduleKernelKGenerator_generates
-    (by rw [moduleKernelKGenerator_order, moduleKernelScalarAut_order]; norm_num)
+    (by rw [moduleKernelKGenerator_order, moduleKernelScalarAut_order])
 
 /-- The concrete semidirect-product core of order 36,309. -/
 abbrev ModuleKernelCore := ModuleKernelV ⋊[moduleKernelAction] ModuleKernelK
