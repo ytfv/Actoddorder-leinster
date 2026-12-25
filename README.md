@@ -97,9 +97,15 @@ restricted construction:
 - odd cyclic correction order (n\le10^8), coprime to 3.
 
 The corrected search reduces the target fraction before applying denominator
-bounds. It examined 6,992,352 eligible kernel orders, 7,310,147 abelian-kernel
-configurations, and 47,791,181 correction multiples. It found exactly the
-three arithmetic hits listed above.
+bounds. The exponent cutoff is exhaustive for these bounds: if
+\(g=\gcd(4mq, (2m+D(V))q-D(V))\), then \(g\mid4mD(V)\), so the reduced
+denominator satisfies \(b>(q-1)/(4m)\). With \(m,n\le10^8\), this forces
+\(3^t\le4\cdot10^{16}\), hence \(t\le34\).
+
+The search was run in disjoint exponent intervals covering \(1\le t\le34\).
+It examined 6,992,352 eligible kernel orders and 7,310,147 abelian-kernel
+configurations, with 3,962,479 active target cases and 47,791,189 correction
+multiples. It found exactly the three arithmetic hits listed above.
 
 This is a finite, construction-specific search. It is not a proof that no
 other examples exist, and it does not establish infinitude.
