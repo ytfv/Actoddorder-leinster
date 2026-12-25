@@ -54,18 +54,18 @@ noncomputable def secondCandidateCoreNormalSubgroupEquiv :
         ⟨secondCandidateHSubgroupMap K, secondCandidateHSubgroupMap_normal K⟩
   left_inv N := by
     by_cases htop : N.1 = ⊤
-    · simp [secondCandidateCoreNormalSubgroupEquiv, htop]
+    · simp [htop]
     · have hle : N.1 ≤ SecondCandidateH := by
         rcases secondCandidateCore_normal_le_H_or_top N.1 N.2 with hle | htop'
         · exact hle
         · exact (htop htop').elim
-      simp [secondCandidateCoreNormalSubgroupEquiv, htop]
+      simp [htop]
       apply Subtype.ext
       exact Subgroup.map_subgroupOf_eq_of_le hle
   right_inv o := by
     cases o with
     | none =>
-        simp [secondCandidateCoreNormalSubgroupEquiv, secondCandidateH_ne_top]
+        simp [secondCandidateH_ne_top]
     | some K =>
         have hne : secondCandidateHSubgroupMap K ≠ ⊤ := by
           intro htop
@@ -73,7 +73,7 @@ noncomputable def secondCandidateCoreNormalSubgroupEquiv :
           apply top_le_iff.mp
           rw [← htop]
           exact secondCandidateHSubgroupMap_le K
-        simp [secondCandidateCoreNormalSubgroupEquiv, hne]
+        simp [hne]
         apply Subgroup.ext
         intro x
         constructor
