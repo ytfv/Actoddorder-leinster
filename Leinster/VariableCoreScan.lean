@@ -48,21 +48,24 @@ theorem known_match : coreMatches 1729 3 833 := by
   unfold coreMatches
   constructor
   · refine ⟨by norm_num, ?_⟩
-    intro p hp hdiv
+    intro p hp
+    rw [Nat.primeFactors_eq_to_filter_divisors_prime] at hp
+    rcases Finset.mem_filter.mp hp with ⟨hmem, hprime⟩
+    have hdiv : p ∣ 1729 := (Nat.mem_divisors.mp hmem).1
     have hfac : 1729 = 7 * 13 * 19 := by norm_num
     rw [hfac] at hdiv
-    rcases hp.dvd_mul.mp hdiv with h7 | h1319
+    rcases hprime.dvd_mul.mp hdiv with h7 | h1319
     · rcases (Nat.dvd_prime (by norm_num : Nat.Prime 7)).1 h7 with h1 | h7
-      · omega
+      · exact (hprime.ne_one h1).elim
       · rw [h7]
         norm_num
     · rcases hp.dvd_mul.mp h1319 with h13 | h19
       · rcases (Nat.dvd_prime (by norm_num : Nat.Prime 13)).1 h13 with h1 | h13
-        · omega
+        · exact (hprime.ne_one h1).elim
         · rw [h13]
           norm_num
       · rcases (Nat.dvd_prime (by norm_num : Nat.Prime 19)).1 h19 with h1 | h19
-        · omega
+        · exact (hprime.ne_one h1).elim
         · rw [h19]
           norm_num
   · have hsig1729 : sig 1729 = 2240 := by
