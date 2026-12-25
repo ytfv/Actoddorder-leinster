@@ -41,11 +41,11 @@ theorem candidateHSubgroupMap_normal (K : Subgroup CandidateH) :
 
 /-- The image of a subgroup of CandidateH has the same cardinality. -/
 theorem candidateHSubgroupMap_card (K : Subgroup CandidateH) :
-    Nat.card (candidateHSubgroupMap K) = Nat.card K := by
+    Fintype.card (candidateHSubgroupMap K) = Fintype.card K := by
   let e : K ≃* candidateHSubgroupMap K :=
     Subgroup.equivMapOfInjective K CandidateH.subtype
       (by intro x y h; exact Subtype.ext h)
-  exact Nat.card_congr e.toEquiv.symm
+  exact Fintype.card_congr e.toEquiv.symm
 
 /-- Normal subgroups of the core are the subgroups of CandidateH, plus the
 whole core. -/
@@ -107,14 +107,23 @@ noncomputable def candidateCoreNormalSubgroupEquiv :
         · intro hx
           exact (Subgroup.mem_map).2 ⟨x, hx, rfl⟩
 
+local instance : Fintype CandidateH := Fintype.ofFinite _
+local instance : IsCyclic CandidateH := candidateH_isCyclic
+
+/-- The cyclic subgroup CandidateH contributes 29,120. -/
+theorem candidateH_normalSubgroupOrderSum :
+    normalSubgroupOrderSum CandidateH = 29120 := by
+  have hcard : Fintype.card CandidateH = 15561 := by
+    simpa [Nat.card_eq_fintype_card] using candidateH_card
+  rw [normalSubgroupOrderSum_cyclic, hcard]
+  decide
+
 /-- The exact normal-subgroup order sum of the ZM core is 75,803. -/
 theorem candidateCore_normalSubgroupOrderSum :
     normalSubgroupOrderSum CandidateCore = 75803 := by
   classical
   letI : Fintype CandidateCore := Fintype.ofFinite _
-  letI : Fintype CandidateH := Fintype.ofFinite _
   letI : Fintype (Subgroup CandidateH) := SetLike.instFintype
-  haveI : IsCyclic CandidateH := candidateH_isCyclic
   let e : NormalSubgroups CandidateCore ≃ Option (Subgroup CandidateH) :=
     candidateCoreNormalSubgroupEquiv
   have hsumOption :
@@ -126,7 +135,8 @@ theorem candidateCore_normalSubgroupOrderSum :
       simp [e, candidateCoreNormalSubgroupEquiv]
     have hsome (K : Subgroup CandidateH) :
         Nat.card (e.symm (some K)).1 = Nat.card K := by
-      simp [e, candidateCoreNormalSubgroupEquiv, candidateHSubgroupMap_card]
+      simp only [e, candidateCoreNormalSubgroupEquiv]
+      simpa [Nat.card_eq_fintype_card] using candidateHSubgroupMap_card K
     rw [hnone]
     simp_rw [hsome]
   have hsumHval :
