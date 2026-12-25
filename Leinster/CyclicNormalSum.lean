@@ -72,7 +72,10 @@ theorem normalSubgroupOrderSum_eq_sum_all_subgroups_of_cyclic
       right_inv := by intro H; rfl }
   calc
     normalSubgroupOrderSum G =
-        ∑ H : {H : Subgroup G // H.Normal}, Nat.card H.1 := rfl
+        ∑ H : {H : Subgroup G // H.Normal}, Nat.card H.1 := by
+          unfold normalSubgroupOrderSum
+          congr 1
+          exact Subsingleton.elim _ _
     _ = ∑ H : Subgroup G, Nat.card H := by
       exact Fintype.sum_equiv e
         (fun H => Nat.card H.1)
@@ -99,8 +102,9 @@ theorem normalSubgroupOrderSum_cyclic
             (fun d : {d : ℕ // d ∈ Nat.divisors (Nat.card G)} => d.1)
             (by intro H; exact hcard' H)
     _ = (Nat.divisors (Nat.card G)).sum id := by
-          simpa using
-            (Finset.sum_attach (Nat.divisors (Nat.card G)) id)
+          change (∑ d : {d : ℕ // d ∈ (Nat.card G).divisors}, id d.val) = _
+          rw [← Finset.sum_attach (Nat.divisors (Nat.card G)) id]
+          rfl
 
 noncomputable section
 
@@ -114,7 +118,7 @@ theorem candidateH_normalSubgroupOrderSum :
     Fintype.ofFinite _
   letI : IsCyclic CandidateH := candidateH_isCyclic
   rw [normalSubgroupOrderSum_cyclic, candidateH_card]
-  norm_num [Nat.divisors]
+  native_decide
 
 end
 
