@@ -242,3 +242,22 @@ for the corrected Leinster equation, the cyclic-prime test case, and the
 resulting parity/square necessary conditions. The Goursat parametrisation
 still requires a complete proof; this note does not establish an infinite
 family.
+
+
+## Sub-record search: scalar semidirect cores
+
+A new exact bounded search is recorded in
+[research/subrecord-scalar-core-search.md](research/subrecord-scalar-core-search.md).
+It checks all cyclic-kernel cores C_m ⋊ C_(p^t) with fixed-point-free
+scalar action of any odd prime image order p, together with odd cyclic
+corrections C_n, up to total order 38,886,939. The only hit is the
+existing 38,886,939 example; no smaller group occurs in this entire family.
+A separate exact search of (C_q)^2 ⋊ C_(p^t) with scalar action
+found no hits below the same bound. The programs are
+research/search_scalar_cyclic_cores.cpp and
+research/search_rank_two_module_cores.cpp; these are computational
+search records, not Lean proofs or a universal nonexistence theorem.
+
+The tempting order-18,603 example (C_13 ⋊ C_3) × C_477 is false:
+its original proposer withdrew it after extra diagonal normal
+subgroups were found. The correction is documented in the search note.
