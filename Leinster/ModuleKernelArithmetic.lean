@@ -68,9 +68,9 @@ theorem moduleKernel_common_scalar_minus_one_units :
     (ZMod.isUnit_iff_coprime 2 13).2 (by norm_num [Nat.Coprime])
   have h19 : IsUnit (6 : ZMod 19) :=
     (ZMod.isUnit_iff_coprime 6 19).2 (by norm_num [Nat.Coprime])
-  exact ⟨by simpa [moduleKernel_common_scalar] using h7,
-    by simpa [moduleKernel_common_scalar] using h13,
-    by simpa [moduleKernel_common_scalar] using h19⟩
+  exact ⟨by simpa [moduleKernel_common_scalar.1] using h7,
+    by simpa [moduleKernel_common_scalar.2.1] using h13,
+    by simpa [moduleKernel_common_scalar.2.2] using h19⟩
 
 /-- The common scalar has order three on every prime component. -/
 theorem moduleKernel_common_scalar_order_three :
