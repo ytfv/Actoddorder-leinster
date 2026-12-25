@@ -287,3 +287,9 @@ configurations, finding only the existing order-38,886,939 example below
 the inclusive bound. Reproducible program:
 research/search_all_abelian_scalar_modules.cpp. Full scope and limitations
 are in research/subrecord-scalar-core-search.md.
+
+
+A further exact search considered products of two coprime prime-kernel
+Frobenius cores C_q ⋊ C_(p^t), followed by a coprime odd cyclic correction.
+It checked 291,425 coprime core pairs and found no hit below 38,886,939.
+See research/search_two_cyclic_cores.cpp and the expanded sub-record note.
