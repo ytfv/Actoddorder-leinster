@@ -143,3 +143,12 @@ example itself. A separate rank-two elementary-abelian kernel search found
 no hits. Details and reproducible C++ programs are indexed in
 research/subrecord-scalar-core-search.md. These are family-specific finite
 searches, not a proof that no smaller odd-order Leinster group exists.
+
+
+The sub-record search has also been extended to every finite abelian kernel
+with scalar fixed-point-free action of any odd prime order (not just cyclic
+kernels). Across 1,377,424 abelian-kernel configurations, the only hit up to
+the current 38,886,939 bound is the existing first example. See
+research/subrecord-scalar-core-search.md and
+research/search_all_abelian_scalar_modules.cpp. This remains a
+construction-specific computational result, not a universal lower bound.
