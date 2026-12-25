@@ -107,12 +107,20 @@ noncomputable def candidateCoreNormalSubgroupEquiv :
         · intro hx
           exact (Subgroup.mem_map).2 ⟨x, hx, rfl⟩
 
+local instance : Fintype CandidateH := Fintype.ofFinite _
+local instance : IsCyclic CandidateH := candidateH_isCyclic
+
+/-- The cyclic subgroup CandidateH contributes 29,120. -/
+theorem candidateH_normalSubgroupOrderSum :
+    normalSubgroupOrderSum CandidateH = 29120 := by
+  rw [normalSubgroupOrderSum_cyclic, candidateH_card]
+  decide
+
 /-- The exact normal-subgroup order sum of the ZM core is 75,803. -/
 theorem candidateCore_normalSubgroupOrderSum :
     normalSubgroupOrderSum CandidateCore = 75803 := by
   classical
   letI : Fintype CandidateCore := Fintype.ofFinite _
-  letI : Fintype CandidateH := Fintype.ofFinite _
   letI : Fintype (Subgroup CandidateH) := SetLike.instFintype
   haveI : IsCyclic CandidateH := candidateH_isCyclic
   let e : NormalSubgroups CandidateCore ≃ Option (Subgroup CandidateH) :=
@@ -128,14 +136,11 @@ theorem candidateCore_normalSubgroupOrderSum :
         Nat.card (e.symm (some K)).1 = Nat.card K := by
       simp [e, candidateCoreNormalSubgroupEquiv, candidateHSubgroupMap_card]
     rw [hnone]
-    congr 1
-    apply Finset.sum_congr rfl
-    intro K hK
-    exact hsome K
-  have hsumH :
-      (∑ K : Subgroup CandidateH, Nat.card K) =
-        normalSubgroupOrderSum CandidateH :=
-    (normalSubgroupOrderSum_eq_sum_all_subgroups_of_cyclic CandidateH).symm
+    simp_rw [hsome]
+  have hsumHval :
+      (∑ K : Subgroup CandidateH, Nat.card K) = 29120 := by
+    rw [← normalSubgroupOrderSum_eq_sum_all_subgroups_of_cyclic CandidateH]
+    exact candidateH_normalSubgroupOrderSum
   calc
     normalSubgroupOrderSum CandidateCore =
         ∑ N : NormalSubgroups CandidateCore, Nat.card N.1 := rfl
@@ -144,10 +149,9 @@ theorem candidateCore_normalSubgroupOrderSum :
             (fun N => Nat.card N.1)
             (fun o => Nat.card (e.symm o).1)
             (by intro N; simp)
-    _ = Nat.card CandidateCore + normalSubgroupOrderSum CandidateH := by
-          rw [hsumOption, hsumH]
+    _ = Nat.card CandidateCore + 29120 := by
+          rw [hsumOption, hsumHval]
     _ = 75803 := by
-          rw [candidateH_normalSubgroupOrderSum]
           have hcard : Nat.card CandidateCore = 46683 := by
             rw [Nat.card_eq_fintype_card, candidateCore_card]
           omega
