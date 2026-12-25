@@ -41,11 +41,11 @@ theorem candidateHSubgroupMap_normal (K : Subgroup CandidateH) :
 
 /-- The image of a subgroup of CandidateH has the same cardinality. -/
 theorem candidateHSubgroupMap_card (K : Subgroup CandidateH) :
-    Nat.card (candidateHSubgroupMap K) = Nat.card K := by
+    Fintype.card (candidateHSubgroupMap K) = Fintype.card K := by
   let e : K ≃* candidateHSubgroupMap K :=
     Subgroup.equivMapOfInjective K CandidateH.subtype
       (by intro x y h; exact Subtype.ext h)
-  exact Nat.card_congr e.toEquiv.symm
+  exact Fintype.card_congr e.toEquiv.symm
 
 /-- Normal subgroups of the core are the subgroups of CandidateH, plus the
 whole core. -/
@@ -113,14 +113,15 @@ local instance : IsCyclic CandidateH := candidateH_isCyclic
 /-- The cyclic subgroup CandidateH contributes 29,120. -/
 theorem candidateH_normalSubgroupOrderSum :
     normalSubgroupOrderSum CandidateH = 29120 := by
-  rw [normalSubgroupOrderSum_cyclic, candidateH_card]
+  have hcard : Fintype.card CandidateH = 15561 := by
+    simpa [Nat.card_eq_fintype_card] using candidateH_card
+  rw [normalSubgroupOrderSum_cyclic, hcard]
   decide
 
 /-- The exact normal-subgroup order sum of the ZM core is 75,803. -/
 theorem candidateCore_normalSubgroupOrderSum :
     normalSubgroupOrderSum CandidateCore = 75803 := by
   classical
-  letI : Fintype CandidateCore := Fintype.ofFinite _
   letI : Fintype (Subgroup CandidateH) := SetLike.instFintype
   let e : NormalSubgroups CandidateCore ≃ Option (Subgroup CandidateH) :=
     candidateCoreNormalSubgroupEquiv
@@ -130,10 +131,12 @@ theorem candidateCore_normalSubgroupOrderSum :
           ∑ K : Subgroup CandidateH, Nat.card K := by
     rw [Fintype.sum_option (M := ℕ)]
     have hnone : Nat.card (e.symm none).1 = Nat.card CandidateCore := by
-      simp [e, candidateCoreNormalSubgroupEquiv]
+      change Nat.card (⊤ : Subgroup CandidateCore) = Nat.card CandidateCore
+      simp
     have hsome (K : Subgroup CandidateH) :
         Nat.card (e.symm (some K)).1 = Nat.card K := by
-      simp [e, candidateCoreNormalSubgroupEquiv, candidateHSubgroupMap_card]
+      change Nat.card (candidateHSubgroupMap K) = Nat.card K
+      exact candidateHSubgroupMap_card K
     rw [hnone]
     simp_rw [hsome]
   have hsumHval :
@@ -153,7 +156,8 @@ theorem candidateCore_normalSubgroupOrderSum :
     _ = 75803 := by
           have hcard : Nat.card CandidateCore = 46683 := by
             rw [Nat.card_eq_fintype_card, candidateCore_card]
-          omega
+          rw [hcard]
+          norm_num
 
 /-- Named value form used by the candidate product certificate. -/
 theorem candidateCore_normalSubgroupOrderSum_value :
