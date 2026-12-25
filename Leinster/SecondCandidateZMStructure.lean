@@ -21,12 +21,12 @@ noncomputable section
 abbrev SecondCandidateL := secondCandidateZMAction.ker
 
 /-- The preimage of the action kernel in the semidirect product. -/
-abbrev CandidateH : Subgroup SecondCandidateCore :=
+abbrev SecondCandidateH : Subgroup SecondCandidateCore :=
   Subgroup.comap SemidirectProduct.rightHom SecondCandidateL
 
 /-- On the action kernel, the semidirect product law is the direct product law. -/
-noncomputable def candidateHEquivProd :
-    CandidateH ≃* SecondCandidateV × SecondCandidateL where
+noncomputable def secondCandidateHEquivProd :
+    SecondCandidateH ≃* SecondCandidateV × SecondCandidateL where
   toFun x := (x.1.left, ⟨x.1.right, x.2⟩)
   invFun p := ⟨⟨p.1, p.2.1⟩, p.2.2⟩
   left_inv x := by
@@ -46,14 +46,14 @@ noncomputable def candidateHEquivProd :
     · rfl
 
 /-- The action-kernel preimage has order 787059. -/
-theorem candidateH_card : Nat.card CandidateH = 787059 := by
-  rw [Nat.card_congr candidateHEquivProd.toEquiv, Nat.card_prod]
+theorem secondCandidateH_card : Nat.card SecondCandidateH = 787059 := by
+  rw [Nat.card_congr secondCandidateHEquivProd.toEquiv, Nat.card_prod]
   have hV : Nat.card SecondCandidateV = 87451 := by
     norm_num [SecondCandidateV]
   rw [hV, secondCandidateZMAction_kernel_card]
 
 /-- The action-kernel preimage is normal in the full core. -/
-theorem candidateH_normal : CandidateH.Normal := by
+theorem secondCandidateH_normal : SecondCandidateH.Normal := by
   constructor
   intro x hx g
   change (g * x * g⁻¹).right ∈ secondCandidateZMAction.ker
@@ -70,9 +70,9 @@ theorem candidateV_isCyclic : IsCyclic SecondCandidateV := by
 theorem candidateL_isCyclic : IsCyclic SecondCandidateL := by
   infer_instance
 
-/-- The index-three normal subgroup CandidateH is cyclic. -/
-theorem candidateH_isCyclic : IsCyclic CandidateH := by
-  rw [candidateHEquivProd.isCyclic, Group.isCyclic_prod_iff]
+/-- The index-three normal subgroup SecondCandidateH is cyclic. -/
+theorem secondCandidateH_isCyclic : IsCyclic SecondCandidateH := by
+  rw [secondCandidateHEquivProd.isCyclic, Group.isCyclic_prod_iff]
   refine ⟨candidateV_isCyclic, candidateL_isCyclic, ?_⟩
   rw [show Nat.card SecondCandidateV = 87451 by norm_num [SecondCandidateV],
     secondCandidateZMAction_kernel_card]
