@@ -6,7 +6,7 @@ import Leinster.NormalSumProduct
 namespace Leinster
 
 /-- The subgroup of the core induced by a subgroup of CandidateH. -/
-def candidateHSubgroupMap (K : Subgroup CandidateH) : Subgroup CandidateCore :=
+noncomputable def candidateHSubgroupMap (K : Subgroup CandidateH) : Subgroup CandidateCore :=
   K.map CandidateH.subtype
 
 /-- Every subgroup of CandidateH maps into CandidateH. -/
@@ -29,8 +29,9 @@ theorem candidateH_ne_top : CandidateH ≠ ⊤ := by
 
 /-- The image of a subgroup of CandidateH is normal in the core. -/
 theorem candidateHSubgroupMap_normal (K : Subgroup CandidateH) :
-    (candidateHSubgroupMap K).Normal :=
-  normal_of_le_normal_cyclic CandidateH candidateH_normal
+    (candidateHSubgroupMap K).Normal := by
+  letI : IsCyclic CandidateH := candidateH_isCyclic
+  exact normal_of_le_normal_cyclic CandidateH candidateH_normal
     (candidateHSubgroupMap K) (candidateHSubgroupMap_le K)
 
 /-- The image of a subgroup of CandidateH has the same cardinality. -/
@@ -44,7 +45,9 @@ theorem candidateHSubgroupMap_card (K : Subgroup CandidateH) :
 /-- Normal subgroups of the core are the subgroups of CandidateH, plus the
 whole core. -/
 noncomputable def candidateCoreNormalSubgroupEquiv :
-    NormalSubgroups CandidateCore ≃ Option (Subgroup CandidateH) where
+    NormalSubgroups CandidateCore ≃ Option (Subgroup CandidateH) := by
+  classical
+  exact {
   toFun N :=
     if h : N.1 = ⊤ then none else some (N.1.subgroupOf CandidateH)
   invFun
@@ -82,6 +85,7 @@ noncomputable def candidateCoreNormalSubgroupEquiv :
           simpa [hyx] using hy
         · intro hx
           exact (Subgroup.mem_map).2 ⟨x, hx, rfl⟩
+  }
 
 /-- The exact normal-subgroup order sum of the ZM core is 75,803. -/
 theorem candidateCore_normalSubgroupOrderSum :
@@ -90,13 +94,16 @@ theorem candidateCore_normalSubgroupOrderSum :
   letI : Fintype (NormalSubgroups CandidateCore) := Fintype.ofFinite _
   letI : Fintype (Subgroup CandidateH) := Fintype.ofFinite _
   let e := candidateCoreNormalSubgroupEquiv
+  letI : IsCyclic CandidateH := candidateH_isCyclic
   have hsumOption :
       (∑ o : Option (Subgroup CandidateH), Nat.card (e.symm o).1) =
         Nat.card CandidateCore +
           ∑ K : Subgroup CandidateH, Nat.card K := by
     rw [Fintype.sum_option]
-    simp [e, candidateCoreNormalSubgroupEquiv,
-      candidateHSubgroupMap_card]
+    simp only [e, candidateCoreNormalSubgroupEquiv]
+    rw [Fintype.sum_congr]
+    intro K
+    exact candidateHSubgroupMap_card K
   have hsumH :
       (∑ K : Subgroup CandidateH, Nat.card K) =
         normalSubgroupOrderSum CandidateH :=
