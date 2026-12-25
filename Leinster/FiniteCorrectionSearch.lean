@@ -30,7 +30,7 @@ theorem mem_correctionCandidates (t bound n : ℕ) :
 
 /-- The known correction is recovered by the integer search predicate. -/
 theorem correctionMatches_three : correctionMatches 3 833 := by
-  decide
+  native_decide
 
 /-- The known correction occurs in the bounded search. -/
 theorem correctionCandidates_three_mem :
@@ -46,7 +46,7 @@ theorem reduced_denominator_dvd_of_sigma_equation
   let g := Nat.gcd a b
   have hga : g ∣ a := Nat.gcd_dvd_left a b
   have hgb : g ∣ b := Nat.gcd_dvd_right a b
-  have hg : 0 < g := Nat.gcd_pos_of_pos_left ha
+  have hg : 0 < g := Nat.gcd_pos_of_pos_left b ha
   have hared : a = g * (a / g) := (Nat.mul_div_cancel' hga).symm
   have hbred : b = g * (b / g) := (Nat.mul_div_cancel' hgb).symm
   have hcancel : s * (b / g) = n * (a / g) := by
@@ -58,7 +58,7 @@ theorem reduced_denominator_dvd_of_sigma_equation
       _ = (g * (a / g)) * n := by rw [hared]
       _ = g * (n * (a / g)) := by ac_rfl
   have hcop : Nat.Coprime (b / g) (a / g) := by
-    simpa [g] using (Nat.coprime_div_gcd_div_gcd b a)
+    simpa [g] using (Nat.coprime_div_gcd_div_gcd (by simpa [g, Nat.gcd_comm] using hg : 0 < Nat.gcd b a))
   have hd : b / g ∣ n * (a / g) := by
     refine ⟨s, ?_⟩
     simpa [Nat.mul_comm] using hcancel.symm
@@ -77,7 +77,7 @@ theorem correctionMatches_reduced_denominator_dvd (t n : ℕ)
     (correctionSigma n) n
   · unfold fixedCoreCorrectionNumerator
     positivity
-  · exact h.2.2.2
+  · simpa [Nat.mul_comm] using h.2.2.2
 
 /-- At the known level t=3, every exact correction is a multiple of 833.
 This is a global divisibility theorem, not merely a bounded-search result. -/
