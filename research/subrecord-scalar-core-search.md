@@ -450,3 +450,10 @@ independent implementation of the cyclic prime-kernel subcase of the broader
 three-arbitrary-abelian-core search documented in RESEARCH.md. It provides a
 cross-check, not additional coverage. It does not address four or more
 nonabelian factors, and it is not a universal lower bound.
+
+
+## Audit correction: three-core support coprimality
+
+An audit of `research/search_three_abelian_scalar_cores.cpp` found that the earlier version checked only that the complement/action primes were distinct. That did **not** ensure pairwise coprimality of the full core orders: distinct action primes can still have a shared kernel prime, or a kernel prime in one core can equal the complement prime in another. It also checked the cyclic correction against the action primes only, rather than against the full core product. Consequently the earlier three-core zero-hit result and its denominator-filter conclusion are withdrawn as a valid exclusion.
+
+The search has now been corrected to require \(\gcd(|H_i|,|H_j|)=1\) for every pair of cores and \(\gcd(n,|H_1H_2H_3|)=1\) for the cyclic correction. These are the full coprimality hypotheses needed for the Goursat splitting and normal-sum multiplicativity used by the target equation. The corrected run has not yet been completed; no replacement count or conclusion is claimed here.
