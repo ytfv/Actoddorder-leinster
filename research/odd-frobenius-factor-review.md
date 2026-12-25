@@ -160,3 +160,42 @@ This is only a surviving necessary-condition test, not an exact solution.
 4. Only if this elementary family survives exact arithmetic should the more complicated odd-characteristic gadget replacement be pursued.
 
 No claim of an odd-order infinitude proof is made.
+
+
+## Exact finite search for the cyclic-prime test
+
+For \((\ell,p_0)=(3,7)\) and \(B=C_r\), the target is
+\[
+\frac{\sigma(u)}u=\frac{42r}{29(r+1)}.
+\]
+Oddness forces \(r\equiv1\pmod4\), and then the reduced denominator is
+odd. Since \(u\) is odd and the reduced numerator is odd, \(\sigma(u)\)
+must be odd, so \(u\) is a square. If \(a/b\) is the reduced target,
+then \(b\mid u\). Writing
+\[
+R(b)=\prod_{q^e\parallel b}q^{\lceil e/2\rceil},
+\]
+every square multiple of \(b\) is \(u=(R(b)k)^2\).
+
+The exact C++ search in
+research/search_frobenius_prime_correction.cpp tested all primes
+\(r\equiv1\pmod4\) up to \(144,827,686\). This bound is exhaustive
+for \(u\le10^8\): except for \(r=29\), the gcd of the unreduced
+numerator and denominator divides \(42\), so
+\[
+b\ge\frac{29(r+1)}{42};
+\]
+the exceptional prime \(29\) is included separately within the bound.
+The search then tested every admissible odd square correction
+\(u\le10^8\), with \(\gcd(u,21r)=1\), using exact divisor sums.
+
+Results:
+- primes \(r\equiv1\pmod4\) examined: 4,084,524;
+- parameters passing the denominator, coprimality, and least-square filters: 465;
+- odd square corrections tested: 1,821;
+- exact solutions: **none**.
+
+This rules out the cyclic-prime Frobenius test family in this finite box,
+conditional on the Goursat normal-subgroup formula above. It does not
+rule out larger corrections, other choices of \((\ell,p_0)\), or
+noncyclic choices of \(B\).
