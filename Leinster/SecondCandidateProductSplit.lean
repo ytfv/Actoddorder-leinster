@@ -53,6 +53,7 @@ theorem secondCandidateCorrection_normalSubgroupOrderSum :
     rw [Nat.card_eq_fintype_card]
     norm_num [SecondCandidateCorrection]
   rw [hcard]
+  change (∑ d ∈ Nat.divisors 69725, d) = 86490
   rw [Nat.sum_divisors (by norm_num : 69725 ≠ 0)]
   norm_num [Nat.primeFactors, Nat.factorization]
 
