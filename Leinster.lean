@@ -54,3 +54,11 @@ import Leinster.CorrectionDivisibility
 import Leinster.VariableCoreScan
 
 import Leinster.SecondCandidateArithmetic
+
+import Leinster.SecondCandidateZM
+import Leinster.SecondCandidateZMStructure
+import Leinster.SecondCandidateZMQuotientCenter
+import Leinster.SecondCandidateCoreNormalSubgroups
+import Leinster.SecondCandidateCoreNormalSum
+import Leinster.SecondCandidateProductSplit
+import Leinster.SecondCandidateArithmetic
