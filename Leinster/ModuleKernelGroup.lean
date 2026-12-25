@@ -63,9 +63,17 @@ theorem moduleKernelScalarAut_cube :
   change moduleKernelScalarAddEquiv
       (moduleKernelScalarAddEquiv
         (moduleKernelScalarAddEquiv x.toAdd)) = x.toAdd
+  have h7 : (moduleKernelUnit7 : ZMod 7) ^ 3 = 1 := by
+    have h : (653 : ZMod 7) ^ 3 = 1 := by decide
+    simpa [moduleKernelUnit7] using h
+  have h13 : (moduleKernelUnit13 : ZMod 13) ^ 3 = 1 := by
+    have h : (653 : ZMod 13) ^ 3 = 1 := by decide
+    simpa [moduleKernelUnit13] using h
+  have h19 : (moduleKernelUnit19 : ZMod 19) ^ 3 = 1 := by
+    have h : (653 : ZMod 19) ^ 3 = 1 := by decide
+    simpa [moduleKernelUnit19] using h
   rcases x.toAdd with ⟨⟨x₁, x₂⟩, y, z⟩
-  simp [moduleKernelScalarAddEquiv]
-  norm_num [moduleKernelUnit7, moduleKernelUnit13, moduleKernelUnit19]
+  simp [moduleKernelScalarAddEquiv, h7, h13, h19]
 
 /-- The scalar automorphism is nontrivial. -/
 theorem moduleKernelScalarAut_ne_one :
