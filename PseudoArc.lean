@@ -1,2 +1,3 @@
 import PseudoArc.ClosedCase
 import PseudoArc.WalkerSeparation
+import PseudoArc.A5Obstruction
