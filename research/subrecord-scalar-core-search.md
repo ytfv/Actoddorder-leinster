@@ -241,3 +241,37 @@ than the cyclic-kernel and rank-two checks above.
 This is still a finite computational result. It does not exclude
 non-scalar actions, nonabelian kernels, multiple nonabelian factors, or
 constructions outside this family, and it is not a Lean proof.
+
+
+## Family IV: two coprime nonabelian Frobenius cores
+
+I also searched products of two simple cores
+\[
+H_i=C_{q_i}\rtimes C_{p_i^{t_i}},
+\]
+where each \(p_i\) is an odd prime, \(q_i\) is prime with
+\(p_i\mid q_i-1\), and the action has exact image order \(p_i\).
+The two core orders are required to be coprime, and a final cyclic
+correction \(C_n\) is required to be coprime to both cores.
+
+For one core, writing \(z=p^t\),
+\[
+|H|=zq,\qquad
+D(H)=(q+1)\frac{z-1}{p-1}+zq.
+\]
+The two-core target is
+\[
+\frac{\sigma(n)}n=
+\frac{2|H_1||H_2|}{D(H_1)D(H_2)}.
+\]
+Any core with \(D(H)\ge2|H|\) is safely discarded, since the other
+factors have abundancy greater than one.
+
+The exact program **research/search_two_cyclic_cores.cpp** generated
+60,967 eligible individual cores, checked 291,425 pairs with coprime
+orders, and found **zero** exact cyclic corrections with total order at
+most 38,886,939.
+
+This covers products of two such prime-kernel Frobenius cores; it does not
+cover arbitrary nonabelian cores or products of three or more nonabelian
+factors.
