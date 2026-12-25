@@ -20,6 +20,11 @@ prove that infinitely many such cores exist.
 
 namespace Leinster
 
+noncomputable section
+
+noncomputable instance cyclicSquareZModFintype (r : ℕ) :
+    Fintype (ZMod (r ^ 2)) := Fintype.ofFinite _
+
 /-- The order required of the proposed nonabelian core. -/
 def cyclicSquareCoreOrder (r : ℕ) : ℕ := r ^ 2 + r + 1
 
@@ -242,5 +247,7 @@ theorem cyclicSquare_product_hasOddOrderNonabelianLeinster
       r hr hrOdd G hG hDG
   · rcases hnonab with ⟨x, y, hxy⟩
     exact ⟨(x, 1), (y, 1), by simpa using hxy⟩
+
+end
 
 end Leinster
