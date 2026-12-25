@@ -6,6 +6,8 @@ import Leinster.SecondCandidateZMStructure
 
 namespace Leinster
 
+noncomputable section
+
 set_option maxRecDepth 1000000
 set_option maxHeartbeats 2000000
 
@@ -129,11 +131,18 @@ theorem secondCandidateCore_normalSubgroupOrderSum :
         Nat.card SecondCandidateCore +
           ∑ K : Subgroup SecondCandidateH, Nat.card K := by
     rw [Fintype.sum_option (M := ℕ)]
-    simp only [e, secondCandidateCoreNormalSubgroupEquiv, Subgroup.card_top]
+    have hnone : Nat.card (e.symm none).1 = Nat.card SecondCandidateCore := by
+      change Nat.card (⊤ : Subgroup SecondCandidateCore) = Nat.card SecondCandidateCore
+      simp
+    have hsome (K : Subgroup SecondCandidateH) :
+        Nat.card (e.symm (some K)).1 = Nat.card K := by
+      change Nat.card (secondCandidateHSubgroupMap K) = Nat.card K
+      exact secondCandidateHSubgroupMap_card K
+    rw [hnone]
     congr 1
     apply Finset.sum_congr rfl
     intro K hK
-    exact secondCandidateHSubgroupMap_card K
+    exact hsome K
   have hsumH :
       (∑ K : Subgroup SecondCandidateH, Nat.card K) =
         normalSubgroupOrderSum SecondCandidateH :=
@@ -157,5 +166,7 @@ theorem secondCandidateCore_normalSubgroupOrderSum :
 theorem secondCandidateCore_normalSubgroupOrderSum_value :
     normalSubgroupOrderSum SecondCandidateCore = 3806985 :=
   secondCandidateCore_normalSubgroupOrderSum
+
+end
 
 end Leinster
