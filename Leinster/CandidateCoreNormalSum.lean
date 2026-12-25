@@ -69,11 +69,12 @@ noncomputable def candidateCoreNormalSubgroupEquiv :
     dsimp [toCore, fromCore]
     by_cases htop : N.1 = ⊤
     · apply Subtype.ext
-      exact htop.symm
+      simp [htop]
     · have hle : N.1 ≤ CandidateH := by
         rcases candidateCore_normal_le_H_or_top N.1 N.2 with hle | htop'
         · exact hle
         · exact (htop htop').elim
+      simp [htop]
       apply Subtype.ext
       exact Subgroup.map_subgroupOf_eq_of_le hle
   · intro o
