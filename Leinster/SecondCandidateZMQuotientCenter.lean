@@ -124,7 +124,7 @@ theorem secondCandidateCore_central_mod_normal_pow_27
     have hnum : 69630 * 64240 = 1 + 87451 * 51149 := by norm_num
     calc
       x.left ^ (69630 * 64240) = x.left ^ (1 + 87451 * 51149) := by rw [hnum]
-      _ = x.left * (x.left ^ 87451) ^ 135 := by
+      _ = x.left * (x.left ^ 87451) ^ 51149 := by
         rw [pow_add, pow_mul]
         simp
       _ = x.left := by simp [horder]
