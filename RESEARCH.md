@@ -261,3 +261,19 @@ search records, not Lean proofs or a universal nonexistence theorem.
 The tempting order-18,603 example (C_13 ⋊ C_3) × C_477 is false:
 its original proposer withdrew it after extra diagonal normal
 subgroups were found. The correction is documented in the search note.
+
+
+## Nonabelian kernel probes
+
+Two small nonabelian-kernel families were screened as a separate avenue.
+For extraspecial kernels P of order p^(1+2d), p≡1 (mod 3), with the
+fixed-point-free scalar order-three action, the invariant normal-subgroup
+sum is 1+p·S_(2d,p), where S_(k,q) is the sum of the orders of all
+subspaces of F_q^k. The exact search p≤4,999, d≤5, t≤15, and correction
+n≤20,000,000 found no correction solutions.
+
+For the Heisenberg group of order p^3 with p≡2 (mod 3), using an
+irreducible order-three action on P/Z(P) and the fixed center, the
+invariant normal-subgroup sum is 1+p+p^3. The corresponding search
+p≤10,000, t≤15, and n≤20,000,000 also found no solutions. These are
+bounded negative results, not exclusions of general nonabelian kernels.
