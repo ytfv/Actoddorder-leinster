@@ -132,3 +132,14 @@ Lean checks and the full lake build Leinster target.
 
 No infinitude claim is made until a genuine unbounded construction and all
 group-theoretic steps are proved.
+
+
+## Sub-record search update
+
+An exact bounded search over every odd prime action order in the cyclic-kernel
+scalar family C_m ⋊ C_(p^t), with odd cyclic correction, found no group of
+order below 38,886,939; the only hit up to that bound is the existing first
+example itself. A separate rank-two elementary-abelian kernel search found
+no hits. Details and reproducible C++ programs are indexed in
+research/subrecord-scalar-core-search.md. These are family-specific finite
+searches, not a proof that no smaller odd-order Leinster group exists.
