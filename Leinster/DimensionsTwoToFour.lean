@@ -18,17 +18,20 @@ def thetaPhiFour (s : ℤ) : ℤ :=
 theorem thetaPhiTwo_gt_twice_sq (s : ℤ) (hs : 2 ≤ s) :
     2*s^2 < thetaPhiTwo s := by
   unfold thetaPhiTwo
-  nlinarith
+  have hspos : 0 < s := by omega
+  positivity
 
 theorem thetaPhiThree_gt_fourth (s : ℤ) (hs : 2 ≤ s) :
     s^4 < thetaPhiThree s := by
   unfold thetaPhiThree
-  nlinarith
+  have hspos : 0 < s := by omega
+  positivity
 
 theorem thetaPhiFour_gt_fifth (s : ℤ) (hs : 2 ≤ s) :
     s^5 < thetaPhiFour s := by
   unfold thetaPhiFour
-  nlinarith
+  have hspos : 0 < s := by omega
+  positivity
 
 /--
 For equal dimension-three blocks, the theta identity is impossible
@@ -45,12 +48,12 @@ theorem twoBlock_dimensionThree_no_solution
   have hp0 : 0 < p := by omega
   have hq3 : 0 < q^3 := by positivity
   have hr3 : 0 < r^3 := by positivity
+  have hr4pos : 0 < r^4 := by positivity
+  have hq4pos : 0 < q^4 := by positivity
   have hsecond : 0 < thetaPhiThree r + p*r^3 := by
-    unfold thetaPhiThree
+    have : 0 < thetaPhiThree r := lt_trans hr4pos hrPhi
     positivity
-  have hfirst : 0 < thetaPhiThree q := by
-    unfold thetaPhiThree
-    positivity
+  have hfirst : 0 < thetaPhiThree q := lt_trans hq4pos hqPhi
   have hA : p*r^3 < thetaPhiThree r + p*r^3 := by linarith
   have hB : q^4 * (p*r^3) < thetaPhiThree q * (p*r^3) := by
     exact mul_lt_mul_of_pos_right hqPhi (by positivity)
@@ -75,9 +78,8 @@ theorem twoBlock_dimensionFour_no_solution
       p^2*q^4*r^4) : False := by
   have hqPhi := thetaPhiFour_gt_fifth q (by omega)
   have hrPhi := thetaPhiFour_gt_fifth r hr
-  have hfirst : 0 < thetaPhiFour q := by
-    unfold thetaPhiFour
-    positivity
+  have hq5pos : 0 < q^5 := by positivity
+  have hfirst : 0 < thetaPhiFour q := lt_trans hq5pos hqPhi
   have hA : 0 < p*r^4 := by positivity
   have hB : p*r^4 < thetaPhiFour r + p*r^4 := by
     unfold thetaPhiFour
@@ -105,6 +107,8 @@ theorem twoBlock_dimensionTwo_p3_no_solution
       9*q^2*r^2) : False := by
   have hqPhi := thetaPhiTwo_gt_twice_sq q (by omega)
   have hrPhi := thetaPhiTwo_gt_twice_sq r hr
+  have hrpos : 0 < r := by omega
+  have hqpos : 0 < q := by omega
   have hsecond : 5*r^2 < thetaPhiTwo r + 3*r^2 := by
     unfold thetaPhiTwo
     nlinarith
