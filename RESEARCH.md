@@ -140,7 +140,7 @@ Source for the ZM formula and multiplicativity: De Medts–Maróti, *Perfect num
 
 The order-three cyclic-complement search was expanded to allow arbitrary
 prime powers in the cyclic kernel parameter m (not just squarefree m).
-For M=10,000,000, N=100,000,000, and 1≤t≤15, an exact SPF-based
+For M=100,000,000, N=100,000,000, and 1≤t≤15, an exact SPF-based
 search found only the two already recorded cyclic-kernel corrections:
 (m,t,n)=(1729,3,833) and (87451,3,69725).
 
@@ -172,7 +172,7 @@ each prime-primary component. The subgroup-order sum of V is
   (1+7+2·7^2)(1+13)(1+19)=29,680.
 Then H=V⋊C_3 has order 36,309 and predicted normal-subgroup sum
   36,309+29,680=65,989.
-An exact SPF-based search over M=10,000,000 and N=100,000,000 found
+An exact SPF-based search over M=100,000,000 and N=100,000,000 found
 this as the only match in the tested r=3, k=1 elementary-module family.
 The cyclic correction n=103,697=11^2·857 has sigma(n)=114,114, and
   65,989·114,114=2·(36,309·103,697).
