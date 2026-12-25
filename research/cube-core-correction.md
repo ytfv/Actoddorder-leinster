@@ -106,3 +106,50 @@ n\text{ an odd square},\qquad \gcd(n,93q)=1.
 A finite search or a proof of the module and normal-subgroup calculations
 alone would not establish infinitude. No infinitude theorem is claimed
 here.
+
+
+## 6. Coprime factorisation of the forced denominator
+
+For the Dirichlet progression (q\equiv125\pmod{744}), write
+\[
+d_q=\frac{125q^3+1}{2}
+=\underbrace{\frac{5q+1}{2}}_{a_q}
+ \underbrace{(25q^2-5q+1)}_{b_q}.
+\]
+This factorisation is more informative than the single denominator (d_q).
+
+First, (q\equiv5\pmod8) gives
+\[
+5q+1\equiv2\pmod8,\qquad
+25q^2-5q+1\equiv1\pmod8.
+\]
+Thus both (a_q) and (b_q) are odd, and (v_2(125q^3+1)=1).
+
+Second, the two factors are coprime. If an integer (g) divides both
+(5q+1) and (b_q), then
+\[
+g\mid (5q+1)^2-b_q=15q.
+\]
+But ((gcd(5q+1,q)=1)), so (g\mid15). Also
+(q\equiv2\pmod3) gives (5q+1\not\equiv0\pmod3), and
+(5q+1\not\equiv0\pmod5). Hence (g=1), and in particular
+\[
+\gcd(a_q,b_q)=1.
+\]
+
+The reduced correction equation is
+\[
+\frac{\sigma(n)}n=\frac{93q^3}{d_q},
+\qquad \gcd(93q^3,d_q)=1.
+\]
+Therefore (d_q\mid n). The numerator and denominator are odd, so
+(sigma(n)) is odd; for odd (n), this forces (n) to be a square.
+Combining these facts gives the sharper necessary condition
+\[
+\boxed{\operatorname{rad}(a_q)^2\operatorname{rad}(b_q)^2\mid n.}
+\]
+This does not solve the correction equation, but it isolates two coprime
+integer factors whose prime supports must both occur to even exponent in
+every correction. It may be useful for a factor-support sieve or for
+ruling out restricted factorisation patterns. No claim is made that either
+factor is prime or squarefree.
