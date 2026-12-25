@@ -142,7 +142,8 @@ for the normal-subgroup sum must still be proved separately.
 theorem not_leinster_of_normal_sum_nonzero_mod
     (p n D : ℕ) (hp : p ∣ n) (hD : D % p ≠ 0) :
     D ≠ 2 * n := by
-  have hdiv : p ∣ 2 * n := dvd_mul_of_dvd_right hp 2
+  have hdiv : p ∣ 2 * n := by
+    simpa [Nat.mul_comm] using (dvd_mul_of_dvd_right hp 2)
   have hzero : (2 * n) % p = 0 := Nat.mod_eq_zero_of_dvd hdiv
   intro h
   rw [h, hzero] at hD
