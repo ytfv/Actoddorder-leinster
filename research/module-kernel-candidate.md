@@ -198,7 +198,7 @@ are raised or new prime factors are added. Hence
 An exact-arithmetic bounded scan over all primes
 \(7\le p<1000000\), \(p\equiv1\pmod3\), \(p\notin\{13,19\}\),
 tested 39,229 parameters. Factoring \(B_p\) and evaluating its divisor
-sum exactly, 137 parameters violate the necessary inequality. The first
+sum exactly, 172 parameters violate the necessary inequality. The first
 violations are
 \[
 2251,3361,4483,14713,19927,24943,25339,25867,35911,37957.
@@ -215,3 +215,21 @@ integer factorisation and an exact divisor-sum computation.
 At \(p=7\), \(g_p=7\), \(d_p=9427=11\cdot857\), and the known
 correction \(n=11^2\cdot857\) satisfies the equation. This is a useful
 check that the reduction by \(g_p\) is essential.
+
+There is also a uniform 2-adic restriction. For every admissible \(p\),
+the reduced numerator \(A_p/g_p\) has 2-adic valuation one, while the
+reduced denominator and correction \(n\) are odd. Thus
+\(v_2(\sigma(n))=1\). For odd \(n=\prod r_i^{e_i}\), the local sum
+\(\sigma(r^e)\) is even exactly when \(e\) is odd. Hence exactly one
+prime exponent is odd. If it is \(e\) at the prime \(q\), LTE gives
+\[
+v_2(\sigma(q^e))=v_2(q+1)+v_2(e+1)-1.
+\]
+Since this valuation is one, both terms on the right before subtracting
+one must equal one. Therefore
+\[
+n=q^{4a+1}z^2,\qquad q\equiv1\pmod4,\qquad \gcd(q,z)=1.
+\]
+This is a necessary shape for every correction, not a restriction on the
+prime-exponent parity of \(d_p\): divisibility \(d_p\mid n\) permits
+the exponents in \(n\) to be larger than those in \(d_p\).
