@@ -52,6 +52,7 @@ import Leinster.CandidateProductSplit
 import Leinster.CorrectionDivisibility
 
 import Leinster.VariableCoreScan
+import Leinster.ModuleKernelArithmetic
 
 import Leinster.SecondCandidateArithmetic
 
