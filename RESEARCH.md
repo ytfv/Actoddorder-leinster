@@ -216,12 +216,15 @@ A broader fixed-point-free C3-module search also allows non-scalar
 modules:
 for p congruent to 1 modulo 3 it permits both nontrivial eigenspaces, and
 for p congruent to 2 modulo 3 it permits irreducible quadratic modules over
-\(\mathbb F_{p^2}\), with arbitrary module partition type. Its earlier
-three-hit run used unsafe cutoffs. The code has been corrected to use the
-necessary bound \(D(V)\le6mN\), reduce before testing denominators, and
-range-check conversions; the corrected rerun is still pending. Its earlier
-hit count is provisional and must not be conflated with the completed
-scalar-action search above.
+\(\mathbb F_{p^2}\), with arbitrary module partition type. The corrected
+search handles the trivial module explicitly, uses the necessary bound
+\(D(V)\le6mN\), reduces before testing denominators, and range-checks
+conversions. With \(m\le1,000,000\), \(n\le20,000,000\), and the proven
+cutoff \(t\le29\), it examined 86,530 eligible kernel orders, 326,390
+module configurations, 981,178 active target cases, and 34,180,146
+correction multiples. It found exactly the same three parameter triples
+as the scalar-action search and no additional hits. This broader search is
+still bounded and does not prove infinitude.
 
 These are finite, construction-specific arithmetic screens. They do not
 exclude other kernels, actions, complements, or correction groups, and they
