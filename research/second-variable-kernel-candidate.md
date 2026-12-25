@@ -44,3 +44,13 @@ and is an odd-order nonabelian Leinster candidate.
 The Lean development is in Leinster/SecondCandidate*.lean. This
 construction is a second example if the complete Lean build succeeds;
 it does not by itself prove infinitude.
+
+
+## Expanded bounded search
+
+An optimized exact-integer C++ search is also included at
+research/search_order_three_towers.cpp. It checks all eligible kernels
+through \(10^6\), all \(1\le t\le10\), and odd correction factors through
+\(10^7\). It examined 80,586 eligible kernels and returned exactly the two
+hits already recorded above. This is evidence about that finite search box
+only; it is not a proof that no further candidates exist.
