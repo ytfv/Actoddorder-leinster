@@ -30,7 +30,7 @@ theorem candidateH_ne_top : CandidateH ≠ ⊤ := by
 /-- The image of a subgroup of CandidateH is normal in the core. -/
 theorem candidateHSubgroupMap_normal (K : Subgroup CandidateH) :
     (candidateHSubgroupMap K).Normal := by
-  letI : IsCyclic CandidateH := candidateH_isCyclic
+  haveI : IsCyclic CandidateH := candidateH_isCyclic
   exact normal_of_le_normal_cyclic CandidateH candidateH_normal
     (candidateHSubgroupMap K) (candidateHSubgroupMap_le K)
 
@@ -48,8 +48,14 @@ noncomputable def candidateCoreNormalSubgroupEquiv :
     NormalSubgroups CandidateCore ≃ Option (Subgroup CandidateH) := by
   classical
   exact {
-  toFun N :=
-    if h : N.1 = ⊤ then none else some (N.1.subgroupOf CandidateH)
+  toFun N := by
+    by_cases htop : N.1 = ⊤
+    · exact none
+    · have hle : N.1 ≤ CandidateH := by
+        rcases candidateCore_normal_le_H_or_top N.1 N.2 with hle | htop'
+        · exact hle
+        · exact (htop htop').elim
+      exact some (N.1.subgroupOf CandidateH)
   invFun
     | none => ⟨⊤, inferInstance⟩
     | some K =>
@@ -91,18 +97,18 @@ noncomputable def candidateCoreNormalSubgroupEquiv :
 theorem candidateCore_normalSubgroupOrderSum :
     normalSubgroupOrderSum CandidateCore = 75803 := by
   classical
-  letI : Fintype (NormalSubgroups CandidateCore) := Fintype.ofFinite _
-  letI : Fintype (Subgroup CandidateH) := Fintype.ofFinite _
+  letI : Fintype (Subgroup CandidateH) := SetLike.instFintype
+  haveI : IsCyclic CandidateH := candidateH_isCyclic
   let e := candidateCoreNormalSubgroupEquiv
-  letI : IsCyclic CandidateH := candidateH_isCyclic
   have hsumOption :
       (∑ o : Option (Subgroup CandidateH), Nat.card (e.symm o).1) =
         Nat.card CandidateCore +
           ∑ K : Subgroup CandidateH, Nat.card K := by
     rw [Fintype.sum_option]
     simp only [e, candidateCoreNormalSubgroupEquiv]
-    rw [Fintype.sum_congr]
-    intro K
+    congr 1
+    apply Finset.sum_congr rfl
+    intro K hK
     exact candidateHSubgroupMap_card K
   have hsumH :
       (∑ K : Subgroup CandidateH, Nat.card K) =
