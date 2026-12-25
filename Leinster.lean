@@ -1,3 +1,4 @@
+import Leinster.CorrectionReduction
 import Leinster.Basic
 import Leinster.Standard
 import Leinster.Arithmetic
@@ -52,4 +53,3 @@ import Leinster.CorrectionDivisibility
 
 import Leinster.VariableCoreScan
 
-import Leinster.CorrectionReduction
