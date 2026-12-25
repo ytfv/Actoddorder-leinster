@@ -131,4 +131,35 @@ theorem pow_three_eq_one_of_mem_subgroup_card_dvd
   apply orderOf_dvd_iff_pow_eq_one.mp
   exact dvd_trans (S.orderOf_dvd_natCard hx) hcard
 
+
+/--
+If a prime (or any positive modulus) divides the group order while the
+normal-subgroup order sum is nonzero modulo that modulus, the Leinster
+identity is impossible. This is the final arithmetic step in the
+scalar-action congruence obstruction; the family-specific congruence
+for the normal-subgroup sum must still be proved separately.
+-/
+theorem not_leinster_of_normal_sum_nonzero_mod
+    (p n D : ℕ) (hp : p ∣ n) (hD : D % p ≠ 0) :
+    D ≠ 2 * n := by
+  have hdiv : p ∣ 2 * n := dvd_mul_of_dvd_right hp 2
+  have hzero : (2 * n) % p = 0 := Nat.mod_eq_zero_of_dvd hdiv
+  intro h
+  rw [h, hzero] at hD
+  exact hD rfl
+
+/--
+A useful form for scalar-action counts: if the normal-subgroup sum is
+congruent to a nonzero power of two modulo a divisor of the group order,
+the group cannot be Leinster.
+-/
+theorem not_leinster_of_two_pow_normal_sum_mod
+    (p n D d : ℕ) (hp : p ∣ n)
+    (hD : D % p = (2 ^ d) % p)
+    (hpow : (2 ^ d) % p ≠ 0) :
+    D ≠ 2 * n := by
+  apply not_leinster_of_normal_sum_nonzero_mod p n D hp
+  rw [hD]
+  exact hpow
+
 end Leinster
