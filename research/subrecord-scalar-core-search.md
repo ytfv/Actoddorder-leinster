@@ -1,0 +1,183 @@
+# Sub-record search: scalar semidirect cores
+
+Date: 2026-12-25
+
+## Question
+
+Can the current smallest repository example, of order
+\[
+N_0=38,886,939,
+\]
+be beaten by the standard cyclic-kernel scalar semidirect construction, allowing
+any odd prime action order rather than fixing the action order to 3?
+
+The search below also checks the simplest noncyclic module variant
+\((C_q)^2\).
+
+## Family I: cyclic kernel and prime-order action image
+
+Let \(p\) be an odd prime, \(m>1\) an integer all of whose prime
+divisors \(q\) satisfy \(q\equiv1\pmod p\), and \(t\ge1\).
+Choose a scalar automorphism of \(C_m\) of exact order \(p\), and let
+\[
+H=C_m\rtimes C_{p^t},
+\]
+where the action of \(C_{p^t}\) has image of order \(p\) and kernel
+\(C_{p^{t-1}}\).
+
+Such a scalar exists: for each prime power \(q^e\Vert m\), a primitive
+\(p\)-th root of unity modulo \(q\) lifts to one modulo \(q^e\), and
+the Chinese remainder theorem combines these choices. The scalar minus one
+is a unit modulo every \(q^e\), so the action is fixed-point-free on
+\(C_m\).
+
+The normal subgroups of \(H\) are all subgroups of
+\[
+A=C_m\times C_{p^{t-1}},
+\]
+together with \(H\) itself. Indeed, every subgroup of \(A\) is invariant
+under the scalar action. A normal subgroup whose projection to \(C_{p^t}\)
+is not contained in the kernel projects onto all of \(C_{p^t}\); its
+commutators with \(C_m\) then generate \(C_m\), forcing it to be \(H\).
+
+Consequently
+\[
+D(H)=\sigma(m)\sigma(p^{t-1})+p^tm
+=\sigma(m)\frac{p^t-1}{p-1}+p^tm.
+\]
+
+### Why the cyclic correction still splits when it shares primes with m
+
+Let \(N\triangleleft H\). The center of every quotient \(H/N\) is a
+\(p\)-group. For proper \(N\), the preceding classification gives
+\(N=W\times D\) with \(W\le C_m\) and
+\(D\le C_{p^{t-1}}\). The quotient is again a fixed-point-free scalar
+semidirect product, so its center lies in the kernel of the action, which
+is a \(p\)-group. The quotient for \(N=H\) is trivial.
+
+Now let \(n\) be odd with \(p\nmid n\). For a normal subgroup of
+\(H\times C_n\), Goursat's common quotient is central in some \(H/N\),
+hence a \(p\)-group, and is also a quotient of a subgroup of \(C_n\).
+It must be trivial. Thus every normal subgroup splits, even if
+\(\gcd(m,n)>1\), and
+\[
+D(H\times C_n)=D(H)\sigma(n).
+\]
+
+The exact correction equation is therefore
+\[
+\frac{\sigma(n)}n
+=\frac{2p^tm}
+{\sigma(m)(p^t-1)/(p-1)+p^tm}.
+\tag{1}
+\]
+
+### Exhaustive bounded search
+
+The C++ program **research/search_scalar_cyclic_cores.cpp** uses a linear
+sieve to compute \(\sigma(x)\) exactly and checks every possibility
+satisfying \(p^tmn\le N_0\). It does not restrict the action prime to a
+preselected finite list:
+
+- every \(m\) from 2 through \(\lfloor N_0/3\rfloor\) is considered;
+- for each \(m\), every possible odd prime \(p\) is generated from the
+  prime divisors of \(q_0-1\), where \(q_0\) is the smallest prime
+  divisor of \(m\), and is retained exactly when every prime divisor
+  \(q\mid m\) satisfies \(q\equiv1\pmod p\);
+- every exponent \(t\ge1\) compatible with the order bound is checked;
+- after reducing the target in (1) to \(a/b\), every possible correction
+  \(n=bk\le N_0/(p^tm)\) is checked by the exact equality
+  \(\sigma(bk)=ak\), with \(n\) odd and \(p\nmid n\).
+
+The loop bound \(t\le32\) is safely above the maximum possible exponent:
+\(p^t m\le N_0\), with \(p\ge3\) and \(m\ge2\), forces
+\(t<16\).
+
+**Output: exactly one hit, at the boundary**
+\[
+(p,m,t,n)=(3,1729,3,833),
+\qquad p^tmn=38,886,939.
+\]
+Thus this entire cyclic-kernel/prime-action-image family produces no group
+of order strictly below the current repository record.
+
+For the hit,
+\[
+m=1729=7\cdot13\cdot19,\quad
+\sigma(m)=2240,\quad \sigma(3^2)=13,
+\]
+so
+\[
+D(H)=2240\cdot13+27\cdot1729=75,803.
+\]
+Also
+\[
+n=833=7^2\cdot17,\quad \sigma(n)=57\cdot18=1,026,
+\]
+and
+\[
+75,803\cdot1,026=77,773,878=2\cdot38,886,939.
+\]
+This recovers the existing first example. Notice \(7\mid m,n\); the
+center-of-quotients argument above, not coprime-order multiplicativity,
+is what justifies the direct-product normal-subgroup sum.
+
+## Family II: rank-two elementary-abelian kernel
+
+Take
+\[
+H=(C_q\times C_q)\rtimes C_{p^t},
+\]
+where \(p\) is an odd prime dividing \(q-1\), and the complement acts
+by a scalar of exact order \(p\). Every subspace of \(\mathbb F_q^2\)
+is invariant. The sum of the orders of its subspaces is
+\[
+S_q(2)=1+(q+1)q+q^2=1+q+2q^2.
+\]
+The same normal-subgroup and quotient-center argument gives
+\[
+D(H)=S_q(2)\frac{p^t-1}{p-1}+p^tq^2,
+\]
+and a cyclic correction \(C_n\), with \(n\) odd and \(p\nmid n\),
+would require
+\[
+\frac{\sigma(n)}n
+=\frac{2p^tq^2}
+{(1+q+2q^2)(p^t-1)/(p-1)+p^tq^2}.
+\]
+
+The exact search in **research/search_rank_two_module_cores.cpp** checks
+every prime \(q\ge7\), every odd prime \(p\mid q-1\), every \(t\ge1\),
+and every admissible correction \(n\), subject to
+\(p^tq^2n\le N_0\). It found **no exact hits**.
+
+## A tempting but false 18,603 lead
+
+A MathOverflow answer once proposed
+\[
+(C_{13}\rtimes C_3)\times C_{477}
+\]
+as an odd-order example of order 18,603. The answer was explicitly
+withdrawn after a normal-subgroup count found extra diagonal normal
+subgroups. The corrected comment reports
+\[
+D(G)=54,054\ne37,206=2|G|.
+\]
+See https://mathoverflow.net/questions/54851/is-there-an-odd-order-group-whose-order-is-the-sum-of-the-orders-of-the-proper-normal-n/54910
+(lines 201–243 in the page).
+
+## Conclusion and limits
+
+- No smaller example was found in Family I, despite allowing every odd
+  prime action order and shared primes between \(m\) and \(n\).
+- No example was found in the rank-two elementary-abelian family.
+- These are exact bounded searches, not a proof that no smaller odd-order
+  Leinster group exists outside these constructions.
+- The current smallest repository example remains order 38,886,939.
+- The searches do not advance the infinitude proof; they identify a
+  substantial construction family that cannot improve the present record
+  below this bound.
+
+The C++ programs are discovery/checking tools, not Lean proofs. Any future
+candidate still needs its group-theoretic normal-subgroup classification
+formalised independently.
