@@ -9,6 +9,9 @@ It does NOT assert the normal-subgroup classification or the existence
 of a Leinster group with these parameters.
 -/
 
+set_option maxRecDepth 200000
+set_option maxHeartbeats 2000000
+
 namespace Leinster.SecondCandidateArithmetic
 
 theorem kernel_factorisation : 87451 = 7 * 13 * 31^2 := by norm_num
