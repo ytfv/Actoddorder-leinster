@@ -107,6 +107,6 @@ theorem candidateH_normalSubgroupOrderSum :
     normalSubgroupOrderSum CandidateH = 29120 := by
   letI : IsCyclic CandidateH := candidateH_isCyclic
   rw [normalSubgroupOrderSum_cyclic, candidateH_card]
-  norm_num [Nat.divisors]
+  norm_num [Nat.divisors] <;> decide
 
 end Leinster
