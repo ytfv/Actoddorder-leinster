@@ -91,7 +91,7 @@ local instance : IsCyclic SecondCandidateH := secondCandidateH_isCyclic
 theorem secondCandidateH_normalSubgroupOrderSum :
     normalSubgroupOrderSum SecondCandidateH = 1445808 := by
   rw [normalSubgroupOrderSum_cyclic, secondCandidateH_card]
-  norm_num [Nat.divisors]
+  native_decide
 
 /-- The exact normal-subgroup order sum of the second ZM core is 3,806,985. -/
 theorem secondCandidateCore_normalSubgroupOrderSum :
