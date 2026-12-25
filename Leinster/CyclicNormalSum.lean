@@ -12,6 +12,9 @@ sum of divisors.
 
 namespace Leinster
 
+set_option maxRecDepth 100000
+set_option maxHeartbeats 2000000
+
 /-- Subgroups of a finite cyclic group are parametrised by divisors of its order. -/
 noncomputable def cyclicSubgroupEquivDivisors
     (G : Type*) [Group G] [Fintype G] [IsCyclic G] :
