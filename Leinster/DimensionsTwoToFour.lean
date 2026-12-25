@@ -26,7 +26,7 @@ theorem thetaPhiThree_gt_fourth (s : ℤ) (hs : 2 ≤ s) :
   unfold thetaPhiThree
   have hspos : 0 < s := by omega
   have hpow : 0 < s^3 := by positivity
-  positivity
+  nlinarith
 
 theorem thetaPhiFour_gt_fifth (s : ℤ) (hs : 2 ≤ s) :
     s^5 < thetaPhiFour s := by
