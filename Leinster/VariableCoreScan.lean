@@ -3,9 +3,9 @@ import Mathlib
 /-!
 # Bounded search over varying squarefree cores
 
-Arithmetic screen only. For m squarefree with prime factors 1 mod 3,
-the proposed core has order m * 3^t and proposed normal sum
-m * 3^t + sigma(m) * sigma(3^(t-1)).
+Arithmetic screen only. For m whose prime factors are all 1 mod 3
+(repeated prime powers allowed), the proposed core has order m * 3^t
+and proposed normal sum m * 3^t + sigma(m) * sigma(3^(t-1)).
 The correction C_n requires gcd(n,3)=1 for the splitting argument.
 Passing the screen does not certify the group-theoretic formula.
 -/
@@ -14,7 +14,7 @@ namespace Leinster.VariableCoreScan
 def sig (n : ℕ) : ℕ := n.divisors.sum id
 
 def eligibleCore (m : ℕ) : Prop :=
-  1 < m ∧ Squarefree m ∧ ∀ p ∈ m.primeFactors, p % 3 = 1
+  1 < m ∧ ∀ p ∈ m.primeFactors, p % 3 = 1
 
 instance (m : ℕ) : Decidable (eligibleCore m) := by
   unfold eligibleCore
