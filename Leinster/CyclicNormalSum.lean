@@ -39,7 +39,7 @@ noncomputable def cyclicSubgroupEquivDivisors
       exact (Nat.mem_divisors.mp d.2).1
     have horder_ne : orderOf g ≠ 0 := by
       rw [horder]
-      exact Nat.card_pos.ne'
+      exact Fintype.card_pos.ne'
     exact orderOf_pow_orderOf_div horder_ne hdvd
   refine
     { toFun := fun H =>
