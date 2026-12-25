@@ -40,11 +40,6 @@ theorem secondCandidateHSubgroupMap_normal (K : Subgroup SecondCandidateH) :
 
 theorem secondCandidateHSubgroupMap_card (K : Subgroup SecondCandidateH) :
     Nat.card (secondCandidateHSubgroupMap K) = Nat.card K := by
-  classical
-  letI : Fintype SecondCandidateCore := Fintype.ofFinite _
-  letI : Fintype SecondCandidateH := Fintype.ofFinite _
-  letI : Fintype K := Fintype.ofFinite _
-  letI : Fintype (secondCandidateHSubgroupMap K) := Fintype.ofFinite _
   let e : K ≃* secondCandidateHSubgroupMap K :=
     Subgroup.equivMapOfInjective K SecondCandidateH.subtype
       (by intro x y h; exact Subtype.ext h)
@@ -137,14 +132,11 @@ theorem secondCandidateCore_normalSubgroupOrderSum :
         Nat.card (e.symm (some K)).1 = Nat.card K := by
       simp [e, secondCandidateCoreNormalSubgroupEquiv, secondCandidateHSubgroupMap_card]
     rw [hnone]
-    congr 1
-    apply Finset.sum_congr rfl
-    intro K hK
-    exact hsome K
-  have hsumH :
-      (∑ K : Subgroup SecondCandidateH, Nat.card K) =
-        normalSubgroupOrderSum SecondCandidateH :=
-    (normalSubgroupOrderSum_eq_sum_all_subgroups_of_cyclic SecondCandidateH).symm
+    simp_rw [hsome]
+  have hsumHval :
+      (∑ K : Subgroup SecondCandidateH, Nat.card K) = 1445808 := by
+    rw [← normalSubgroupOrderSum_eq_sum_all_subgroups_of_cyclic SecondCandidateH]
+    exact secondCandidateH_normalSubgroupOrderSum
   calc
     normalSubgroupOrderSum SecondCandidateCore =
         ∑ N : NormalSubgroups SecondCandidateCore, Nat.card N.1 := rfl
@@ -153,10 +145,9 @@ theorem secondCandidateCore_normalSubgroupOrderSum :
             (fun N => Nat.card N.1)
             (fun o => Nat.card (e.symm o).1)
             (by intro N; simp)
-    _ = Nat.card SecondCandidateCore + normalSubgroupOrderSum SecondCandidateH := by
-          rw [hsumOption, hsumH]
+    _ = Nat.card SecondCandidateCore + 1445808 := by
+          rw [hsumOption, hsumHval]
     _ = 3806985 := by
-          rw [secondCandidateH_normalSubgroupOrderSum]
           have hcard : Nat.card SecondCandidateCore = 2361177 := by
             rw [Nat.card_eq_fintype_card, secondCandidateCore_card]
           omega
