@@ -18,17 +18,19 @@ set_option maxHeartbeats 2000000
 /-- Subgroups of a finite cyclic group are parametrised by divisors of its order. -/
 noncomputable def cyclicSubgroupEquivDivisors
     (G : Type*) [Group G] [Fintype G] [IsCyclic G] :
-    Subgroup G ≃ {d : ℕ // d ∈ Nat.divisors (Nat.card G)} := by
+    Subgroup G ≃ {d : ℕ // d ∈ Nat.divisors (Fintype.card G)} := by
   classical
   let g : G := Classical.choose (IsCyclic.exists_generator (α := G))
   have hg : ∀ x : G, x ∈ Subgroup.zpowers g :=
     Classical.choose_spec (IsCyclic.exists_generator (α := G))
-  have horder : orderOf g = Nat.card G :=
-    orderOf_eq_card_of_forall_mem_zpowers hg
+  have horder : orderOf g = Fintype.card G := by
+    calc
+      orderOf g = Nat.card G := orderOf_eq_card_of_forall_mem_zpowers hg
+      _ = Fintype.card G := Nat.card_eq_fintype_card
   let subgroupOfDivisor
-      (d : {d : ℕ // d ∈ Nat.divisors (Nat.card G)}) : Subgroup G :=
+      (d : {d : ℕ // d ∈ Nat.divisors (Fintype.card G)}) : Subgroup G :=
     Subgroup.zpowers (g ^ (orderOf g / d.1))
-  have hcard (d : {d : ℕ // d ∈ Nat.divisors (Nat.card G)}) :
+  have hcard (d : {d : ℕ // d ∈ Nat.divisors (Fintype.card G)}) :
       Nat.card (subgroupOfDivisor d) = d.1 := by
     dsimp [subgroupOfDivisor]
     rw [Nat.card_zpowers]
@@ -42,14 +44,18 @@ noncomputable def cyclicSubgroupEquivDivisors
   refine
     { toFun := fun H =>
         ⟨Nat.card H,
-          Nat.mem_divisors.mpr ⟨H.card_subgroup_dvd_card, Nat.card_pos.ne'⟩⟩
+          Nat.mem_divisors.mpr
+            ⟨by simpa [Nat.card_eq_fintype_card] using H.card_subgroup_dvd_card,
+              Nat.card_pos.ne'⟩⟩
       invFun := subgroupOfDivisor
       left_inv := ?_
       right_inv := ?_ }
   · intro H
     apply (IsCyclic.subgroup_eq_iff_card_eq).2
     exact hcard ⟨Nat.card H,
-      Nat.mem_divisors.mpr ⟨H.card_subgroup_dvd_card, Nat.card_pos.ne'⟩⟩
+      Nat.mem_divisors.mpr
+        ⟨by simpa [Nat.card_eq_fintype_card] using H.card_subgroup_dvd_card,
+          Nat.card_pos.ne'⟩⟩
   · intro d
     apply Subtype.ext
     exact hcard d
@@ -60,6 +66,7 @@ theorem normalSubgroupOrderSum_eq_sum_all_subgroups_of_cyclic
     (G : Type*) [Group G] [Fintype G] [IsCyclic G] :
     normalSubgroupOrderSum G = ∑ H : Subgroup G, Nat.card H := by
   classical
+  letI : Fintype (Subgroup G) := SetLike.instFintype
   have hnormal : ∀ H : Subgroup G, H.Normal := by
     letI : CommGroup G :=
       commGroupOfCyclicCenterQuotient (MonoidHom.id G) (by simp)
@@ -89,12 +96,11 @@ theorem normalSubgroupOrderSum_cyclic
   have hcard : Nat.card G = Fintype.card G := Nat.card_eq_fintype_card
   rw [hcard]
   rw [normalSubgroupOrderSum_eq_sum_all_subgroups_of_cyclic]
+  letI : Fintype (Subgroup G) := SetLike.instFintype
   letI : Fintype {d : ℕ // d ∈ Nat.divisors (Fintype.card G)} :=
     Fintype.ofFinset (Nat.divisors (Fintype.card G)) (by intro d; rfl)
-  let e : Subgroup G ≃ {d : ℕ // d ∈ Nat.divisors (Fintype.card G)} := by
-    simpa [hcard] using (cyclicSubgroupEquivDivisors G)
+  let e := cyclicSubgroupEquivDivisors G
   have hcard' (H : Subgroup G) : Nat.card H = (e H).1 := by
-    change Nat.card H = (cyclicSubgroupEquivDivisors G H).1
     rfl
   calc
     (∑ H : Subgroup G, Nat.card H) =
