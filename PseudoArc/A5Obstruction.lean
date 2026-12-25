@@ -28,8 +28,11 @@ theorem a5_no_cyclic_subgroup_index_le_two
   rcases hcases with hone | htwo
   · have htop : H = ⊤ := Subgroup.index_eq_one.mp hone
     have hGcyclic : IsCyclic (alternatingGroup (Fin 5)) := by
-      rw [← htop]
-      exact hcyclic
+      letI : IsCyclic H := hcyclic
+      apply isCyclic_of_surjective H.subtype
+      intro g
+      refine ⟨⟨g, ?_⟩, rfl⟩
+      simp [htop]
     haveI : IsMulCommutative (alternatingGroup (Fin 5)) :=
       hGcyclic.isMulCommutative
     have hprime :
