@@ -327,3 +327,22 @@ actions, nonabelian kernels, shared-support products, or three-plus
 nonabelian factors, and it does not prove a universal lower bound.
 See research/subrecord-scalar-core-search.md for the exact hypotheses and
 search limits.
+
+
+## Broader two-core search: distinct action primes (2026-12-25)
+
+A further exact search removes the disjoint-kernel-support restriction.
+For two arbitrary abelian scalar cores H_i=V_i ⋊ C_(p_i^t_i) with
+distinct odd action primes p_1 and p_2, every Goursat common quotient is
+both a p_1-group and a p_2-group because it lies in the center of a normal
+quotient of each core. It is therefore trivial. The same splitting holds
+for a cyclic correction C_n provided p_1,p_2 do not divide n. The kernel
+orders may share primes with one another, and n may share primes with either
+kernel.
+
+The program research/search_two_abelian_scalar_cores_distinct_actions.cpp
+checked all 471,585 admissible core pairs from 686,759 core records and
+tested 65 exact correction multiples up to total order 38,886,939. It found
+no hit. This broadens the previous disjoint-support search but still excludes
+equal action primes, non-scalar actions, nonabelian kernels, and three-plus
+nonabelian factors. See the sub-record search note for details.
