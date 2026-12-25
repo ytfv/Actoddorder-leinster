@@ -36,6 +36,7 @@ theorem secondCandidateHSubgroupMap_normal (K : Subgroup SecondCandidateH) :
 /-- The image of a subgroup of SecondCandidateH has the same cardinality. -/
 theorem secondCandidateHSubgroupMap_card (K : Subgroup SecondCandidateH) :
     Nat.card (secondCandidateHSubgroupMap K) = Nat.card K := by
+  letI : IsCyclic SecondCandidateH := secondCandidateH_isCyclic
   let e : K ≃* secondCandidateHSubgroupMap K :=
     Subgroup.equivMapOfInjective K SecondCandidateH.subtype
       (by intro x y h; exact Subtype.ext h)
