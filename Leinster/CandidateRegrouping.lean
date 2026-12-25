@@ -28,7 +28,6 @@ abbrev CandidateRegroupedU := Multiplicative (ZMod 17)
 theorem candidateRegroupedA_card :
     Fintype.card CandidateRegroupedA = 2287467 := by
   simp [CandidateRegroupedA, candidateCore_card, Fintype.card_prod]
-  norm_num
 
 /-- The order of the cyclic factor. -/
 theorem candidateRegroupedU_card :
@@ -63,7 +62,6 @@ theorem candidateRegrouped_total_order :
     Fintype.card CandidateRegroupedA *
       Fintype.card CandidateRegroupedU = 38886939 := by
   rw [candidateRegroupedA_card, candidateRegroupedU_card]
-  norm_num
 
 /-- The exact numerical identity for the regrouped candidate pair. -/
 theorem candidateRegrouped_exact_arithmetic :
@@ -71,6 +69,5 @@ theorem candidateRegrouped_exact_arithmetic :
       2 * (Fintype.card CandidateRegroupedA *
         Fintype.card CandidateRegroupedU) := by
   rw [candidateRegrouped_total_order]
-  norm_num
 
 end Leinster
