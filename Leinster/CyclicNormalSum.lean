@@ -102,9 +102,10 @@ theorem normalSubgroupOrderSum_cyclic
             (fun d : {d : ℕ // d ∈ Nat.divisors (Nat.card G)} => d.1)
             (by intro H; exact hcard' H)
     _ = (Nat.divisors (Nat.card G)).sum id := by
-          simpa using
-            (Fintype.sum_finset_coe
-              (s := Nat.divisors (Nat.card G)) (f := id))
+          exact (Finset.sum_subtype
+            (Nat.divisors (Nat.card G))
+            (by intro d; rfl)
+            id).symm
 
 noncomputable section
 
