@@ -97,8 +97,7 @@ theorem fixedCoreCorrectionDenominator_succ (t : ℕ) :
       2849 * (3 : ℕ) ^ t < 2849 * (3 : ℕ) ^ (t + 1) :=
     Nat.mul_lt_mul_of_pos_left hp (by omega)
   have hbase : 1120 ≤ 2849 * (3 : ℕ) ^ t := by
-    have hpow : 1 ≤ (3 : ℕ) ^ t :=
-      Nat.one_le_iff_ne_zero.mpr (pow_ne_zero t (by omega))
+    have hpow : 1 ≤ (3 : ℕ) ^ t := by positivity
     nlinarith
   omega
 
