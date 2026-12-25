@@ -149,6 +149,50 @@ for the stated ((\ell,p_0)) bounds. The exponent-one search additionally
 covers (u=k^2\le10^{14}) with (r) solved as an integer, so it can include
 some total correction orders (ru\) larger than (10^{14}).
 
+## Composite cyclic complements
+
+The same normal-subgroup argument extends from prime complements to
+[
+F=C_p\rtimes C_m,
+]
+where (m) is any odd integer dividing (p-1), and the action is faithful
+scalar multiplication. The normal subgroups are (1,C_p), and the full
+preimages (C_p\rtimes C_d) for (d\mid m), (d>1). Therefore
+[
+D(F)=1+p\sigma(m).
+]
+A coprime cyclic correction (C_n) must satisfy
+[
+\frac{\sigma(n)}n=\frac{2pm}{1+p\sigma(m)}.
+]
+
+There are two parity cases:
+- If (m) is not a square, then (\sigma(m)) is even and
+  (1+p\sigma(m)) is odd. The correction has exactly one odd prime
+  exponent, necessarily (1\pmod4).
+- If (m) is a square, then (\sigma(m)) is odd and the target has
+  2-adic valuation zero. Thus (\sigma(n)) is odd and (n) must be a
+  square.
+
+Exact bounded searches gave:
+
+| Case | Bounds | Integral candidates | Valid hits |
+|---|---|---:|---:|
+| (m) nonsquare, exponent one | (m\le1000, p\le2000, k\le10^6) | 3 | 1 |
+| (m) nonsquare, exponent one | (m\le5000, p\le10^4, k\le10^5) | 3 | 1 |
+| (m) nonsquare, exponent one | (m\le5000, p\le10^5, k\le10^4) | 4 | 1 |
+| (m) nonsquare, exponent one | (m\le10^4, p\le10^6, k\le10^3) | 2 | 0 |
+| (m) nonsquare, exponent (e\ge5, e\equiv1\pmod4) | (m\le1000, p\le2000, n\le10^{14}) | 0 | 0 |
+| (m) square, correction square | (m\le10^4, p\le10^6, n=k^2\le10^{14}) | 0 | 0 |
+
+Every valid hit in the first three rows is again Brunault's
+((m,p,r,k)=(7,127,113,1881)). The extra integral candidates fail
+primality or required coprimality. No new group was found.
+
+This extends the bounded investigation from prime complements to small
+composite cyclic complements. It still does not prove that all possible
+odd-order Leinster groups have this form, nor does it prove infinitude.
+
 This remains a finite parameter search, not a new example and not an
 infinitude argument. It does not exclude other Frobenius parameters,
 larger (p_0), or more general base groups.
