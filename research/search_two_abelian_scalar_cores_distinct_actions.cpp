@@ -204,8 +204,8 @@ int main() {
     for (size_t j = i + 1;
          j < cores.size() && a.order * cores[j].order <= LIMIT; ++j) {
       const Core& b = cores[j];
-      // Distinct action primes force every common Goursat quotient to be
-      // both a p_i-group and a p_j-group. Kernel supports may overlap.
+      // The derived-subgroup argument proves that distinct action primes
+      // force every common quotient to be trivial; kernel supports may overlap.
       if (a.action_prime == b.action_prime) continue;
       ++pairs;
 
