@@ -29,22 +29,12 @@ theorem secondCandidateGroup_normalSum_mul :
     normalSubgroupOrderSum SecondCandidateGroup =
       normalSubgroupOrderSum SecondCandidateCore *
         normalSubgroupOrderSum SecondCandidateCorrection := by
-  apply normalSubgroupOrderSum_mul_of_coprime_exponents
-    (G := SecondCandidateCore) (A := SecondCandidateCorrection) 27 69725
-  · norm_num
-  · exact secondCandidateCorrection_exp_69725
-  · intro N hN g hg
-    have hK : (firstAxisKernel N).Normal :=
-      firstAxisKernel_normal N hN
-    have hcenter : ∀ x : SecondCandidateCore,
-        x * g * x⁻¹ * g⁻¹ ∈ firstAxisKernel N := by
-      intro x
-      exact firstProjection_commutator_mem_kernel N hN hg x
-    exact secondCandidateCore_central_mod_normal_pow_27
-      (firstAxisKernel N) hK g hcenter
+  apply normalSubgroupOrderSum_mul_of_coprime_card
+  rw [secondCandidateCore_card]
+  norm_num [SecondCandidateCorrection]
 
 
-/-- The cyclic correction factor has normal-subgroup order sum 1,026. -/
+/-- The cyclic correction factor has normal-subgroup order sum 86,490. -/
 theorem secondCandidateCorrection_normalSubgroupOrderSum :
     normalSubgroupOrderSum SecondCandidateCorrection = 86490 := by
   rw [normalSubgroupOrderSum_cyclic]
@@ -54,7 +44,7 @@ theorem secondCandidateCorrection_normalSubgroupOrderSum :
   rw [hcard]
   native_decide
 
-/-- The 38,886,939-order secondCandidate is a Leinster group. -/
+/-- The 164,633,066,325-order second candidate is a Leinster group. -/
 theorem secondCandidateGroup_isLeinster : IsLeinster SecondCandidateGroup := by
   unfold IsLeinster
   rw [secondCandidateGroup_normalSum_mul,
@@ -82,7 +72,7 @@ theorem secondCandidateGroup_isOddOrderNonabelianLeinster :
     secondCandidateGroup_nonabelian⟩
 
 
-/-- The concrete 38,886,939-order group inhabits the infinitude target's
+/-- The concrete second candidate inhabits the infinitude target's
 canonical-order predicate. -/
 theorem secondCandidate_has_odd_order_nonabelian_leinster :
     HasOddOrderNonabelianLeinster 164633066325 := by
