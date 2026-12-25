@@ -6,7 +6,7 @@ import Leinster.NormalSumProduct
 namespace Leinster
 
 /-- The subgroup of the core induced by a subgroup of SecondCandidateH. -/
-def secondCandidateHSubgroupMap (K : Subgroup SecondCandidateH) : Subgroup SecondCandidateCore :=
+noncomputable def secondCandidateHSubgroupMap (K : Subgroup SecondCandidateH) : Subgroup SecondCandidateCore :=
   K.map SecondCandidateH.subtype
 
 /-- Every subgroup of SecondCandidateH maps into SecondCandidateH. -/
@@ -29,8 +29,9 @@ theorem secondCandidateH_ne_top : SecondCandidateH ≠ ⊤ := by
 
 /-- The image of a subgroup of SecondCandidateH is normal in the core. -/
 theorem secondCandidateHSubgroupMap_normal (K : Subgroup SecondCandidateH) :
-    (secondCandidateHSubgroupMap K).Normal :=
-  normal_of_le_normal_cyclic SecondCandidateH secondCandidateH_normal
+    (secondCandidateHSubgroupMap K).Normal := by
+  letI : IsCyclic SecondCandidateH := secondCandidateH_isCyclic
+  exact normal_of_le_normal_cyclic SecondCandidateH secondCandidateH_normal
     (secondCandidateHSubgroupMap K) (secondCandidateHSubgroupMap_le K)
 
 /-- The image of a subgroup of SecondCandidateH has the same cardinality. -/
@@ -88,10 +89,6 @@ theorem secondCandidateCore_normalSubgroupOrderSum :
     normalSubgroupOrderSum SecondCandidateCore = 3806985 := by
   classical
   letI : Fintype (NormalSubgroups SecondCandidateCore) := Fintype.ofFinite _
-  letI : Fintype SecondCandidateH :=
-    Fintype.ofEquiv (SecondCandidateV × SecondCandidateL)
-      secondCandidateHEquivProd.symm
-  letI : Fintype (Subgroup SecondCandidateH) := Fintype.ofFinite _
   let e := secondCandidateCoreNormalSubgroupEquiv
   have hsumOption :
       (∑ o : Option (Subgroup SecondCandidateH), Nat.card (e.symm o).1) =
