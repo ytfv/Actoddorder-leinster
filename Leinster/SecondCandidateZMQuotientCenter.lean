@@ -109,7 +109,11 @@ theorem secondCandidateCore_central_mod_normal_pow_27
   have hdiff : secondCandidateZMScalarAut x.left * x.left⁻¹ ∈ W := hcomm
   have hpow : x.left ^ 69630 ∈ W := by
     rw [secondCandidateZMScalarAut_apply] at hdiff
-    simpa [pow_succ, mul_assoc] using hdiff
+    have heq : x.left ^ 69631 * x.left⁻¹ = x.left ^ 69630 := by
+      rw [pow_succ]
+      group
+    rw [heq] at hdiff
+    exact hdiff
   have horder : x.left ^ 87451 = 1 := by
     have hcard : Fintype.card SecondCandidateV = 87451 := by
       norm_num [SecondCandidateV]
