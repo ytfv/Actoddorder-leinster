@@ -1,5 +1,6 @@
 import Mathlib
 import Leinster.SecondCandidateZM
+import Leinster.CandidateZMStructure
 
 /-!
 # The cyclic action-kernel subgroup of the second concrete ZM core
@@ -171,80 +172,6 @@ theorem secondCandidateZMActionCommutatorHom_surjective
   have h := secondCandidateZMAction_fixed_eq_one_of_not_mem_ker k hk
     (x * y⁻¹) hfix
   exact (mul_inv_eq_one.mp h)
-
-
-/--
-Every subgroup of a normal cyclic subgroup is normal in the ambient
-group. The proof uses uniqueness of subgroups of a given order in a
-cyclic group.
--/
-theorem normal_of_le_normal_cyclic
-    {G : Type*} [Group G]
-    [Finite G] (H : Subgroup G) (hH : H.Normal) [IsCyclic H]
-    (N : Subgroup G) (hN : N ≤ H) :
-    N.Normal := by
-  classical
-  let N' : Subgroup H := Subgroup.comap H.subtype N
-  constructor
-  intro x hx g
-  have hxH : x ∈ H := hN hx
-  let xH : H := ⟨x, hxH⟩
-  have hyH : g * x * g⁻¹ ∈ H := hH.conj_mem x hxH g
-  let yH : H := ⟨g * x * g⁻¹, hyH⟩
-  have hxN' : xH ∈ N' := hx
-  let f : H →* H := {
-    toFun z := ⟨g * z.1 * g⁻¹, hH.conj_mem z.1 z.2 g⟩
-    map_one' := by
-      apply Subtype.ext
-      simp
-    map_mul' z w := by
-      apply Subtype.ext
-      change g * (z.1 * w.1) * g⁻¹ =
-        (g * z.1 * g⁻¹) * (g * w.1 * g⁻¹)
-      group
-  }
-  let fInv : H →* H := {
-    toFun z := ⟨g⁻¹ * z.1 * g, by simpa using hH.conj_mem z.1 z.2 g⁻¹⟩
-    map_one' := by
-      apply Subtype.ext
-      simp
-    map_mul' z w := by
-      apply Subtype.ext
-      change g⁻¹ * (z.1 * w.1) * g =
-        (g⁻¹ * z.1 * g) * (g⁻¹ * w.1 * g)
-      group
-  }
-  have hfy : f xH = yH := by
-    apply Subtype.ext
-    rfl
-  have horder₁ : orderOf yH ∣ orderOf xH := by
-    rw [← hfy]
-    exact orderOf_map_dvd f xH
-  have hInv : fInv yH = xH := by
-    apply Subtype.ext
-    simp [fInv, yH, xH, mul_assoc]
-  have horder₂ : orderOf xH ∣ orderOf yH := by
-    have h := orderOf_map_dvd fInv yH
-    simpa [hInv] using h
-  have horder : orderOf yH = orderOf xH :=
-    Nat.dvd_antisymm horder₁ horder₂
-  have hdiv : orderOf yH ∣ Nat.card N' := by
-    rw [horder]
-    exact Subgroup.orderOf_dvd_natCard N' hxN'
-  letI : Fintype H := Fintype.ofFinite H
-  letI : Fintype N' := Fintype.ofFinite N'
-  letI : Fintype (Subgroup.zpowers yH) := Fintype.ofFinite _
-  have hdiv' : Nat.card (Subgroup.zpowers yH) ∣ Nat.card N' := by
-    rw [Nat.card_zpowers]
-    simpa [horder] using hdiv
-  have hle : Subgroup.zpowers yH ≤ N' := by
-    exact (IsCyclic.subgroup_le_iff_card_dvd).2 hdiv'
-  have hyZ : yH ∈ Subgroup.zpowers yH :=
-    Subgroup.mem_zpowers_iff.mpr ⟨1, by simp⟩
-  have hyN' : yH ∈ N' := hle hyZ
-  change (g * x * g⁻¹) ∈ N at hyN'
-  exact hyN'
-
 
 
 /--
