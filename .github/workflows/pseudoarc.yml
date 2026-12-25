@@ -1,0 +1,36 @@
+name: PseudoArc Lean check
+
+concurrency:
+  group: pseudoarc-check-${{ github.ref }}
+  cancel-in-progress: false
+
+on:
+  push:
+    branches: [main, pseudoarc-periodic-formalization]
+    paths:
+      - 'PseudoArc/**'
+      - 'PseudoArc.lean'
+      - 'lakefile.lean'
+      - 'lean-toolchain'
+      - '.github/workflows/pseudoarc.yml'
+  pull_request:
+    paths:
+      - 'PseudoArc/**'
+      - 'PseudoArc.lean'
+      - 'lakefile.lean'
+      - 'lean-toolchain'
+      - '.github/workflows/pseudoarc.yml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build PseudoArc
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+      - name: Compile PseudoArc library
+        run: lake build PseudoArc
