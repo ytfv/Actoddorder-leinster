@@ -233,9 +233,11 @@ three parameter triples for m≤1,000,000, n≤20,000,000, and t≤15, but its
 Dv cutoff (Dv>N) and pre-reduction denominator test were unsound. The
 search has been corrected to use the necessary bound Dv≤6mN, reduce the
 fraction before checking the denominator, and range-check before integer
-conversion. The corrected rerun is pending; the earlier three-hit count
-must be treated as provisional. The reproducible implementation is
-research/search_all_fixedpointfree_C3_modules.cpp.
+conversion. A corrected Python rerun with m≤1,000,000, n≤20,000,000, and t≤15
+found 24 module-structure hits collapsing to the same three distinct
+parameter triples. The corrected C++ implementation is
+research/search_all_fixedpointfree_C3_modules.cpp; its independent rerun
+is still pending.
 
 Search scope and caveat: these are exhaustive finite-box arithmetic
 screens, not proofs that no other parameters work and not an infinitude
