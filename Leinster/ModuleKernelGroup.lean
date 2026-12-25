@@ -60,7 +60,6 @@ noncomputable def moduleKernelScalarAut : MulAut ModuleKernelV :=
 theorem moduleKernelScalarAut_cube :
     moduleKernelScalarAut ^ 3 = 1 := by
   ext x
-  apply (Equiv.injective Multiplicative.toAdd)
   change moduleKernelScalarAddEquiv
       (moduleKernelScalarAddEquiv
         (moduleKernelScalarAddEquiv x.toAdd)) = x.toAdd
@@ -74,11 +73,11 @@ theorem moduleKernelScalarAut_ne_one :
   intro h
   have h' := congrArg
     (fun f : MulAut ModuleKernelV =>
-      (f (Multiplicative.ofAdd ((1 : ZMod 7), 0, 0, 0))).toAdd) h
+      (f (Multiplicative.ofAdd (((1 : ZMod 7), 0), 0, 0))).toAdd) h
   have hval :
       (moduleKernelScalarAut
         (Multiplicative.ofAdd ((1 : ZMod 7), 0, 0, 0))).toAdd =
-        (2, 0, 0, 0) := by
+        ((2, 0), 0, 0) := by
     simp [moduleKernelScalarAut, moduleKernelScalarAddEquiv,
       moduleKernelUnit7, moduleKernelUnit13, moduleKernelUnit19]
   have hcast : (2 : ZMod 7) = 1 := by
