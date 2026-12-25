@@ -77,7 +77,7 @@ static vector<vector<int>> partitions_of(int n) {
 }
 
 int main() {
-  constexpr int M = 1'000'000, N = 20'000'000, T = 15;
+  constexpr int M = 1'000'000, N = 20'000'000, T = 29;
   vector<uint32_t> spf(M + 1);
   iota(spf.begin(), spf.end(), 0);
   for (int p = 2; 1LL * p * p <= M; ++p)
@@ -133,6 +133,9 @@ int main() {
       if (Dv > (u128)6 * m * N) return;
       if (i == (int)options.size()) {
         ++configurations;
+        // Since gcd(4*m*q, (2*m+Dv)*q-Dv) divides 4*m*Dv,
+        // the reduced denominator b satisfies b>(q-1)/(4*m).
+        // For m<=M and b<=n<=N this gives q<=4*M*N, hence T=29.
         u64 q = 3;
         for (int t = 1; t <= T; ++t, q *= 3) {
           u128 aa = (u128)4 * m * q;
