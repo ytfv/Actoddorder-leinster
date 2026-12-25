@@ -13,6 +13,24 @@ group-theoretic obligations.
 
 namespace Leinster
 
+/-- The common scalar has order three modulo the exponent of V. -/
+theorem moduleKernel_scalar_modulus_order_three :
+    (653 : ZMod 1729)^3 = 1 ∧
+    (653 : ZMod 1729) ≠ 1 ∧
+    IsUnit ((653 : ZMod 1729) - 1) := by
+  norm_num
+
+/-- Explicit inverse for the scalar defining the automorphism. -/
+theorem moduleKernel_scalar_inverse :
+    (653 : ZMod 1729) * 1075 = 1 := by
+  norm_num
+
+/-- Explicit inverse for the commutator scalar alpha minus one. -/
+theorem moduleKernel_commutator_scalar_inverse :
+    ((653 : ZMod 1729) - 1) * 358 = 1 := by
+  norm_num
+
+
 /--
 The three coordinate scalars are restrictions of one integer scalar.
 This is the key fact showing that every subgroup of the mixed abelian
