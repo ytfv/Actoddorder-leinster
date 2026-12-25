@@ -119,7 +119,8 @@ theorem normalSubgroupOrderSum_cyclic
           change
             (∑ d ∈ (Nat.divisors (Fintype.card G)).attach, d.1) =
               (Nat.divisors (Fintype.card G)).sum id
-          exact Finset.sum_attach _ _
+          simpa using
+            (Finset.sum_attach (Nat.divisors (Fintype.card G)) id)
 
 noncomputable section
 
