@@ -29,6 +29,13 @@ instance (m t n : ℕ) : Decidable (coreMatches m t n) := by
   unfold coreMatches
   infer_instance
 
+private theorem sig_mul_of_coprime {m n : ℕ}
+    (h : Nat.Coprime m n) :
+    sig (m * n) = sig m * sig n := by
+  unfold sig
+  rw [Nat.Coprime.divisors_mul h]
+  simp [Finset.sum_product, Finset.mul_sum, Finset.sum_mul]
+
 /-- Exhaustive over the specified finite box, not an infinitude proof. -/
 def scan (M T N : ℕ) : List (ℕ × ℕ × ℕ) :=
   ((List.range (M+1)).filter eligibleCore).flatMap fun m =>
@@ -58,6 +65,17 @@ theorem known_match : coreMatches 1729 3 833 := by
         · omega
         · rw [h19]
           norm_num
-  · norm_num [sig, Nat.divisors]
+  · have hsig1729 : sig 1729 = 2240 := by
+      rw [show 1729 = 7 * (13 * 19) by norm_num]
+      rw [sig_mul_of_coprime (by norm_num [Nat.Coprime] : Nat.Coprime 7 (13 * 19))]
+      rw [sig_mul_of_coprime (by norm_num [Nat.Coprime] : Nat.Coprime 13 19)]
+      norm_num [sig, Nat.sum_divisors_prime_pow]
+    have hsig9 : sig 9 = 13 := by
+      norm_num [sig, Nat.sum_divisors_prime_pow]
+    have hsig833 : sig 833 = 1026 := by
+      rw [show 833 = 7 ^ 2 * 17 by norm_num]
+      rw [sig_mul_of_coprime (by norm_num [Nat.Coprime] : Nat.Coprime (7 ^ 2) 17)]
+      norm_num [sig, Nat.sum_divisors_prime_pow]
+    norm_num [hsig1729, hsig9, hsig833]
 
 end Leinster.VariableCoreScan
