@@ -49,3 +49,5 @@ import Leinster.TowerSmallSearch
 import Leinster.TowerScan
 import Leinster.CandidateProductSplit
 import Leinster.CorrectionDivisibility
+
+import Leinster.VariableCoreScan
