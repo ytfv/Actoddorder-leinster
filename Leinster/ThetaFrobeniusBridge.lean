@@ -68,6 +68,6 @@ theorem frobenius_not_leinster
   have h' := (frobenius_leinster_iff_theta_rank_one p q).mp h
   have hg := rank_one_theta_gap p q hp hq
   unfold thetaPhiOne at h'
-  omega
+  linarith
 
 end Leinster
