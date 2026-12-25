@@ -77,7 +77,7 @@ noncomputable def secondCandidateCoreNormalSubgroupEquiv :
         rcases secondCandidateCore_normal_le_H_or_top N.1 N.2 with hle | htop'
         · exact hle
         · exact (htop htop').elim
-      simp only [htop]
+      simp only [htop, if_false]
       apply Subtype.ext
       exact Subgroup.map_subgroupOf_eq_of_le hle
   · intro o
@@ -93,7 +93,8 @@ noncomputable def secondCandidateCoreNormalSubgroupEquiv :
           apply top_le_iff.mp
           rw [← htop]
           exact secondCandidateHSubgroupMap_le K
-        simp only [hne]
+        simp only [hne, if_false]
+        apply congrArg some
         apply Subgroup.ext
         intro x
         constructor
