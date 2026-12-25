@@ -173,3 +173,10 @@ kernels may share prime factors, provided the two action primes differ.
 The cyclic correction may also share kernel primes (but not either action
 prime). No examples were found below 38,886,939; see
 research/search_two_abelian_scalar_cores_distinct_actions.cpp.
+
+
+A three-core search with arbitrary abelian scalar kernels and pairwise
+distinct action primes also found no candidate below 38,886,939: all 6,187
+admissible core triples force a correction denominator larger than the
+maximum possible correction order. Details are in
+research/search_three_abelian_scalar_cores.cpp.
