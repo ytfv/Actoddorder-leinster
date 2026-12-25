@@ -47,7 +47,9 @@ mid n).
 
 ## Result
 
-There was exactly one match within these bounds:
+There was exactly one match within these bounds. The first twelve values of
+\(t\) were searched in one pass; the range \(13\le t\le20\) was checked in a
+separate exact-integer pass. The combined result was:
 
 [
 (m,t,n)=(1729,3,833),
