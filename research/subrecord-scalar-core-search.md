@@ -181,3 +181,63 @@ See https://mathoverflow.net/questions/54851/is-there-an-odd-order-group-whose-o
 The C++ programs are discovery/checking tools, not Lean proofs. Any future
 candidate still needs its group-theoretic normal-subgroup classification
 formalised independently.
+
+
+## Family III: arbitrary finite abelian kernel, all odd action primes
+
+The previous two searches are subsumed by a broader search. Let V be any
+finite abelian group of order m, with every prime divisor q of m satisfying
+q ≡ 1 (mod p). Choose on each Sylow component a scalar automorphism of
+exact order p, and let C_(p^t) act through that order-p image. Every subgroup
+of V is invariant under scalar multiplication, and the action is
+fixed-point-free.
+
+Write D(V) for the sum of the orders of all subgroups of V. The same
+normal-subgroup classification and quotient-center argument give
+[
+D(V\rtimes C_{p^t})=D(V)\frac{p^t-1}{p-1}+p^tm.
+]
+A cyclic correction C_n, with n odd and p not dividing n, therefore requires
+[
+\frac{\sigma(n)}n=
+\frac{2p^tm(p-1)}
+{D(V)(p^t-1)+p^tm(p-1)}.
+]
+
+The new program **research/search_all_abelian_scalar_modules.cpp** enumerates:
+
+- every odd prime p with p(p+1) ≤ N0 (all larger p are impossible because
+  the kernel must contain a prime q ≥ p+1);
+- every m from 2 through floor(N0/p) whose prime factors all satisfy
+  q ≡ 1 (mod p);
+- every abelian q-group isomorphism type for each q-primary exponent,
+  by enumerating all partitions of that exponent and evaluating the
+  Birkhoff subgroup-count formula with subgroup orders;
+- every complement exponent t allowed by p^t m ≤ N0;
+- every possible odd correction n ≤ N0/(p^t m), with p not dividing n.
+
+The safe pruning D(V) ≥ p m is used: since
+σ(p^(t-1))/p^t ≥ 1/p, it would force the core abundancy to be at least 2,
+and multiplying by σ(n)/n > 1 cannot give a Leinster group.
+
+Exact run totals:
+- eligible (p,m) pairs: 1,335,427;
+- abelian-kernel configurations after partition choices and safe pruning:
+  1,377,424;
+- reduced target cases with denominator within the correction bound: 132,861;
+- correction multiples actually tested: 49,058;
+- exact hits: **one**.
+
+The sole hit is again
+[
+(p,m,t,n)=(3,1729,3,833),
+qquad |G|=38,886,939.
+]
+Thus, within the full scalar-action family with an arbitrary finite abelian
+kernel and a coprime-to-p cyclic correction, there is no group of order
+strictly below the current record. This is a much broader negative search
+than the cyclic-kernel and rank-two checks above.
+
+This is still a finite computational result. It does not exclude
+non-scalar actions, nonabelian kernels, multiple nonabelian factors, or
+constructions outside this family, and it is not a Lean proof.
