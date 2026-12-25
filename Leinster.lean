@@ -1,3 +1,4 @@
+import Leinster.KnownExamples
 import Leinster.CorrectionReduction
 import Leinster.Basic
 import Leinster.Standard
