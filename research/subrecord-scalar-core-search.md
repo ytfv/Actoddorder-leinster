@@ -407,7 +407,7 @@ universal lower bound. The search excludes equal action primes, non-scalar
 actions, nonabelian kernels, and four-or-more nonabelian factors.
 
 
-## Family VII: three coprime prime-kernel Frobenius cores
+## Family VII: independent cross-check for three cyclic prime-kernel cores
 
 I also checked products of three cores
 \[
@@ -445,7 +445,8 @@ It found:
 
 Thus every triple in this bounded family is excluded immediately by the
 reduced-denominator divisibility condition: if the reduced target is \(a/b\),
-then \(b\mid n\), but \(b>N_0/(|H_1||H_2||H_3|)\). This extends the
-prime-kernel search from two nonabelian factors to three. It still does not
-cover arbitrary abelian kernels, shared-support triples, non-scalar actions,
-or four or more nonabelian factors, and it is not a universal lower bound.
+then \(b\mid n\), but \(b>N_0/(|H_1||H_2||H_3|)\). This is an
+independent implementation of the cyclic prime-kernel subcase of the broader
+three-arbitrary-abelian-core search documented in RESEARCH.md. It provides a
+cross-check, not additional coverage. It does not address four or more
+nonabelian factors, and it is not a universal lower bound.
