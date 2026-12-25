@@ -34,7 +34,10 @@ theorem card_le_card_of_pairwise_relative_mem
     have hv := congrArg (fun x : H => (x : G)) hab
     exact mul_left_cancel hv
   have hcard := Fintype.card_le_of_injective φ hφ
-  simpa only [Nat.card_eq_fintype_card] using hcard
+  calc
+    S.card = Fintype.card S := by simp
+    _ ≤ Fintype.card H := hcard
+    _ = Nat.card H := by simp
 
 /-- A subgroup occupying at least half the ambient finite group has index
 at most two. -/
@@ -44,7 +47,10 @@ theorem subgroup_index_le_two_of_card_bound
     (hbound : Fintype.card G ≤ 2 * Nat.card H) :
     H.index ≤ 2 := by
   have hmul : Nat.card H * H.index = Nat.card G := H.card_mul_index
-  have hpos : 0 < Nat.card H := Finite.card_pos_iff.mpr ⟨⟨1, one_mem H⟩⟩
+  haveI : Nonempty H := ⟨⟨1, one_mem H⟩⟩
+  have hpos : 0 < Nat.card H := by
+    have hcardpos : 1 ≤ Nat.card H := Nat.card_pos
+    omega
   have hbound' : Nat.card G ≤ 2 * Nat.card H := by
     simpa only [Nat.card_eq_fintype_card] using hbound
   have hmul_le : Nat.card H * H.index ≤ Nat.card H * 2 := by
