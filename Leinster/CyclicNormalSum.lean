@@ -73,6 +73,7 @@ theorem normalSubgroupOrderSum_eq_sum_all_subgroups_of_cyclic
       right_inv := by
         intro H
         rfl }
+  unfold normalSubgroupOrderSum
   change (∑ H : {H : Subgroup G // H.Normal}, Nat.card H.1) =
     ∑ H : Subgroup G, Nat.card H
   exact Fintype.sum_equiv e
@@ -97,6 +98,7 @@ theorem normalSubgroupOrderSum_cyclic
             (by intro H; rfl)
     _ = (Nat.divisors (Nat.card G)).sum id := by
           conv_lhs => rw [← Finset.sum_attach, Finset.attach_eq_univ]
+          rw [Nat.card_eq_fintype_card]
           simp
 
 /-- The cyclic index-three subgroup in the concrete core contributes 29,120. -/
