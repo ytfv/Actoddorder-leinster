@@ -19,13 +19,14 @@ import Leinster.CyclicSquareTarget
 import Leinster.SemidirectCenter
 import Leinster.CoprimeNormalSum
 import Leinster.CandidateZM
-import Leinster.CandidateZMStructure
+-- CandidateZMStructure is retained as an experimental formalisation module;
+-- it is not imported into the verified library until its proofs are repaired.
 import Leinster.CyclicSquarePell
 import Leinster.ThetaArithmetic
 import Leinster.LocalValuation
 import Leinster.LocalGeomCongruences
 
-import Leinster.CandidateFixedAction
+-- CandidateFixedAction is an experimental alternate proof and is not imported yet.
 import Leinster.CandidateRegrouping
 
 import Leinster.Abundancy450329
