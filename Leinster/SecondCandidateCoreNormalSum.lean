@@ -151,10 +151,27 @@ theorem secondCandidateCore_normalSubgroupOrderSum :
     _ = Nat.card SecondCandidateCore + 1445808 := by
           rw [hsumOption, hsumHval]
     _ = 3806985 := by
+          have hV : Nat.card SecondCandidateV = 87451 := by
+            rw [Nat.card_congr
+              (Multiplicative.toAdd : SecondCandidateV ≃ ZMod 87451)]
+            rw [Nat.card_eq_fintype_card]
+            simp
+          have hK : Nat.card SecondCandidateK = 27 := by
+            rw [Nat.card_congr
+              (Multiplicative.toAdd : SecondCandidateK ≃ ZMod 27)]
+            rw [Nat.card_eq_fintype_card]
+            simp
           have hcard : Nat.card SecondCandidateCore = 2361177 := by
-            rw [Nat.card_eq_fintype_card, secondCandidateCore_card]
+            calc
+              Nat.card SecondCandidateCore =
+                  Nat.card (SecondCandidateV × SecondCandidateK) :=
+                Nat.card_congr
+                  (SemidirectProduct.equivProd :
+                    SecondCandidateCore ≃ SecondCandidateV × SecondCandidateK)
+              _ = Nat.card SecondCandidateV * Nat.card SecondCandidateK :=
+                Nat.card_prod
+              _ = 2361177 := by rw [hV, hK]; norm_num
           rw [hcard]
-          norm_num
 
 theorem secondCandidateCore_normalSubgroupOrderSum_value :
     normalSubgroupOrderSum SecondCandidateCore = 3806985 :=
