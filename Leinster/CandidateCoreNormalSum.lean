@@ -136,7 +136,7 @@ theorem candidateCore_normalSubgroupOrderSum :
     have hsome (K : Subgroup CandidateH) :
         Nat.card (e.symm (some K)).1 = Nat.card K := by
       change Nat.card (candidateHSubgroupMap K) = Nat.card K
-      exact candidateHSubgroupMap_card K
+      simpa [Nat.card_eq_fintype_card] using candidateHSubgroupMap_card K
     rw [hnone]
     simp_rw [hsome]
   have hsumHval :
