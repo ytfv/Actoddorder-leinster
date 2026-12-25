@@ -3,6 +3,11 @@ using namespace std;
 using u64 = uint64_t;
 using u128 = __uint128_t;
 
+static u128 gcd128(u128 a, u128 b) {
+  while (b != 0) { u128 r = a % b; a = b; b = r; }
+  return a;
+}
+
 int main() {
   constexpr int M = 100'000'000, N = 100'000'000, T = 15;
   vector<uint32_t> spf(M + 1);
@@ -39,10 +44,13 @@ int main() {
     for (int t = 1; t <= T; ++t, q *= 3) {
       u128 aa = (u128)4 * m * q;
       u128 bb = (u128)2 * m * q + sigma_m * (q - 1);
-      if (bb > N) continue;
-      u64 a = (u64)aa, b = (u64)bb;
-      u64 g = gcd(a, b);
-      a /= g; b /= g;
+      // Reduce before testing the bound: bb may exceed N while bb/gcd(aa,bb) does not.
+      if (bb > aa * (u128)N) continue;
+      u128 g = gcd128(aa, bb);
+      u128 ar = aa / g, br = bb / g;
+      if (br > N || ar > numeric_limits<u64>::max()) continue;
+      u64 a = (u64)ar, b = (u64)br;
+      if (b % 2 == 0 || b % 3 == 0 || a <= b) continue;
       ++active;
       // gcd(a,b)=1 and b*sigma(n)=a*n imply b | n.
       for (u64 n = b; n <= N; n += b) {
