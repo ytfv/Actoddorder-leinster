@@ -59,7 +59,7 @@ theorem known_match : coreMatches 1729 3 833 := by
       · exact (hprime.ne_one h1).elim
       · rw [h7]
         norm_num
-    · rcases hp.dvd_mul.mp h1319 with h13 | h19
+    · rcases hprime.dvd_mul.mp h1319 with h13 | h19
       · rcases (Nat.dvd_prime (by norm_num : Nat.Prime 13)).1 h13 with h1 | h13
         · exact (hprime.ne_one h1).elim
         · rw [h13]
