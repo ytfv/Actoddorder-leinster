@@ -169,8 +169,8 @@ theorem secondCandidateCore_normalSubgroupOrderSum :
                   (SemidirectProduct.equivProd :
                     SecondCandidateCore ≃ SecondCandidateV × SecondCandidateK)
               _ = Nat.card SecondCandidateV * Nat.card SecondCandidateK :=
-                Nat.card_prod
-              _ = 2361177 := by rw [hV, hK]; norm_num
+                Nat.card_prod SecondCandidateV SecondCandidateK
+              _ = 2361177 := by rw [hV, hK]
           rw [hcard]
 
 theorem secondCandidateCore_normalSubgroupOrderSum_value :
