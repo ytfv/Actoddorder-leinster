@@ -65,11 +65,11 @@ theorem normalSubgroupOrderSum_eq_sum_all_subgroups_of_cyclic
     exact CommGroup.normalizer_eq_top (H : Set G)
   letI : Fintype {H : Subgroup G // H.Normal} := Fintype.ofFinite _
   letI : Fintype (Subgroup G) := Fintype.ofFinite _
-  let e : {H : Subgroup G // H.Normal} ≃ Subgroup G where
-    toFun H := H.1
-    invFun H := ⟨H, hnormal H⟩
-    left_inv H := by cases H; rfl
-    right_inv H := rfl
+  let e : {H : Subgroup G // H.Normal} ≃ Subgroup G :=
+    { toFun := fun H => H.1
+      invFun := fun H => ⟨H, hnormal H⟩
+      left_inv := by intro H; cases H; rfl
+      right_inv := by intro H; rfl }
   calc
     normalSubgroupOrderSum G =
         ∑ H : {H : Subgroup G // H.Normal}, Nat.card H.1 := rfl
@@ -111,8 +111,11 @@ theorem candidateH_normalSubgroupOrderSum :
     normalSubgroupOrderSum CandidateH = 29120 := by
   letI : Fintype CandidateCore := Fintype.ofFinite _
   letI : Fintype CandidateH :=
-    Fintype.ofEquiv (CandidateV × CandidateL) candidateHEquivProd.toEquiv
+    Fintype.ofFinite _
+  letI : IsCyclic CandidateH := candidateH_isCyclic
   rw [normalSubgroupOrderSum_cyclic, candidateH_card]
   norm_num [Nat.divisors]
+
+end
 
 end Leinster
