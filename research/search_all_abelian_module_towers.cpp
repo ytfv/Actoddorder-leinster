@@ -23,7 +23,7 @@ static u128 gaussian(u64 q, int n, int k) {
   return previous[k];
 }
 
-/-- Birkhoff's subgroup-count formula, summed with subgroup orders. -/
+// Birkhoff's subgroup-count formula, summed with subgroup orders.
 static u128 subgroup_sum_type(u64 p, const vector<int>& lambda) {
   vector<int> conjugate;
   for (int j = 1; j <= lambda[0]; ++j) {
