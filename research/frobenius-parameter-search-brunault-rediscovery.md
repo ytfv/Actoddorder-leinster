@@ -88,6 +88,27 @@ The first integral candidate is invalid because (u=25) shares the prime
 (r=5). The only valid hit is Brunault's known example. No integral (r)
 larger than 64 bits occurred in the search box.
 
+## Additional exponent-one parameter boxes
+
+The parameterized search accepts `K P0MAX ELLMAX` as command-line
+arguments. Further exact runs, each again recovering no valid hit beyond
+Brunault's example, were:
+
+| (k\le K) | (p_0\le P0MAX) | (\ell\le ELLMAX) | parameter pairs | pair checks | integral candidates | valid hits |
+|---:|---:|---:|---:|---:|---:|---:|
+| (10^6) | (10^4) | 101 | 1,942 | 804,411,588 | 2 | 1 |
+| (10^5) | (5\cdot10^4) | 101 | 8,075 | 334,397,212 | 3 | 1 |
+| (10^5) | (10^5) | 101 | 15,136 | 626,972,108 | 3 | 1 |
+| (10^4) | (10^6) | 1,000 | 154,605 | 665,921,868 | 3 | 1 |
+| (10^3) | (10^7) | 1,000 | 1,309,104 | 563,864,276 | 2 | 0 |
+
+In the first four boxes the only valid hit remains Brunault's example. The
+additional integral candidates are the same coprimality failures
+((\ell,p_0,r,u)=(3,31,5,25)) and
+((3,19531,5,15625)): in each, (r\mid u), so the assumed coprime
+product formula does not apply. In the last box only these two invalid
+integral candidates remain.
+
 ## Higher odd exponents
 
 For an odd cyclic correction (n), the target ratio has 2-adic valuation
@@ -110,9 +131,16 @@ p_0=\frac{\sigma(n)}{2\ell n-(\ell+1)\sigma(n)}
 and checks integrality, primality, (p_0\equiv1\pmod\ell), and the
 coprimality conditions.
 
-Exact output:
+Exact output at the default bounds:
+
 \`\`\`text
-ell_primes=25 p0_max=2000 correction_n_max=100000000000000 odd_exponents_e_ge_5_e1mod4 tested_r_e_k=382094 parameter_checks=8771126 hits=0
+ell_max=101 p0_max=2000 correction_n_max=100000000000000 tested_r_e_k=382094 parameter_checks=8771126 hits=0
+\`\`\`
+
+The same program was also run with (p_0\le10^7) and (\ell\le1000):
+
+\`\`\`text
+ell_max=1000 p0_max=10000000 correction_n_max=100000000000000 tested_r_e_k=382094 parameter_checks=62881172 hits=0
 \`\`\`
 
 Together, the exponent-one and higher-exponent searches cover every odd
