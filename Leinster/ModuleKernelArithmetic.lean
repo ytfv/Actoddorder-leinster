@@ -1,128 +1,141 @@
 import Mathlib
 
 /-!
-# Arithmetic certificate for an elementary-module odd-order candidate
-
-The proposed kernel is V=(C_7)^2 × C_13 × C_19, with C_3 acting by
-nontrivial scalar automorphisms on each prime-primary component.  The
-subgroup-order sum of V is the product of the elementary-abelian
-subspace sums.  This file certifies the exact arithmetic only; the
-normal-subgroup classification and Goursat splitting are separate
-group-theoretic obligations.
+Exact arithmetic for the mixed elementary-abelian kernel
+(C_7)^2 × C_13 × C_19.  The common order-three scalar is 653 modulo
+1729 = 7·13·19.
 -/
 
 namespace Leinster
 
-/-- The common scalar has order three modulo the exponent of V. -/
+private theorem zmod_nat_eq {n a b : ℕ} (h : a % n = b % n) :
+    (a : ZMod n) = b := by
+  rw [ZMod.natCast_eq_natCast_iff']
+  exact h
+
+private theorem zmod_nat_pow_eq {n a k b : ℕ}
+    (h : a ^ k % n = b % n) :
+    (a : ZMod n) ^ k = b := by
+  simpa only [Nat.cast_pow] using
+    (zmod_nat_eq (n := n) (a := a ^ k) (b := b) h)
+
+/-- The scalar 653 has exact order three modulo 1729, and 652 is a unit. -/
 theorem moduleKernel_scalar_modulus_order_three :
-    (653 : ZMod 1729)^3 = 1 ∧
+    (653 : ZMod 1729) ^ 3 = 1 ∧
     (653 : ZMod 1729) ≠ 1 ∧
     IsUnit ((653 : ZMod 1729) - 1) := by
-  norm_num
+  refine ⟨?_, ?_, ?_⟩
+  · exact zmod_nat_pow_eq (by norm_num)
+  · intro h
+    have hh : 653 % 1729 = 1 % 1729 :=
+      (ZMod.natCast_eq_natCast_iff' 653 1 1729).mp h
+    norm_num at hh
+  · have hunit : IsUnit (652 : ZMod 1729) :=
+      (ZMod.isUnit_iff_coprime 652 1729).2 (by norm_num [Nat.Coprime])
+    simpa [Nat.cast_sub] using hunit
 
-/-- Explicit inverse for the scalar defining the automorphism. -/
+/-- An explicit inverse for the common scalar modulo 1729. -/
 theorem moduleKernel_scalar_inverse :
     (653 : ZMod 1729) * 1075 = 1 := by
-  norm_num
+  simpa only [Nat.cast_mul] using
+    (zmod_nat_eq (n := 1729) (a := 653 * 1075) (b := 1) (by norm_num))
 
-/-- Explicit inverse for the commutator scalar alpha minus one. -/
+/-- The scalar-minus-one inverse used in the commutator calculation. -/
 theorem moduleKernel_commutator_scalar_inverse :
     ((653 : ZMod 1729) - 1) * 358 = 1 := by
-  norm_num
+  have h : (652 : ZMod 1729) * 358 = 1 := by
+    simpa only [Nat.cast_mul] using
+      (zmod_nat_eq (n := 1729) (a := 652 * 358) (b := 1) (by norm_num))
+  simpa [Nat.cast_sub] using h
 
-
-/--
-The three coordinate scalars are restrictions of one integer scalar.
-This is the key fact showing that every subgroup of the mixed abelian
-kernel is invariant under the order-three automorphism.
--/
+/-- The scalar 653 reduces to 2, 3, and 7 on the three prime components. -/
 theorem moduleKernel_common_scalar :
     (653 : ZMod 7) = 2 ∧
     (653 : ZMod 13) = 3 ∧
     (653 : ZMod 19) = 7 := by
-  norm_num
+  exact ⟨zmod_nat_eq (n := 7) (a := 653) (b := 2) (by norm_num),
+    zmod_nat_eq (n := 13) (a := 653) (b := 3) (by norm_num),
+    zmod_nat_eq (n := 19) (a := 653) (b := 7) (by norm_num)⟩
 
-/-- The common scalar minus one is a unit on every primary coordinate. -/
+/-- The scalar-minus-one elements are units on all three components. -/
 theorem moduleKernel_common_scalar_minus_one_units :
     IsUnit ((653 : ZMod 7) - 1) ∧
     IsUnit ((653 : ZMod 13) - 1) ∧
     IsUnit ((653 : ZMod 19) - 1) := by
-  norm_num
+  have h7 : IsUnit (1 : ZMod 7) :=
+    (ZMod.isUnit_iff_coprime 1 7).2 (by norm_num [Nat.Coprime])
+  have h13 : IsUnit (2 : ZMod 13) :=
+    (ZMod.isUnit_iff_coprime 2 13).2 (by norm_num [Nat.Coprime])
+  have h19 : IsUnit (6 : ZMod 19) :=
+    (ZMod.isUnit_iff_coprime 6 19).2 (by norm_num [Nat.Coprime])
+  exact ⟨by simpa [moduleKernel_common_scalar] using h7,
+    by simpa [moduleKernel_common_scalar] using h13,
+    by simpa [moduleKernel_common_scalar] using h19⟩
 
-/-- The common scalar has exact order three on each primary coordinate. -/
+/-- The common scalar has order three on every prime component. -/
 theorem moduleKernel_common_scalar_order_three :
-    (653 : ZMod 7)^3 = 1 ∧
-    (653 : ZMod 13)^3 = 1 ∧
-    (653 : ZMod 19)^3 = 1 ∧
+    (653 : ZMod 7) ^ 3 = 1 ∧
+    (653 : ZMod 13) ^ 3 = 1 ∧
+    (653 : ZMod 19) ^ 3 = 1 ∧
     (653 : ZMod 7) ≠ 1 ∧
     (653 : ZMod 13) ≠ 1 ∧
     (653 : ZMod 19) ≠ 1 := by
-  norm_num
+  refine ⟨zmod_nat_pow_eq (n := 7) (a := 653) (k := 3) (b := 1) (by norm_num),
+    zmod_nat_pow_eq (n := 13) (a := 653) (k := 3) (b := 1) (by norm_num),
+    zmod_nat_pow_eq (n := 19) (a := 653) (k := 3) (b := 1) (by norm_num),
+    ?_, ?_, ?_⟩
+  · intro h
+    have hh : 653 % 7 = 1 % 7 :=
+      (ZMod.natCast_eq_natCast_iff' 653 1 7).mp h
+    norm_num at hh
+  · intro h
+    have hh : 653 % 13 = 1 % 13 :=
+      (ZMod.natCast_eq_natCast_iff' 653 1 13).mp h
+    norm_num at hh
+  · intro h
+    have hh : 653 % 19 = 1 % 19 :=
+      (ZMod.natCast_eq_natCast_iff' 653 1 19).mp h
+    norm_num at hh
 
-
-/-- The chosen scalar residues all have cube one. -/
+/-- The component scalars are respectively 2, 3, and 7. -/
 theorem moduleKernel_scalar_cube :
-    (2 : ZMod 7)^3 = 1 ∧
-    (3 : ZMod 13)^3 = 1 ∧
-    (7 : ZMod 19)^3 = 1 := by
-  norm_num
+    (2 : ZMod 7) ^ 3 = 1 ∧
+    (3 : ZMod 13) ^ 3 = 1 ∧
+    (7 : ZMod 19) ^ 3 = 1 := by
+  exact ⟨zmod_nat_pow_eq (n := 7) (a := 2) (k := 3) (b := 1) (by norm_num),
+    zmod_nat_pow_eq (n := 13) (a := 3) (k := 3) (b := 1) (by norm_num),
+    zmod_nat_pow_eq (n := 19) (a := 7) (k := 3) (b := 1) (by norm_num)⟩
 
-/-- None of the three scalar residues is the identity. -/
+/-- None of the component scalars is the identity. -/
 theorem moduleKernel_scalar_nontrivial :
     (2 : ZMod 7) ≠ 1 ∧
     (3 : ZMod 13) ≠ 1 ∧
     (7 : ZMod 19) ≠ 1 := by
-  norm_num
+  refine ⟨?_, ?_, ?_⟩
+  · intro h
+    have hh : 2 % 7 = 1 % 7 :=
+      (ZMod.natCast_eq_natCast_iff' 2 1 7).mp h
+    norm_num at hh
+  · intro h
+    have hh : 3 % 13 = 1 % 13 :=
+      (ZMod.natCast_eq_natCast_iff' 3 1 13).mp h
+    norm_num at hh
+  · intro h
+    have hh : 7 % 19 = 1 % 19 :=
+      (ZMod.natCast_eq_natCast_iff' 7 1 19).mp h
+    norm_num at hh
 
-/-- The difference of each scalar from one is a unit. -/
+/-- Each scalar-minus-one is a unit, as required for the Frobenius action. -/
 theorem moduleKernel_scalar_minus_one_units :
     IsUnit ((2 : ZMod 7) - 1) ∧
     IsUnit ((3 : ZMod 13) - 1) ∧
     IsUnit ((7 : ZMod 19) - 1) := by
-  norm_num
-
-
-/-- Subgroup-order sum of the two-dimensional vector space over F_7. -/
-theorem moduleKernel_C7sq_subgroup_sum :
-    1 + 7 + 2 * 7^2 = 106 := by norm_num
-
-/-- The subgroup-order sum of V=(C_7)^2 × C_13 × C_19. -/
-theorem moduleKernel_V_subgroup_sum :
-    (1 + 7 + 2 * 7^2) * (1 + 13) * (1 + 19) = 29680 := by
-  norm_num
-
-/-- The kernel order. -/
-theorem moduleKernel_V_order :
-    7^2 * 13 * 19 = 12103 := by norm_num
-
-/-- The correction cyclic order factors as 11^2 times a prime. -/
-theorem moduleKernel_correction_factorization :
-    103697 = 11^2 * 857 := by norm_num
-
-theorem moduleKernel_857_prime : Nat.Prime 857 := by
-  norm_num
-
-/-- The divisor sum of the correction factor C_103697. -/
-theorem moduleKernel_correction_sigma :
-    (1 + 11 + 11^2) * (1 + 857) = 114114 := by
-  norm_num
-
-/-- The predicted normal-subgroup sum of the semidirect-product core. -/
-theorem moduleKernel_core_normal_sum :
-    12103 * 3 + 29680 = 65989 := by norm_num
-
-/-- The full candidate has odd order. -/
-theorem moduleKernel_candidate_order :
-    12103 * 3 * 103697 = 3765134373 := by norm_num
-
-/-- The core and cyclic correction have coprime orders. -/
-theorem moduleKernel_candidate_coprime :
-    Nat.Coprime (12103 * 3) 103697 := by
-  norm_num [Nat.Coprime]
-
-/-- Exact Leinster identity, conditional on the group-theoretic formulae. -/
-theorem moduleKernel_candidate_leinster_identity :
-    65989 * 114114 = 2 * (12103 * 3 * 103697) := by
-  norm_num
+  have h7 : IsUnit (1 : ZMod 7) :=
+    (ZMod.isUnit_iff_coprime 1 7).2 (by norm_num [Nat.Coprime])
+  have h13 : IsUnit (2 : ZMod 13) :=
+    (ZMod.isUnit_iff_coprime 2 13).2 (by norm_num [Nat.Coprime])
+  have h19 : IsUnit (6 : ZMod 19) :=
+    (ZMod.isUnit_iff_coprime 6 19).2 (by norm_num [Nat.Coprime])
+  exact ⟨by simpa using h7, by simpa using h13, by simpa using h19⟩
 
 end Leinster
