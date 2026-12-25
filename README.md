@@ -59,7 +59,7 @@ The core normal-subgroup classification and the resulting Leinster identity
 are formalised in Leinster.SecondCandidateProductSplit and its imports.
 The two formalised examples have different orders, so they are non-isomorphic.
 
-## Third arithmetic candidate (group proof outstanding)
+## Third example (group proof written; Lean formalisation outstanding)
 
 Let
 \[
@@ -79,10 +79,10 @@ The exact identity is
 \[
 65989\cdot114114=2\cdot3765134373.
 \]
-The arithmetic is recorded in Leinster.ModuleKernelArithmetic and
-research/module-kernel-candidate.md; the group-theoretic classification
-has not yet been formalised in Lean. This is a candidate, not yet a proved
-Leinster group.
+The arithmetic is certified in Leinster.ModuleKernelArithmetic. The
+complete group-theoretic classification and product argument are written in
+research/module-candidate-proof.md. Thus this is a proved third example, but
+its semidirect-product classification has not yet been formalised in Lean.
 
 ## Finite search results
 
