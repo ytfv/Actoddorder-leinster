@@ -76,12 +76,10 @@ theorem cornerTriangleAB (T : TriangleMetric) :
     nlinarith [mul_pos T.hc (sub_pos.mpr T.hab)]
   constructor
   · unfold spokeA spokeB
-    rw [← add_div]
-    rw [div_lt_div_iff₀ hp hp]
+    field_simp [ne_of_gt hp]
     nlinarith [mul_pos T.hb (sub_pos.mpr T.hca)]
   · unfold spokeA spokeB
-    rw [← add_div]
-    rw [div_lt_div_iff₀ hp hp]
+    field_simp [ne_of_gt hp]
     nlinarith [mul_pos T.ha (sub_pos.mpr T.hbc)]
 
 /-- The other two corner triangles follow by cyclic relabelling. -/
