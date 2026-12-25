@@ -332,3 +332,44 @@ factors and a cyclic correction coprime to both. It does not cover
 non-scalar actions, nonabelian kernels, shared-support products, or
 three or more nonabelian factors. It is a bounded negative result for this
 construction family, not a universal lower bound and not an infinitude proof.
+
+
+## Family VI: two arbitrary abelian-module cores with distinct action primes
+
+The disjoint-support restriction in Family V can be removed when the two
+cores have **different action primes**. Let
+\[
+H_i=V_i\rtimes C_{p_i^{t_i}},\qquad p_1\ne p_2,
+\]
+with the same scalar fixed-point-free hypotheses on each abelian kernel.
+For every normal quotient H_i/N_i, its center is a p_i-group. A Goursat
+common quotient between H_1 and H_2 is therefore both a p_1-group and a
+p_2-group, hence trivial. The same argument shows that a cyclic correction
+C_n splits from both cores whenever p_1 and p_2 do not divide n. No
+coprimality is required between the kernel orders |V_1|, |V_2|, or between
+n and those kernel orders. Thus this search includes overlapping kernel
+prime supports and corrections sharing kernel primes.
+
+The exact target remains
+\[
+\frac{\sigma(n)}n=
+\frac{2|H_1||H_2|}{D(H_1)D(H_2)},
+\]
+but now only the distinct-action-prime condition and
+gcd(n,p_1p_2)=1 are imposed.
+
+The reproducible program is
+**research/search_two_abelian_scalar_cores_distinct_actions.cpp**. It
+generates the same 479,193 eligible abelian-kernel configurations and
+686,759 core records as Family V, then checks all pairs with distinct
+action primes and all admissible cyclic corrections. It checked:
+- pairs with distinct action primes and product order within the bound:
+  471,585;
+- exact correction multiples tested: 65;
+- exact hits: **zero**.
+
+This strictly broadens Family V: it allows the two kernels to share any
+prime factors, and allows the correction to share kernel primes as well.
+It still excludes pairs with the same action prime, non-scalar actions,
+nonabelian kernels, and products with three or more nonabelian factors.
+It is a bounded result, not a universal lower bound or an infinitude proof.
