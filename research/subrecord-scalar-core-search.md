@@ -405,3 +405,47 @@ to total order at most 38,886,939. It found:
 This is a denominator obstruction within the stated finite search, not a
 universal lower bound. The search excludes equal action primes, non-scalar
 actions, nonabelian kernels, and four-or-more nonabelian factors.
+
+
+## Family VII: three coprime prime-kernel Frobenius cores
+
+I also checked products of three cores
+\[
+H_i=C_{q_i}\rtimes C_{p_i^{t_i}},
+\]
+where each \(p_i,q_i\) is an odd prime, \(p_i\mid q_i-1\), and the
+action has exact image order \(p_i\). The three supports
+\(\{p_i,q_i\}\) are required to be pairwise disjoint, and the final
+cyclic correction must be coprime to all six support primes. For one core,
+\[
+|H_i|=p_i^{t_i}q_i,\qquad
+D(H_i)=(q_i+1)\frac{p_i^{t_i}-1}{p_i-1}+p_i^{t_i}q_i.
+\]
+Disjoint supports make all three direct-product normal-subgroup sums
+multiplicative. The required correction is therefore
+\[
+\frac{\sigma(n)}n=
+\frac{2|H_1||H_2||H_3|}{D(H_1)D(H_2)D(H_3)}.
+\]
+
+Every core has order at least 21, so each individual core in a triple
+has order at most \(N_0/21^2=88,179\), and the correction satisfies
+\(n\le N_0/21^3=4,199\). The exact program
+**research/search_three_cyclic_cores.cpp** enumerates all such cores,
+retaining the necessary condition \(D(H_i)<2|H_i|\), and then every
+triple with pairwise disjoint supports and product order at most \(N_0\).
+It found:
+- eligible individual cores: 3,899;
+- disjoint-support pairs within the pair bound: 12,643;
+- admissible triples within the total-order bound: 3,454;
+- triples whose reduced correction denominator exceeds the maximum
+  possible correction order: **3,454**;
+- correction multiples tested: 0;
+- exact hits: **zero**.
+
+Thus every triple in this bounded family is excluded immediately by the
+reduced-denominator divisibility condition: if the reduced target is \(a/b\),
+then \(b\mid n\), but \(b>N_0/(|H_1||H_2||H_3|)\). This extends the
+prime-kernel search from two nonabelian factors to three. It still does not
+cover arbitrary abelian kernels, shared-support triples, non-scalar actions,
+or four or more nonabelian factors, and it is not a universal lower bound.
