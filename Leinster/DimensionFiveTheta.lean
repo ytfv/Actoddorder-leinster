@@ -25,13 +25,8 @@ def thetaPhiFive (s : ℤ) : ℤ :=
 theorem thetaPhiFive_gt_sixth (s : ℤ) (hs : 2 ≤ s) :
     s^6 < thetaPhiFive s := by
   unfold thetaPhiFive
-  have hs0 : 0 ≤ s := by omega
-  have hs1 : 1 ≤ s := by omega
-  have hpow : s^6 < s^9 := by
-    have hcube : 1 < s^3 := by nlinarith
-    nlinarith
-  nlinarith [sq_nonneg s, sq_nonneg (s^2), sq_nonneg (s^3),
-    sq_nonneg (s^4), sq_nonneg (s^5), sq_nonneg (s^6)]
+  have hspos : 0 < s := by omega
+  positivity
 
 /--
 No dimension-five first block can satisfy the two-block theta equation
@@ -50,9 +45,9 @@ theorem twoBlock_dimensionFive_no_solution
   have hq5 : 0 < q^5 := by positivity
   have hr5 : 0 < r^5 := by positivity
   have hfactor0 : 0 < p*r^5 := by positivity
-  have hfactor1 : 0 < thetaPhiFive r + p*r^5 := by
-    have : 0 < thetaPhiFive r := by linarith
-    linarith
+  have hr6pos : 0 < r^6 := by positivity
+  have hrPhiPos : 0 < thetaPhiFive r := lt_trans hr6pos hrPhi
+  have hfactor1 : 0 < thetaPhiFive r + p*r^5 := by positivity
   have hlarge1 :
       q^6 * (p*r^5) < thetaPhiFive q * (p*r^5) := by
     exact mul_lt_mul_of_pos_right hqPhi hfactor0
@@ -61,7 +56,7 @@ theorem twoBlock_dimensionFive_no_solution
         thetaPhiFive q * (thetaPhiFive r + p*r^5) := by
     exact mul_lt_mul_of_pos_left
       (by linarith : p*r^5 < thetaPhiFive r + p*r^5)
-      (by linarith : 0 < thetaPhiFive q)
+      (lt_trans (by positivity : 0 < q^6) hqPhi)
   have hlarge : p^2*q^5*r^5 <
       thetaPhiFive q * (thetaPhiFive r + p*r^5) := by
     have hbase : p^2*q^5*r^5 < q^6*(p*r^5) := by
