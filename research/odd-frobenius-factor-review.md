@@ -161,6 +161,22 @@ This is only a surviving necessary-condition test, not an exact solution.
 
 No claim of an odd-order infinitude proof is made.
 
+## Extended square scan for the same test
+
+A second independent scan enumerates every \\(u=k^2\\le10^{14}\\) with
+\\(\\gcd(u,21)=1\\), without first filtering r to primes. For r≠29, the
+exact rearrangement is
+\\[
+r=\\frac{29\\sigma(u)}{42u-29\\sigma(u)}.
+\\]
+The program `research/search_frobenius_square_correction.cpp` found no
+integral r at all among 5,714,286 eligible k values. The exceptional r=29
+equation \\(5\\sigma(u)=7u\\) had no solution among 5,517,242 eligible k
+values with \\(29\\nmid u\\). This extends the square-correction screen to
+\\(u\\le10^{14}\\), but remains a bounded result for the single
+\\((\\ell,p_0)=(3,7)\\), \\(B=C_r\\) test family.
+
+
 
 ## Exact finite search for the cyclic-prime test
 
