@@ -16,7 +16,7 @@ the integer being tested. -/
 theorem denominator_dvd_of_exact_abundancy
     {a b n s : ℕ} (hab : Nat.Coprime a b)
     (heq : b * s = a * n) : b ∣ n := by
-  have hdiv : b ∣ a * n := ⟨s, heq⟩
+  have hdiv : b ∣ a * n := ⟨s, heq.symm⟩
   apply hab.symm.dvd_of_dvd_mul_right
   simpa [Nat.mul_comm] using hdiv
 
