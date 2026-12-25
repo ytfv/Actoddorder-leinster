@@ -13,6 +13,35 @@ group-theoretic obligations.
 
 namespace Leinster
 
+/--
+The three coordinate scalars are restrictions of one integer scalar.
+This is the key fact showing that every subgroup of the mixed abelian
+kernel is invariant under the order-three automorphism.
+-/
+theorem moduleKernel_common_scalar :
+    (653 : ZMod 7) = 2 ∧
+    (653 : ZMod 13) = 3 ∧
+    (653 : ZMod 19) = 7 := by
+  norm_num
+
+/-- The common scalar minus one is a unit on every primary coordinate. -/
+theorem moduleKernel_common_scalar_minus_one_units :
+    IsUnit ((653 : ZMod 7) - 1) ∧
+    IsUnit ((653 : ZMod 13) - 1) ∧
+    IsUnit ((653 : ZMod 19) - 1) := by
+  norm_num
+
+/-- The common scalar has exact order three on each primary coordinate. -/
+theorem moduleKernel_common_scalar_order_three :
+    (653 : ZMod 7)^3 = 1 ∧
+    (653 : ZMod 13)^3 = 1 ∧
+    (653 : ZMod 19)^3 = 1 ∧
+    (653 : ZMod 7) ≠ 1 ∧
+    (653 : ZMod 13) ≠ 1 ∧
+    (653 : ZMod 19) ≠ 1 := by
+  norm_num
+
+
 /-- The chosen scalar residues all have cube one. -/
 theorem moduleKernel_scalar_cube :
     (2 : ZMod 7)^3 = 1 ∧
