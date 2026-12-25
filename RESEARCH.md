@@ -277,3 +277,13 @@ irreducible order-three action on P/Z(P) and the fixed center, the
 invariant normal-subgroup sum is 1+p+p^3. The corresponding search
 p≤10,000, t≤15, and n≤20,000,000 also found no solutions. These are
 bounded negative results, not exclusions of general nonabelian kernels.
+
+
+The scalar-core sub-record search has now been widened to **all finite
+abelian kernels** with scalar fixed-point-free action of any odd prime order,
+not just cyclic or rank-two kernels. The exact run considered 1,335,427
+eligible (action-prime, kernel-order) pairs and 1,377,424 abelian-kernel
+configurations, finding only the existing order-38,886,939 example below
+the inclusive bound. Reproducible program:
+research/search_all_abelian_scalar_modules.cpp. Full scope and limitations
+are in research/subrecord-scalar-core-search.md.
