@@ -17,24 +17,34 @@ theorem correction_factorisation : 69725 = 5^2 * 2789 := by norm_num
 
 theorem kernel_sigma :
     (Nat.divisors 87451).sum id = 111216 := by
-  norm_num [Nat.divisors]
+  have hdiv : Nat.divisors 87451 =
+      ({1, 7, 13, 31, 91, 217, 403, 961, 2821, 6727, 12493, 87451} : Finset ℕ) := by
+    decide
+  rw [hdiv]
+  norm_num
 
 theorem correction_sigma :
     (Nat.divisors 69725).sum id = 86490 := by
-  norm_num [Nat.divisors]
+  have hdiv : Nat.divisors 69725 =
+      ({1, 5, 25, 2789, 13945, 69725} : Finset ℕ) := by
+    decide
+  rw [hdiv]
+  norm_num
 
 theorem central_kernel_sigma :
     (Nat.divisors 9).sum id = 13 := by
-  norm_num [Nat.divisors]
+  have hdiv : Nat.divisors 9 = ({1, 3, 9} : Finset ℕ) := by decide
+  rw [hdiv]
+  norm_num
 
 /-- The proposed scalar is a nontrivial cube root of unity modulo 87451. -/
 theorem scalar_cube :
     (69631 : ZMod 87451)^3 = 1 := by
-  norm_num
+  decide
 
 theorem scalar_ne_one :
     (69631 : ZMod 87451) ≠ 1 := by
-  norm_num
+  decide
 
 theorem scalar_minus_one_coprime :
     Nat.Coprime 69630 87451 := by
