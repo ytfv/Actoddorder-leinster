@@ -8,6 +8,8 @@ set_option maxHeartbeats 2000000
 
 namespace Leinster
 
+noncomputable section
+
 /-- The subgroup of the core induced by a subgroup of CandidateH. -/
 noncomputable def candidateHSubgroupMap (K : Subgroup CandidateH) : Subgroup CandidateCore :=
   K.map CandidateH.subtype
@@ -109,6 +111,8 @@ noncomputable def candidateCoreNormalSubgroupEquiv :
 theorem candidateCore_normalSubgroupOrderSum :
     normalSubgroupOrderSum CandidateCore = 75803 := by
   classical
+  letI : Fintype CandidateCore := Fintype.ofFinite _
+  letI : Fintype CandidateH := Fintype.ofFinite _
   letI : Fintype (Subgroup CandidateH) := SetLike.instFintype
   haveI : IsCyclic CandidateH := candidateH_isCyclic
   let e : NormalSubgroups CandidateCore ≃ Option (Subgroup CandidateH) :=
@@ -118,11 +122,18 @@ theorem candidateCore_normalSubgroupOrderSum :
         Nat.card CandidateCore +
           ∑ K : Subgroup CandidateH, Nat.card K := by
     rw [Fintype.sum_option (M := ℕ)]
-    simp only [e, candidateCoreNormalSubgroupEquiv, Subgroup.card_top]
+    have hnone : Nat.card (e.symm none).1 = Nat.card CandidateCore := by
+      change Nat.card (⊤ : Subgroup CandidateCore) = Nat.card CandidateCore
+      simp
+    have hsome (K : Subgroup CandidateH) :
+        Nat.card (e.symm (some K)).1 = Nat.card K := by
+      change Nat.card (candidateHSubgroupMap K) = Nat.card K
+      exact candidateHSubgroupMap_card K
+    rw [hnone]
     congr 1
     apply Finset.sum_congr rfl
     intro K hK
-    exact candidateHSubgroupMap_card K
+    exact hsome K
   have hsumH :
       (∑ K : Subgroup CandidateH, Nat.card K) =
         normalSubgroupOrderSum CandidateH :=
@@ -147,5 +158,7 @@ theorem candidateCore_normalSubgroupOrderSum :
 theorem candidateCore_normalSubgroupOrderSum_value :
     normalSubgroupOrderSum CandidateCore = 75803 :=
   candidateCore_normalSubgroupOrderSum
+
+end
 
 end Leinster
