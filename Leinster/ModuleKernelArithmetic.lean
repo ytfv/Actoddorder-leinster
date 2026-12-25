@@ -13,6 +13,28 @@ group-theoretic obligations.
 
 namespace Leinster
 
+/-- The chosen scalar residues all have cube one. -/
+theorem moduleKernel_scalar_cube :
+    (2 : ZMod 7)^3 = 1 ∧
+    (3 : ZMod 13)^3 = 1 ∧
+    (7 : ZMod 19)^3 = 1 := by
+  norm_num
+
+/-- None of the three scalar residues is the identity. -/
+theorem moduleKernel_scalar_nontrivial :
+    (2 : ZMod 7) ≠ 1 ∧
+    (3 : ZMod 13) ≠ 1 ∧
+    (7 : ZMod 19) ≠ 1 := by
+  norm_num
+
+/-- The difference of each scalar from one is a unit. -/
+theorem moduleKernel_scalar_minus_one_units :
+    IsUnit ((2 : ZMod 7) - 1) ∧
+    IsUnit ((3 : ZMod 13) - 1) ∧
+    IsUnit ((7 : ZMod 19) - 1) := by
+  norm_num
+
+
 /-- Subgroup-order sum of the two-dimensional vector space over F_7. -/
 theorem moduleKernel_C7sq_subgroup_sum :
     1 + 7 + 2 * 7^2 = 106 := by norm_num
