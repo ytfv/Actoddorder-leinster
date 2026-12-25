@@ -189,6 +189,20 @@ n≤100,000,000, and t≤15 found exactly two matches:
 - (|V|,t,n)=(12103,1,103697), the elementary-module candidate above.
 The reproducible C++ search is research/search_module_tower.cpp.
 
+The search was broadened again from elementary-abelian Sylow modules to
+all finite abelian p-group structures in each Sylow component. For every
+m≤100,000,000 whose prime factors are 1 modulo 3, every abelian group
+structure of order m, t≤15, and n≤100,000,000, the exact Birkhoff
+subgroup-count formula plus divisor-sieve search found exactly three
+matches:
+- (m,t,n,D(V))=(1729,3,833,2240);
+- (12103,1,103697,29680);
+- (87451,3,69725,111216).
+Thus this larger abelian-kernel tower search recovers the two old
+cyclic-core hits and the new elementary-module hit, with no fourth
+arithmetic solution in the stated box. The reproducible implementation
+is research/search_all_abelian_module_towers.cpp.
+
 Search scope and caveat: these are exhaustive finite-box arithmetic
 screens, not proofs that no other parameters work and not an infinitude
 proof. They identify promising structural families and exact identities;
