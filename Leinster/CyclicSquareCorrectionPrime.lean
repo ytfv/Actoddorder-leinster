@@ -38,4 +38,30 @@ theorem prime_of_square_index_bound
   have hEq : r = p := Nat.le_antisymm hr_le_p hp_le_r
   simpa [hEq] using hp
 
+
+/-- In a correction group of order r^2*u with the target abundancy,
+a maximal normal subgroup has prime index at least r. -/
+theorem prime_index_ge_square_ratio_parameter
+    {r u p m : ℕ}
+    (hr : 0 < r) (hu : 0 < u)
+    (hp : Nat.Prime p)
+    (hindex : p * m = r ^ 2 * u)
+    (hm : m + 1 ≤ u * (r + 1)) :
+    r ≤ p := by
+  by_contra hnot
+  have hpbound : p ≤ r - 1 := by omega
+  have hmul :
+      p * (m + 1) ≤ (r - 1) * (u * (r + 1)) :=
+    Nat.mul_le_mul hpbound hm
+  have heq : p * (m + 1) = r ^ 2 * u + p := by
+    rw [Nat.mul_add, hindex]
+    simp
+  have hrsub : r - 1 + 1 = r :=
+    Nat.sub_add_cancel (by omega)
+  have hp0 : 0 < p := hp.pos
+  have hstrict :
+      (r - 1) * (u * (r + 1)) < r ^ 2 * u + p := by
+    nlinarith [hrsub, hp0, hu]
+  omega
+
 end Leinster
