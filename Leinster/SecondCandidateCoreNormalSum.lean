@@ -1,57 +1,50 @@
 import Mathlib
-
-set_option maxRecDepth 1000000
-set_option maxHeartbeats 2000000
-import Leinster.SecondSecondCandidateCoreNormalSubgroups
+import Leinster.SecondCandidateCoreNormalSubgroups
 import Leinster.CyclicNormalSum
 import Leinster.NormalSumProduct
+import Leinster.SecondCandidateZMStructure
 
 namespace Leinster
 
+set_option maxRecDepth 1000000
+set_option maxHeartbeats 2000000
+
 /-- The subgroup of the core induced by a subgroup of SecondCandidateH. -/
-noncomputable def secondCandidateHSubgroupMap (K : Subgroup SecondCandidateH) : Subgroup SecondCandidateCore :=
+noncomputable def secondCandidateHSubgroupMap
+    (K : Subgroup SecondCandidateH) : Subgroup SecondCandidateCore :=
   K.map SecondCandidateH.subtype
 
-/-- Every subgroup of SecondCandidateH maps into SecondCandidateH. -/
 theorem secondCandidateHSubgroupMap_le (K : Subgroup SecondCandidateH) :
     secondCandidateHSubgroupMap K ≤ SecondCandidateH := by
   intro x hx
   rcases (Subgroup.mem_map).1 hx with ⟨y, hy, rfl⟩
   exact y.property
 
-/-- SecondCandidateH is a proper subgroup of the core. -/
 theorem secondCandidateH_ne_top : SecondCandidateH ≠ ⊤ := by
   intro h
   have hcard : Nat.card SecondCandidateH = Nat.card SecondCandidateCore := by
     rw [h]
     simp
-  have hH : Nat.card SecondCandidateH = 15561 := secondCandidateH_card
-  have hG : Nat.card SecondCandidateCore = 46683 := by
+  have hH : Nat.card SecondCandidateH = 787059 := secondCandidateH_card
+  have hG : Nat.card SecondCandidateCore = 2361177 := by
     rw [Nat.card_eq_fintype_card, secondCandidateCore_card]
   omega
 
-/-- The image of a subgroup of SecondCandidateH is normal in the core. -/
 theorem secondCandidateHSubgroupMap_normal (K : Subgroup SecondCandidateH) :
     (secondCandidateHSubgroupMap K).Normal := by
   haveI : IsCyclic SecondCandidateH := secondCandidateH_isCyclic
   exact normal_of_le_normal_cyclic SecondCandidateH secondCandidateH_normal
     (secondCandidateHSubgroupMap K) (secondCandidateHSubgroupMap_le K)
 
-/-- The image of a subgroup of SecondCandidateH has the same cardinality. -/
 theorem secondCandidateHSubgroupMap_card (K : Subgroup SecondCandidateH) :
     Nat.card (secondCandidateHSubgroupMap K) = Nat.card K := by
-  classical
-  letI : Fintype SecondCandidateCore := Fintype.ofFinite _
-  letI : Fintype SecondCandidateH := Fintype.ofFinite _
-  letI : Fintype K := Fintype.ofFinite _
-  letI : Fintype (secondCandidateHSubgroupMap K) := Fintype.ofFinite _
   let e : K ≃* secondCandidateHSubgroupMap K :=
     Subgroup.equivMapOfInjective K SecondCandidateH.subtype
       (by intro x y h; exact Subtype.ext h)
-  exact Nat.card_congr e.toEquiv.symm
+  exact (Nat.card_congr e.toEquiv).symm
 
-/-- Normal subgroups of the core are the subgroups of SecondCandidateH, plus the
-whole core. -/
+/-- Normal subgroups of the core are the subgroups of SecondCandidateH, plus
+the whole core. -/
 noncomputable def secondCandidateCoreNormalSubgroupEquiv :
     NormalSubgroups SecondCandidateCore ≃ Option (Subgroup SecondCandidateH) := by
   classical
@@ -109,7 +102,16 @@ noncomputable def secondCandidateCoreNormalSubgroupEquiv :
         · intro hx
           exact (Subgroup.mem_map).2 ⟨x, hx, rfl⟩
 
-/-- The exact normal-subgroup order sum of the ZM core is 75,803. -/
+local instance : Fintype SecondCandidateH := Fintype.ofFinite _
+local instance : IsCyclic SecondCandidateH := secondCandidateH_isCyclic
+
+/-- The cyclic index-three subgroup contributes 1,445,808. -/
+theorem secondCandidateH_normalSubgroupOrderSum :
+    normalSubgroupOrderSum SecondCandidateH = 1445808 := by
+  rw [normalSubgroupOrderSum_cyclic, secondCandidateH_card]
+  decide
+
+/-- The exact normal-subgroup order sum of the second ZM core is 3,806,985. -/
 theorem secondCandidateCore_normalSubgroupOrderSum :
     normalSubgroupOrderSum SecondCandidateCore = 3806985 := by
   classical
@@ -143,11 +145,10 @@ theorem secondCandidateCore_normalSubgroupOrderSum :
           rw [hsumOption, hsumH]
     _ = 3806985 := by
           rw [secondCandidateH_normalSubgroupOrderSum]
-          have hcard : Nat.card SecondCandidateCore = 46683 := by
+          have hcard : Nat.card SecondCandidateCore = 2361177 := by
             rw [Nat.card_eq_fintype_card, secondCandidateCore_card]
           omega
 
-/-- Named value form used by the candidate product certificate. -/
 theorem secondCandidateCore_normalSubgroupOrderSum_value :
     normalSubgroupOrderSum SecondCandidateCore = 3806985 :=
   secondCandidateCore_normalSubgroupOrderSum
