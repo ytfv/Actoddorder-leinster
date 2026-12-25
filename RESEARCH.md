@@ -140,8 +140,12 @@ Source for the ZM formula and multiplicativity: De Medts–Maróti, *Perfect num
 
 The order-three cyclic-complement search was expanded to allow arbitrary
 prime powers in the cyclic kernel parameter m (not just squarefree m).
-For M=100,000,000, N=100,000,000, and 1≤t≤15, an exact SPF-based
-search found only the two already recorded cyclic-kernel corrections:
+The initial M=N=100,000,000 run reported only the two already recorded
+cyclic-kernel corrections, but its code applied the denominator bound
+before reducing the target fraction. That could discard valid cases.
+The cyclic search code has now been corrected; the full 100-million rerun
+is pending. An independent corrected search with M=50,000,000,
+N=20,000,000, and 1≤t≤23 found only
 (m,t,n)=(1729,3,833) and (87451,3,69725).
 
 A separate generalized-action sweep used M=1,000,000, N=20,000,000,
@@ -172,8 +176,12 @@ each prime-primary component. The subgroup-order sum of V is
   (1+7+2·7^2)(1+13)(1+19)=29,680.
 Then H=V⋊C_3 has order 36,309 and predicted normal-subgroup sum
   36,309+29,680=65,989.
-An exact SPF-based search over M=100,000,000 and N=100,000,000 found
-this as the only match in the tested r=3, k=1 elementary-module family.
+The initial M=N=100,000,000 elementary-module search reported this as
+the only match, but it used the same unsafe pre-reduction denominator
+filter. The search code has now been corrected and the full rerun is
+pending. An independent corrected exact search with M=N=20,000,000,
+for elementary modules and action primes r≤101 at t=1, found only this
+candidate.
 The cyclic correction n=103,697=11^2·857 has sigma(n)=114,114, and
   65,989·114,114=2·(36,309·103,697).
 This gives a third mathematically verified odd-order nonabelian Leinster
@@ -184,25 +192,30 @@ still outstanding; the current Lean file checks the exact arithmetic only.
 The search was then extended to the full elementary-module tower
 V⋊C_(3^t), with the action factoring through C_3. The core sum formula is
   D(H)=D(V) sigma(3^(t-1)) + |V| 3^t.
-An exact SPF/divisor-sieve search with |V|≤100,000,000,
-n≤100,000,000, and t≤15 found exactly two matches:
+The initial SPF/divisor-sieve search with |V|≤100,000,000,
+n≤100,000,000, and t≤15 reported exactly two matches:
 - (|V|,t,n)=(1729,3,833), the earlier cyclic-kernel candidate;
 - (|V|,t,n)=(12103,1,103697), the elementary-module candidate above.
-The reproducible C++ search is research/search_module_tower.cpp.
+However, it used the unsafe pre-reduction denominator filter. The
+search code has now been corrected; its full 100-million rerun is
+pending. The reproducible C++ search is
+research/search_module_tower.cpp.
 
 The search was broadened again from elementary-abelian Sylow modules to
-all finite abelian p-group structures in each Sylow component. For every
-m≤100,000,000 whose prime factors are 1 modulo 3, every abelian group
-structure of order m, t≤15, and n≤100,000,000, the exact Birkhoff
-subgroup-count formula plus divisor-sieve search found exactly three
-matches:
+all finite abelian p-group structures in each Sylow component, under
+the scalar order-three action on each component. The initial
+m,n≤100,000,000, t≤15 run reported three matches:
 - (m,t,n,D(V))=(1729,3,833,2240);
 - (12103,1,103697,29680);
 - (87451,3,69725,111216).
-Thus this larger abelian-kernel tower search recovers the two old
-cyclic-core hits and the new elementary-module hit, with no fourth
-arithmetic solution in the stated box. The reproducible implementation
-is research/search_all_abelian_module_towers.cpp.
+However, the initial code had an unsafe pre-reduction denominator
+filter and an unchecked integer conversion. Both have now been fixed;
+the full 100-million rerun is pending. A separate corrected Python
+search over all abelian p-group types with m,n≤1,000,000 and t=1 found
+only the elementary-module candidate. This search covers the
+scalar-action family, not arbitrary non-scalar representations. The
+reproducible implementation is
+research/search_all_abelian_module_towers.cpp.
 
 A second sweep over all abelian p-group kernel types allowed the action
 prime r to vary. With m≤1,000,000 and n≤20,000,000, it tested every
