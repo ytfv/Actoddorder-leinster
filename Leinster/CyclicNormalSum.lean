@@ -77,7 +77,9 @@ theorem normalSubgroupOrderSum_eq_sum_all_subgroups_of_cyclic
       exact Fintype.sum_equiv e
         (fun H => Nat.card H.1)
         (fun H => Nat.card H)
-        (by intro H; rfl)
+        (by
+          intro H
+          simp [e])
 
 theorem normalSubgroupOrderSum_cyclic
     (G : Type*) [Group G] [Fintype G] [IsCyclic G] :
@@ -87,13 +89,18 @@ theorem normalSubgroupOrderSum_cyclic
   letI : Fintype {d : ℕ // d ∈ Nat.divisors (Nat.card G)} :=
     Fintype.ofFinset (Nat.divisors (Nat.card G)) (by intro d; rfl)
   let e := cyclicSubgroupEquivDivisors G
+  have hcard' (H : Subgroup G) : Nat.card H = (e H).1 := by
+    have hh := (cyclicSubgroupEquivDivisors G).right_inv (e H)
+    have hc := hcard (e H)
+    rw [← hh] at hc
+    exact hc
   calc
     (∑ H : Subgroup G, Nat.card H) =
         ∑ d : {d : ℕ // d ∈ Nat.divisors (Nat.card G)}, d.1 := by
           exact Fintype.sum_equiv e
             (fun H : Subgroup G => Nat.card H)
             (fun d : {d : ℕ // d ∈ Nat.divisors (Nat.card G)} => d.1)
-            (by intro H; rfl)
+            (by intro H; exact hcard' H)
     _ = (Nat.divisors (Nat.card G)).sum id := by
           simpa using
             (Finset.sum_attach (Nat.divisors (Nat.card G)) id).symm
@@ -102,7 +109,8 @@ theorem normalSubgroupOrderSum_cyclic
 theorem candidateH_normalSubgroupOrderSum :
     normalSubgroupOrderSum CandidateH = 29120 := by
   letI : Fintype CandidateCore := Fintype.ofFinite _
-  letI : Fintype CandidateH := Fintype.ofFinite _
+  letI : Fintype CandidateH :=
+    Fintype.ofEquiv (CandidateV × CandidateL) candidateHEquivProd.toEquiv
   rw [normalSubgroupOrderSum_cyclic, candidateH_card]
   norm_num [Nat.divisors]
 
