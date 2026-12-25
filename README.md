@@ -175,17 +175,17 @@ prime). No examples were found below 38,886,939; see
 research/search_two_abelian_scalar_cores_distinct_actions.cpp.
 
 
-The initial three-core arbitrary-abelian search was withdrawn after an
-audit found that distinct action primes alone do not guarantee Goursat
-splitting when full core orders share primes. The search now requires
-pairwise coprime full core orders and a correction coprime to their product;
-the corrected run is pending. See
-research/search_three_abelian_scalar_cores.cpp and
-research/subrecord-scalar-core-search.md.
+The three-core arbitrary-abelian search is now justified by a
+derived-subgroup Goursat argument: distinct action primes suffice even when
+kernel primes overlap, and the correction need only avoid the action primes.
+It checked 6,187 triples; every reduced correction denominator exceeded the
+available correction order, so there were no hits. The proof and exact
+search scope are documented in research/subrecord-scalar-core-search.md and
+research/search_three_abelian_scalar_cores.cpp.
 
 
-A separate ratio-indexed search of three coprime prime-kernel Frobenius cores
-(with complement order exactly prime) checked all admissible corrections up
-to the order bound and found no matching third-core ratios. The exact scope
-and counts are in research/subrecord-scalar-core-search.md and the program is
-research/search_three_cyclic_prime_cores.cpp.
+A separate ratio-indexed search of three pairwise-coprime prime-kernel
+Frobenius cores (complement order exactly prime) checked all odd corrections
+up to 89. It found no matching third-core ratios in 17,718,345 pair lookups.
+The exact scope and counts are in research/subrecord-scalar-core-search.md
+and the program is research/search_three_cyclic_prime_cores.cpp.
