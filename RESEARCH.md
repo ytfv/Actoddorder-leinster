@@ -295,3 +295,35 @@ A further exact search considered products of two coprime prime-kernel
 Frobenius cores C_q ⋊ C_(p^t), followed by a coprime odd cyclic correction.
 It checked 291,425 coprime core pairs and found no hit below 38,886,939.
 See research/search_two_cyclic_cores.cpp and the expanded sub-record note.
+
+
+## Two arbitrary abelian-module cores (2026-12-25)
+
+A new bounded search broadens the two-core search from cyclic prime kernels
+to arbitrary finite abelian scalar kernels. Each factor is
+\[
+H_i=V_i\rtimes C_{p_i^{t_i}},
+\]
+with all q|V_i satisfying q ≡ 1 (mod p_i), and a fixed-point-free scalar
+action of exact order p_i. For m=|V| and d=D(V),
+\[
+D(H)=d\frac{p^t-1}{p-1}+p^tm.
+\]
+The center of every quotient H/N is a p-group. Hence disjoint prime supports
+force Goursat common quotients between the two cores, and between a core and
+a coprime cyclic correction, to be trivial. The product normal-subgroup sum
+therefore factors exactly.
+
+The program research/search_two_abelian_scalar_cores.cpp enumerates all
+abelian primary group types by Birkhoff's formula, all admissible complement
+exponents, all pairs with disjoint prime supports, and every possible odd
+cyclic correction coprime to both. Up to total order 38,886,939 it examined
+479,193 abelian-kernel configurations, generated 686,759 cores satisfying
+D(H)<2|H|, checked 442,787 disjoint-support pairs, and tested 39 correction
+multiples. It found no exact hit.
+
+This is a family-specific bounded search. It does not cover non-scalar
+actions, nonabelian kernels, shared-support products, or three-plus
+nonabelian factors, and it does not prove a universal lower bound.
+See research/subrecord-scalar-core-search.md for the exact hypotheses and
+search limits.
