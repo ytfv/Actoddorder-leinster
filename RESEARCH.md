@@ -144,10 +144,10 @@ For M=100,000,000, N=100,000,000, and 1≤t≤15, an exact SPF-based
 search found only the two already recorded cyclic-kernel corrections:
 (m,t,n)=(1729,3,833) and (87451,3,69725).
 
-The same exact search was generalized from an order-three action to
-order-r actions for odd primes r≤31, with prime factors of m all congruent
-to 1 modulo r. For the same m,n bounds and t≤10, no additional
-corrections were found.
+A separate generalized-action sweep used M=1,000,000, N=20,000,000,
+odd primes r≤31, and t≤10, with all prime factors of m congruent to
+1 modulo r. It found no additional corrections. This smaller r-sweep
+should not be conflated with the M=N=100,000,000 order-three search.
 
 A further search replaced the cyclic complement by E=(C_3)^k acting
 through a nontrivial character E→C_3. Let
