@@ -40,9 +40,13 @@ theorem candidateCore_normal_le_H_or_top
   by_cases hNH : N ≤ CandidateH
   · exact Or.inl hNH
   · right
-    change ¬ ∀ x : CandidateCore, x ∈ N → x ∈ CandidateH at hNH
-    push_neg at hNH
-    obtain ⟨x, hxN, hxH⟩ := hNH
+    have hEx : ∃ x : CandidateCore, x ∈ N ∧ x ∉ CandidateH := by
+      by_contra h
+      apply hNH
+      intro x hxN
+      by_contra hxH
+      exact h ⟨x, hxN, hxH⟩
+    obtain ⟨x, hxN, hxH⟩ := hEx
     have hk : x.right ∉ candidateZMAction.ker := by
       simpa [CandidateH] using hxH
     have hbase :
