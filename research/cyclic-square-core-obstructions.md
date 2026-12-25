@@ -184,3 +184,25 @@ that \(r\) itself is prime. Thus no arbitrary odd-order correction group
 of order \(r^2\) with the required normal-subgroup sum can rescue a
 composite Pell parameter. This application uses Feit--Thompson; the
 elementary index arithmetic is what the Lean file formalizes.
+
+
+The same argument gives a useful bound for a larger correction. If
+\[
+|K|=r^2u,\qquad D(K)=u(r^2+r+1),
+\]
+then the sum of nontrivial proper normal subgroup orders is
+\(u(r+1)-1\). For a maximal normal subgroup \(M\) of order \(m\) and
+prime quotient index \(p\), this gives
+\[
+pm=r^2u,\qquad m+1\le u(r+1).
+\]
+The Lean theorem
+\(\texttt{prime\_index\_ge\_square\_ratio\_parameter}\) proves
+\(p\ge r\). If \(r\) is composite, then \(p\nmid r\), so \(p\mid u\)
+and therefore
+\[
+u\ge r,\qquad |K|\ge r^3.
+\]
+Thus any correction of this exact abundancy for a composite Pell
+parameter must be at least \(r^3\) in order; the minimal \(r^2\)
+correction forces \(r\) prime.
