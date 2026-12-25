@@ -216,27 +216,30 @@ The new program **research/search_all_abelian_scalar_modules.cpp** enumerates:
 - every complement exponent t allowed by p^t m ≤ N0;
 - every possible odd correction n ≤ N0/(p^t m), with p not dividing n.
 
-The safe pruning D(V) ≥ p m is used: since
-σ(p^(t-1))/p^t ≥ 1/p, it would force the core abundancy to be at least 2,
-and multiplying by σ(n)/n > 1 cannot give a Leinster group.
+For D(V)>p m, the core abundancy is strictly greater than 2, so no
+cyclic correction can work. The boundary D(V)=p m must be retained:
+when t=1 and n=1, the core itself is Leinster. The first implementation
+used the stricter cutoff and therefore omitted this possible boundary
+case. The C++ search has now been corrected to retain equality; the
+full rerun is pending.
 
-Exact run totals:
+The run totals below are from the earlier, stricter search and are
+provisional until the corrected rerun:
 - eligible (p,m) pairs: 1,335,427;
-- abelian-kernel configurations after partition choices and safe pruning:
+- abelian-kernel configurations after partition choices and pruning:
   1,377,424;
 - reduced target cases with denominator within the correction bound: 132,861;
 - correction multiples actually tested: 49,058;
 - exact hits: **one**.
 
-The sole hit is again
+The earlier sole hit was
 [
 (p,m,t,n)=(3,1729,3,833),
 qquad |G|=38,886,939.
 ]
-Thus, within the full scalar-action family with an arbitrary finite abelian
-kernel and a coprime-to-p cyclic correction, there is no group of order
-strictly below the current record. This is a much broader negative search
-than the cyclic-kernel and rank-two checks above.
+The corrected search may additionally find an uncorrected Leinster core
+at the boundary. Until rerun, no exhaustive no-smaller-group conclusion
+should be drawn from these totals.
 
 This is still a finite computational result. It does not exclude
 non-scalar actions, nonabelian kernels, multiple nonabelian factors, or
