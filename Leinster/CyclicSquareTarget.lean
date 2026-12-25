@@ -22,8 +22,6 @@ namespace Leinster
 
 noncomputable section
 
-noncomputable instance cyclicSquareZModFintype (r : ℕ) :
-    Fintype (ZMod (r ^ 2)) := Fintype.ofFinite _
 
 /-- The order required of the proposed nonabelian core. -/
 def cyclicSquareCoreOrder (r : ℕ) : ℕ := r ^ 2 + r + 1
@@ -41,6 +39,7 @@ theorem cyclicSquareCorrection_normalSubgroupOrderSum
     normalSubgroupOrderSum (Multiplicative (ZMod (r ^ 2))) =
       cyclicSquareCorrectionSum r := by
   classical
+  letI : NeZero (r ^ 2) := ⟨pow_ne_zero 2 hr.ne_zero⟩
   letI : Fintype (ZMod (r ^ 2)) := Fintype.ofFinite _
   rw [normalSubgroupOrderSum_cyclic]
   have hcard : Nat.card (Multiplicative (ZMod (r ^ 2))) = r ^ 2 := by
@@ -213,6 +212,8 @@ theorem cyclicSquare_product_with_cyclic_correction_isLeinster
     (hG : Fintype.card G = cyclicSquareCoreOrder r)
     (hDG : normalSubgroupOrderSum G = cyclicSquareCoreNormalSum r) :
     IsLeinster (G × Multiplicative (ZMod (r ^ 2))) := by
+  letI : NeZero (r ^ 2) := ⟨pow_ne_zero 2 hr.ne_zero⟩
+  letI : Fintype (ZMod (r ^ 2)) := Fintype.ofFinite _
   have hH : Fintype.card (Multiplicative (ZMod (r ^ 2))) = r ^ 2 := by
     simp
   exact cyclicSquare_product_is_leinster r G
@@ -226,6 +227,8 @@ theorem cyclicSquare_product_with_cyclic_correction_isOddOrderLeinster
     (hG : Fintype.card G = cyclicSquareCoreOrder r)
     (hDG : normalSubgroupOrderSum G = cyclicSquareCoreNormalSum r) :
     IsOddOrderLeinster (G × Multiplicative (ZMod (r ^ 2))) := by
+  letI : NeZero (r ^ 2) := ⟨pow_ne_zero 2 hr.ne_zero⟩
+  letI : Fintype (ZMod (r ^ 2)) := Fintype.ofFinite _
   refine ⟨cyclicSquare_product_with_cyclic_correction_isLeinster
     r hr G hG hDG, ?_⟩
   rw [Fintype.card_prod, hG]
@@ -251,6 +254,8 @@ theorem cyclicSquare_product_hasOddOrderNonabelianLeinster
     (hnonab : ∃ x y : G, x * y ≠ y * x) :
     HasOddOrderNonabelianLeinster
       (Fintype.card (G × Multiplicative (ZMod (r ^ 2)))) := by
+  letI : NeZero (r ^ 2) := ⟨pow_ne_zero 2 hr.ne_zero⟩
+  letI : Fintype (ZMod (r ^ 2)) := Fintype.ofFinite _
   apply hasOddOrderNonabelianLeinster_of_group
   · exact cyclicSquare_product_with_cyclic_correction_isOddOrderLeinster
       r hr hrOdd G hG hDG
