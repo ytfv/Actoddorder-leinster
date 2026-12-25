@@ -61,4 +61,50 @@ theorem a5_obstruction_of_cyclic_relative_stabilizer
   apply a5_no_cyclic_subgroup_index_le_two H hcyclic
   exact subgroup_index_le_two_of_pairwise_relative_mem S H hS hpair hhalf
 
+
+/-- The stronger group-theoretic endpoint actually needed for A₅. The full
+axis stabilizer may contain reflections, so it need not be cyclic; it has a
+cyclic subgroup of index at most two. A half-sized coset forces its image D
+to have index at most two in A₅. Simplicity forces D=A₅, after which its
+cyclic index-two subgroup contradicts simplicity again. -/
+theorem a5_obstruction_of_virtually_cyclic_relative_stabilizer
+    (S : Finset (alternatingGroup (Fin 5)))
+    (D C : Subgroup (alternatingGroup (Fin 5)))
+    (hS : S.Nonempty)
+    (hpair : ∀ g ∈ S, ∀ f ∈ S, f⁻¹ * g ∈ D)
+    (hhalf : Fintype.card (alternatingGroup (Fin 5)) ≤ 2 * S.card)
+    (hCD : C ≤ D)
+    (hrel : C.relIndex D ≤ 2)
+    (hcyclic : IsCyclic C) : False := by
+  classical
+  letI : IsSimpleGroup (alternatingGroup (Fin 5)) :=
+    alternatingGroup.isSimpleGroup (α := Fin 5) (by norm_num)
+  have hDindex :=
+    subgroup_index_le_two_of_pairwise_relative_mem S D hS hpair hhalf
+  have hcard : Nat.card (alternatingGroup (Fin 5)) = 60 := by
+    rw [nat_card_alternatingGroup]
+    norm_num
+  by_cases hDtop : D = ⊤
+  · have hDindexOne : D.index = 1 := by simp [hDtop]
+    have hmul := Subgroup.relIndex_mul_index hCD
+    rw [hDindexOne] at hmul
+    have hCindex : C.index ≤ 2 := by
+      have hrelEq : C.index = C.relIndex D := by simpa using hmul.symm
+      rw [hrelEq]
+      exact hrel
+    exact a5_no_cyclic_subgroup_index_le_two C hcyclic hCindex
+  · have hDindexNeOne : D.index ≠ 1 := by
+      intro h
+      exact hDtop (Subgroup.index_eq_one.mp h)
+    have hDindexNeZero : D.index ≠ 0 :=
+      Subgroup.index_ne_zero_of_finite
+    have hDindexTwo : D.index = 2 := by omega
+    letI : D.Normal := Subgroup.normal_of_index_eq_two hDindexTwo
+    rcases IsSimpleGroup.eq_bot_or_eq_top_of_normal D with hbot | htop
+    · have hDbotIndex : D.index = 60 := by
+        rw [hbot, Subgroup.index_bot, hcard]
+      rw [hDbotIndex] at hDindexTwo
+      norm_num at hDindexTwo
+    · exact hDtop htop
+
 end PseudoArc
