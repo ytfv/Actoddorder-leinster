@@ -63,17 +63,17 @@ theorem secondCandidateH_normal : SecondCandidateH.Normal := by
   simpa using h
 
 /-- The subgroup C87451 is cyclic. -/
-theorem candidateV_isCyclic : IsCyclic SecondCandidateV := by
+theorem secondCandidateV_isCyclic : IsCyclic SecondCandidateV := by
   infer_instance
 
 /-- The action kernel is cyclic as a subgroup of the cyclic complement. -/
-theorem candidateL_isCyclic : IsCyclic SecondCandidateL := by
+theorem secondCandidateL_isCyclic : IsCyclic SecondCandidateL := by
   infer_instance
 
 /-- The index-three normal subgroup SecondCandidateH is cyclic. -/
 theorem secondCandidateH_isCyclic : IsCyclic SecondCandidateH := by
   rw [secondCandidateHEquivProd.isCyclic, Group.isCyclic_prod_iff]
-  refine ⟨candidateV_isCyclic, candidateL_isCyclic, ?_⟩
+  refine ⟨secondCandidateV_isCyclic, secondCandidateL_isCyclic, ?_⟩
   rw [show Nat.card SecondCandidateV = 87451 by norm_num [SecondCandidateV],
     secondCandidateZMAction_kernel_card]
   norm_num [Nat.Coprime]
