@@ -40,4 +40,7 @@ def scan (M T N : ℕ) : List (ℕ × ℕ × ℕ) :=
 theorem known_match : matches 1729 3 833 := by
   native_decide
 
+-- Bounded experiment; the output is recorded in the build log.
+#eval scan 2000 3 1000
+
 end Leinster.VariableCoreScan
