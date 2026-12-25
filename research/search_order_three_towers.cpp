@@ -8,7 +8,7 @@ using namespace std;
 int main() {
     constexpr int M = 1'000'000;
     constexpr int N = 10'000'000;
-    constexpr int T = 10;
+    constexpr int T = 15;
 
     vector<int> spf(M + 1);
     iota(spf.begin(), spf.end(), 0);
