@@ -1,4 +1,5 @@
 import PseudoArc.ClosedCase
 import PseudoArc.WalkerSeparation
+import PseudoArc.HighCentralTrap
 import PseudoArc.PeriodBounds
 import PseudoArc.A5Obstruction
