@@ -84,9 +84,13 @@ Diophantine case
 r\text{ an odd prime},\qquad r\equiv2\pmod7,\qquad
 r^2+r+1=7^b\quad(b\ge3\text{ odd}).
 \]
-This argument does not yet eliminate that final exponential-Diophantine
-case, so it is a reduction rather than a complete abelian-core
-impossibility theorem.
+Now apply the established theorem of Estes, Guralnick, Schacher and Straus:
+the only positive-integer solutions of \(y^n=x^2+x+1\), with \(n>1\),
+are \((x,y,n)=(18,7,3)\). This is stated as Lemma 4 in Broughan,
+Delbourgo and Zhou (INTEGERS 13 (2013), A39), citing Estes et al.,
+Pacific J. Math. 118 (1985), 359--367. Since \(r\) is prime and at least
+3, it cannot equal 18. The residual case is therefore impossible, and
+**no abelian core can meet the cyclic-square target**.
 
 ## Existing Lean obstructions
 
@@ -151,7 +155,7 @@ the Pell recurrence alone does not resolve them.
 
 ## Status
 
-The product construction is formally verified conditionally. The core
-existence problem remains open in this project. The abelian reduction
-narrows the abelian possibility to a prime-power equation; it does not
-provide a nonabelian core or an infinite family.
+The product construction is formally verified conditionally. The abelian
+case for the core is now eliminated using the cited exponential-Diophantine
+theorem. The remaining task is to construct a nonabelian core (or rule out
+all such cores) and then address the prime/Pell-family infinitude issue.
