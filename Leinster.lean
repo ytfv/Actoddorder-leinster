@@ -62,3 +62,5 @@ import Leinster.SecondCandidateCoreNormalSubgroups
 import Leinster.SecondCandidateCoreNormalSum
 import Leinster.SecondCandidateProductSplit
 import Leinster.SecondCandidateArithmetic
+
+-- The second variable-kernel candidate is included above.
