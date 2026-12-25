@@ -54,7 +54,9 @@ theorem candidateCorrection_normalSubgroupOrderSum :
     rw [Nat.card_eq_fintype_card]
     norm_num [CandidateCorrection]
   rw [hcard]
-  norm_num [Nat.divisors]
+  change (∑ d ∈ Nat.divisors 833, d) = 1026
+  rw [Nat.sum_divisors (by norm_num : 833 ≠ 0)]
+  norm_num [Nat.primeFactors, Nat.factorization]
 
 /-- The 38,886,939-order candidate is a Leinster group. -/
 theorem candidateGroup_isLeinster : IsLeinster CandidateGroup := by
