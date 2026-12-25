@@ -102,6 +102,10 @@ theorem normalSubgroupOrderSum_cyclic
           simpa using
             (Finset.sum_attach (Nat.divisors (Nat.card G)) id).symm
 
+noncomputable section
+
+local instance : Fintype ↥CandidateH := Fintype.ofFinite _
+
 /-- The cyclic index-three subgroup in the concrete core contributes 29,120. -/
 theorem candidateH_normalSubgroupOrderSum :
     normalSubgroupOrderSum CandidateH = 29120 := by
