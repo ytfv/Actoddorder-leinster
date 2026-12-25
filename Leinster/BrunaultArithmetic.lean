@@ -36,6 +36,7 @@ theorem brunault_correction_divisor_sum :
     norm_num [Nat.Coprime]
   rw [show 3538161 = 3 ^ 4 * (11 ^ 2 * 19 ^ 2) by norm_num]
   rw [Nat.Coprime.divisors_mul hcop₁, Nat.Coprime.divisors_mul hcop₂]
+  rw [Finset.sum_attach]
   simp [Finset.sum_product,
     Nat.sum_divisors_prime_pow (by norm_num : Nat.Prime 3),
     Nat.sum_divisors_prime_pow (by norm_num : Nat.Prime 11),
