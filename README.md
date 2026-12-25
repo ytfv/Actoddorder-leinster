@@ -92,8 +92,9 @@ restricted construction:
 - kernel order (m\le 10^8), with every prime divisor (p\equiv1\pmod3);
 - every abelian (p)-group type for each primary order (p^e), using
   Birkhoff's subgroup-count formula;
-- complement (C_{3^t}), (1\le t\le15), acting through a quotient of
-  order 3;
+- complement C_{3^t}, 1 ≤ t ≤ 34, acting through a quotient of order 3 by
+  scalar order-three automorphisms on each primary component, so every
+  subgroup of the abelian kernel is invariant;
 - odd cyclic correction order (n\le10^8), coprime to 3.
 
 The corrected search reduces the target fraction before applying denominator
