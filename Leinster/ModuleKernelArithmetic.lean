@@ -34,23 +34,25 @@ theorem moduleKernel_scalar_modulus_order_three :
       (ZMod.isUnit_iff_coprime 652 1729).2 (by norm_num [Nat.Coprime])
     have hsub : (653 : ZMod 1729) - 1 = (652 : ZMod 1729) := by
       norm_num
-    simpa [hsub] using hunit
+    rw [hsub]
+    exact hunit
 
 /-- An explicit inverse for the common scalar modulo 1729. -/
 theorem moduleKernel_scalar_inverse :
     (653 : ZMod 1729) * 1075 = 1 := by
-  simpa only [Nat.cast_mul] using
-    (zmod_nat_eq (n := 1729) (a := 653 * 1075) (b := 1) (by norm_num))
+  rw [← Nat.cast_mul]
+  exact zmod_nat_eq (n := 1729) (a := 653 * 1075) (b := 1) (by norm_num)
 
 /-- The scalar-minus-one inverse used in the commutator calculation. -/
 theorem moduleKernel_commutator_scalar_inverse :
     ((653 : ZMod 1729) - 1) * 358 = 1 := by
   have h : (652 : ZMod 1729) * 358 = 1 := by
-    simpa only [Nat.cast_mul] using
-      (zmod_nat_eq (n := 1729) (a := 652 * 358) (b := 1) (by norm_num))
+    rw [← Nat.cast_mul]
+    exact zmod_nat_eq (n := 1729) (a := 652 * 358) (b := 1) (by norm_num)
   have hsub : (653 : ZMod 1729) - 1 = (652 : ZMod 1729) := by
     norm_num
-  simpa [hsub] using h
+  rw [hsub]
+  exact h
 
 /-- The scalar 653 reduces to 2, 3, and 7 on the three prime components. -/
 theorem moduleKernel_common_scalar :
