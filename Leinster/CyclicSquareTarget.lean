@@ -20,6 +20,12 @@ prove that infinitely many such cores exist.
 
 namespace Leinster
 
+noncomputable instance cyclicSquareZModFintype (r : ℕ) :
+    Fintype (ZMod (r ^ 2)) := Fintype.ofFinite _
+
+noncomputable instance cyclicSquareMultiplicativeZModFintype (r : ℕ) :
+    Fintype (Multiplicative (ZMod (r ^ 2))) := Fintype.ofFinite _
+
 noncomputable section
 
 
