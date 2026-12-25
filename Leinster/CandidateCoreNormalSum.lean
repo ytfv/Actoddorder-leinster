@@ -67,7 +67,7 @@ noncomputable def candidateCoreNormalSubgroupEquiv :
         rcases candidateCore_normal_le_H_or_top N.1 N.2 with hle | htop'
         · exact hle
         · exact (htop htop').elim
-      simp [candidateCoreNormalSubgroupEquiv, htop]
+      simp [htop]
       apply Subtype.ext
       exact Subgroup.map_subgroupOf_eq_of_le hle
   right_inv o := by
