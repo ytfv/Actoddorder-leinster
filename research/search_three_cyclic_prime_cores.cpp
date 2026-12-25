@@ -105,7 +105,6 @@ int main() {
   // For a correction n, sigma(n)/n = 2/(R1 R2 R3), where
   // Ri = D(Hi)/|Hi|.  Thus R1 R2 R3 = 2n/sigma(n).
   for (u64 n = 1; n <= CORRECTION_LIMIT; n += 2) {
-    if (n % 3 == 0 || n % 7 == 0) continue;
     u64 target_num = 2 * n, target_den = sigma[n];
     u64 target_gcd = gcd64(target_num, target_den);
     target_num /= target_gcd;
