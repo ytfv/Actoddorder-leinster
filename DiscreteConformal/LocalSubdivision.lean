@@ -29,19 +29,19 @@ structure TriangleMetric where
   hca : b < c + a
 
 /-- Distance from the new face vertex to the old vertex opposite side a. -/
-def spokeA (T : TriangleMetric) : ℝ :=
+noncomputable def spokeA (T : TriangleMetric) : ℝ :=
   2 * T.b * T.c / (T.a + T.b + T.c)
 
 /-- Cyclic spoke opposite side b. -/
-def spokeB (T : TriangleMetric) : ℝ :=
+noncomputable def spokeB (T : TriangleMetric) : ℝ :=
   2 * T.c * T.a / (T.a + T.b + T.c)
 
 /-- Cyclic spoke opposite side c. -/
-def spokeC (T : TriangleMetric) : ℝ :=
+noncomputable def spokeC (T : TriangleMetric) : ℝ :=
   2 * T.a * T.b / (T.a + T.b + T.c)
 
 /-- Common numerator factor: each spoke is this factor divided by its opposite side. -/
-def scaleFactor (T : TriangleMetric) : ℝ :=
+noncomputable def scaleFactor (T : TriangleMetric) : ℝ :=
   2 * T.a * T.b * T.c / (T.a + T.b + T.c)
 
 lemma perimeter_pos (T : TriangleMetric) : 0 < T.a + T.b + T.c := by
@@ -71,16 +71,15 @@ theorem cornerTriangleAB (T : TriangleMetric) :
   have hp := perimeter_pos T
   constructor
   · unfold spokeA spokeB
-    rw [← add_div]
-    rw [lt_div_iff₀ hp]
+    field_simp [ne_of_gt hp]
     nlinarith [mul_pos T.hc (sub_pos.mpr T.hab)]
   constructor
   · unfold spokeA spokeB
     field_simp [ne_of_gt hp]
-    nlinarith [mul_pos T.hc (by linarith [T.hb, T.hbc])]
+    nlinarith [mul_pos T.hc T.hb, mul_pos T.hc T.hbc]
   · unfold spokeA spokeB
     field_simp [ne_of_gt hp]
-    nlinarith [mul_pos T.hc (by linarith [T.ha, T.hca])]
+    nlinarith [mul_pos T.hc T.ha, mul_pos T.hc T.hca]
 
 /-- The other two corner triangles follow by cyclic relabelling. -/
 theorem cornerTriangleBC (T : TriangleMetric) :
@@ -89,7 +88,7 @@ theorem cornerTriangleBC (T : TriangleMetric) :
     spokeB T < spokeC T + T.a := by
   have h := cornerTriangleAB
     ⟨T.b, T.c, T.a, T.hb, T.hc, T.ha, T.hbc, T.hca, T.hab⟩
-  simpa [spokeA, spokeB, spokeC] using h
+  simpa [spokeA, spokeB, spokeC, add_comm, add_left_comm, add_assoc] using h
 
 /-- The remaining corner triangle follows by cyclic relabelling. -/
 theorem cornerTriangleCA (T : TriangleMetric) :
@@ -98,7 +97,7 @@ theorem cornerTriangleCA (T : TriangleMetric) :
     spokeC T < spokeA T + T.b := by
   have h := cornerTriangleAB
     ⟨T.c, T.a, T.b, T.hc, T.ha, T.hb, T.hca, T.hab, T.hbc⟩
-  simpa [spokeA, spokeB, spokeC] using h
+  simpa [spokeA, spokeB, spokeC, add_comm, add_left_comm, add_assoc] using h
 
 /-- The face spokes have the common-factor representation t/a, t/b, t/c. -/
 theorem spokeA_eq_factor_div (T : TriangleMetric) :
