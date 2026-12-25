@@ -305,7 +305,13 @@ theorem candidateGroup_card : Fintype.card CandidateGroup = 38886939 := by
       Fintype.card_prod CandidateCore CandidateCorrection
     _ = 46683 * 833 := by
       rw [candidateCore_card, ← Nat.card_eq_fintype_card]
-      norm_num [CandidateCorrection] 
+      have hC : Nat.card CandidateCorrection = 833 := by
+        calc
+          Nat.card CandidateCorrection = Nat.card (ZMod 833) :=
+            Nat.card_congr Multiplicative.toAdd
+          _ = 833 := Nat.card_zmod 833
+      rw [hC]
+      norm_num
     _ = 38886939 := by norm_num
 
 /-- The full candidate has odd order. -/
