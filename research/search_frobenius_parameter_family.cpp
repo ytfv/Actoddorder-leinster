@@ -41,9 +41,11 @@ static string str128(u128 x) {
   return s;
 }
 
-int main() {
-  constexpr u64 K = 10'000'000; // u = k^2 <= 10^14
-  constexpr int P0MAX = 2000;
+int main(int argc, char** argv) {
+  const u64 K = argc > 1 ? stoull(argv[1]) : 10'000'000;
+  const int P0MAX = argc > 2 ? stoi(argv[2]) : 2000;
+  const int ELLMAX = argc > 3 ? stoi(argv[3]) : 101;
+
   vector<uint32_t> spf(K + 1);
   iota(spf.begin(), spf.end(), 0);
   for (u64 p = 2; p * p <= K; ++p)
@@ -51,18 +53,19 @@ int main() {
       for (u64 j = p * p; j <= K; j += p)
         if (spf[j] == j) spf[j] = p;
 
-  vector<bool> prime(P0MAX + 1, true);
+  vector<bool> prime(max(P0MAX, ELLMAX) + 1, true);
   prime[0] = prime[1] = false;
-  for (int p = 2; p * p <= P0MAX; ++p)
+  for (int p = 2; p * p <= max(P0MAX, ELLMAX); ++p)
     if (prime[p])
-      for (int j = p * p; j <= P0MAX; j += p) prime[j] = false;
+      for (int j = p * p; j <= max(P0MAX, ELLMAX); j += p) prime[j] = false;
 
-  vector<u64> ellPrimes = {
-    3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97,101
-  };
+  vector<u64> ellPrimes;
+  for (u64 ell = 3; ell <= (u64)ELLMAX; ++ell)
+    if (prime[ell]) ellPrimes.push_back(ell);
+
   vector<pair<u64,u64>> pairs;
   for (u64 ell : ellPrimes)
-    for (u64 p0 = 2; p0 <= P0MAX; ++p0)
+    for (u64 p0 = 2; p0 <= (u64)P0MAX; ++p0)
       if (prime[p0] && p0 % ell == 1) pairs.push_back({ell,p0});
 
   u64 checkedK = 0, pairChecks = 0, integralCandidates = 0;
@@ -103,8 +106,9 @@ int main() {
            << " u=" << str128(u) << " sigma=" << str128(sig) << "\n";
     }
   }
-  cerr << "ell_primes=25 p0_max=" << P0MAX << " parameter_pairs=" << pairs.size()
+  cerr << "ell_max=" << ELLMAX << " p0_max=" << P0MAX
+       << " parameter_pairs=" << pairs.size()
        << " k_checked=" << checkedK << " pair_checks=" << pairChecks
-       << " integral_candidates=" << integralCandidates << " oversize_r=" << oversizeR
-       << " valid_hits=" << validHits << "\n";
+       << " integral_candidates=" << integralCandidates
+       << " oversize_r=" << oversizeR << " valid_hits=" << validHits << "\n";
 }
