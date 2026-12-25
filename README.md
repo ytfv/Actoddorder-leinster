@@ -52,6 +52,24 @@ of H × A splits, using the fact that the relevant central quotients of H are
 7. The Lean file currently checks the exact arithmetic; formalising the
 normal-subgroup classification and Goursat argument remains outstanding.
 
+## Additional finite candidate
+
+A third arithmetic target uses
+\[
+H=\big((C_7)^2\times C_{13}\times C_{19}\big)\rtimes C_3,
+\qquad G=H\times C_{103697}.
+\]
+Its proposed normal-subgroup sum is (D(H)=65,989), and
+\[
+\sigma(103697)=114,114,\qquad
+65,989\cdot114,114=2\cdot3,765,134,373.
+\]
+The explicit normal-subgroup classification and calculation are recorded in
+[`research/module-kernel-candidate.md`](research/module-kernel-candidate.md).
+The arithmetic is checked in `Leinster/ModuleKernelArithmetic.lean`;
+the group-theoretic classification is not yet formalised in Lean. This is
+another finite target, not an infinitude construction.
+
 ## Formalisation status
 
 - [x] Define the normal-subgroup order sum and Leinster predicates.
