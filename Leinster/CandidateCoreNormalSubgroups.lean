@@ -40,7 +40,9 @@ theorem candidateCore_normal_le_H_or_top
   by_cases hNH : N ≤ CandidateH
   · exact Or.inl hNH
   · right
-    obtain ⟨x, hxN, hxH⟩ := not_le.mp hNH
+    change ¬ ∀ x : CandidateCore, x ∈ N → x ∈ CandidateH at hNH
+    push_neg at hNH
+    obtain ⟨x, hxN, hxH⟩ := hNH
     have hk : x.right ∉ candidateZMAction.ker := by
       simpa [CandidateH] using hxH
     have hbase :
