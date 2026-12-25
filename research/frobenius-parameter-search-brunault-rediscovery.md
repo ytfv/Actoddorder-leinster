@@ -88,6 +88,39 @@ The first integral candidate is invalid because (u=25) shares the prime
 (r=5). The only valid hit is Brunault's known example. No integral (r)
 larger than 64 bits occurred in the search box.
 
-This is a finite parameter search, not a new example and not an infinitude
-argument. It does not exclude other Frobenius parameters, nonsquare
-corrections, or more general base groups.
+## Higher odd exponents
+
+For an odd cyclic correction (n), the target ratio has 2-adic valuation
+one. Hence exactly one prime exponent in (n) is odd. LTE gives, for odd
+prime (r) and odd (e),
+\[
+v_2(\sigma(r^e))=v_2(r+1)+v_2(e+1)-1.
+\]
+For this valuation to equal one, both terms on the right must be one:
+(r\equiv1\pmod4) and (e\equiv1\pmod4). The (e=1) case is the
+search above. The remaining cases have (e=5,9,13,\ldots).
+
+The independent program `research/search_frobenius_higher_odd_exponent.cpp`
+searches all (n=r^e k^2\le10^{14}) with (e\ge5), (e\equiv1\pmod4),
+(r) prime, (k) odd, and ((k,r)=1), for the same parameter bounds
+(\ell\le101), (p_0\le2000). It solves directly for
+\[
+p_0=\frac{\sigma(n)}{2\ell n-(\ell+1)\sigma(n)}
+\]
+and checks integrality, primality, (p_0\equiv1\pmod\ell), and the
+coprimality conditions.
+
+Exact output:
+\`\`\`text
+ell_primes=25 p0_max=2000 correction_n_max=100000000000000 odd_exponents_e_ge_5_e1mod4 tested_r_e_k=382094 parameter_checks=8771126 hits=0
+\`\`\`
+
+Together, the exponent-one and higher-exponent searches cover every odd
+cyclic correction (n\le10^{14}) with the required 2-adic parity pattern
+for the stated ((\ell,p_0)) bounds. The exponent-one search additionally
+covers (u=k^2\le10^{14}) with (r) solved as an integer, so it can include
+some total correction orders (ru\) larger than (10^{14}).
+
+This remains a finite parameter search, not a new example and not an
+infinitude argument. It does not exclude other Frobenius parameters,
+larger (p_0), or more general base groups.
