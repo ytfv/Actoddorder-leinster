@@ -38,6 +38,6 @@ def scan (M T N : ℕ) : List (ℕ × ℕ × ℕ) :=
 
 /-- The existing candidate lies in the arithmetic search space. -/
 theorem known_match : coreMatches 1729 3 833 := by
-  norm_num [coreMatches, eligibleCore, sig, Nat.primeFactorsList]
+  norm_num [coreMatches, eligibleCore, sig]
 
 end Leinster.VariableCoreScan
