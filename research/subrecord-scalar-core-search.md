@@ -459,3 +459,23 @@ and it is not a universal lower bound.
 An audit of `research/search_three_abelian_scalar_cores.cpp` found that the earlier version checked only that the complement/action primes were distinct. That did **not** ensure pairwise coprimality of the full core orders: distinct action primes can still have a shared kernel prime, or a kernel prime in one core can equal the complement prime in another. It also checked the cyclic correction against the action primes only, rather than against the full core product. Consequently the earlier three-core zero-hit result and its denominator-filter conclusion are withdrawn as a valid exclusion.
 
 The search has now been corrected to require \(\gcd(|H_i|,|H_j|)=1\) for every pair of cores and \(\gcd(n,|H_1H_2H_3|)=1\) for the cyclic correction. These are the full coprimality hypotheses needed for the Goursat splitting and normal-sum multiplicativity used by the target equation. The corrected run has not yet been completed; no replacement count or conclusion is claimed here.
+
+
+## Independent exact check: three cyclic prime-kernel cores
+
+To cross-check the three-core arithmetic with a separate implementation, I searched all triples
+\[
+H_i=C_{q_i}\rtimes C_{p_i},\qquad p_i<q_i\text{ prime},\quad p_i\mid(q_i-1),
+\]
+with pairwise coprime full core orders, together with an odd cyclic correction \(C_n\) coprime to all three cores. For each core,
+\[
+|H_i|=p_iq_i,\qquad D(H_i)=1+q_i+p_iq_i.
+\]
+The exact target is
+\[
+\frac{\sigma(n)}n=\frac{2|H_1||H_2||H_3|}{D(H_1)D(H_2)D(H_3)}.
+\]
+
+The complete individual-core cutoff is \(p_iq_i\le 38,886,939/(21\cdot55)=33,668\): any pair of distinct-support cores has product order at least \(21\cdot55\). The enumeration gives 1,141 eligible cores. Among their pairwise-coprime triples, the minimum core-product order is 435,435, attained by \((p,q)=(3,13),(5,11),(7,29)\). Hence the correction satisfies \(n\le89\). The meet-in-the-middle search checked 17,718,345 exact rational-ratio pair lookups, requiring full pairwise coprimality of core orders and \(\gcd(n,|H_1H_2H_3|)=1\). It found **zero exact hits**.
+
+Reproducible source: research/search_three_cyclic_prime_cores.cpp. This is an independent exclusion only for three prime-kernel, exponent-one Frobenius cores within the stated total-order bound. It does not settle the corrected broader search over arbitrary abelian kernels or higher complement exponents.
