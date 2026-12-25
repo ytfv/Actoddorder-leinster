@@ -4,9 +4,9 @@ using u64 = uint64_t;
 using u128 = __uint128_t;
 
 int main() {
-  // Search square corrections u=k^2 <= 10^14 for the cyclic-prime
+  // Search square corrections u=k^2 <= 4*10^14 for the cyclic-prime
   // Frobenius test with ell=3 and p0=7.
-  constexpr u64 K = 10'000'000;
+  constexpr u64 K = 20'000'000;
   vector<uint32_t> spf(K + 1);
   iota(spf.begin(), spf.end(), 0);
   for (u64 p = 2; p * p <= K; ++p)
