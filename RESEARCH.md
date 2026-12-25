@@ -176,9 +176,10 @@ An exact SPF-based search over M=100,000,000 and N=100,000,000 found
 this as the only match in the tested r=3, k=1 elementary-module family.
 The cyclic correction n=103,697=11^2·857 has sigma(n)=114,114, and
   65,989·114,114=2·(36,309·103,697).
-This is a third arithmetic candidate, of order 3,765,134,373.
-Here the correction is coprime to the core order. Again, the module
-normal-subgroup classification and full group proof remain to be formalised.
+This gives a third mathematically verified odd-order nonabelian Leinster
+group, of order 3,765,134,373. The complete group-theoretic argument is
+written in research/module-candidate-proof.md. Its Lean formalisation is
+still outstanding; the current Lean file checks the exact arithmetic only.
 
 The search was then extended to the full elementary-module tower
 V⋊C_(3^t), with the action factoring through C_3. The core sum formula is
