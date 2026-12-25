@@ -227,3 +227,67 @@ weaker conclusion is enough for the stated A₅ nonexistence problem. The
 first-crossing time comparison in §5 can therefore be removed from the
 A₅ proof, although it would still be needed to establish the stronger
 general cyclic-index theorem.
+
+
+## 10. Closing the periodic-path estimates
+
+Assume h is an edge path whose length on every period block of length P is
+at most P, and h(t+P)=z h(t). If z is hyperbolic with axis L and translation
+length τ, then τ≤P and Culler–Morgan Lemma 1.3 gives
+d(h(t),z h(t))=τ+2d(h(t),L).
+Since h(t+P)=z h(t) and the path from t to t+P has length at most P,
+d(h(t),z h(t))≤P. Hence d(h(t),L)≤(P-τ)/2≤P/2.
+For s∈[t,t+P], d(h(s),h(t))≤P, so
+d(h(s),L)≤P+P/2=3P/2≤2P.
+This proves the 2P-neighbourhood estimate in §2.
+
+For a complete period block [t+jP,t+(j+1)P], the path h joins
+z^j h(t) to z^{j+1}h(t). In a tree, the geodesic between these endpoints
+contains the segment of L between their nearest-point projections, which
+has length τ. A connected path between two points in a tree contains their
+geodesic. These axis segments concatenate over consecutive period blocks,
+because the right projection endpoint of one block is the left projection
+endpoint of the next. Thus N complete blocks give the segment J of length
+Nτ required in item 1 of §2.
+
+The tent interval I has width 1/(10δ). The number N of complete P-blocks
+inside it satisfies N≥1/(10δP)-2. From δP²≤1/1000 we obtain
+1/(10δP)≥100P, so N≥100P-2. This verifies the count used in §2.
+If the period is doubled, Pbar=2P and δPbar²≤1/250; then
+Nbar≥1/(10δPbar)-2≥25Pbar-2, which still gives
+Nbar τ-4Pbar>2τ for 1≤τ≤Pbar.
+
+A finite-order isometry of a tree preserves the finite subtree spanned by
+the orbit of any point, and hence fixes the centre of that subtree. If the
+action has trivial vertex stabilizers, a nontrivial finite-order element can
+only fix the midpoint of an edge and must invert that edge; its square is
+the identity. Thus finite-order z has order at most two. Replacing P by 2P
+is legitimate with the recomputed constant δ(2P)²≤1/250 above.
+
+## 11. Explicit low-case letter bounds
+
+For a walker staying on the right of the low separator, the two height facts
+give the claimed sandwich. If p_g(k)=r, then fact (a) gives
+H_r≥kδ-ε, so the first letter to the right with height at least kδ-ε
+satisfies N(kδ-ε)≤r. If r>N(kδ+2ε), the walker must already have crossed
+the letter N(kδ+2ε); fact (b) would force its height to be at most
+kδ+ε, contradicting the defining lower bound H_{N(kδ+2ε)}≥kδ+2ε.
+Therefore
+N(kδ-ε)≤p_g(k)≤N(kδ+2ε).
+
+For kδ∈[c,c'], this gives p_g(k)∈Q, where
+Q=[N(c-ε),N(c'+2ε)]. At the left endpoint of I', where kδ=c-8ε,
+the upper estimate gives p_g(k)≤N(c-6ε)≤N(c-ε). At the right endpoint,
+where kδ=c'+8ε, the lower estimate gives
+p_g(k)≥N(c'+7ε)≥N(c'+2ε). Since p_g changes by at most one letter at
+each step, it visits every letter of Q. Thus Q⊆p_g(I'). If the actual
+integer tent endpoints are rounded, the same inequalities must include
+the corresponding ±δ endpoint errors; the hypothesis δP²≤1/1000 leaves
+room, but those errors should be written explicitly in the final version.
+Together these inclusions give (★).
+
+The remaining geometric issue is now sharply localized: justify the
+high-central-height implication that h(I') is contained in at most two
+vertices, and check the common-track/separator identification in the
+low case. The periodic-axis and finite-group reductions are otherwise
+accounted for above.
