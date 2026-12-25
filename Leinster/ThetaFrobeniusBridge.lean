@@ -37,7 +37,7 @@ def frobeniusNormalSum (p q : ℕ) : ℕ :=
 theta formula, not merely an analogous expression. -/
 theorem frobenius_eq_theta_rank_one (p q : ℕ) :
     frobeniusNormalSum p q = thetaRankOneNormalSum p q := by
-  simp [frobeniusNormalSum, thetaRankOneNormalSum, thetaPhiOne]
+  rfl
 
 /-- The order of the Frobenius group C_q ⋊ C_p. -/
 def frobeniusOrder (p q : ℕ) : ℕ := p * q
@@ -47,7 +47,7 @@ theorem frobenius_leinster_iff_theta_rank_one
     (p q : ℕ) :
     frobeniusNormalSum p q = 2 * frobeniusOrder p q ↔
       thetaPhiOne q + p * q = 2 * (p * q) := by
-  simp [frobeniusNormalSum, frobeniusOrder, thetaPhiOne]
+  constructor <;> intro h <;> simpa [frobeniusNormalSum, frobeniusOrder, thetaPhiOne] using h
 
 /-- The rank-one theta term is strictly smaller than the complement
 weighted term for p,q >= 2; hence the uncorrected rank-one group
@@ -65,10 +65,10 @@ theorem frobenius_not_leinster
     (p q : ℕ) (hp : 2 ≤ p) (hq : 2 ≤ q) :
     frobeniusNormalSum p q ≠ 2 * frobeniusOrder p q := by
   intro h
-  have h' := (frobenius_leinster_iff_theta_rank_one p q).mp h
-  have hg := rank_one_theta_gap p q hp hq
-  unfold thetaPhiOne at h'
-  unfold thetaPhiOne at hg
-  linarith
+  have h' : 1 + q + p*q = 2*(p*q) := by
+    simpa [frobeniusNormalSum, frobeniusOrder] using h
+  have hg : 1 + q < p*q := by
+    simpa [thetaPhiOne] using rank_one_theta_gap p q hp hq
+  omega
 
 end Leinster
