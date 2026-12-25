@@ -182,18 +182,18 @@ int main() {
     for (size_t j = i + 1;
          j < cores.size() && a.order * cores[j].order * 21 <= LIMIT; ++j) {
       const Core& b = cores[j];
-      // Goursat splitting requires the full core orders to be coprime,
-      // not merely distinct complement primes. This excludes shared
-      // kernel primes and complement/kernel cross-overlaps as well.
-      if (gcd(a.order, b.order) != 1) continue;
+      // Distinct action primes suffice here: every quotient has derived
+      // subgroup an image of the abelian kernel and abelianization a
+      // p-group. The derived-series argument is recorded in the research note.
+      if (a.action_prime == b.action_prime) continue;
       ++pairs;
 
       for (size_t k = j + 1;
            k < cores.size() && a.order * b.order * cores[k].order <= LIMIT;
            ++k) {
         const Core& c = cores[k];
-        if (gcd(a.order, c.order) != 1 ||
-            gcd(b.order, c.order) != 1)
+        if (c.action_prime == a.action_prime ||
+            c.action_prime == b.action_prime)
           continue;
         ++triples;
 
@@ -224,9 +224,12 @@ int main() {
 
         // sigma(n)/n = aa/bb forces n=bb*h and sigma(n)=aa*h.
         for (u64 h = 1, n = bb; n <= max_n; ++h, n += bb) {
-          // The cyclic correction must be coprime to every prime in
-          // all three cores, not just to their complement primes.
-          if (!(n & 1U) || gcd(n, core_product) != 1)
+          // The correction must avoid the three action primes. It may
+          // share primes with the abelian kernels; its common quotient
+          // with a core would have to be both cyclic and p_i-primary.
+          if (!(n & 1U) || n % (u64)a.action_prime == 0 ||
+              n % (u64)b.action_prime == 0 ||
+              n % (u64)c.action_prime == 0)
             continue;
           ++corrections_tested;
           if (sigma[n] == aa * h)
