@@ -41,7 +41,4 @@ theorem known_match : coreMatches 1729 3 833 := by
   set_option maxRecDepth 100000 in
   decide
 
--- Bounded experiment; the output is recorded in the build log.
-#eval scan 2000 3 1000
-
 end Leinster.VariableCoreScan
