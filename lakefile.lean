@@ -12,3 +12,7 @@ lean_lib Leinster where
 /- Separate formalisation track; intentionally not imported by Leinster.lean. -/
 lean_lib Ultracategories where
   roots := #[`Ultracategories]
+
+/- Independent discrete-conformal geometry formalisation. -/
+lean_lib DiscreteConformal where
+  roots := #[`DiscreteConformal]
