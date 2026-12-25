@@ -175,8 +175,10 @@ prime). No examples were found below 38,886,939; see
 research/search_two_abelian_scalar_cores_distinct_actions.cpp.
 
 
-A three-core search with arbitrary abelian scalar kernels and pairwise
-distinct action primes also found no candidate below 38,886,939: all 6,187
-admissible core triples force a correction denominator larger than the
-maximum possible correction order. Details are in
-research/search_three_abelian_scalar_cores.cpp.
+The initial three-core arbitrary-abelian search was withdrawn after an
+audit found that distinct action primes alone do not guarantee Goursat
+splitting when full core orders share primes. The search now requires
+pairwise coprime full core orders and a correction coprime to their product;
+the corrected run is pending. See
+research/search_three_abelian_scalar_cores.cpp and
+research/subrecord-scalar-core-search.md.
