@@ -223,6 +223,15 @@ odd prime r≤31 with t≤10, and every odd prime 31<r≤101 with t≤6.
 Only the same three r=3 matches appeared; no r>3 match was found in
 these bounds.
 
+Finally, the order-three action search was broadened to all fixed-point-free
+C_3-module structures on abelian p-groups, not just scalar actions:
+for p≡1 (mod 3), both nontrivial eigenspaces are allowed independently;
+for p≡2 (mod 3), the irreducible quadratic module over F_(p^2) is allowed
+(with arbitrary module partition type). With m≤1,000,000,
+n≤20,000,000, and t≤15, the exact search again found exactly the same
+three distinct parameter triples. The reproducible implementation is
+research/search_all_fixedpointfree_C3_modules.cpp.
+
 Search scope and caveat: these are exhaustive finite-box arithmetic
 screens, not proofs that no other parameters work and not an infinitude
 proof. They identify promising structural families and exact identities;
