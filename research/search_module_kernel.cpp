@@ -1,0 +1,85 @@
+#include <bits/stdc++.h>
+using namespace std;
+using u64 = uint64_t;
+using u128 = __uint128_t;
+
+static vector<uint32_t> spf;
+
+static u64 elementary_subspace_sum(u64 p, int d) {
+  vector<u128> prev(1, 1);
+  for (int i = 1; i <= d; ++i) {
+    vector<u128> cur(i + 1);
+    cur[0] = cur[i] = 1;
+    for (int j = 1; j < i; ++j) {
+      u128 pexp = 1;
+      for (int z = 0; z < i - j; ++z) pexp *= p;
+      cur[j] = prev[j] + pexp * prev[j - 1];
+    }
+    prev.swap(cur);
+  }
+  u128 ans = 0, pj = 1;
+  for (int j = 0; j <= d; ++j) {
+    ans += prev[j] * pj;
+    pj *= p;
+  }
+  if (ans > numeric_limits<u64>::max())
+    return numeric_limits<u64>::max();
+  return (u64)ans;
+}
+
+int main() {
+  constexpr int M = 10'000'000, N = 100'000'000;
+  spf.resize(M + 1);
+  iota(spf.begin(), spf.end(), 0);
+  for (int p = 2; 1LL * p * p <= M; ++p)
+    if (spf[p] == p)
+      for (long long j = 1LL * p * p; j <= M; j += p)
+        if (spf[j] == j) spf[j] = p;
+
+  vector<uint32_t> sigma(N + 1, 0);
+  for (int d = 1; d <= N; ++d)
+    for (int j = d; j <= N; j += d) sigma[j] += d;
+
+  vector<tuple<int, int, u64, u64, u64, u64>> hits;
+  u64 eligible = 0, tested = 0;
+  for (int m = 2; m <= M; ++m) {
+    int x = m;
+    u128 Dv = 1;
+    bool ok = true;
+    while (x > 1) {
+      int p = spf[x];
+      if (p % 3 != 1) { ok = false; break; }
+      int e = 0;
+      while (x % p == 0) { x /= p; ++e; }
+      u64 local_sum = elementary_subspace_sum(p, e);
+      if (local_sum == numeric_limits<u64>::max()) {
+        ok = false; break;
+      }
+      Dv *= local_sum;
+    }
+    if (!ok) continue;
+    ++eligible;
+
+    // V = product_p (C_p)^e.  D(V) is the product of the
+    // elementary-abelian subgroup-order sums for its Sylow modules.
+    u128 aa = (u128)6 * m;
+    u128 bb = (u128)3 * m + Dv;
+    if (bb > N) continue;
+    u64 a = (u64)aa, b = (u64)bb;
+    u64 g = gcd(a, b);
+    a /= g; b /= g;
+
+    // gcd(a,b)=1 and b*sigma(n)=a*n imply b | n.
+    for (u64 n = b; n <= N; n += b) {
+      if (!(n & 1) || n % 3 == 0) continue;
+      ++tested;
+      if ((u128)sigma[n] * b == (u128)a * n)
+        hits.emplace_back(m, 1, n, a, b, (u64)Dv);
+    }
+  }
+  cerr << "eligible=" << eligible << " tested=" << tested
+       << " hits=" << hits.size() << "\n";
+  for (auto [m, t, n, a, b, dv] : hits)
+    cout << m << " " << t << " " << n << " " << a << "/" << b
+         << " D(V)=" << dv << "\n";
+}
