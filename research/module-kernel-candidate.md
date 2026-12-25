@@ -141,3 +141,63 @@ is not yet formalised. The shortest formal route appears to be:
 This supplies another rigorously checkable finite target, but it does not
 produce a parameterised family and must not be presented as progress
 toward infinitude without a separate construction.
+
+
+## 6. Variable-prime version and an abundancy obstruction
+
+The same construction works formally at the group-theoretic level with
+[
+V_p=(C_p)^2\times C_{13}\times C_{19},
+]
+for a prime (p\equiv1\pmod3), (p\notin\{13,19\}). Choose any
+nonidentity cube root of unity in \(\mathbb F_p\), and use the fixed
+scalars 3 and 7 on the 13- and 19-components. Every scalar difference
+from 1 is nonzero, so the action has order three and \(\alpha-1\)
+is invertible. The same normal-subgroup argument applies.
+
+The kernel subgroup-order sum and core order are
+[
+\sum_{W\le V_p}|W|=280(2p^2+p+1),\qquad |H_p|=741p^2.
+]
+Thus
+[
+D(H_p)=1301p^2+280p+280,
+\qquad
+\frac{\sigma(n)}n=
+\frac{1482p^2}{1301p^2+280p+280}.
+\]
+For the right-hand side in lowest terms, put
+[
+A_p=1482p^2,\quad B_p=1301p^2+280p+280,\quad
+g_p=\gcd(A_p,B_p),\quad d_p=B_p/g_p.
+]
+Any integer solution (n) must be divisible by (d_p), because the
+reduced denominator of \(\sigma(n)/n\) divides (n).
+
+A necessary condition is therefore
+[
+\boxed{\frac{\sigma(d_p)}{d_p}\le
+\frac{A_p}{B_p}.}
+]
+Indeed, if (d_p\mid n), multiplicativity of the abundancy index
+\(\sigma(m)/m\) shows that it cannot decrease when prime exponents
+are raised or new prime factors are added. Hence
+\(\sigma(d_p)/d_p\le\sigma(n)/n\).
+
+An exact-arithmetic bounded scan over all primes
+(7\le p<100000), (p\equiv1\pmod3), (p\notin\{13,19\}),
+found 26 parameters violating this necessary inequality. The first
+violations are
+[
+2251,3361,4483,14713,19927,24943,25339,25867,35911,37957.
+]
+For each such parameter, the corresponding correction equation has
+no solution, regardless of the size of (n). This is a genuine
+per-parameter exclusion, but the scan is finite and does not imply
+that all sufficiently large parameters fail. In particular, many
+parameters in the tested interval survive the obstruction, and the
+criterion alone does not construct a correction or prove infinitude.
+
+At (p=7), (g_p=7), (d_p=9427=11\cdot857), and the known
+correction (n=11^2\cdot857) satisfies the equation. This is a useful
+check that the reduction by (g_p) is essential.
