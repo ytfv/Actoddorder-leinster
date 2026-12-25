@@ -18,20 +18,22 @@ def thetaPhiFour (s : ℤ) : ℤ :=
 theorem thetaPhiTwo_gt_twice_sq (s : ℤ) (hs : 2 ≤ s) :
     2*s^2 < thetaPhiTwo s := by
   unfold thetaPhiTwo
-  have hspos : 0 < s := by omega
-  positivity
+  nlinarith
 
 theorem thetaPhiThree_gt_fourth (s : ℤ) (hs : 2 ≤ s) :
     s^4 < thetaPhiThree s := by
   unfold thetaPhiThree
   have hspos : 0 < s := by omega
-  positivity
+  have hpow : 0 < s^3 := by positivity
+  nlinarith
 
 theorem thetaPhiFour_gt_fifth (s : ℤ) (hs : 2 ≤ s) :
     s^5 < thetaPhiFour s := by
   unfold thetaPhiFour
   have hspos : 0 < s := by omega
-  positivity
+  have hs5 : 0 < s^5 := by positivity
+  have hfactor : 0 < s^5 * (s - 1) := mul_pos hs5 (by omega)
+  nlinarith [hfactor]
 
 /--
 For equal dimension-three blocks, the theta identity is impossible
@@ -52,7 +54,8 @@ theorem twoBlock_dimensionThree_no_solution
   have hq4pos : 0 < q^4 := by positivity
   have hsecond : 0 < thetaPhiThree r + p*r^3 := by
     have : 0 < thetaPhiThree r := lt_trans hr4pos hrPhi
-    positivity
+    have hpterm : 0 < p*r^3 := by positivity
+    linarith
   have hfirst : 0 < thetaPhiThree q := lt_trans hq4pos hqPhi
   have hA : p*r^3 < thetaPhiThree r + p*r^3 := by linarith
   have hB : q^4 * (p*r^3) < thetaPhiThree q * (p*r^3) := by
@@ -115,7 +118,7 @@ theorem twoBlock_dimensionTwo_p3_no_solution
   have hA : 0 < 5*r^2 := by positivity
   have hB : 0 < thetaPhiTwo q := by
     unfold thetaPhiTwo
-    positivity
+    nlinarith
   have hC : 10*q^2*r^2 <
       thetaPhiTwo q*(5*r^2) := by
     have := mul_lt_mul_of_pos_right hqPhi hA
