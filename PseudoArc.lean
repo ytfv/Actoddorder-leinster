@@ -1,1 +1,2 @@
 import PseudoArc.ClosedCase
+import PseudoArc.WalkerSeparation
