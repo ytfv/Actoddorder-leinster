@@ -184,3 +184,8 @@ Search scope and caveat: these are exhaustive finite-box arithmetic
 screens, not proofs that no other parameters work and not an infinitude
 proof. They identify promising structural families and exact identities;
 they do not silently promote arithmetic matches to verified groups.
+
+
+## Strategy decision (2026-12-25): theta lifting shelved
+
+Theta lifting is **not** an active or approved attack line. Do not allocate further mathematical or Lean-development time to theta lifts, theta-style prime recovery, or formalising that approach unless the project owner explicitly reopens it. Any historical calculations or branches containing theta-related experiments are archival records only; they are not current proof obligations, milestones, or recommended next steps. Do not describe theta lifting as promising, pending, or something to continue. The infinitude problem remains unresolved; future work must use an independent route and must still prove the exact normal-subgroup classification and an actual infinite family.
