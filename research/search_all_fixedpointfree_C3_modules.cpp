@@ -28,6 +28,7 @@ static u128 gaussian(u64 q, int n, int k) {
 }
 
 static u128 subgroup_sum_type(u64 q, const vector<int>& lambda) {
+  if (lambda.empty()) return 1;
   vector<int> conjugate;
   for (int j = 1; j <= lambda[0]; ++j) {
     int count = 0;
