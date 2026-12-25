@@ -23,10 +23,12 @@ noncomputable def cyclicSubgroupEquivDivisors
   let g : G := Classical.choose (IsCyclic.exists_generator (α := G))
   have hg : ∀ x : G, x ∈ Subgroup.zpowers g :=
     Classical.choose_spec (IsCyclic.exists_generator (α := G))
+  have hcardG : Nat.card G = Fintype.card G :=
+    Nat.card_eq_fintype_card (α := G)
   have horder : orderOf g = Fintype.card G := by
     calc
       orderOf g = Nat.card G := orderOf_eq_card_of_forall_mem_zpowers hg
-      _ = Fintype.card G := Nat.card_eq_fintype_card (α := G)
+      _ = Fintype.card G := hcardG
   have hcard_pos : 0 < Fintype.card G := Fintype.card_pos
   let subgroupOfDivisor
       (d : {d : ℕ // d ∈ Nat.divisors (Fintype.card G)}) : Subgroup G :=
@@ -46,7 +48,7 @@ noncomputable def cyclicSubgroupEquivDivisors
     { toFun := fun H =>
         ⟨Nat.card H,
           Nat.mem_divisors.mpr
-            ⟨by simpa [Nat.card_eq_fintype_card] using H.card_subgroup_dvd_card,
+            ⟨by simpa [hcardG] using H.card_subgroup_dvd_card,
               hcard_pos.ne'⟩⟩
       invFun := subgroupOfDivisor
       left_inv := ?_
@@ -113,7 +115,10 @@ theorem normalSubgroupOrderSum_cyclic
     _ = ∑ d : {d : ℕ // d ∈ Nat.divisors (Fintype.card G)}, d.1 := by
           exact Equiv.sum_comp e (fun d : {d : ℕ // d ∈ Nat.divisors (Fintype.card G)} => d.1)
     _ = (Nat.divisors (Fintype.card G)).sum id := by
-          exact Finset.sum_attach (Nat.divisors (Fintype.card G)) (fun d : ℕ => d)
+          change
+            (∑ d ∈ (Nat.divisors (Fintype.card G)).attach, d.1) =
+              (Nat.divisors (Fintype.card G)).sum id
+          exact Finset.sum_attach _ _
 
 noncomputable section
 
