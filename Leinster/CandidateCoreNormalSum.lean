@@ -62,7 +62,7 @@ noncomputable def candidateCoreNormalSubgroupEquiv :
         ⟨candidateHSubgroupMap K, candidateHSubgroupMap_normal K⟩
   left_inv N := by
     by_cases htop : N.1 = ⊤
-    · simp [candidateCoreNormalSubgroupEquiv, htop]
+    · simp [htop]
     · have hle : N.1 ≤ CandidateH := by
         rcases candidateCore_normal_le_H_or_top N.1 N.2 with hle | htop'
         · exact hle
@@ -73,7 +73,7 @@ noncomputable def candidateCoreNormalSubgroupEquiv :
   right_inv o := by
     cases o with
     | none =>
-        simp [candidateCoreNormalSubgroupEquiv, candidateH_ne_top]
+        simp [candidateH_ne_top]
     | some K =>
         have hne : candidateHSubgroupMap K ≠ ⊤ := by
           intro htop
@@ -81,7 +81,7 @@ noncomputable def candidateCoreNormalSubgroupEquiv :
           apply top_le_iff.mp
           rw [← htop]
           exact candidateHSubgroupMap_le K
-        simp [candidateCoreNormalSubgroupEquiv, hne]
+        simp [hne]
         apply Subgroup.ext
         intro x
         constructor
@@ -99,7 +99,8 @@ theorem candidateCore_normalSubgroupOrderSum :
   classical
   letI : Fintype (Subgroup CandidateH) := SetLike.instFintype
   haveI : IsCyclic CandidateH := candidateH_isCyclic
-  let e := candidateCoreNormalSubgroupEquiv
+  let e : NormalSubgroups CandidateCore ≃ Option (Subgroup CandidateH) :=
+    candidateCoreNormalSubgroupEquiv
   have hsumOption :
       (∑ o : Option (Subgroup CandidateH), Nat.card (e.symm o).1) =
         Nat.card CandidateCore +
@@ -118,7 +119,7 @@ theorem candidateCore_normalSubgroupOrderSum :
     normalSubgroupOrderSum CandidateCore =
         ∑ N : NormalSubgroups CandidateCore, Nat.card N.1 := rfl
     _ = ∑ o : Option (Subgroup CandidateH), Nat.card (e.symm o).1 := by
-          exact Fintype.sum_equiv (M := ℕ) e
+          exact Fintype.sum_equiv e
             (fun N => Nat.card N.1)
             (fun o => Nat.card (e.symm o).1)
             (by intro N; simp)
