@@ -40,14 +40,16 @@ theorem secondCandidateHSubgroupMap_card (K : Subgroup SecondCandidateH) :
   let e : K ≃* secondCandidateHSubgroupMap K :=
     Subgroup.equivMapOfInjective K SecondCandidateH.subtype
       (by intro x y h; exact Subtype.ext h)
-  exact Nat.card_congr e.toEquiv
+  classical
+  exact Fintype.card_congr e.toEquiv
 
 /-- Normal subgroups of the core are the subgroups of SecondCandidateH, plus the
 whole core. -/
 noncomputable def secondCandidateCoreNormalSubgroupEquiv :
     NormalSubgroups SecondCandidateCore ≃ Option (Subgroup SecondCandidateH) where
-  toFun N :=
-    if h : N.1 = ⊤ then none else some (N.1.subgroupOf SecondCandidateH)
+  toFun N := by
+    classical
+    exact if h : N.1 = ⊤ then none else some (N.1.subgroupOf SecondCandidateH)
   invFun
     | none => ⟨⊤, inferInstance⟩
     | some K =>
