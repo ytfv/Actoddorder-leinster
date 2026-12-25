@@ -278,3 +278,57 @@ most 38,886,939.
 This covers products of two such prime-kernel Frobenius cores; it does not
 cover arbitrary nonabelian cores or products of three or more nonabelian
 factors.
+
+
+## Family V: products of two arbitrary abelian-module scalar cores
+
+The next search broadens Family IV from cyclic prime kernels to **arbitrary
+finite abelian kernels**. Each core has the form
+\[
+H_i=V_i\rtimes C_{p_i^{t_i}},
+\]
+where every prime divisor q of |V_i| satisfies q ≡ 1 (mod p_i), and the
+complement acts by a scalar automorphism of exact order p_i on every Sylow
+component. Thus the action is fixed-point-free and preserves every subgroup
+of V_i.
+
+For m=|V|, d=D(V), and z=p^t, the normal-subgroup classification gives
+\[
+D(V\rtimes C_{p^t})=d\frac{z-1}{p-1}+zm.
+\]
+The center of every quotient of H is a p-group. Consequently, if two cores
+have disjoint prime supports, Goursat's common quotient is trivial; the same
+holds between either core and a cyclic correction C_n whose order is
+coprime to both supports. Therefore all normal subgroups of
+H_1 × H_2 × C_n split, and the exact target is
+\[
+\frac{\sigma(n)}n=
+\frac{2|H_1||H_2|}{D(H_1)D(H_2)}.
+\]
+
+The reproducible program is **research/search_two_abelian_scalar_cores.cpp**.
+It enumerates every eligible abelian kernel type and every complement
+exponent subject to the total order bound, retaining only cores with
+D(H)<2|H| (a necessary condition because all other factors have
+abundancy greater than one). It then checks every pair of cores with
+disjoint prime supports and every possible odd cyclic correction coprime
+to both supports.
+
+The run produced:
+- eligible abelian-kernel configurations: 479,193;
+- core records with D(H)<2|H|: 686,759;
+- pairs with disjoint prime supports and product order within the bound:
+  442,787;
+- correction multiples tested exactly: 39;
+- exact hits: **zero**.
+
+The code uses Birkhoff's formula for subgroup counts of each abelian
+primary component, exact integer arithmetic for the rational target, and
+a divisor sieve for sigma. The bound is 38,886,939 throughout.
+
+This search includes arbitrary finite abelian kernels in each of two
+nonabelian factors, but it requires disjoint prime supports between the
+factors and a cyclic correction coprime to both. It does not cover
+non-scalar actions, nonabelian kernels, shared-support products, or
+three or more nonabelian factors. It is a bounded negative result for this
+construction family, not a universal lower bound and not an infinitude proof.
