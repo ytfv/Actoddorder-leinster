@@ -78,9 +78,13 @@ theorem repeated_three_iterates_forces_square
     f (f x) = x := by
   rcases hrepeat with h | h | h
   · have hx : f x = f (f x) := congrArg f h
-    exact hinj hx
+    calc
+      f (f x) = f x := hx.symm
+      _ = x := h.symm
   · exact h.symm
   · have hx : x = f x := hinj h
-    exact (congrArg f hx).symm
+    calc
+      f (f x) = f x := h.symm
+      _ = x := hx.symm
 
 end PseudoArc
