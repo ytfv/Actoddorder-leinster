@@ -117,13 +117,13 @@ theorem secondCandidateCore_central_mod_normal_pow_27
       have h : orderOf x.left ∣ Fintype.card SecondCandidateV := orderOf_dvd_card
       simpa [hcard] using h
     exact (orderOf_dvd_iff_pow_eq_one).mp hdvd
-  have hpow' : x.left ^ (69630 * 358) ∈ W := by
+  have hpow' : x.left ^ (69630 * 64240) ∈ W := by
     rw [pow_mul]
-    exact W.pow_mem hpow 358
-  have hexp : x.left ^ (69630 * 358) = x.left := by
-    have hnum : 69630 * 358 = 1 + 87451 * 135 := by norm_num
+    exact W.pow_mem hpow 64240
+  have hexp : x.left ^ (69630 * 64240) = x.left := by
+    have hnum : 69630 * 64240 = 1 + 87451 * 51149 := by norm_num
     calc
-      x.left ^ (69630 * 358) = x.left ^ (1 + 87451 * 135) := by rw [hnum]
+      x.left ^ (69630 * 64240) = x.left ^ (1 + 87451 * 51149) := by rw [hnum]
       _ = x.left * (x.left ^ 87451) ^ 135 := by
         rw [pow_add, pow_mul]
         simp
