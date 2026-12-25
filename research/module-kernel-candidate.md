@@ -196,18 +196,21 @@ are raised or new prime factors are added. Hence
 \(\sigma(d_p)/d_p\le\sigma(n)/n\).
 
 An exact-arithmetic bounded scan over all primes
-(7\le p<100000), (p\equiv1\pmod3), (p\notin\{13,19\}),
-found 26 parameters violating this necessary inequality. The first
+\(7\le p<1000000\), \(p\equiv1\pmod3\), \(p\notin\{13,19\}\),
+tested 39,229 parameters. Factoring \(B_p\) and evaluating its divisor
+sum exactly, 137 parameters violate the necessary inequality. The first
 violations are
-[
+\[
 2251,3361,4483,14713,19927,24943,25339,25867,35911,37957.
-]
+\]
 For each such parameter, the corresponding correction equation has
-no solution, regardless of the size of (n). This is a genuine
+no solution, regardless of the size of \(n\). This is a genuine
 per-parameter exclusion, but the scan is finite and does not imply
-that all sufficiently large parameters fail. In particular, many
-parameters in the tested interval survive the obstruction, and the
-criterion alone does not construct a correction or prove infinitude.
+that all sufficiently large parameters fail. Many parameters in the
+tested interval survive the obstruction, and the criterion alone does
+not construct a correction or prove infinitude. The test is simply
+\(\sigma(B_p)>1482p^2\) for \(p>7\), so it can be reproduced using
+integer factorisation and an exact divisor-sum computation.
 
 At (p=7), (g_p=7), (d_p=9427=11\cdot857), and the known
 correction (n=11^2\cdot857) satisfies the equation. This is a useful
