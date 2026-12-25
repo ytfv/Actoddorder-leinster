@@ -1,5 +1,7 @@
 import Mathlib
 
+set_option maxRecDepth 1000000
+
 /-!
 # Brunault's odd-order Leinster example: exact arithmetic
 
