@@ -136,114 +136,96 @@ The new Lean arithmetic certificates are in `Leinster/ZMArithmetic.lean` (theore
 
 Source for the ZM formula and multiplicativity: De Medts–Maróti, *Perfect numbers and finite groups*, especially the ZM-group normal-subgroup formula and the coprime-composition-factor multiplicativity discussion: https://cage.ugent.be/~tdemedts/preprints/leinster.pdf
 
-## Variable-complement and elementary-module searches (2026-12-25)
+## Variable-complement and module searches (2026-12-25)
 
-The order-three cyclic-complement search was expanded to allow arbitrary
-prime powers in the cyclic kernel parameter m (not just squarefree m).
-The initial M=N=100,000,000 run reported only the two already recorded
-cyclic-kernel corrections, but its code applied the denominator bound
-before reducing the target fraction. That could discard valid cases.
-The cyclic search code has now been corrected; the full 100-million rerun
-is pending. An independent corrected search with M=50,000,000,
-N=20,000,000, and 1≤t≤23 found only
-(m,t,n)=(1729,3,833) and (87451,3,69725).
+### Completed scalar order-three search over all abelian kernels
 
-A separate generalized-action sweep used M=1,000,000, N=20,000,000,
-odd primes r≤31, and t≤10, with all prime factors of m congruent to
-1 modulo r. It found no additional corrections. This smaller r-sweep
-should not be conflated with the M=N=100,000,000 order-three search.
+Consider
+\[
+H=V\rtimes C_{3^t},
+\]
+where the action factors through a quotient of order three and acts by a
+nontrivial scalar of order three on every primary component of the finite
+abelian kernel V. Every subgroup of V is then invariant. If
+\(m=|V|\), \(d=D(V)\), and \(q=3^t\), the predicted normal-subgroup sum is
+\[
+D(H)=m q+d\,\sigma(3^{t-1})
+    =m q+d(q-1)/2.
+\]
+For a cyclic correction C_n, the exact target is
+\[
+\frac{\sigma(n)}n
+ =\frac{4mq}{2mq+d(q-1)}.
+\]
 
-A further search replaced the cyclic complement by E=(C_3)^k acting
-through a nontrivial character E→C_3. Let
-  S_k = sum_{W ≤ (C_3)^(k-1)} |W|
-      = sum_{j=0}^{k-1} [k-1 choose j]_3 3^j.
-A crucial correction to the first exploratory calculation is that every
-complement subgroup K not contained in ker(χ) contributes |V|, not just
-the whole complement E. Thus the correct predicted normal-subgroup sum is
-  D(H)=sigma(m) S_k + m (S_{k+1}-S_k),
-where S_{k+1} is the subgroup-order sum of E itself. The earlier apparent
-k=3 hit (m,n)=(931,881) was spurious because it omitted these intermediate
-subgroups; it is explicitly rejected.
+The reproducible search is research/search_all_abelian_module_towers.cpp.
+It enumerates every abelian p-group type in every eligible primary
+component with \(m\le10^8\), using Birkhoff's subgroup-count formula,
+and tests odd corrections \(n\le10^8\) coprime to 3. The action is
+restricted to the scalar order-three family; arbitrary non-scalar
+representations are not covered by this search.
 
-With the corrected formula, the exact bounded search found no new
-corrections for k≥2 in the tested ranges. This correction is important:
-the spurious 22,145,697-order arithmetic match is not a valid candidate
-and must not be cited as one.
+An earlier version rejected cases using the unreduced denominator, which
+was unsound. The corrected code first reduces the rational target and uses
+only safe bounds. In particular, if
+\[
+g=\gcd(4mq,(2m+d)q-d),
+\]
+then \(g\mid4md\), so the reduced denominator b satisfies
+\[
+b>\frac{q-1}{4m}.
+\]
+Thus \(m,n\le10^8\) forces \(q=3^t\le4\cdot10^{16}\), hence
+\(t\le34\). The search was run in disjoint exponent intervals covering
+all \(1\le t\le34\).
 
-A further extension allows elementary abelian Sylow modules. For
-V=(C_7)^2×C_13×C_19, let C_3 act by nontrivial order-three scalars on
-each prime-primary component. The subgroup-order sum of V is
-  (1+7+2·7^2)(1+13)(1+19)=29,680.
-Then H=V⋊C_3 has order 36,309 and predicted normal-subgroup sum
-  36,309+29,680=65,989.
-The initial M=N=100,000,000 elementary-module search reported this as
-the only match, but it used the same unsafe pre-reduction denominator
-filter. The search code has now been corrected and the full rerun is
-pending. An independent corrected exact search with M=N=20,000,000,
-for elementary modules and action primes r≤101 at t=1, found only this
-candidate.
-The cyclic correction n=103,697=11^2·857 has sigma(n)=114,114, and
-  65,989·114,114=2·(36,309·103,697).
-This gives a third mathematically verified odd-order nonabelian Leinster
-group, of order 3,765,134,373. The complete group-theoretic argument is
-written in research/module-candidate-proof.md. Its Lean formalisation is
-still outstanding; the current Lean file checks the exact arithmetic only.
+It examined 6,992,352 eligible kernel orders and 7,310,147 abelian-kernel
+configurations, with 3,962,479 active target cases and 47,791,189 correction
+multiples. It found exactly these three arithmetic hits:
+- \((m,t,n,D(V))=(1729,3,833,2240)\);
+- \((m,t,n,D(V))=(12103,1,103697,29680)\);
+- \((m,t,n,D(V))=(87451,3,69725,111216)\).
 
-The search was then extended to the full elementary-module tower
-V⋊C_(3^t), with the action factoring through C_3. The core sum formula is
-  D(H)=D(V) sigma(3^(t-1)) + |V| 3^t.
-The initial SPF/divisor-sieve search with |V|≤100,000,000,
-n≤100,000,000, and t≤15 reported exactly two matches:
-- (|V|,t,n)=(1729,3,833), the earlier cyclic-kernel candidate;
-- (|V|,t,n)=(12103,1,103697), the elementary-module candidate above.
-However, it used the unsafe pre-reduction denominator filter. The
-search code has now been corrected; its full 100-million rerun is
-pending. The reproducible C++ search is
-research/search_module_tower.cpp.
+The corresponding groups have orders 38,886,939, 3,765,134,373, and
+164,633,066,325, respectively. The first and second constructions are
+formalised in Lean. The third has a complete group-theoretic proof in
+research/module-candidate-proof.md and certified arithmetic in
+Leinster/ModuleKernelArithmetic.lean; its semidirect-product classification
+is not yet formalised in Lean. These three examples are pairwise
+non-isomorphic, but this finite search does not prove infinitude.
 
-The search was broadened again from elementary-abelian Sylow modules to
-all finite abelian p-group structures in each Sylow component, under
-the scalar order-three action on each component. The initial
-m,n≤100,000,000, t≤15 run reported three matches:
-- (m,t,n,D(V))=(1729,3,833,2240);
-- (12103,1,103697,29680);
-- (87451,3,69725,111216).
-However, the initial code had an unsafe pre-reduction denominator
-filter and an unchecked integer conversion. Both have now been fixed;
-the full 100-million rerun is pending. An independent corrected Python search over all abelian p-group types
-under scalar order-three action, with m,n≤1,000,000 and 1≤t≤26,
-found exactly the same three parameter triples. The exponent cutoff is
-exhaustive in this smaller box by the same denominator bound. This search covers the
-scalar-action family, not arbitrary non-scalar representations. The
-reproducible implementation is
-research/search_all_abelian_module_towers.cpp.
+### Other bounded searches
 
-A second sweep over all abelian p-group kernel types allowed the action
-prime r to vary. With m≤1,000,000 and n≤20,000,000, it tested every
-odd prime r≤31 with t≤10, and every odd prime 31<r≤101 with t≤6.
-Only the same three r=3 matches appeared; no r>3 match was found in
-these bounds.
+A separate generalized-action sweep used \(m\le1,000,000\),
+\(n\le20,000,000\), odd primes \(r\le31\), and \(t\le10\), with all
+prime factors of m congruent to 1 modulo r. A further sweep tested
+\(31<r\le101\) with \(t\le6\). Only the same three r=3 matches appeared
+in these bounds; no r>3 match was found.
 
-Finally, the order-three action search was broadened to all fixed-point-free
-C_3-module structures on abelian p-groups, not just scalar actions:
-for p≡1 (mod 3), both nontrivial eigenspaces are allowed independently;
-for p≡2 (mod 3), the irreducible quadratic module over F_(p^2) is allowed
-(with arbitrary module partition type). The first run reported the same
-three parameter triples for m≤1,000,000, n≤20,000,000, and t≤15, but its
-Dv cutoff (Dv>N) and pre-reduction denominator test were unsound. The
-search has been corrected to use the necessary bound Dv≤6mN, reduce the
-fraction before checking the denominator, and range-check before integer
-conversion. A corrected Python rerun with m≤1,000,000, n≤20,000,000, and t≤15
-found 24 module-structure hits collapsing to the same three distinct
-parameter triples. The corrected C++ implementation is
-research/search_all_fixedpointfree_C3_modules.cpp; its independent rerun
-is still pending.
+For a complement \(E=(C_3)^k\) acting through a nontrivial character
+\(E\to C_3\), the correct normal-subgroup sum is
+\[
+D(H)=\sigma(m)S_k+m(S_{k+1}-S_k),
+\]
+where \(S_k\) is the subgroup-order sum of \((C_3)^{k-1}\). Every
+complement subgroup outside the character kernel contributes |V|. The
+earlier apparent k=3 hit (m,n)=(931,881) omitted these intermediate
+subgroups and is spurious; it must not be cited as a candidate.
 
-Search scope and caveat: these are exhaustive finite-box arithmetic
-screens, not proofs that no other parameters work and not an infinitude
-proof. They identify promising structural families and exact identities;
-they do not silently promote arithmetic matches to verified groups.
+A broader fixed-point-free C3-module search also allows non-scalar
+modules:
+for p congruent to 1 modulo 3 it permits both nontrivial eigenspaces, and
+for p congruent to 2 modulo 3 it permits irreducible quadratic modules over
+\(\mathbb F_{p^2}\), with arbitrary module partition type. Its earlier
+three-hit run used unsafe cutoffs. The code has been corrected to use the
+necessary bound \(D(V)\le6mN\), reduce before testing denominators, and
+range-check conversions; the corrected rerun is still pending. Its earlier
+hit count is provisional and must not be conflated with the completed
+scalar-action search above.
 
+These are finite, construction-specific arithmetic screens. They do not
+exclude other kernels, actions, complements, or correction groups, and they
+do not establish an infinite family.
 
 ## Strategy decision (2026-12-25): theta lifting shelved
 
