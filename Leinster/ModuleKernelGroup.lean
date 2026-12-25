@@ -60,7 +60,7 @@ noncomputable def moduleKernelScalarAut : MulAut ModuleKernelV :=
 theorem moduleKernelScalarAut_cube :
     moduleKernelScalarAut ^ 3 = 1 := by
   ext x
-  apply Multiplicative.toAdd_injective
+  apply (Equiv.injective Multiplicative.toAdd)
   change moduleKernelScalarAddEquiv
       (moduleKernelScalarAddEquiv
         (moduleKernelScalarAddEquiv x.toAdd)) = x.toAdd
