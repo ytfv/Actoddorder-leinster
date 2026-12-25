@@ -44,6 +44,39 @@ theorem card_le_card_of_pairwise_relative_mem
   have hcard := Fintype.card_le_of_injective φ hφ
   simpa using hcard
 
+/-- A subgroup occupying at least half the ambient finite group has index
+at most two. -/
+theorem subgroup_index_le_two_of_card_bound
+    {G : Type*} [Group G] [Fintype G]
+    (H : Subgroup G)
+    (hbound : Fintype.card G ≤ 2 * Fintype.card H) :
+    H.index ≤ 2 := by
+  classical
+  have hmul : Fintype.card H * H.index = Fintype.card G := by
+    simpa only [Nat.card_eq_fintype_card] using H.card_mul_index
+  have hpos : 0 < Fintype.card H := by
+    exact Fintype.card_pos_iff.mpr ⟨⟨1, one_mem H⟩⟩
+  have hmul_le : Fintype.card H * H.index ≤ Fintype.card H * 2 := by
+    calc
+      Fintype.card H * H.index = Fintype.card G := hmul
+      _ ≤ 2 * Fintype.card H := hbound
+      _ = Fintype.card H * 2 := by omega
+  exact Nat.le_of_mul_le_mul_left hmul_le hpos
+
+/-- Pairwise relative translates lying in H, together with a half-sized
+walker set, force H to have index at most two. In the drifting-axis case H
+is the image in G of the orientation-preserving axis stabilizer. -/
+theorem subgroup_index_le_two_of_pairwise_relative_mem
+    {G : Type*} [Group G] [Fintype G]
+    (S : Finset G) (H : Subgroup G)
+    (hS : S.Nonempty)
+    (hpair : ∀ g ∈ S, ∀ f ∈ S, f⁻¹ * g ∈ H)
+    (hhalf : Fintype.card G ≤ 2 * S.card) :
+    H.index ≤ 2 := by
+  have hSsmall := card_le_card_of_pairwise_relative_mem S H hS hpair
+  have hbound : Fintype.card G ≤ 2 * Fintype.card H := by omega
+  exact subgroup_index_le_two_of_card_bound H hbound
+
 /-- The closed-periodic counting conclusion, isolated from the geometric
 claim that the tree stabilizer has order at most two. -/
 theorem closed_periodic_group_card_le_four
