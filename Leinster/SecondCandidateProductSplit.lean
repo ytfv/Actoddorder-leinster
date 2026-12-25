@@ -52,7 +52,7 @@ theorem secondCandidateCorrection_normalSubgroupOrderSum :
     rw [Nat.card_eq_fintype_card]
     norm_num [SecondCandidateCorrection]
   rw [hcard]
-  norm_num [Nat.divisors]
+  native_decide
 
 /-- The 38,886,939-order secondCandidate is a Leinster group. -/
 theorem secondCandidateGroup_isLeinster : IsLeinster SecondCandidateGroup := by
