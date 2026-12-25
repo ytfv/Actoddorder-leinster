@@ -210,9 +210,10 @@ m,n≤100,000,000, t≤15 run reported three matches:
 - (87451,3,69725,111216).
 However, the initial code had an unsafe pre-reduction denominator
 filter and an unchecked integer conversion. Both have now been fixed;
-the full 100-million rerun is pending. A separate corrected Python
-search over all abelian p-group types with m,n≤1,000,000 and t=1 found
-only the elementary-module candidate. This search covers the
+the full 100-million rerun is pending. An independent corrected Python search over all abelian p-group types
+under scalar order-three action, with m,n≤1,000,000 and 1≤t≤26,
+found exactly the same three parameter triples. The exponent cutoff is
+exhaustive in this smaller box by the same denominator bound. This search covers the
 scalar-action family, not arbitrary non-scalar representations. The
 reproducible implementation is
 research/search_all_abelian_module_towers.cpp.
