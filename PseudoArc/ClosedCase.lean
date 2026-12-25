@@ -44,7 +44,7 @@ theorem subgroup_index_le_two_of_card_bound
     (hbound : Fintype.card G ≤ 2 * Nat.card H) :
     H.index ≤ 2 := by
   have hmul : Nat.card H * H.index = Nat.card G := H.card_mul_index
-  have hpos : 0 < Nat.card H := Nat.card_pos.mpr ⟨⟨1, one_mem H⟩⟩
+  have hpos : 0 < Nat.card H := Finite.card_pos_iff.mpr ⟨⟨1, one_mem H⟩⟩
   have hbound' : Nat.card G ≤ 2 * Nat.card H := by
     simpa only [Nat.card_eq_fintype_card] using hbound
   have hmul_le : Nat.card H * H.index ≤ Nat.card H * 2 := by
