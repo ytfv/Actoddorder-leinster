@@ -227,9 +227,13 @@ Finally, the order-three action search was broadened to all fixed-point-free
 C_3-module structures on abelian p-groups, not just scalar actions:
 for p≡1 (mod 3), both nontrivial eigenspaces are allowed independently;
 for p≡2 (mod 3), the irreducible quadratic module over F_(p^2) is allowed
-(with arbitrary module partition type). With m≤1,000,000,
-n≤20,000,000, and t≤15, the exact search again found exactly the same
-three distinct parameter triples. The reproducible implementation is
+(with arbitrary module partition type). The first run reported the same
+three parameter triples for m≤1,000,000, n≤20,000,000, and t≤15, but its
+Dv cutoff (Dv>N) and pre-reduction denominator test were unsound. The
+search has been corrected to use the necessary bound Dv≤6mN, reduce the
+fraction before checking the denominator, and range-check before integer
+conversion. The corrected rerun is pending; the earlier three-hit count
+must be treated as provisional. The reproducible implementation is
 research/search_all_fixedpointfree_C3_modules.cpp.
 
 Search scope and caveat: these are exhaustive finite-box arithmetic
