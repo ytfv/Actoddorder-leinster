@@ -48,7 +48,9 @@ theorem candidateZMScalarAut_cube :
         ((candidateZMScalarUnit : ZMod 1729) * x.toAdd)) = x.toAdd
   have hscalar : (candidateZMScalarUnit : ZMod 1729) ^ 3 = 1 := by
     change (653 : ZMod 1729) ^ 3 = 1
-    norm_num
+    rw [← Nat.cast_pow]
+    exact (ZMod.natCast_eq_natCast_iff (653 ^ 3) 1 1729).2
+      (by norm_num [Nat.ModEq])
   calc
     (candidateZMScalarUnit : ZMod 1729) *
         ((candidateZMScalarUnit : ZMod 1729) *
@@ -70,8 +72,8 @@ theorem candidateZMScalarAut_ne_one :
       candidateZMScalarUnit]
   rw [hval] at h'
   have hcast : (653 : ZMod 1729) = 1 := by simpa using h'
-  have hne : (653 : ZMod 1729) ≠ 1 := by norm_num
-  exact hne hcast
+  have hmod := (ZMod.natCast_eq_natCast_iff 653 1 1729).mp hcast
+  norm_num [Nat.ModEq] at hmod
 
 /-- The scalar automorphism has exact order three. -/
 theorem candidateZMScalarAut_order :
@@ -231,8 +233,8 @@ theorem candidateZMScalarAut_moves_one :
   have hcast : (653 : ZMod 1729) = 1 := by
     simpa [candidateZMScalarAut, candidateZMScalarAddEquiv,
       candidateZMScalarUnit] using h'
-  have hne : (653 : ZMod 1729) ≠ 1 := by norm_num
-  exact hne hcast
+  have hmod := (ZMod.natCast_eq_natCast_iff 653 1 1729).mp hcast
+  norm_num [Nat.ModEq] at hmod
 
 /-- The semidirect-product core is genuinely nonabelian. -/
 theorem candidateCore_nonabelian :
@@ -272,7 +274,11 @@ theorem candidateCore_card : Fintype.card CandidateCore = 46683 := by
   calc
     Fintype.card CandidateCore = Fintype.card (CandidateV × CandidateK) :=
       Fintype.card_congr (SemidirectProduct.equivProd (φ := candidateZMAction))
-    _ = 1729 * 27 := by simp [CandidateV, CandidateK, ZMod.card]
+    _ = Fintype.card CandidateV * Fintype.card CandidateK := by
+      exact Fintype.card_prod
+    _ = 1729 * 27 := by
+      rw [← Nat.card_eq_fintype_card, ← Nat.card_eq_fintype_card]
+      norm_num [CandidateV, CandidateK]
     _ = 46683 := by norm_num
 
 /-- The core has odd order. -/
@@ -291,9 +297,14 @@ noncomputable instance : Fintype CandidateGroup := Fintype.ofFinite CandidateGro
 
 /-- The full candidate has the claimed order 38,886,939. -/
 theorem candidateGroup_card : Fintype.card CandidateGroup = 38886939 := by
-  change Fintype.card (CandidateCore × CandidateCorrection) = 38886939
-  rw [Fintype.card_prod, candidateCore_card]
-  norm_num [CandidateCorrection, ZMod.card]
+  calc
+    Fintype.card CandidateGroup =
+        Fintype.card CandidateCore * Fintype.card CandidateCorrection :=
+      Fintype.card_prod
+    _ = 46683 * 833 := by
+      rw [candidateCore_card, ← Nat.card_eq_fintype_card]
+      norm_num [CandidateCorrection] 
+    _ = 38886939 := by norm_num
 
 /-- The full candidate has odd order. -/
 theorem candidateGroup_odd : Odd (Fintype.card CandidateGroup) := by
