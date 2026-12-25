@@ -146,7 +146,12 @@ int main() {
         }
         return;
       }
-      for (u128 local_sum : options[i]) rec(i + 1, Dv * local_sum);
+      u128 limit = (u128)6 * m * N;
+      for (u128 local_sum : options[i]) {
+        // Prune before multiplication so Dv cannot overflow u128.
+        if (local_sum > limit / Dv) continue;
+        rec(i + 1, Dv * local_sum);
+      }
     };
     rec(0, 1);
   }
