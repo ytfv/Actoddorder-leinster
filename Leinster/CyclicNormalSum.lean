@@ -65,11 +65,13 @@ theorem normalSubgroupOrderSum_eq_sum_all_subgroups_of_cyclic
     exact CommGroup.normalizer_eq_top (H : Set G)
   letI : Fintype {H : Subgroup G // H.Normal} := Fintype.ofFinite _
   letI : Fintype (Subgroup G) := Fintype.ofFinite _
-  let e : {H : Subgroup G // H.Normal} ≃ Subgroup G :=
-    { toFun := fun H => H.1
-      invFun := fun H => ⟨H, hnormal H⟩
-      left_inv := by intro H; cases H; rfl
-      right_inv := by intro H; rfl }
+  let e : {H : Subgroup G // H.Normal} ≃ Subgroup G where
+    toFun (H : {H : Subgroup G // H.Normal}) := H.1
+    invFun (H : Subgroup G) := ⟨H, hnormal H⟩
+    left_inv H := by
+      apply Subtype.ext
+      rfl
+    right_inv H := rfl
   calc
     normalSubgroupOrderSum G =
         ∑ H : {H : Subgroup G // H.Normal}, Nat.card H.1 := rfl
@@ -79,7 +81,8 @@ theorem normalSubgroupOrderSum_eq_sum_all_subgroups_of_cyclic
         (fun H => Nat.card H)
         (by
           intro H
-          simp [e])
+          change Nat.card H.1 = Nat.card H.1
+          rfl)
 
 theorem normalSubgroupOrderSum_cyclic
     (G : Type*) [Group G] [Fintype G] [IsCyclic G] :
@@ -99,19 +102,20 @@ theorem normalSubgroupOrderSum_cyclic
             (fun d : {d : ℕ // d ∈ Nat.divisors (Nat.card G)} => d.1)
             (by intro H; exact hcard' H)
     _ = (Nat.divisors (Nat.card G)).sum id := by
+          rw [Nat.card_eq_fintype_card]
           simpa using
-            (Finset.sum_attach (Nat.divisors (Nat.card G)) id)
+            (Finset.sum_attach (Nat.divisors (Fintype.card G)) id)
 
 noncomputable section
 
-local instance : Fintype ↥CandidateH := Fintype.ofFinite _
+local instance : Fintype CandidateL := Fintype.ofFinite _
+local instance : Fintype CandidateH :=
+  Fintype.ofEquiv (CandidateV × CandidateL) candidateHEquivProd.toEquiv.symm
 
 /-- The cyclic index-three subgroup in the concrete core contributes 29,120. -/
 theorem candidateH_normalSubgroupOrderSum :
     normalSubgroupOrderSum CandidateH = 29120 := by
   letI : Fintype CandidateCore := Fintype.ofFinite _
-  letI : Fintype CandidateH :=
-    Fintype.ofFinite _
   letI : IsCyclic CandidateH := candidateH_isCyclic
   rw [normalSubgroupOrderSum_cyclic, candidateH_card]
   norm_num [Nat.divisors]
