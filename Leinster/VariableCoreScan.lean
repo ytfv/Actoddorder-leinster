@@ -72,13 +72,18 @@ theorem known_match : coreMatches 1729 3 833 := by
       rw [show 1729 = 7 * (13 * 19) by norm_num]
       rw [sig_mul_of_coprime (by norm_num [Nat.Coprime] : Nat.Coprime 7 (13 * 19))]
       rw [sig_mul_of_coprime (by norm_num [Nat.Coprime] : Nat.Coprime 13 19)]
-      norm_num [sig, Nat.sum_divisors_prime_pow]
+      norm_num [sig,
+        Nat.sum_divisors_prime_pow (by norm_num : Nat.Prime 7),
+        Nat.sum_divisors_prime_pow (by norm_num : Nat.Prime 13),
+        Nat.sum_divisors_prime_pow (by norm_num : Nat.Prime 19)]
     have hsig9 : sig 9 = 13 := by
-      norm_num [sig, Nat.sum_divisors_prime_pow]
+      norm_num [sig, Nat.sum_divisors_prime_pow (by norm_num : Nat.Prime 3)]
     have hsig833 : sig 833 = 1026 := by
       rw [show 833 = 7 ^ 2 * 17 by norm_num]
       rw [sig_mul_of_coprime (by norm_num [Nat.Coprime] : Nat.Coprime (7 ^ 2) 17)]
-      norm_num [sig, Nat.sum_divisors_prime_pow]
+      norm_num [sig,
+        Nat.sum_divisors_prime_pow (by norm_num : Nat.Prime 7),
+        Nat.sum_divisors_prime_pow (by norm_num : Nat.Prime 17)]
     norm_num [hsig1729, hsig9, hsig833]
 
 end Leinster.VariableCoreScan
