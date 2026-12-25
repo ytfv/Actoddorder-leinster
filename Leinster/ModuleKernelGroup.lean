@@ -47,7 +47,7 @@ noncomputable def moduleKernelScalarAddEquiv :
     rcases x with ⟨⟨x₁, x₂⟩, ⟨y, z⟩⟩
     simp [mul_assoc]
   right_inv x := by
-    rcases x with ⟨⟨x₁, x₂⟩, y, z⟩
+    rcases x with ⟨⟨x₁, x₂⟩, ⟨y, z⟩⟩
     simp [mul_assoc]
   map_add' x y := by
     ext <;> simp [mul_add]
@@ -66,15 +66,15 @@ theorem moduleKernelScalarAut_cube :
       (moduleKernelScalarAddEquiv
         (moduleKernelScalarAddEquiv x.toAdd)) = x.toAdd
   have h7 : (moduleKernelUnit7 : ZMod 7) ^ 3 = 1 := by
-    have h : (653 : ZMod 7) ^ 3 = 1 := by decide
+    have h : (653 : ZMod 7) ^ 3 = 1 := by norm_num
     simpa [moduleKernelUnit7] using h
   have h13 : (moduleKernelUnit13 : ZMod 13) ^ 3 = 1 := by
-    have h : (653 : ZMod 13) ^ 3 = 1 := by decide
+    have h : (653 : ZMod 13) ^ 3 = 1 := by norm_num
     simpa [moduleKernelUnit13] using h
   have h19 : (moduleKernelUnit19 : ZMod 19) ^ 3 = 1 := by
-    have h : (653 : ZMod 19) ^ 3 = 1 := by decide
+    have h : (653 : ZMod 19) ^ 3 = 1 := by norm_num
     simpa [moduleKernelUnit19] using h
-  rcases x.toAdd with ⟨⟨x₁, x₂⟩, y, z⟩
+  rcases x.toAdd with ⟨⟨x₁, x₂⟩, ⟨y, z⟩⟩
   simp [moduleKernelScalarAddEquiv, h7, h13, h19]
 
 /-- The scalar automorphism is nontrivial. -/
