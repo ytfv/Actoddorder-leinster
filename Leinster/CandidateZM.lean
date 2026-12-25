@@ -48,7 +48,7 @@ theorem candidateZMScalarAut_cube :
         ((candidateZMScalarUnit : ZMod 1729) * x.toAdd)) = x.toAdd
   have hscalar : (candidateZMScalarUnit : ZMod 1729) ^ 3 = 1 := by
     change (653 : ZMod 1729) ^ 3 = 1
-    norm_num
+    decide
   calc
     (candidateZMScalarUnit : ZMod 1729) *
         ((candidateZMScalarUnit : ZMod 1729) *
@@ -70,7 +70,8 @@ theorem candidateZMScalarAut_ne_one :
       candidateZMScalarUnit]
   rw [hval] at h'
   have hcast : (653 : ZMod 1729) = 1 := by simpa using h'
-  norm_num at hcast
+  have hne : (653 : ZMod 1729) ≠ 1 := by decide
+  exact hne hcast
 
 /-- The scalar automorphism has exact order three. -/
 theorem candidateZMScalarAut_order :
@@ -230,7 +231,8 @@ theorem candidateZMScalarAut_moves_one :
   have hcast : (653 : ZMod 1729) = 1 := by
     simpa [candidateZMScalarAut, candidateZMScalarAddEquiv,
       candidateZMScalarUnit] using h'
-  norm_num at hcast
+  have hne : (653 : ZMod 1729) ≠ 1 := by decide
+  exact hne hcast
 
 /-- The semidirect-product core is genuinely nonabelian. -/
 theorem candidateCore_nonabelian :
@@ -267,8 +269,11 @@ theorem candidateCore_nonabelian :
 
 /-- The order of the semidirect-product core. -/
 theorem candidateCore_card : Fintype.card CandidateCore = 46683 := by
-  simp [CandidateCore, CandidateV, CandidateK, Fintype.card_prod]
-  norm_num
+  calc
+    Fintype.card CandidateCore = Fintype.card (CandidateV × CandidateK) :=
+      Fintype.card_congr (SemidirectProduct.equivProd (φ := candidateZMAction))
+    _ = 1729 * 27 := by simp [CandidateV, CandidateK]
+    _ = 46683 := by norm_num
 
 /-- The core has odd order. -/
 theorem candidateCore_odd : Odd (Fintype.card CandidateCore) := by
@@ -286,8 +291,8 @@ noncomputable instance : Fintype CandidateGroup := Fintype.ofFinite CandidateGro
 
 /-- The full candidate has the claimed order 38,886,939. -/
 theorem candidateGroup_card : Fintype.card CandidateGroup = 38886939 := by
-  simp [CandidateGroup, CandidateCorrection, candidateCore_card]
-  norm_num
+  rw [Fintype.card_prod, candidateCore_card]
+  norm_num [CandidateCorrection]
 
 /-- The full candidate has odd order. -/
 theorem candidateGroup_odd : Odd (Fintype.card CandidateGroup) := by
