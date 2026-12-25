@@ -239,7 +239,10 @@ theorem cyclicSquare_product_with_cyclic_correction_isOddOrderLeinster
   refine ⟨cyclicSquare_product_with_cyclic_correction_isLeinster
     r hr G hG hDG, ?_⟩
   rw [Fintype.card_prod, hG]
-  have hcard : Fintype.card (Multiplicative (ZMod (r ^ 2))) = r ^ 2 := by simp
+  have hcard : Fintype.card (Multiplicative (ZMod (r ^ 2))) = r ^ 2 := by
+    rw [Fintype.card_congr
+      (Multiplicative.toAdd : Multiplicative (ZMod (r ^ 2)) ≃ ZMod (r ^ 2))]
+    simp
   rw [hcard]
   have hr2 : Odd (r ^ 2) := by
     rcases hrOdd with ⟨k, hk⟩
