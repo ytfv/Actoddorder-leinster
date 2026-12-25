@@ -7,6 +7,12 @@ non-isomorphic nonabelian finite groups of odd order satisfying
 D(G)=\sum_{N\triangleleft G}|N|=2|G|.
 \]
 
+## Strategy status
+
+**Theta lifting is shelved and is not an active research direction.** Do not spend further time on theta lifts, theta-style prime recovery, or Lean formalisation of that route unless this decision is explicitly reversed. Existing notes or experimental artifacts, if any, are archival only and must not be treated as current proof obligations. The infinitude problem remains open in this repository; pursue independent structural constructions or obstructions instead.
+
+See [`research/strategy-status.md`](research/strategy-status.md) for the standing decision.
+
 ## Build
 
 The project pins Lean and Mathlib to v4.38.0-rc2. GitHub Actions resolves
