@@ -346,3 +346,22 @@ tested 65 exact correction multiples up to total order 38,886,939. It found
 no hit. This broadens the previous disjoint-support search but still excludes
 equal action primes, non-scalar actions, nonabelian kernels, and three-plus
 nonabelian factors. See the sub-record search note for details.
+
+
+## Three arbitrary abelian-module cores (2026-12-25)
+
+The distinct-action-prime Goursat argument extends to three factors. Each
+core H_i=V_i ⋊ C_(p_i^t_i) has p_i-group centers in all normal quotients.
+For pairwise distinct p_i, first split H_2×H_3; a p_1-group quotient of
+that product must be trivial because it restricts to p_1-group quotients
+of the individual factors, which their quotient-center property forbids.
+Thus all normal subgroups split across the three cores. A cyclic correction
+C_n also splits when p_1p_2p_3 is coprime to n; kernel primes may overlap.
+
+The program research/search_three_abelian_scalar_cores.cpp enumerated
+4,167 abelian-kernel configurations and 5,979 core records, checked
+6,187 admissible triples with pairwise distinct action primes, and found
+that all 6,187 reduced correction denominators exceed the maximum possible
+correction order under the 38,886,939 bound. No correction multiples were
+therefore possible and no hit was found. This excludes only this bounded
+three-core scalar family, not other constructions.
