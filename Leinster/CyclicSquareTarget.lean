@@ -214,12 +214,11 @@ theorem cyclicSquare_product_is_leinster
 /-- With a prime r, the actual cyclic correction C_(r^2) completes
 any core satisfying the two exact target equations. -/
 theorem cyclicSquare_product_with_cyclic_correction_isLeinster
-    (r : ℕ) (hr : Nat.Prime r)
+    (r : ℕ) (hr : Nat.Prime r) [NeZero (r ^ 2)]
     (G : Type*) [Group G] [Fintype G]
     (hG : Fintype.card G = cyclicSquareCoreOrder r)
     (hDG : normalSubgroupOrderSum G = cyclicSquareCoreNormalSum r) :
     IsLeinster (G × Multiplicative (ZMod (r ^ 2))) := by
-  letI : NeZero (r ^ 2) := ⟨pow_ne_zero 2 hr.ne_zero⟩
   have hH : Fintype.card (Multiplicative (ZMod (r ^ 2))) = r ^ 2 := by
     rw [Fintype.card_congr
       (Multiplicative.toAdd : Multiplicative (ZMod (r ^ 2)) ≃ ZMod (r ^ 2))]
@@ -230,14 +229,12 @@ theorem cyclicSquare_product_with_cyclic_correction_isLeinster
 
 /-- For odd prime r, the cyclic-square construction preserves odd order. -/
 theorem cyclicSquare_product_with_cyclic_correction_isOddOrderLeinster
-    (r : ℕ) (hr : Nat.Prime r) (hrOdd : Odd r)
+    (r : ℕ) (hr : Nat.Prime r) (hrOdd : Odd r) [NeZero (r ^ 2)]
     (G : Type*) [Group G] [Fintype G]
     (hG : Fintype.card G = cyclicSquareCoreOrder r)
     (hDG : normalSubgroupOrderSum G = cyclicSquareCoreNormalSum r) :
     IsOddOrderLeinster (G × Multiplicative (ZMod (r ^ 2))) := by
   letI : NeZero (r ^ 2) := ⟨pow_ne_zero 2 hr.ne_zero⟩
-  letI : Fintype (ZMod (r ^ 2)) := Fintype.ofFinite _
-  letI : Fintype (Multiplicative (ZMod (r ^ 2))) := Fintype.ofFinite _
   refine ⟨cyclicSquare_product_with_cyclic_correction_isLeinster
     r hr G hG hDG, ?_⟩
   rw [Fintype.card_prod, hG]
@@ -261,7 +258,7 @@ theorem cyclicSquare_product_with_cyclic_correction_isOddOrderLeinster
 /-- A nonabelian core of the required type yields a witness for the
 canonical odd-order nonabelian Leinster predicate. -/
 theorem cyclicSquare_product_hasOddOrderNonabelianLeinster
-    (r : ℕ) (hr : Nat.Prime r) (hrOdd : Odd r)
+    (r : ℕ) (hr : Nat.Prime r) (hrOdd : Odd r) [NeZero (r ^ 2)]
     (G : Type*) [Group G] [Fintype G]
     (hG : Fintype.card G = cyclicSquareCoreOrder r)
     (hDG : normalSubgroupOrderSum G = cyclicSquareCoreNormalSum r)
@@ -269,7 +266,6 @@ theorem cyclicSquare_product_hasOddOrderNonabelianLeinster
     HasOddOrderNonabelianLeinster
       (Fintype.card (G × Multiplicative (ZMod (r ^ 2)))) := by
   letI : NeZero (r ^ 2) := ⟨pow_ne_zero 2 hr.ne_zero⟩
-  letI : Fintype (ZMod (r ^ 2)) := Fintype.ofFinite _
   apply hasOddOrderNonabelianLeinster_of_group
   · exact cyclicSquare_product_with_cyclic_correction_isOddOrderLeinster
       r hr hrOdd G hG hDG
