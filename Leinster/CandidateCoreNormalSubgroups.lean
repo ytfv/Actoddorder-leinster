@@ -41,11 +41,7 @@ theorem candidateCore_normal_le_H_or_top
   · exact Or.inl hNH
   · right
     have hEx : ∃ x : CandidateCore, x ∈ N ∧ x ∉ CandidateH := by
-      by_contra h
-      apply hNH
-      intro x hxN
-      by_contra hxH
-      exact h ⟨x, hxN, hxH⟩
+      exact Set.not_subset.mp hNH
     obtain ⟨x, hxN, hxH⟩ := hEx
     have hk : x.right ∉ candidateZMAction.ker := by
       simpa [CandidateH] using hxH
