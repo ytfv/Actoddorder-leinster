@@ -40,7 +40,13 @@ theorem cyclicSquareCorrection_normalSubgroupOrderSum
     (r : ℕ) (hr : Nat.Prime r) :
     normalSubgroupOrderSum (Multiplicative (ZMod (r ^ 2))) =
       cyclicSquareCorrectionSum r := by
+  classical
+  letI : Fintype (ZMod (r ^ 2)) := Fintype.ofFinite _
   rw [normalSubgroupOrderSum_cyclic]
+  have hcard : Nat.card (Multiplicative (ZMod (r ^ 2))) = r ^ 2 := by
+    rw [Nat.card_eq_fintype_card]
+    simp
+  rw [hcard]
   simp [cyclicSquareCorrectionSum, Nat.divisors_prime_pow hr 2]
 
 /-- The cyclic-square construction has exactly the Leinster product identity. -/
