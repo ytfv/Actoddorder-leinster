@@ -131,6 +131,18 @@ instance : Fintype ModuleKernelCore :=
     ((SemidirectProduct.equivProd :
       ModuleKernelCore ≃ ModuleKernelV × ModuleKernelK).symm)
 
+/-- The mixed abelian kernel has order 17,290? No: 7²·13·19 = 12,103. -/
+theorem moduleKernelV_card : Fintype.card ModuleKernelV = 12103 := by
+  rw [Fintype.card_congr (Multiplicative.toAdd : ModuleKernelV ≃ ModuleKernelAdd)]
+  norm_num [ModuleKernelAdd, Fintype.card_prod]
+
+/-- The semidirect-product core has order 3·7²·13·19 = 36,309. -/
+theorem moduleKernelCore_card : Fintype.card ModuleKernelCore = 36309 := by
+  rw [Fintype.card_congr (SemidirectProduct.equivProd :
+    ModuleKernelCore ≃ ModuleKernelV × ModuleKernelK)]
+  rw [Fintype.card_prod, moduleKernelV_card]
+  norm_num [ModuleKernelK]
+
 end
 
 end Leinster
