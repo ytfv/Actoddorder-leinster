@@ -29,7 +29,8 @@ noncomputable def cyclicSubgroupEquivDivisors
     calc
       orderOf g = Nat.card G := orderOf_eq_card_of_forall_mem_zpowers hg
       _ = Fintype.card G := hcardG
-  have hcard_pos : 0 < Fintype.card G := Fintype.card_pos
+  have hcard_pos : 0 < Fintype.card G := by
+    exact Fintype.card_pos_iff.mpr ⟨1⟩
   let subgroupOfDivisor
       (d : {d : ℕ // d ∈ Nat.divisors (Fintype.card G)}) : Subgroup G :=
     Subgroup.zpowers (g ^ (orderOf g / d.1))
