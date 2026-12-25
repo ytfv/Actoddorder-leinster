@@ -81,8 +81,11 @@ theorem twoBlock_dimensionFour_no_solution
       p^2*q^4*r^4) : False := by
   have hqPhi := thetaPhiFour_gt_fifth q (by omega)
   have hrPhi := thetaPhiFour_gt_fifth r hr
+  have hq0 : 0 < q := by omega
   have hq5pos : 0 < q^5 := by positivity
   have hfirst : 0 < thetaPhiFour q := lt_trans hq5pos hqPhi
+  have hp0 : 0 < p := by omega
+  have hr0 : 0 < r := by omega
   have hA : 0 < p*r^4 := by positivity
   have hrThetaPos : 0 < thetaPhiFour r := lt_trans (by positivity : 0 < r^5) hrPhi
   have hB : p*r^4 < thetaPhiFour r + p*r^4 := by linarith
