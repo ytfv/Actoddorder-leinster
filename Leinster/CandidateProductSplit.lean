@@ -21,7 +21,7 @@ namespace Leinster
 /-- Every element of the cyclic correction factor is killed by 833. -/
 theorem candidateCorrection_exp_833 (a : CandidateCorrection) :
     a ^ 833 = 1 := by
-  have h := pow_card_eq_one a
+  have h : a ^ Fintype.card CandidateCorrection = 1 := pow_card_eq_one
   simpa [CandidateCorrection] using h
 
 /-- The normal-subgroup order sum factors across the candidate product. -/
@@ -51,8 +51,12 @@ theorem candidateCorrection_normalSubgroupOrderSum :
   have hcard : Nat.card CandidateCorrection = 833 := by
     rw [Nat.card_eq_fintype_card]
     norm_num [CandidateCorrection]
-  rw [hcard]
-  norm_num [Nat.divisors]
+  have hdivsum : (Nat.divisors 833).sum id = 1026 := by
+    rw [show 833 = 7 ^ 2 * 17 by norm_num]
+    rw [Nat.Coprime.divisors_mul
+      (by norm_num [Nat.Coprime] : Nat.Coprime (7 ^ 2) 17)]
+    simp [Nat.sum_divisors_prime_pow, Finset.sum_product]
+  rw [hcard, hdivsum]
 
 /-- The 38,886,939-order candidate is a Leinster group. -/
 theorem candidateGroup_isLeinster : IsLeinster CandidateGroup := by
@@ -61,7 +65,6 @@ theorem candidateGroup_isLeinster : IsLeinster CandidateGroup := by
     candidateCore_normalSubgroupOrderSum_value,
     candidateCorrection_normalSubgroupOrderSum,
     candidateGroup_card]
-  norm_num
 
 /-- The concrete candidate is nonabelian. -/
 theorem candidateGroup_nonabelian :
@@ -89,7 +92,8 @@ theorem candidate_has_odd_order_nonabelian_leinster :
   rcases candidateGroup_isOddOrderNonabelianLeinster with ⟨h, hnonabelian⟩
   have h' := hasOddOrderNonabelianLeinster_of_group
     CandidateGroup h hnonabelian
-  simpa [candidateGroup_card] using h'
+  rw [candidateGroup_card] at h'
+  exact h'
 
 /-- The verified candidate inhabits the canonical infinitude predicate. -/
 theorem candidateGroup_hasOddOrderNonabelianLeinster :
@@ -97,6 +101,7 @@ theorem candidateGroup_hasOddOrderNonabelianLeinster :
   have h := hasOddOrderNonabelianLeinster_of_group
     CandidateGroup candidateGroup_isOddOrderNonabelianLeinster.1
       candidateGroup_isOddOrderNonabelianLeinster.2
-  simpa [candidateGroup_card] using h
+  rw [candidateGroup_card] at h
+  exact h
 
 end Leinster
