@@ -493,3 +493,43 @@ The corrected `research/search_three_abelian_scalar_cores.cpp` was compiled with
 - exact hits: **zero**.
 
 For every admissible triple, if the reduced target is \(a/b\), then \(b\mid n\). In all 3,814 cases, \(b\) exceeds \(\min(38,886,939/(|H_1H_2H_3|),4,200)\), so no cyclic correction can fit the total-order bound. Unlike the withdrawn run, this rerun enforces pairwise coprimality of the full core orders and coprimality of the correction with the full core product. This is a valid bounded exclusion for the enumerated three-factor scalar-action family, subject to the stated normal-subgroup classification and exact arithmetic implementation; it is not an infinitude proof or a universal lower bound.
+
+
+## Family VIII: ratio-key search for three coprime prime-kernel cores
+
+A second, ratio-indexed search checks the smaller subfamily
+\[
+H_i=C_{q_i}\rtimes C_{p_i},\qquad p_i,q_i\text{ odd primes},\quad
+p_i\mid q_i-1,
+\]
+with pairwise coprime full core orders and a cyclic correction coprime to
+their product. Here
+\[
+|H_i|=p_iq_i,\qquad D(H_i)=1+q_i+p_iq_i.
+\]
+For a correction \(n\), the exact target is
+\[
+\frac{D(H_1)}{|H_1|}\frac{D(H_2)}{|H_2|}\frac{D(H_3)}{|H_3|}
+=\frac{2n}{\sigma(n)}.
+\]
+The program indexes reduced core abundancy ratios and looks up the exact
+third ratio required by each pair and each possible correction. It does not
+pre-exclude any correction prime: coprimality is checked against the selected
+full core product. This matters because, for example, the pairwise-coprime
+cores \((p,q)=(5,11),(7,19),(17,103)\) admit \(n=3\) under the total-order
+bound, even though that triple does not satisfy the Leinster identity.
+
+A pair of pairwise-coprime cores has order product at least \(21\cdot55\),
+so each core is at most \(N_0/(21\cdot55)=33,668\). A third core has order
+at least 21, giving \(n\le N_0/(21\cdot55\cdot21)=1,603\). The exact run
+of **research/search_three_cyclic_prime_cores.cpp** produced:
+- eligible cores: 1,141;
+- pair checks after order and coprimality pruning: 13,305;
+- exact ratio lookups: 13,305;
+- matching third-core ratios: **zero**;
+- admissible triples: zero;
+- exact hits: **zero**.
+
+This is a finite exclusion for three Frobenius cores with complement order
+exactly \(p_i\) and pairwise coprime full orders. It is independent of, and
+narrower than, the earlier search allowing prime-power complements.
