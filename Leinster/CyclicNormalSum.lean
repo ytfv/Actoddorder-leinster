@@ -75,8 +75,7 @@ theorem normalSubgroupOrderSum_eq_sum_all_subgroups_of_cyclic
   calc
     normalSubgroupOrderSum G =
         ∑ H : {H : Subgroup G // H.Normal}, Nat.card H.1 := by
-          unfold normalSubgroupOrderSum
-          congr 1
+          rfl
     _ = ∑ H : Subgroup G, Nat.card H := by
       symm
       exact Fintype.sum_equiv e.symm
