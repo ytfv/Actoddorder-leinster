@@ -76,7 +76,7 @@ theorem moduleKernelScalarAut_ne_one :
       (f (Multiplicative.ofAdd (((1 : ZMod 7), 0), 0, 0))).toAdd) h
   have hval :
       (moduleKernelScalarAut
-        (Multiplicative.ofAdd ((1 : ZMod 7), 0, 0, 0))).toAdd =
+        (Multiplicative.ofAdd (((1 : ZMod 7), 0), 0, 0))).toAdd =
         ((2, 0), 0, 0) := by
     simp [moduleKernelScalarAut, moduleKernelScalarAddEquiv,
       moduleKernelUnit7, moduleKernelUnit13, moduleKernelUnit19]
