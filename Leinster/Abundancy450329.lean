@@ -40,7 +40,7 @@ theorem residual_coprime :
 /-- The divisor sum of the residual denominator. -/
 theorem residual_denominator_divisor_sum :
     divisorSum 42883 = 47120 := by
-  norm_num [divisorSum]
+  native_decide
 
 /-- The elementary abundancy-outlaw inequality fails in the useful direction:
 the denominator divisor sum is smaller than the target numerator. -/
