@@ -87,9 +87,9 @@ theorem secondCandidateCore_complement_commutator (x : SecondCandidateCore) :
 
 /--
 Every element central modulo a normal subgroup of the secondCandidate core has
-27th power in that subgroup.  The complement generator acts on the cyclic
+27th power in that subgroup. The complement generator acts on the cyclic
 kernel by the fixed-point-free scalar 69631, whose difference from 1 is the
-unit 69630 modulo 87451.  Thus the V-coordinate of a central coset vanishes;
+unit 69630 modulo 87451. Thus the V-coordinate of a central coset vanishes;
 the coset is represented by an element of C27.
 -/
 theorem secondCandidateCore_central_mod_normal_pow_27
@@ -126,8 +126,10 @@ theorem secondCandidateCore_central_mod_normal_pow_27
       x.left ^ (69630 * 64240) = x.left ^ (1 + 87451 * 51149) := by rw [hnum]
       _ = x.left * (x.left ^ 87451) ^ 51149 := by
         rw [pow_add, pow_mul]
+        simp only [pow_one]
+      _ = x.left := by
+        rw [horder]
         simp
-      _ = x.left := by simp [horder]
   have hleft : x.left ∈ W := by
     rw [← hexp]
     exact hpow'
