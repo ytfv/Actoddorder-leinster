@@ -149,27 +149,22 @@ order-r actions for odd primes r≤31, with prime factors of m all congruent
 to 1 modulo r. For the same m,n bounds and t≤10, no additional
 corrections were found.
 
-A more promising extension replaces the cyclic complement by
-E=(C_3)^k acting through a nontrivial character E→C_3. Its kernel is
-(C_3)^(k-1). Put
+A further search replaced the cyclic complement by E=(C_3)^k acting
+through a nontrivial character E→C_3. Let
   S_k = sum_{W ≤ (C_3)^(k-1)} |W|
       = sum_{j=0}^{k-1} [k-1 choose j]_3 3^j.
-For a cyclic kernel C_m with every prime divisor 1 mod 3, the normal
-subgroup classification predicts
-  D(H)=sigma(m) S_k + 3^k m.
-The correction equation is
-  (3^k m + sigma(m) S_k) sigma(n) = 2·3^k m n,
-with n odd and coprime to 3. Exact bounded search found:
-- k=3, m=931=7^2·19, sigma(m)=1140, S_3=22, n=881 (prime),
-  D(H)=931·27+1140·22=50,217,
-  sigma(881)=882, and
-  50,217·882=2·(931·27·881).
-This gives a third arithmetic candidate, of order 22,145,697, smaller
-than the earlier 38,886,939 example. The group is
-  (C_931 ⋊ (C_3)^3) × C_881,
-where the action factors through a nontrivial character to C_3.
-The normal-subgroup classification and the character-kernel Goursat
-splitting still need formal proofs.
+A crucial correction to the first exploratory calculation is that every
+complement subgroup K not contained in ker(χ) contributes |V|, not just
+the whole complement E. Thus the correct predicted normal-subgroup sum is
+  D(H)=sigma(m) S_k + m (S_{k+1}-S_k),
+where S_{k+1} is the subgroup-order sum of E itself. The earlier apparent
+k=3 hit (m,n)=(931,881) was spurious because it omitted these intermediate
+subgroups; it is explicitly rejected.
+
+With the corrected formula, the exact bounded search found no new
+corrections for k≥2 in the tested ranges. This correction is important:
+the spurious 22,145,697-order arithmetic match is not a valid candidate
+and must not be cited as one.
 
 A further extension allows elementary abelian Sylow modules. For
 V=(C_7)^2×C_13×C_19, let C_3 act by nontrivial order-three scalars on
@@ -179,7 +174,7 @@ Then H=V⋊C_3 has order 36,309 and predicted normal-subgroup sum
   36,309+29,680=65,989.
 The cyclic correction n=103,697=11^2·857 has sigma(n)=114,114, and
   65,989·114,114=2·(36,309·103,697).
-This is a fourth arithmetic candidate, of order 3,765,134,373.
+This is a third arithmetic candidate, of order 3,765,134,373.
 Here the correction is coprime to the core order. Again, the module
 normal-subgroup classification and full group proof remain to be formalised.
 
