@@ -158,7 +158,6 @@ theorem candidateCore_normalSubgroupOrderSum :
           have hcard : Nat.card CandidateCore = 46683 := by
             rw [Nat.card_eq_fintype_card, candidateCore_card]
           rw [hcard]
-          norm_num
 
 /-- Named value form used by the candidate product certificate. -/
 theorem candidateCore_normalSubgroupOrderSum_value :
