@@ -17,7 +17,7 @@ def towerEquation (m t n : ℕ) : Prop :=
     4 * n * m * 3^t
 
 instance (m t n : ℕ) : Decidable (towerEquation m t n) :=
-  inferInstanceAs (Decidable (_ = _))
+  inferInstanceAs (Decidable (scanSigma n * (2 * m * 3^t + scanSigma m * (3^t - 1)) = 4 * n * m * 3^t))
 
 def scanCores : List ℕ :=
   ([7, 13, 19, 31, 37, 43] : List ℕ).sublists.map (fun l => l.prod)
@@ -41,5 +41,7 @@ def scanTower (bound : ℕ) : List (ℕ × ℕ × ℕ) := Id.run do
 
 example : towerEquation 1729 3 833 := by
   decide
+
+#eval scanTower 1000
 
 end Leinster
