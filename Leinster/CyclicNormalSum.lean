@@ -57,6 +57,7 @@ theorem normalSubgroupOrderSum_eq_sum_all_subgroups_of_cyclic
     (G : Type*) [Group G] [Fintype G] [IsCyclic G] :
     normalSubgroupOrderSum G = ∑ H : Subgroup G, Nat.card H := by
   classical
+  letI : Fintype {H : Subgroup G // H.Normal} := Fintype.ofFinite _
   have hnormal : ∀ H : Subgroup G, H.Normal := by
     intro H
     rw [← Subgroup.normalizer_eq_top_iff]
@@ -97,9 +98,7 @@ theorem normalSubgroupOrderSum_cyclic
             (fun d : {d : ℕ // d ∈ Nat.divisors (Nat.card G)} => d.1)
             (by intro H; rfl)
     _ = (Nat.divisors (Nat.card G)).sum id := by
-          conv_lhs => rw [← Finset.sum_attach, Finset.attach_eq_univ]
-          rw [Nat.card_eq_fintype_card]
-          simp
+          simp [Fintype.sum, Finset.sum_attach]
 
 /-- The cyclic index-three subgroup in the concrete core contributes 29,120. -/
 theorem candidateH_normalSubgroupOrderSum :
