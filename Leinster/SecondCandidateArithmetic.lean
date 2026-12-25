@@ -12,6 +12,11 @@ classification proofs.
 
 namespace Leinster.SecondCandidateArithmetic
 
+/-- The kernel and correction prime factors are prime. -/
+theorem prime_factors_certificate :
+    Nat.Prime 5 ∧ Nat.Prime 7 ∧ Nat.Prime 13 ∧ Nat.Prime 31 ∧ Nat.Prime 2789 := by
+  norm_num
+
 /-- The kernel parameter has only prime divisors congruent to one mod three. -/
 theorem kernel_factorisation : 87451 = 7 * 13 * 31 ^ 2 := by norm_num
 
