@@ -135,3 +135,55 @@ Thus the standard ZM normal-subgroup formula and coprime-order multiplicativity 
 The new Lean arithmetic certificates are in `Leinster/ZMArithmetic.lean` (theorems prefixed `second_zm_`). They check the ZM congruences, divisor sums, coprimality, and final integer identity. **They do not yet formalise the general ZM normal-subgroup classification theorem itself**; that remains a group-theoretic dependency to prove or cite explicitly. This is a second example, not an infinitude argument.
 
 Source for the ZM formula and multiplicativity: De Medts–Maróti, *Perfect numbers and finite groups*, especially the ZM-group normal-subgroup formula and the coprime-composition-factor multiplicativity discussion: https://cage.ugent.be/~tdemedts/preprints/leinster.pdf
+
+## Variable-complement and elementary-module searches (2026-12-25)
+
+The order-three cyclic-complement search was expanded to allow arbitrary
+prime powers in the cyclic kernel parameter m (not just squarefree m).
+For M=10,000,000, N=20,000,000, and 1≤t≤15, an exact SPF-based search
+found only the two already recorded cyclic-kernel corrections:
+(m,t,n)=(1729,3,833) and (87451,3,69725).
+
+The same exact search was generalized from an order-three action to
+order-r actions for odd primes r≤31, with prime factors of m all congruent
+to 1 modulo r. For the same m,n bounds and t≤10, no additional
+corrections were found.
+
+A more promising extension replaces the cyclic complement by
+E=(C_3)^k acting through a nontrivial character E→C_3. Its kernel is
+(C_3)^(k-1). Put
+  S_k = sum_{W ≤ (C_3)^(k-1)} |W|
+      = sum_{j=0}^{k-1} [k-1 choose j]_3 3^j.
+For a cyclic kernel C_m with every prime divisor 1 mod 3, the normal
+subgroup classification predicts
+  D(H)=sigma(m) S_k + 3^k m.
+The correction equation is
+  (3^k m + sigma(m) S_k) sigma(n) = 2·3^k m n,
+with n odd and coprime to 3. Exact bounded search found:
+- k=3, m=931=7^2·19, sigma(m)=1140, S_3=22, n=881 (prime),
+  D(H)=931·27+1140·22=50,217,
+  sigma(881)=882, and
+  50,217·882=2·(931·27·881).
+This gives a third arithmetic candidate, of order 22,145,697, smaller
+than the earlier 38,886,939 example. The group is
+  (C_931 ⋊ (C_3)^3) × C_881,
+where the action factors through a nontrivial character to C_3.
+The normal-subgroup classification and the character-kernel Goursat
+splitting still need formal proofs.
+
+A further extension allows elementary abelian Sylow modules. For
+V=(C_7)^2×C_13×C_19, let C_3 act by nontrivial order-three scalars on
+each prime-primary component. The subgroup-order sum of V is
+  (1+7+2·7^2)(1+13)(1+19)=29,680.
+Then H=V⋊C_3 has order 36,309 and predicted normal-subgroup sum
+  36,309+29,680=65,989.
+The cyclic correction n=103,697=11^2·857 has sigma(n)=114,114, and
+  65,989·114,114=2·(36,309·103,697).
+This is a fourth arithmetic candidate, of order 3,765,134,373.
+Here the correction is coprime to the core order. Again, the module
+normal-subgroup classification and full group proof remain to be formalised.
+
+Search scope and caveat: these are exhaustive finite-box arithmetic
+screens, not proofs that no other parameters work and not an infinitude
+proof. They identify promising structural families and exact identities;
+they do not silently promote arithmetic matches to verified groups.
