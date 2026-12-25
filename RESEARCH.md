@@ -367,3 +367,16 @@ currently claimed. The separate prime-kernel triple search in
 research/search_three_cyclic_cores.cpp has pairwise-disjoint supports and
 remains a valid, narrower finite search.
 
+
+
+## Three coprime prime-kernel Frobenius cores (2026-12-25)
+
+The ratio-indexed program research/search_three_cyclic_prime_cores.cpp
+checks products of three groups C_q ⋊ C_p with p,q odd primes and p|q−1,
+requiring pairwise coprime full core orders and a cyclic correction coprime
+to their product. It enumerates 1,141 cores, performs 13,305 pair checks
+and exact ratio lookups, and finds no matching third-core ratio or exact hit.
+The correction search includes all odd n up to 1,603; it does not globally
+exclude 3 or 7, since admissibility depends on the chosen triple. This is a
+bounded result for complement order p, not for arbitrary prime-power
+complements. See the sub-record search note for details.
