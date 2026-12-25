@@ -112,7 +112,7 @@ local instance : Fintype CandidateH := Fintype.ofFinite _
 local instance : IsCyclic CandidateH := candidateH_isCyclic
 
 /-- The cyclic subgroup CandidateH contributes 29,120. -/
-theorem candidateH_normalSubgroupOrderSum :
+theorem candidateH_normalSubgroupOrderSum_local :
     normalSubgroupOrderSum CandidateH = 29120 := by
   have hcard : Fintype.card CandidateH = 15561 := by
     simpa [Nat.card_eq_fintype_card] using candidateH_card
@@ -143,7 +143,7 @@ theorem candidateCore_normalSubgroupOrderSum :
   have hsumHval :
       (∑ K : Subgroup CandidateH, Nat.card K) = 29120 := by
     rw [← normalSubgroupOrderSum_eq_sum_all_subgroups_of_cyclic CandidateH]
-    exact candidateH_normalSubgroupOrderSum
+    exact candidateH_normalSubgroupOrderSum_local
   calc
     normalSubgroupOrderSum CandidateCore =
         ∑ N : NormalSubgroups CandidateCore, Nat.card N.1 := rfl
