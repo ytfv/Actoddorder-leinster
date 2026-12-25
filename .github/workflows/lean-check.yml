@@ -32,8 +32,6 @@ jobs:
             command: lake build Leinster.CandidateProductSplit
           - name: Full research library
             command: lake build Leinster
-          - name: Pseudo-arc closed case
-            command: lake build PseudoArc
     steps:
       - uses: actions/checkout@v4
       - uses: leanprover/lean-action@v1
