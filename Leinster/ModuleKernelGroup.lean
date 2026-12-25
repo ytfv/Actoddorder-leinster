@@ -1,4 +1,5 @@
 import Mathlib
+import Leinster.ModuleKernelArithmetic
 import Mathlib.GroupTheory.SpecificGroups.Cyclic
 
 /-!
@@ -11,6 +12,14 @@ classification and normal-sum calculation are developed separately.
 -/
 
 namespace Leinster
+
+private theorem moduleKernel_scalar_action_cube
+    {R : Type*} [CommRing R] (u x : R) (hu : u ^ 3 = 1) :
+    u * (u * (u * x)) = x := by
+  calc
+    u * (u * (u * x)) = u ^ 3 * x := by ring
+    _ = 1 * x := by rw [hu]
+    _ = x := by ring
 
 noncomputable section
 
@@ -66,16 +75,20 @@ theorem moduleKernelScalarAut_cube :
       (moduleKernelScalarAddEquiv
         (moduleKernelScalarAddEquiv x.toAdd)) = x.toAdd
   have h7 : (moduleKernelUnit7 : ZMod 7) ^ 3 = 1 := by
-    have h : (653 : ZMod 7) ^ 3 = 1 := by norm_num
-    simpa [moduleKernelUnit7] using h
+    simpa [moduleKernelUnit7, moduleKernel_common_scalar] using
+      moduleKernel_scalar_cube.1
   have h13 : (moduleKernelUnit13 : ZMod 13) ^ 3 = 1 := by
-    have h : (653 : ZMod 13) ^ 3 = 1 := by norm_num
-    simpa [moduleKernelUnit13] using h
+    simpa [moduleKernelUnit13, moduleKernel_common_scalar] using
+      moduleKernel_scalar_cube.2.1
   have h19 : (moduleKernelUnit19 : ZMod 19) ^ 3 = 1 := by
-    have h : (653 : ZMod 19) ^ 3 = 1 := by norm_num
-    simpa [moduleKernelUnit19] using h
+    simpa [moduleKernelUnit19, moduleKernel_common_scalar] using
+      moduleKernel_scalar_cube.2.2
   rcases x.toAdd with ⟨⟨x₁, x₂⟩, ⟨y, z⟩⟩
-  simp [moduleKernelScalarAddEquiv, h7, h13, h19]
+  ext <;> simp only [moduleKernelScalarAddEquiv]
+  · exact moduleKernel_scalar_action_cube _ _ h7
+  · exact moduleKernel_scalar_action_cube _ _ h7
+  · exact moduleKernel_scalar_action_cube _ _ h13
+  · exact moduleKernel_scalar_action_cube _ _ h19
 
 /-- The scalar automorphism is nontrivial. -/
 theorem moduleKernelScalarAut_ne_one :
@@ -89,7 +102,8 @@ theorem moduleKernelScalarAut_ne_one :
         (Multiplicative.ofAdd (((1 : ZMod 7), 0), (0, 0)))).toAdd =
         ((2, 0), (0, 0)) := by
     simp [moduleKernelScalarAut, moduleKernelScalarAddEquiv,
-      moduleKernelUnit7, moduleKernelUnit13, moduleKernelUnit19]
+      moduleKernelUnit7, moduleKernelUnit13, moduleKernelUnit19,
+      moduleKernel_common_scalar]
   have hcast : (2 : ZMod 7) = 1 := by
     have := congrArg (fun x : ModuleKernelAdd => x.1.1) h'
     simpa [hval] using this
