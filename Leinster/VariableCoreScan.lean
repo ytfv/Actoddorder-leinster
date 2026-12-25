@@ -20,24 +20,24 @@ instance (m : ℕ) : Decidable (eligibleCore m) := by
   unfold eligibleCore
   infer_instance
 
-def matches (m t n : ℕ) : Prop :=
+def coreMatches (m t n : ℕ) : Prop :=
   eligibleCore m ∧ 0 < t ∧ 0 < n ∧ Odd n ∧ Nat.Coprime n 3 ∧
   (m * 3^t + sig m * sig (3^(t-1))) * sig n =
     2 * (m * 3^t * n)
 
-instance (m t n : ℕ) : Decidable (matches m t n) := by
-  unfold matches
+instance (m t n : ℕ) : Decidable (coreMatches m t n) := by
+  unfold coreMatches
   infer_instance
 
 /-- Exhaustive over the specified finite box, not an infinitude proof. -/
 def scan (M T N : ℕ) : List (ℕ × ℕ × ℕ) :=
   ((List.range (M+1)).filter eligibleCore).flatMap fun m =>
     ((List.range T).map (· + 1)).flatMap fun t =>
-      ((List.range (N+1)).filter fun n => matches m t n).map
+      ((List.range (N+1)).filter fun n => coreMatches m t n).map
         fun n => (m,t,n)
 
 /-- The existing candidate lies in the arithmetic search space. -/
-theorem known_match : matches 1729 3 833 := by
+theorem known_match : coreMatches 1729 3 833 := by
   native_decide
 
 -- Bounded experiment; the output is recorded in the build log.
