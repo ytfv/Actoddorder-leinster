@@ -13,7 +13,7 @@ import Leinster.Infinitude
 The center of every normal quotient of the ZM core has exponent dividing
 27. The cyclic correction factor has exponent dividing 833, and these
 exponents are coprime. The general Goursat criterion therefore gives
-coordinate splitting and multiplicativity of the normal-subgroup sum.
+coordinate splitting and multiplicativity of the normal-subgroup order sum.
 -/
 
 namespace Leinster
@@ -43,16 +43,14 @@ theorem candidateGroup_normalSum_mul :
     exact candidateCore_central_mod_normal_pow_27
       (firstAxisKernel N) hK g hcenter
 
-
 /-- The cyclic correction factor has normal-subgroup order sum 1,026. -/
 theorem candidateCorrection_normalSubgroupOrderSum :
     normalSubgroupOrderSum CandidateCorrection = 1026 := by
   rw [normalSubgroupOrderSum_cyclic]
-  have hcard : Nat.card CandidateCorrection = 833 := by
-    rw [Nat.card_eq_fintype_card]
+  have hcard : Fintype.card CandidateCorrection = 833 := by
     norm_num [CandidateCorrection]
   rw [hcard]
-  norm_num [Nat.divisors]
+  native_decide
 
 /-- The 38,886,939-order candidate is a Leinster group. -/
 theorem candidateGroup_isLeinster : IsLeinster CandidateGroup := by
@@ -80,7 +78,6 @@ theorem candidateGroup_isOddOrderNonabelianLeinster :
       ∃ x y : CandidateGroup, x * y ≠ y * x := by
   exact ⟨⟨candidateGroup_isLeinster, candidateGroup_odd⟩,
     candidateGroup_nonabelian⟩
-
 
 /-- The concrete 38,886,939-order group inhabits the infinitude target's
 canonical-order predicate. -/
