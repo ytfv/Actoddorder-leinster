@@ -80,9 +80,7 @@ theorem normalSubgroupOrderSum_eq_sum_all_subgroups_of_cyclic
     Equiv.ofBijective eFun hbij
   calc
     normalSubgroupOrderSum G =
-        ∑ H : {H : Subgroup G // H.Normal}, Nat.card H.1 := by
-          unfold normalSubgroupOrderSum
-          congr 1
+        ∑ H : {H : Subgroup G // H.Normal}, Nat.card H.1 := rfl
     _ = ∑ H : Subgroup G, Nat.card H := by
       exact Fintype.sum_equiv e
         (fun H : {H : Subgroup G // H.Normal} => Nat.card H.1)
