@@ -1,3 +1,6 @@
+set_option maxRecDepth 1000000
+set_option maxHeartbeats 2000000
+
 import Mathlib
 import Leinster.CandidateCoreNormalSubgroups
 import Leinster.CyclicNormalSum
@@ -40,7 +43,7 @@ theorem candidateHSubgroupMap_card (K : Subgroup CandidateH) :
   let e : K ≃* candidateHSubgroupMap K :=
     Subgroup.equivMapOfInjective K CandidateH.subtype
       (by intro x y h; exact Subtype.ext h)
-  exact (Nat.card_congr e.toEquiv).symm
+  exact Nat.card_congr e.toEquiv.symm
 
 /-- Normal subgroups of the core are the subgroups of CandidateH, plus the
 whole core. -/
@@ -49,6 +52,7 @@ noncomputable def candidateCoreNormalSubgroupEquiv :
   classical
   let toCore : NormalSubgroups CandidateCore → Option (Subgroup CandidateH) :=
     fun N => by
+      classical
       by_cases htop : N.1 = ⊤
       · exact none
       · have hle : N.1 ≤ CandidateH := by
