@@ -41,6 +41,15 @@ theorem side_invariant_of_unit_steps
           omega
   exact hside b hab (by rfl)
 
+/-- The low-height margin used in the enlarged tent window makes occupation
+of the central letter impossible. -/
+theorem low_height_forbids_occupation
+    (H c ε level : ℝ)
+    (hH : H < c - 9 * ε)
+    (hlevel : c - 8 * ε ≤ level)
+    (hoccupied : H ≥ level - ε) : False := by
+  linarith
+
 /-- Among finitely many walkers none of which occupies q, at least half
 lie on one fixed side of q. The chosen side is represented by one of the
 two filters in the disjunction. -/
