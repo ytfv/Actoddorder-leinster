@@ -8,6 +8,6 @@ theorem secondCandidateH_normalSubgroupOrderSum :
     normalSubgroupOrderSum SecondCandidateH = 1445808 := by
   letI : IsCyclic SecondCandidateH := secondCandidateH_isCyclic
   rw [normalSubgroupOrderSum_cyclic, secondCandidateH_card]
-  norm_num [Nat.divisors]
+  norm_num [Nat.divisors] <;> decide
 
 end Leinster
