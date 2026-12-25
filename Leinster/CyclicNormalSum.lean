@@ -77,8 +77,10 @@ theorem normalSubgroupOrderSum_eq_sum_all_subgroups_of_cyclic
           congr 1
           exact Subsingleton.elim _ _
     _ = ∑ H : Subgroup G, Nat.card H := by
-      simpa [e] using
-        (Equiv.sum_comp e (fun H : Subgroup G => Nat.card H))
+      exact Fintype.sum_equiv e
+        (fun H : {H : Subgroup G // H.Normal} => Nat.card H.1)
+        (fun H : Subgroup G => Nat.card H)
+        (by intro H; rfl)
 
 theorem normalSubgroupOrderSum_cyclic
     (G : Type*) [Group G] [Fintype G] [IsCyclic G] :
