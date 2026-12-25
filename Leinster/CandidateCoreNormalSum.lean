@@ -105,7 +105,7 @@ theorem candidateCore_normalSubgroupOrderSum :
         Nat.card CandidateCore +
           ∑ K : Subgroup CandidateH, Nat.card K := by
     rw [Fintype.sum_option]
-    simp only [e, candidateCoreNormalSubgroupEquiv]
+    simp only [e, candidateCoreNormalSubgroupEquiv, Subgroup.card_top]
     congr 1
     apply Finset.sum_congr rfl
     intro K hK
