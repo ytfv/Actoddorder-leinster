@@ -150,9 +150,12 @@ identity this should imply that h(I') is contained in a set of at most two
 vertices. This implication still needs to be written from the exact
 definitions of letters and the lifted path.
 
-Once h(I') is contained in at most two vertices, periodicity gives
-z h(t)=h(t+P) in that set. Hence z permutes a set of at most two vertices,
-so z² fixes a vertex. Trivial vertex stabilizers imply z²=1. If z=1, this
+Once h(I') is contained in a set S of at most two vertices, choose t so
+that t,t+P,t+2P all lie in I' (the window is much longer than 2P under the
+stated bound). The three vertices h(t), z h(t), z² h(t) all lie in S.
+Since S has at most two elements, two of these three are equal. Because z
+is invertible, this implies z fixes a vertex or z² fixes a vertex; in either
+case z² fixes a vertex. Trivial vertex stabilizers imply z²=1. If z=1, this
 is the closed case. Otherwise z is an edge inversion of order two and
 h(t+2P)=h(t).
 
