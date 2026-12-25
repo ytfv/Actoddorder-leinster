@@ -98,8 +98,8 @@ theorem normalSubgroupOrderSum_cyclic
             (fun d : {d : ℕ // d ∈ Nat.divisors (Nat.card G)} => d.1)
             (by intro H; rfl)
     _ = (Nat.divisors (Nat.card G)).sum id := by
-          change (∑ d ∈ (Nat.divisors (Nat.card G)).attach, d.1) =
-            (Nat.divisors (Nat.card G)).sum id
+          change (Nat.divisors (Nat.card G)).attach.sum
+            (fun d => d.1) = (Nat.divisors (Nat.card G)).sum id
           rw [Finset.sum_attach]
 
 /-- The cyclic index-three subgroup in the concrete core contributes 29,120. -/
