@@ -80,7 +80,7 @@ noncomputable def candidateCoreNormalSubgroupEquiv :
         rcases candidateCore_normal_le_H_or_top N.1 N.2 with hle | htop'
         · exact hle
         · exact (htop htop').elim
-      simp [htop]
+      simp only [htop]
       apply Subtype.ext
       exact Subgroup.map_subgroupOf_eq_of_le hle
   · intro o
@@ -96,7 +96,7 @@ noncomputable def candidateCoreNormalSubgroupEquiv :
           apply top_le_iff.mp
           rw [← htop]
           exact candidateHSubgroupMap_le K
-        simp [hne]
+        simp only [hne]
         apply Subgroup.ext
         intro x
         constructor
@@ -122,7 +122,6 @@ theorem candidateCore_normalSubgroupOrderSum :
   classical
   letI : Fintype CandidateCore := Fintype.ofFinite _
   letI : Fintype (Subgroup CandidateH) := SetLike.instFintype
-  haveI : IsCyclic CandidateH := candidateH_isCyclic
   let e : NormalSubgroups CandidateCore ≃ Option (Subgroup CandidateH) :=
     candidateCoreNormalSubgroupEquiv
   have hsumOption :
