@@ -102,9 +102,11 @@ The Lean file also proves:
   of an odd-order group has index at least three, at least seven proper
   normal subgroups are required.
 
-These are useful structural constraints: any successful core must have
-many normal subgroups and cannot be cyclic or have the simplest
-three-normal-subgroup Frobenius structure.
+These are useful structural constraints: for \(r\ge7\), the sum of
+proper normal subgroup orders is \(r^2-r-1>2|B|/3\). Since every proper
+subgroup of an odd-order group has order at most \(|B|/3\), there must be
+at least three proper normal subgroups (including the trivial subgroup),
+so the core cannot have exactly three normal subgroups.
 
 ## Status
 
