@@ -3,7 +3,7 @@ using namespace std;
 using u64 = uint64_t;
 using u128 = __uint128_t;
 
-static u128 upow(u64 p, int e) {
+static u128 gcd128(u128 a, u128 b) {\n  while (b != 0) { u128 r = a % b; a = b; b = r; }\n  return a;\n}\n\nstatic u128 upow(u64 p, int e) {
   u128 x = 1;
   for (int i = 0; i < e; ++i) x *= p;
   return x;
@@ -108,8 +108,10 @@ int main() {
     }
 
     function<void(int, u128)> rec = [&](int i, u128 Dv) {
-      // Dv>N cannot yield a correction n<=N.
-      if (Dv > N) return;
+      // For q=3^t >= 3, the reduced denominator b satisfies
+      // b >= Dv*(q-1)/(4*m*q) >= Dv/(6*m).  Hence Dv>6*m*N
+      // is a safe rejection for every t>=1.
+      if (Dv > (u128)6 * m * N) return;
       if (i == (int)options.size()) {
         ++configurations;
         u64 q = 3;
@@ -118,10 +120,13 @@ int main() {
           // Clear the factor 1/2 in sigma(3^(t-1)).
           u128 aa = (u128)4 * m * q;
           u128 bb = (u128)2 * m * q + Dv * (q - 1);
-          if (bb > N) continue;
-          u64 a = (u64)aa, b = (u64)bb;
-          u64 g = gcd(a, b);
-          a /= g; b /= g;
+          // Since gcd(aa,bb) <= aa, bb>aa*N safely implies
+          // that the reduced denominator exceeds N.  Do not test bb>N
+          // before reducing: a large common factor can make b small.
+          if (bb > aa * (u128)N) continue;
+          u128 g = gcd128(aa, bb);
+          u64 a = (u64)(aa / g), b = (u64)(bb / g);
+          if (b > N || b % 2 == 0 || b % 3 == 0 || a <= b) continue;
           ++active;
 
           // gcd(a,b)=1 and b*sigma(n)=a*n imply b | n.
