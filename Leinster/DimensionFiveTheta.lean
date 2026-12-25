@@ -29,7 +29,10 @@ theorem thetaPhiFive_gt_sixth (s : ℤ) (hs : 2 ≤ s) :
   have hsminus : 0 < s - 1 := by omega
   have hfactor : 0 < (s - 1) * (s^2 + s + 1) :=
     mul_pos hsminus (by positivity)
-  have hcube : 1 < s^3 := by nlinarith [hfactor]
+  have hcube : 1 < s^3 := by
+    have hprod : 0 ≤ (s - 2) * (s^2 + 2*s + 4) :=
+      mul_nonneg (by omega) (by positivity)
+    nlinarith
   have hsix : 0 < s^6 := by positivity
   have hpow : s^6 < s^9 := by
     have hfactor' : 0 < s^6 * (s^3 - 1) :=
@@ -71,8 +74,11 @@ theorem twoBlock_dimensionFive_no_solution
   have hlarge : p^2*q^5*r^5 <
       thetaPhiFive q * (thetaPhiFive r + p*r^5) := by
     have hbase : p^2*q^5*r^5 < q^6*(p*r^5) := by
-      have := mul_lt_mul_of_pos_right hq (by positivity : 0 < p*q^5*r^5)
-      nlinarith
+      calc
+        p^2*q^5*r^5 = p * (p*q^5*r^5) := by ring
+        _ < q * (p*q^5*r^5) :=
+          mul_lt_mul_of_pos_right hq (by positivity)
+        _ = q^6*(p*r^5) := by ring
     exact lt_trans hbase (lt_trans hlarge1 hlarge2)
   linarith
 
