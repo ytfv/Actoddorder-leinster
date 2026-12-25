@@ -6,13 +6,15 @@ import Leinster.SecondCandidateCoreNormalSum
 import Leinster.CyclicNormalSum
 import Leinster.Infinitude
 
-/-!
-# Goursat splitting for the concrete 38-million-order secondCandidate
+set_option maxRecDepth 100000
+set_option maxHeartbeats 2000000
 
-The center of every normal quotient of the ZM core has exponent dividing
-27. The cyclic correction factor has exponent dividing 69725, and these
-exponents are coprime. The general Goursat criterion therefore gives
-coordinate splitting and multiplicativity of the normal-subgroup sum.
+/-!
+# Coprime-order splitting for the concrete second candidate
+
+The core has order 2,361,177 and the cyclic correction has order 69,725.
+These orders are coprime, so every subgroup of their direct product splits
+across the two axes and the normal-subgroup order sum is multiplicative.
 -/
 
 namespace Leinster
