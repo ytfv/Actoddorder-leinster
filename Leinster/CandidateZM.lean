@@ -291,6 +291,7 @@ noncomputable instance : Fintype CandidateGroup := Fintype.ofFinite CandidateGro
 
 /-- The full candidate has the claimed order 38,886,939. -/
 theorem candidateGroup_card : Fintype.card CandidateGroup = 38886939 := by
+  change Fintype.card (CandidateCore × CandidateCorrection) = 38886939
   rw [Fintype.card_prod, candidateCore_card]
   norm_num [CandidateCorrection]
 
