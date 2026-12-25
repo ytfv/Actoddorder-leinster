@@ -80,7 +80,7 @@ noncomputable def candidateCoreNormalSubgroupEquiv :
         rcases candidateCore_normal_le_H_or_top N.1 N.2 with hle | htop'
         · exact hle
         · exact (htop htop').elim
-      simp only [htop]
+      simp only [htop, if_false]
       apply Subtype.ext
       exact Subgroup.map_subgroupOf_eq_of_le hle
   · intro o
@@ -96,7 +96,8 @@ noncomputable def candidateCoreNormalSubgroupEquiv :
           apply top_le_iff.mp
           rw [← htop]
           exact candidateHSubgroupMap_le K
-        simp only [hne]
+        simp only [hne, if_false]
+        apply congrArg some
         apply Subgroup.ext
         intro x
         constructor
@@ -122,7 +123,6 @@ theorem candidateH_normalSubgroupOrderSum :
 theorem candidateCore_normalSubgroupOrderSum :
     normalSubgroupOrderSum CandidateCore = 75803 := by
   classical
-  letI : Fintype CandidateCore := Fintype.ofFinite _
   letI : Fintype (Subgroup CandidateH) := SetLike.instFintype
   let e : NormalSubgroups CandidateCore ≃ Option (Subgroup CandidateH) :=
     candidateCoreNormalSubgroupEquiv
@@ -132,10 +132,11 @@ theorem candidateCore_normalSubgroupOrderSum :
           ∑ K : Subgroup CandidateH, Nat.card K := by
     rw [Fintype.sum_option (M := ℕ)]
     have hnone : Nat.card (e.symm none).1 = Nat.card CandidateCore := by
-      simp [e, candidateCoreNormalSubgroupEquiv]
+      change Nat.card (⊤ : Subgroup CandidateCore) = Nat.card CandidateCore
+      simp
     have hsome (K : Subgroup CandidateH) :
         Nat.card (e.symm (some K)).1 = Nat.card K := by
-      simp only [e, candidateCoreNormalSubgroupEquiv]
+      change Nat.card (candidateHSubgroupMap K) = Nat.card K
       exact candidateHSubgroupMap_card K
     rw [hnone]
     simp_rw [hsome]
@@ -156,7 +157,8 @@ theorem candidateCore_normalSubgroupOrderSum :
     _ = 75803 := by
           have hcard : Nat.card CandidateCore = 46683 := by
             rw [Nat.card_eq_fintype_card, candidateCore_card]
-          omega
+          rw [hcard]
+          norm_num
 
 /-- Named value form used by the candidate product certificate. -/
 theorem candidateCore_normalSubgroupOrderSum_value :
