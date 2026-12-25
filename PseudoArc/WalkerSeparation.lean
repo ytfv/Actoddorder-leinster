@@ -41,6 +41,21 @@ theorem side_invariant_of_unit_steps
           omega
   exact hside b hab (by rfl)
 
+/-- A walker initially between two letters cannot leave that interval if
+neither boundary letter is ever occupied. This is the discrete form of the
+high-central-height trapping step. -/
+theorem stays_between_two_forbidden_letters
+    (p : ℕ → ℕ) (qL qR a b : ℕ) (hab : a ≤ b)
+    (hstep : ∀ n, n < b →
+      p (n + 1) ≤ p n + 1 ∧ p n ≤ p (n + 1) + 1)
+    (havoidL : ∀ n, a ≤ n → n ≤ b → p n ≠ qL)
+    (havoidR : ∀ n, a ≤ n → n ≤ b → p n ≠ qR)
+    (hinit : qL < p a ∧ p a < qR) :
+    qL < p b ∧ p b < qR := by
+  have hleft := side_invariant_of_unit_steps p qL a b hab hstep havoidL
+  have hright := side_invariant_of_unit_steps p qR a b hab hstep havoidR
+  exact ⟨hleft.2 hinit.1, hright.1 hinit.2⟩
+
 /-- The low-height margin used in the enlarged tent window makes occupation
 of the central letter impossible. -/
 theorem low_height_forbids_occupation
