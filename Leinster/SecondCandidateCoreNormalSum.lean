@@ -152,7 +152,8 @@ theorem secondCandidateCore_normalSubgroupOrderSum :
     _ = 3806985 := by
           have hcard : Nat.card SecondCandidateCore = 2361177 := by
             rw [Nat.card_eq_fintype_card, secondCandidateCore_card]
-          omega
+          rw [hcard]
+          norm_num
 
 theorem secondCandidateCore_normalSubgroupOrderSum_value :
     normalSubgroupOrderSum SecondCandidateCore = 3806985 :=
