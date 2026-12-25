@@ -131,7 +131,7 @@ instance : Fintype ModuleKernelCore :=
     ((SemidirectProduct.equivProd :
       ModuleKernelCore ≃ ModuleKernelV × ModuleKernelK).symm)
 
-/-- The mixed abelian kernel has order 17,290? No: 7²·13·19 = 12,103. -/
+/-- The mixed abelian kernel has order 7²·13·19 = 12,103. -/
 theorem moduleKernelV_card : Fintype.card ModuleKernelV = 12103 := by
   rw [Fintype.card_congr (Multiplicative.toAdd : ModuleKernelV ≃ ModuleKernelAdd)]
   norm_num [ModuleKernelAdd, Fintype.card_prod]
