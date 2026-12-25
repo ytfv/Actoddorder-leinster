@@ -41,6 +41,7 @@ theorem cyclicSquareCorrection_normalSubgroupOrderSum
   classical
   letI : NeZero (r ^ 2) := ⟨pow_ne_zero 2 hr.ne_zero⟩
   letI : Fintype (ZMod (r ^ 2)) := Fintype.ofFinite _
+  letI : Fintype (Multiplicative (ZMod (r ^ 2))) := Fintype.ofFinite _
   rw [normalSubgroupOrderSum_cyclic]
   have hcard : Nat.card (Multiplicative (ZMod (r ^ 2))) = r ^ 2 := by
     rw [Nat.card_eq_fintype_card]
@@ -234,6 +235,7 @@ theorem cyclicSquare_product_with_cyclic_correction_isOddOrderLeinster
     IsOddOrderLeinster (G × Multiplicative (ZMod (r ^ 2))) := by
   letI : NeZero (r ^ 2) := ⟨pow_ne_zero 2 hr.ne_zero⟩
   letI : Fintype (ZMod (r ^ 2)) := Fintype.ofFinite _
+  letI : Fintype (Multiplicative (ZMod (r ^ 2))) := Fintype.ofFinite _
   refine ⟨cyclicSquare_product_with_cyclic_correction_isLeinster
     r hr G hG hDG, ?_⟩
   rw [Fintype.card_prod, hG]
