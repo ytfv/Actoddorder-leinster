@@ -40,10 +40,15 @@ theorem secondCandidateHSubgroupMap_normal (K : Subgroup SecondCandidateH) :
 /-- The image of a subgroup of SecondCandidateH has the same cardinality. -/
 theorem secondCandidateHSubgroupMap_card (K : Subgroup SecondCandidateH) :
     Nat.card (secondCandidateHSubgroupMap K) = Nat.card K := by
+  classical
+  letI : Fintype SecondCandidateCore := Fintype.ofFinite _
+  letI : Fintype SecondCandidateH := Fintype.ofFinite _
+  letI : Fintype K := Fintype.ofFinite _
+  letI : Fintype (secondCandidateHSubgroupMap K) := Fintype.ofFinite _
   let e : K ≃* secondCandidateHSubgroupMap K :=
     Subgroup.equivMapOfInjective K SecondCandidateH.subtype
       (by intro x y h; exact Subtype.ext h)
-  exact (Nat.card_congr e.toEquiv).symm
+  exact Nat.card_congr e.toEquiv.symm
 
 /-- Normal subgroups of the core are the subgroups of SecondCandidateH, plus the
 whole core. -/
