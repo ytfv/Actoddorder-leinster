@@ -38,7 +38,8 @@ def scan (M T N : ℕ) : List (ℕ × ℕ × ℕ) :=
 
 /-- The existing candidate lies in the arithmetic search space. -/
 theorem known_match : coreMatches 1729 3 833 := by
-  native_decide
+  set_option maxRecDepth 100000 in
+  decide
 
 -- Bounded experiment; the output is recorded in the build log.
 #eval scan 2000 3 1000
