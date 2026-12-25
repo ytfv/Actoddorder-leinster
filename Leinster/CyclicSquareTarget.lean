@@ -49,7 +49,8 @@ theorem cyclicSquareCorrection_normalSubgroupOrderSum
       (Multiplicative.toAdd : Multiplicative (ZMod (r ^ 2)) ≃ ZMod (r ^ 2))]
     simp
   rw [hcard]
-  simp [cyclicSquareCorrectionSum, Nat.divisors_prime_pow hr 2]
+  simp [cyclicSquareCorrectionSum, Nat.divisors_prime_pow hr 2,
+    Finset.sum_range_succ]
 
 /-- The cyclic-square construction has exactly the Leinster product identity. -/
 theorem cyclicSquare_product_leinster_identity (r : ℕ) :
