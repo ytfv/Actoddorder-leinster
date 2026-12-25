@@ -18,17 +18,17 @@ theorem moduleKernel_scalar_modulus_order_three :
     (653 : ZMod 1729)^3 = 1 ∧
     (653 : ZMod 1729) ≠ 1 ∧
     IsUnit ((653 : ZMod 1729) - 1) := by
-  norm_num
+  decide
 
 /-- Explicit inverse for the scalar defining the automorphism. -/
 theorem moduleKernel_scalar_inverse :
     (653 : ZMod 1729) * 1075 = 1 := by
-  norm_num
+  decide
 
 /-- Explicit inverse for the commutator scalar alpha minus one. -/
 theorem moduleKernel_commutator_scalar_inverse :
     ((653 : ZMod 1729) - 1) * 358 = 1 := by
-  norm_num
+  decide
 
 
 /--
@@ -40,14 +40,14 @@ theorem moduleKernel_common_scalar :
     (653 : ZMod 7) = 2 ∧
     (653 : ZMod 13) = 3 ∧
     (653 : ZMod 19) = 7 := by
-  norm_num
+  decide
 
 /-- The common scalar minus one is a unit on every primary coordinate. -/
 theorem moduleKernel_common_scalar_minus_one_units :
     IsUnit ((653 : ZMod 7) - 1) ∧
     IsUnit ((653 : ZMod 13) - 1) ∧
     IsUnit ((653 : ZMod 19) - 1) := by
-  norm_num
+  decide
 
 /-- The common scalar has exact order three on each primary coordinate. -/
 theorem moduleKernel_common_scalar_order_three :
@@ -57,7 +57,7 @@ theorem moduleKernel_common_scalar_order_three :
     (653 : ZMod 7) ≠ 1 ∧
     (653 : ZMod 13) ≠ 1 ∧
     (653 : ZMod 19) ≠ 1 := by
-  norm_num
+  decide
 
 
 /-- The chosen scalar residues all have cube one. -/
@@ -65,21 +65,21 @@ theorem moduleKernel_scalar_cube :
     (2 : ZMod 7)^3 = 1 ∧
     (3 : ZMod 13)^3 = 1 ∧
     (7 : ZMod 19)^3 = 1 := by
-  norm_num
+  decide
 
 /-- None of the three scalar residues is the identity. -/
 theorem moduleKernel_scalar_nontrivial :
     (2 : ZMod 7) ≠ 1 ∧
     (3 : ZMod 13) ≠ 1 ∧
     (7 : ZMod 19) ≠ 1 := by
-  norm_num
+  decide
 
 /-- The difference of each scalar from one is a unit. -/
 theorem moduleKernel_scalar_minus_one_units :
     IsUnit ((2 : ZMod 7) - 1) ∧
     IsUnit ((3 : ZMod 13) - 1) ∧
     IsUnit ((7 : ZMod 19) - 1) := by
-  norm_num
+  decide
 
 
 /-- Subgroup-order sum of the two-dimensional vector space over F_7. -/
