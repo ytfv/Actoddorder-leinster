@@ -134,6 +134,61 @@ in the final proof.
 - Prove that the deck group acts freely on vertices, and formalise the
   finite-tree centre stabilizer bound in the closed case.
 
+
+## 7. High central letters and period doubling
+
+Suppose both central letters have height greater than c'+9ε. For every
+k in I', kδ≤c'+8ε. If a walker completely crossed either central letter
+by tent k, height fact (b) would force its height to be at most
+kδ+ε≤c'+9ε, a contradiction. Thus neither central letter can be crossed
+during I'.
+
+The remaining topological step is to use the fact that these two letters
+bracket the central point on the ordered track: a walker trapped between
+them stays in one of the two central letter components. Via the lift
+identity this should imply that h(I') is contained in a set of at most two
+vertices. This implication still needs to be written from the exact
+definitions of letters and the lifted path.
+
+Once h(I') is contained in at most two vertices, periodicity gives
+z h(t)=h(t+P) in that set. Hence z permutes a set of at most two vertices,
+so z² fixes a vertex. Trivial vertex stabilizers imply z²=1. If z=1, this
+is the closed case. Otherwise z is an edge inversion of order two and
+h(t+2P)=h(t).
+
+Doubling the period does not invalidate the numerical window argument.
+Put Pbar=2P. The original hypothesis gives
+δ Pbar² = 4δP² ≤ 1/250.
+Consequently
+1/(10δPbar) ≥ 25Pbar,
+so a tent window of width 1/(10δ) still contains at least
+25Pbar-2 complete Pbar-period blocks. The axis-overlap estimate then gives
+an overlap of at least
+(25Pbar-2)τ-4Pbar ≥ 21Pbar-2 > 2τ,
+using 1≤τ≤Pbar and Pbar≥2. Thus the earlier objection that doubling
+automatically violates the constants was too strong: the constants can be
+recomputed, and there is ample margin.
+
+## 8. Closed-periodic finite-tree conclusion
+
+If z=1, the periodic lift has finite image on I and I'. Let T₀ be the
+finite subtree spanned by that image. The inclusion (★) gives
+γ_g T₀ ⊆ γ_f T₀. Since γ_g and γ_f are tree automorphisms, both finite
+subtrees have the same number of vertices, so inclusion is equality.
+Therefore γ_f⁻¹γ_g preserves T₀.
+
+Every automorphism preserving a finite tree preserves its centre. The
+centre is either a vertex or the midpoint of an edge. If deck
+transformations have trivial vertex stabilizers, at most the identity can
+fix a vertex centre; if the centre is an edge midpoint, at most the
+identity and the edge inversion can preserve it. Thus the relative
+stabilizer has order at most two. Combined with the half-sized set S,
+this gives |G|≤4, which excludes A₅.
+
+The centre/stabilizer argument is standard but still needs its actual
+simplicial-tree hypotheses and the free-vertex action proved in the Lean
+development.
+
 The tree commutator lemma is established in the cited literature; the
 remaining work is to verify the path/track hypotheses in this construction
 and formalise the finite-tree action.
