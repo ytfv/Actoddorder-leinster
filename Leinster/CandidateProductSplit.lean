@@ -55,6 +55,7 @@ theorem candidateCorrection_normalSubgroupOrderSum :
     rw [show 833 = 7 ^ 2 * 17 by norm_num]
     rw [Nat.Coprime.divisors_mul
       (by norm_num [Nat.Coprime] : Nat.Coprime (7 ^ 2) 17)]
+    rw [Finset.sum_attach]
     simp [Finset.sum_product,
       Nat.sum_divisors_prime_pow (by norm_num : Nat.Prime 7),
       Nat.sum_divisors_prime_pow (by norm_num : Nat.Prime 17)]
