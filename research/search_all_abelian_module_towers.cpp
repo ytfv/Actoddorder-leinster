@@ -3,7 +3,12 @@ using namespace std;
 using u64 = uint64_t;
 using u128 = __uint128_t;
 
-static u128 gcd128(u128 a, u128 b) {\n  while (b != 0) { u128 r = a % b; a = b; b = r; }\n  return a;\n}\n\nstatic u128 upow(u64 p, int e) {
+static u128 gcd128(u128 a, u128 b) {
+  while (b != 0) { u128 r = a % b; a = b; b = r; }
+  return a;
+}
+
+static u128 upow(u64 p, int e) {
   u128 x = 1;
   for (int i = 0; i < e; ++i) x *= p;
   return x;
@@ -125,8 +130,10 @@ int main() {
           // before reducing: a large common factor can make b small.
           if (bb > aa * (u128)N) continue;
           u128 g = gcd128(aa, bb);
-          u64 a = (u64)(aa / g), b = (u64)(bb / g);
-          if (b > N || b % 2 == 0 || b % 3 == 0 || a <= b) continue;
+          u128 ar = aa / g, br = bb / g;
+          if (br > N || ar > numeric_limits<u64>::max()) continue;
+          u64 a = (u64)ar, b = (u64)br;
+          if (b % 2 == 0 || b % 3 == 0 || a <= b) continue;
           ++active;
 
           // gcd(a,b)=1 and b*sigma(n)=a*n imply b | n.
@@ -146,8 +153,10 @@ int main() {
 
   cerr << "eligible=" << eligible << " configurations=" << configurations
        << " active=" << active << " tested=" << tested
-       << " hits=" << hits.size() << "\n";
+       << " hits=" << hits.size() << "
+";
   for (auto [m, t, n, a, b, dv] : hits)
     cout << m << " t=" << t << " n=" << n << " target=" << a << "/" << b
-         << " D(V)=" << dv << "\n";
+         << " D(V)=" << dv << "
+";
 }
