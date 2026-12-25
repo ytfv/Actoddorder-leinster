@@ -92,4 +92,38 @@ theorem candidate_coordinate_action_fixed_points
     scalar_thirteen_fixed_point_eq_zero x13 h13,
     scalar_nineteen_fixed_point_eq_zero x19 h19⟩
 
+/--
+The simultaneous fixed points of the scalar action on the two-dimensional
+F₇-module are trivial.  This is the repeated-coordinate case needed for
+(C₇)² in the mixed elementary-module kernel.
+-/
+theorem candidate_C7sq_action_fixed_points
+    (x : ZMod 7 × ZMod 7)
+    (h₁ : (2 : ZMod 7) * x.1 = x.1)
+    (h₂ : (2 : ZMod 7) * x.2 = x.2) :
+    x = (0, 0) := by
+  obtain ⟨x₁, x₂⟩ := x
+  simp only [Prod.mk.injEq]
+  exact ⟨scalar_seven_fixed_point_eq_zero x₁ h₁,
+    scalar_seven_fixed_point_eq_zero x₂ h₂⟩
+
+/--
+The full mixed module has trivial fixed-point subgroup under the
+coordinatewise scalar action, including both F₇ coordinates.
+-/
+theorem candidate_mixed_module_action_fixed_points
+    (x : (ZMod 7 × ZMod 7) × ZMod 13 × ZMod 19)
+    (h₇₁ : (2 : ZMod 7) * x.1.1 = x.1.1)
+    (h₇₂ : (2 : ZMod 7) * x.1.2 = x.1.2)
+    (h₁₃ : (3 : ZMod 13) * x.2.1 = x.2.1)
+    (h₁₉ : (7 : ZMod 19) * x.2.2 = x.2.2) :
+    x = ((0, 0), 0, 0) := by
+  obtain ⟨⟨x₇₁, x₇₂⟩, x₁₃, x₁₉⟩ := x
+  simp only [Prod.mk.injEq]
+  exact ⟨⟨scalar_seven_fixed_point_eq_zero x₇₁ h₇₁,
+      scalar_seven_fixed_point_eq_zero x₇₂ h₇₂⟩,
+    scalar_thirteen_fixed_point_eq_zero x₁₃ h₁₃,
+    scalar_nineteen_fixed_point_eq_zero x₁₉ h₁₉⟩
+
+
 end Leinster
