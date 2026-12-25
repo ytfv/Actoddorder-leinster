@@ -132,12 +132,10 @@ theorem secondCandidateCore_normalSubgroupOrderSum :
           ∑ K : Subgroup SecondCandidateH, Nat.card K := by
     rw [Fintype.sum_option (M := ℕ)]
     have hnone : Nat.card (e.symm none).1 = Nat.card SecondCandidateCore := by
-      change Nat.card (⊤ : Subgroup SecondCandidateCore) = Nat.card SecondCandidateCore
-      simp
+      simp [e, secondCandidateCoreNormalSubgroupEquiv]
     have hsome (K : Subgroup SecondCandidateH) :
         Nat.card (e.symm (some K)).1 = Nat.card K := by
-      change Nat.card (secondCandidateHSubgroupMap K) = Nat.card K
-      exact secondCandidateHSubgroupMap_card K
+      simp [e, secondCandidateCoreNormalSubgroupEquiv, secondCandidateHSubgroupMap_card]
     rw [hnone]
     congr 1
     apply Finset.sum_congr rfl
