@@ -46,7 +46,7 @@ noncomputable def cyclicSubgroupEquivDivisors
         ⟨Nat.card H,
           Nat.mem_divisors.mpr
             ⟨by simpa [Nat.card_eq_fintype_card] using H.card_subgroup_dvd_card,
-              Nat.card_pos.ne'⟩⟩
+              Fintype.card_pos.ne'⟩⟩
       invFun := subgroupOfDivisor
       left_inv := ?_
       right_inv := ?_ }
@@ -55,7 +55,7 @@ noncomputable def cyclicSubgroupEquivDivisors
     exact hcard ⟨Nat.card H,
       Nat.mem_divisors.mpr
         ⟨by simpa [Nat.card_eq_fintype_card] using H.card_subgroup_dvd_card,
-          Nat.card_pos.ne'⟩⟩
+          Fintype.card_pos.ne'⟩⟩
   · intro d
     apply Subtype.ext
     exact hcard d
@@ -115,7 +115,7 @@ theorem normalSubgroupOrderSum_cyclic
             (fun d : {d : ℕ // d ∈ Nat.divisors (Fintype.card G)} => d.1)
             (by intro H; exact hcard' H)
     _ = (Nat.divisors (Fintype.card G)).sum id := by
-          simp [Finset.sum_attach]
+          exact Finset.sum_attach _ _
 
 noncomputable section
 
