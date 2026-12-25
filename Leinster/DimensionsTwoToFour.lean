@@ -18,6 +18,7 @@ def thetaPhiFour (s : ℤ) : ℤ :=
 theorem thetaPhiTwo_gt_twice_sq (s : ℤ) (hs : 2 ≤ s) :
     2*s^2 < thetaPhiTwo s := by
   unfold thetaPhiTwo
+  have hspos : 0 < s := by omega
   nlinarith
 
 theorem thetaPhiThree_gt_fourth (s : ℤ) (hs : 2 ≤ s) :
@@ -25,15 +26,14 @@ theorem thetaPhiThree_gt_fourth (s : ℤ) (hs : 2 ≤ s) :
   unfold thetaPhiThree
   have hspos : 0 < s := by omega
   have hpow : 0 < s^3 := by positivity
-  nlinarith
+  positivity
 
 theorem thetaPhiFour_gt_fifth (s : ℤ) (hs : 2 ≤ s) :
     s^5 < thetaPhiFour s := by
   unfold thetaPhiFour
   have hspos : 0 < s := by omega
   have hs5 : 0 < s^5 := by positivity
-  have hfactor : 0 < s^5 * (s - 1) := mul_pos hs5 (by omega)
-  nlinarith [hfactor]
+  nlinarith
 
 /--
 For equal dimension-three blocks, the theta identity is impossible
@@ -64,8 +64,10 @@ theorem twoBlock_dimensionThree_no_solution
       thetaPhiThree q * (thetaPhiThree r + p*r^3) := by
     exact mul_lt_mul_of_pos_left hA hfirst
   have hD : p^2*q^3*r^3 < q^4*(p*r^3) := by
-    have hmul := mul_lt_mul_of_pos_right hpq (by positivity : 0 < p*q^3*r^3)
-    nlinarith
+    calc
+      p^2*q^3*r^3 = p * (p*q^3*r^3) := by ring
+      _ < q * (p*q^3*r^3) := mul_lt_mul_of_pos_right hpq (by positivity)
+      _ = q^4*(p*r^3) := by ring
   have hbig : p^2*q^3*r^3 <
       thetaPhiThree q * (thetaPhiThree r + p*r^3) :=
     lt_trans hD (lt_trans hB hC)
@@ -95,8 +97,10 @@ theorem twoBlock_dimensionFour_no_solution
       thetaPhiFour q*(thetaPhiFour r+p*r^4) := by
     exact mul_lt_mul_of_pos_left hB hfirst
   have hE : p^2*q^4*r^4 < q^5*(p*r^4) := by
-    have hmul := mul_lt_mul_of_pos_right hpq (by positivity : 0 < p*q^4*r^4)
-    nlinarith
+    calc
+      p^2*q^4*r^4 = p * (p*q^4*r^4) := by ring
+      _ < q * (p*q^4*r^4) := mul_lt_mul_of_pos_right hpq (by positivity)
+      _ = q^5*(p*r^4) := by ring
   have hbig : p^2*q^4*r^4 <
       thetaPhiFour q*(thetaPhiFour r+p*r^4) :=
     lt_trans hE (lt_trans hC hD)
@@ -111,7 +115,6 @@ theorem twoBlock_dimensionTwo_p3_no_solution
     (heq : thetaPhiTwo q * (thetaPhiTwo r + 3*r^2) =
       9*q^2*r^2) : False := by
   have hqPhi := thetaPhiTwo_gt_twice_sq q (by omega)
-  have hrPhi := thetaPhiTwo_gt_twice_sq r hr
   have hrpos : 0 < r := by omega
   have hqpos : 0 < q := by omega
   have hsecond : 5*r^2 < thetaPhiTwo r + 3*r^2 := by
@@ -120,18 +123,21 @@ theorem twoBlock_dimensionTwo_p3_no_solution
   have hA : 0 < 5*r^2 := by positivity
   have hB : 0 < thetaPhiTwo q := by
     unfold thetaPhiTwo
-    nlinarith
-  have hC : 10*q^2*r^2 <
-      thetaPhiTwo q*(5*r^2) := by
-    have := mul_lt_mul_of_pos_right hqPhi hA
-    nlinarith
+    positivity
+  have hC : 10*q^2*r^2 < thetaPhiTwo q*(5*r^2) := by
+    calc
+      10*q^2*r^2 = (2*q^2)*(5*r^2) := by ring
+      _ < thetaPhiTwo q*(5*r^2) :=
+        mul_lt_mul_of_pos_right hqPhi hA
   have hD : thetaPhiTwo q*(5*r^2) <
       thetaPhiTwo q*(thetaPhiTwo r+3*r^2) :=
     mul_lt_mul_of_pos_left hsecond hB
-  have hbig : 9*q^2*r^2 <
-      thetaPhiTwo q*(thetaPhiTwo r+3*r^2) := by
-    have hqpos : 0 < q^2*r^2 := by positivity
+  have hE : 9*q^2*r^2 < 10*q^2*r^2 := by
+    have hpos : 0 < q^2*r^2 := by positivity
     nlinarith
+  have hbig : 9*q^2*r^2 <
+      thetaPhiTwo q*(thetaPhiTwo r+3*r^2) :=
+    lt_trans hE (lt_trans hC hD)
   linarith
 
 end Leinster
