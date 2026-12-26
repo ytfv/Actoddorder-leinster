@@ -1,0 +1,58 @@
+name: GKW high-precision record attempt
+
+on:
+  workflow_dispatch:
+    inputs:
+      truncation_K:
+        description: "Galerkin truncation K (matrix dimension is K+1)"
+        required: true
+        default: "1280"
+        type: string
+      precision_bits:
+        description: "Arb/BigFloat working precision in bits"
+        required: true
+        default: "2048"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  finite-section:
+    # The high-K Schur factorisation is memory- and CPU-intensive.
+    timeout-minutes: 360
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out this research repository
+        uses: actions/checkout@v4
+
+      - name: Check out the published GKW computation package
+        uses: actions/checkout@v4
+        with:
+          repository: orkolorko/GKWExperiments.jl
+          path: upstream
+
+      - name: Install Julia
+        uses: julia-actions/setup-julia@v2
+        with:
+          version: "1.12"
+
+      - name: Cache Julia packages
+        uses: julia-actions/cache@v2
+
+      - name: Instantiate pinned upstream environment
+        run: julia --project=upstream --startup-file=no -e 'using Pkg; Pkg.instantiate()'
+
+      - name: Run high-precision finite-section experiment
+        env:
+          GKW_K: ${{ inputs.truncation_K }}
+          GKW_PRECISION: ${{ inputs.precision_bits }}
+        run: julia --project=upstream --startup-file=no research/gkw-record/finite_section_attempt.jl
+
+      - name: Preserve numerical output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gkw-finite-section-K${{ inputs.truncation_K }}-p${{ inputs.precision_bits }}
+          path: research/gkw-record/results/
+          if-no-files-found: warn
