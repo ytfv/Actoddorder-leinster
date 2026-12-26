@@ -26,3 +26,5 @@ jobs:
         run: lake build Leinster
       - name: Build ultracategory research library
         run: lake build Ultracategories
+      - name: Build order-three centralizer library
+        run: lake build OrderThreeCentralizers
