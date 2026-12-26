@@ -17,7 +17,6 @@ using GKWExperiments
 using ArbNumerics
 using BallArithmetic
 using GenericSchur
-using BallArithmetic.CertifScripts: compute_schur_and_error
 
 const K = parse(Int, get(ENV, "GKW_K", "1280"))
 const PREC = parse(Int, get(ENV, "GKW_PRECISION", "2048"))
