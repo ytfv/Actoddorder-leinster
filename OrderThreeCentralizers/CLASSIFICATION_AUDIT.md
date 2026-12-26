@@ -55,14 +55,15 @@ the possible intersection ranks.
 ### E. The three-component central-cover example has a gap
 
 In the proposed proof for
-\(SL_2(5)^3/\langle(z,z,z)\rangle\), the inference
-\(u_j^2\in\langle z\rangle\Rightarrow u_j=\pm1\) is invalid.
-The centralizer of a noncentral element of order 3 in \(SL_2(5)\) is
-cyclic of order 6 (and for a lift of order 6, the relevant cyclic
-centralizer also contains elements of order 4). In particular, elements
-with square \(z=-I\) cannot simply be discarded. The example may still
-satisfy the condition, but the submitted proof does not establish it and
-must be replaced by a complete analysis of lifts and their squares.
+(SL_2(5)^3/\langle(z,z,z)\rangle), the argument only controls the
+coordinate in which the chosen order-three element is noncentral. The
+other coordinates may be unrestricted copies of (SL_2(5)), and their
+elements of order 4 square to (z=-I). Thus the step from a square lying
+in the diagonal centre to the assertion that every coordinate is
+\(\pm1\) is not justified. The example may still satisfy the condition,
+but the submitted proof does not establish it. A replacement must analyse
+the full preimage of an elementary abelian subgroup, including lifts whose
+squares equal the diagonal central involution.
 
 ## Claims that remain unsupported rather than disproved here
 
