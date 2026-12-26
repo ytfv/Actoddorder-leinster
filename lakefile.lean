@@ -12,3 +12,7 @@ lean_lib Leinster where
 /- Separate formalisation track; intentionally not imported by Leinster.lean. -/
 lean_lib Ultracategories where
   roots := #[`Ultracategories]
+
+/- Separate finite-group centralizer classification project. -/
+lean_lib OrderThreeCentralizers where
+  roots := #[`OrderThreeCentralizers]
