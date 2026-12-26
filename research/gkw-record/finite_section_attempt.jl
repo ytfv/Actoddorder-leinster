@@ -35,9 +35,10 @@ println("nominal_decimal_digits = ", floor(Int, PREC * log10(2)))
 flush(stdout)
 
 # Build the same Galerkin matrix used by the published certification code.
+# Use its precomputed-table O(K^3) fast path and threaded column assembly.
 s = ArbComplex(1.0, 0.0)
 t0 = time()
-M_arb = gkw_matrix_direct(s; K=K, prec=PREC)
+M_arb = gkw_matrix_direct_fast(s; K=K, prec=PREC, threaded=true)
 A_ball = arb_to_ball_matrix(M_arb)
 println("matrix_build_seconds = ", round(time() - t0; digits=2))
 flush(stdout)
