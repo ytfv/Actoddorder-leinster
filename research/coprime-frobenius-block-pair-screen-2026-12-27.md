@@ -7,7 +7,7 @@ For odd primes p<q with p | (q-1), choose a faithful embedding C_p -> Aut(C_q), 
 Because the action is faithful and both factors have prime order, the normal subgroups are exactly 1, C_q, and F(p,q): if N intersect C_q is trivial, its projection to C_p either is trivial or gives a graph C_p -> C_q, and the latter homomorphism is trivial since p != q; if N contains C_q, its image in F/C_q ~= C_p is either trivial or all. Hence
   |F(p,q)|=pq,  s(F(p,q))=1+q+pq.
 
-For two such blocks F1,F2 with gcd(p1 q1,p2 q2)=1, every normal subgroup of F1 x F2 splits. Indeed Goursat's common quotient is a quotient of both factors; any nontrivial quotient of F(p,q) has order p, q, or pq, so the two blocks have no common nontrivial quotient when their orders are coprime. Thus
+For two such blocks F1,F2 with gcd(p1 q1,p2 q2)=1, every normal subgroup of F1 x F2 splits. Indeed Goursat's common quotient is a quotient of both factors, and its order divides gcd(|F1|,|F2|)=1. Thus
   s(F1 x F2)=s(F1)s(F2),
   |F1 x F2|=p1q1p2q2.
 
@@ -16,13 +16,13 @@ Appending a cyclic C_n with gcd(n,p1q1p2q2)=1 gives the exact equation
 
 ## Exact bounded search
 
-Enumerated every pair of odd primes p<q<2000 with p|(q-1): 271 Frobenius blocks. Considered every unordered pair of blocks whose orders are coprime: 31,629 pairs. For each pair, tested every odd n>=3 with n <= floor(38,000,000/(p1q1p2q2)) and gcd(n,p1q1p2q2)=1. The largest n-bound was 32,900; total odd correction values scanned before the coprimality filter was 369,590.
+Enumerated every pair of odd primes p<q<2000 with p|(q-1): 271 Frobenius blocks. Considered every unordered pair of blocks whose orders are coprime: 31,629 pairs. For each pair, tested every odd n>=3 with n <= floor(38,000,000/(p1q1p2q2)) and gcd(n,p1q1p2q2)=1. The largest n-bound was 32,900; total odd correction values scanned before the coprimality filter was 382,728.
 
-For each candidate, computed sigma(n) by an exact divisor-sum sieve and compared reduced fractions by integer cross multiplication. **No exact identities** were found. The search is exhaustive for this specified prime box and total-order cutoff, not beyond it.
+For each candidate, computed sigma(n) with an exact divisor-sum sieve initialized at zero and compared the fractions by exact integer cross multiplication. **No exact identities** were found. The search is exhaustive for this specified prime box and total-order cutoff, not beyond it.
 
 ## Benchmark cross-check
 
-Also paired the already-known Brunault block A=C_127 semidirect C_7 (order 889, s=1017) with each eligible F(p,q) in the same prime range, requiring coprime block orders. This gave 482 possible blocks and 4,937 odd correction integers in the corresponding order-bounded ranges. No exact cyclic correction identity was found. This is only a cross-check; the Brunault example is not a discovery here.
+Also paired the already-known Brunault block A=C_127 semidirect C_7 (order 889, s=1017) with each eligible F(p,q) in the same prime range, requiring coprime block orders. This gave 482 possible blocks and 5,063 odd correction integers in the corresponding order-bounded ranges (maximum n=1,096). No exact cyclic correction identity was found. This is only a cross-check; the Brunault example is not a discovery here.
 
 ## Status and obstruction
 
