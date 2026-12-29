@@ -49,5 +49,29 @@ for(const S of first){
  }
  if(patterns.length)second.push({support:S,unit_witness_indices:patterns});
 }
-console.log(JSON.stringify({total:all.length,first_stage_survivors:first.length,second_stage_survivors:second.length,second},null,2));
-if(first.length!==54||second.length!==28)process.exitCode=1;
+// The root-fibre argument in sparse_five_support.md proves that every
+// actual nonzero witness is a unit: modulo 19, P=X(X-1)^19, and the
+// factor Q=P/X has Q(0) a unit. A nonzero root reducing to 0 would make
+// Q(root) a unit, impossible. Hence every nonzero root, and every witness
+// (the witness cannot be 0 because its derivative has nonzero constant
+// term a_m), reduces to 1. The all-unit pattern is therefore the relevant
+// sharp filter; keep the 16-pattern census above as a conservative audit.
+const allUnit=[];
+for(const S of first){
+ if(!S.includes(19))continue;
+ const others=S.filter(m=>m!==19),b=new Map();
+ for(const m of others){
+  let v=choose(20,m)/19;
+  for(const j of others)if(j<m)v+=choose(20-j,m-j)*b.get(j);
+  b.set(m,mod19(-v));
+ }
+ if(mod19(others.reduce((sum,m)=>sum+m*b.get(m),0))===1)allUnit.push(S);
+}
+console.log(JSON.stringify({
+ total:all.length,
+ first_stage_survivors:first.length,
+ conservative_zero_or_unit_residue_supports:second.length,
+ conservative_patterns:second,
+ hensel_forced_all_unit_supports:allUnit
+},null,2));
+if(first.length!==54||second.length!==28||allUnit.length!==5)process.exitCode=1;
