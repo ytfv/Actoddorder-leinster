@@ -153,7 +153,8 @@ F_p(X)=X^2(1+X^2+\cdots+X^{p-3})
       =\sum_{j=1}^{(p-1)/2}X^{2j}
       =X^2\frac{X^{p-1}-1}{X^2-1}.
 \]
-Its roots are \(0\) with multiplicity two and every element of \(\mathbb F_p^\times\setminus\{1,-1\}\) with multiplicity one. Hence it has \(p-2=n-1\) distinct roots, the maximum possible for a nontrivial CA polynomial (the first derivative must share a root with the polynomial, so at least one root is repeated).
+Its roots are \(0\) with multiplicity two and every element of \(\mathbb F_p^\times\setminus\{1,-1\}\) with multiplicity one. Hence it has \(p-2=n-1\) distinct roots, the maximum possible for a degree-(p-1) CA polynomial over (mathbb F_p): its ordinary first derivative is nonzero because (p
+mid p-1), and a common root with that derivative must be repeated.
 
 For a nonzero root \(x\), write \(h_k=F_p^{[k]}(x)\). The identity
 \[
@@ -212,7 +213,7 @@ H_k\!\left(X^d\frac{X^{p-1}-1}{X^d-1}\right)(x)
 \]
 for \(d\mid p-1\), and shows by \((p,d)=(13,4)\) that the tempting claim that every such divisor quotient is CA is false. That identity is not used in (9)–(12).
 
-## 4. Exact location of the remaining gap
+## 5. Exact location of the remaining gap
 
 The repository now proves the following uniform necessary conditions for every exact prime-power factor \(q\parallel n\):
 \[
