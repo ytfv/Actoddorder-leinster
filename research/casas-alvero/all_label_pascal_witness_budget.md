@@ -35,6 +35,22 @@ For **every** pair of distinct root labels \(a_i,a_j\), whether interior or boun
 
 This includes the pairwise interior inequality, but the statement is stronger: one or both selected labels may be on the hull boundary. Boundary labels simply have empty assigned witness sets.
 
+### Allocation-free strengthening for full witness sets
+
+For each root label (including a boundary label) define
+[
+W_i={kin{1,ldots,delta}:f^{(n-k)}(a_i)=0}.
+]
+By the boundary lemma, (W_i=arnothing) whenever (a_i) is on the hull boundary. For any two distinct labels (i,j), choose the high-derivative assignment so that every index in (W_icup W_j) is assigned to one of its witnessing labels (if it lies in both, choose either); assign each remaining index to any interior witness, which exists. Applying (1) to this assignment gives the stronger, assignment-independent statement
+[
+oxed{m_i+m_j+|W_icup W_j|le n.}	ag{1'}
+]
+Thus whenever (m_i+m_j>M), at least
+[
+oxed{m_i+m_j-M}
+]
+of the (delta) high-derivative orders have no witness at either selected label and must be witnessed at other interior labels. Unlike (1), this conclusion is independent of how a single witness is chosen for each derivative order. It extends the full-witness-set union strengthening to pairs that include boundary roots.
+
 ### Pascal-minor lemma
 
 For strictly increasing nonnegative integer sequences
