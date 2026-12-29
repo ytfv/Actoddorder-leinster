@@ -10,7 +10,7 @@ Translate A to 0. Choose a supporting line through 0 and rotate coordinates so a
 \[
 f(z)=z^M g(z),\qquad \deg g=\delta=n-M,\quad g(0)\ne0.
 \]
-All roots of g lie in the closed right half-plane. By the boundary-witness lemma, no derivative f^(q), q≥M, has a root on the supporting line: a common root there would force multiplicity at least q+1>M. Gauss–Lucas puts every root of f^(q) in the closed right half-plane, hence every root of f^(q) for q≥M is in the open right half-plane.
+All roots of g lie in the closed right half-plane. Gauss–Lucas puts every root of f^(q) in that closed half-plane. If a root of f^(q) lay on the supporting line, the strict boundary case of Gauss–Lucas would force it to be a root of f; the boundary multiplicity lemma would then force multiplicity at least q+1>M. Hence every root of f^(q), q≥M, is in the open right half-plane.
 
 The centroid c of the roots of f is a root of f because it is the unique root of f^(n−1); it is not on the supporting line, so c is a root of g in the open right half-plane. Every high-order CA witness is also a root of g in the open right half-plane.
 
