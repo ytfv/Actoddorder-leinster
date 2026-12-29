@@ -573,6 +573,7 @@ def main() -> int:
             "rs_bound", "rs_degree", "rt_bound", "rt_degree",
             "gcd_degree", "radical_degree", "radical_coefficients",
             "radical_divides_z_z1_delta", "sample_start_rs", "sample_start_rt",
+            "status", "error",
         ],
         lineterminator="\n",
     )
@@ -583,6 +584,8 @@ def main() -> int:
         try:
             row = certify_support(s, t, u, args.prime)
             row["radical_divides_z_z1_delta"] = "yes"
+            row["status"] = "PASS"
+            row["error"] = ""
         except Exception as error:
             failures += 1
             row = {
@@ -614,7 +617,7 @@ def main() -> int:
         )
         return 1
 
-    expected = math.comb(17, 3)
+    expected = sum(math.comb(18 - s, 2) for s in range(args.min_s, args.max_s + 1))
     if not args.support and len(supports) != expected:
         raise AssertionError(f"enumerated {len(supports)} supports, expected {expected}")
     print(
