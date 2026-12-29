@@ -1,12 +1,14 @@
-# Attack 05B — exclude five distinct roots in degree 20
+# Attack 05 — exclude five distinct roots in degree 20
 
-**Status:** exact rational Gröbner-basis exclusion, conditional on the multiplicity bound M ≤ 6 claimed in Jandhyala's December 2026 preprint. The source page labels the submission primarily AI-generated and says no part has been checked and understood by a human. Treat the multiplicity bound as unverified until independently audited. This is not a proof of the degree-20 case or of the unrestricted conjecture.
+**Status:** unconditional exact rational Gröbner-basis exclusion of the five-distinct-root case in degree 20. No global root-multiplicity bound is used. This is a computer-assisted result, not yet a Lean proof, and it does not settle degree 20.
 
 ## Proposition
 
-Assume a monic degree-20 Casas–Alvero polynomial has every root multiplicity at most 6. Then it cannot have exactly five distinct roots.
+A degree-20 Casas–Alvero polynomial cannot have exactly five distinct roots.
 
-Since the unconditional at-least-five-distinct-roots theorem is already known, this conditional exclusion would imply at least six distinct roots in degree 20 if the M ≤ 6 input is independently established.
+The largest multiplicity is automatically at most 16: if one root has multiplicity 16, the other four distinct roots each contribute at least one, and the total degree is 20. Thus the argument below does not use the unverified AI-generated claim M ≤ 6 in Jandhyala's preprint.
+
+Together with the known theorem that a complex Casas–Alvero polynomial has at least five distinct roots (Castryck–Laterveer–Ounaïes, Math. Comp. 83 (2014), Theorem 13), this shows that a degree-20 Casas–Alvero polynomial must have at least six distinct roots.
 
 ## Root-difference equations
 
@@ -23,7 +25,7 @@ H_k f(\alpha_j)=e_{20-k}(\Delta_j),
 \]
 where Hₖ is the k-th Hasse derivative.
 
-The multiplicity bound gives mⱼ ≤ 6, so this identity applies at every root for k = 16, 17, 18, 19. The order-19 Hasse derivative is linear. Its root is the weighted centroid, and the Casas–Alvero condition forces that centroid to be one of the five roots. Translate that root to 0 and scale a second distinct root to 1. Write the remaining roots as x,y,z. The centroid equation is
+Since every mⱼ ≤ 16, this identity applies at every root for k = 16, 17, 18, 19. The order-19 Hasse derivative is linear. Its root is the weighted centroid, and the Casas–Alvero condition forces that centroid to be one of the five roots. Translate that root to 0 and scale a second distinct root to 1. Write the remaining roots as x,y,z. The centroid equation is
 \[
 m_2+m_3x+m_4y+m_5z=0,
 \qquad
@@ -42,9 +44,9 @@ This is a finite disjunction of 125 witness assignments for each ordered multipl
 
 ## Exact exhaustive computation
 
-The multiplicity bound leaves 18 unordered five-part partitions of 20. The script enumerates 373 ordered tuples (m₁,m₂,m₃,m₄,m₅), with the first entry assigned to the centroid root, the second to the normalized root, and only the swap of the final two free roots quotiented out. This is a safe over-enumeration: every possible assignment of multiplicities to the five labelled roots occurs.
+There are 84 unordered five-part partitions of 20. The script enumerates 885 ordered tuples (m₁,m₂,m₃,m₄,m₅): the first entry is assigned to the centroid root, the second to the normalized root, and the three remaining root/multiplicity pairs are interchangeable, so their multiplicities are sorted. This covers every possible assignment of multiplicities to the five labelled roots.
 
-For every one of the 373 tuples, the script constructs the exact polynomials Eⱼ,ₛ in Q[x,y]. It then checks all 5³ = 125 choices of (j₁₈,j₁₇,j₁₆). In every one of the resulting 373·125 = 46,625 ideals
+For every one of the 885 tuples, the script constructs the exact polynomials Eⱼ,ₛ in Q[x,y]. It then checks all 5³ = 125 choices of (j₁₈,j₁₇,j₁₆). In every one of the resulting 885·125 = 110,625 ideals
 \[
 (E_{j_{18},2},E_{j_{17},3},E_{j_{16},4})\subset\mathbb Q[x,y],
 \]
@@ -55,10 +57,10 @@ The computation is implemented in degree20_five_root_exclusion.py. The regressio
 Reproduce with:
 python3 -m unittest -v research/casas-alvero/test_degree20_five_root_exclusion.py
 
-The repository's Casas–Alvero CI discovers this test automatically and pins SymPy 1.14.0. The exact computation was independently rerun during this investigation: all 46,625 ideals were unit ideals. A separate F5B Gröbner-basis run on a deterministic sample of 100 assignments also returned {1} in every case.
+The repository's Casas–Alvero CI discovers this test automatically and pins SymPy 1.14.0. The exact computation was independently rerun during this investigation: all 110,625 ideals were unit ideals. A separate F5B Gröbner-basis run on a deterministic sample of 100 assignments also returned {1} in every case.
 
 ## Consequence and remaining gap
 
-Assuming the unverified Jandhyala bound M ≤ 6, the five-root exclusion together with the already-known at-least-five-roots theorem would imply that a degree-20 counterexample must have at least six distinct roots. There are 32 six-part multiplicity profiles under the same bound.
+The five-distinct-root case is excluded without any multiplicity bound. The next degree-20 target is six distinct roots. There are 90 unordered six-part multiplicity profiles of 20, before any additional restrictions are imposed.
 
-This is a conditional, computer-assisted exclusion, not a Lean proof. The next target is the six-distinct-root case (and then larger root counts); the current computation uses only orders 16, 17 and 18 and does not control those cases.
+This is a computer-assisted exact algebraic exclusion, not a Lean proof. The current computation uses only the order-19 centroid and the conditions at orders 16, 17 and 18; it does not control six or more distinct roots.
