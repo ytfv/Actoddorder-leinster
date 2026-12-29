@@ -433,9 +433,9 @@ def audit_case(case, mu16, centroid, hasse):
                 # P0(0)=g is a unit: a zero residue is the exact zero shift.
                 continue
             P1 = fadd(
-                fadd(A_value, fmul(B_value, z)),
+                fadd(A_value, B_value),
                 fadd(
-                    fscale(h4, fmul(z, z)),
+                    fscale(h4, z),
                     fadd(
                         fmul(L1, fpow(z, 16)),
                         fscale(L, fpow(z, 17)),
