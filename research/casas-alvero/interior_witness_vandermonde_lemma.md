@@ -48,7 +48,7 @@ The coefficient matrix is (x_j^ℓ)_{1≤ℓ,j≤s}. Its determinant is
 \]
 which is nonzero because the x_j are distinct and nonzero. Therefore every m_j=0, contradicting positivity of the root multiplicities. So δ<s=r−1, i.e. δ≤r−2. ∎
 
-The conclusion is linear in the number of distinct roots and improves the generic tensor estimate in this stratum. In particular, if δ≥r−1, a hypothetical counterexample must have at least two distinct interior root labels.
+For every nontrivial polynomial with r distinct roots and positive multiplicities, δ=n−max_i m_i≥r−1, since the r−1 multiplicities other than a maximum one are all positive. The theorem therefore rules out the entire exactly-one-interior-root stratum: every nontrivial characteristic-zero CA polynomial must have at least two distinct root labels in the relative interior of its convex hull. This is an all-degree geometric restriction, not merely a finite-degree sieve.
 
 ## Why counting scattered zero coefficients is not enough
 
