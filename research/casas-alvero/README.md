@@ -101,6 +101,10 @@ cd research/casas-alvero && python3 -m unittest -v test_grid_reduction.py
 The test suite exhausts every normalized restricted-growth word through degree eight, checks factorial slice counts and disjointness, and reproduces aggregate specialization counts through degree ten. This is a combinatorial/indexing regression test, not a check of the homogeneous polynomial systems.
 
 
+## Degree-20 multiplicity-six sieve regression
+
+The exact sieve has been extended to multiplicity six. An independent implementation reproduces the published multiplicity-seven and multiplicity-eight control counts exactly, then obtains 494 candidates modulo 19^2, 137,522 modulo-5 labels, and 347 compatible survivors at multiplicity six. This is a necessary-condition filter, not an exclusion. See [the full regression note](degree20-multiplicity-six-sieve.md) and `test_degree20_multiplicity_sieve.py`.
+
 ## Degree 20: residual witness equations
 
 Jandhyala's December 2026 preprint proves that every root of a hypothetical degree-20 counterexample has multiplicity at most 6. This does not settle degree 20. [Attack 03: residual degree-20 witness equations](attack-03-residual-degree20.md) derives the exact high-order witness equations in terms of elementary symmetric functions of root differences. It also shows that order 19 forces a root to be the weighted centroid.
