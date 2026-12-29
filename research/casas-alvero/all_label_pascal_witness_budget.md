@@ -109,6 +109,19 @@ In particular, order the root labels by decreasing multiplicity \(m_{(1)}=M\ge m
 \]
 For \(s=2\), at least \(m_{(2)}\) of the \(\delta\) high-derivative witnesses must be assigned outside the two largest-multiplicity labels. This is especially restrictive when the maximum-multiplicity label is interior.
 
+Summing (1) over all partners of a fixed label (a_i) gives another useful cap. Since (sum_j(m_j+kappa_j)=n+delta),
+[
+(r-2)(m_i+kappa_i)le (r-2)n-delta,
+qquad
+m_i+kappa_ile n-rac{delta}{r-2}
+quad(rge3).	ag{7a}
+]
+For a maximum-multiplicity label (m_i=M), this becomes
+[
+oxed{kappa_ilerac{r-3}{r-2},delta.}	ag{7b}
+]
+Thus, if a maximum-multiplicity label is interior, at least (lceildelta/(r-2)ceil) of the high-derivative witnesses must be assigned to other interior labels. In particular, with four distinct labels at most half of these witnesses can be assigned to a maximum-multiplicity label.
+
 There is also a geometric consequence. Let \(I\) be the set of interior labels, \(t=|I|\), and let \(B\) be the total multiplicity of boundary labels. Since all \(\delta\) witnesses are assigned inside \(I\),
 \[
 \sum_{i\in I}(m_i+\kappa_i)=(n-B)+\delta=2n-M-B.
