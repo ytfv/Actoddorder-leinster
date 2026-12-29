@@ -5,6 +5,10 @@ on:
     paths:
       - 'research/casas-alvero/**/*.lean'
       - 'research/casas-alvero/*.lean'
+      - 'research/casas-alvero/**/*.py'
+      - 'research/casas-alvero/*.py'
+      - 'research/casas-alvero/**/*.js'
+      - 'research/casas-alvero/*.js'
       - '.github/workflows/casas-alvero-lean.yml'
   workflow_dispatch:
 permissions:
@@ -24,6 +28,10 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Fetch Mathlib cache
         run: lake exe cache get
+      - name: Verify exact degree-20 support arithmetic
+        run: |
+          node research/casas-alvero/size5_filter.js
+          python3 research/casas-alvero/size5_taylor.py
       - name: Compile exact certificates
         run: |
           set -e
