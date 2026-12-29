@@ -11,6 +11,7 @@ from degree20_six_root_crossprime_witness_sieve import (
     intersections as reference_intersections,
     missing_orders as reference_missing_orders,
     witness_labels as reference_witness_labels,
+    P17_REJECTED as REFERENCE_P17_REJECTED,
 )
 
 
@@ -31,6 +32,15 @@ class IndependentResidueSieveTests(unittest.TestCase):
     def test_rejected_two_block_patterns_have_the_expected_first_failure(self):
         self.assertEqual(independent_missing_orders(3, P3_REJECTED), [11])
         self.assertEqual(independent_missing_orders(17, P17_REJECTED), [18, 19])
+
+    def test_p17_rejected_profile_is_centroid_compatible_and_fails_order_18(self):
+        # The order-19 Hasse derivative has the unique root C; the rejection
+        # is genuinely at order 18, not a spurious centroid failure.
+        self.assertEqual(P17_REJECTED, REFERENCE_P17_REJECTED)
+        labels = independent_witness_labels(17, P17_REJECTED)
+        self.assertEqual(labels[19], {"C"})
+        self.assertEqual(labels[18], set())
+        self.assertEqual(independent_missing_orders(17, P17_REJECTED), [18])
 
     def test_order_eleven_values_are_the_shifted_taylor_coefficients(self):
         # The p=3 rejected pattern is X^11 (X-1)^9.
