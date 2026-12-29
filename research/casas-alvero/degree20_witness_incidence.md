@@ -87,3 +87,21 @@ The external lower bound of four distinct recycled witness roots is from Massri'
 - A. Massri, [The Casas-Alvero conjecture for three recycled roots in degree 20](https://arxiv.org/abs/1806.09561).
 - V. Jandhyala, [Root multiplicities of hypothetical Casas-Alvero counterexamples: degree twenty and the degrees 8p^a](https://hexagonmath.org/2612.04894v1), 20 December 2026.
 - M. F. Marashdeh, [A descent-set obstruction for the Casas-Alvero conjecture](https://arxiv.org/abs/2608.14726), 2026.
+
+
+## 6. Cross-check with the centroid-centred p=19 normalisation
+
+The second p=19 normalisation in [degree20_p19_simple_root.md](degree20_p19_simple_root.md) shows that the centroid is the unique root reducing to 0; every other root reduces to 1. The order-19 witness is therefore in residue class 0, and any other characteristic-zero witness is in residue class 1.
+
+The verifier now also counts how many of orders 5, 10, and 15 use the centroid itself (equivalently, have p=19 residue 0):
+
+| Number of these three orders witnessed at the centroid | U1 | U2 | U3 | Total |
+|---:|---:|---:|---:|---:|
+| 0 | 184,184 | 184,184 | 177,520 | 545,888 |
+| 1 | 35,035 | 35,035 | 67,200 | 137,270 |
+| 2 | 0 | 0 | 7,280 | 7,280 |
+| 3 | 0 | 0 | 0 | 0 |
+
+In every one of the 690,438 assignments, at least one of orders 5, 10, or 15 is witnessed at a non-centroid root, so the four marked orders touch both p=19 residue classes. For U1 and U2, orders 5 and 15 are forced into a p=5 class different from the centroid class. For U3, order 10 is forced into a nonzero p=5 class. These are cross-checks on witness identity, not further exclusions.
+
+The script checks this distribution and asserts that both p=19 residue classes occur in every partial assignment. The p=5 and p=19 labels are only joined through the characteristic-zero root token; residue labels from the two different normalisations are never equated.
