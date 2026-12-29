@@ -28,4 +28,4 @@ theorem no_four_roots_of_simple_centroid
 
 end Leinster.CasasAlvero.Degree20RootCount
 
-#print axioms CasasAlvero.no_four_roots_of_simple_centroid
+#print axioms Leinster.CasasAlvero.Degree20RootCount.no_four_roots_of_simple_centroid
