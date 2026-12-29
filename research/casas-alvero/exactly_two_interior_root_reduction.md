@@ -220,6 +220,8 @@ Thus its only nonnegative real zeros lie strictly in \((0,1)\) and \((2,3)\), ne
 
 Together with the \(\delta=4\) audit, this gives an all-\(M\) exact resultant exclusion for every witness set at \(\delta=4,5,6\). The script computes the resultants in the \(A,B\) normalization itself, so this is a direct cross-check of the reduction rather than a transcription of the other agent's resultant polynomials. The calculations use SymPy's exact rational-function and Sturm algorithms, with no floating-point root estimates.
 
+The shared research branch also records a second witness-word normalization in two_interior_witness_word_obstruction.md: it places the boundary maximum at \(0\), the centroid at \(1\), and the other interior label at \(T\). Its companion census checks 77,786 cases for \(2\le\delta\le12,\ 2\le M\le20\), with additional exact sweeps at \(\delta=13,14,15\). The Lean file TwoInteriorWitnessWord.lean proves the triangular recurrence and the normalized first coefficient \(b_1=-1\), with no sorry or added axioms; it does not prove the gcd lemma. This is a complementary exact audit in the reflected affine coordinate system, not a substitute for the missing all-\(\delta\) argument.
+
 This remains a **finite list of deficiency values**, not a proof of the candidate lemma for arbitrary \(\delta\). The exactly-two-interior-label case with \(\delta\ge7\), and all cases with three or more interior labels, remain open.
 
 **Unrestricted status:** OPEN. This branch contains a new general reduction and exact all-(M) resultant exclusions through deficiency six; it does not exclude the two-interior case for all deficiencies and does not give a full Casas–Alvero proof or counterexample.
