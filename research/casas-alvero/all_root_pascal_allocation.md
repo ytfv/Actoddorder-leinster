@@ -123,7 +123,7 @@ Several useful special cases follow.
 
 This top-order allocation statement is complementary to centroid_two_label_obstruction.md, which proves that a complete witness assignment across all derivative orders needs at least three distinct labels. The theorem here additionally controls every pair of root multiplicities and top-order witness counts.
 
-The theorem also gives a short proof that there are at least two interior root labels. The root of \(f^{(n-1)}\) is the centroid, and the CA condition makes it a root of \(f\); the centroid lies in the relative interior of the root hull. If it were the only interior root label, all \(\delta\) high-order witnesses would be assigned to it. Pair it in (1) with a maximum-multiplicity root (a different boundary label if the centroid itself has multiplicity \(M\)); the inequality would read \(M+m+\delta\le n=M+\delta\) for some \(m>0\), a contradiction.
+The theorem also gives a short proof that there are at least two interior root labels. The root of \(f^{(n-1)}\) is the centroid, and the CA condition makes it a root of \(f\); the centroid lies in the relative interior of the root hull. If it were the only interior root label, all \(\delta\) high-order witnesses would be assigned to it. If the centroid is not a maximum-multiplicity root, pair it with a maximum-multiplicity boundary root. If the centroid itself has multiplicity \\(M\\), pair it with any other boundary root. In either case the inequality reads \\(M+m+\\delta\\le n=M+\\delta\\) for some positive multiplicity \\(m\\), a contradiction.
 
 ## 5. Why this still does not settle the conjecture
 
