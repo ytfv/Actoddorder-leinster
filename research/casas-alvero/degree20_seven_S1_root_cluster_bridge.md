@@ -179,6 +179,48 @@ There are two residual cases:
    \]
    The present audit does not rule out (14), nor does it identify \(C\) with the hard-coded constant \(-2\) in the older \(Z^{17}+Z-2\) residue sweep. That identification (or a direct treatment of the exceptional discriminant locus) is the remaining nonzero-residue obligation.
 
+## The residual constant and the zero-\(a\) subcase
+
+Write the scaled witness displacements as
+\[
+(a,b,c,d,e,f)=
+\left(\frac{u_3}{\pi},\frac{u_4}{\pi},
+\frac{u_{10}}{\pi},\frac{u_{12}}{\pi},
+\frac{u_{14}}{\pi},\frac{u_{15}}{\pi}\right)
+\]
+in the residue field. These are well-defined because every \(u_m\) is either zero or one of the \(\delta_i\), and \(v(\delta_i)\geq1/16=v(\pi)\).
+
+The constant coefficient of \(F\) is \(C=\overline{h_2/\pi^{17}}\). The first-order recurrence (4), together with \(\pi^{16}=19\), therefore gives the additional exact relation
+\[
+C=10a+17c+9d+18e.
+\tag{15}
+\]
+The independent centroid expansion in the companion S1 audit has linear part
+\[
+G_1=14a+12c+12d.
+\tag{16}
+\]
+Since \(f(1)=0\), its first nonzero homogeneous part must vanish, so (16) is zero.
+
+These two identities already remove the \(a=0\) chart in the nonzero-constant case, without any squarefreeness assumption on \(\bar F\). Suppose \(C\ne0\) and \(a=0\). Equation (16) gives \(c+d=0\), because \(12\) is invertible in characteristic \(19\).
+
+If \(c,d\ne0\), both are roots of \(\bar F(T)=T^{17}+T+C\). Since \(d=-c\) and the nonconstant part \(T^{17}+T\) is odd,
+\[
+0=\bar F(c)+\bar F(-c)=2C,
+\]
+contrary to \(C\ne0\). Otherwise \(c=d=0\). Equation (15) then gives \(C=18e\). If \(e=0\), this contradicts \(C\ne0\); if \(e\ne0\), it is a root of \(\bar F\), and
+\[
+0=\bar F(e)=e^{17}+e+18e=e^{17},
+\]
+again impossible. Hence
+\[
+C\ne0\quad\Longrightarrow\quad a\ne0.
+\tag{17}
+\]
+This argument uses only the common root polynomial and the exact first-order equations; it does not identify different lifts merely from equal residues.
+
+The remaining nonzero-\(C\) problem is now confined to \(a\ne0\). In particular, the unresolved issue is not the old zero-\(a\) lifting chart, but the classification of the nonzero roots \(a,c,d,e\) of \(T^{17}+T+C\), subject to (15)–(16), together with the higher-order centroid equations. The repeated-root locus in this normalization is still the finite condition (14) with \(\lambda=1\).
+
 The multiple-zero chart in the older S1 note must still distinguish a witness that is exactly 1 from a witness whose scaled displacement has zero residue. Equation (13) supplies the common polynomial needed to make that distinction, but no full exceptional-branch exclusion is claimed here.
 
 ## Reproduction
