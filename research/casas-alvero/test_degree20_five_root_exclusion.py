@@ -15,9 +15,9 @@ from degree20_five_root_exclusion import (
 
 class DegreeTwentyFiveRootExclusionTests(unittest.TestCase):
     def test_all_eighteen_profiles_are_covered(self):
-        self.assertEqual(len(five_root_profiles()), 18)
+        self.assertEqual(len(five_root_profiles()), 84)
         cases = ordered_five_root_cases()
-        self.assertEqual(len(cases), 373)
+        self.assertEqual(len(cases), 885)
         self.assertEqual(
             {tuple(sorted(case, reverse=True)) for case in cases},
             set(five_root_profiles()),
@@ -47,10 +47,10 @@ class DegreeTwentyFiveRootExclusionTests(unittest.TestCase):
 
     def test_full_exact_groebner_audit(self):
         result = run_audit()
-        self.assertEqual(result["unordered_multiplicity_profiles"], 18)
-        self.assertEqual(result["ordered_multiplicity_cases"], 373)
-        self.assertEqual(result["witness_assignments"], 46625)
-        self.assertEqual(result["unit_ideals"], 46625)
+        self.assertEqual(result["unordered_multiplicity_profiles"], 84)
+        self.assertEqual(result["ordered_multiplicity_cases"], 885)
+        self.assertEqual(result["witness_assignments"], 110625)
+        self.assertEqual(result["unit_ideals"], 110625)
         self.assertEqual(result["nonunit_or_degenerate_ideals"], 0)
 
 
