@@ -1,0 +1,53 @@
+# Casas–Alvero research track
+
+This directory is an isolated research track inside the repository. It does not modify or import the odd-order Leinster development.
+
+**Status date:** 2026-12-29  
+**Target:** the unrestricted characteristic-zero Casas–Alvero conjecture.
+
+## Conjecture
+
+Let K be a field of characteristic zero and let f in K[X] be monic of degree n. If
+
+    gcd(f, f^[i]) != 1    for every 1 <= i <= n-1,
+
+where f^[i] is the i-th Hasse–Schmidt derivative (equivalently f^(i)/i! in characteristic zero), then
+
+    f(X) = (X-a)^n
+
+for some a in K.
+
+The common root may depend on i. This dependence is essential.
+
+## Research status and source discipline
+
+The unrestricted characteristic-zero statement remains listed as open in the Formal Conjectures catalogue as checked on 2026-12-29. Soham Ghosh's v3 preprint (10 November 2026) proves the conjecture in every degree conditional on Hypothesis L, a uniform local Łojasiewicz estimate. The same paper proves unconditional uniform estimates on a nonempty Zariski-open coefficient set, but explicitly notes that nonemptiness does not imply that the required finite rational grid is contained in that open set.
+
+Do not state that the full conjecture is solved. Do not repeat the inaccurate claim that all degrees through 19 are settled without a primary-source degree-by-degree audit. The secure known families summarized in Ghosh's v3 introduction include degrees p^k, 2p^k, 3p^k (p>3), 4p^k (p>4, with stated exceptions), 5p^k and further computationally classified cases, as well as degree 12. A December 2026 preprint gives new root-multiplicity restrictions for hypothetical degree-20 counterexamples; it is not a proof of the degree-20 case.
+
+## First attack: make Hypothesis L finite and exact
+
+See [attack-01-grid-obstruction.md](attack-01-grid-obstruction.md).
+
+The central opportunity is to turn Ghosh's analytic hypothesis into a finite algebraic membership problem at the explicitly defined grid points. The paper already gives an exact algebraic description of the maximal admissible coefficient open set. Our first task is to understand, compute and exploit its obstruction ideals, not to re-prove the generic estimate.
+
+## Working rules
+
+1. Keep all Casas–Alvero work under `research/casas-alvero/` (and, later, a separate `CasasAlvero/` namespace if formalisation becomes useful).
+2. Do not alter `Leinster.lean`, `Leinster/`, existing workflows, or the root `lakefile.lean` as part of this track.
+3. Record the exact statement and hypotheses of every imported theorem.
+4. Separate proved facts, conditional facts, computations, and conjectural steps.
+5. Every computational result must include exact input, algorithm, completeness scope, reproducible code and an independent check.
+6. No numerical evidence is to be described as proof.
+7. Before claiming novelty or current openness, check later papers, preprints and the exact special case.
+
+## Primary references
+
+- S. Ghosh, [A conditional proof of the Casas-Alvero conjecture](https://arxiv.org/abs/2501.09272), v3, 10 November 2026.
+- S. Ghosh, [A dimension bound towards the Casas-Alvero conjecture](https://arxiv.org/abs/2402.18717).
+- H. Graf von Bothmer, O. Labs, J. Schicho, C. van de Woestijne, [The Casas-Alvero conjecture for infinitely many degrees](https://doi.org/10.1016/j.jalgebra.2007.07.014).
+- W. Castryck, R. Laterveer, M. Ounaïes, [Constraints on counterexamples to the Casas-Alvero conjecture and a verification in degree 12](https://doi.org/10.1090/S0025-5718-2013-02758-0).
+- C. Massri, [The Casas-Alvero conjecture for three recycled roots in degree 20](https://arxiv.org/abs/1806.09561).
+- V. Jandhyala, [Root multiplicities of hypothetical Casas-Alvero counterexamples: degree twenty and the degrees 8p^a](https://arxiv.org/abs/2612.04894).
+- D. Niedbala Giraudin, [Recycled Roots Under Reduction and Descent in the Casas-Alvero Problem](https://arxiv.org/abs/2611.00040).
+- [Formal Conjectures: CasasAlvero](https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/Paper/CasasAlvero/).
