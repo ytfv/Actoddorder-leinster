@@ -13,7 +13,7 @@ f(X)=X^{20}+\sum_{m\in S}a_mX^{20-m},
 \]
 Marashdeh's support theorem gives \(|S|\geq3\): a nontrivial characteristic-zero counterexample has at least four nonzero terms including the leading term.
 
-For every \(i\notin\{20-m:m\in S\}\), the origin is automatically a common root of \(f\) and \(H_i(f)\). In particular, \(H_{19}(f)=20X\), so the origin belongs to every minimal recycling set. Marashdeh's one-root obstruction shows that a counterexample needs at least three recycled roots, while Assuming Massri's 2018 preprint theorem excluding degree-20 counterexamples with exactly three recycled roots, Hence a degree-20 counterexample would need at least four recycled roots, including the origin, and therefore at least three distinct nonzero witnesses.
+For every \(i\notin\{20-m:m\in S\}\), the origin is automatically a common root of \(f\) and \(H_i(f)\). In particular, \(H_{19}(f)=20X\), so the origin belongs to every minimal recycling set. Marashdeh's one-root obstruction gives a lower bound on recycling sets. More directly, if a minimal recycling set had size at most three, Massri's 2018 degree-20 result rules it out. Alternatively, Giraudin's 2026 Theorem 1.3 claims type at least three, hence a minimal recycling set has size at least four; see [Attack 09](attack-09-type-two-preprint-audit.md) for its computational basis and current evidential status. Since the origin is compulsory, either imported route forces at least three distinct nonzero witnesses.
 
 When \(|S|=3\), there are exactly three active Hasse-derivative conditions. Each active condition has a nonzero witness. Since a minimal recycling set must contain at least three nonzero roots and there are only three active conditions, the three active conditions must be witnessed by three distinct nonzero roots, one each. Thus the scenario below covers the only possible witness pattern for a degree-20 counterexample with support size three.
 
@@ -98,7 +98,7 @@ Equivalently, any hypothetical degree-20 counterexample must have support size a
 
 This excludes the whole minimum-support stratum, not merely the earlier \(m_1=2\) slice. It does **not** exclude supports of size four or larger, and it does not settle degree 20.
 
-The multiplicity-six claim from Jandhyala's December 2026 Hexagon submission is not used anywhere in this support-triple calculation. The logical reduction from arbitrary support-three CA polynomials to the three-distinct-nonzero-witness scenario does, however, use Massri's type-2 exclusion.
+The multiplicity-six claim from Jandhyala's December 2026 Hexagon submission is not used anywhere in this support-triple calculation. The logical reduction from arbitrary support-three CA polynomials to the three-distinct-nonzero-witness scenario uses an imported type-at-least-three input: Massri's degree-20 result or Giraudin's 2026 preprint claim, whose finite computation is under audit.
 
 ## 5. Next target: support size four
 

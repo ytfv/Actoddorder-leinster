@@ -42,6 +42,22 @@ jobs:
       - name: Run exact degree-20 four-support certificate
         run: node research/casas-alvero/sparse_four_support.js
 
+  degree20-type-two-audit:
+    name: Independent degree-20 type-at-most-two finite-field audit
+    if: contains(github.event.head_commit.message, '[type2-audit]') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile independent exact verifier
+        run: gcc -O3 -std=c11 -Wall -Wextra -o /tmp/degree20_type2_audit research/casas-alvero/degree20_type2_audit.c
+      - name: Run low-degree control checks
+        run: |
+          /tmp/degree20_type2_audit 4
+          /tmp/degree20_type2_audit 8
+      - name: Exhaust all 193,448,101 degree-20 canonical assignments
+        run: /tmp/degree20_type2_audit 20
+
   lean-build:
     name: Casas-Alvero Lean typecheck
     runs-on: ubuntu-latest
