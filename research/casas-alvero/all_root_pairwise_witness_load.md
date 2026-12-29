@@ -84,6 +84,31 @@ It remains to check the componentwise condition in (6) for the sorted row set \(
 
 Consequently the square matrix \([\binom eq]_{q\in R,e\in C}\) has nonzero determinant. But its product with the coefficient vector \((A_e)_{e\in C}\) is zero by (5). This forces every \(A_e\) in (3) to vanish, including \(A_n=1\), a contradiction. Therefore (1) holds. \(\square\)
 
+## Exact two-node interpolation rank
+
+The same proof gives more than the nonzero-polynomial inequality. Let \(V_{ij}\) be the vector space of polynomials \(g\in\mathbb C[X]_{\le n}\) satisfying just these two-label conditions:
+\[
+g^{(h)}(0)=0\ (0\le h<u),\qquad
+g^{(n-k)}(0)=0\ (k\in K_i),
+\]
+\[
+g^{(h)}(1)=0\ (0\le h<v),\qquad
+g^{(n-k)}(1)=0\ (k\in K_j).
+\]
+Then the interpolation matrix has full possible rank, and
+\[
+\boxed{\dim V_{ij}
+=\max\{0,\ n+1-u-v-q_i-q_j\}.}\tag{9}
+\]
+
+To see the full-rank assertion when \(v+q_j\le |C|\), keep the allowed column set \(C\) from (3). Its low block has \(d=M-u\) columns, and its high block is \(Q_j\cup Q_R\cup\{n\}\), of size \(q_j+s+1\). The rows at \(1\) are \(0,\ldots,v-1\) and \(Q_j\). Match the first \(\min(d,v)\) low rows to the same number of low columns. If \(v>d\), the remaining \(v-d\) low rows are at most \(s+1\) in number, by \(v+q_j\le d+q_j+s+1\); match them to the first \(v-d\) high columns. Match the \(q_j\) rows in \(Q_j\) to the largest \(q_j\) high columns. These two high-column blocks are disjoint, and the subset-order argument in the proof above shows the componentwise row-column inequalities. The resulting square minor is positive by (6). Thus the rows at \(1\) are independent. If \(v+q_j>|C|\), the square submatrix from (5) already has size \(|C|\) and is nonsingular, so the rows at \(1\) span all allowed coefficient coordinates. Adding the \(u+q_i\) coordinate constraints at \(0\) proves (9).
+
+In particular, whenever
+\[
+m_i+m_j+q_i+q_j=n,
+\]
+the two-label conditions determine a unique polynomial up to scalar. This describes the tight cases precisely: every remaining root/multiplicity condition and every witness assigned to a third label must cut that one-dimensional space. The rank calculation does **not** assert that those additional conditions are independent; the multipoint Pascal counterexample in multipoint_pascal_extension_counterexample.md is a warning against assuming that they are.
+
 ## Consequences
 
 For \(r\ge3\), summing (1) over all \(j\ne i\) gives
