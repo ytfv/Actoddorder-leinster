@@ -22,7 +22,7 @@ Indeed, \(X^{p-1}-1=\prod_{a\in F_p^\times}(X-a)\), while the quotient removes t
 \deg F_p=p-1,\qquad
 \#\{\text{distinct roots}\}=p-2=\deg(F_p)-1,
 \]
-with multiplicity profile \((2,1,\ldots,1)\). This is the maximum possible number of distinct roots for a nontrivial Casas–Alvero polynomial: the derivative of order \(n-1\) has a unique root, so a common root with F_p forces at least one repeated root.
+with multiplicity profile \((2,1,\ldots,1)\). This is the maximum possible number of distinct roots for a nontrivial Casas–Alvero polynomial: the order-1 derivative \(F_p'\) must share a root with \(F_p\), so \(F_p\) must have at least one repeated root.
 
 ## Exact Hasse-derivative formula
 
