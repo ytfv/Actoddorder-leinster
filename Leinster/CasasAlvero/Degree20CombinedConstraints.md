@@ -1,0 +1,61 @@
+# Degree-20 combined root and coefficient constraints
+
+**Status:** rigorous consequences of published/preprint results, assembled here as a reduction target. This is not a degree-20 proof.
+
+## 1. Three independent constraints on a hypothetical counterexample
+
+Assume a characteristic-zero Casas–Alvero counterexample of degree 20 exists.
+
+1. **Coefficient support.** After translating the root of the (d-1)-st Hasse derivative to zero, write
+   \[
+   f(x)=x^{20}+\sum_{j=1}^{18}a_jx^j.
+   \]
+   Marashdeh's support reduction says that the condition at order i is automatic when a_i=0. His two-element-support theorem, together with the one-recycled-root obstruction, implies that a counterexample has at least three nonzero lower coefficients. Thus the support S={j:a_j≠0} has |S|≥3. This is exactly why a support-three stratum is the first unresolved coefficient stratum; it is not an arbitrary truncation.
+
+2. **Number of distinct roots.** The classical structural results recalled by Marashdeh imply that a counterexample has at least five distinct roots. This is stronger than merely having two distinct roots.
+
+3. **Root multiplicities in degree 20.** Jandhyala's December 2026 preprint proves, by a computer-assisted argument with two independent implementations, that every root of a hypothetical degree-20 counterexample has multiplicity at most six. Combining this with (2), the multiplicity partition of 20 has at least five parts and every part is at most six.
+
+There is also a separate witness-count constraint: a counterexample requires at least three recycled roots, meaning at least three distinct roots are needed to realise the derivative common-root conditions. Do not conflate this with the total number of distinct roots: the latter is at least five.
+
+## 2. What the existing support-stratum program actually tests
+
+For a fixed support S⊆{1,…,18}, set
+\[
+f_S(x)=x^{20}+\sum_{j\in S}a_jx^j.
+\]
+For each i∈S, impose
+\[
+Q_i=\operatorname{Res}_x(f_S,D^{[i]}f_S)/a_i^{e_i}=0,
+\qquad e_1=2,\quad e_i=1\ (i>1),
+\]
+and impose
+\[
+z\prod_{j\in S}a_j-1=0.
+\]
+The last equation restricts to the torus where all supported coefficients are nonzero. If the resulting ideal is the unit ideal over Q, this particular support stratum has no point over C.
+
+Only indices in S need equations: if i∉S, then a_i=0, so D^{[i]}f_S(0)=a_i=0=f_S(0); the order-i condition is automatic at the origin.
+
+The division factors are also forced by the origin: for i>1, the resultant is divisible by a_i; for i=1, the origin is a common root with the additional multiplicity reflected by a_1^2. These factors must be checked symbolically when changing the normalisation or derivative convention.
+
+The current experiment log records six support-three unit-ideal computations and one timeout. It does not classify all 816 support-three strata, and a timeout is not evidence either way.
+
+## 3. Combined finite-state reduction to pursue
+
+The two viewpoints should be coupled rather than run as independent filters.
+
+- Enumerate the partitions 20=m_1+⋯+m_r with r≥5 and 1≤m_i≤6. These are the only possible root-multiplicity profiles under the cited bounds.
+- For each profile, encode the 19 derivative orders by a witness-root label. Retain only assignments using at least three distinct recycled roots.
+- For each assignment, write the Hasse equations D^[i]f(α_{w_i})=0, together with the root multiplicity equations at the distinct roots. Keep repeated witnesses and coincident algebraic constraints; do not impose injectivity of the witness map.
+- Eliminate root locations and coefficients only after fixing translation and scale. Compare the resulting elimination ideal with the support-stratum resultant ideal. The two descriptions must be shown equivalent on each stratum before using either as a certificate.
+- Use exact rational arithmetic and retain explicit ideal-membership certificates (or a checkable Gröbner basis), not just a software unit-ideal flag.
+
+A useful first target is not all of degree 20 at once: determine whether the support-three strata can be excluded uniformly using the root-multiplicity partition and recycled-root constraints. If this succeeds, move to support sizes four and above. The support-size range is finite (3 through 18), but the polynomial systems and witness assignments still require an actual uniform argument or independently checkable finite certificates.
+
+## 4. References and status
+
+- M. F. Marashdeh, A descent-set obstruction for the Casas–Alvero conjecture, arXiv:2608.14726 (2026), especially the support stratification, the one-recycled-root reduction, the two-element-support theorem, and the recalled root-count constraint: https://arxiv.org/abs/2608.14726
+- V. Jandhyala, Root multiplicities of hypothetical Casas-Alvero counterexamples: degree twenty and the degrees 8p^a, arXiv:2612.04894 (December 2026): https://arxiv.org/abs/2612.04894
+
+Both references give constraints, not an unconditional resolution of the conjecture. The degree-20 multiplicity result is explicitly computer-assisted; this repository must not silently treat it as a Lean theorem.

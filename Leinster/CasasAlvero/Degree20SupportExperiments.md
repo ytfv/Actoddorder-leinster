@@ -31,3 +31,21 @@ These samples are not representative evidence for all 816 supports. The exact Gr
 ## Immediate objective
 
 Run all 816 supports with a resource-bounded queue, record each status separately (unit ideal / non-unit / timeout), and prioritise supports whose reduced equations have unusually low degree or sparse structure. A timeout is not evidence that a support is possible. A non-unit ideal is not itself a counterexample: the torus and all original equations must be checked.
+
+### Additional exact tests
+
+A second batch of three degree-20 support strata also returned the unit ideal over \(\mathbb Q\):
+
+| Support | Outcome |
+|---|---|
+| \(\{1,2,4\}\) | Empty torus stratum |
+| \(\{1,3,5\}\) | Empty torus stratum |
+| \(\{2,3,4\}\) | Empty torus stratum |
+
+The total is now six individually tested supports. The support \(\{8,12,18\}\) computation timed out and remains unclassified. These are isolated cases only; no extrapolation to all 816 supports is justified.
+
+## External degree-20 constraint
+
+Vamshi Jandhyala's December 2026 preprint, [Root multiplicities of hypothetical Casas-Alvero counterexamples: degree twenty and the degrees \(8p^a\)](https://hexagonmath.org/2612.04894v1), proves that in degree 20 every root of a hypothetical counterexample has multiplicity at most 6. Thus any degree-20 counterexample would have at least four distinct roots, since three roots of multiplicity at most six account for at most 18 degrees. The degree-20 argument in that preprint is computer-assisted and uses reductions at several primes; it is a literature constraint, not a result of this repository.
+
+This multiplicity bound and the support-stratum elimination are different constraints. A future combined attack should encode both the derivative-witness assignment and the root-multiplicity partition, rather than treating the 816 support patterns as the only combinatorial state space.
