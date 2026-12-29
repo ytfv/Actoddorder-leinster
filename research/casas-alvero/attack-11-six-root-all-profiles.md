@@ -99,7 +99,7 @@ python research/casas-alvero/degree20_six_root_profile_sweep.py \
 
 Fast enumeration regression:
 ~~~sh
-python -m unittest research/casas-alvero/test_degree20_six_root_profile_sweep.py -v
+python -m unittest discover -s research/casas-alvero -p "test_degree20_six_root_profile_sweep.py" -v
 ~~~
 
 ## 5. Mathematical boundary
