@@ -3,3 +3,6 @@ Over GF(11), F=X^14+X^11+8X²+8X=X^11 P+Q with P=X³+1, Q=8X²+8X not proportion
 
 ## Uniform extension (not just GF11)
 For every prime p>3, F_p=X^(p+3)+X^p−3X²−3X is centered (leading coefficient1, next coefficient0), monic and nonmonomial. P=X³+1,Q=−3X(X+1) not proportional. Both 0 and −1 roots. In GF(p), H1=3X^(p+2)−6X−3 vanishes at −1; H2=3X^(p+1)−3 likewise; H3=X^p vanishes at0; H4..H_(p−1)=0; H_p=X³+1 vanishes at−1; H_(p+1)=3X², H_(p+2)=3X vanish at0. Thus genuine modular CA for arbitrary p/r, not a characteristic-zero counterexample. The residual-only proportionality approach necessarily fails even for fixed r=3 and unbounded p.
+
+## Every odd r≥3, p>r
+Take P=X^r+1, Q=P−(X+1)^r, F=X^pP+Q in GF(p)[X]. Q lower degree, Q(0)=0, P(−1)=Q(−1)=0, so 0 and −1 roots, F centered and nonmonomial. For 1≤j<r, H_jF(−1)=−P^[j](−1)+Q^[j](−1)=−((X+1)^r)^[j](−1)=0. H_rF=X^p at0; r<j<p zero; H_pF=P at−1; H_(p+j)F=binom(r,j)X^(r−j) at0 for 1≤j<r. Thus modular CA with exact two-witness cover and nonproportional P,Q for every such p,r. This is not a characteristic-zero counterexample; any characteristic-zero near-prime proof has to exploit more than modular CA and the residual decomposition.
