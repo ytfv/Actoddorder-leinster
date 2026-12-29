@@ -74,4 +74,24 @@ theorem hasCasasAlveroRootProp_iff_support
         exact ⟨Finset.mem_Icc.mpr ⟨hi_pos, hi_le⟩, hcoeff⟩
       exact h i hi_support
 
+
+/-- Every common-root witness for a supported Hasse derivative is nonzero.
+The coefficient at index i is the constant coefficient of the i-th
+Hasse derivative, so a zero witness would force that supported coefficient
+to vanish. -/
+theorem support_witness_ne_zero
+    (K : Type*) [Field K] (P : Polynomial K) (n i : ℕ)
+    (hi : i ∈ CoefficientSupport P n) (a : K)
+    (ha : eval a (hasseDeriv i P) = 0) : a ≠ 0 := by
+  intro ha0
+  change i ∈ (Finset.Icc 1 (n - 2)).filter (fun j => P.coeff j ≠ 0) at hi
+  have hcoeff : P.coeff i ≠ 0 := (Finset.mem_filter.mp hi).2
+  have hEval : eval (0 : K) (hasseDeriv i P) = P.coeff i := by
+    rw [← coeff_zero_eq_eval_zero, coeff_zero_hasseDeriv]
+  rw [ha0] at ha
+  rw [hEval] at ha
+  exact hcoeff ha
+
+#print axioms support_witness_ne_zero
+
 end Leinster.CasasAlvero
