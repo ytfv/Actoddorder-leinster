@@ -589,3 +589,231 @@ theorem zero_tail_bound {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 #print axioms zero_tail_bound
 end CasasAlvero.PolynomialRecurrenceBound
+
+open scoped BigOperators
+namespace CasasAlvero.PolynomialRecurrenceBound.Internal.TensorCertificate
+
+section ProductState
+variable {ι α K : Type*} [Fintype ι] [Fintype α] [DecidableEq ι] [DecidableEq α] [CommSemiring K]
+
+noncomputable def tensorMatrix (M : ι → Matrix α α K) :
+    Matrix (ι → α) (ι → α) K :=
+  fun a b => ∏ i, M i (a i) (b i)
+
+noncomputable def tensorVector (v : ι → α → K) : (ι → α) → K :=
+  fun a => ∏ i, v i (a i)
+
+theorem tensor_mulVec (M : ι → Matrix α α K) (v : ι → α → K) :
+    (tensorMatrix M).mulVec (tensorVector v) =
+      tensorVector (fun i => (M i).mulVec (v i)) := by
+  classical
+  funext a
+  change (∑ b : ι → α, (∏ i, M i (a i) (b i)) * (∏ i, v i (b i))) =
+    ∏ i, ∑ j : α, M i (a i) j * v i j
+  rw [Fintype.prod_sum]
+  apply Finset.sum_congr rfl
+  intro b _
+  rw [Finset.prod_mul_distrib]
+
+theorem tensor_mul (M N : ι → Matrix α α K) :
+    tensorMatrix M * tensorMatrix N = tensorMatrix (fun i => M i * N i) := by
+  classical
+  ext a b
+  change (∑ z : ι → α, (∏ i, M i (a i) (z i)) * (∏ i, N i (z i) (b i))) =
+    ∏ i, ∑ j : α, M i (a i) j * N i j (b i)
+  rw [Fintype.prod_sum]
+  apply Finset.sum_congr rfl
+  intro z _
+  rw [Finset.prod_mul_distrib]
+
+/-- The tensor product of identity matrices is the identity matrix. -/
+theorem tensorMatrix_one :
+    tensorMatrix (fun _ : ι => (1 : Matrix α α K)) = 1 := by
+  classical
+  ext a b
+  change (∏ i, (1 : Matrix α α K) (a i) (b i)) =
+    (1 : Matrix (ι → α) (ι → α) K) a b
+  by_cases hab : a = b
+  · subst b
+    simp
+  · have hdiff : ∃ i, a i ≠ b i := by
+      by_contra hn
+      apply hab
+      funext i
+      exact not_not.mp (not_exists.mp hn i)
+    rcases hdiff with ⟨i, hi⟩
+    have hzero : (1 : Matrix α α K) (a i) (b i) = 0 := by
+      simp [hi]
+    rw [Finset.prod_eq_zero (Finset.mem_univ i) hzero]
+    simp [hab]
+
+/-- A coordinatewise left inverse induces a left inverse of the tensor matrix. -/
+theorem tensor_mul_left_inverse
+    (M N : ι → Matrix α α K)
+    (h : ∀ i, N i * M i = 1) :
+    tensorMatrix N * tensorMatrix M = 1 := by
+  rw [tensor_mul]
+  have hfun : (fun i => N i * M i) =
+      (fun _ : ι => (1 : Matrix α α K)) := by
+    funext i
+    exact h i
+  rw [hfun]
+  exact tensorMatrix_one
+
+/-- A coordinatewise right inverse induces a right inverse of the tensor matrix. -/
+theorem tensor_mul_right_inverse
+    (M N : ι → Matrix α α K)
+    (h : ∀ i, M i * N i = 1) :
+    tensorMatrix M * tensorMatrix N = 1 := by
+  rw [tensor_mul]
+  have hfun : (fun i => M i * N i) =
+      (fun _ : ι => (1 : Matrix α α K)) := by
+    funext i
+    exact h i
+  rw [hfun]
+  exact tensorMatrix_one
+
+theorem tensor_mulVec_common_scalar (M : ι → Matrix α α K)
+    (v w : ι → α → K) (scl : K)
+    (h : ∀ i, (M i).mulVec (v i) = scl • w i) :
+    (tensorMatrix M).mulVec (tensorVector v) =
+      scl ^ Fintype.card ι • tensorVector w := by
+  rw [tensor_mulVec]
+  funext a
+  simp [tensorVector, h, Finset.prod_mul_distrib]
+end ProductState
+
+section Observation
+variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
+
+theorem span_observations_zero
+    (S : Set (V →ₗ[K] K)) (x : V)
+    (h : ∀ l ∈ S, l x = 0)
+    (l : V →ₗ[K] K) (hl : l ∈ Submodule.span K S) : l x = 0 := by
+  let ev : (V →ₗ[K] K) →ₗ[K] K :=
+    { toFun := fun f => f x
+      map_add' := by intros; rfl
+      map_smul' := by intros; rfl }
+  have hs : Submodule.span K S ≤ LinearMap.ker ev := by
+    apply Submodule.span_le.mpr
+    intro f hf
+    exact h f hf
+  exact hs hl
+end Observation
+
+section ZeroRun
+variable {K : Type*} [Field K]
+
+theorem no_full_zero_run (d : ℕ) (hd : 0 < d)
+    (g b : ℕ → K) (h0 : g 0 = 1)
+    (hzero : ∀ j : ℕ, 0 < j → j ≤ d → g j = 0)
+    (hb : b (d-1) ≠ 0)
+    (hrec : (∑ j ∈ Finset.range d, b j * g (d-1-j)) = 0) :
+    False := by
+  have hs : (∑ j ∈ Finset.range d, b j * g (d-1-j)) = b (d-1) := by
+    calc
+      _ = b (d-1) * g (d-1-(d-1)) := by
+        apply Finset.sum_eq_single (d-1)
+        · intro j hj hne
+          have hj' := Finset.mem_range.mp hj
+          have hpos : 0 < d-1-j := by omega
+          have hle : d-1-j ≤ d := by omega
+          rw [hzero _ hpos hle, mul_zero]
+        · intro hn
+          exact False.elim (hn (Finset.mem_range.mpr (by omega)))
+      _ = b (d-1) := by simp [h0]
+  exact hb (hs.symm.trans hrec)
+end ZeroRun
+
+#print axioms tensor_mulVec
+#print axioms tensor_mul
+#print axioms tensor_mulVec_common_scalar
+#print axioms span_observations_zero
+#print axioms no_full_zero_run
+end CasasAlvero.PolynomialRecurrenceBound.Internal.TensorCertificate
+
+namespace CasasAlvero.PolynomialRecurrenceBound
+open scoped BigOperators
+open Polynomial Matrix
+variable {K : Type*} [Field K] [CharZero K]
+
+/-- Tensoring polynomial-degree-one companion states gives the generic
+exponential-in-label-count deficiency estimate. All arithmetic is exact. -/
+theorem tensor_zero_tail_bound {ι α : Type*} [Fintype ι] [DecidableEq ι]
+    [Fintype α] [DecidableEq α] (a0 : α)
+    (U : ι → Matrix α α K[X]) (v : ℕ → ι → α → K) (c : ℕ → K) (S : ℕ)
+    (hU : ∀ i a b, (U i a b).natDegree ≤ 1)
+    (hInv : ∀ i, ∃ V : Matrix α α (Frac K),
+      (U i).map (algebraMap K[X] (Frac K)) * V = 1)
+    (hInv_eval : ∀ L : ℕ, L<S → ∀ i, ∃ V : Matrix α α K,
+      (U i).map (Polynomial.evalRingHom (L:K)) * V = 1)
+    (hstep : ∀ L : ℕ, ∀ i,
+      (U i).map (Polynomial.evalRingHom (L:K)) *ᵥ v L i = c L • v (L+1) i)
+    (h0 : (∏ i, v 0 i a0) ≠ 0)
+    (hzero : ∀ L : ℕ, 1≤L → (∏ i, v L i a0)=0) :
+    ∃ s : ℕ, s ≤ (Fintype.card α)^(Fintype.card ι) ∧
+      S ≤ ∑ j : Fin s, Fintype.card ι * (j:ℕ) := by
+  classical
+  let M := Internal.TensorCertificate.tensorMatrix U
+  let W := fun j => Internal.TensorCertificate.tensorVector (v j)
+  let e : (ι → α) → K[X] := fun a => if a = fun _ => a0 then 1 else 0
+  have hMapFrac : M.map (algebraMap K[X] (Frac K)) =
+      Internal.TensorCertificate.tensorMatrix (fun i => (U i).map (algebraMap K[X] (Frac K))) := by
+    ext a b
+    change (algebraMap K[X] (Frac K)) (∏ i, U i (a i) (b i)) = _
+    exact map_prod _ _ _
+  have hMapEval (L : ℕ) : M.map (Polynomial.evalRingHom (L:K)) =
+      Internal.TensorCertificate.tensorMatrix (fun i => (U i).map (Polynomial.evalRingHom (L:K))) := by
+    ext a b
+    change (Polynomial.evalRingHom (L:K)) (∏ i, U i (a i) (b i)) = _
+    exact map_prod _ _ _
+  have hdeg : ∀ a b, (M a b).natDegree ≤ Fintype.card ι := by
+    intro a b
+    change (∏ i, U i (a i) (b i)).natDegree ≤ _
+    calc
+      _ ≤ ∑ i, (U i (a i) (b i)).natDegree := Polynomial.natDegree_prod_le _ _
+      _ ≤ ∑ _ : ι, 1 := Finset.sum_le_sum (fun i _ => hU i (a i) (b i))
+      _ = _ := by simp
+  have he : ∀ a, (e a).natDegree = 0 := by
+    intro a
+    by_cases h : a = fun _ => a0 <;> simp [e,h]
+  have hInv' : ∃ V : Matrix (ι → α) (ι → α) (Frac K),
+      M.map (algebraMap K[X] (Frac K)) * V = 1 := by
+    choose V hV using hInv
+    refine ⟨Internal.TensorCertificate.tensorMatrix V, ?_⟩
+    rw [hMapFrac]
+    exact Internal.TensorCertificate.tensor_mul_right_inverse _ _ hV
+  have hdet : ∀ L : ℕ, L<S → (M.map (Polynomial.evalRingHom (L:K))).det ≠ 0 := by
+    intro L hL
+    choose V hV using hInv_eval L hL
+    have hprod := Internal.TensorCertificate.tensor_mul_right_inverse _ _ hV
+    rw [← hMapEval L] at hprod
+    have hd := congrArg Matrix.det hprod
+    rw [Matrix.det_mul, Matrix.det_one] at hd
+    exact left_ne_zero_of_mul_eq_one hd
+  have hstep' : ∀ L : ℕ,
+      M.map (Polynomial.evalRingHom (L:K)) *ᵥ W L =
+        c L ^ Fintype.card ι • W (L+1) := by
+    intro L
+    rw [hMapEval L]
+    exact Internal.TensorCertificate.tensor_mulVec_common_scalar _ _ _ _ (hstep L)
+  have hobs (L : ℕ) :
+      (fun i => (e i).eval (L:K)) ⬝ᵥ W L = ∏ i, v L i a0 := by
+    change (∑ a, (e a).eval (L:K) * W L a) = _
+    rw [Finset.sum_eq_single (fun _ => a0)]
+    · simp [e,W,Internal.TensorCertificate.tensorVector]
+    · intro a ha hne
+      simp [e,hne]
+    · simp
+  have hobs0 : (fun i => (e i).eval 0) ⬝ᵥ W 0 ≠ 0 := by
+    have hz := hobs 0
+    simp only [Nat.cast_zero] at hz
+    rw [hz]
+    exact h0
+  obtain ⟨s,hs,hbound⟩ := zero_tail_bound M e W (fun L => c L ^ Fintype.card ι)
+    (Fintype.card ι) S hdeg he hInv' hstep' hdet hobs0
+    (fun L hL => by rw [hobs]; exact hzero L hL)
+  exact ⟨s, by simpa [Fintype.card_fun] using hs, hbound⟩
+
+#print axioms tensor_zero_tail_bound
+end CasasAlvero.PolynomialRecurrenceBound
