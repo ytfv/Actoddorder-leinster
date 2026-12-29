@@ -1,4 +1,11 @@
-"""Exact GF(19^14) quadratic elimination for no-index-18 seven-support S1."""
+"""Exploratory GF(19^14) calculation for no-index-18 seven-support S1.
+
+NOT a valid exclusion certificate. The reduction to b=f=0 used below
+depends on truncated support-index derivative equations that are not
+independent constraints once the normalized coefficient recurrence is used.
+See degree20_seven_support_checkpoint.md. This script is intentionally
+excluded from CI and its output must not be cited as a theorem.
+"""
 from itertools import product
 import random
 from math import comb
