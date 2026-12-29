@@ -1,6 +1,6 @@
 # Degree 20: next exact support-four families
 
-**Status:** endpoint computations have been independently reproduced; the complete 19-support exact scan is wired into the existing Casas–Alvero research workflow and remains pending. This is a finite characteristic-zero elimination, not a solution of degree 20 or the unrestricted Casas–Alvero conjecture.
+**Status:** endpoint computations have been independently reproduced; the complete 27-support exact scan is wired into the existing Casas–Alvero research workflow and remains pending. This is a finite characteristic-zero elimination, not a solution of degree 20 or the unrestricted Casas–Alvero conjecture.
 
 ## 1. Scope
 
@@ -9,12 +9,13 @@ Write
 P(X)=X^{20}+A X+B X^2+C X^t+D X^u,
 \qquad 1\le 2<t<u\le18.
 \]
-The active Hasse-derivative orders are \(1,2,t,u\). This note adds two families beyond the 65 support-four sets in Attack 08:
+The active Hasse-derivative orders are \(1,2,t,u\). This note adds three families beyond the 65 support-four sets in Attack 08:
 
 - \((r,s,t,u)=(1,2,8,u)\), \(9\le u\le18\): 10 supports;
-- \((r,s,t,u)=(1,2,9,u)\), \(10\le u\le18\): 9 supports.
+- \((r,s,t,u)=(1,2,9,u)\), \(10\le u\le18\): 9 supports;
+- \((r,s,t,u)=(1,2,10,u)\), \(11\le u\le18\): 8 supports.
 
-Thus the stacked computation with Attack 08 covers 84 of the \(\binom{18}{4}=3,060\) support-four sets. The other 2,976 support-four sets are not covered by this direct resultant calculation.
+Thus the stacked computation with Attack 08 covers 92 of the \(\binom{18}{4}=3,060\) support-four sets. The other 2,968 support-four sets are not covered by this particular direct-resultant calculation.
 
 ## 2. Elimination setup
 
@@ -80,8 +81,32 @@ The remaining order-2 and order-9 resultants in \(\mathbb Q[c]\) have gcd \(1\);
 
 Independent endpoint recomputations at \(u=10\) and \(u=18\) reproduce the generic resultant identities and the coincident-branch gcd \(1\).
 
-## 5. Reproduction and limits
+## 5. Family \((1,2,10,u)\)
 
-The script degree20_support_four_next_families.py imports the Cramer/resultant implementation from Attack 08 and rechecks all 19 supports. It asserts the determinant, singular-consistency gcd, generic resultant gcd and degrees, the \(z=1\) coefficient solution, and coprimality of the two coincident-branch resultants. The fast tests check support enumeration and the coefficient formulas. The next-support-four job in .github/workflows/casas-alvero.yml reruns the full exact scan and uploads a per-support JSON audit.
+Set
+\[
+Q_7(z)=z^7+2z^6+3z^5+4z^4+5z^3+6z^2+7z+8.
+\]
+For each \(u=11,\ldots,18\), the scan asserts
+\[
+\begin{aligned}
+\Delta(z)&=z(z-1)^2Q_7(z),\\
+\gcd(\Delta,A_0,B_0,C_0)&=z(z-1)^2,\\
+\gcd(R_2,R_{10})&=z^{30}(z-1)^{60}Q_7(z)^{10},\\
+(\deg R_2,\deg R_{10})&=(660,500).
+\end{aligned}
+\]
+The factor \(Q_7\) is present in both \(\Delta\) and the generic resultant gcd, but is absent from the singular-consistency gcd. Thus it is not a singular solution, and away from \(\Delta=0\) only the excluded candidates \(z=0,1\) remain.
+
+At \(z=1\), with \(T=\binom{20}{u}\) and \(C=c\), the coefficient solution is
+\[
+D=-T,\qquad A=8c+18-(u-2)T,\qquad
+B=-9c-19+(u-1)T.
+\]
+The remaining order-2 and order-10 resultants in \(\mathbb Q[c]\) have degrees \(28\) and \(20\), with gcd \(1\). Independent exact calculations at \(u=11\) and \(u=18\) reproduce the generic determinant, singular gcd, resultant gcd and degrees, and the coincident-branch gcd. The coincident-branch gcd was also checked at the interior member \(u=14\). The full exact CI scan checks every \(u=11,\ldots,18\).
+
+## 6. Reproduction and limits
+
+The script degree20_support_four_next_families.py imports the Cramer/resultant implementation from Attack 08 and rechecks all 27 supports. It asserts each determinant, singular-consistency gcd, generic resultant gcd and degree pair, the \(z=1\) coefficient solution, and coprimality of the two coincident-branch resultants. The fast tests check support enumeration, centred-support conversion, resultant factors/degrees, and coefficient formulas. The next-support-four job in .github/workflows/casas-alvero.yml reruns the full exact scan and uploads a per-support JSON audit.
 
 This is still computer-assisted algebra, not a Lean-checked resultant certificate. A second computer-algebra-system audit of the new families remains desirable. The remaining support-four sets, all support sizes at least five, and the unrestricted conjecture are not resolved by this note.
