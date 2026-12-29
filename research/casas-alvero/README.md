@@ -98,3 +98,12 @@ cd research/casas-alvero && python3 -m unittest -v test_grid_reduction.py
 ```
 
 The test suite exhausts every normalized restricted-growth word through degree eight, checks factorial slice counts and disjointness, and reproduces aggregate specialization counts through degree ten. This is a combinatorial/indexing regression test, not a check of the homogeneous polynomial systems.
+
+
+## Degree 20: residual witness equations
+
+Jandhyala's December 2026 preprint proves that every root of a hypothetical degree-20 counterexample has multiplicity at most 6. This does not settle degree 20. [Attack 03: residual degree-20 witness equations](attack-03-residual-degree20.md) derives the exact high-order witness equations in terms of elementary symmetric functions of root differences. It also shows that order 19 forces a root to be the weighted centroid.
+
+The bound leaves exactly 282 unordered multiplicity profiles; only five have four distinct roots. The enumeration is implemented in [degree20_multiplicity_profiles.py](degree20_multiplicity_profiles.py) and regression-tested. The immediate target is to exclude the five four-root profiles, then the five-root profiles. These are reductions, not exclusions.
+
+Primary reference: V. Jandhyala, [Root multiplicities of hypothetical Casas-Alvero counterexamples: degree twenty and the degrees 8p^a](https://hexagonmath.org/2612.04894v1), arXiv:2612.04894v1 (13 December 2026). The degree-20 bound is computer-assisted and not formalised in a proof assistant.
