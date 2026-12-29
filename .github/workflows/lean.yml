@@ -26,6 +26,8 @@ jobs:
           python research/casas-alvero/degree20_p5_multiplicity_profiles.py
           python -m py_compile research/casas-alvero/degree20_witness_incidence.py
           python research/casas-alvero/degree20_witness_incidence.py
+          python -m py_compile research/casas-alvero/degree20_support_three_groebner.py
+          python research/casas-alvero/degree20_support_three_groebner.py
       - name: Install elan
         run: |
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
