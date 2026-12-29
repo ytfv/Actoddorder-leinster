@@ -1,6 +1,6 @@
 # Degree 20, S1: a common local root factor and the 19-adic cluster radius
 
-**Status:** new conditional local lemma, with the support-specific recurrence inputs independently checked by a standard-library script. This constructs the common integral polynomial missing from the earlier S1 bridge note and proves the cluster radius is exactly \(1/16\) for at least sixteen of the seventeen residual roots. It does **not** identify the residual constant in the all-seventeen-roots branch, so it is not an S1 exclusion or a degree-20 proof.
+**Status:** support-specific degree-20 exclusion for \(S_1=(3,4,10,12,14,15,19)\), conditional only on the standard algebraization of a hypothetical complex solution and the p-adic normalization proved below. The common integral root factor, both residual-constant branches, the first two centroid Taylor terms, and the final two-value contradiction now have executable exact-arithmetic certificates. This does **not** settle the other degree-20 support profiles or the full Casas–Alvero conjecture.
 
 Let
 \[
@@ -235,3 +235,264 @@ python3 -m unittest research/casas-alvero/test_degree20_seven_S1_root_cluster_br
 The checker verifies the first-order recurrence inputs (4)–(5), the coefficient \(b_{19}\bmod19\), and the binomial divisibility giving (2). The valuation deductions (6)–(14) are proved above and are not inferred from a finite-field search.
 
 **Scope:** this improves the S1 Hensel bridge but does not eliminate S1, all seven-support profiles, degree 20, or the full Casas–Alvero conjecture.
+
+
+## Completing the S1 support exclusion
+
+The preceding root-cluster lemma leaves a residual constant \(C\). The new
+checker, degree20_seven_S1_residual_exclusion.py, treats both cases \(C=0\)
+and \(C\ne0\). It reconstructs the centroid Taylor polynomial through degree
+two, checks the generic branch by exact resultants over \(\mathbb F_{19}\),
+and checks the zero-constant branch in a Rabin-certified model of
+\(\mathbb F_{19^8}\). Together with the exact two-value certificate
+degree20_seven_S1_two_value_audit.py, this excludes \(S_1\).
+
+### The normalized local chart follows from any hypothetical solution
+
+It is enough to work with an algebraic solution. The coefficient and witness
+equations are polynomial equations over \(\mathbb Q\); exact support is
+enforced by adjoining inverse variables for the required nonzero
+coefficients. A complex solution makes this system proper, so the weak
+Nullstellensatz supplies a solution over \(\overline{\mathbb Q}\). Embed its
+number field in \(\overline{\mathbb Q}_{19}\) and complete.
+
+Translate the root of the order-19 Hasse derivative to zero. The
+Casas--Alvero condition makes zero a root of \(f\), so in the binomial
+coordinates above \(b_1=b_{20}=0\). Choose a nonzero root \(\rho\) of minimum
+19-adic valuation and replace \(f(X)\) by \(\rho^{-20}f(\rho X)\). All roots
+and all witnesses are then integral, and \(1\) is a root.
+
+The order-one witness \(\theta_{19}\) is nonzero because \(b_{19}\ne0\).
+It is integral. If it reduced to zero, the recurrence
+\[
+b_{19}=-\sum_{j<19}\binom{19}{j}b_j\theta_{19}^{19-j}
+\]
+would put \(b_{19}\) in the maximal ideal: the \(j=0\) term has positive
+valuation and every \(1\le j\le18\) binomial coefficient is divisible by
+19. Every other nonleading coefficient of \(f\) is also in the maximal
+ideal, since \(\binom{20}{m}\) is divisible by 19 for
+\(m=3,4,10,12,14,15\). The reduction would be \(X^{20}\), contradicting
+that \(1\) is a root. Hence \(\theta_{19}\) is a unit. A further scaling by
+this unit normalizes \(\theta_{19}=1\) without losing integrality. This
+justifies the local hypotheses used above for any hypothetical polynomial
+with this exact support.
+
+### Shared centroid expansion
+
+Let \(U_m=\theta_m-1\), and let
+\[
+G(U_3,U_4,U_{10},U_{12},U_{14},U_{15})=\frac{f(1)}{19}.
+\]
+The exact recurrence makes \(G\) a polynomial over \(\mathbb Z_{19}\).
+The new checker reconstructs it through total degree two and verifies
+\[
+G_1=14a+12c+12d
+\tag{18}
+\]
+and
+\[
+\begin{aligned}
+G_2={}&14a^2+8b^2+3ab+c^2+11ac+16ad\\
+     &+2cd+f^2+17ef,
+\end{aligned}
+\tag{19}
+\]
+where \((a,b,c,d,e,f)\) are in support order
+\((U_3,U_4,U_{10},U_{12},U_{14},U_{15})\), and the displayed homogeneous
+forms are reduced modulo 19. The constant term of \(G\) is exactly zero.
+Since \(f(1)=0\), after writing \(U_m=\pi x_m\) with
+\(\pi^{16}=19\), equation (18) gives
+\[
+14a+12c+12d=0
+\tag{20}
+\]
+for the residue coordinates.
+
+The root factor gives, in both residual cases,
+\[
+\bar F(Z)=Z^{17}+Z+C.
+\tag{21}
+\]
+The coefficient of \(Z\) is exactly 1 modulo 19, as proved above. Its
+constant term is
+\[
+C=10a+17c+9d+18e.
+\tag{22}
+\]
+These two linear equations are the only first-order constraints used below;
+no truncated support-index derivative equation is added as an independent
+condition.
+
+### The case \(C\ne0\)
+
+Every one of the six scaled witness residues is a nonzero root of
+\(P_C(Z)=Z^{17}+Z+C\), because a witness equal to 1 would force the
+constant coefficient of \(F\) to vanish. In particular \(a,c,d,e\) are
+roots. From (20),
+\[
+d=2a-c.
+\]
+Also \(a\ne0\), since \(P_C(0)=C\ne0\). Put \(x=c/a\) and \(t=a^{16}\).
+Subtracting \(P_C(a)=0\) from \(P_C(c)=P_C(d)=0\) gives
+\[
+t(x^{17}-1)+(x-1)=0,\qquad
+t((2-x)^{17}-1)+(1-x)=0.
+\]
+Adding these equations and using \(t\ne0\) yields
+\[
+Q(x)=x^{17}+(2-x)^{17}-2=0.
+\tag{23}
+\]
+If \(x\ne1\), then \(D=x^{17}-1\ne0\) and
+\[
+t=\frac{1-x}{D}.
+\]
+Equation (22), together with \(C=-a^{17}-a\), gives
+\[
+\frac ea=t+10+8x.
+\]
+Set
+\[
+E=1-x+(10+8x)D,\qquad
+N=(1-x)E^{17}+(E-(1-x))D^{17}-D^{18}.
+\]
+The equation \(P_C(e)=0\), after clearing \(D^{18}\), gives \(N(x)=0\).
+For \(R=N\bmod Q\), the following exact identity holds in
+\(\mathbb F_{19}[x]\):
+\[
+U(x)Q(x)+V(x)R(x)=(x-1)^2,
+\tag{24}
+\]
+where coefficients are listed in ascending order:
+\[
+\begin{aligned}
+U={}&(0,13,9,17,2,4,16,1,0,13,14,1,12),\\
+V={}&(10,7,8,11,4,15,3,7,15,15,17,8,8,6).
+\end{aligned}
+\]
+Thus \(Q(x)=N(x)=0\) forces \(x=1\). Consequently
+\[
+a=c=d.
+\]
+The derivative of \(P_C\) at \(a\) is nonzero. Indeed, if
+\(17a^{16}+1=0\), then \(t=10\), whereas
+\[
+10\cdot9^{17}=18\ne2\pmod{19}.
+\]
+The equation \(P_C(e)=0\) with \(x=1\) gives
+\[
+e=a(t-1),\qquad t(t-1)^{17}=2.
+\tag{25}
+\]
+Since \(a,c,d\) are roots of the same integral polynomial \(F\), and their
+common residue is a simple root of \(\bar F\), Hensel uniqueness now proves
+that their actual lifts coincide exactly. This is the step that allows the
+linear centroid term to be controlled: after setting the actual
+\(U_3=U_{10}=U_{12}\), its coefficient is divisible by 19 because
+\(14+12+12=38\equiv0\pmod{19}\); the other three linear coefficients are
+also divisible by 19.
+
+It remains to show that the quadratic centroid residual cannot vanish.
+After the exact equality \(a=c=d\), (19) becomes
+\[
+G_2=6a^2+8b^2+3ab+f^2+17ef.
+\]
+Using \(e=a(t-1)\), (25), and \(C=-a^{17}-a\), any hypothetical residue
+solution would satisfy the following four polynomial equations over
+\(\mathbb F_{19}\):
+\[
+\begin{aligned}
+A(a)&=a^{16}(a^{16}-1)^{17}-2=0,\\
+B(a,b)&=b^{17}+b-a^{17}-a=0,\\
+D(a,f)&=f^{17}+f-a^{17}-a=0,\\
+T(a,b,f)&=6a^2+8b^2+3ab+f^2
+          +17a(a^{16}-1)f=0.
+\end{aligned}
+\tag{26}
+\]
+Eliminate \(f\), then \(b\):
+\[
+R_f(a,b)=\operatorname{Res}_f(D,T),\qquad
+R_b(a)=\operatorname{Res}_b(B,R_f).
+\]
+The exact checker verifies
+\[
+\deg A=288,\quad
+(\deg_aR_f,\deg_bR_f)=(306,34),\quad
+\deg R_b=5202,
+\]
+and, crucially,
+\[
+\gcd_{\mathbb F_{19}[a]}(A,R_b)=1.
+\tag{27}
+\]
+The resultant chain is a necessary condition for a common solution of
+(26), so (27) proves that no such residue tuple exists.
+
+Finally, this nonzero quadratic residue really is the leading term of
+\(G\). The linear contribution has valuation at least \(1+1/16\), because
+of the exact equality \(U_3=U_{10}=U_{12}\) and the coefficient sum
+\(14+12+12\equiv0\). Terms of degree at least three have valuation at least
+\(3/16\). A nonzero value of \(G_2\) has valuation exactly \(2/16\), so it
+cannot be cancelled. This contradicts \(G=0\), excluding \(C\ne0\).
+
+### The case \(C=0\)
+
+Now \(\bar F(Z)=Z^{17}+Z=Z(Z^{16}+1)\). It is squarefree: its derivative
+is 1 at zero and \(-16\) at every nonzero root. All 16 nonzero roots have
+order 32, so they lie in \(\mathbb F_{19^8}\), since
+\(32\mid19^8-1\). The checker certifies the displayed degree-eight
+defining polynomial for this field by Rabin's irreducibility test and
+constructs all 17 roots (including zero).
+
+Exhausting the \(17^4=83,521\) possibilities for \((a,c,d,e)\) in this
+root set, subject to (20) and (22) with \(C=0\), leaves just
+\[
+a=c=d=e=0.
+\tag{28}
+\]
+All four actual witness shifts \(U_3,U_{10},U_{12},U_{14}\) are therefore
+roots of the same integral polynomial \(F\) reducing to the simple root
+zero. Hensel uniqueness proves that these four actual shifts are exactly
+equal.
+
+Substituting \(a=c=d=e\) in (19), and then reducing using (28), leaves
+\[
+G_2=8b^2+f^2.
+\tag{29}
+\]
+The only pair of roots \(b,f\) of \(Z^{17}+Z\) satisfying (29) is
+\((0,0)\). To see this, if exactly one is zero the other must be zero; if
+both are nonzero, then \(b^{16}=f^{16}=-1\), so
+\((f/b)^{16}=1\). But (29) gives \((f/b)^2=-8=11\), whence
+\((f/b)^{16}=11^8=7\ne1\) in \(\mathbb F_{19}\), a contradiction.
+The exact checker also exhausts all \(17^2=289\) pairs.
+
+If \(G_2\ne0\), its valuation \(2/16\) is again strictly smaller than the
+linear contribution (at least \(1+1/16\)) and every term of degree at least
+three (at least \(3/16\)); this contradicts \(G=0\). Therefore \(b=f=0\)
+as well. All six witness residues are zero. Since zero is a simple root of
+\(\bar F\), Hensel uniqueness shows that all six actual witness shifts are
+the same exact root of \(F\). Thus the six support witnesses take at most
+two values together with the normalized order-one witness \(1\). The exact
+two-value audit degree20_seven_S1_two_value_audit.py excludes every
+nonempty \(\{1,x\}\) assignment (and separately the all-one assignment).
+This contradiction excludes \(C=0\).
+
+We have therefore excluded the complete support mask
+\[
+\boxed{S_1=(3,4,10,12,14,15,19)}
+\]
+in degree 20. The new executable audit is
+degree20_seven_S1_residual_exclusion.py; the existing exact two-value
+certificate is a separate necessary final input. Both are wired into the
+Casas--Alvero workflow. This is a support-specific result only: the other
+degree-20 support masks and the full Casas--Alvero conjecture remain open.
+
+## Reproduction of the completed S1 exclusion
+
+\`\`\`sh
+python3 research/casas-alvero/degree20_seven_S1_root_cluster_bridge.py
+python3 research/casas-alvero/degree20_seven_S1_residual_exclusion.py
+python3 research/casas-alvero/degree20_seven_S1_two_value_audit.py
+\`\`\`
