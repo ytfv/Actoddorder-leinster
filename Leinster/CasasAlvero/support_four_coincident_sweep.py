@@ -102,6 +102,13 @@ def scalar_resultant(s: int, t: int, u: int, c_value: int, order: int) -> int:
          if coefficient % p},
         (x,), modulus=p,
     )
+    # The Sylvester matching bounds below use these characteristic-zero
+    # input degrees. Refuse any modular degree drop before taking a resultant.
+    if f.degree() != 20 or g.degree() != 20 - order:
+        raise ArithmeticError(
+            f"input degree dropped modulo {p}: "
+            f"deg(f)={f.degree()}, deg(g)={g.degree()}, order={order}"
+        )
     return int(f.resultant(g)) % p
 
 
