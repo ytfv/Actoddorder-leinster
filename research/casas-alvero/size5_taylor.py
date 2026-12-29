@@ -77,7 +77,10 @@ P=[2,12]+[0]*15+[5];J=[5*comb(17,k)*2**k*(-1)**(17-k) for k in range(18)];J[0]+=
 assert gcd(P,J,19)==[18,1] and gcd(P,[7,9,5],19)==[1]
 assert pow(2,16,19)!=1
 assert (5*pow(10,17,19)+12*10+2)%19!=0
-# The needed degree20 local type>=3 statement, independently verified by one-variable integer recurrences.
+# Restricted one-parameter subcase only: each selected witness is the same
+# indeterminate x and every unselected witness is 0. This is NOT an
+# exhaustive CA witness pattern; in particular the m=19 witness is forced
+# to reduce to 1 modulo 19, whereas the masks below leave its bit unset.
 def add1(a,b,k=1,s=0):
  h=a+[0]*max(0,len(b)+s-len(a))
  for i,v in enumerate(b):h[i+s]+=k*v
