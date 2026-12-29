@@ -207,7 +207,7 @@ For \(G=X^{2d}+X^d\), with \(n=2d=p-1\) and \(d\) even, the only nonzero normali
 \[
 b_d=\binom{2d}{d}^{-1}=1\quad\text{in }F_p.
 \]
-The last equality is Wilson/Lucas: \(\binom{p-1}{d}\equiv(-1)^d=1\). Therefore
+The last equality is the standard congruence \(\binom{p-1}{d}\equiv(-1)^d=1\pmod p\). Therefore
 \[
 \boxed{
 P_k(X)=
