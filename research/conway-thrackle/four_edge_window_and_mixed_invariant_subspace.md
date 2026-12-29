@@ -6,12 +6,11 @@
 
 Take four consecutive directed edges \(e_0,e_1,e_2,e_3\) of one lobe of length at least six. In the complete-strand blow-up, every pair among these four strands crosses once. The adjacent pairs \(01,12,23\) are the three degree-two endpoint gadgets; the other three pairs are ordinary independent-edge crossings.
 
-Use the branch convention in which the endpoint gadget is positive when both incident strands are oriented outward and listed in their rotation order. Reversing the incoming strand to restore the cyclic orientations makes the three adjacent-pair sign bits all equal to \(1\). (A sign bit \(1\) means the negative crossing in the ordered-pair convention.)
+At a degree-two vertex, the auxiliary endpoint gadget has one crossing between the two outward germs. Either crossing sign collapses to the same original valence-two vertex when the gadget disk is contracted, so we may choose the three gadget signs independently. Choose them so that the adjacent-pair signs \(01,12,23\) are all \(1\) (negative in the ordered-pair convention).
 
 The endpoint positions force the restricted crossing orders to
 \[
-e_1:(e_0,e_3,e_2),\qquad
-e_2:(e_1,e_0,e_3),
+e_1:(e_0,e_3,e_2),\qquad e_2:(e_1,e_0,e_3),
 \]
 \[
 e_0:(e_2,e_3,e_1)\ \text{or }(e_3,e_2,e_1),\qquad
