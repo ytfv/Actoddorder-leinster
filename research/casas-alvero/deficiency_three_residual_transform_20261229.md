@@ -147,14 +147,14 @@ Together with the geometric \(\delta\ge3\) conclusion, this proves \(\delta\ge4\
 
 ## 5. General residual-transform system for arbitrary deficiency
 
-The calculation above exposes a linked system that remains available for all \(\delta\), not just \(\delta=3\).
+The calculation above exposes a linked system for all \(\delta\), and in fact gives an exact algebraic encoding whether the maximum root is on the boundary or in the interior.
 
-Let \(\alpha\) be a maximum-multiplicity root of multiplicity \(M\), and translate it to \(0\):
+Let \(\alpha\) be a maximum-multiplicity root of multiplicity \(M\), translate it to \(0\), and write
 \[
 f(X)=X^M Q(X),\qquad
 Q(X)=\sum_{j=0}^{\delta}q_jX^j,\quad q_\delta=1,\ q_0\ne0.
 \]
-Define the coefficient multiplier
+Define
 \[
 T_M(Q)(X)
  =\frac{(X^MQ(X))^{(M)}}{M!}
@@ -166,46 +166,55 @@ For every \(0\le s<\delta\),
 T_M(Q)^{(s)}=\frac{f^{(M+s)}}{M!}.
 \tag{7}
 \]
-
-If \(\alpha\) is on the boundary, the boundary-witness lemma says it cannot witness any derivative of order \(M+s\). Every such derivative must therefore have a common root with \(Q\), and
+Write
 \[
-q_s\ne0\qquad(0\le s<\delta).
+R_s(M,Q)=\operatorname{Res}_X\!\left(Q,T_M(Q)^{(s)}\right).
+\]
+Then the high-order CA conditions are equivalent to the following \(\delta\) polynomial equations:
+\[
+\boxed{q_s\,R_s(M,Q)=0\qquad(0\le s<\delta).}
 \tag{8}
 \]
-The nonvanishing in (8) follows from
-\(f^{(M+s)}(0)=(M+s)!\,q_s\): if \(q_s=0\), then \(0\) would be a forbidden boundary witness. Thus the residual factor has full coefficient support.
 
-Moreover, the centroid
+Indeed,
 \[
-c=-q_{\delta-1}/(M+\delta)
+f^{(M+s)}(0)=(M+s)!\,q_s.
 \]
-is a nonzero root of \(Q\) and the unique root of \(T_M(Q)^{(\delta-1)}\). Hence a boundary maximum-multiplicity root gives the following exact mixed derivative system:
+If \(q_s=0\), the maximum root \(\alpha=0\) itself witnesses derivative order \(M+s\). If \(q_s\ne0\), that derivative does not vanish at \(\alpha\), so any CA witness must be a nonzero root of \(f\), hence a root of \(Q\); this is exactly \(R_s(M,Q)=0\). Conversely, either factor in (8) supplies a valid common root of \(f\) and \(f^{(M+s)}\). Thus (8) is not merely a necessary resultant test: it is equivalent to the full high-derivative witness requirement after the maximum root has been fixed.
+
+This product system makes the interior/boundary split explicit:
+- **Boundary maximum root.** The boundary-witness lemma forbids \(\alpha\) from witnessing any order \(M+s\), so \(q_s\ne0\) for all \(0\le s<\delta\), and (8) reduces to
+  \[
+  R_s(M,Q)=0\quad(0\le s<\delta).
+  \tag{9}
+  \]
+  Thus \(Q\) has full coefficient support. This is the strongest branch of the residual system.
+- **Interior maximum root.** Some \(q_s\) may vanish. The set \(Z=\{s:q_s=0\}\) records exactly the high derivative slots that can be witnessed at \(\alpha\); every slot outside \(Z\) must satisfy \(R_s(M,Q)=0\). The existing geometric checkpoint forces at least three distinct interior root labels in this branch, but does not yet make the product system inconsistent.
+
+The centroid of all roots is
 \[
-\boxed{
-Q(c)=0,\qquad
-\operatorname{Res}\bigl(Q,T_M(Q)^{(s)}\bigr)=0
-\quad(0\le s<\delta),
-}
-\tag{9}
+c=-q_{\delta-1}/(M+\delta).
 \]
-with \(q_0q_1\cdots q_{\delta-1}\ne0\), modulo affine scaling.
+If \(c=0\), then \(q_{\delta-1}=0\) and the top derivative is witnessed at \(\alpha\), as encoded by (8). If \(c\ne0\), then \(c\) is a nonzero root of \(Q\) and the unique root of \(T_M(Q)^{(\delta-1)}\); the top-slot resultant in (8) is then zero.
 
-For \(\delta=3\), the geometry fixes \(Q\) to the one-parameter family in (1), and the four resultants in (5) exclude all witness choices. For \(\delta\ge4\), (9) is a new compact target: the same coefficient-multiplier transform links all the consecutive high derivatives, so one should not treat their witness equations as unrelated prime-by-prime conditions. The system (9) is not yet proved empty in general.
-
-If the maximum-multiplicity root is interior instead, the present residual nonvanishing argument does not apply: that root can itself witness some of the high derivatives. The geometric checkpoint already forces at least three interior labels in that branch, and therefore \(\delta\ge4\), but no general contradiction is known.
+For \(\delta=3\), the geometry fixes \(Q\) to the one-parameter family in (1), and the four resultants in (5) exclude the boundary branch. For \(\delta\ge4\), (8) is the general algebraic target: every derivative slot is either marked by the maximal root through a zero coefficient \(q_s\), or by a common nonzero root of the single linked derivative chain \(T_M(Q),T_M(Q)',\ldots\). The equations are coupled through the same \(Q\) and the same parameter \(M\); they should not be treated as unrelated witness equations.
 
 ### Alignment with the current prime-power marked-witness obstruction
 
-The latest base-branch file prime_power_deficiency_two_cluster_obstruction.md supplies a useful local marking for the same chain. If \(q=p^a\parallel n\) and \(q\le\delta<2q\), its two-cluster theorem forces the selected witness for derivative order \(n-q\) into the p-adic block \(B\) of total multiplicity \(q\), and requires \(p\mid(n/q-1)\); it also excludes \(\delta=q\).
+The latest base-branch file prime_power_deficiency_two_cluster_obstruction.md supplies a local marking for the same chain. If \(q=p^a\parallel n\) and \(q\le\delta<2q\), its two-cluster theorem forces the selected witness for derivative order \(n-q\) into the p-adic block \(B\) of total multiplicity \(q\), while the maximum root \(\alpha\) lies in the other block. In particular, \(\alpha\) cannot witness this slot, so the corresponding residual coefficient is nonzero.
 
-In the residual coordinates (6)–(9), derivative order \(n-q\) is precisely
+In residual coordinates,
 \[
 M+s=n-q\quad\Longleftrightarrow\quad s=\delta-q.
 \]
-Thus, for every prime power in this near-critical range, one of the common roots of \(Q\) and \(T_M(Q)^{(\delta-q)}\) is marked as lying in the corresponding p-adic light block \(B\). This is not merely an unmarked resultant condition: it identifies a particular derivative slot in the same coefficient-multiplier chain.
+Therefore, for every prime power in this near-critical range,
+\[
+q_{\delta-q}\ne0,\qquad
+R_{\delta-q}(M,Q)=0,
+\]
+and the common nonzero root is specifically marked as lying in the corresponding p-adic light block \(B\). This is stronger than the unmarked resultant condition (8): it identifies a particular derivative slot and a particular residue block in the same coefficient-multiplier chain.
 
-When several prime powers satisfy \(q\le\delta<2q\), they impose marked constraints on different slots \(s=\delta-q\) of the same chain. The open cross-prime problem is to show that those slot/block requirements, together with the exact equations in (9), cannot all be realized by one algebraic root configuration. The current two-cluster theorem alone does not prove that incompatibility.
-
+When several prime powers satisfy \(q\le\delta<2q\), they impose marked constraints on different slots \(s=\delta-q\) of the same chain. The open cross-prime problem is to show that those slot/block requirements, together with (8) and the exact equations for the other slots, cannot all be realized by one algebraic root configuration. The current two-cluster theorem alone does not prove that incompatibility.
 ## 6. Reproducible exact computation
 
 Run:
