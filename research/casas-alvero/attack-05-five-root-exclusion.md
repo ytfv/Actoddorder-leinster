@@ -64,3 +64,8 @@ The repository's Casas–Alvero CI discovers this test automatically and pins Sy
 The five-distinct-root case is excluded without any multiplicity bound. The next degree-20 target is six distinct roots. There are 90 unordered six-part multiplicity profiles of 20, before any additional restrictions are imposed.
 
 This is a computer-assisted exact algebraic exclusion, not a Lean proof. The current computation uses only the order-19 centroid and the conditions at orders 16, 17 and 18; it does not control six or more distinct roots.
+
+
+## Independent modular cross-check
+
+The companion note [Attack 05B modular cross-check](attack-05-five-root-modular-crosscheck.md) checks all 110,625 raw labelled witness systems over F_19, F_23, F_17, F_29 and F_31 using a different elimination route. The sparse/Bareiss and SymPy implementations agree on the selected prime and coprime resultant-pair certificate for every case. This is an independent consistency check of the five-root exclusion, not a Lean proof and not an exclusion of six or more distinct roots.
