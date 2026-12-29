@@ -41,6 +41,47 @@ class DegreeTwentyFiveRootExclusionTests(unittest.TestCase):
                 reduced = tuple(relabel[j] for j in assignment)
             self.assertIn(reduced, canonical)
 
+    def test_joint_multiplicity_and_witness_quotient_covers_all_raw_cases(self):
+        """Normalize witnesses and multiplicities together, not independently."""
+        cases = set(ordered_five_root_cases())
+        canonical = set(canonical_witness_assignments())
+        self.assertEqual(len(cases), 885)
+        self.assertEqual(len(canonical), 32)
+
+        checked = 0
+        for multiplicities in cases:
+            for assignment in itertools.product(range(5), repeat=3):
+                first = next((j for j in assignment if j != 0), None)
+                if first is None:
+                    normalized_multiplicities = multiplicities
+                    normalized_witnesses = (0, 0, 0)
+                else:
+                    # The first non-centroid witness becomes the root scaled
+                    # to 1. The other three roots are then sorted by their
+                    # multiplicities, with the old index breaking ties.
+                    remaining = sorted(
+                        (j for j in range(1, 5) if j != first),
+                        key=lambda j: (multiplicities[j], j),
+                    )
+                    relabel = {0: 0, first: 1}
+                    relabel.update(
+                        {old: new for new, old in enumerate(remaining, start=2)}
+                    )
+                    normalized_multiplicities = (
+                        multiplicities[0],
+                        multiplicities[first],
+                        *(multiplicities[j] for j in remaining),
+                    )
+                    normalized_witnesses = tuple(
+                        relabel[j] for j in assignment
+                    )
+
+                self.assertIn(normalized_multiplicities, cases)
+                self.assertIn(normalized_witnesses, canonical)
+                checked += 1
+
+        self.assertEqual(checked, 110625)
+
     def test_root_difference_formula_against_direct_expansion(self):
         multiplicities = (1, 2, 5, 6, 6)
         _, m2, m3, m4, m5 = multiplicities
