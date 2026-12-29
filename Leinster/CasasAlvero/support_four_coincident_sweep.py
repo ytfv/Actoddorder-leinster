@@ -87,7 +87,7 @@ def parameter_flags(expression: sp.Expr, variable: sp.Symbol, parameter: sp.Symb
     """Flags for the c-dependent coefficients, in descending x-degree."""
     polynomial = sp.Poly(expression, variable)
     return [
-        sp.Poly(sp.diff(polynomial.nth(degree - index), parameter), parameter).is_zero is False
+        not sp.Poly(sp.diff(polynomial.nth(degree - index), parameter), parameter).is_zero
         for index in range(degree + 1)
     ]
 
@@ -183,7 +183,7 @@ def main() -> None:
     if not (2 <= args.min_s <= args.max_s <= 17):
         raise ValueError("--min-s and --max-s must satisfy 2 <= min <= max <= 17")
 
-    writer = csv.writer(sys.stdout, lineterminator="\\n")
+    writer = csv.writer(sys.stdout, lineterminator="\n")
     writer.writerow([
         "s", "t", "u", "deg_Rs_mod_p", "bound_Rs",
         "deg_Rt_mod_p", "bound_Rt", "gcd_degree_mod_p",
