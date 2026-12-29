@@ -141,3 +141,16 @@ and requires it to be nonzero modulo 19. This gives valuation exactly one; every
 The staged calculation eliminates every enumerated branch with exact root multiplicity six and first unit index \(r=6\). The separate claim that multiplicities at least seven are impossible comes from Jandhyala's not-yet-peer-reviewed AI-assisted Hexagon v1 preprint. Its author reports two independent implementations and mutation testing, but we have not independently audited the complete proof. Thus the conclusion that only multiplicities at most five remain is conditional on that external claim and on completing the independent audit of this staged computation.
 
 **Do not yet cite this as a theorem.** The first-order calculation is reproducible in degree20_m6_linear_test.py, and the complete staged branch search is now reproducible in degree20_m6_r6_staged_audit.py. The next audit is an independent implementation of the same finite-field and p-adic reductions, followed by formal verification of the algebraic lemmas. The next repository task is precisely that audit, followed by the multiplicity-five case. The unrestricted Casas–Alvero conjecture remains open.
+
+
+## 7. Independent audit of the first homogeneous form
+
+A second implementation, `degree20_m6_independent_linear_audit.py`, now computes the constant and linear coefficients of the centroid polynomial directly from the triangular witness recurrence. It does not construct the full sparse multivariate polynomial. For a free witness (x_k), the only degree-one contribution to (b_k) is
+[
+-(20-k)b_{k+1}(0)x_k;
+]
+for a centroid witness fixed at (1), the full truncated coefficient vectors propagate.
+
+The implementation compares its linear form against the degree-one part of the separate full sparse expansion for **all 182** (r=6=min J) charts. The two implementations agree chart by chart. It independently reproduces the support-size distribution (11,50,80,33,8), the 85,656 compatible label/chart pairs, the 9,349 pairs passing the linear obstruction, and the 75 excluded / 107 surviving charts. The regression is included in the research CI test discovery.
+
+This audit independently checks the first homogeneous-form census only. It does **not** independently verify the subsequent six-stage lifting/valuation search, nor does it remove the need to prove the p-adic transfer and Newton-polygon hypotheses.
