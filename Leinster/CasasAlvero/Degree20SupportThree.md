@@ -197,3 +197,32 @@ In particular, do not count the already-used witnesses (1,w) as a third distinct
 4. a smaller saturation/check only for the exceptional triples where the gcd is nonconstant.
 
 The derivation uses no genericity assumption and is valid for every (1\le r<s<t\le18). It is an exact reduction, not yet a completed exclusion of the 596 triples.
+
+
+## 7. Completed exact elimination for every support triple allowed by the older multiplicity bound
+
+A useful improvement is that the support-three calculation does **not** need the new bound (M\le6). The earlier degree-20 bound (M\le10) attributed to Massri is enough. (The December 2026 preprint explicitly describes its (M\le6) result as improving Massri's bound (10); see its [introduction](https://hexagonmath.org/2612.04894v1).)
+
+Thus (r=\min S\le10), and the number of ordered support triples is
+\[
+\sum_{r=1}^{10}\binom{18-r}{2}=760.
+\]
+
+**Computed result.** All 760 triples have
+\[
+\gcd_{\mathbb Q[w]}\bigl(F(w),\operatorname{Res}_v(G_0(v,w),G_1(v,w))\bigr)=1.
+\]
+The calculation was performed in exact integer/rational polynomial arithmetic. In addition, it has a compact modular check at the single prime
+\[
+p=65521.
+\]
+For every one of the 760 triples, the exact degrees of (F) and of the resultant are preserved modulo (p), and the gcd of their reductions in \(\mathbb F_p[w]\) is 1. Since a nonconstant common factor over \(\mathbb Q) would, by Gauss' lemma, remain nonconstant modulo (p) when both degrees are preserved, this proves the characteristic-zero gcd is 1, provided the finite computations are correctly reproduced.
+
+The reproducible script is
+[`support_three_modular_certificate.py`](support_three_modular_certificate.py). It prints one CSV row per triple, including both exact degrees and the modular gcd degree, and aborts on any degree drop or nontrivial gcd. It uses only integer coefficients: the common denominator \(d=\binom{s}{r}-1\) is cleared before computing either resultant, and (d<65521) for every triple in the range.
+
+**Mathematical consequence (conditional only on the established degree-20 bound (M\le10)):** a degree-20 Casas–Alvero counterexample cannot have exactly three nonzero coefficients in centred normal form. This excludes the entire (|S|=3) stratum, not merely a generic subset of it. The argument does not use the separate theorem about the number of recycled roots; the gcd is already 1 even when the three nonzero-witness roots are allowed to coincide.
+
+**Verification status:** the computation is exact and has a finite-field degree-preserving certificate, but the script has not yet been independently reimplemented in a second computer algebra system. The next rigorous audit is to reproduce the 760 modular resultants/gcds independently (or check the CSV output against a second exact implementation). Do not silently upgrade this to a hand proof or a full degree-20 proof.
+
+This leaves support sizes \(|S|\ge4\) as the next strata in degree 20.
