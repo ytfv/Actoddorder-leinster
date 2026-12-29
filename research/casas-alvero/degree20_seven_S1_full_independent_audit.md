@@ -18,33 +18,44 @@ and \(c=d=1\), and that the remaining relation gives \(e=L-1=1\).
 Those factor-field calculations and the derivation of the residual
 equations are not yet reproduced by an executable independent checker.
 
-The Hensel-coincidence step is also still conditional: the report says
-the relevant normalized coordinates are the same simple root, but a
-proof must exhibit the same integral local polynomial for the different
-Hasse-derivative witness equations. Simplicity of a proposed residue
-factor by itself does not identify roots of different polynomials.
+The common-polynomial Hensel step can be written explicitly. Every
+Casas--Alvero witness is a common root of \(f\) and its corresponding
+derivative, so all witness shifts are roots of the same \(f(1+U)\).
+Under the reported valuation \(v(a)=1/16\) and residue specialization
+\(a=c=d=e=1\), the Hasse--Taylor expansion gives
+\[
+F(Z)=\frac{f(1+aZ)}{19a^3},\qquad
+\overline F(Z)=Z^2(2Z^{17}+Z-3).
+\]
+The coefficient of \(Z^2\) is \(q=16\), that of \(Z^3\) is \(1\), and
+the coefficient of \(Z^{19}\) is forced to be \(2\) by \(F(1)=0\).
+The root \(1\) of \(2Z^{17}+Z-3\) is simple because its derivative is
+\(16\) modulo \(19\). Hence the actual lifts of \(a,c,d,e\), whose
+normalized residues are \(1\), are equal by ordinary Hensel uniqueness.
+This part is derived in
+\`degree20_seven_S1_corrected_resultant_audit.md\`; the remaining
+dependency is the preceding p-adic calculation which forces
+\(v(a)=1/16\) and those four residues.
 
-After the reported specialization \(a=c=d=e=1\), the normalized
-coefficient recurrence independently gives the terminal quadratic
+Once \(a=c=d=e\) exactly, the linear part of \(G=f(1)/19\) is
+\(14a+12c+12d\) modulo \(19\), and therefore is divisible by \(19\)
+on this diagonal. Terms involving zero-residue \(b\) or \(f\) also
+have valuation greater than \(2v(a)\). The degree-two restricted form
+is
 \[
 G_2=6+8b^2+3b+f^2+17f.
 \]
-Put \(A(b)=-8b^2-3b-6\), so \(f^2=2f+A(b)\). For the reported residual
-factor \(P(Z)=2Z^{17}+Z-3\), the new verifier constructs the exact
-quadratic-algebra norm/resultant
-\[
-R(b)=R_0(b)^2+2R_0(b)R_1(b)-A(b)R_1(b)^2
-\]
-and checks \(\deg R=34\) and \(\gcd(R,P)=1\) over \(\mathbb F_{19}\).
-It separately checks the \(b=0\), \(f=0\), and \((b,f)=(0,0)\) leading
-residue cases. This finite calculation is sufficient to show that the
-specialized quadratic has no zero on the finite set
-\((\{0\}\cup V(P))^2\), **provided** the proposed residual factor and
-the leading-form reduction are valid for the actual lifts.
+Every other normalized witness is a root of \(\overline F\), hence its
+leading residue lies in \(\{0\}\cup V(P)\). The exact resultant checker
+shows that \(G_2\) is nonzero on every pair in
+\((\{0\}\cup V(P))^2\). Since \(3v(a)>2v(a)\), this is the first
+nonzero term of \(G\) on each such branch, and it excludes the
+nonzero-pivot S1 case **conditional on the reported preceding
+valuation/residue reduction**.
 
-The factor-field reduction forcing \(a=c=d=e\), the construction of a
-common local polynomial for the different witnesses, and the higher-order
-argument showing \(G_2\) is the decisive term remain open.
+The factor-field reduction forcing \(c=d=e=a\) and \(L=2\), including
+the factor equations in \(u\), is still specialist-reported and has not
+yet been independently reconstructed by an executable checker.
 
 ## Zero first residue a (specialist-reported; executable reproduction pending)
 
@@ -69,4 +80,13 @@ therefore remains open in the proof ledger.
 
 
 
-**Status: not yet independently established.** The specialist's derivation reports both branches excluded, but the zero-residue calculations and prime-17 endpoint have not been independently reconstructed. The nonzero branch's terminal resultant is checked only under the proposed \(c=d=e=a\), \(L=2\), and common-residual-root hypotheses; the derivation of those hypotheses and the Hensel bridge remain proof obligations. Accordingly, this note does not certify S1 as excluded and does not support the numerical claim that 57 of 68 masks have been eliminated. Degree 20 and the full conjecture remain unresolved.
+**Status:** the S1 nonzero-pivot branch has a conditional proof: the common
+root polynomial and its simple-root Hensel identification are now derived,
+and the terminal quadratic/resultant is checked exactly. The p-adic
+valuation and factor-field reduction leading to \(v(a)=1/16\) and
+\(a=c=d=e\) still need an independent executable reconstruction. The
+zero-pivot branch (eight exceptional patterns, higher-order corrections,
+and the prime-17 endpoint) is still specialist-reported, not independently
+verified. Therefore S1 as a whole remains unresolved; the earlier claim
+that 57 of 68 masks have been eliminated is not certified by this audit.
+Degree 20 and the full Casas--Alvero conjecture remain unresolved.
