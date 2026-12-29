@@ -1,6 +1,6 @@
 # Critical-witness coefficient lift: doubling the prime-power deficiency bound
 
-**Status (29 December 2026).** Exact characteristic-zero lift obstruction, uniform in the number of distinct roots. It proves a stronger necessary condition on the deficiency, but it does not give an upper bound for \(\delta\) and does not solve the unrestricted Casas–Alvero conjecture. The proof uses the Frobenius quotient and p-adic cluster statements already recorded in this directory; those dependencies are written proofs, not yet assembled into one Lean theorem.
+**Status (29 December 2026).** Exact characteristic-zero lift obstruction, uniform in the number of distinct roots. It proves a stronger necessary condition on the deficiency, but it does not give an upper bound for \(\delta\) and does not solve the unrestricted Casas–Alvero conjecture. The proof uses the Frobenius quotient and p-adic cluster statements already recorded in this directory; those dependencies are written proofs, not yet assembled into one Lean theorem. The finite binomial identities in (9) and (13) are formalized in [CriticalWitnessLift.lean](CriticalWitnessLift.lean); the p-adic valuation steps and the quotient application are not yet formalized.
 
 Let \(f\) be a hypothetical nontrivial monic Casas–Alvero polynomial of degree \(n\), with maximum root multiplicity \(M\) and deficiency \(\delta=n-M\). Fix an exact prime-power divisor
 \[
