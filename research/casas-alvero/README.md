@@ -140,3 +140,8 @@ Primary source and provenance: V. Jandhyala, [Root multiplicities of hypothetica
 
 
 **Literature correction:** Castryck–Laterveer–Ounaïes, Theorem 13, already establish at least five distinct roots for every complex CA polynomial. See [arXiv:1208.5404](https://arxiv.org/abs/1208.5404). The four-root calculation above is a reproducibility check only. Jandhyala's [degree-20 multiplicity preprint](https://hexagonmath.org/2612.04894v1) is not peer reviewed. Its author's current page reports two independent implementations, mutation testing and internal review, but our independent audit is incomplete; the M ≤ 6 claim therefore remains conditional in this research track.
+
+## Degree 20: six-root profile (6,6,2,2,2,2)
+
+The separate [Attack 11 note](attack-11-six-root-662222.md) treats the exact six-root multiplicity profile \((6,6,2,2,2,2)\), without assuming the global M <= 6 preprint claim. It enumerates the four possible placements of the centroid root and a valuation-minimal non-centroid root, then all 1,349 symmetry-reduced witness assignments for Hasse orders 18,17,16,15. The local exact run returned unit ideals over F_19 in every case under both SymPy 1.14.0 algorithms, f5b and buchberger. The test suite independently compares all 96 root-difference equations with direct Taylor-shift coefficients. This is a profile-specific computer-assisted result candidate; the characteristic-zero valuation descent still needs specialist review and the PR CI run must pass before treating the computation as reproducibly accepted.
+
