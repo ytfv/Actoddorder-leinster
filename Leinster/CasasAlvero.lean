@@ -4,3 +4,4 @@ import Leinster.CasasAlvero.ThreeBlockAuxiliary
 import Leinster.CasasAlvero.P3CentroidSieve
 import Leinster.CasasAlvero.AffineHasse
 import Leinster.CasasAlvero.CrossPrimeWitnessSieve
+import Leinster.CasasAlvero.ModularSupport
