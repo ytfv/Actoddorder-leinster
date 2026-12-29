@@ -767,3 +767,10 @@ For the still-open r=6, centroid-y5 mask J=10907, an exact characteristic-zero G
 
 
 **Exact certificate handoff (29 December 2026):** The full nonzero-active branch of degree-20 M=5, r=6, J=467 is excluded in [degree20_m5_r6_mask467_nonzero_phase_E2_resultant_20261229.md](degree20_m5_r6_mask467_nonzero_phase_E2_resultant_20261229.md). The proof derives E0/E1/E2 from the exact b-recurrence and uses the degree-30 resultant plus a coefficientwise-verified F19 Bezout identity. The all-zero-active c0=0 branch remains the exact unresolved subcase for this mask. The all-special frontier remains five masks; this branch exclusion must not be counted as a full mask exclusion.
+
+
+## Degree 20 M=5, r=6, mask 1555: conditional deeper-root branch exclusion (29 December 2026)
+
+The new note [degree20_m5_r6_mask1555_deeper_branch_bezout_20261229.md](degree20_m5_r6_mask1555_deeper_branch_bezout_20261229.md) and standard-library generator/verifier [degree20_m5_r6_mask1555_deeper_branch_bezout_20261229.py](degree20_m5_r6_mask1555_deeper_branch_bezout_20261229.py) exclude the subbranch where all nine free derivative witnesses have zero outer phase. Hensel uniqueness for \(H_0(Z)=Z(1-Z^{13})\) gives one deeper nonzero root \(t\); every free witness in this subbranch is exactly \(0\) or \(t\). The empty assignment is ruled out by \(E=17\,665\,471\,255\ne0\). For each of the 511 nonempty subsets \(S\subseteq\{7,8,10,11,12,13,16,17,18\}\), exact recurrence gives \(E_S(t)\) and \(F_S(t)=f(t)/t^5\); the verifier generates and checks a degree-preserving modular Bézout identity \(U_S E_S+V_SF_S=1\). The selected primes are 7 (226 subsets), 11 (154), 13 (69), 23 (54), and 29 (8).
+
+**Precise residual gap for mask 1555:** the mixed \(c_0=0\) branches in which at least one free witness has nonzero outer phase \(\zeta\) with \(\zeta^{13}=1\) are not covered. The separate nonzero-active note excludes its \(c_0=13\) branch. No whole-mask or degree-20 conclusion is claimed.
