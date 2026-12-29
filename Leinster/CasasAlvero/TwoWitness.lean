@@ -13,6 +13,20 @@ sign calculation showing K > 0 and L < 0 in every degree.
 
 namespace Leinster.CasasAlvero
 
+/-- Multiplicativity of binomial coefficients:
+\(\binom d b\binom b a=\binom d a\binom{d-a}{b-a}\). -/
+theorem choose_mul_choose_identity (d a b : ℕ)
+    (hab : a ≤ b) (hbd : b ≤ d) :
+    (Nat.choose d b : ℚ) * Nat.choose b a =
+      (Nat.choose d a : ℚ) * Nat.choose (d - a) (b - a) := by
+  have hda : b - a ≤ d - a := by omega
+  have hsub : d - a - (b - a) = d - b := by omega
+  rw [Nat.cast_choose ℚ hbd, Nat.cast_choose ℚ hab,
+    Nat.cast_choose ℚ hda]
+  rw [hsub]
+  field_simp [Nat.factorial_ne_zero]
+  ring
+
 /-- In the equal-two-witness assignment, the binomial coefficients in the
 second witness equation have opposite signs.  The hypotheses record the
 standard binomial identities
