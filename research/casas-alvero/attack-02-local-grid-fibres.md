@@ -104,3 +104,14 @@ Build a verified local-standard-basis workflow for rational specializations, beg
 - failure of the premise at c=1.
 
 Do not use ordinary global Groebner dimension as a substitute for local dimension. Do not claim a positive result from a finite scan beyond the degrees and cases actually exhausted.
+
+
+## 8. Logical audit: this is exact, but not an easier problem by itself
+
+The companion [Audit 01](attack-01-equivalence-audit.md) records the key point from Ghosh's Theorem 5.2: for a fixed word and unused label, absence of a nonzero common zero of the lowest homogeneous forms is equivalent to the uniform estimate near the finite grid. The nontrivial converse uses the fractional-linear deformation in Ghosh's proof.
+
+Combining that theorem with Lemma 7.6 means the pointwise local-fibre formulation above is an exact algebraic restatement of the same obstruction. It is not, on its own, a reduction in mathematical difficulty. A primary-decomposition calculation may still produce a useful certificate or reveal a pattern, but it must be compared against the homogeneous system and must not be advertised as a shortcut.
+
+Theorem 5.5's distinguished-slice reduction is conditional on the lower-witness induction hypothesis. It compresses the finite parameter set in that induction step; it does not dispose of the homogeneous obstruction unconditionally.
+
+**Updated standard for a meaningful computational result:** report both (a) the homogeneous common-zero test and (b) the local fibre decomposition at the relevant grid point, explain the theorem connecting them, and identify what new structural information the latter calculation reveals. If it reveals none, prioritise the homogeneous formulation.
