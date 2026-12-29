@@ -50,8 +50,8 @@ m_p=n/q,\qquad m_\ell=n/q'.
 \]
 Suppose \(k=qd_p=q'h\le\delta\), where \(d_p,h\ge1\). By the extended marked identity (2), both quotient derivative equations are inherited from the same original witness. Assume the corresponding marked quotient data satisfy:
 
-1. \(F_p^{[m_p-d_p]}(0)\ne0\). Then (1) forces the \(p\)-adic residue of \(w_k-\alpha\) to be nonzero, so \(w_k\ne\alpha\).
-2. \(Z(F_\ell^{[m_\ell-h]})=\{0\}\). Then (1) forces the \(\ell\)-adic residue of \(w_k-\alpha\) to be zero.
+1. \(F_p^{[m_p-d_p]}(0)\ne0\). Then the extended marked identity forces the \(p\)-adic residue of \(w_k-\alpha\) to be nonzero, so \(w_k\ne\alpha\).
+2. \(Z(F_\ell^{[m_\ell-h]})=\{0\}\). Then the extended marked identity forces the \(\ell\)-adic residue of \(w_k-\alpha\) to be zero.
 3. The \(\ell\)-adic residue block containing \(\alpha\) has total root multiplicity exactly \(M\).
 
 These three conditions are incompatible.
@@ -66,38 +66,38 @@ For a prime \(p\), consider a quotient of the form
 \[
 F_p(X)=X^{m_p-d_p}(X^{d_p}-c_p),
 \qquad c_p\ne0,\quad m_p>2d_p.
-\tag{2}
+
 \]
 If
 \[
 \binom{m_p}{d_p}\equiv1\pmod p,
-\tag{3}
+
 \]
 then \(F_p\) is a nonmonomial Hasse–Casas–Alvero polynomial. Indeed, for derivative orders \(j<m_p-d_p\), both terms of \(F_p^{[j]}\) vanish at \(0\); at \(j=m_p-d_p\), the derivative is \(X^{d_p}-c_p\), which vanishes at every nonzero root of \(F_p\); and for \(j>m_p-d_p\), the lower monomial is killed and the derivative vanishes at \(0\). When \(p\nmid d_p\), the nonzero roots are distinct; this is not needed for the Hasse–Casas–Alvero verification. If \(p\mid d_p\), the nonzero factor is inseparable, but it still has a nonzero root shared with the critical derivative.
 
 For this profile,
 \[
 F_p^{[m_p-d_p]}(0)=-c_p\ne0.
-\tag{4}
+
 \]
 At a second prime \(\ell\), suppose its quotient has the analogous form
 \[
 F_\ell(X)=X^{m_\ell-d_\ell}(X^{d_\ell}-c_\ell),
 \quad c_\ell\ne0,\quad m_\ell>2d_\ell,
-\tag{5}
+
 \]
 with \(\binom{m_\ell}{d_\ell}\equiv1\pmod\ell\). If \(h<d_\ell\) and \(\binom{m_\ell}{h}\not\equiv0\pmod\ell\), then
 \[
 F_\ell^{[m_\ell-h]}(X)
 =\binom{m_\ell}{h}X^h
-\tag{6}
+
 \]
 has the unique root \(0\). Finally, if \(d_\ell=\delta/q'\), then the zero block has mass
 \[
 q'(m_\ell-d_\ell)=n-q'd_\ell=n-\delta=M.
-\tag{7}
+
 \]
-Thus (2)–(7), together with \(qd_p=q'h\le\delta\) and \(h<d_\ell\), trigger the collision lemma.
+Thus the two-term profile forms and their indicated binomial conditions, together with \(qd_p=q'h\le\delta\) and \(h<d_\ell\), trigger the collision lemma.
 
 ## 3. An exact infinite family of incompatible quotient profiles
 
@@ -317,6 +317,6 @@ The result is genuinely root-count-independent: it does not assume a bound on th
 
 It does **not** exclude all characteristic-zero CA polynomials in the degree families \(78u\) or \(6t\) displayed above. A hypothetical polynomial could have other prime-to-\(p\) quotient profiles at \(2\) or \(3\), and the present argument does not prove that (8) or (9) is forced. The positive-characteristic quotient equations admit many other Hasse–CA possibilities; the displayed profile pairs are specific, verified branches of the quotient problem.
 
-The next global task is therefore precise: classify or constrain the simultaneous marked quotient profiles at two exact prime powers strongly enough that every possible profile pair either triggers the collision lemma or contradicts another exact lift equation. No such classification has been proved here. This note supplies a reusable criterion and two infinite families of profile-pair exclusions, not an unrestricted proof or counterexample.
+The next global task is therefore precise: classify or constrain the simultaneous marked quotient profiles at two exact prime powers strongly enough that every possible profile pair either triggers the collision lemma or contradicts another exact lift equation. No such classification has been proved here. This note supplies a reusable criterion, a CRT construction for every ordered prime pair, and two explicit low-deficiency infinite families of profile-pair exclusions. It is not an unrestricted proof or counterexample.
 
 No Lean theorem is claimed. The reduction depends on the p-adic marked-contraction input already recorded in frobenius_contraction_marked_witnesses.md; the new collision argument and the binomial arithmetic are elementary once that input is available.
