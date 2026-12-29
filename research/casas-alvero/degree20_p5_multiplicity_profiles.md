@@ -4,14 +4,19 @@
 
 ## 1. Inputs
 
-Assume a characteristic-zero Casas–Alvero counterexample of degree 20. Marashdeh's structural theorem gives at least five distinct roots. Choose a root of **minimum multiplicity** and translate it to \(0\). If its multiplicity is \(M\), then
+Assume a characteristic-zero Casas–Alvero counterexample of degree 20. Let \(c\) be the common root of the polynomial and its derivative of order 19. This root is unique because the nineteenth derivative of a monic degree-20 polynomial is linear. Translate \(c\) to \(0\). Then the constant coefficient and the coefficient of \(X^{19}\) both vanish.
 
+We first use the characteristic-19 reduction at this **same centre**. After the p-adic rescaling in Jandhyala's transfer setup, the polynomial remains monic and centred, all roots and derivative witnesses are integral, and at least one root reduces to a nonzero residue. The exact characteristic-19 coefficient argument, formalised in [ModularSupport.lean](../../Leinster/CasasAlvero/ModularSupport.lean), gives
 \[
-M\le \left\lfloor\frac{20}{5}\right\rfloor=4.
+\bar f(X)=X^{20}+\bar a_1X
+\quad\text{with}\quad \bar a_1\ne0.
 \]
+Thus the first Hasse derivative is nonzero at the centred root in the residue field. Equivalently, the corresponding characteristic-zero linear coefficient is a p-adic unit. Therefore \(c\) is a **simple root** of the original polynomial.
 
-This choice is permitted in Jandhyala's transfer lemma: the lemma starts with any root of multiplicity \(M\), preserves that multiplicity under the translation and p-adic rescaling, and scales a (possibly different) nonzero root of least valuation to \(1\).
-
+Now apply the p=5 transfer lemma using this same root \(c\) as the origin. The transfer lemma permits any chosen root as the origin; the p-adic scaling is performed using a nonzero root of least valuation relative to it. The chosen root's characteristic-zero multiplicity is therefore exactly
+\[
+M=1.
+\]
 For \(p=5\), the transfer lemma gives
 
 \[
@@ -50,21 +55,21 @@ The allowed partitions are finite:
 - mass \(5\): \(7\) partitions;
 - mass \(10\): \(35\) partitions.
 
-For each candidate \(U_j\), form every triple of class partitions with the required masses. Retain a triple only if it has at least \(5\) parts in total. In the residue-zero class, mark one part \(M\) which is the **global minimum** among all parts. By the previous section, \(M\le4\). Equal parts are marked only once, since selecting between equal-multiplicity roots gives the same unordered marked profile.
+For each candidate \(U_j\), form every triple of class partitions with the required masses. Retain a triple only if it has at least \(5\) parts in total. In the residue-zero class, mark one part \(M=1\), representing the centred order-19 witness root. It is automatically a global minimum. Equal parts are marked only once, since selecting between equal-multiplicity roots gives the same unordered marked profile.
 
 The resulting number of unordered marked profiles is:
 
 | Reduction | \(M=1\) | \(M=2\) | \(M=3\) | \(M=4\) | Total |
 |---|---:|---:|---:|---:|---:|
-| \(U_1\) | 1,225 | 18 | 0 | 0 | **1,243** |
-| \(U_2\) | 1,225 | 18 | 0 | 0 | **1,243** |
-| \(U_3\) | 1,274 | 24 | 1 | 0 | **1,299** |
+| \(U_1\) | **1,225** | 0 | 0 | 0 | **1,225** |
+| \(U_2\) | **1,225** | 0 | 0 | 0 | **1,225** |
+| \(U_3\) | **1,274** | 0 | 0 | 0 | **1,274** |
 
-So the three p=5 reductions leave **3,785** unordered marked multiplicity-profile types after imposing:
+So the three p=5 reductions leave **3,724** unordered marked multiplicity-profile types after the characteristic-19 simple-centre constraint, together with:
 - the p=5 cluster masses;
 - the individual multiplicity bound \(m_i\le6\);
 - at least five distinct roots;
-- selection of a globally minimum-multiplicity root, necessarily \(M\le4\).
+- selection of the simple order-19 centre, with multiplicity exactly \(M=1\).
 
 These profiles are only necessary combinatorial possibilities. They are not claimed to be realisable by a Casas–Alvero polynomial.
 
@@ -94,11 +99,11 @@ Run:
 python research/casas-alvero/degree20_p5_multiplicity_profiles.py
 \`\`\`
 
-The script uses only the Python standard library. Its internal checks verify the partition counts, all cluster sums, the multiplicity cap, the global-minimum condition, and the five-root lower bound. It also checks that the recorded witness residues lie among the roots of the corresponding quartic.
+The script uses only the Python standard library. Its internal checks verify the partition counts, all cluster sums, the multiplicity cap, the simple-centre condition, and the five-root lower bound. It also checks that the recorded witness residues lie among the roots of the corresponding quartic.
 
 ## 5. Exact scope and next gap
 
-This reduction does not yet use the complete order-by-order witness assignment or the p=17 and p=19 local equations from Jandhyala's degree-20 argument. It does not produce a characteristic-zero lift, and it does not exclude any of the 3,785 surviving marked profile types.
+This reduction does not yet use the complete order-by-order witness assignment or the higher p=17 and p=19 local equations from Jandhyala's degree-20 argument. It does not produce a characteristic-zero lift, and it does not exclude any of the 3,724 surviving marked profile types.
 
 The next substantive step is to couple each surviving marked profile to the exact p=17 and p=19 witness constraints, retaining the witness labels for all derivative orders. In particular, roots with the same residue need not be equal in characteristic zero, and an argument must not identify their witnesses merely from residue equality.
 
