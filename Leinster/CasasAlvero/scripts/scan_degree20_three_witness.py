@@ -300,7 +300,7 @@ def test_prime(
 def certificate_for_support(
     degree: int,
     support: tuple[int, int, int],
-) -> tuple[int, int, list[tuple[int, int, int]]] | None:
+) -> tuple[int, int, int, list[tuple[int, int, int]]] | None:
     """Find a good prime giving a modular exclusion certificate."""
     _, b, c = support
     leading_coefficient_psi = 1 - int(sp.binomial(degree, b))
