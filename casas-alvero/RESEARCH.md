@@ -6,7 +6,7 @@
 
 ## 1. Exact problem
 
-Let (K) be a field of characteristic zero and let (f\in K[X]) be monic of degree (d\geq 1). Assume
+Let $K$ be a field of characteristic zero and let $f\in K[X]$ be monic of degree $d\geq 1$. Assume
 \[
 \gcd(f,f^{(i)})\ne 1\qquad(1\leq i\leq d-1).
 \]
@@ -14,7 +14,7 @@ The Casas–Alvero conjecture asserts that there is an \(a\in K\) such that
 \[
 f(X)=(X-a)^d.
 \]
-Equivalently, every derivative order has at least one common root with (f); the witness root may depend on the derivative order. In characteristic zero, replacing ordinary derivatives by Hasse derivatives changes no vanishing conditions.
+Equivalently, every derivative order has at least one common root with $f$; the witness root may depend on the derivative order. In characteristic zero, replacing ordinary derivatives by Hasse derivatives changes no vanishing conditions.
 
 A counterexample means a polynomial satisfying all the common-root conditions and having at least two distinct roots.
 
@@ -28,6 +28,8 @@ The unrestricted characteristic-zero conjecture is still treated as open in the 
 - Soham Ghosh's current version (v3, 2026-11-10) is explicitly **conditional**. Its Theorem A assumes Hypothesis L, a uniform local Łojasiewicz estimate for a parameterised family. The paper proves useful generic-coefficient estimates, but does not establish Hypothesis L at every required grid point. It is not an unconditional solution: <https://arxiv.org/abs/2501.09272>.
 - Mohammad F. Marashdeh (2026-08-12) gives a descent-set obstruction and records the known degree families; it explicitly treats the conjecture as open: <https://arxiv.org/abs/2608.14726>.
 - Vamshi Jandhyala (December 2026) states that the smallest open degree is 20 and proves a new computer-assisted multiplicity bound: every root of a hypothetical degree-20 counterexample has multiplicity at most 6. The proof uses reductions at 2, 5, 17, 19 and a long finite case analysis, independently recomputed in two implementations. The paper and archived programs are the immediate audit target: <https://hexagonmath.org/pdf/2612.04894v1>; data: <https://doi.org/10.5281/zenodo.25166146>; code archive: <https://github.com/jvvk/mathematics> (tag `casas-alvero-degree-twenty-v1`).
+- Castryck–Laterveer–Ounaïes prove that every complex CA-polynomial has at least five distinct roots: <https://arxiv.org/abs/1204.0450>.
+- David Niedbala Giraudin's reduction-and-descent theorem proves that every degree-20 characteristic-zero CA-polynomial has type at least 3, so a hypothetical counterexample needs at least four roots in a minimal recycling set: <https://hexagonmath.org/pdf/2611.00040v1>.
 
 **Important:** older references sometimes say degree 24 is the first open case. That is stale: the December 2026 degree-20 paper explicitly treats degree 20 as the smallest open degree. Do not repeat the older threshold without checking current sources.
 
@@ -41,7 +43,7 @@ The Jandhyala paper's key degree-20 statement is:
 
 Its proof outline, to be checked rather than accepted on trust:
 
-1. Translate a root of multiplicity (M) to 0 and scale so the coefficients and roots are integral at a chosen prime.
+1. Translate a root of multiplicity $M$ to 0 and scale so the coefficients and roots are integral at a chosen prime.
 2. Use the binomial-normalised expansion
    \[
    f(X)=\sum_{i=0}^{20}\binom{20}{i}b_iX^i,
@@ -49,12 +51,12 @@ Its proof outline, to be checked rather than accepted on trust:
    N_k(X)=\frac{(20-k)!}{20!}f^{(k)}(X)
    =\sum_{i=k}^{20}\binom{20-k}{i-k}b_iX^{i-k}.
    \]
-3. For each derivative order (k), choose a witness (y_k) with (f(y_k)=N_k(y_k)=0), and derive the exact recursion
+3. For each derivative order $k$, choose a witness (y_k) with $f(y_k)=N_k(y_k)=0$, and derive the exact recursion
    \[
    b_k=-\sum_{i>k}\binom{20-k}{i-k}b_i y_k^{i-k}.
    \]
 4. Transfer the conditions to residue fields at 2, 5, 17 and 19, retaining higher (p)-adic digits where the first reduction is insufficient.
-5. Audit the finite witness-pattern classification for (M=10,9,8,7). The paper reports 12, 50, 119, 226 admissible patterns at 19 before the reduction at 5, leaving 7, 14, 72, 153 respectively.
+5. Audit the finite witness-pattern classification for $M=10,9,8,7$. The paper reports 12, 50, 119, 226 admissible patterns at 19 before the reduction at 5, leaving 7, 14, 72, 153 respectively.
 6. Reproduce every numbered computational Check, then independently verify its exact algebraic conclusion. Prefer certificates (Groebner bases, ideal-membership identities, finite-field factorisations, and truncated-series identities) that can be checked by a small trusted kernel.
 
 The displayed degree-20 paper reports two independent implementations and mutation tests. Our audit must still reproduce the definitions and outputs independently; merely citing the paper or copying its code is not verification.
@@ -63,10 +65,10 @@ The displayed degree-20 paper reports two independent implementations and mutati
 
 ### A. Reconstruct the witness system
 
-- Derive the binomial-normalised coefficient recursion from (N_k(y_k)=0), with all index conventions explicit.
+- Derive the binomial-normalised coefficient recursion from $N_k(y_k)=0$, with all index conventions explicit.
 - Verify translation and scaling invariance of the CA property, multiplicities, and witness equalities.
 - Prove the number-field specialisation step for a hypothetical complex counterexample, including the inequations needed to preserve two distinct roots.
-- Re-derive the (p)-integrality normalisation and the reduction lemma for (d=nQ), (Q=p^a), using Hasse derivatives after reduction.
+- Re-derive the $p$-integrality normalisation and the reduction lemma for $d=nQ$, $Q=p^a$, using Hasse derivatives after reduction.
 
 ### B. Audit degree 20 in a reproducible way
 
@@ -102,7 +104,14 @@ Once the multiplicity bound (M\leq6) is independently established, enumerate all
 1. Fetch and inventory the December 2026 degree-20 archive.
 2. Write a line-by-line audit of its normalisations, reductions, and degree-20 case split.
 3. Implement a clean exact-arithmetic witness-system generator for degree 20.
-4. Produce independently checkable certificates for the finite cases (M=10,9,8,7).
+4. Produce independently checkable certificates for the finite cases $M=10,9,8,7$.
 5. Determine whether the (M\leq6) bound plus the remaining multiplicity-pattern equations yields a complete degree-20 contradiction.
+
+
+## 7. New multiplicity-six computation
+
+The independent extension of the published p=5/p=19 sieve to a root of multiplicity 6 yields 137,522 admissible 5-adic labels, 494 sets satisfying the 19-adic centroid congruence, and 340 compatible centroid sets after the necessary low-witness restriction. A further p=17 companion-centroid filter excludes 11 of the 82 sets containing both 17 and 18, leaving 329 candidate sets.
+
+The computation reproduces the published multiplicity-7, 8, 9 and 10 sieve tables as regression checks. It is a necessary-condition reduction, not an exclusion of multiplicity six. Details and the exact eliminated sets are in [degree20/M6_SIEVE.md](degree20/M6_SIEVE.md); code is in [degree20/sieve_m6.py](degree20/sieve_m6.py).
 
 No claim of a completed proof is made in this initial dossier.
