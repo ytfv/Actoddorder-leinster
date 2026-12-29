@@ -29,11 +29,11 @@ class DegreeTwentyFiveRootExclusionTests(unittest.TestCase):
         _, m2, m3, m4, m5 = multiplicities
         z = -sp.Rational(m2, m5) - sp.Rational(m3, m5) * X - sp.Rational(m4, m5) * Y
         roots = [sp.Integer(0), sp.Integer(1), X, Y, z]
-        f = sp.prod((X - roots[j]) ** multiplicities[j] for j in range(5))
-        T = sp.symbols("T")
+        Z, T = sp.symbols("Z T")
+        f = sp.prod((Z - roots[j]) ** multiplicities[j] for j in range(5))
         equations = root_difference_equations(multiplicities)
         for j in range(5):
-            expansion = sp.Poly(sp.expand(f.subs(X, roots[j] + T)), T, domain=sp.QQ.frac_field(X, Y))
+            expansion = sp.Poly(sp.expand(f.subs(Z, roots[j] + T)), T, domain=sp.QQ.frac_field(X, Y))
             for s in (2, 3, 4):
                 self.assertEqual(
                     sp.expand(expansion.coeff_monomial(T ** (20 - s))),
