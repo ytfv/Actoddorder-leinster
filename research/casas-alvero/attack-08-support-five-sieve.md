@@ -139,3 +139,5 @@ python -m unittest discover -s research/casas-alvero -p 'test_degree20_*support*
 \`\`\`
 
 This independent implementation does not rely on the JavaScript \`tripleNoSolution\` routine or its initial 104-support filter. It is a cross-check of the 38-support frontier, not an additional exclusion of those 38 supports.
+
+A further regression test compares the shared singleton/pair implementation against direct univariate polynomial gcds from the root equation and the remaining Hasse equation. It checks all 107 eligible (prime, pair) combinations for p in {2,3,5,13,17,19}. This audits the pair obstruction used by both the support-four and support-five sieves; it does not resolve any of the 38 surviving support-five patterns.
