@@ -71,6 +71,6 @@ python -m unittest -v research/casas-alvero/test_degree20_six_root_profile15.py
 python research/casas-alvero/degree20_six_root_profile15.py --output six_root_profile15_certificates.json
 \`\`\`
 
-The test suite checks the profile and assignment counts, verifies the root-difference identity by direct expansion, checks representative modular certificates, and reruns all 522 systems over the common prime 103. The full audit fails if even one assignment is not certified.
+The test suite checks the profile and assignment counts, verifies the root-difference identity by direct expansion, checks representative modular certificates, and reruns all 522 systems over the common prime 103. The full audit fails if even one assignment is not certified. Graded reverse lexicographic order is used to keep the exhaustive exact computation tractable; the unit ideal is independent of the chosen monomial order.
 
 **No general degree-20 conclusion follows from this partition alone.** This excludes only the single unordered six-part multiplicity profile \(15+1^5\). The other 89 six-part profiles and all cases with seven or more distinct roots remain. The global multiplicity-six claim from the December 2026 preprint is not used in this attack.
