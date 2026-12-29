@@ -71,19 +71,22 @@ theorem hasCasasAlveroRootProp_iff_support
     have hi_Icc := Finset.mem_Icc.mp hi.1
     have hi_pos : 1 ≤ i := hi_Icc.1
     have hi_le : i ≤ n - 2 := hi_Icc.2
-    have hi_upper : i ≤ P.natDegree - 1 := by
+    have hi_upper : i < P.natDegree := by
       rw [hcenter.2.1]
       omega
-    exact h i (Finset.mem_Icc.mpr ⟨hi_pos, hi_upper⟩)
+    exact h i (Finset.mem_range.mpr hi_upper)
   · intro h i hi
     by_cases hcoeff : P.coeff i = 0
     · exact common_root_at_zero_of_coeff_eq_zero K P i
         hcenter.2.2.1 hcoeff
-    · have hi_mem := Finset.mem_Icc.mp hi
-      have hi_pos : 1 ≤ i := hi_mem.1
+    · have hi_range : i < P.natDegree := Finset.mem_range.mp hi
       have hi_lt_n : i < n := by
-        rw [← hcenter.2.1]
-        omega
+        simpa [hcenter.2.1] using hi_range
+      have hi_pos : 1 ≤ i := by
+        by_contra hnot
+        have hi_zero : i = 0 := by omega
+        subst i
+        exact hcoeff hcenter.2.2.1
       have hi_ne : i ≠ n - 1 := by
         intro heq
         subst i
