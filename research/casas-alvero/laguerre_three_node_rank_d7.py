@@ -8,9 +8,9 @@ restricted-growth representative per S_3 orbit (365 representatives).
 For nodes 1,z,w, form the three (d+1)-square core minors consisting of all d
 derivative rows f^(m+s)(c_s) and, respectively, one value row f(1), f(z),
 f(w). A rank drop of the full (d+3)-by-(d+1) matrix forces all three core
-minors to vanish. If the gcd in Q[z] of their three pairwise resultants with
-respect to w is a nonzero constant, they have no common finite complex zero.
-All arithmetic is exact over Q.
+minors to vanish. Therefore the two resultants Res_w(P_1,P_z) and Res_w(P_1,P_w) must
+both vanish at z. If their gcd in Q[z] is a nonzero constant, the three core
+minors have no common finite complex zero. All arithmetic is exact over Q.
 
 This is a finite diagnostic, not a proof for arbitrary d.
 """
@@ -53,15 +53,11 @@ def core_minors(m, d, assignment):
     return minors
 
 
-def pairwise_resultant_gcd(m, d, assignment):
-    p0, p1, p2 = core_minors(m, d, assignment)
-    resultants = (
-        sp.resultant(p0, p1, w),
-        sp.resultant(p0, p2, w),
-        sp.resultant(p1, p2, w),
-    )
-    polys = tuple(sp.Poly(r, z, domain=sp.QQ) for r in resultants)
-    return sp.gcd(sp.gcd(polys[0], polys[1]), polys[2])
+def two_resultant_gcd(m, d, assignment):
+    p1, pz, pw = core_minors(m, d, assignment)
+    r1z = sp.Poly(sp.resultant(p1, pz, w), z, domain=sp.QQ)
+    r1w = sp.Poly(sp.resultant(p1, pw, w), z, domain=sp.QQ)
+    return sp.gcd(r1z, r1w)
 
 
 def main():
@@ -71,10 +67,10 @@ def main():
     assert len(representatives) == 365
 
     for assignment in representatives:
-        common = pairwise_resultant_gcd(m=2, d=7, assignment=assignment)
+        common = two_resultant_gcd(m=2, d=7, assignment=assignment)
         if common.is_zero or common.degree() != 0:
             raise AssertionError(
-                f"nonconstant/zero pairwise-resultant gcd: "
+                f"nonconstant/zero two-resultant gcd: "
                 f"assignment={assignment}, gcd={common.as_expr()}"
             )
 
