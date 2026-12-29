@@ -46,6 +46,14 @@ support triples, rather than all
 \]
 This is a rigorous finite reduction conditional only on the cited multiplicity bound.
 
+### Further reduction from the centroid
+
+The order-19 witness is the centroid. The separate 19-adic argument in [Degree20CentroidSimpleRoot.md](Degree20CentroidSimpleRoot.md), conditional on Jandhyala's Lemma 2.1, shows that this root is simple. In the centred normal form this gives \(a_1\ne0\), hence \(r=\min S=1\). Therefore only
+\[
+S=\{1,s,t\},\qquad 2\le s<t\le18,
+\]
+can occur: 136 supports. The completed 760-support certificate below is a superset computation and already includes every one of these 136 cases. This additional reduction does not replace the degree-preserving gcd checks and is conditional on the stated external valuation lemma.
+
 ## 3. The support-three witness system
 
 Fix one of these triples and write
