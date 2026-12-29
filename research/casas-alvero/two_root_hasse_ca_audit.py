@@ -98,6 +98,8 @@ def audit_case(p: int, N: int, s: int) -> None:
     assert is_ca == disjoint == digit_submask, (
         "classification mismatch", p, N, s, is_ca, disjoint, digit_submask
     )
+    if is_ca and N % p:
+        assert min(s, N - s) >= N % p
 
 
 def main() -> None:
@@ -125,6 +127,7 @@ def main() -> None:
     print(f"PASS: {cases} exact (p,N,s) cases")
     print("PASS: marked endpoint-forcing checks at every quotient index")
     print("PASS: non-deficiency-one examples (p,N,s)=(2,7,2),(3,5,2)")
+    print("PASS: two-root quotient multiplicities >= the units digit N mod p")
     print("PASS: rejected no-carry counterexample (p,N,s)=(3,2,1)")
 
 
