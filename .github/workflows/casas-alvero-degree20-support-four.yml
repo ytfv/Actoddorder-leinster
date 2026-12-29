@@ -8,6 +8,7 @@ on:
     paths:
       - "Leinster/CasasAlvero/Degree20SupportFourTwoWitness.md"
       - "Leinster/CasasAlvero/scripts/scan_degree20_support_four_two_witness.py"
+      - "Leinster/CasasAlvero/scripts/scan_degree20_support_four_one_witness.py"
       - ".github/workflows/casas-alvero-degree20-support-four.yml"
 
 jobs:
@@ -30,6 +31,9 @@ jobs:
         run: >-
           python Leinster/CasasAlvero/scripts/scan_degree20_support_four_two_witness.py
           --csv degree20-support-four-two-witness.csv
+
+      - name: Exclude the one-witness case for every support
+        run: python Leinster/CasasAlvero/scripts/scan_degree20_support_four_one_witness.py
 
       - name: Upload exact certificate table
         uses: actions/upload-artifact@v4
