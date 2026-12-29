@@ -183,11 +183,7 @@ In particular, if there are exactly two interior labels, namely \(0\) and the no
 \]
 Thus this two-interior configuration requires at least \(m_c\) zero coefficients among \(q_0,\ldots,q_{\delta-1}\); it cannot have full Taylor support at the maximum root.
 
-There is also an exact saturation consequence for the three-distinct-root case when the maximum root is boundary. The two other roots must be interior by the repository's at-least-two-interior theorem. Their multiplicities \(u,v\) satisfy \(u+v=\delta\), and all \(\delta\) reduced derivative orders are witnessed among them. By (9), their respective capacities are \(v\) and \(u\), whose sum is exactly \(\delta\). Consequently both capacities must be saturated, with no derivative order witnessed at both labels:
-\[
-|Z_\alpha|=v,\qquad |Z_\beta|=u.
-\]
-Equivalently, the Taylor expansion of \(R\) at \(\alpha\) has exactly \(u+1\) nonzero coefficients (including its leading coefficient), and at \(\beta\) exactly \(v+1\). This is an exact strengthening of the remaining two-interior-label Hermite branch, but it is not itself a contradiction for \(\delta\ge4\).
+The inequalities above are valid for arbitrary root count. They do not yield a new three-root case: the repository's at-least-two-interior-root theorem already rules out a nontrivial CA polynomial with only three distinct root labels.
 
 ## 4. What remains open
 
