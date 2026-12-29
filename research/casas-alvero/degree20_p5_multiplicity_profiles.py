@@ -11,9 +11,7 @@ from dataclasses import dataclass
 
 ROOT_MULTIPLICITY_CAP = 6
 MIN_DISTINCT_ROOTS = 5
-# Choose a root of minimum multiplicity. Since the degree is 20 and there
-# are at least five distinct roots, this minimum is at most floor(20/5)=4.
-CHOSEN_ROOT_CAP = 4
+CHOSEN_ROOT_MULTIPLICITY = 1
 
 
 @dataclass(frozen=True)
@@ -57,12 +55,12 @@ def integer_partitions(
 def compatible_profiles(
     reduction: Reduction,
 ) -> tuple[tuple[int, tuple[int, ...], tuple[int, ...], tuple[int, ...]], ...]:
-    """Enumerate (M, C0, C1, C2), with M the minimum-multiplicity root.
+    """Enumerate (M, C0, C1, C2), with M=1 the chosen simple root.
 
     C_r is the sorted multiset of multiplicities of characteristic-zero roots
     reducing to residue r. Each residue class has total multiplicity equal to
-    five times the multiplicity of that root in U. The selected root reduces
-    to residue 0 and has globally minimum multiplicity, hence M <= 4.
+    five times the multiplicity of that root in U. The selected simple root
+    reduces to residue 0, so C0 contains a 1.
     """
     if len(reduction.roots) != 3 or reduction.roots[0] != 0:
         raise ValueError("each recorded reduction must have three roots, beginning with 0")
@@ -81,30 +79,30 @@ def compatible_profiles(
         tuple[int, tuple[int, ...], tuple[int, ...], tuple[int, ...]]
     ] = set()
     for origin_split in clusters[0]:
-        for chosen_multiplicity in set(origin_split):
-            if chosen_multiplicity > CHOSEN_ROOT_CAP:
-                continue
-            for second_split in clusters[1]:
-                for third_split in clusters[2]:
-                    all_multiplicities = origin_split + second_split + third_split
-                    if min(all_multiplicities) != chosen_multiplicity:
-                        continue
-                    if len(all_multiplicities) < MIN_DISTINCT_ROOTS:
-                        continue
-                    profiles.add(
-                        (chosen_multiplicity, origin_split, second_split, third_split)
+        if CHOSEN_ROOT_MULTIPLICITY not in origin_split:
+            continue
+        for second_split in clusters[1]:
+            for third_split in clusters[2]:
+                all_multiplicities = origin_split + second_split + third_split
+                if min(all_multiplicities) != CHOSEN_ROOT_MULTIPLICITY:
+                    continue
+                if len(all_multiplicities) < MIN_DISTINCT_ROOTS:
+                    continue
+                profiles.add(
+                    (
+                        CHOSEN_ROOT_MULTIPLICITY,
+                        origin_split,
+                        second_split,
+                        third_split,
                     )
+                )
     return tuple(sorted(profiles))
 
 
 def validate() -> None:
     assert len(integer_partitions(5)) == 7
     assert len(integer_partitions(10)) == 35
-    expected_counts = {
-        "U1": {1: 1225, 2: 18},
-        "U2": {1: 1225, 2: 18},
-        "U3": {1: 1274, 2: 24, 3: 1},
-    }
+    expected_counts = {"U1": 1225, "U2": 1225, "U3": 1274}
     for reduction in REDUCTIONS:
         assert tuple(sorted(reduction.roots)) == reduction.roots
         assert all(
@@ -114,13 +112,11 @@ def validate() -> None:
         assert len(reduction.witness_residues) == 3
         assert sum(5 * m for m in reduction.multiplicities) == 20
         profiles = compatible_profiles(reduction)
-        assert profiles, f"No profile generated for {reduction.name}"
-        counts = Counter(profile[0] for profile in profiles)
-        assert dict(sorted(counts.items())) == expected_counts[reduction.name]
+        assert len(profiles) == expected_counts[reduction.name]
         for chosen, c0, c1, c2 in profiles:
             all_multiplicities = c0 + c1 + c2
-            assert chosen in c0 and chosen <= CHOSEN_ROOT_CAP
-            assert chosen == min(all_multiplicities)
+            assert chosen == CHOSEN_ROOT_MULTIPLICITY == 1
+            assert chosen in c0 and chosen == min(all_multiplicities)
             assert sum(c0) == 5 * reduction.multiplicities[0]
             assert sum(c1) == 5 * reduction.multiplicities[1]
             assert sum(c2) == 5 * reduction.multiplicities[2]
@@ -130,13 +126,14 @@ def validate() -> None:
 
 def main() -> None:
     validate()
-    print("Degree-20 p=5 minimum-root multiplicity-profile filter")
+    print("Degree-20 p=5 simple-root multiplicity-profile filter")
     print("Assumptions: root multiplicities <= 6; at least 5 distinct roots;")
-    print("the selected residue-zero root has globally minimum multiplicity.\n")
+    print("the selected residue-zero root is simple.\n")
+    total = 0
     for reduction in REDUCTIONS:
         profiles = compatible_profiles(reduction)
-        by_chosen_multiplicity = Counter(profile[0] for profile in profiles)
         cluster_masses = tuple(5 * m for m in reduction.multiplicities)
+        total += len(profiles)
         print(f"{reduction.name}: roots mod 5 = {reduction.roots}")
         print(f"  U-root multiplicities = {reduction.multiplicities}")
         print(f"  characteristic-zero cluster masses = {cluster_masses}")
@@ -144,13 +141,9 @@ def main() -> None:
             "  witnesses for derivative orders 5, 10, 15 = "
             f"{reduction.witness_residues}"
         )
-        print(f"  compatible marked profiles = {len(profiles)}")
-        print(
-            "  by minimum-root multiplicity = "
-            f"{dict(sorted(by_chosen_multiplicity.items()))}"
-        )
-    print("\nAll generated profiles satisfy the stated necessary constraints.")
-    print("No profile is asserted to lift to a characteristic-zero CA polynomial.")
+        print(f"  compatible unordered marked profiles = {len(profiles)}")
+    print(f"\nTotal unordered marked profiles = {total}")
+    print("All satisfy the stated necessary constraints; none is claimed to lift.")
 
 
 if __name__ == "__main__":
