@@ -55,7 +55,7 @@ Its proof outline, to be checked rather than accepted on trust:
    \[
    b_k=-\sum_{i>k}\binom{20-k}{i-k}b_i y_k^{i-k}.
    \]
-4. Transfer the conditions to residue fields at 2, 5, 17 and 19, retaining higher (p)-adic digits where the first reduction is insufficient.
+4. Transfer the conditions to residue fields at 2, 5, 17 and 19, retaining higher p-adic digits where the first reduction is insufficient.
 5. Audit the finite witness-pattern classification for $M=10,9,8,7$. The paper reports 12, 50, 119, 226 admissible patterns at 19 before the reduction at 5, leaving 7, 14, 72, 153 respectively.
 6. Reproduce every numbered computational Check, then independently verify its exact algebraic conclusion. Prefer certificates (Groebner bases, ideal-membership identities, finite-field factorisations, and truncated-series identities) that can be checked by a small trusted kernel.
 
@@ -110,7 +110,7 @@ Once the multiplicity bound (M\leq6) is independently established, enumerate all
 
 ## 7. New multiplicity-six computation
 
-The independent extension of the published p=5/p=19 sieve to a root of multiplicity 6 yields 137,522 admissible 5-adic labels, 494 sets satisfying the 19-adic centroid congruence, and 340 compatible centroid sets after the necessary low-witness restriction. A further p=17 companion-centroid filter excludes 11 of the 82 sets containing both 17 and 18, leaving 329 candidate sets.
+The independent extension of the published p=5/p=19 sieve to a root of multiplicity 6 yields 137,522 admissible 5-adic labels, 494 sets satisfying the 19-adic centroid congruence, and 340 compatible centroid sets after the necessary low-witness restriction. The two-branch p=17 companion analysis classifies all 168 sets containing 17: 157 are compatible with at least one residue branch and 11 are excluded (all 11 contain both 17 and 18). Thus 329 candidate sets remain overall.
 
 The computation reproduces the published multiplicity-7, 8, 9 and 10 sieve tables as regression checks. It is a necessary-condition reduction, not an exclusion of multiplicity six. Details and the exact eliminated sets are in [degree20/M6_SIEVE.md](degree20/M6_SIEVE.md); code is in [degree20/sieve_m6.py](degree20/sieve_m6.py).
 
