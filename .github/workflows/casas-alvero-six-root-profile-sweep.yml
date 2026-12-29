@@ -10,8 +10,14 @@ on:
       - "research/casas-alvero/degree20_six_root_profile15.py"
       - "research/casas-alvero/degree20_six_root_profile14_chart.py"
       - "research/casas-alvero/attack-12-profile14-first-chart.md"
+      - "research/casas-alvero/degree20_six_root_profile14_centroid14_chart.py"
+      - "research/casas-alvero/test_degree20_six_root_profile14_centroid14_chart.py"
+      - "research/casas-alvero/attack-13-profile14-centroid14-chart.md"
       - "research/casas-alvero/degree20_six_root_profile14_chart.py"
       - "research/casas-alvero/attack-12-profile14-first-chart.md"
+      - "research/casas-alvero/degree20_six_root_profile14_centroid14_chart.py"
+      - "research/casas-alvero/test_degree20_six_root_profile14_centroid14_chart.py"
+      - "research/casas-alvero/attack-13-profile14-centroid14-chart.md"
       - ".github/workflows/casas-alvero-six-root-profile-sweep.yml"
   pull_request:
     paths:
@@ -62,3 +68,27 @@ jobs:
         with:
           name: degree20-profile14-chart-certificates
           path: degree20_profile14_chart_certificates.json
+
+  profile14-centroid14-chart:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned SymPy
+        run: python -m pip install "sympy==1.14.0"
+      - name: Certify all 151 systems in chart (14,2,1,1,1,1)
+        run: >-
+          python research/casas-alvero/degree20_six_root_profile14_centroid14_chart.py
+          --output degree20_profile14_centroid14_chart_certificates.json
+      - name: Test independent orbit and Hasse/root-difference audits
+        run: >-
+          python -m unittest discover -s research/casas-alvero
+          -p "test_degree20_six_root_profile14_centroid14_chart.py" -v
+      - name: Upload exact modular certificate table
+        uses: actions/upload-artifact@v4
+        with:
+          name: degree20-profile14-centroid14-chart-certificates
+          path: degree20_profile14_centroid14_chart_certificates.json
