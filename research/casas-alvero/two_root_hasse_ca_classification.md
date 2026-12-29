@@ -69,6 +69,12 @@ The nontrivial two-root quotients are obtained by choosing a nonempty proper sub
 
 In particular, if \(N<p\), then \(N\) has only one nonzero base-\(p\) digit and there is no nontrivial two-root Hasse--CA quotient of degree \(N\). If \(N\equiv1\pmod p\), the split \(s=1\) is always allowed, recovering the deficiency-one exception in frobenius_cluster_witness_descent.md. The classification also allows larger deficiencies: for example \(p=2,N=7,s=2\), and \(p=3,N=5,s=2\).
 
+There is a numerical consequence specific to the quotient descent, where \(p\nmid N\). Every nonempty digit-submask and its complement contains at least one whole nonzero digit block \(N_jp^j\). The smallest such block is the units digit \(N_0=N\bmod p\), because every higher block is at least \(p>N_0\). Hence
+\[
+\boxed{\min(s,N-s)\ge N\bmod p.}\tag{6}
+\]
+If the quotient has two roots, its deficiency is \(\delta_p=\min(s,N-s)\), so the original deficiency obeys \(\delta\ge q(N\bmod p)\). This strengthens the earlier \(2q\) conclusion when \(N\bmod p\ge2\), but it remains conditional on the quotient having exactly two roots.
+
 ## 3. Marked-witness localization inside the quotient
 
 The exact evaluations (1)--(2) determine more than existence of a quotient witness.
