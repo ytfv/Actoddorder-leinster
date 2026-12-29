@@ -162,7 +162,7 @@ Run the command:
 The script checks the exact root-difference coefficient identity in a collection of integer-root quotient examples and verifies the binomial inequalities used in the two propositions over a broad finite parameter range. The proofs above are elementary symbolic arguments; the finite checker is a reproducibility aid, not a substitute for them.
 
 
-## 5. Geometric strengthening from the all-degree interior-root theorem
+## 6. Geometric strengthening from the all-degree interior-root theorem
 
 The shared research branch also establishes that every nontrivial characteristic-zero Casas–Alvero polynomial has at least two distinct root labels in the relative interior of its root convex hull; see the file `at_least_two_interior_root_labels.md`. Combining that theorem with the rotational symmetry gives a stronger necessary condition in the present stratum.
 
@@ -174,7 +174,7 @@ A useful immediate exclusion is that **the roots of \(P\) cannot all have the sa
 
 This is a genuine all-degree geometric restriction, but not an exclusion of the remaining quotient systems: they may have root orbits at different radii, with at least one nonzero root orbit in the relative interior of the full root hull. It also relies on the separate all-degree interior-root theorem in the shared branch, not on the quotient calculation alone.
 
-## 6. What this does not prove
+## 7. Remaining unrestricted gap
 
 The rotational quotient problem remains open for \(\deg P\ge3\) with at least two distinct nonzero roots, different root moduli, and at least one nonzero root orbit in the relative interior of the full root hull. The generic centered case, where the gcd of the supported exponents is \(1\), is untouched. No reduction of an arbitrary counterexample to this rotationally symmetric subfamily is claimed.
 
