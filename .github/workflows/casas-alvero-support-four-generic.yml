@@ -1,0 +1,59 @@
+name: Casas-Alvero support-four generic resultant certificates
+
+on:
+  push:
+    branches:
+      - assistant/casas-alvero-support4-generic-sweep-20261229
+    paths:
+      - "Leinster/CasasAlvero/support_four_generic_sweep.py"
+      - "Leinster/CasasAlvero/test_support_four_generic_sweep.py"
+      - ".github/workflows/casas-alvero-support-four-generic.yml"
+  pull_request:
+    branches:
+      - main
+      - casas-alvero-lean-foundation-fix-20261229
+    paths:
+      - "Leinster/CasasAlvero/support_four_generic_sweep.py"
+      - "Leinster/CasasAlvero/test_support_four_generic_sweep.py"
+      - ".github/workflows/casas-alvero-support-four-generic.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: casas-alvero-support-four-generic-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  support-four-generic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install exact algebra dependency
+        run: python -m pip install --disable-pip-version-check "sympy==1.14.0"
+      - name: Check script syntax
+        run: |
+          python -m py_compile \
+            Leinster/CasasAlvero/support_four_generic_sweep.py \
+            Leinster/CasasAlvero/test_support_four_generic_sweep.py
+      - name: Run resultant, interpolation, and valuation regression tests
+        run: |
+          python -m unittest discover \
+            -s Leinster/CasasAlvero \
+            -p "test_support_four_generic_sweep.py" \
+            -v
+      - name: Certify the generic branch for all 680 supports
+        run: |
+          mkdir -p artifacts
+          python Leinster/CasasAlvero/support_four_generic_sweep.py \
+            --prime 65521 \
+            > artifacts/support-four-generic.csv
+      - name: Upload all support-four generic certificates
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: casas-alvero-support-four-generic
+          path: artifacts/support-four-generic.csv
+          if-no-files-found: warn
