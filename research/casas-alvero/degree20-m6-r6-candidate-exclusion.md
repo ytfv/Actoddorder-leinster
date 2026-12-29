@@ -110,18 +110,9 @@ Thus the support-six case is also eliminated.
 
 ## 5. Consolidated staged search
 
-The full branch search is now encoded in degree20_m6_r6_staged_audit.py. It propagates only the exact 5-adic label classes compatible with each assignment, merges equal nonzero roots, sets zero roots to exact zero, and evaluates each homogeneous form using the 13 cyclotomic coefficient buckets. The support-five and support-six quadratics are handled by their complete zero-sum coefficient partitions, not by a truncated numerical search.
+The experimental higher-order branch search is encoded in degree20_m6_r6_staged_audit.py. It is intended to propagate the exact 5-adic label classes compatible with each assignment, merge equal nonzero roots, set zero roots to exact zero, and evaluate homogeneous forms using the 13 cyclotomic coefficient buckets. The two large-support quadratic cases are handled by explicit special-case code; completeness of those classifications still requires an independent audit.
 
-The deterministic run gives:
-
-| stage | input states | label patterns | eliminated | survive | child assignments | constant contradictions |
-|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 121 | 1,134 | 1,059 | 75 | 635 | 1 |
-| 2 | 83 | 242 | 192 | 50 | 74 | 3 |
-| 3 | 38 | 145 | 121 | 24 | 140 | 3 |
-| 4 | 24 | 166 | 131 | 35 | 81 | 3 |
-| 5 | 30 | 184 | 108 | 76 | 76 | 1 |
-| 6 | 26 | 50 | 50 | 0 | 0 | 13 |
+**The old six-stage table is withdrawn and must not be used.** During the independent audit we found that a variable already fixed to exact zero was being reintroduced as a fresh variable in a later stage. The polynomial evaluator still held it at zero, but the child-assignment step could overwrite it, creating spurious states and invalidating the old stage counts. The code now excludes every variable already present in the assignment, including fixed-zero variables. A complete run of this corrected version, with new stage counts and branch-coverage output, is required before any higher-order exclusion can be claimed.
 
 Here a state is a fixed witness pattern \(J\) together with the exact zero/equality classes already imposed on its free witnesses. A label pattern records the restrictions of all compatible 5-adic labels to the assigned variables and the current lowest-form support. A child assignment is retained only if it is compatible with the representative label of that pattern; the child carries precisely the labels in that pattern.
 
