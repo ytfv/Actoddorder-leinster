@@ -74,3 +74,53 @@ Add dated entries below. Distinguish proved statements, computational evidence, 
 - Added this isolated directory under `Leinster/`.
 - No existing Leinster-group source files were changed.
 - Initial algebraic target: prove the resultant ideal above has radical equal to the homogeneous maximal ideal, or find a stronger structural reduction.
+
+## First exact computations
+
+The script `resultant_experiments.py` computes the Hasse-derivative resultants and a rational Groebner basis using exact arithmetic (SymPy over \(\mathbb Q\)). It is intended for reproducibility and exploration, not as a general-degree proof.
+
+### Degree 3 — proved directly
+
+Here \(P=x^3+a_1x\), and
+\[
+R_1=\operatorname{Res}(P,D^{[1]}P)=4a_1^3.
+\]
+Thus the only common zero is \(a_1=0\), proving the conjecture in degree 3.
+
+### Degree 4 — proved directly
+
+Here \(P=x^4+a_2x^2+a_1x\), and exact calculation gives
+\[
+R_1=-a_1^2(27a_1^2+4a_2^3),\qquad
+R_2=a_2(216a_1^2+25a_2^3).
+\]
+If \(a_1=0\), then \(R_2=25a_2^4\), so \(a_2=0\). If \(a_1\ne0\), the equation \(R_1=0\) forces \(27a_1^2+4a_2^3=0\). Also \(a_2\ne0\), since otherwise \(R_2=216a_1^2\ne0\); hence \(R_2=0\) forces \(216a_1^2+25a_2^3=0\). The two linear equations in \(A=a_1^2\) and \(B=a_2^3\) have determinant
+\[
+\begin{vmatrix}27&4\\216&25\end{vmatrix}=675-864=-189\ne0,
+\]
+so \(A=B=0\), contradicting \(a_1\ne0\). Therefore the only common zero is the origin. This proves degree 4.
+
+### Degree 5 — exact computational certificate of zero-dimensionality
+
+For \(P=x^5+a_3x^3+a_2x^2+a_1x\), the three resultants factor as
+\[
+\begin{aligned}
+R_1={}&a_1^2(256a_1^3-128a_1^2a_3^2+144a_1a_2^2a_3+16a_1a_3^4\\
+&\qquad-27a_2^4-4a_2^2a_3^3),\\
+R_2={}&a_2(10000a_1^3-4200a_1^2a_3^2+4320a_1a_2^2a_3+441a_1a_3^4\\
+&\qquad-729a_2^4-98a_2^2a_3^3),\\
+R_3={}&a_3(10000a_1^2-1800a_1a_3^2+1000a_2^2a_3+81a_3^4).
+\end{aligned}
+\]
+A rational Groebner-basis computation in graded reverse lexicographic order returns a zero-dimensional ideal; its leading-monomial ideal contains
+\[
+a_1^{10},\qquad a_2^7,\qquad a_3^5.
+\]
+These pure powers certify zero-dimensionality. Each resultant is weighted-homogeneous for weights \(\mathrm{wt}(a_j)=5-j\). Hence any nonzero common zero would yield a nonconstant one-parameter scaling orbit of common zeros, contradicting zero-dimensionality. Therefore the common zero set is just the origin. This establishes degree 5 provided the exact Groebner computation is reproduced; the script records the computation and prints the full list of leading monomials. Unlike the degree-3 and degree-4 arguments, this is currently recorded as computer-assisted evidence pending an independently checkable certificate (for example, the explicit Groebner basis or a compact Buchberger certificate).
+
+### 2026-12-29 — First computation log
+
+- Exact resultants computed for degrees 3 through 6. Degree 6 produces substantially larger expressions; no conclusion is claimed from its factorisation alone.
+- Exact Groebner calculation completed for degree 5: 26 basis elements; leading monomials include \(a_1^{10},a_2^7,a_3^5\).
+- Degree 6 Groebner computation was interrupted before completion; no degree-6 result is claimed.
+- The degree-4 hand proof and degree-5 computational result are new entries in this workspace, not a resolution of the general conjecture.
