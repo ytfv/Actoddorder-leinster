@@ -14,3 +14,6 @@ All H0 nonzero, used phases simple, zero exact and same labels exact. Tuple (a,b
 (1,1,11;11,18;0) J[[1,0],[8,2],[10,3]],rhs[12,6,5];
 (1,1,5;5,0;0),J[[13],[10]],rhs[16,0].
 All inconsistent, full rank; recurrence E=-1+sum A_i b_i; P=sum A_i b_i q^(i-10) z^(i-6); G=(q−20)P−P(1)z^13(qz−20). Need trivial high/degenerate D enumeration and generic big block before whole mask closure. 
+
+
+All trivial high=b D-branch candidates excluded, u,a,b simple including zero exact. Unequal a,b E2=3(a−b)^2 nonzero; equal a=b1,u!=1 E3=8(u−1)^3 nonzero; u1 entire exact q gives E1..E4=0 mod19,E5=6 nonzero. Both0,u!=0 E3=8u³ nonzero; u0 H13 zero forbidden. Two independent specialists confirm D(a)=0,a!=1: a9,b18,D(b)13,V17; a14,b8,D(b)2,V8; degree10 a=theta modulus ascending [3,9,6,-5,9,-6,-9,-4,9,5,1], b ascending [12,3,8,17,6,12,10,2,5,17], D(b)=[7,7,3,9,14,13,10,16,11,8], V=[9,17,1,9,11,0,14,15,16,7]. Each gcd cubic V(u)-V with uH(u)=1. Hence special denominator-zero/base pairs branch specialist complete conditional on full low/high phase enumeration, independent exact checks of D(a)≠1. Generic large block and anchored nontrivial norm scan remaining. No whole-mask claim.
