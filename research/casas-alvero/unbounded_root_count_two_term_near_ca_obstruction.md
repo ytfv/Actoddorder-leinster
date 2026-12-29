@@ -1,0 +1,241 @@
+# Unbounded Frobenius quotients and exact one-derivative near-CA lifts
+
+**Status (29 December 2026).** Exact hostile family for the unrestricted growing-root-count strategy. The residue quotients are genuine nonmonomial Hasse–Casas–Alvero polynomials over positive characteristic, with unbounded distinct-root count at fixed residue characteristic. Their associated characteristic-zero polynomials satisfy every proper Hasse–Casas–Alvero condition except exactly one. This is not a characteristic-zero counterexample.
+
+This note independently records the construction on the draft branch of PR #172, after correcting a simple divisibility typo there: \(p\mid a=p^{b+1}\), whereas the needed conditions are \(p\nmid d\) and \(p\nmid m\).
+
+## 1. An all-prime family of nonmonomial quotient polynomials
+
+Fix a prime \(p\) and \(b\ge1\). Define
+\[
+d=p^b+1,\qquad a=p^{b+1},\qquad m=a+d=p^{b+1}+p^b+1.
+\]
+Then
+\[
+p\mid a,\qquad p\nmid d,\qquad p\nmid m,\qquad a>d,\qquad a\ge2.
+\]
+The base-\(p\) digits of \(m\) are \(1\) in positions \(0,b,b+1\); the digits of \(d\) are \(1\) in positions \(0,b\). Lucas's theorem therefore gives
+\[
+\boxed{\binom md=\binom ma\equiv1\pmod p.}\tag{1}
+\]
+
+Over \(\overline{\mathbb F}_p\), let
+\[
+H_{p,b}(X)=X^a(X^d-1)=X^m-X^a.
+\tag{2}
+\]
+Since \(p\nmid d\), the polynomial \(X^d-1\) has \(d\) distinct nonzero roots. The root-multiplicity profile of \(H_{p,b}\) is exactly
+\[
+(a,1^d).
+\]
+Thus its degree is \(m\), its deficiency is \(d\), and its number of distinct roots is
+\[
+r(H_{p,b})=d+1=p^b+2.
+\tag{3}
+\]
+In particular the quotient degree \(m\) is prime to \(p\), while its distinct-root count is unbounded as \(b\to\infty\) with \(p\) fixed.
+
+### Every proper Hasse derivative has a common root
+
+For \(1\le j<a\),
+\[
+H_{p,b}^{[j]}(X)
+=\binom mjX^{m-j}-\binom ajX^{a-j}.
+\]
+Both terms are divisible by \(X^{a-j}\), so zero is a common root of \(H_{p,b}\) and \(H_{p,b}^{[j]}\).
+
+At the critical order \(j=a\),
+\[
+H_{p,b}^{[a]}(X)
+=\binom ma X^d-1
+=X^d-1
+\]
+by (1). This derivative divides \(H_{p,b}\).
+
+For \(a<j<m\), the lower monomial disappears from the Hasse derivative and
+\[
+H_{p,b}^{[j]}(X)=\binom mjX^{m-j},
+\]
+which again vanishes at zero (including the case where the derivative is the zero polynomial).
+
+Therefore \(H_{p,b}\) is a nonmonomial Hasse–Casas–Alvero polynomial over \(\overline{\mathbb F}_p\), of degree prime to \(p\), with \(p^b+2\) distinct roots.
+
+## 2. Exact characteristic-zero near-CA lift
+
+Fix \(e\ge1\), and put
+\[
+q=p^e,\qquad n=qm,\qquad D=qd,\qquad C=\binom nD.
+\]
+Define the monic integer polynomial
+\[
+F_{p,b,e}(X)=X^n-CX^{n-D}.
+\tag{4}
+\]
+Applying Lucas to the base-\(p\) digits after shifting by \(e\) places gives
+\[
+C=\binom{p^em}{p^ed}\equiv\binom md\equiv1\pmod p.
+\tag{5}
+\]
+In particular \(C\) is a positive integer greater than one.
+
+The root-multiplicity profile of \(F_{p,b,e}\) over \(\mathbb C\) is
+\[
+(qa,1^D),
+\]
+because
+\[
+F_{p,b,e}=X^{n-D}(X^D-C),
+\]
+and \(X^D-C\) has \(D\) distinct nonzero roots. Hence
+\[
+\delta(F_{p,b,e})=D=q(p^b+1),\qquad
+r(F_{p,b,e})=D+1.
+\tag{6}
+\]
+The near-CA polynomials themselves therefore have unbounded distinct-root count for fixed \(p,e\).
+
+### Exactly one proper derivative condition fails
+
+Index the tested Hasse derivative by its complementary index \(k\), so the derivative is \(F_{p,b,e}^{[n-k]}\), \(1\le k\le n-1\). Directly,
+\[
+F_{p,b,e}^{[n-k]}(X)=
+\begin{cases}
+\binom nkX^k,&1\le k<D,\\[2pt]
+C(X^D-1),&k=D,\\[2pt]
+X^{k-D}\left(\binom nkX^D-C\binom{n-D}{k-D}\right),
+   &D<k<n.
+\end{cases}
+\tag{7}
+\]
+For \(k<D\), zero is a common root. For \(k>D\), the derivative has the factor \(X^{k-D}\), so zero is again a common root.
+
+At \(k=D\), the derivative is \(C(X^D-1)\). It does not vanish at zero. At any nonzero root \(x\) of \(F_{p,b,e}\), one has \(x^D=C\), and therefore
+\[
+F_{p,b,e}^{[n-D]}(x)=C(C-1)\ne0.
+\]
+Thus the derivative at complementary index \(D\) has no common root with \(F_{p,b,e}\), and it is the **unique** failed proper Hasse derivative condition.
+
+This is an exact one-equation near-miss, not a Casas–Alvero polynomial.
+
+## 3. The entire first-residue Appell cover survives
+
+Write the binomial-normalized expansion as
+\[
+F_{p,b,e}(X)=\sum_{i=0}^n\binom ni b_iX^{n-i}.
+\]
+Its only nonzero normalized coefficients are
+\[
+b_0=1,\qquad b_D=-1.
+\]
+The normalized complementary/Appell polynomials
+\[
+P_k(X)=\sum_{i=0}^k\binom ki b_iX^{k-i}
+\]
+are exactly
+\[
+P_k(X)=
+\begin{cases}
+X^k,&k<D,\\
+X^D-1,&k=D,\\
+X^{k-D}\left(X^D-\binom kD\right),&k>D.
+\end{cases}
+\tag{8}
+\]
+For \(k\ne D\), \(P_k\) vanishes at zero. At \(k=D\), \(P_D=X^D-1\) has no common root with \(F_{p,b,e}\) in characteristic zero: the nonzero roots of \(F_{p,b,e}\) satisfy \(X^D=C>1\).
+
+But after reduction modulo \(p\), equations (4) and (5) give
+\[
+\overline{F}_{p,b,e}
+=X^{qm}-X^{q(m-d)}
+=(X^m-X^{m-d})^q
+=H_{p,b}^q.
+\tag{9}
+\]
+Since \(D=qd\), in characteristic \(p\)
+\[
+X^D-1=(X^d-1)^q.
+\]
+Consequently the reduced polynomial \(H_{p,b}^q\) has zero and the \(d\)-th roots of unity as its root labels, and the reduced critical Appell polynomial \(P_D=X^D-1\) vanishes at every nonzero one of them. Thus the full first-residue Appell root-cover holds at every complementary index, including the one whose exact characteristic-zero derivative fails.
+
+This distinction matters: at the critical index \(D\), \(P_D\) has no common root with \(F_{p,b,e}\) in characteristic zero, but its reduction does have common roots with \(H_{p,b}^q\). The residue quotient alone cannot see the failed lift equation.
+
+## 4. An infinite family clearing the recorded prime-power deficiency tests
+
+Now specialize to \(p=2\), \(e=1\). Then
+\[
+d=2^b+1,\qquad a=2^{b+1},\qquad
+m=3\cdot2^b+1,\qquad q=2,\qquad
+n=2m,\qquad D=2d.
+\tag{10}
+\]
+Take
+\[
+b\ge7,\qquad b\equiv1\pmod3.
+\tag{11}
+\]
+Since \(2^3\equiv1\pmod7\), this gives \(2^b\equiv2\pmod7\), so
+\[
+7\mid m=3\cdot2^b+1.
+\]
+We claim that \(m\) is not a pure power of \(7\), so it has at least two distinct prime factors. Suppose instead \(m=7^s\). As \(b\ge7\), \(m\equiv1\pmod8\), forcing \(s\) even. The \(2\)-adic LTE formula then gives
+\[
+b=v_2(7^s-1)
+=v_2(7-1)+v_2(7+1)+v_2(s)-1
+=3+v_2(s).
+\]
+Hence \(s\ge2^{b-3}\). But
+\[
+7^{2^{b-3}}>3\cdot2^b+1\qquad(b\ge7):
+\]
+the inequality is true at \(b=7\), and its induction step follows by squaring the left side and using
+\((3\cdot2^b+1)^2>3\cdot2^{b+1}+1\).
+This contradicts \(m=7^s\).
+
+Let \(Q=\ell^{v_\ell(m)}\) be any exact odd-prime-power divisor of \(m\). Since \(m\) has at least two prime factors, \(m/Q>1\); it is odd and not divisible by \(3\), so \(m/Q\ge5\). Thus
+\[
+Q\le\frac m5.
+\]
+On the other hand,
+\[
+\delta=D=2(2^b+1)
+>\frac{3(3\cdot2^b+1)}5
+=\frac{3m}5.
+\]
+It follows that
+\[
+\boxed{\delta>3Q}
+\]
+for every odd exact prime-power divisor \(Q\) of \(m\). The only dyadic exact prime-power divisor of \(n=2m\) is \(Q=2\), and \(\delta>6\). Hence this infinite family clears all the branch's recorded \(2Q\) lower bounds and all applicable \(3Q\) quotient-deficiency-two tests, while still failing exactly one characteristic-zero derivative equation.
+
+For \(b=7\), the explicit instance is
+\[
+m=385=5\cdot7\cdot11,\quad n=770,\quad D=258,
+\]
+\[
+H(X)=X^{256}(X^{129}-1)\quad\text{over }\mathbb F_2,
+\]
+\[
+F(X)=X^{770}-\binom{770}{258}X^{512}\quad\text{over }\mathbb Z.
+\]
+The quotient \(H\) has degree \(385\), profile \((256,1^{129})\), and \(130\) distinct roots. The near-CA lift has profile \((512,1^{258})\), deficiency \(258\), and \(259\) distinct roots. Its failed complementary index is exactly \(258\).
+
+For this degree the exact prime-power factors of \(770\) are \(2,5,7,11\). The lower bounds \(\delta\ge2Q\) are all satisfied. The \(Q=11\) cofactor is \(70\equiv4\pmod{11}\), outside the deficiency-two exceptional set, but \(\delta=258\) is already much larger than \(3Q=33\). For \(Q=5,7\), the corresponding quotient residues lie in their deficiency-two exceptional sets; again \(\delta\) is larger than \(3Q\).
+
+The same argument gives infinitely many values of \(b\) satisfying (11), so the quotient root count \(2^b+2\) and the near-CA lift root count \(2^{b+1}+3\) are both unbounded.
+
+## 5. What this hostile family rules out—and what it does not
+
+The family proves that the following information, even taken together, is insufficient by itself to close the unrestricted gap:
+
+- the Frobenius quotient is nonmonomial Hasse–Casas–Alvero;
+- the quotient degree is prime to the residue characteristic;
+- the quotient satisfies every proper Hasse derivative condition;
+- the quotient has arbitrarily many distinct roots;
+- the original high-index normalized Appell sequence has a root in the residue root set at every index;
+- the deficiency clears the recorded \(2Q\) lower bound for every exact prime-power divisor and the available \(3Q\) quotient-deficiency-two bounds along the infinite \(p=2\) subfamily.
+
+The characteristic-zero lift still fails exactly one derivative. Therefore this is not a counterexample to the Casas–Alvero conjecture, nor a proof that a correction of its coefficients is possible. It is an exact obstruction to any strategy that tries to derive the missing uniform upper bound from first-residue quotient CA data, first-residue Appell root-cover, and these prime-power deficiency lower bounds alone.
+
+A successful continuation must use higher \(p\)-adic digits of the critical witness equation, or couple several exact lift equations while retaining the individual marked witness labels. The two-term lift is particularly sharp: all complementary derivative conditions except the single index \(D\) vanish at the heavy root \(0\), and the critical derivative at \(D\) misses all roots by the exact nonzero scalar \(C-1\). The missing ingredient is a theorem showing that additional coefficients/witnesses cannot repair this critical equation while preserving the others.
+
+No new Lean theorem or CI result is claimed here. The finite Lean certificate in the related draft PR checks two explicit finite-field examples, not the all-prime family or its p-adic transfer.
