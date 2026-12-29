@@ -25,6 +25,8 @@ jobs:
         run: lake exe cache get
       - name: Build integrated Casas-Alvero library
         run: lake build Leinster.CasasAlvero
+      - name: Compile the p=3 centroid-fibre Lean sieve
+        run: lake env lean research/casas-alvero/Degree20P3CentroidSieve.lean
       - name: Compile p=5 profile enumerator
         run: python -m py_compile research/casas-alvero/degree20_p5_multiplicity_profiles.py
       - name: Check p=5 multiplicity profiles
