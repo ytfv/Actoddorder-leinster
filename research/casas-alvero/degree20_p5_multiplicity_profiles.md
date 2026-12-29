@@ -1,4 +1,4 @@
-# Degree 20: minimum-root multiplicity profiles over the three p=5 residue roots
+# Degree 20: centred-root multiplicity profiles over the three p=5 residue roots
 
 **Status:** exact finite combinatorial reduction of a hypothetical counterexample. This is not an exclusion of the remaining cases and is not a proof of the degree-20 case.
 
@@ -47,7 +47,7 @@ The last column follows from \(X^5-r=(X-r)^5\) for \(r\in\mathbb F_5\). Thus the
 
 We also use Jandhyala's degree-20 result that every root of a hypothetical counterexample has multiplicity at most \(6\). This is a computer-assisted external input, not a theorem formalised in this repository.
 
-## 2. Exact minimum-root partition problem
+## 2. Exact centred-root partition problem
 
 For each residue class of total mass \(s\in\{5,10\}\), list the nondecreasing integer partitions of \(s\) whose parts lie in \(\{1,2,3,4,5,6\}\). Each part is the multiplicity of one distinct characteristic-zero root reducing to that residue.
 
