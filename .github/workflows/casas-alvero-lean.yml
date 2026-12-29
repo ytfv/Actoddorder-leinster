@@ -1,7 +1,7 @@
 name: Casas-Alvero Lean certificates
 on:
   push:
-    branches: [research/casas-alvero]
+    branches: [research/casas-alvero, assistant/casas-alvero-validation-20261229]
     paths:
       - 'research/casas-alvero/**/*.lean'
       - 'research/casas-alvero/*.lean'
@@ -45,7 +45,6 @@ jobs:
           python3 research/casas-alvero/degree20_five_root_profiles.py
           python3 research/casas-alvero/degree20_six_root_profiles.py
           python3 research/casas-alvero/degree20_six_root_p17_centroid_sieve.py
-          python3 research/casas-alvero/degree20_six_root_p17_centroid_sieve.py
           python3 research/casas-alvero/degree20_five_root_multiplicity_patterns.py
           python3 research/casas-alvero/degree20_five_root_CA_exclusion.py
           python3 research/casas-alvero/degree20_five_root_high_derivative_audit.py
@@ -77,6 +76,7 @@ jobs:
           python3 research/casas-alvero/degree20_caseD_ed0_cnonzero_audit.py
           python3 research/casas-alvero/degree20_caseD_remaining_affine_audit.py
           python3 research/casas-alvero/degree20_m6_r7_mask_audit.py
+          python3 research/casas-alvero/degree20_seven_no18_initial_audit.py
           node research/casas-alvero/size7_h2_unit_independent.js
           python3 research/casas-alvero/degree20_three_support_rational_groebner.py
           python3 research/casas-alvero/degree20-six-support-d-generic-audit.py
