@@ -1,0 +1,148 @@
+[
+  {
+    "name": "bound (3900-2, -78/1255, 78782470981,-1749147537842550574098,-215546832126930184565803018655304,-...",
+    "id": 162834454025,
+    "conclusion": "success",
+    "lines": [
+      "2026-12-29T21:47:32.9930614Z   Created wheel for rankbound: filename=rankbound-3.2.0-py3-none-linux_x86_64.whl size=440204 sha256=c199b6161591a2cfad55fcf7656b92328a84e42bf9499f3c0116ef83a880d45a",
+      "2026-12-29T21:47:33.2641099Z PARI isprime proves each supplied factor prime",
+      "2026-12-29T21:47:43.3647876Z 21:47:43 Sieving for relations. This should take about 0.07 core-hours.",
+      "2026-12-29T21:48:36.0373173Z 21:48:36 Found 221,283 relations so far in 0.03 core-hours.",
+      "2026-12-29T21:48:36.0373495Z 21:48:36 Solving the linear system of 221,283 relations.",
+      "2026-12-29T21:48:55.0504495Z 21:48:55 Found 271,839 relations so far in 0.03 core-hours.",
+      "2026-12-29T21:48:55.0507341Z 21:48:55 Solving the linear system of 271,839 relations. This should take about 10 seconds.",
+      "2026-12-29T21:49:24.8916961Z 21:49:24 Found 331,313 relations so far in 0.04 core-hours.",
+      "2026-12-29T21:49:24.8917334Z 21:49:24 Solving the linear system of 331,313 relations. This should take about 23 seconds.",
+      "2026-12-29T21:49:50.4264864Z 21:49:50 Found 402,483 relations so far in 0.05 core-hours.",
+      "2026-12-29T21:49:50.4265229Z 21:49:50 Solving the linear system of 402,483 relations. This should take about 34 seconds.",
+      "2026-12-29T21:50:14.9035804Z 21:50:14 Found 486,451 relations so far in 0.06 core-hours.",
+      "2026-12-29T21:50:14.9036163Z 21:50:14 Solving the linear system of 486,451 relations. This should take about 50 seconds.",
+      "2026-12-29T21:50:43.4953665Z 21:50:43 Found 585,046 relations so far in 0.07 core-hours.",
+      "2026-12-29T21:50:43.4955577Z 21:50:43 Solving the linear system of 585,046 relations. This should take about 73 seconds.",
+      "2026-12-29T21:53:40.8578997Z 21:53:40 Sieving is finished with 599,031 relations in 0.07 core-hours.",
+      "2026-12-29T21:53:46.3964803Z 21:53:46 Writing the witness from the relations of the last check.",
+      "2026-12-29T21:54:22.9654372Z 21:54:22 Rank at most 20. Verification method: 2-Selmer group and the root number (assuming the GRH).",
+      "2026-12-29T22:01:52.1116560Z 22:01:52 Rank at most 20, assuming the GRH. Witness: rankbound_work/2904fdd48ed9/2904fdd48ed9.witness.json.gz (checked)",
+      "2026-12-29T22:01:54.3362997Z ##[group]Run find rankbound_work -name '*.witness.json.gz' -print -exec sha256sum {} \\; 2>/dev/null || true",
+      "2026-12-29T22:01:54.3363422Z \u001b[36;1mfind rankbound_work -name '*.witness.json.gz' -print -exec sha256sum {} \\; 2>/dev/null || true\u001b[0m",
+      "2026-12-29T22:01:54.3454237Z rankbound_work/2904fdd48ed9/2904fdd48ed9.witness.json.gz",
+      "2026-12-29T22:01:54.3515230Z 6a6c842ce65e52a097e236e8a55edb197e95ba452288d2872c4bcb4b640c99cb  rankbound_work/2904fdd48ed9/2904fdd48ed9.witness.json.gz",
+      "2026-12-29T22:01:54.3591363Z   path: rankbound_work/**/*.witness.json.gz"
+    ],
+    "earlyError": []
+  },
+  {
+    "name": "bound (8762-4, 5941/3138, 0,0,0,-4081322624647829372370320495470705879204657106644992,10089335276...",
+    "id": 162834454315,
+    "conclusion": "success",
+    "lines": [
+      "2026-12-29T21:47:34.1141876Z   Created wheel for rankbound: filename=rankbound-3.2.0-py3-none-linux_x86_64.whl size=440204 sha256=aa1cc47f732924e3548da414fc898a71e039969341031330ba562d76b555fdae",
+      "2026-12-29T21:47:34.3986930Z PARI isprime proves each supplied factor prime",
+      "2026-12-29T21:47:49.0921740Z 21:47:49 Sieving for relations. This should take about 0.4 core-hours.",
+      "2026-12-29T21:55:16.3369761Z 21:55:16 Found 238,598 relations so far in 0.2 core-hours.",
+      "2026-12-29T21:55:16.3370364Z 21:55:16 Solving the linear system of 238,598 relations.",
+      "2026-12-29T21:55:49.4643321Z 21:55:49 Sieving is finished with 290,311 relations in 0.2 core-hours.",
+      "2026-12-29T21:55:49.4667014Z 21:55:49 Writing the witness from the relations of the last check.",
+      "2026-12-29T21:56:48.3061732Z 21:56:48 Rank at most 20. Verification method: 2-Selmer group (assuming the GRH).",
+      "2026-12-29T22:08:56.2384903Z 22:08:56 Rank at most 20, assuming the GRH. Witness: rankbound_work/1d40c85b50d9/1d40c85b50d9.witness.json.gz (checked)",
+      "2026-12-29T22:08:59.2828495Z ##[group]Run find rankbound_work -name '*.witness.json.gz' -print -exec sha256sum {} \\; 2>/dev/null || true",
+      "2026-12-29T22:08:59.2829075Z \u001b[36;1mfind rankbound_work -name '*.witness.json.gz' -print -exec sha256sum {} \\; 2>/dev/null || true\u001b[0m",
+      "2026-12-29T22:08:59.2900655Z rankbound_work/1d40c85b50d9/1d40c85b50d9.witness.json.gz",
+      "2026-12-29T22:08:59.3009046Z a41553599198cb54b07eaf3546b826866ca8d4e027825a752b10df7126cb8759  rankbound_work/1d40c85b50d9/1d40c85b50d9.witness.json.gz",
+      "2026-12-29T22:08:59.3119707Z   path: rankbound_work/**/*.witness.json.gz"
+    ],
+    "earlyError": []
+  },
+  {
+    "name": "bound (4239-6, 5186/3637, -2642140619300,-7509761789533863873206400,-1914943688132499595192655143...",
+    "id": 162834454360,
+    "conclusion": "failure",
+    "lines": [
+      "2026-12-29T21:47:33.1392112Z   Created wheel for rankbound: filename=rankbound-3.2.0-py3-none-linux_x86_64.whl size=440204 sha256=c1511cd38fabf7a0698c64c4b3dc56b663ecebe6891e571b344c58a1ac5a98a0",
+      "2026-12-29T21:47:33.4288500Z PARI isprime proves each supplied factor prime",
+      "2026-12-29T21:47:33.5277269Z ##[group]Run find rankbound_work -name '*.witness.json.gz' -print -exec sha256sum {} \\; 2>/dev/null || true",
+      "2026-12-29T21:47:33.5277700Z \u001b[36;1mfind rankbound_work -name '*.witness.json.gz' -print -exec sha256sum {} \\; 2>/dev/null || true\u001b[0m",
+      "2026-12-29T21:47:33.5451806Z   path: rankbound_work/**/*.witness.json.gz",
+      "2026-12-29T21:47:33.6713935Z No files were found with the provided path: rankbound_work/**/*.witness.json.gz. No artifacts will be uploaded."
+    ],
+    "earlyError": [
+      "2026-12-29T21:47:33.5093780Z The bad prime 23 does not divide the minimal discriminant."
+    ]
+  },
+  {
+    "name": "bound (848-3, -4631/5704, -1951397040806,2453567705692206222099615,844323287355221242551782364564...",
+    "id": 162834454372,
+    "conclusion": "failure",
+    "lines": [
+      "2026-12-29T21:47:37.5607290Z   Created wheel for rankbound: filename=rankbound-3.2.0-py3-none-linux_x86_64.whl size=440204 sha256=085a90f4a8669e7c58a17914c57095da79fe74d5ba21e09c3fd59496e28b8442",
+      "2026-12-29T21:47:37.8976791Z PARI isprime proves each supplied factor prime",
+      "2026-12-29T21:47:57.5471830Z 21:47:57 Sieving for relations. This should take about 0.5 core-hours.",
+      "2026-12-29T22:03:47.6035713Z 22:03:47 Sieving paused at the time limit with 323,614 relations. Run the same command again to resume.",
+      "2026-12-29T22:03:47.6377216Z ##[group]Run find rankbound_work -name '*.witness.json.gz' -print -exec sha256sum {} \\; 2>/dev/null || true",
+      "2026-12-29T22:03:47.6377978Z \u001b[36;1mfind rankbound_work -name '*.witness.json.gz' -print -exec sha256sum {} \\; 2>/dev/null || true\u001b[0m",
+      "2026-12-29T22:03:47.6551035Z   path: rankbound_work/**/*.witness.json.gz",
+      "2026-12-29T22:03:47.8413717Z No files were found with the provided path: rankbound_work/**/*.witness.json.gz. No artifacts will be uploaded."
+    ],
+    "earlyError": []
+  },
+  {
+    "name": "bound (4239-7, 12972/10585, -31561308133688,669870900618081938440032852,3776612006826313275999636...",
+    "id": 162834454508,
+    "conclusion": "failure",
+    "lines": [
+      "2026-12-29T21:48:10.5820429Z   Created wheel for rankbound: filename=rankbound-3.2.0-py3-none-linux_x86_64.whl size=440204 sha256=bb9eac31c05e24f84751e73b86c51c5bfeb4980bc075bc939f04804b73f9822f",
+      "2026-12-29T21:48:10.8918903Z PARI isprime proves each supplied factor prime",
+      "2026-12-29T21:48:26.9617485Z 21:48:26 Sieving for relations. This should take about 1.2 core-hours.",
+      "2026-12-29T22:06:02.4195993Z 22:06:02 Sieving paused at the time limit with 872,941 relations. Run the same command again to resume.",
+      "2026-12-29T22:06:02.4559962Z ##[group]Run find rankbound_work -name '*.witness.json.gz' -print -exec sha256sum {} \\; 2>/dev/null || true",
+      "2026-12-29T22:06:02.4560625Z \u001b[36;1mfind rankbound_work -name '*.witness.json.gz' -print -exec sha256sum {} \\; 2>/dev/null || true\u001b[0m",
+      "2026-12-29T22:06:02.4721092Z   path: rankbound_work/**/*.witness.json.gz",
+      "2026-12-29T22:06:02.6122597Z No files were found with the provided path: rankbound_work/**/*.witness.json.gz. No artifacts will be uploaded."
+    ],
+    "earlyError": []
+  },
+  {
+    "name": "bound (4239-1, -25826/22775, 815051226915148,-193054952976840903866798370528,-4295667366486509703...",
+    "id": 162834454519,
+    "conclusion": "failure",
+    "lines": [
+      "2026-12-29T21:47:36.3670040Z   Created wheel for rankbound: filename=rankbound-3.2.0-py3-none-linux_x86_64.whl size=440204 sha256=085a90f4a8669e7c58a17914c57095da79fe74d5ba21e09c3fd59496e28b8442",
+      "2026-12-29T21:47:36.6182838Z PARI isprime proves each supplied factor prime",
+      "2026-12-29T21:47:36.7472927Z ##[group]Run find rankbound_work -name '*.witness.json.gz' -print -exec sha256sum {} \\; 2>/dev/null || true",
+      "2026-12-29T21:47:36.7473350Z \u001b[36;1mfind rankbound_work -name '*.witness.json.gz' -print -exec sha256sum {} \\; 2>/dev/null || true\u001b[0m",
+      "2026-12-29T21:47:36.7633872Z   path: rankbound_work/**/*.witness.json.gz",
+      "2026-12-29T21:47:36.8746312Z No files were found with the provided path: rankbound_work/**/*.witness.json.gz. No artifacts will be uploaded."
+    ],
+    "earlyError": [
+      "2026-12-29T21:47:36.7313358Z The bad prime 23 does not divide the minimal discriminant."
+    ]
+  },
+  {
+    "name": "bound (3897-5, -6972/137, 12854460276340,-17589046467203393197795416,-114479475393444671741568357...",
+    "id": 162834454594,
+    "conclusion": "failure",
+    "lines": [
+      "2026-12-29T21:47:51.3906534Z   Created wheel for rankbound: filename=rankbound-3.2.0-py3-none-linux_x86_64.whl size=440204 sha256=b4abbc3d533e968830af20f999aa02bac625a01f78415b2e55177f5754fba32d",
+      "2026-12-29T21:47:51.7729341Z PARI isprime proves each supplied factor prime",
+      "2026-12-29T21:48:09.4530348Z 21:48:09 Sieving for relations. This should take about 0.2 core-hours.",
+      "2026-12-29T21:52:27.5000040Z 21:52:27 Found 223,277 relations so far in 0.1 core-hours.",
+      "2026-12-29T21:52:27.5001980Z 21:52:27 Solving the linear system of 223,277 relations.",
+      "2026-12-29T21:53:44.2305549Z 21:53:44 Found 273,614 relations so far in 0.2 core-hours.",
+      "2026-12-29T21:53:44.2306248Z 21:53:44 Solving the linear system of 273,614 relations. This should take about 23 seconds.",
+      "2026-12-29T21:55:28.6184906Z 21:55:28 Found 333,865 relations so far in 0.2 core-hours.",
+      "2026-12-29T21:55:28.6185607Z 21:55:28 Solving the linear system of 333,865 relations. This should take about 38 seconds.",
+      "2026-12-29T21:57:20.3161243Z 21:57:20 Found 402,987 relations so far in 0.3 core-hours.",
+      "2026-12-29T21:57:20.3161860Z 21:57:20 Solving the linear system of 402,987 relations. This should take about 56 seconds.",
+      "2026-12-29T21:59:26.2695451Z 21:59:26 Found 484,931 relations so far in 0.3 core-hours.",
+      "2026-12-29T21:59:26.2696038Z 21:59:26 Solving the linear system of 484,931 relations. This should take about 80 seconds.",
+      "2026-12-29T22:02:16.1817934Z 22:02:16 Found 583,030 relations so far in 0.4 core-hours.",
+      "2026-12-29T22:02:16.1820138Z 22:02:16 Solving the linear system of 583,030 relations. This should take about 2 minutes.",
+      "2026-12-29T22:04:33.1853804Z 22:04:33 Sieving paused at the time limit with 734,705 relations. Run the same command again to resume.",
+      "2026-12-29T22:04:33.2302615Z ##[group]Run find rankbound_work -name '*.witness.json.gz' -print -exec sha256sum {} \\; 2>/dev/null || true",
+      "2026-12-29T22:04:33.2303404Z \u001b[36;1mfind rankbound_work -name '*.witness.json.gz' -print -exec sha256sum {} \\; 2>/dev/null || true\u001b[0m",
+      "2026-12-29T22:04:33.2526458Z   path: rankbound_work/**/*.witness.json.gz",
+      "2026-12-29T22:04:33.4749067Z No files were found with the provided path: rankbound_work/**/*.witness.json.gz. No artifacts will be uploaded."
+    ],
+    "earlyError": []
+  }
+]
