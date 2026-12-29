@@ -48,3 +48,12 @@ W=-cX^2-2eX+cb-ae
 \]
 with discriminant \(4c^2 A_0(-e/c)\ne0\) by coprimality. Thus \(G\) has at most two double roots and no triple root. A triple root of \(F\) could only occur from its overlap with the linear factor \(D\). If \(d=2\), then \(A_0\) is linear, \(C_0\) is a nonzero constant, and \(G\) is squarefree. This constrains the all-small residue profiles even at high distinct-root counts.
 
+
+
+## Unconditional near-prime subset-sum requirement when p is large relative to u
+
+Suppose degree \(u\) CA holds in characteristic \(p\), and \(p\ge4u-6\). Then **every characteristic-zero CA multiplicity profile of degree \(p+u\) has a subset of its labels whose multiplicities sum to \(u\)**, without an assumed bound on the number of roots.
+
+Indeed, a proportional reduction yields a block of exactly \(p\) and complementary weight \(u\). Otherwise the Wronskian bound gives at least \(r=p-u+3\) original labels. For any multiplicity profile of degree \(n\) having \(R\) labels, the number of simple labels is at least \(2R-n\): each nonsimple label contributes at least one to \(n-R\). Here this lower bound is \(p-3u+6\ge u\), so choose \(u\) simple labels.
+
+For \(u=3\), characteristic-\(p\) CA at degree three holds for all \(p>3\), and \(p\ge7\) suffices. Thus every hypothetical characteristic-zero degree \(p+3\) CA profile for primes \(p\ge7\) has subset sum three, even though a p-block need not appear in the nonproportional residue case.
