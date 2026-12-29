@@ -66,5 +66,5 @@ This gives a square system of (|S|) equations in the (|S|) nonzero coefficient v
 - Enumerate supports, not arbitrary coefficient vectors.
 - For each support, compute the reduced (Q_i) only for (i\in S).
 - Use exact rational or modular elimination, with a characteristic-zero lifting/verification argument before drawing a conclusion over \(\mathbb C\).
-- Use the published support-size restriction (see [SupportReduction.md](SupportReduction.md)) to begin at \(|S|\ge3\), and investigate \(|S|=4\) as the first not-yet-excluded support size.
-- In degree 20 there are \(\binom{18}{4}=3060\) supports of size four. This is finite and potentially amenable to a structured computational campaign, but each case still needs a certified algebraic exclusion.
+- Use the published support-size restriction (see [SupportReduction.md](SupportReduction.md)) to begin at \(|S|\ge3\). Support size three is the first case not excluded by that restriction.
+- In degree 20 there are \(\binom{18}{3}=816\) supports of size three. This is a finite first batch for a structured computational campaign, but each case still needs a certified algebraic exclusion.
