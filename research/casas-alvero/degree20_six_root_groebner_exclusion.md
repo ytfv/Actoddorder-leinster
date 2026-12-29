@@ -8,7 +8,7 @@ The joint p=2, p=5, p=19 residue-fibre census has 13 six-root multiplicity profi
 \[
 (1,1,2,5,5,6),
 \]
-which is the sole survivor having two simple roots. The other six surviving profiles have only one simple root and are not covered by the normalisation below.
+This profile has exactly two simple roots: the distinguished centroid root and one other root, which can be scaled to 1.
 
 For this profile, the centroid root is the simple root singled out by the unique root of the Hasse derivative of order 19. Fix it at \(0\), and scale the other simple root to \(1\). With the remaining roots \(u,v,w,z\), in multiplicity order \(2,5,5,6\), the centroid relation is
 \[
