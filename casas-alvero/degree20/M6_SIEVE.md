@@ -153,7 +153,7 @@ A_6=\binom{20}{6}/19\equiv7\pmod {19}.
 \]
 Thus every scaled free witness \(x_k=y_k/q\) is either 0 or a 13th root of unity, and these roots are simple.
 
-The degree-one homogeneous part of the centroid equation is a linear form
+All roots of the scaled polynomial are simple, so Hensel uniqueness implies that equal scaled labels correspond to equal actual free witnesses. The degree-one homogeneous part of the centroid equation is a linear form
 \[
 \Lambda_J=\sum_{k\notin J}\lambda_k x_k=0
 \quad\text{over }\mathbb F_{19}.
