@@ -28,7 +28,9 @@ B_2=\{c,w,x,y\},\quad \mathrm{wt}(B_2)=4=q.
 \]
 All differences within either block are even, and every cross-block difference is odd. Thus the normalized 2-adic diameter is one and this is precisely the two-block mass pattern from the new theorem.
 
-For these degrees the cluster thresholds are strictly below one: at \(p=2\), testing \(j=2\) gives \\(\lambda_2\le1/(12-2)=1/10\\); at \(p=3\), testing \(j=1\) gives \\(\lambda_1\le1/(12-1)=1/11\\). Thus divisibility of within-block differences by the relevant prime puts them strictly inside the depth-threshold disks, while the cross-block unit differences separate the two blocks exactly.\n\nAt \(p=3\), the exact prime-power divisor is \(q=3\). The residue classes are
+For these degrees the cluster thresholds are strictly below one: at \(p=2\), testing \(j=2\) gives \(\lambda_2\le1/(12-2)=1/10\); at \(p=3\), testing \(j=1\) gives \(\lambda_1\le1/(12-1)=1/11\). Thus divisibility of within-block differences by the relevant prime puts them strictly inside the depth-threshold disks, while the cross-block unit differences separate the two blocks exactly.
+
+At \(p=3\), the exact prime-power divisor is \(q=3\). The residue classes are
 \[
 A_3=\{\alpha,u,c\},\quad \mathrm{wt}(A_3)=9=n-q,
 \qquad
@@ -99,3 +101,7 @@ A successful continuation must use the actual lift-level equalities \(g_{q,\omeg
 
 No claim about a realizable CA polynomial is made.
 \n## Reproducibility\n\nThe accompanying exact-integer script was executed at its recorded parameter values. It verifies the centroid, both residue partitions and their masses, the marked-witness locations, every pairwise Pascal inequality, and the coefficient rows above. It confirms \\(Y_1=0\\) but computes nonzero exact values for \\(Y_2,Y_3,Y_4,Y_5\\). This audit is a check of the hostile model, not a search over Casas--Alvero polynomials.\n
+
+## Reproducibility
+
+The accompanying exact-integer script was executed at its recorded parameter values. It verifies the centroid, both residue partitions and their masses, the marked-witness locations, every pairwise Pascal inequality, and the coefficient rows above. It confirms \(Y_1=0\) but computes nonzero exact values for \(Y_2,Y_3,Y_4,Y_5\). This audit is a check of the hostile model, not a search over Casas--Alvero polynomials.
