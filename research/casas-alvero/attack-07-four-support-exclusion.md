@@ -1,6 +1,6 @@
 # Degree-20 support-size-four exclusion
 
-**Result:** every centered degree-20 Casas–Alvero polynomial has at least five nonleading nonzero coefficients (at least six total terms). This is a sparse-support exclusion, not a solution of the degree-20 case.
+**Status:** exploratory finite-field certificate only. The characteristic-zero specialization bridge is unresolved; see [Audit 07](attack-07-specialization-audit.md). The finite-field calculations are exact, but the claimed four-support exclusion is not yet a theorem.
 
 ## 1. Binomial pruning
 
@@ -9,7 +9,7 @@ For every prime (p), the coefficient (a_m) of (X^{20-m}) vanishes modulo (p) whe
 \binom{20}{i}\binom{20-i}{m-i}
 =\binom{20}{m}\binom mi.
 \]
-The reduced polynomial remains nontrivial, so at least one support index survives each prime.
+The argument needs the normalized witness index to survive reduction. This is not automatic for the fixed primes and fixed chart used below; see Audit 07.
 
 For a support (S\subseteq\{2,\ldots,19\}) of size four, Lucas pruning at (p=2,5,17,19) gives the necessary conditions:
 - (4\in S) or (16\in S);
@@ -58,4 +58,4 @@ The self-contained verifier is [sparse_four_support.js](sparse_four_support.js).
 
 ## Consequence and boundary
 
-A degree-20 counterexample cannot have four or fewer nonleading nonzero coefficients. Combining this with the existing exclusion of support sizes at most three gives at least five nonleading nonzero coefficients, hence at least six terms in total. Supports of size five and larger remain to be excluded; this result is not a proof of degree 20.
+The finite-field sieve narrows the listed four-support patterns to four residual cases and excludes those in its tested charts. Because the characteristic-zero specialization bridge is incomplete, no conclusion about all degree-20 four-support polynomials is currently established. The exact support-size-three scan remains separate and valid under its stated Massri hypothesis.
