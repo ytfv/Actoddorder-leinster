@@ -14,7 +14,9 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: casas-alvero-lean
+  # Keep each commit's certificate run independently queued; newer pushes
+  # must not replace an unstarted proof check.
+  group: casas-alvero-lean-${{ github.run_id }}
   cancel-in-progress: false
 jobs:
   lean:
