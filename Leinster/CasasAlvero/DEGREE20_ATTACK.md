@@ -44,6 +44,20 @@ This sharpens the first support-three batch. There are
 
 three-element supports with minimum at most 6, rather than all 816. Also, since every root has multiplicity at most 6, any degree-20 counterexample would have at least four distinct roots.
 
+### Centroid-simple-root reduction
+
+The order-19 Hasse derivative has the unique root equal to the centroid. The 19-adic argument in [Degree20CentroidSimpleRoot.md](Degree20CentroidSimpleRoot.md), using the integrality part of Jandhyala's Lemma 2.1, shows that this centroid is itself a simple root of every hypothetical degree-20 counterexample. This is a conditional input until that external lemma and its hypotheses are independently checked.
+
+After translating the centroid to zero, the polynomial has zero constant and \(X^{19}\) coefficients, while its \(X\)-coefficient is nonzero. Hence
+\[
+\boxed{\min S=1.}
+\]
+This is stronger than the multiplicity-only restriction \(\min S\le6\) or the older \(\min S\le10\). It reduces the actual support-three family to
+\[
+S=\{1,s,t\},\qquad 2\le s<t\le18,
+\]
+which has \(\binom{17}{2}=136\) members, and the actual support-four family to 680 members. The existing 760-case support-three computation covers this 136-case subfamily as part of a larger set; it need not be rerun merely to use this restriction.
+
 ## 3. Reduced equations on a support
 
 For i at least 2, the automatic factor lemma in AutomaticFactors.md gives a_i divides R_i, where
