@@ -380,3 +380,14 @@ Thus all four case-C branches are now excluded, conditional on the common case-C
 The p=17 centroid-fibre sieve leaves seven sorted six-root multiplicity profiles, as listed in degree20_six_root_p17_centroid_sieve.py. The Gröbner certificate addresses only the one profile \\((1,1,2,5,5,6)\\), which is the only survivor with two simple roots; the other six profiles remain unaddressed. Added degree20_six_root_groebner_exclusion.py: normalize the simple centroid root to 0 and the other simple root to 1, eliminate the final root using the centroid relation, and test the four necessary Hasse orders 18, 17, 16, and 15. There are 1296 witness assignments; swapping the two multiplicity-5 roots identifies them in 776 orbits. The verifier computes exact reduced Groebner bases over \(\mathbb Q\), using F5B, for all orbit representatives.
 
 The first 42 sampled systems all returned the unit ideal. A dedicated four-shard Actions matrix (194 systems per shard) now performs the complete calculation. **Do not count the six-root case as excluded until all four shards for the same workflow head finish successfully.** The result is exact computer algebra, not yet a Lean formalization; the characteristic-zero/p-adic profile transfer remains a separate proof obligation. See degree20_six_root_groebner_exclusion.md.
+
+## 2026-12-29: p=3 centroid sieve reduces the six-root frontier from seven profiles to one
+
+Starting from the seven profiles left by the p=17 centroid-fibre sieve, I added an independent p=3 block-partition audit:
+- Lucas permits p=3 residue-block weights only in \(\{1,2,9,10,11,18,19,20\}\).
+- The characteristic-3 root of \(F^{[19]}\) is unique because \(20\equiv2\pmod3\); it is the reduction of the characteristic-zero centroid.
+- Exhausting all set partitions of the six labelled multiplicities and imposing the centroid linear relation shows that each of the six profiles other than \((1,1,2,5,5,6)\) forces block weights \((11,9)\), with centroid in the weight-11 block.
+- The resulting reduction \(X^{11}(X-1)^9\) is not Hasse-CA: its order-11 Hasse derivative is nonzero at both roots (values 2 and 1 modulo 3).
+- The remaining profile admits a centroid block of weight 2 and a block of weight 18; \(X^2(X-1)^{18}\) is Hasse-CA in characteristic 3 by the exact two-block digit criterion, so p=3 does not eliminate it.
+
+Artifacts: degree20_six_root_p3_centroid_sieve.py and degree20_six_root_p3_centroid_sieve.md. The checker is added to the Casas–Alvero research workflow. This is a necessary-condition sieve only; it leaves one six-root multiplicity profile, and it still depends on the provisional degree-20 multiplicity cap M≤6 and the p-adic integral-model transfer. The next mathematical target is to attack the surviving profile (1,1,2,5,5,6) at another prime or with a higher-order local condition.
