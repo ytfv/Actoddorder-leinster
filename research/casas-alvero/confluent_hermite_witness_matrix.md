@@ -242,7 +242,7 @@ v_p(Q_\ell(a_i))
 \ge -v_p(\ell!)+\eta_{i,\ell}(t),\qquad
 \eta_{i,\ell}(t)=
 \max\!\left(0,(\ell-e_i)_+t-v_p\binom n\ell\right).
-\tag{19}
+\tag{17}
 \]
 
 For a perfect matching \(\sigma\) of the support graph, write \(\ell_{i,j}=\sigma(i,j)-j\). Define
@@ -251,7 +251,7 @@ For a perfect matching \(\sigma\) of the support graph, write \(\ell_{i,j}=\sigm
 \max_{\sigma\in\mathscr M(S)}
 \sum_{i=1}^r\sum_{j=0}^{m_i-1}
 \left(v_p(\ell_{i,j}!)-\eta_{i,\ell_{i,j}}(t)\right).
-\tag{20}
+\tag{18}
 \]
 The same determinant-expansion argument as above proves the cluster-refined inequality
 \[
@@ -261,7 +261,7 @@ The same determinant-expansion argument as above proves the cluster-refined ineq
 \sum_{k=0}^{n-1}v_p(k!)
 -\sum_i\sum_{j=0}^{m_i-1}v_p(j!)
 -\Lambda_{p,t}(S,\mathcal B_t).}
-\tag{17}
+\tag{19}
 \]
 Since \(\eta_{i,\ell}(t)\ge0\), this is at least as strong as (14). Using the carry identity (15), the same bound can be written without factorials:
 \[
@@ -271,11 +271,11 @@ Since \(\eta_{i,\ell}(t)\ge0\), this is at least as strong as (14). Using the ca
 \min_{\sigma\in\mathscr M(S)}
 \sum_{i=1}^r\sum_{j=0}^{m_i-1}
 \left(c_p(j,\ell_{i,j})+\eta_{i,\ell_{i,j}}(t)\right).}
-\tag{18}
+\tag{20}
 \]
 It uses the actual zero support and the p-adic cluster partition in a single assignment statistic. The additional penalty is effective exactly for entries with \(\ell>e_i\) and \((\ell-e_i)t>v_p\binom n\ell.
 
-For the near-critical range \(\delta<2q\), the latest critical-witness lift note already excludes the entire range by proving \(\delta\ge2q\). Thus (17) should be applied to the remaining multi-block configurations with \(\delta\ge2q\), not presented as a replacement for that lift argument. The unresolved step is to show that the marked zero cover forces enough matching edges into the penalized region to make (17), after a product-formula/archimedean comparison, incompatible with the explicit root-separation upper control. That matching-loss estimate is not established here.
+For the near-critical range \(\delta<2q\), the latest critical-witness lift note already excludes the entire range by proving \(\delta\ge2q\). Thus (19) should be applied to the remaining multi-block configurations with \(\delta\ge2q\), not presented as a replacement for that lift argument. The unresolved step is to show that the marked zero cover forces enough matching edges into the penalized region to make (17), after a product-formula/archimedean comparison, incompatible with the explicit root-separation upper control. That matching-loss estimate is not established here.
 
 **Limitation.** Inequality (14) is a lower bound on p-adic root separation. The current cluster theorem also gives lower bounds on that same quantity. Without an upper bound or a product-formula argument that makes (14) incompatible at some place, these two lower bounds do not contradict one another. The remaining research task is to prove a uniform loss in \(\Lambda_p(S)\) forced by the full CA zero cover, then couple it to the archimedean witness-diameter estimate or to cross-prime marked-witness restrictions. No such loss has yet been proved.
 
