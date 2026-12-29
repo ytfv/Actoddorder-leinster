@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Exact degree-20 support-four exclusions for five high-exponent families.
+"""Exact degree-20 support-four exclusions for six high-exponent families.
 
 The polynomial is P(X)=X^20+A X^r+B X^s+C X^t+D X^u, with
 (r,s,t,u)=(1,2,3,u), 4<=u<=18; (1,2,4,u), 5<=u<=18;
-(1,2,5,u), 6<=u<=18; (1,2,6,u), 7<=u<=18; or (1,2,7,u), 8<=u<=18.
+(1,2,5,u), 6<=u<=18; (1,2,6,u), 7<=u<=18; (1,2,7,u), 8<=u<=18;
+or (1,2,8,u), 9<=u<=18.
 The code treats every possible witness assignment for the four active
 Hasse-derivative orders r,s,t,u: normalize the r-witness to 1, use z
 for the u-witness, eliminate the coefficients by Cramer's rule, and
@@ -57,6 +58,13 @@ FAMILIES = {
         "singular_gcd": "z*(z - 1)**2",
         "generic_gcd": "z**33*(z - 1)**66*(z**4 + 2*z**3 + 3*z**2 + 4*z + 5)**13",
         "resultant_degrees": (591, 491),
+    },
+    "128": {
+        "supports": range(9, 19),
+        "delta": "z*(z - 1)**2*(z**5 + 2*z**4 + 3*z**3 + 4*z**2 + 5*z + 6)",
+        "singular_gcd": "z*(z - 1)**2",
+        "generic_gcd": "z**32*(z - 1)**64*(z**5 + 2*z**4 + 3*z**3 + 4*z**2 + 5*z + 6)**12",
+        "resultant_degrees": (616, 496),
     },
 }
 
@@ -212,6 +220,12 @@ def expected_z1_solution(support):
             B: -6 * C - 19 + (u - 1) * T,
             D: -T,
         }
+    if (r, s, t) == (1, 2, 8):
+        return {
+            A: 6 * C + 18 - (u - 2) * T,
+            B: -7 * C - 19 + (u - 1) * T,
+            D: -T,
+        }
     return {
         A: 3 * C + 18 - (u - 2) * T,
         B: -4 * C - 19 + (u - 1) * T,
@@ -231,6 +245,8 @@ def audit_support(support):
         family = "126"
     elif support[:3] == (1, 2, 7):
         family = "127"
+    elif support[:3] == (1, 2, 8):
+        family = "128"
     else:
         raise ValueError(f"unsupported support family: {support}")
     expected = FAMILIES[family]
@@ -260,7 +276,7 @@ def audit_support(support):
 
 
 def support_cases(family="all", u=None):
-    selected = ("123", "124", "125", "126", "127") if family == "all" else (family,)
+    selected = ("123", "124", "125", "126", "127", "128") if family == "all" else (family,)
     out = []
     for name in selected:
         for last in FAMILIES[name]["supports"]:
@@ -272,6 +288,7 @@ def support_cases(family="all", u=None):
                 "125": (1, 2, 5),
                 "126": (1, 2, 6),
                 "127": (1, 2, 7),
+                "128": (1, 2, 8),
             }[name]
             out.append((*prefix, last))
     return out
@@ -291,7 +308,7 @@ def run_audit(family="all", u=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--family", choices=("all", "123", "124", "125", "126", "127"), default="all")
+    parser.add_argument("--family", choices=("all", "123", "124", "125", "126", "127", "128"), default="all")
     parser.add_argument("--u", type=int, help="run only a selected final exponent")
     parser.add_argument("--json", help="write the full per-support certificate index")
     args = parser.parse_args()
