@@ -35,6 +35,11 @@ J5 = (6, 7, 10, 12, 13, 16)
 J6 = (6, 7, 10, 13, 16)
 
 
+def newly_supported_variables(support, assignment):
+    """Return support variables not already fixed to zero or a root class."""
+    return tuple(k for k in support if k not in assignment)
+
+
 def lowest_form(E):
     if not E:
         return None, {}
@@ -190,11 +195,29 @@ def vectorized_partial_form(variables, F, base_assignment, new_variables, label)
     return [tuple(int(v) for v in row) for row in rows[vanishes]]
 
 
+def zero_sum_coefficient_subsets(coefficients):
+    """All nonempty subsets whose coefficient sum is zero modulo 19."""
+    indices = range(len(coefficients))
+    return [
+        subset
+        for size in range(1, len(coefficients) + 1)
+        for subset in itertools.combinations(indices, size)
+        if sum(coefficients[i] for i in subset) % P == 0
+    ]
+
+
 def special_high_support(J, label):
-    """Exact zero-sum-term classification for the two exceptional quadratics."""
+    """Exact assignments solving either exceptional quadratic over F_19[zeta]."""
     out = []
     if J == J5:
-        # F = 3*x8*x9 + 8*x8^2 + 15*x11^2 + 11*x14^2 + 10*x17^2.
+        # Terms have coefficients (3, 8, 15, 11, 10):
+        # 3*y8*y9, 8*y8^2, 15*y11^2, 11*y14^2, 10*y17^2.
+        # The only nonempty zero-sum term subset is (8,11), i.e. indices (1,3).
+        if zero_sum_coefficient_subsets((3, 8, 15, 11, 10)) != [(1, 3)]:
+            raise AssertionError("unexpected support-five coefficient subsets")
+        # Either every monomial vanishes, or terms 8*y8^2 and 11*y14^2
+        # share one exponent; then y8=y14 and the other monomials force
+        # y9=y11=y17=0.
         if all(label[k] == 0 for k in (8, 11, 14, 17)):
             out.append({8: None, 11: None, 14: None, 17: None})
         if label[9] == label[11] == label[17] == 0 and label[8] == label[14]:
@@ -202,22 +225,20 @@ def special_high_support(J, label):
         return out
 
     if J == J6:
-        # F = 3*x8*x9 + 8*x8^2 + 15*x11^2
-        #     + 13*x17*x18 + 3*x17^2 + 14*x14^2.
+        # Terms have coefficients (3,8,15,13,3,14):
+        # 3*y8*y9, 8*y8^2, 15*y11^2, 13*y17*y18, 3*y17^2, 14*y14^2.
+        # The only nonempty zero-sum term subsets are (0,3,4), (0,1,3,5),
+        # and (1,3,4,5). The first two are impossible: their simultaneous
+        # nonzero requirements force a term outside the subset to be nonzero.
+        if zero_sum_coefficient_subsets((3, 8, 15, 13, 3, 14)) != [
+            (0, 3, 4), (0, 1, 3, 5), (1, 3, 4, 5)
+        ]:
+            raise AssertionError("unexpected support-six coefficient subsets")
+        # Thus either all monomials vanish (y8=y11=y14=y17=0), or the
+        # last subset is the unique nonzero exponent class. In the latter
+        # case y9=y11=0 and y8=y14=y17=y18.
         if all(label[k] == 0 for k in (8, 11, 14, 17)):
             out.append({8: None, 11: None, 14: None, 17: None})
-        if label[11] == 0 and label[14] == 0 and label[17] == label[18]:
-            for a in range(1, 13):
-                out.append({
-                    11: None, 14: None, 8: a, 9: (-a) % 13,
-                    17: 0, 18: 0,
-                })
-        if label[11] == 0 and label[8] == label[9] == label[14]:
-            for a in range(13):
-                out.append({
-                    11: None, 8: 0, 9: 0, 14: 0,
-                    17: a, 18: (-a) % 13,
-                })
         if label[9] == 0 and label[11] == 0 and label[8] == label[14] == label[17] == label[18]:
             out.append({
                 9: None, 11: None, 8: 0, 14: 0, 17: 0, 18: 0,
@@ -312,8 +333,10 @@ def run_audit():
                 for j in range(len(variables))
                 if any(monomial[j] for monomial in F)
             )
-            base_nonzero = [k for k, v in assignment.items() if v is not None]
-            new_variables = tuple(k for k in support if k not in base_nonzero)
+            # Every key in assignment is already fixed: None means exact zero,
+            # and an integer means a fixed nonzero 13th-root exponent. Do not
+            # reintroduce assigned-zero variables as fresh coordinates.
+            new_variables = newly_supported_variables(support, assignment)
             key_variables = sorted(set(assignment) | set(support))
             patterns = defaultdict(list)
 

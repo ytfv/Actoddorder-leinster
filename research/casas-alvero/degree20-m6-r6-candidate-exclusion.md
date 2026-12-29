@@ -1,6 +1,6 @@
 # Degree 20, exact multiplicity six: the \(r=6\) branch
 
-**Research status: candidate complete exclusion of the \(r=6\) branch; independent implementation and certificate audit still required.** This is not a proof of the degree-20 Casas–Alvero case, because roots of multiplicity at most five remain untreated.
+**Research status: the first homogeneous-form exclusion is independently reproduced; the higher-order staged exclusion is currently under re-audit.** This is not a proof of the degree-20 Casas–Alvero case.
 
 This note records a substantially deeper attack than the first two-prime sieve. It combines the 19-adic Newton polygon, the 5-adic witness labels, and successive lowest homogeneous forms of the centroid equation. The computations below were carried out with exact integer arithmetic and exact arithmetic in \(\mathbb F_{19}\); the full staged search still needs to be consolidated into one independently auditable program.
 
@@ -110,22 +110,13 @@ Thus the support-six case is also eliminated.
 
 ## 5. Consolidated staged search
 
-The full branch search is now encoded in degree20_m6_r6_staged_audit.py. It propagates only the exact 5-adic label classes compatible with each assignment, merges equal nonzero roots, sets zero roots to exact zero, and evaluates each homogeneous form using the 13 cyclotomic coefficient buckets. The support-five and support-six quadratics are handled by their complete zero-sum coefficient partitions, not by a truncated numerical search.
+The experimental higher-order branch search is encoded in degree20_m6_r6_staged_audit.py. It is intended to propagate the exact 5-adic label classes compatible with each assignment, merge equal nonzero roots, set zero roots to exact zero, and evaluate homogeneous forms using the 13 cyclotomic coefficient buckets. The two large-support quadratic cases are handled by explicit special-case code; completeness of those classifications still requires an independent audit.
 
-The deterministic run gives:
-
-| stage | input states | label patterns | eliminated | survive | child assignments | constant contradictions |
-|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 121 | 1,134 | 1,059 | 75 | 635 | 1 |
-| 2 | 83 | 242 | 192 | 50 | 74 | 3 |
-| 3 | 38 | 145 | 121 | 24 | 140 | 3 |
-| 4 | 24 | 166 | 131 | 35 | 81 | 3 |
-| 5 | 30 | 184 | 108 | 76 | 76 | 1 |
-| 6 | 26 | 50 | 50 | 0 | 0 | 13 |
+**The old six-stage table is withdrawn and must not be used.** During the independent audit we found that a variable already fixed to exact zero was being reintroduced as a fresh variable in a later stage. The polynomial evaluator still held it at zero, but the child-assignment step could overwrite it, creating spurious states and invalidating the old stage counts. The code now excludes every variable already present in the assignment, including fixed-zero variables. A complete run of this corrected version, with new stage counts and branch-coverage output, is required before any higher-order exclusion can be claimed.
 
 Here a state is a fixed witness pattern \(J\) together with the exact zero/equality classes already imposed on its free witnesses. A label pattern records the restrictions of all compatible 5-adic labels to the assigned variables and the current lowest-form support. A child assignment is retained only if it is compatible with the representative label of that pattern; the child carries precisely the labels in that pattern.
 
-The first-form filter separately eliminates 75 of the 182 \(r=6\) sets before this table begins. The staged audit starts from all 15,832 first-form assignments arising from the 9,349 passing label/case pairs. It reaches zero states and reports zero unresolved or stalled branches.
+The first-form filter separately eliminates 75 of the 182 \(r=6\) sets. The independently checked first-order census is recorded in Section 7. The prior staged-search output began from 15,832 first-form assignments, but its downstream counts are superseded by the correction above.
 
 For a constant-term contradiction, the audit checks the exact integer
 \[
@@ -138,6 +129,19 @@ and requires it to be nonzero modulo 19. This gives valuation exactly one; every
 
 
 
-The staged calculation eliminates every enumerated branch with exact root multiplicity six and first unit index \(r=6\). The separate claim that multiplicities at least seven are impossible comes from Jandhyala's not-yet-peer-reviewed AI-assisted Hexagon v1 preprint. Its author reports two independent implementations and mutation testing, but we have not independently audited the complete proof. Thus the conclusion that only multiplicities at most five remain is conditional on that external claim and on completing the independent audit of this staged computation.
+At present, only the first-order statement is independently checked: 75 of 182 (r=6) witness patterns are excluded, and 107 remain after that test. The corrected higher-order search has **not** yet been rerun to completion, so no complete (r=6) exclusion is claimed. The external claim that root multiplicities at least seven are impossible comes from Jandhyala's December 2026 not-yet-peer-reviewed AI-assisted preprint; its complete proof has not been independently audited here. The multiplicity-five and lower cases also remain open in this repository.
 
-**Do not yet cite this as a theorem.** The first-order calculation is reproducible in degree20_m6_linear_test.py, and the complete staged branch search is now reproducible in degree20_m6_r6_staged_audit.py. The next audit is an independent implementation of the same finite-field and p-adic reductions, followed by formal verification of the algebraic lemmas. The next repository task is precisely that audit, followed by the multiplicity-five case. The unrestricted Casas–Alvero conjecture remains open.
+**Do not cite this note as a theorem excluding multiplicity six.** The next steps are to rerun and independently audit the corrected higher-order search, prove the local lifting/valuation lemmas, and then attack the remaining multiplicity-five and lower strata. The unrestricted Casas–Alvero conjecture remains open.
+
+
+## 7. Independent audit of the first homogeneous form
+
+A second implementation, `degree20_m6_independent_linear_audit.py`, now computes the constant and linear coefficients of the centroid polynomial directly from the triangular witness recurrence. It does not construct the full sparse multivariate polynomial. For a free witness (x_k), the only degree-one contribution to (b_k) is
+[
+-(20-k)b_{k+1}(0)x_k;
+]
+for a centroid witness fixed at (1), the full truncated coefficient vectors propagate.
+
+The implementation compares its linear form against the degree-one part of the separate full sparse expansion for **all 182** (r=6=min J) charts. The two implementations agree chart by chart. It independently reproduces the support-size distribution (11,50,80,33,8), the 85,656 compatible label/chart pairs, the 9,349 pairs passing the linear obstruction, and the 75 excluded / 107 surviving charts. The regression is included in the research CI test discovery.
+
+This audit independently checks the first homogeneous-form census only. It does **not** independently verify the subsequent six-stage lifting/valuation search, nor does it remove the need to prove the p-adic transfer and Newton-polygon hypotheses.
