@@ -1,0 +1,41 @@
+# Degree 20: a mandatory linear coefficient
+
+**Proposition.** If a nontrivial centered Casas–Alvero polynomial of degree 20 exists over characteristic zero, then its coefficient of (X) is nonzero. Equivalently, in
+\[
+f(X)=X^{20}+\sum_{m\in S}a_mX^{20-m},\qquad
+S\subseteq\{2,\ldots,19\},\quad a_m\ne0,
+\]
+one necessarily has (19\in S).
+
+This is an all-support obstruction: it does not assume that (S) has size at most three.
+
+## Proof
+
+Suppose instead that (19\notin S), so (S\subseteq\{2,\ldots,18\}). For each (m\in S), choose a common root (r_m) of (f) and its Hasse derivative of order (20-m). The Hasse-derivative equation is
+\[
+0=\sum_{i=0}^{m}\binom{20-i}{m-i}a_i r_m^{m-i},
+\qquad a_0=1,
+\]
+where (a_i=0) for (i\notin S\cup\{0\}). In particular,
+\[
+a_m=-\binom{20}{m}r_m^m-
+\sum_{\substack{i\in S\\i<m}}
+\binom{20-i}{m-i}a_i r_m^{m-i}.
+\tag{1}
+\]
+
+We may take an algebraic-number solution of this finite polynomial system with the prescribed (a_m\ne0): encode each nonvanishing condition by an auxiliary inverse variable and apply the weak Nullstellensatz. Embed its number field into an algebraic closure of \(\mathbb Q_{19}\). Scale all roots by a root of minimum valuation. Then every scaled witness and every scaled coefficient is integral, and at least one witness is a unit. The Casas–Alvero equations and the support are preserved by this scaling.
+
+For every integer (m\) with (2\le m\le18),
+\[
+19\mid\binom{20}{m},
+\]
+because \(\binom{20}{m}=\frac{20}{m}\binom{19}{m-1}\) and \(19\mid\binom{19}{m-1}\). Reduce (1) modulo the maximal ideal. Induction on (m\in S\), in increasing order, now gives \(\bar a_m=0\) for every (m\in S\): the first term vanishes by the displayed divisibility, and every term in the sum contains an earlier coefficient already shown to vanish.
+
+Thus the reduced polynomial is exactly \(X^{20}\). But at least one scaled witness is a unit, and it remains a root of the reduced polynomial. This is impossible, since the only root of \(X^{20}\) in the residue field is zero. Contradiction. Therefore \(19\in S\). \(\square\)
+
+## Consequence and relation to existing certificates
+
+The reduction is independent of support size. Combined with the existing exact support sieve, which excludes every support of size at most three, it says that a hypothetical nontrivial degree-20 example must have at least four nonleading nonzero coefficients, one of which is the linear coefficient.
+
+The argument uses a single prime, 19, and a simple divisibility identity; it is not a finite enumeration over candidate supports. It does not resolve degree 20, since supports containing 19 and at least three further indices remain possible. The algebraic-realization and valuation-scaling bridge should be formalized separately before this is treated as a machine-checked theorem. No novelty claim is made.
