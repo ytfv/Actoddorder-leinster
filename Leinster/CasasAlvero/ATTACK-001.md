@@ -199,7 +199,7 @@ Thus every common witness ratio in this assignment must satisfy
 \[
 \lambda^a=-L/K\in\mathbb Q_{>0}.
 \]
-This is an unconditional all-degree reduction for the \((1,\lambda,\lambda)\) assignment. It does **not** yet rule out such a \(\lambda\); the remaining equation \(\Phi_1(\lambda)=0\) must be combined with this positive rational power condition. The abstract sign lemma is formalised in Leinster/CasasAlvero/TwoWitness.lean; the binomial identities still need to be connected to Nat.choose in Lean.
+This is an unconditional all-degree reduction for the \((1,\lambda,\lambda)\) assignment. It does **not** yet rule out such a \(\lambda\); the remaining equation \(\Phi_1(\lambda)=0\) must be combined with this positive rational power condition. The full sign reduction from actual Nat.choose expressions is formalised in TwoWitness.lean on PR #64; its Lean CI check is pending.
 
 ## 7. Exact next mathematical step
 
