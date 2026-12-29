@@ -1,6 +1,6 @@
 import Mathlib
 
-/-!
+/-
 # Exact characteristic-three centroid-fibre sieve for the seven degree-20 profiles
 
 This file formalizes the finite partition calculation in
@@ -147,14 +147,21 @@ theorem p3_two_block_11_9_fails :
     Nat.choose 9 9 % 3 ≠ 0 ∧ Nat.choose 11 9 % 3 ≠ 0 := by
   norm_num
 
-/-- For X^2 (X-1)^18, every proper Hasse derivative has a common root
-among 0 and 1.  This is a finite endpoint check using the two-block
-Hasse-derivative criterion. -/
+/-- Exact endpoint test for f(X) = X^a (X - 1)^b in characteristic 3.
+
+For Hasse order k, the coefficient at the root 0 is zero exactly when
+k < a or choose(b, k-a) is zero modulo 3.  At the root 1 it is zero
+exactly when k < b or choose(a, k-b) is zero modulo 3.  The shifted
+indices come directly from
+(X+T)^a (X+T-1)^b at X=0 and (1+T)^a T^b at X=1. -/
 def p3TwoBlockEndpointOK (a b : Nat) : Bool :=
   (List.range (a + b - 1)).all (fun i =>
-    Nat.choose a (i + 1) % 3 == 0 ||
-      Nat.choose b (i + 1) % 3 == 0)
+    let k := i + 1
+    (k < a || Nat.choose b (k - a) % 3 == 0) ||
+      (k < b || Nat.choose a (k - b) % 3 == 0))
 
+/-- The surviving reduction X^2 (X-1)^18 really is Hasse-CA at its
+two endpoints in characteristic 3. -/
 theorem p3_two_block_2_18_is_hasseCA_at_endpoints :
     p3TwoBlockEndpointOK 2 18 = true := by
   decide +kernel
