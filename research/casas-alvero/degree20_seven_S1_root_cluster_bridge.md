@@ -537,6 +537,11 @@ scaled root in \(F\) is \(Z_\Delta=\Delta/\pi\). Put
 \(s=v_\pi(Z_\Delta)>0\), and write \(Z_\Delta=\pi^s\eta\) with
 \(\eta\) a unit. The valuation cases \(s\ne1\) reduce to the two-value
 configuration and are therefore excluded by the exact two-value audit.
+The possibility that the unique zero-residue root is exactly \(\Delta=0\)
+is separate: then every support displacement with zero residue is exactly
+zero, and the leading centroid equation is \(8B^2+F^2=0\). The root-of-unity
+argument below forces \(B=F=0\), so all support witnesses equal \(1\), which
+is also excluded by the two-value certificate.
 
 If \(0<s<1\), the linear centroid term from the high displacements has
 valuation \(1+s<2\), with coefficient
