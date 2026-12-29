@@ -151,11 +151,15 @@ certificate criterion and the complete prime count are in
 [scripts/scan_degree20_three_witness.py](scripts/scan_degree20_three_witness.py).
 It certifies 812 supports at prime 1009 and four at prime 1013.
 
-Combining these computations with the published one-witness and support-size
-one/two reductions shows that a hypothetical degree-20 counterexample must
-have support size at least four. This does not prove the degree-20 case:
-support sizes four and above remain open, as do the general-degree versions
-of the multiple-witness cases.
+Combining the support-size-three computations with the published one-witness
+and support-size-one/two reductions eliminates every degree-20 support triple.
+A further exact scan, documented in
+[Degree20FourSupportTwoWitness.md](Degree20FourSupportTwoWitness.md), eliminates
+all 21,420 support-size-four assignments with exactly two distinct nonzero
+witness roots. Thus a degree-20 counterexample with support size four would
+need at least three distinct nonzero witnesses among its four supported
+derivative conditions. Support size four with three or four witnesses, and
+support sizes five through eighteen, remain open.
 
 Both exact scans are wired into
 [casas-alvero-exact-scans.yml](../../.github/workflows/casas-alvero-exact-scans.yml).
