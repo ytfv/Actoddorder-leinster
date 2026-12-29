@@ -6,12 +6,14 @@ on:
       - "assistant/casas-alvero-sixroot-lean-audit-20261229"
     paths:
       - "research/casas-alvero/degree20_six_root_crossprime_direct_exact_audit.py"
+      - "research/casas-alvero/degree20_p17_partition_audit.py"
       - "research/casas-alvero/Degree20CrossPrimeWitnessSieve.lean"
       - "research/casas-alvero/degree20_six_root_crossprime_witness_sieve.py"
       - ".github/workflows/casas-alvero-crossprime-independent-audit.yml"
   pull_request:
     paths:
       - "research/casas-alvero/degree20_six_root_crossprime_direct_exact_audit.py"
+      - "research/casas-alvero/degree20_p17_partition_audit.py"
       - "research/casas-alvero/Degree20CrossPrimeWitnessSieve.lean"
       - "research/casas-alvero/degree20_six_root_crossprime_witness_sieve.py"
       - ".github/workflows/casas-alvero-crossprime-independent-audit.yml"
@@ -30,6 +32,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Exhaustively classify p=17 labelled residue partitions
+        run: python research/casas-alvero/degree20_p17_partition_audit.py
       - name: Install Lean toolchain
         run: |
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
