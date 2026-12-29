@@ -1,0 +1,50 @@
+name: Casas-Alvero six-root moment and witness audit
+
+on:
+  push:
+    branches:
+      - assistant/casas-alvero-six-root-moment-audit-20261229
+    paths:
+      - research/casas-alvero/degree20_six_root_moment_audit.py
+      - research/casas-alvero/degree20_six_root_groebner_moment.py
+      - research/casas-alvero/degree20_six_root_groebner_exclusion.py
+      - .github/workflows/casas-alvero-six-root-moment-audit.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: casas-alvero-six-root-moment-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  moment-identities:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install SymPy
+        run: python -m pip install sympy==1.14.0
+      - name: Verify moment identities and witness symmetry
+        run: python research/casas-alvero/degree20_six_root_moment_audit.py
+
+  exact-groebner:
+    name: Exact QQ witness ideals (shard ${{ matrix.shard }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install SymPy
+        run: python -m pip install sympy==1.14.0
+      - name: Verify exact witness systems
+        run: python research/casas-alvero/degree20_six_root_groebner_moment.py --shard ${{ matrix.shard }} --shards 16
