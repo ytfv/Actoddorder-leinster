@@ -18,10 +18,6 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: casas-alvero-crossprime-independent-audit-\${{ github.ref }}
-  cancel-in-progress: false
-
 jobs:
   independent-exact-qq-check:
     name: Independent exact QQ witness-system check
