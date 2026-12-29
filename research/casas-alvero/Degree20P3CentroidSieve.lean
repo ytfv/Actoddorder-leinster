@@ -179,6 +179,22 @@ theorem p3_two_block_2_18_is_hasseCA_at_endpoints :
     p3TwoBlockEndpointOK 2 18 = true := by
   decide +kernel
 
+/-- The additional three-block residue pattern (1,9,10), with
+roots 1, 0, -1 respectively, is also Hasse-Casas--Alvero over F_3. -/
+def p3ThreeBlockPolynomial : Polynomial (ZMod 3) :=
+  X ^ 9 * (X - C 1) * (X + C 1) ^ 10
+
+/-- Every proper positive Hasse derivative has a common root among
+0, 1, and -1 for the three-block polynomial. -/
+def p3ThreeBlockHasseCompatible : Bool :=
+  (List.range 19).all (fun i =>
+    ([0, 1, 2] : List (ZMod 3)).any (fun x =>
+      (Polynomial.hasseDeriv (i + 1) p3ThreeBlockPolynomial).eval x == 0))
+
+theorem p3_three_block_1_9_10_is_hasseCA :
+    p3ThreeBlockHasseCompatible = true := by
+  decide +kernel
+
 #print axioms p3_six_partition_count
 #print axioms p3_six_partitions_nodup
 #print axioms p3_six_partitions_valid
@@ -188,5 +204,6 @@ theorem p3_two_block_2_18_is_hasseCA_at_endpoints :
 #print axioms p3_last_profile_patterns
 #print axioms p3_two_block_11_9_fails
 #print axioms p3_two_block_2_18_is_hasseCA_at_endpoints
+#print axioms p3_three_block_1_9_10_is_hasseCA
 
 end CasasAlvero
