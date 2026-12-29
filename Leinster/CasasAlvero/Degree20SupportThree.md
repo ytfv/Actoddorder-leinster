@@ -240,6 +240,8 @@ The reproducible script is
 
 **Mathematical consequence (conditional only on the established degree-20 bound (M\le10)):** a degree-20 Casas–Alvero counterexample cannot have exactly three nonzero coefficients in centred normal form. This excludes the entire (|S|=3) stratum, not merely a generic subset of it. The argument does not use the separate theorem about the number of recycled roots; the gcd is already 1 even when the three nonzero-witness roots are allowed to coincide.
 
+**Independent rerun (29 December 2026):** I independently reimplemented the corrected plus-sign coefficient formula and reran all 760 supports in SymPy. Both normalisation identities were checked for every triple; all exact integer resultant degrees were recomputed and matched their reductions modulo 65521; both Sylvester input degrees were preserved; and all 760 modular gcds had degree zero. This reproduces the corrected certificate in the same CAS, so it is not a second-CAS audit.
+
 **Verification status:** the script does not compute 760 rational gcds directly. It computes each exact integer resultant, then checks the degree-preserving reduction and modular gcd at (p=65521). These 760 modular certificates were rerun with the corrected triangular formulas; no case failed. Together with Gauss' lemma and the explicit input-degree checks, they certify the rational gcds are 1. A second independently implemented computer-algebra check remains outstanding. This is a conditional finite algebraic exclusion, not a hand proof or a full degree-20 proof.
 
 This leaves support sizes \(|S|\ge4\) as the next strata in degree 20.
