@@ -212,3 +212,10 @@ Consequently, conditional on the cited support and p=5 structural reductions, a 
 ## 11. Current literature status
 
 The checked literature status is summarized in [literature-status.md](../../research/casas-alvero/literature-status.md). In particular, the current text of Ghosh's arXiv paper is conditional on Hypothesis L; the initial arXiv title/abstract has not been synchronized with the revised paper text. The unrestricted conjecture remains catalogued as a research-open problem. The Jandhyala degree-20 multiplicity theorem is a computer-assisted partial result, not a degree-20 resolution.
+
+
+## 12. Order-1 witness multiplicity filter
+
+The order-1 Casas–Alvero condition forces at least one multiple root. Since the centroid is simple, this witness must be a non-centroid root of multiplicity at least two. The marked-incidence verifier now filters the three all-simple p=5 multiplicity profiles and counts the remaining choices: 3,721 profiles, 16,856 candidate order-1 witness root tokens, and 2,772,708 partial assignments to orders 1, 5, 10, 15, and 19. The exact per-reduction and multiplicity histograms are in [degree20_witness_incidence.md](../../research/casas-alvero/degree20_witness_incidence.md).
+
+This only applies the necessary order-1 multiplicity condition. It does not yet impose the actual order-1 derivative equation on a chosen multiple root, and it does not eliminate any of the remaining 3,721 profiles.
