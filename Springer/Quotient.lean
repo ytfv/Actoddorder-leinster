@@ -110,4 +110,141 @@ theorem quotient_of_translations (ρ : G →* S)
   exact ⟨QuotientGroup.quotientKerEquivOfSurjective ρ hs⟩
 
 #print axioms quotient_of_translations
+
+/-! ## Detecting surjectivity from a two-dimensional character
+
+If a rational representation has the same trace on every group element as
+a surjective rational representation, it is itself surjective. We give an
+elementary proof over ℚ, without requiring a conjugation theorem. -/
+
+abbrev M := Matrix (Fin 2) (Fin 2) ℚ
+
+def L : S := ⟨!![1, 0; 1, 1], by simp [Matrix.det_fin_two]⟩
+
+lemma trace_separates (X Y : M) (h : ∀ s : S, (X * s.val).trace = (Y * s.val).trace) :
+    X = Y := by
+  have hi := h 1
+  have hu := h (U 1)
+  have hl := h L
+  have hb := h (U 1 * L)
+  change (X * ((U 1).val * L.val)).trace = (Y * ((U 1).val * L.val)).trace at hb
+  change (X * (1 : M)).trace = (Y * (1 : M)).trace at hi
+  simp [Matrix.trace, Matrix.diag, Matrix.mul_apply, Fin.sum_univ_two, U, L] at hi hu hl hb
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp <;> linarith
+
+/-- Send the basis I, U(1), L, U(1)L to I, A, B, AB respectively. -/
+def transport (A B : S) : M →ₗ[ℚ] M where
+  toFun X := (X 0 0 - X 0 1 - X 1 0) • (1 : M) +
+    (X 0 1 - X 0 0 + X 1 1) • A.val +
+    (X 1 0 - X 0 0 + X 1 1) • B.val +
+    (X 0 0 - X 1 1) • (A * B).val
+  map_add' X Y := by
+    ext i j
+    simp only [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
+    ring
+  map_smul' t X := by
+    ext i j
+    simp only [RingHom.id_apply, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
+    ring
+
+lemma transport_id (X : M) : transport (U 1) L X = X := by
+  have hh : (U 1 * L).val = (U 1).val * L.val := rfl
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [transport, hh, Matrix.mul_apply, Fin.sum_univ_two, U, L, Matrix.one_apply] <;> ring
+
+lemma transport_trace (A B : S) (X Y : M) :
+    (transport A B X * Y).trace =
+      (X 0 0 - X 0 1 - X 1 0) * Y.trace +
+      (X 0 1 - X 0 0 + X 1 1) * (A.val * Y).trace +
+      (X 1 0 - X 0 0 + X 1 1) * (B.val * Y).trace +
+      (X 0 0 - X 1 1) * ((A * B).val * Y).trace := by
+  simp [transport, add_mul, smul_mul_assoc, Matrix.trace_add, Matrix.trace_smul]
+
+lemma trace_determinant (X : M) :
+    2 * X.det = X.trace ^ 2 - (X * X).trace := by
+  simp [Matrix.det_fin_two, Matrix.trace, Matrix.diag, Matrix.mul_apply, Fin.sum_univ_two]
+  ring
+
+/-- Equal rational characters transfer surjectivity, even if the representations
+    were originally identified only over the complex numbers. -/
+theorem surjective_of_trace (φ ρ : G →* S) (hs : Function.Surjective φ)
+    (ht : ∀ g : G, (ρ g).val.trace = (φ g).val.trace) : Function.Surjective ρ := by
+  obtain ⟨u, hu⟩ := hs (U 1)
+  obtain ⟨l, hl⟩ := hs L
+  let F := transport (ρ u) (ρ l)
+  have hp (a b : G) :
+      ((ρ a).val * (ρ b).val).trace = ((φ a).val * (φ b).val).trace := by
+    simpa only [map_mul, Matrix.SpecialLinearGroup.coe_mul] using ht (a * b)
+  have hp' (g : G) :
+      ((ρ u * ρ l).val * (ρ g).val).trace = ((U 1 * L).val * (φ g).val).trace := by
+    simpa only [map_mul, hu, hl] using hp (u * l) g
+  have hform (X : M) (g : G) :
+      (F X * (ρ g).val).trace = (X * (φ g).val).trace := by
+    have aux := transport_trace (U 1) L X (φ g).val
+    rw [transport_id] at aux
+    dsimp only [F]
+    rw [transport_trace, ht, hp, hp, hu, hl, hp']
+    exact aux.symm
+  have hsep (X Y : M) (h : ∀ g : G, (X * (φ g).val).trace = (Y * (φ g).val).trace) :
+      X = Y := by
+    apply trace_separates
+    intro s
+    obtain ⟨g, rfl⟩ := hs s
+    exact h g
+  have hinj : Function.Injective F := by
+    intro X Y h
+    apply hsep
+    intro g
+    rw [← hform, ← hform, h]
+  have hsurj : Function.Surjective F :=
+    LinearMap.surjective_of_injective hinj
+  have hF (g : G) : F (φ g).val = (ρ g).val := by
+    obtain ⟨X, hX⟩ := hsurj (ρ g).val
+    have hx : X = (φ g).val := by
+      apply hsep
+      intro a
+      rw [← hform, hX, hp]
+    rw [← hx, hX]
+  have trF (X : M) : (F X).trace = X.trace := by
+    simpa using hform X 1
+  have trFF (X : M) : (F X * F X).trace = (X * X).trace := by
+    have aux := transport_trace (U 1) L X X
+    rw [transport_id] at aux
+    have haux (g : G) : ((ρ g).val * F X).trace = ((φ g).val * X).trace := by
+      rw [Matrix.trace_mul_comm, hform, Matrix.trace_mul_comm]
+    have hab := haux (u * l)
+    rw [map_mul, map_mul, hu, hl] at hab
+    change (transport (ρ u) (ρ l) X * F X).trace = _
+    rw [transport_trace, trF, haux, haux, hu, hl, hab]
+    exact aux.symm
+  intro x
+  obtain ⟨Y, hY⟩ := hsurj x.val
+  have hd : Y.det = 1 := by
+    have hz := trace_determinant (F Y)
+    rw [trF, trFF, hY, x.property] at hz
+    linarith [trace_determinant Y]
+  obtain ⟨g, hg⟩ := hs (⟨Y, hd⟩ : S)
+  refine ⟨g, Subtype.ext ?_⟩
+  rw [← hF, hg]
+  exact hY
+
+/-- This is the rational character consequence of uniqueness which is used
+    here. Deriving the rational representation is a separate step. -/
+theorem quotient_iff_surjective (ρ : G →* S)
+    (rigid : ∀ φ : G →* S, Function.Surjective φ →
+      ∀ g : G, (ρ g).val.trace = (φ g).val.trace) :
+    (∃ N : Subgroup G, ∃ _ : N.Normal, Nonempty (G ⧸ N ≃* S)) ↔
+      Function.Surjective ρ := by
+  constructor
+  · rintro ⟨N, hN, ⟨e⟩⟩
+    let φ := e.toMonoidHom.comp (QuotientGroup.mk' N)
+    have hs : Function.Surjective φ :=
+      e.surjective.comp (QuotientGroup.mk'_surjective N)
+    exact surjective_of_trace φ ρ hs (rigid φ hs)
+  · intro hs
+    exact ⟨ρ.ker, inferInstance, ⟨QuotientGroup.quotientKerEquivOfSurjective ρ hs⟩⟩
+
+#print axioms quotient_iff_surjective
 end Springer
