@@ -250,6 +250,17 @@ def p17MassAdmissiblePartitions : List (List (List Nat)) :=
 def p17CentroidFeasiblePartitions : List (List (List Nat)) :=
   p17MassAdmissiblePartitions.filter p17CentroidFeasible
 
+/-- Every generated partition consists of nonempty blocks and uses
+each label in 0,...,5 exactly once. -/
+def p17PartitionValid (partition : List (List Nat)) : Bool :=
+  partition.all (fun block => decide (0 < block.length)) &&
+    (p17SortNats partition.flatten == List.range 6)
+
+/-- The recursive generator produces only genuine labelled partitions. -/
+theorem degree20_p17_partitions_valid :
+    (p17AllSetPartitions (List.range 6)).all p17PartitionValid = true := by
+  decide +kernel
+
 /-- Insert a natural number into a sorted list. -/
 def p17InsertNatOrdered (x : Nat) : List Nat → List Nat
   | [] => [x]
