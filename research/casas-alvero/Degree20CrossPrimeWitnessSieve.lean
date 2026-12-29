@@ -321,9 +321,7 @@ theorem degree20_p17_feasible_partition_codes_exact :
     p17FeasiblePartitionCodes.length = 3 ∧
     p17FeasiblePartitionCodes.all p17ExpectedPartitionCode = true ∧
     p17ContainsAllExpectedCodes p17FeasiblePartitionCodes = true := by
-  exact ⟨degree20_p17_centroid_feasible_partition_count,
-    degree20_p17_feasible_partition_codes_classified,
-    degree20_p17_feasible_partition_codes_complete⟩
+  decide +kernel
 
 #print axioms degree20_p17_partition_count
 #print axioms degree20_p17_partitions_nodup
