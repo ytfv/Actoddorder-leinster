@@ -1,0 +1,42 @@
+name: Casas-Alvero isolated check
+
+on:
+  push:
+    branches:
+      - main
+      - "casas-alvero-*"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  casas-alvero:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install locked Lean toolchain
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify toolchain
+        run: lake --version
+      - name: Fetch Mathlib cache
+        run: lake exe cache get
+      - name: Build integrated Casas-Alvero library
+        run: lake build Leinster.CasasAlvero
+      - name: Compile the p=3 centroid-fibre Lean sieve
+        run: lake env lean research/casas-alvero/Degree20P3CentroidSieve.lean
+      - name: Install pinned symbolic algebra dependency
+        run: python -m pip install sympy==1.14.0
+      - name: Run support-three projective Groebner sieve
+        run: python research/casas-alvero/degree20_support3_projective_sieve.py
+      - name: Upload the 816-support certificate table
+        uses: actions/upload-artifact@v4
+        with:
+          name: degree20-support3-projective-certificates
+          path: research/casas-alvero/degree20_support3_projective_certificates.csv
+      - name: Compile p=5 profile enumerator
+        run: python -m py_compile research/casas-alvero/degree20_p5_multiplicity_profiles.py
+      - name: Check p=5 multiplicity profiles
+        run: python research/casas-alvero/degree20_p5_multiplicity_profiles.py
