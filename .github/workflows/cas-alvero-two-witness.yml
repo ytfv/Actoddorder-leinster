@@ -1,0 +1,26 @@
+name: Casas-Alvero two-witness modular certificates
+
+on:
+  push:
+    branches:
+      - "casas-alvero/**"
+    paths:
+      - "Leinster/CasasAlvero/**"
+      - ".github/workflows/cas-alvero-two-witness.yml"
+  pull_request:
+    paths:
+      - "Leinster/CasasAlvero/**"
+      - ".github/workflows/cas-alvero-two-witness.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  modular-coprimality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run exact modular coprimality scan
+        run: python3 Leinster/CasasAlvero/scripts/scan_three_support_two_witness_modular.py --max-degree 50
