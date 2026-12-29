@@ -26,8 +26,11 @@ jobs:
       - name: Run exact finite-field sieve and published cross-checks
         working-directory: casas-alvero/degree20
         run: |
-          python -m py_compile sieve_m6.py witness_system.py
+          python -m py_compile sieve_m6.py witness_system.py check_p17_m6_extension.py
           python sieve_m6.py --validate-published --write-json
+          gcc -O3 -std=c11 -o p17_m6_b18zero p17_m6_b18zero.c
+          ./p17_m6_b18zero > p17_m6_b18zero_masks.txt
+          python check_p17_m6_extension.py p17_m6_b18zero_masks.txt
       - name: Preserve reproducible output
         uses: actions/upload-artifact@v4
         with:
