@@ -1,4 +1,13 @@
-"""Exploratory full first-order fibre and raw quadratic-G check for seven-support S1.\n\nThe script does not include the first Hensel corrections to the leading\nresidues. Those corrections can contribute through G_1 at the same order\nas G_2, so the raw G_2 nonvanishing test is not an exclusion certificate.\n"""
+"""Finite-field second-order audit for the nonzero chart of seven-support S1.
+
+The field, residue-fibre, Taylor-coefficient, and 99,144-value assertions are
+exact. The characteristic-zero exclusion is conditional on a common-local-
+polynomial Hensel bridge: a,c,d must be roots of one integral polynomial
+whose reduction is Z^17+Z-2. This script verifies separability of that
+residual polynomial but does not derive the common-polynomial correspondence.
+See degree20_seven_no18_S1_hensel_bridge.md; the output is not by itself an
+unconditional exclusion certificate.
+"""
 from itertools import product
 import random
 from math import comb
