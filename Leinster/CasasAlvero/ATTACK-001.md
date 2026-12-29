@@ -123,30 +123,18 @@ Expected summary:
 degrees 5..24: checked 26565 witness assignments; nonconstant gcds: 0
 \`\`\`
 
-## 5. Exact modular-certificate extension
+## 5. Reproducibility boundary
 
-The SymPy scan above computes gcds directly in \(\mathbb Q[\lambda]\) through degree 24. A second implementation extends the finite range to degree 50 without symbolic rational-function gcds:
-[scripts/scan_three_support_two_witness_modular.py](scripts/scan_three_support_two_witness_modular.py).
+An earlier draft described a modular-certificate scan through degree 50, but
+the driver and its recorded certificate output are not present in this branch.
+The workflow in this PR runs the exact SymPy scan in Section 4 (degrees 5–24);
+it does not run or independently validate a degree-50 extension. Accordingly,
+the degree-50 figure is not part of the evidence claimed by this PR.
 
-For each \((d,S)\) and each assignment in (2), the script constructs the two integer polynomials directly from the triangular recurrence (1), removes their integer contents, and searches a fixed list of primes. A prime \(p\) is accepted only if:
-1. \(p\) divides neither leading coefficient; and
-2. the gcd of the two reductions in \(\mathbb F_p[\lambda]\) has degree zero.
-
-This is an exact certificate of coprimality over \(\mathbb Q\), not a heuristic. Indeed, if the primitive integer polynomials had a common nonconstant factor over \(\mathbb Q\), Gauss's lemma would give a primitive common factor in \(\mathbb Z[\lambda]\). Since \(p\) divides neither leading coefficient, that common factor retains its positive degree modulo \(p\), contradicting the computed modular gcd of 1. Cases for which the script finds no such prime are reported as *uncertified* and make the run fail.
-
-Completed run:
-- Degree range: \(5\le d\le50\).
-- Support/assignment cases: \(3\sum_{d=5}^{50}\binom{d-2}{3}=3\binom{49}{4}=635{,}628\).
-- Uncertified cases: 0.
-- Largest certificate prime actually used: 61.
-
-To reproduce with only the Python standard library:
-
-~~~bash
-python Leinster/CasasAlvero/scripts/scan_three_support_two_witness_modular.py --max-degree 50
-~~~
-
-This extends the exact finite evidence from degree 24 to degree 50. It still proves no uniform statement in \(d\): the prime certificate may depend on the support and assignment, and the argument has not been extended to arbitrary degree.
+The reproducible two-witness result in this branch is the exact
+\(\mathbb Q[\\lambda]\)-gcd scan of all 26,565 support/assignment cases
+through degree 24. The all-degree Bézout/resultant argument described in
+Section 6 remains open.
 
 ## 6. Exact next mathematical step
 
@@ -176,5 +164,5 @@ After that, the three-distinct-witness case for \(|S|=3\) remains the next unres
 - Re-derived the support-index Hasse-derivative recurrence (1).
 - Reduced the \(t=2\), \(|S|=3\) scenario to the three assignments (2) and the two univariate equations (3).
 - Ran the exact bounded SymPy gcd scan through degree 24: 26,565 assignments, no positive-degree gcd.
-- Added a second recurrence-based modular-certificate scan through degree 50: 635,628 assignments, all with exact coprimality certificates.
+- An earlier draft's degree-50 modular-scan claim is not included: its driver and output are absent from this branch and its workflow.
 - No all-degree theorem has been proved. The uniform coprimality statement and the \(t=3\), \(|S|=3\) scenario remain open.
