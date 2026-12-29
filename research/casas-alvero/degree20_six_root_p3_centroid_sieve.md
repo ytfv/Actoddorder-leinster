@@ -1,0 +1,49 @@
+# Degree 20: a p=3 centroid-fibre refinement of the seven p=17 profiles
+
+**Status:** exact necessary-condition sieve, conditional on the six-root p=2/p=5/p=19 census, the p=17 refinement, and the characteristic-zero-to-p-adic transfer. It reduces seven profiles to one; it does not prove that the last profile is realizable or impossible.
+
+For a residue block of total root multiplicity \(w\), the coefficient-vanishing lemma gives
+\[
+\binom{20}{w}\not\equiv0\pmod3.
+\]
+Lucas's theorem therefore allows only
+\[
+w\in\{1,2,9,10,11,18,19,20\}.
+\]
+There must be at least two residue blocks.
+
+The centroid is the root of the linear Hasse derivative \(F^{[19]}\). Since \(20\equiv2\pmod3\), this derivative has a unique root, and the centroid label must lie in one of the residue blocks. If that block has weight \(w_c\) and the other block roots are \(\alpha_j\), translating the centroid to zero gives the necessary linear relation
+\[
+\sum_{j\ne c} w_j\alpha_j=0\quad\text{in }\overline{\mathbb F}_3.
+\]
+The exact partition checker enumerates all set partitions of the six labelled multiplicities, applies the Lucas block-weight condition, and tests whether this linear relation can hold with distinct residue roots.
+
+For each of the six profiles
+\[
+\begin{gathered}
+(1,2,2,4,5,6),\ (1,2,2,5,5,5),\ (1,2,3,3,5,6),\\
+(1,2,3,4,4,6),\ (1,2,3,4,5,5),\ (1,2,4,4,4,5),
+\end{gathered}
+\]
+the only centroid-compatible block pattern is \((11,9)\), with the centroid in the block of weight 11. The reduced polynomial is therefore, after an affine normalization,
+\[
+F(X)=X^{11}(X-1)^9.
+\]
+But its Hasse derivative of order 11 is nonzero at both roots:
+\[
+F^{[11]}(0)=(-1)^9=2,\qquad
+F^{[11]}(1)=\binom{11}{2}=55=1
+\quad(\bmod 3).
+\]
+Thus it is not Hasse-CA, and all six profiles are impossible.
+
+The remaining profile is
+\[
+(1,1,2,5,5,6).
+\]
+It admits a centroid block of weight 2 (the centroid simple root grouped with the other simple root) and a second block of weight 18. The corresponding reduction \(X^2(X-1)^{18}\) is Hasse-CA: the base-3 digit supports of 2 and 18 are disjoint, so the two-block criterion in [modular_root_profile_sieve.md](modular_root_profile_sieve.md) applies. This only shows that the p=3 sieve does not eliminate the last profile.
+
+Run:
+```bash
+python3 research/casas-alvero/degree20_six_root_p3_centroid_sieve.py
+```
