@@ -242,7 +242,7 @@ v_p(Q_\ell(a_i))
 \ge -v_p(\ell!)+\eta_{i,\ell}(t),\qquad
 \eta_{i,\ell}(t)=
 \max\!\left(0,(\ell-e_i)_+t-v_p\binom n\ell\right).
-\tag{15}
+\tag{19}
 \]
 
 For a perfect matching \(\sigma\) of the support graph, write \(\ell_{i,j}=\sigma(i,j)-j\). Define
@@ -251,7 +251,7 @@ For a perfect matching \(\sigma\) of the support graph, write \(\ell_{i,j}=\sigm
 \max_{\sigma\in\mathscr M(S)}
 \sum_{i=1}^r\sum_{j=0}^{m_i-1}
 \left(v_p(\ell_{i,j}!)-\eta_{i,\ell_{i,j}}(t)\right).
-\tag{16}
+\tag{20}
 \]
 The same determinant-expansion argument as above proves the cluster-refined inequality
 \[
