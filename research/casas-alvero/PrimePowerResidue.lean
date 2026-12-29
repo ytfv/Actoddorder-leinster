@@ -1,0 +1,64 @@
+import Mathlib.Algebra.Polynomial.Expand
+import Mathlib.Algebra.CharP.Lemmas
+import Mathlib.Tactic
+
+open scoped BigOperators
+open Polynomial
+namespace CasasAlvero.PrimePowerResidue
+
+variable {K : Type*} [Field K]
+variable (p : ℕ) [Fact p.Prime] [CharP K p]
+
+/-- Frobenius form of the small-index Lucas vanishing condition. -/
+theorem choose_cast_zero (n k e : ℕ) (hdiv : p^e ∣ n)
+    (hk0 : 0<k) (hk : k<p^e) : (n.choose k : K)=0 := by
+  obtain ⟨N,rfl⟩ := hdiv
+  have hp : 0<p := (Fact.out : p.Prime).pos
+  have hpoly : (X+1:K[X])^(p^e*N) =
+      Polynomial.expand K (p^e) ((X+1:K[X])^N) := by
+    rw [pow_mul, add_pow_char_pow, one_pow, map_pow, map_add, expand_X, map_one]
+  have h := congrArg (fun f : K[X] => f.coeff k) hpoly
+  change ((X+1:K[X])^(p^e*N)).coeff k =
+      (Polynomial.expand K (p^e) ((X+1:K[X])^N)).coeff k at h
+  rw [coeff_X_add_one_pow, coeff_expand (pow_pos hp _),
+      if_neg (Nat.not_dvd_of_pos_of_lt hk0 hk)] at h
+  exact h
+
+/-- The exact residue triangular witness identities kill every coefficient
+up to the deficiency whenever the latter is strictly smaller than the
+prime-power divisor of the total degree. This is the algebraic core of the
+p-adic prime-power deficiency argument; reduction and normalization of an
+actual characteristic-zero polynomial are separate hypotheses. -/
+theorem triangular_residue_zero (n e δ : ℕ) (a w : ℕ → K)
+    (hdiv : p^e ∣ n) (hδ : δ<p^e)
+    (hw : ∀ j : ℕ, 0<j → j≤δ →
+      ∑ i ∈ Finset.range (j+1), ((n-i).choose (j-i):K) * a i * (w j)^(j-i)=0) :
+    ∀ j : ℕ, 0<j → j≤δ → a j=0 := by
+  intro j
+  induction j using Nat.strong_induction_on with
+  | ind j ih =>
+    intro hj hle
+    have he := hw j hj hle
+    rw [Finset.sum_range_succ] at he
+    simp only [Nat.sub_self, Nat.choose_zero_right, Nat.cast_one, one_mul, pow_zero, mul_one] at he
+    have hz : (∑ i ∈ Finset.range j, ((n-i).choose (j-i):K) * a i * (w j)^(j-i))=0 := by
+      apply Finset.sum_eq_zero
+      intro i hi
+      by_cases hi0 : i=0
+      · subst i
+        simp only [Nat.sub_zero]
+        rw [choose_cast_zero p n j e hdiv hj (hle.trans_lt hδ), zero_mul, zero_mul]
+      · rw [ih i (Finset.mem_range.mp hi) (Nat.pos_of_ne_zero hi0) (by
+              exact (Finset.mem_range.mp hi).le.trans hle), mul_zero, zero_mul]
+    rwa [hz,zero_add] at he
+
+theorem residue_nonzero_deficiency (n e δ : ℕ) (a w : ℕ → K)
+    (hdiv : p^e ∣ n) (hδ0 : 0<δ) (haδ : a δ ≠ 0)
+    (hw : ∀ j : ℕ, 0<j → j≤δ →
+      ∑ i ∈ Finset.range (j+1), ((n-i).choose (j-i):K) * a i * (w j)^(j-i)=0) :
+    p^e ≤ δ := by
+  by_contra h
+  exact haδ (triangular_residue_zero p n e δ a w hdiv (Nat.lt_of_not_ge h) hw δ hδ0 le_rfl)
+
+#print axioms residue_nonzero_deficiency
+end CasasAlvero.PrimePowerResidue
