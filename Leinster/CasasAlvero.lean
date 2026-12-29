@@ -2,3 +2,4 @@ import Leinster.CasasAlvero.Basic
 import Leinster.CasasAlvero.P5Quartic
 import Leinster.CasasAlvero.ThreeBlockAuxiliary
 import Leinster.CasasAlvero.P3CentroidSieve
+import Leinster.CasasAlvero.AffineHasse
