@@ -21,13 +21,13 @@ jobs:
       matrix:
         include:
           - name: Casas-Alvero formalisation
-            command: lake build Leinster.CasasAlvero.Basic Leinster.CasasAlvero.ThreeBlockAuxiliary
+            command: lake build CasasAlvero Leinster.CasasAlvero
           - name: Core foundations
             command: lake build Leinster.Basic Leinster.ArithmeticObstruction
           - name: Divisibility obstruction
-            command: lake env lean Leinster/DivisibilityObstruction.lean
+            command: lake build Leinster.DivisibilityObstruction
           - name: Kernel tower
-            command: lake env lean Leinster/KernelTower.lean
+            command: lake build Leinster.KernelTower
           - name: Correction search
             command: lake build Leinster.KernelCorrectionSearch
           - name: Candidate product split
