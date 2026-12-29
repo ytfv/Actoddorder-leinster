@@ -11,7 +11,9 @@ lean_lib Leinster where
 
 /- Dedicated build target for the isolated Casas–Alvero development. -/
 lean_lib CasasAlvero where
-  roots := #[`Leinster.CasasAlvero.Basic, `Leinster.CasasAlvero.SupportCount]
+  roots := #[`Leinster.CasasAlvero.Basic,
+             `Leinster.CasasAlvero.SupportCount,
+             `Leinster.CasasAlvero.SupportReduction]
 
 /- Separate formalisation track; intentionally not imported by Leinster.lean. -/
 lean_lib Ultracategories where
