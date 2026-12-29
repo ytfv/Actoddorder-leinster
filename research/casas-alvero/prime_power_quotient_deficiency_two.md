@@ -158,6 +158,24 @@ E_7=\{1,2,4,5,6\},\qquad 3\notin E_7.
 \]
 Thus (12) would force \(\delta\ge21\), whereas a nontrivial degree-21 polynomial has \(1\le\delta\le20\). Hence degree \(21\) admits no nontrivial characteristic-zero Casas–Alvero polynomial by this argument. More generally, for \(n=70\), the same \(p=7,q=7,m=10\) gives the necessary bound \(\delta\ge21\), improving the general \(2q\) bound in this congruence class.
 
+## 4. Two infinite degree families excluded by the quotient
+
+The quotient theorem and the small-deficiency classifications immediately give two infinite families of characteristic-zero degree exclusions.
+
+**Proposition.** There is no nontrivial characteristic-zero Casas–Alvero polynomial of degree
+\[
+n=2p^a\quad(p\text{ odd}),\qquad\text{or}\qquad
+n=3p^a\quad(p\text{ odd},\ p\ne3).
+\tag{13}
+\]
+
+For \(n=2p^a\), take \(q=p^a\) and \(m=2\). Since \(\delta\le n-1=2q-1\), the quotient theorem gives \(L=\lfloor\delta/q\rfloor\le1\). Its nonmonomial degree-two Hasse–CA quotient must have deficiency one, so (2) forces \(m\equiv1\pmod p\). This says \(2\equiv1\pmod p\), impossible for a prime \(p\).
+
+For \(n=3p^a\) with \(p\ne3\), take \(q=p^a\), \(m=3\), so again \(L\le2\). The quotient deficiency is one or two. Deficiency one forces \(3\equiv1\pmod p\), hence \(p=2\). Deficiency two forces either \(\binom32\equiv1\pmod p\), or \(3\equiv2\pmod p\), or \(3^2-2\cdot3-1\equiv0\pmod p\). Each reduces to \(2\equiv0\pmod p\), again forcing \(p=2\). Thus every odd \(p\ne3\) is excluded. The case \(p=3\) is a prime-power degree and is already covered by the classical prime-power result.
+
+These are exact all-degree consequences of the quotient theorem, not fixed-degree searches. They do not extend to every cofactor \(m\): for example \(m=3,p=2\) is the genuine deficiency-one exceptional quotient \(X^2(X-1)\).
+
+
 ## 4. Hostile residue models: the exceptional set is real
 
 The congruence exceptions cannot simply be discarded.
