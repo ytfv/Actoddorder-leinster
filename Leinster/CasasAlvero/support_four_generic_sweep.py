@@ -574,28 +574,43 @@ def certify_support(
         P0, Ht0, delta_mod, prime
     )
 
-    common = poly_gcd(rs, rt, prime)
-    derivative = poly_derivative(common, prime)
-    repeated = poly_gcd(common, derivative, prime)
-    radical = poly_div_exact(common, repeated, prime)
+    # The common factor W is proved to divide both characteristic-zero
+    # resultants: each irreducible phi|Delta contributes at least the
+    # minimum Sylvester-determinant valuation computed above.
+    forced_expression, valuation_details = forced_common_singular_factor(
+        delta_expr, P0, Hs0, P0, Ht0
+    )
+    forced_integer = integer_polynomial_in_z(forced_expression)
+    forced_mod = trim(forced_integer, prime)
+    forced_degree = len(forced_integer) - 1
+    if len(forced_mod) - 1 != forced_degree:
+        raise ArithmeticError("forced common factor lost degree modulo p")
 
-    # If every common root of Rs and Rt is a root of z(z-1)Delta,
-    # the singular analysis and z=0,1 cases cover all possible roots.
-    z_poly = [0, 1]
-    z_minus_one = [prime - 1, 1]
-    excluded = poly_mul(poly_mul(z_poly, z_minus_one, prime), delta_mod, prime)
-    quotient, remainder = poly_divrem(excluded, radical, prime)
-    radical_divides_excluded = remainder == [0]
-
-    if not radical_divides_excluded:
+    quotient_s, remainder_s = poly_divrem(rs, forced_mod, prime)
+    quotient_t, remainder_t = poly_divrem(rt, forced_mod, prime)
+    if remainder_s != [0] or remainder_t != [0]:
         raise ArithmeticError(
-            "generic resultant gcd has a root outside z(z-1)Delta: "
-            f"radical coefficients={radical}"
+            "Sylvester valuation factor does not divide both modular resultants"
+        )
+    expected_s_degree = bound_s - forced_degree
+    expected_t_degree = bound_t - forced_degree
+    if len(quotient_s) - 1 != expected_s_degree:
+        raise ArithmeticError("first quotient lost degree modulo p")
+    if len(quotient_t) - 1 != expected_t_degree:
+        raise ArithmeticError("second quotient lost degree modulo p")
+
+    residual_gcd = poly_gcd(quotient_s, quotient_t, prime)
+    if residual_gcd != [1]:
+        raise ArithmeticError(
+            "resultants have a common factor beyond the singular locus: "
+            f"quotient-gcd coefficients={residual_gcd}"
         )
 
-    if poly_gcd(radical, poly_derivative(radical, prime), prime) != [1]:
-        raise ArithmeticError("computed radical gcd is not squarefree")
-
+    raw_gcd = poly_gcd(rs, rt, prime)
+    valuation_text = ";".join(
+        f"{factor}:{e_s}/{e_t}->{e_common}"
+        for factor, e_s, e_t, e_common in valuation_details
+    )
     return {
         "s": s,
         "t": t,
@@ -606,10 +621,11 @@ def certify_support(
         "rs_degree": len(rs) - 1,
         "rt_bound": bound_t,
         "rt_degree": len(rt) - 1,
-        "gcd_degree": len(common) - 1,
-        "radical_degree": len(radical) - 1,
-        "radical_coefficients": ",".join(map(str, radical)),
-        "radical_divides_z_z1_delta": radical_divides_excluded,
+        "forced_factor_degree": forced_degree,
+        "forced_factor_coefficients": ",".join(map(str, forced_mod)),
+        "factor_valuation_data": valuation_text,
+        "raw_gcd_degree": len(raw_gcd) - 1,
+        "quotient_gcd_degree": len(residual_gcd) - 1,
         "sample_start_rs": start_s,
         "sample_start_rt": start_t,
     }
@@ -655,9 +671,9 @@ def main() -> int:
         fieldnames=[
             "s", "t", "u", "prime", "delta_degree",
             "rs_bound", "rs_degree", "rt_bound", "rt_degree",
-            "gcd_degree", "radical_degree", "radical_coefficients",
-            "radical_divides_z_z1_delta", "sample_start_rs", "sample_start_rt",
-            "status", "error",
+            "forced_factor_degree", "forced_factor_coefficients",
+            "factor_valuation_data", "raw_gcd_degree", "quotient_gcd_degree",
+            "sample_start_rs", "sample_start_rt", "status", "error",
         ],
         lineterminator="\n",
     )
@@ -667,7 +683,6 @@ def main() -> int:
     for index, (s, t, u) in enumerate(supports, start=1):
         try:
             row = certify_support(s, t, u, args.prime)
-            row["radical_divides_z_z1_delta"] = "yes"
             row["status"] = "PASS"
             row["error"] = ""
         except Exception as error:
