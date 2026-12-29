@@ -1,0 +1,205 @@
+import Mathlib
+
+/-!
+# Kernel-checked cross-prime witness-label sieve in degree 20
+
+The six original root labels are C,A,B,D,E,F with multiplicities
+(1,1,2,5,5,6).  For each prime p in {2,3,5,17,19}, the residue model
+groups these same labels into residue roots.  A characteristic-zero
+Hasse witness has one fixed original label, so it must occur in the
+zero sets of the corresponding Hasse derivatives in every residue model.
+
+This file proves the finite-field arithmetic of that necessary condition.
+It does not formalize the algebraic-point / p-adic integral-model
+transfer, nor the degree-20 maximum-multiplicity input.
+-/
+
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+
+namespace CasasAlvero
+
+/-- The six original root multiplicities, in label order C,A,B,D,E,F. -/
+def sixRootMultiplicities : List Nat := [1, 1, 2, 5, 5, 6]
+
+/-- Residue positions for the p=2,5,19 reductions. -/
+def degree20RootsP2 : List Nat := [1, 1, 1, 0, 0, 0]
+def degree20RootsP5 : List Nat := [0, 0, 0, 1, 4, 0]
+def degree20RootsP19 : List Nat := [1, 0, 0, 0, 0, 0]
+
+/-- The two surviving p=3 partitions: block masses (2,18) and (9,1,10). -/
+def degree20RootsP3A : List Nat := [0, 0, 1, 1, 1, 1]
+def degree20RootsP3B : List Nat := [0, 1, 0, 2, 2, 0]
+
+/-- The raw two-block (11,9) pattern, excluded at Hasse order 11. -/
+def degree20RootsP3Rejected : List Nat := [0, 1, 1, 0, 0, 1]
+
+/-- The two surviving p=17 partitions: block masses (3,17) and (17,2,1). -/
+def degree20RootsP17A : List Nat := [0, 1, 0, 1, 1, 1]
+def degree20RootsP17B : List Nat := [0, 15, 1, 0, 0, 0]
+
+/-- The raw large-block (1,1,18) pattern, excluded at orders 18 and 19. -/
+def degree20RootsP17Rejected : List Nat := [0, 1, 15, 15, 15, 15]
+
+/-- Build the residue polynomial from its six labelled roots and multiplicities. -/
+def degree20ResiduePolynomial (p : Nat) (roots : List Nat) :
+    Polynomial (ZMod p) :=
+  (List.range 6).foldl
+    (fun f i =>
+      f * (Polynomial.X -
+        Polynomial.C ((roots.getD i 0 : Nat) : ZMod p)) ^
+          (sixRootMultiplicities.getD i 0))
+    1
+
+/-- Whether label i is a root of the Hasse derivative of order k. -/
+def degree20PrimeWitness (p : Nat) (roots : List Nat) (k i : Nat) : Bool :=
+  (Polynomial.hasseDeriv k (degree20ResiduePolynomial p roots)).eval
+    ((roots.getD i 0 : Nat) : ZMod p) == 0
+
+/-- All original labels which can witness order k in one residue model. -/
+def degree20PrimeWitnessLabels (p : Nat) (roots : List Nat) (k : Nat) :
+    List Nat :=
+  (List.range 6).filter (fun i => degree20PrimeWitness p roots k i)
+
+/-- The orders for which a given residue polynomial has no root witness. -/
+def degree20PrimeMissingOrders (p : Nat) (roots : List Nat) : List Nat :=
+  (List.range 19).filterMap (fun j =>
+    if (degree20PrimeWitnessLabels p roots (j + 1)).isEmpty then
+      some (j + 1)
+    else none)
+
+/-- A label must witness the same derivative in all five residue models. -/
+def degree20CommonWitnessLabelsWithP5
+    (p3 p17 p5 : List Nat) (k : Nat) : List Nat :=
+  (List.range 6).filter (fun i =>
+    degree20PrimeWitness 2 degree20RootsP2 k i &&
+    degree20PrimeWitness 5 p5 k i &&
+    degree20PrimeWitness 19 degree20RootsP19 k i &&
+    degree20PrimeWitness 3 p3 k i &&
+    degree20PrimeWitness 17 p17 k i)
+
+/-- The alternative ordering of the two equal-multiplicity p=5 blocks. -/
+def degree20RootsP5Swapped : List Nat := [0, 0, 0, 4, 1, 0]
+
+/-- Default p=5 block ordering used by the main witness-label interface. -/
+def degree20CommonWitnessLabels (p3 p17 : List Nat) (k : Nat) : List Nat :=
+  degree20CommonWitnessLabelsWithP5 p3 p17 degree20RootsP5 k
+
+/-- Exact witness intersections are invariant under swapping the p=5
+    residue roots of the two original multiplicity-five labels D and E. -/
+theorem degree20_crossprime_p5_swap_invariant :
+    (List.range 19).map (fun j =>
+      degree20CommonWitnessLabelsWithP5
+        degree20RootsP3A degree20RootsP17A degree20RootsP5 (j + 1)) =
+    (List.range 19).map (fun j =>
+      degree20CommonWitnessLabelsWithP5
+        degree20RootsP3A degree20RootsP17A degree20RootsP5Swapped (j + 1)) := by
+  decide +kernel
+
+/-- Each of the seven listed residue models is Hasse-Casas--Alvero:
+every proper positive Hasse derivative has a root among its residue roots. -/
+theorem degree20_p2_model_hasse_compatible :
+    degree20PrimeMissingOrders 2 degree20RootsP2 = [] := by
+  decide +kernel
+
+theorem degree20_p5_model_hasse_compatible :
+    degree20PrimeMissingOrders 5 degree20RootsP5 = [] := by
+  decide +kernel
+
+theorem degree20_p19_model_hasse_compatible :
+    degree20PrimeMissingOrders 19 degree20RootsP19 = [] := by
+  decide +kernel
+
+theorem degree20_p3A_model_hasse_compatible :
+    degree20PrimeMissingOrders 3 degree20RootsP3A = [] := by
+  decide +kernel
+
+theorem degree20_p3B_model_hasse_compatible :
+    degree20PrimeMissingOrders 3 degree20RootsP3B = [] := by
+  decide +kernel
+
+theorem degree20_p17A_model_hasse_compatible :
+    degree20PrimeMissingOrders 17 degree20RootsP17A = [] := by
+  decide +kernel
+
+theorem degree20_p17B_model_hasse_compatible :
+    degree20PrimeMissingOrders 17 degree20RootsP17B = [] := by
+  decide +kernel
+
+/-- The discarded p=3 (11,9) pattern has no order-11 Hasse witness. -/
+theorem degree20_p3_rejected_pattern_missing_order :
+    degree20PrimeMissingOrders 3 degree20RootsP3Rejected = [11] := by
+  decide +kernel
+
+/-- The discarded p=17 (1,1,18) pattern has no order-18 or order-19 witness. -/
+theorem degree20_p17_rejected_pattern_missing_orders :
+    degree20PrimeMissingOrders 17 degree20RootsP17Rejected = [18, 19] := by
+  decide +kernel
+
+/-- In the surviving p=3 and p=17 models, order 18 forces label C. -/
+theorem degree20_crossprime_order18 :
+    degree20CommonWitnessLabels degree20RootsP3A degree20RootsP17A 18 = [0] := by
+  decide +kernel
+
+/-- In the surviving p=3 and p=17 models, order 17 allows B or C. -/
+theorem degree20_crossprime_order17 :
+    degree20CommonWitnessLabels degree20RootsP3A degree20RootsP17A 17 = [0, 2] := by
+  decide +kernel
+
+/-- In the surviving p=3 and p=17 models, order 16 allows A, B or C. -/
+theorem degree20_crossprime_order16 :
+    degree20CommonWitnessLabels degree20RootsP3A degree20RootsP17A 16 =
+      [0, 1, 2] := by
+  decide +kernel
+
+/-- Order 15 also allows F; omitting it would leave an incorrect 18-case census. -/
+theorem degree20_crossprime_order15 :
+    degree20CommonWitnessLabels degree20RootsP3A degree20RootsP17A 15 =
+      [0, 1, 2, 5] := by
+  decide +kernel
+
+/-- The alternative p=17 pattern is incompatible with the p=3 (2,18) pattern. -/
+theorem degree20_crossprime_p3A_p17B_impossible :
+    degree20CommonWitnessLabels degree20RootsP3A degree20RootsP17B 18 = [] := by
+  decide +kernel
+
+/-- The p=3 (9,1,10) pattern is incompatible with p=17 pattern A. -/
+theorem degree20_crossprime_p3B_p17A_impossible :
+    degree20CommonWitnessLabels degree20RootsP3B degree20RootsP17A 10 = [] ∧
+    degree20CommonWitnessLabels degree20RootsP3B degree20RootsP17A 18 = [] := by
+  decide +kernel
+
+/-- The p=3 (9,1,10) pattern is incompatible with p=17 pattern B. -/
+theorem degree20_crossprime_p3B_p17B_impossible :
+    degree20CommonWitnessLabels degree20RootsP3B degree20RootsP17B 10 = [] ∧
+    degree20CommonWitnessLabels degree20RootsP3B degree20RootsP17B 18 = [] := by
+  decide +kernel
+
+/-- The four allowed witness sets give exactly 24 labelled assignments. -/
+theorem degree20_crossprime_witness_assignment_count :
+    (degree20CommonWitnessLabels degree20RootsP3A degree20RootsP17A 18).length *
+    (degree20CommonWitnessLabels degree20RootsP3A degree20RootsP17A 17).length *
+    (degree20CommonWitnessLabels degree20RootsP3A degree20RootsP17A 16).length *
+    (degree20CommonWitnessLabels degree20RootsP3A degree20RootsP17A 15).length = 24 := by
+  decide +kernel
+
+#print axioms degree20_crossprime_p5_swap_invariant
+#print axioms degree20_p2_model_hasse_compatible
+#print axioms degree20_p5_model_hasse_compatible
+#print axioms degree20_p19_model_hasse_compatible
+#print axioms degree20_p3A_model_hasse_compatible
+#print axioms degree20_p3B_model_hasse_compatible
+#print axioms degree20_p17A_model_hasse_compatible
+#print axioms degree20_p17B_model_hasse_compatible
+#print axioms degree20_p3_rejected_pattern_missing_order
+#print axioms degree20_p17_rejected_pattern_missing_orders
+#print axioms degree20_crossprime_order18
+#print axioms degree20_crossprime_order17
+#print axioms degree20_crossprime_order16
+#print axioms degree20_crossprime_order15
+#print axioms degree20_crossprime_p3A_p17B_impossible
+#print axioms degree20_crossprime_p3B_p17A_impossible
+#print axioms degree20_crossprime_p3B_p17B_impossible
+#print axioms degree20_crossprime_witness_assignment_count
+
+end CasasAlvero
