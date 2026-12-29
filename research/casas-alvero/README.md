@@ -141,3 +141,5 @@ Primary source and provenance: V. Jandhyala, [Root multiplicities of hypothetica
 
 
 **Literature correction:** Castryck–Laterveer–Ounaïes, Theorem 13, already establish at least five distinct roots for every complex CA polynomial. See [arXiv:1208.5404](https://arxiv.org/abs/1208.5404). The four-root calculation above is a reproducibility check only. Jandhyala's [degree-20 multiplicity preprint](https://hexagonmath.org/2612.04894v1) is not peer reviewed. Its author's current page reports two independent implementations, mutation testing and internal review, but our independent audit is incomplete; the M ≤ 6 claim therefore remains conditional in this research track.
+
+- `degree20-m6-r7-exceptional-quadratic.md` and `degree20_m6_r7_exceptional_quadratic.py` audit the unique nonlinear initial-form case among the 80 multiplicity-six sieve patterns with first unit index 7. The first form forces the order-17 witness into the higher-valuation cluster. A higher-scale lift is still needed because that witness may be the additional inner root; all eight p=5 label patterns remain.
