@@ -264,6 +264,7 @@ expected_summary = {
     (10, 12, 13, 16, 17, 19): (18, 2),
 }
 assert summary == expected_summary
+assert len(SUPPORTS) == 14 and len(summary) == 9
 
 
 def active_solutions(g):
