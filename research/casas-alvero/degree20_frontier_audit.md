@@ -1,42 +1,55 @@
-# Degree-20 frontier audit: support size versus root multiplicity
+# Degree-20 frontier audit: coefficient support versus root multiplicity
 
-**Status:** research planning correction based on the current branch and Jandhyala's December 2026 multiplicity paper. No new exclusion theorem is claimed.
+**Status:** scope correction for the degree-20 Casas–Alvero investigation, 29 December 2026. This is an audit of what is established, what is imported from the literature, and what remains open; it is not a new exclusion theorem.
 
 ## 1. Two different parameters
 
-The support size in the centered form
+In the centred form
 [
-f(X)=X^{20}+\sum_{m\in S}a_mX^{20-m}
+f(X)=X^{20}+sum_{min S}a_mX^{20-m},
 ]
-is (|S|), the number of nonzero nonleading coefficients. A root multiplicity (M) is the multiplicity of one particular root of (f). These parameters are not interchangeable.
+the support size `|S|` counts nonzero nonleading coefficients. A root multiplicity `M` is the multiplicity of one particular root of `f`. These are independent stratifications and must not be conflated.
 
-The existing exact support work excludes (|S|\le5), so any degree-20 counterexample would have at least six nonleading nonzero coefficients. This does **not** imply that a root has multiplicity at least six, or that a root-multiplicity case has been eliminated.
+**Correction to the earlier version of this note:** the statement that the existing exact support work excludes `|S| ≤ 5` was not supported by the cited files and is withdrawn. The earlier [Degree20SupportExperiments.md](../../Leinster/CasasAlvero/Degree20SupportExperiments.md) recorded six individual degree-20 support-triple computations, not an exhaustive exclusion of all support sizes three, four, or five. A finite list of successful sample ideals cannot be extrapolated to all supports of those sizes.
 
-## 2. What the December 2026 multiplicity theorem gives
+## 2. Current coefficient-support status
 
-Jandhyala, *Root multiplicities of hypothetical Casas–Alvero counterexamples: degree twenty and the degrees (8p^a)*, arXiv:2612.04894v1 (December 2026), proves that every root of a hypothetical degree-20 counterexample has multiplicity at most six. The paper's degree-20 computation handles multiplicities (7,8,9,10); it leaves the possibility (M\le6).
+- Support sizes one and two are excluded by the published support reductions cited in [SupportReduction.md](../../Leinster/CasasAlvero/SupportReduction.md).
+- The open [PR #66](https://github.com/ytfv/Actoddorder-leinster/pull/66) contains a proposed exhaustive exclusion of **all 816 support triples** in degree 20. Its two-nonzero-witness part uses exact rational-polynomial gcd calculations; its three-nonzero-witness part uses finite-field quotient-algebra certificates. The PR's own statement correctly limits the conclusion to support size three.
+- Support sizes four through eighteen are not excluded by those calculations. In particular, there is no established exhaustive support-size-four or support-size-five result in the files cited above.
 
-Thus the residual degree-20 problem includes all possible maximum-multiplicity cases (M=2,3,4,5,6) (a nontrivial polynomial has at least two distinct roots). Excluding the (M=6) case alone would not settle degree 20: one must still exclude (M\le5), unless a separate argument proves that every counterexample has a root of multiplicity six.
+The PR #66 computations are a finite degree-20 result, not an all-degree result. Until its latest CI run and review are complete, describe them as a proposed result on the PR branch rather than as a merged, repository-wide theorem.
 
-## 3. Relation to the current multiplicity-six checkpoint
+## 3. What the December 2026 multiplicity theorem gives
 
-[degree20_m6_lifting_checkpoint.md](degree20_m6_lifting_checkpoint.md) is a proposed attack on the (M=6) case. Its own status correctly says that the verifier must be reconstructed and independently reproduced, and that (M\le5) remains open. Keep its reported mask counts provisional until the exact recurrence, compatibility filter, precision bounds and all complete assignments are independently checked.
+Jandhyala, *Root multiplicities of hypothetical Casas–Alvero counterexamples: degree twenty and the degrees (8p^a)*, arXiv:2612.04894v1 (December 2026), proves that every root of a hypothetical degree-20 counterexample has multiplicity at most six. The degree-20 part is computer-assisted and uses reductions at the primes 2, 5, 17, and 19.
 
-The checkpoint is not a continuation of Jandhyala's proof of (M\le6): it is an attempt to eliminate the remaining equality case (M=6).
+Thus no root of a hypothetical degree-20 counterexample can have multiplicity seven or more. The possible maximum multiplicities still include (2,3,4,5,6); the theorem does not show that a root of multiplicity six must exist. Excluding the (M=6) case alone would therefore not settle degree 20.
 
-## 4. Required coverage matrix
+## 4. Relationship to the p=5 branches
 
-A degree-20 proof must cover both independent stratifications:
+The p=5 transfer and quartic calculation are a separate stratification by the multiplicity of a selected root and by its residue class. The current low-multiplicity branch records three possible quartics and enumerates necessary marked multiplicity profiles for a selected root of multiplicity at most five. Those profile counts are necessary-condition filters only: they do not prove that a profile lifts to characteristic zero or exclude the surviving profiles.
 
-| Stratification | Already established | Still required |
+The p=5 calculation must retain all three quartic branches. The branch (U=T^2(T-1)(T+1)) is not a substitute for the (U=T(T-1)^2(T-2)) and (U=T(T-1)(T-3)^2) cases when the selected root has multiplicity at most five.
+
+## 5. Required coverage matrix
+
+| Stratification | Established / proposed exclusions | Still required |
 |---|---|---|
-| Coefficient support (|S|) | (|S|\le5) excluded by the current research files | (|S|\ge6) |
-| Maximum root multiplicity (M) | (M\ge7) excluded by Jandhyala; (M\le6) necessary | Exclude (M=2,3,4,5,6) |
+| Coefficient support (|S|) | Sizes 1 and 2: published reductions. Size 3: proposed exhaustive degree-20 calculation in PR #66. | Sizes 4 through 18 in degree 20; all remaining supports in other degrees. |
+| Maximum root multiplicity (M) | (Mge7): excluded by Jandhyala's degree-20 theorem. | (M=2,3,4,5,6), unless a separate argument covers their union. |
+| p=5 selected-root branch | Three residue quartics classified; the (Mle5) branch has a finite necessary-profile enumeration. | Exclude the surviving marked profiles or prove they cannot lift, retaining witness labels and the p=17 and p=19 constraints. |
 
-The rows overlap but neither subsumes the other. A successful proof may combine them, but it must show that every remaining intersection of strata is covered.
+These rows overlap. Any combined proof must show that every remaining intersection is covered; one row cannot be used as a substitute for the other.
 
-## 5. Immediate mathematical target
+## 6. Immediate mathematical target
 
-The next degree-20 attack should not stop after the (M=6) lifting computation. Build a parallel exact classification for (M\le5), starting from the same normalized Hasse-derivative recurrence and keeping the exact nonvanishing conditions that certify the root multiplicity. The p-adic reductions at 2, 5, 17 and 19 should be used only where their hypotheses are verified for the chosen multiplicity; the (m\ge7) reductions in Jandhyala's paper cannot simply be copied to (m\le5).
+For degree 20, the next coefficient-support target after a successful review of PR #66 is support size four, not support size six. In parallel, the p=5 (Mle5) profiles and the (M=6) branch require separate treatment unless a single argument covers them together.
 
-All finite enumerations must be complete, with exact arithmetic and independently reproducible outputs. A residue solution is only a necessary condition; it is not a characteristic-zero counterexample. Conversely, a modular survivor is not evidence that a characteristic-zero example exists.
+Use the p-adic transfer only after checking its hypotheses for the selected root and valuation. A residue solution is a necessary condition, not a characteristic-zero example; a modular survivor is not evidence that a characteristic-zero counterexample exists. All finite enumerations should retain exact arithmetic, explicit coverage counts, and reproducible certificate output.
+
+## References
+
+- M. F. Marashdeh, [*A descent-set obstruction for the Casas–Alvero conjecture*](https://arxiv.org/abs/2608.14726), 2026.
+- V. Jandhyala, [*Root multiplicities of hypothetical Casas–Alvero counterexamples: degree twenty and the degrees (8p^a)*](https://arxiv.org/abs/2612.04894), December 2026.
+- [PR #66: Eliminate degree-20 Casas–Alvero supports of size three](https://github.com/ytfv/Actoddorder-leinster/pull/66), finite computation and formal research note in review.
