@@ -1,7 +1,7 @@
 name: Casas-Alvero Lean certificates
 on:
   push:
-    branches: [research/casas-alvero]
+    branches: [research/casas-alvero, research/casas-alvero-ci-snapshot-20261229]
     paths:
       - 'research/casas-alvero/**/*.lean'
       - 'research/casas-alvero/*.lean'
@@ -16,7 +16,7 @@ permissions:
 concurrency:
   # Let one full snapshot check finish; coalesce intermediate pushes into a
   # single pending run for the newest branch head.
-  group: casas-alvero-lean-${{ github.ref }}
+  group: casas-alvero-lean-${{ github.ref }}-${{ github.sha }}
   cancel-in-progress: false
 jobs:
   lean:
