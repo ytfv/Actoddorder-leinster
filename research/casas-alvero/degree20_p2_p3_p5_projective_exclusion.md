@@ -134,6 +134,6 @@ This is a genuine exclusion for one multiplicity profile, conditional on the sta
 - proving that the p=17 profile list used by the existing Lean partition sieve is exhaustive under hypotheses that cover every degree-20 counterexample;
 - covering all other possible six-root multiplicity profiles and all cases with more than six distinct roots;
 - independently formalising or proving the p-adic transfer hypotheses on which the reduction relies;
-- checking that the p=3 partition sieve and its profile assumptions are included in the formal verification target, rather than only recorded in a standalone Lean source file.
+- the p=3 partition sieve has now been copied into `Leinster/CasasAlvero/P3CentroidSieve.lean` and imported by the aggregate Casas–Alvero module, so the existing full-library Lean CI target will compile it. The latest PR CI run must still confirm that build.
 
 No claim is made that the unrestricted Casas–Alvero conjecture is solved.
