@@ -155,3 +155,22 @@ A new uniformly valid local restriction on the complete-strand order system is s
 For any four consecutive edges of either lobe, write their end-edge crossing orders as the two binary choices in the note. The combination in which the first edge orders its two nonadjacent crossings as (third, second), while the fourth edge orders them as (second, first), has no planar four-strand realization. Each of the other three order combinations has exactly two compatible assignments of the three ordinary-crossing signs after fixing the three degree-two endpoint-gadget signs. The checker enumerates all 32 admissible cases and certifies planarity by the rank of the GF(2) face-boundary map, independently of the existing C++ rotation-genus census.
 
 This gives a clause for every four-edge window, not merely a finite length test. It is not a closing lemma: three local order combinations remain possible, and no global contradiction from overlapping windows or mixed-lobe four-strand restrictions has been established. The all-even-length figure-eight exclusion remains open.
+
+
+## Symplectic matching formula for the mixed-block rank (29 December 2026)
+
+A new exact order-only rank formula is proved and independently checked in:
+- `mixed_symplectic_matching_rank.md`
+- `mixed_symplectic_matching_rank.js`
+
+For the two mixed-crossing orders, form the unshifted and cyclically shifted consecutive perfect matchings (mathcal A_0,mathcal A_1) and (mathcal B_0,mathcal B_1). If (kappa_{alphaeta}) is the component count of (mathcal A_alphacupmathcal B_eta), then the operator induced by (L^2+L) on the symplectic quotient (mathbf1^perp/langlemathbf1angle) has exact rank
+[
+M+2-sum_{alpha,etain{0,1}}kappa_{alphaeta},qquad M=pq-4.
+]
+Since (L^2+L=U^	op U+V^	op V) in a full solution, this gives a fixed-mixed-order rejection certificate whenever that rank exceeds (p(p-3)/2+q(q-3)/2), without choosing either lobe's self-crossing order.
+
+The direct quotient-matrix computation and the four matching component counts agreed in 576 exhaustive order pairs for (M=4), 518,400 exhaustive pairs for (M=6), and 1,500 deterministic random pairs for (M=8,10,12,16,32). The checker also verifies the order-operator idempotence, adjoint, and half-rank identities.
+
+Deterministic random samples of legal edge-block orders triggered the rank rejection in 499/500 cases for (6,6), 200/200 for (6,8), 193/200 for (6,10), and 200/200 for (8,8). These are samples, not exhaustive counts. One legal (6,6) sampled mixed-order pair has quotient rank 17 against 18 available self-crossing coordinates and therefore passes this rank filter. It is not a full block-system solution and is not a drawing. The identity is a useful exact prefilter, not a uniform contradiction.
+
+**Matching offset caution:** the shifted matching (mathcal A_1) or (mathcal B_1) has a connector across each successive pair of even-sized edge blocks; only the unshifted matching is wholly internal to individual edge blocks. Do not assume the shifted matching stays in one original-edge block.
