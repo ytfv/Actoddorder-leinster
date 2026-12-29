@@ -94,6 +94,7 @@ has square zero and is a Gram matrix $[1\;1]^T[1\;1]$. So it would be invalid to
 Run:
 
 ~~~sh
+cd research/conway-thrackle
 python3 gram_commutant_block_audit.py
 ~~~
 
