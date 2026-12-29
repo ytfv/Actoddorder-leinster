@@ -189,6 +189,7 @@ function permutations(n) {
 
 function exhaustive(M) {
   const ps = permutations(M);
+  for (const p of ps) verifyOrderOperator(p);
   const induced = ps.map((p) => inducedOnW(orderMatrixRows(p), M));
   const n = M - 2;
   let checked = 0;
@@ -263,6 +264,7 @@ function run() {
     for (let i = 0; i < 300; i += 1) {
       const A = randomPermutation(M), B = randomPermutation(M);
       verifyOrderOperator(A);
+      verifyOrderOperator(B);
       verifyPair(M, A, B);
       randomPairs += 1;
     }
@@ -276,6 +278,7 @@ function run() {
     for (let i = 0; i < trials; i += 1) {
       const [A, B] = randomEdgeBlockOrders(p, q);
       verifyOrderOperator(A);
+      verifyOrderOperator(B);
       const { direct } = verifyPair(M, A, B);
       minRank = Math.min(minRank, direct);
       maxRank = Math.max(maxRank, direct);
