@@ -225,5 +225,64 @@ theorem rootMultiplicity_le_sub_prime_pow (P : Polynomial K) (n p a : ℕ)
 #print axioms prime_pow_dvd_rootMultiplicity
 #print axioms rootMultiplicity_le_sub_prime_pow
 
+
+/-- In characteristic 19, a centered monic degree-20 polynomial satisfying
+the Hasse-derivative root conditions has no terms of degrees 2 through 18.
+This is the exact finite-characteristic shape used in the degree-20
+valuation reduction; the valuation-normalisation argument is separate. -/
+theorem degree20_centered_shape (P : Polynomial K) [CharP K 19]
+    (hn : P.natDegree = 20) (hm : P.Monic)
+    (h0 : P.coeff 0 = 0) (h19 : P.coeff 19 = 0)
+    (hroot : ∀ j : ℕ, 0 < j → j < 20 →
+      ∃ x : K, (Polynomial.hasseDeriv j P).eval x = 0) :
+    P = Polynomial.X ^ 20 + Polynomial.C (P.coeff 1) * Polynomial.X := by
+  letI : Fact 19.Prime := ⟨by norm_num⟩
+  ext k
+  by_cases hk0 : k = 0
+  · subst k
+    simp [h0]
+  by_cases hk1 : k = 1
+  · subst k
+    simp
+  by_cases hk19 : k = 19
+  · subst k
+    simp [h19]
+  by_cases hk20 : k = 20
+  · subst k
+    have hlead : P.coeff 20 = 1 := by
+      rw [← hn, Polynomial.coeff_natDegree]
+      exact hm
+    simp [hlead]
+  by_cases hlt : k < 20
+  · have hk2 : 2 ≤ k := by omega
+    have hk19' : k < 19 := by omega
+    have hz := prime_plus_one_interior_coeff_zero P 19 k (by omega) hroot hk2 hk19'
+    simp [hz]
+  · have hkgt : 20 < k := by omega
+    have hz : P.coeff k = 0 :=
+      Polynomial.coeff_eq_zero_of_natDegree_lt (by omega)
+    simp [hz, hkgt]
+
+/-- The surviving linear coefficient in the characteristic-19 centered
+degree-20 shape is nonzero whenever the reduced polynomial has a nonzero
+root. -/
+theorem degree20_linear_coeff_ne_zero (P : Polynomial K) [CharP K 19]
+    (hn : P.natDegree = 20) (hm : P.Monic)
+    (h0 : P.coeff 0 = 0) (h19 : P.coeff 19 = 0)
+    (hroot : ∀ j : ℕ, 0 < j → j < 20 →
+      ∃ x : K, (Polynomial.hasseDeriv j P).eval x = 0)
+    (hunit : ∃ x : K, x ≠ 0 ∧ Polynomial.eval x P = 0) :
+    P.coeff 1 ≠ 0 := by
+  rcases hunit with ⟨x, hx0, hx⟩
+  have hshape := degree20_centered_shape P hn hm h0 h19 hroot
+  have heval : x ^ 20 + P.coeff 1 * x = 0 := by
+    simpa [hshape] using hx
+  intro hzero
+  have hpow : x ^ 20 = 0 := by simpa [hzero] using heval
+  exact hx0 (pow_eq_zero hpow)
+
+#print axioms degree20_centered_shape
+#print axioms degree20_linear_coeff_ne_zero
+
 end CasasAlvero
 
