@@ -38,13 +38,10 @@ def multiplicity_profiles(
         remaining: int, largest: int, prefix: tuple[int, ...]
     ) -> Iterator[tuple[int, ...]]:
         if remaining == 0:
-            # A CA polynomial in characteristic zero has gcd(f, f') != 1,
-            # so at least one root multiplicity must be >= 2.
             if len(prefix) >= min_roots and prefix[0] >= 2:
                 yield prefix
             return
         for part in range(min(largest, max_multiplicity, remaining), 0, -1):
-            # Even filling all remaining slots with 1s cannot reach min_roots.
             if len(prefix) + remaining < min_roots:
                 return
             yield from extend(remaining - part, part, prefix + (part,))
@@ -68,25 +65,34 @@ def profile_counts_by_maximum(
     )
 
 
-def has_5_10_5_residue_partition(profile: tuple[int, ...]) -> bool:
-    """Whether root multiplicities can be grouped into residue masses 5,10,5.
+def count_5_10_5_residue_partitions(profile: tuple[int, ...]) -> int:
+    """Count unordered root-level partitions into residue masses 5,10,5.
 
     The two mass-5 residue classes are interchangeable. Dynamic programming
-    assigns each root multiplicity to the first mass-5 class, the second
-    mass-5 class, or the remaining mass-10 class.
+    counts assignments of each distinct root to the first mass-5 class, the
+    second mass-5 class, or the remaining mass-10 class. It divides by two
+    to forget the order of the two mass-5 classes. Equal multiplicities at
+    different tuple positions still represent distinct roots.
     """
     if sum(profile) != 20:
-        return False
-    states = {(0, 0)}
+        return 0
+    states = {(0, 0): 1}
     for multiplicity in profile:
-        next_states = set(states)  # assign this root to the mass-10 class
-        for first, second in states:
+        next_states = dict(states)
+        for (first, second), count in states.items():
             if first + multiplicity <= 5:
-                next_states.add((first + multiplicity, second))
+                key = (first + multiplicity, second)
+                next_states[key] = next_states.get(key, 0) + count
             if second + multiplicity <= 5:
-                next_states.add((first, second + multiplicity))
+                key = (first, second + multiplicity)
+                next_states[key] = next_states.get(key, 0) + count
         states = next_states
-    return (5, 5) in states
+    return states.get((5, 5), 0) // 2
+
+
+def has_5_10_5_residue_partition(profile: tuple[int, ...]) -> bool:
+    """Whether the profile admits at least one 5/10/5 residue partition."""
+    return count_5_10_5_residue_partitions(profile) > 0
 
 
 def p5_residue_compatible_profiles() -> tuple[tuple[int, ...], ...]:
@@ -109,6 +115,14 @@ def p5_profile_counts_by_maximum() -> dict[int, int]:
     )
 
 
+def p5_residue_partition_counts() -> dict[tuple[int, ...], int]:
+    """Count unmarked p=5 cluster partitions for every compatible profile."""
+    return {
+        profile: count_5_10_5_residue_partitions(profile)
+        for profile in p5_residue_compatible_profiles()
+    }
+
+
 if __name__ == "__main__":
     weak = list(multiplicity_profiles())
     five_root = list(multiplicity_profiles(min_roots=5))
@@ -117,3 +131,4 @@ if __name__ == "__main__":
     print(f"profiles (five-root theorem): {len(five_root)}")
     print(f"profiles (p=5 residue clusters 5,10,5): {len(p5)}")
     print(f"by maximum multiplicity: {p5_profile_counts_by_maximum()}")
+    print(f"unmarked p=5 cluster partitions: {sum(p5_residue_partition_counts().values())}")
