@@ -33,7 +33,7 @@ Do not state that the full conjecture is solved. Do not repeat the inaccurate cl
 - [Exact finite-field checker](finite_field_ca.py) and its tests support separate reduction/descent investigations. Positive-characteristic CA polynomials are not characteristic-zero counterexamples.
 - [Audit 03: degree-20 multiplicity profiles](audit-03-degree20-multiplicity-profiles.md) records the exact partition count implied by Jandhyala's multiplicity bound, including the repeated-root condition. It explicitly distinguishes distinct roots from recycled witness roots.
 - [Attack 04: degree-20 type-three exclusion](attack-04-degree20-type3.md) reduces the next target to an exact finite-field test over a candidate prime and identifies the 11,259,666,950-assignment bottleneck.
-- [Degree-20 profile enumerator](degree20_profiles.py) and `test_degree20_profiles.py` provide an exact, tested combinatorial check. The dedicated workflow `.github/workflows/casas-alvero.yml` runs the Python research tests on Casas–Alvero branches.
+- [Degree-20 profile enumerator](degree20_profiles.py) and `test_degree20_profiles.py` provide an exact, tested combinatorial check. The dedicated workflow `.github/workflows/casas-alvero.yml` runs the Python research tests and a regression build of the repository's existing Lean libraries on Casas–Alvero branches. No Casas–Alvero theorem has yet been formalised in Lean; the regression job protects the existing project while the mathematical formalisation is developed separately.
 
 The immediate computational task is to determine whether exact local-fibre certificates reveal structure beyond the homogeneous system. If not, switch effort to a genuinely new invariant or a stronger structural reduction; do not mistake a reformulation for progress.
 
