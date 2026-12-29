@@ -47,3 +47,15 @@ Run:
 ```bash
 python3 research/casas-alvero/degree20_six_root_p3_centroid_sieve.py
 ```
+
+
+## Lean certificate
+
+The finite partition step is also formalized in
+`Degree20P3CentroidSieve.lean`. The kernel-checked theorems:
+- enumerate every set partition of the six labelled multiplicities;
+- verify that no admissible partition has three or more nonzero non-centroid coefficients, so the zero/one/two-coefficient feasibility test is exhaustive here;
+- classify the exact block patterns for each of the seven p=17 profiles;
+- check the order-11 endpoint values for (X^{11}(X-1)^9), and all proper endpoint Hasse checks for (X^2(X-1)^{18}).
+
+The theorem is a finite arithmetic certificate conditional on the p=17 profile list. The proof that the characteristic-zero counterexample transfers to the required characteristic-three residue model is not formalized in this file.
