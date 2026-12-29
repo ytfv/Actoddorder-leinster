@@ -30,4 +30,4 @@ jobs:
         with:
           build: false
       - name: Build the formalisation
-        run: lake build Leinster.CasasAlvero.Basic Leinster.CasasAlvero.SupportReduction
+        run: lake build Leinster.CasasAlvero.Basic Leinster.CasasAlvero.SupportReduction Leinster.CasasAlvero.ModularSupport
