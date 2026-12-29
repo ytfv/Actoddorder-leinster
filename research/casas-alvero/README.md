@@ -132,6 +132,8 @@ Primary source and provenance: V. Jandhyala, [Root multiplicities of hypothetica
 
 ## Additional degree-20 computations
 
+- [Attack 14: centroid-multiplicity-14 chart](attack-14-profile14-centroid14-chart.md) excludes chart `(14,2,1,1,1,1)` in the degree-20 six-root multiplicity profile `14+2+1+1+1+1`, using 151 exact modular Gröbner unit-ideal certificates (150 modulo 101, one modulo 103). The orbit reduction is independently checked against all 1,296 labelled witness assignments, and the root-difference/Hasse identity is checked by direct expansion. Along with Attacks 12 and 13, three of the seven charts are excluded; four remain.
+
 - `degree20-m6-sieve.md` records the exact 19-adic/5-adic sieve: 347 of 494 multiplicity-six witness subsets survive.
 - `degree20-m6-linear-obstruction.md` records the cyclotomic first-order test: 75 of 182 first-unit-index-six patterns are eliminated; 107 remain.
 - `support_scenario_degree20_all_triples.py` runs the exact resultant/gcd calculation for all 816 support triples and three distinct nonzero witnesses. Use `--min-first-exponent 3` to reproduce the 680-case extension.
