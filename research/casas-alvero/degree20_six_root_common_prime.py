@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Fixed-prime modular audit for one complete six-root multiplicity profile.
 
-The p-adic transfer fixes the prime before the unknown polynomial and before
-its centroid/minimum-valuation chart is selected. Consequently, a genuine
-profile exclusion needs one prime which makes every chart and every valid
-high-order witness assignment a unit ideal. Choosing a different prime for
-each assignment is only a diagnostic; it is not a profile-level descent.
+The whole-profile runner seeks a convenient sufficient certificate: one prime
+which makes every chart and every valid high-order witness assignment a unit
+ideal. A more flexible proof may split first by centroid multiplicity and the
+orbit of a chosen four-witness assignment, then choose one prime per such case;
+that prime must still work across every minimum-valuation chart induced by the
+case. See Attack 14 and the assignment-wise runner.
 
 Different unordered multiplicity profiles may use different primes.
 """
