@@ -243,7 +243,7 @@ def verify_two_term_appell_profile(p: int) -> dict[int, tuple[bool, bool]]:
 
 def run_extended_checks() -> None:
     print("two-term family: p, distinct_roots, CA")
-    for p in [5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 73, 97, 193, 257]:
+    for p in [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 73, 97, 193, 257]:
         roots, is_ca = verify_two_term_family(p)
         assert is_ca == (p % 4 == 1)
         print(f"{p}, {roots}, {is_ca}")
