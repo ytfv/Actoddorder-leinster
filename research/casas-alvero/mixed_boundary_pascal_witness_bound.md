@@ -1,14 +1,14 @@
-# Mixed interior–boundary Pascal bound and witness-mass transfer
+# Two-root Pascal witness cap and the mixed interior–boundary CA application
 
-**Status:** unconditional all-degree polynomial interpolation lemma and a new Casas–Alvero witness-allocation consequence. This is a genuine necessary condition, not an exclusion of the unrestricted conjecture. The exact Pascal minor is audited through degree 12, and the two-label arithmetic corollary is formalized in Lean without any sorry or added axioms.
+**Status:** unconditional all-degree polynomial interpolation lemma and a new Casas–Alvero witness-allocation consequence. This is a genuine necessary condition, not an exclusion of the unrestricted conjecture. The exact Pascal-minor audit is reproducible through degree 14, and the arithmetic consequences are formalized in Lean without sorry or added axioms.
 
-## 1. Mixed Pascal lemma
+## 1. Two-root Pascal lemma
 
-Let \(f\in\mathbb C[X]\) have degree \(n\), and let \(M\) be its maximum root multiplicity. Let \(a\ne b\) be roots of multiplicities \(u,v\), respectively. For a set
+Let \(f\in\mathbb C[X]\) have degree \(n\), and let \(a\ne b\) be roots of multiplicities \(u,v\), respectively. Let
 \[
-S\subseteq\{M,M+1,\ldots,n-1\},
+S\subseteq\{u,u+1,\ldots,n-1\}
 \]
-suppose
+and suppose
 \[
 f^{(q)}(a)=0\qquad(q\in S).
 \]
@@ -17,7 +17,7 @@ Then
 \boxed{u+v+|S|\le n.}\tag{1}
 \]
 
-The point is that **\(b\) need not be an interior root**. It may be a boundary root of multiplicity \(M\). The known two-interior-label inequality counts witness orders assigned to both interior labels; (1) gives a one-label cap against any second root.
+No maximum-multiplicity parameter, real-rootedness, collinearity, or Casas–Alvero hypothesis is required.
 
 ### Proof
 
@@ -27,13 +27,11 @@ f(X)=\sum_{j=u}^{n}A_jX^j,\qquad A_n=1.
 \]
 The multiplicity \(u\) removes every exponent \(j<u\). For \(q\in S\), the derivative condition gives \(A_q=f^{(q)}(0)/q!=0\). Thus every possibly nonzero coefficient has exponent in
 \[
-C=\{u,\ldots,M-1\}
-  \ \cup\ \bigl(\{M,\ldots,n-1\}\setminus S\bigr)
-  \ \cup\ \{n\}.
+C=\bigl(\{u,\ldots,n-1\}\setminus S\bigr)\cup\{n\}.
 \]
-Put \(\delta=n-M\), \(s=\delta-|S|\), and
+Put
 \[
-N=|C|=(M-u)+s+1=n-u-|S|+1.
+N=|C|=n-u-|S|+1.
 \]
 
 Assume (1) fails. Then \(v\ge N\). Since \(1\) is a root of multiplicity \(v\),
@@ -45,86 +43,88 @@ Divide the \(q\)-th equation by \(q!\). In the coefficient vector \((A_j)_{j\in 
 P_{q,j}=\binom jq,\qquad 0\le q<N,\quad j\in C.
 \]
 
-List the exponents increasingly as \(c_0<\cdots<c_{N-1}\). The first \(M-u\) columns are \(u,u+1,\ldots,M-1\), so \(c_i=u+i\ge i\) there. The remaining \(s+1\) columns are distinct members of \(\{M,\ldots,n\}\), so their \(\ell\)-th member is at least \(M+\ell\); the corresponding row index is \(M-u+\ell\le M+\ell\). Therefore \(i\le c_i\) for every \(i\).
-
-The Pascal-minor lemma already proved in the repository's pairwise Pascal witness obstruction says that for strictly increasing nonnegative integer sequences \(r_i,c_i\) with \(r_i\le c_i\),
+List the exponents increasingly as \(c_0<\cdots<c_{N-1}\). Since they are distinct integers at least \(u\), we have \(c_i\ge u+i\ge i\). The Pascal-minor lemma already proved in the repository's pairwise Pascal witness obstruction says that for strictly increasing nonnegative integer sequences \(r_i,c_i\) with \(r_i\le c_i\),
 \[
 \det\!\left[\binom{c_j}{r_i}\right]_{i,j=0}^{N-1}>0.
 \]
 Apply it with \(r_i=i\). The matrix \(P\) is invertible, so all \(A_j\) for \(j\in C\) vanish. All coefficients outside \(C\) were already zero, contradicting \(A_n=1\). This proves (1). \(\square\)
 
-No real-rootedness or collinearity assumption is used.
-
 ## 2. Application to every CA polynomial
 
-Let \(f\) be a nontrivial characteristic-zero Casas–Alvero polynomial of degree \(n\), with maximum multiplicity \(M\) and deficiency
+Let \(f\) be a nontrivial characteristic-zero Casas–Alvero polynomial of degree \(n\), with maximum root multiplicity \(M\) and deficiency
 \[
 \delta=n-M.
 \]
-The convex-hull boundary-witness lemma on this branch says that every common-root witness for a derivative of order \(q\ge M\) is an interior root label. Choose one such witness for each \(q=M,\ldots,n-1\). For each interior label \(a_i\), let \(K_i\) be the set of these derivative orders assigned to \(a_i\). The \(K_i\) partition the \(\delta\) orders.
+Choose one root of multiplicity \(M\), denoted \(A\). For every derivative order \(1\le q<M\), choose \(A\) as its common-root witness; this is valid by multiplicity. For every \(q=M,\ldots,n-1\), choose any Casas–Alvero witness. The boundary-witness lemma in the repository says that these top-order witnesses must be interior root labels.
 
-For any interior label \(a_i\) and **any other root** \(b\), the mixed Pascal lemma applies with \(S=K_i\):
+For each root label \(a_i\), let
 \[
-\boxed{m_i+m_b+|K_i|\le n.}\tag{2}
+S_i=\{q:m_i\le q\le n-1,\ \text{the selected witness for }f^{(q)}\text{ is }a_i\},
 \]
-Here \(m_i,m_b\) are the root multiplicities. In particular, if \(b\) is a maximum-multiplicity root distinct from \(a_i\), then
+where \(m_i\) is its multiplicity. For any other root \(b\) of multiplicity \(m_b\), apply (1):
 \[
-\boxed{|K_i|\le \delta-m_i.}\tag{3}
+\boxed{m_i+m_b+|S_i|\le n.}\tag{2}
 \]
-Equivalently, at least \(m_i\) of the top \(\delta\) derivative orders must be assigned to *other* interior labels:
+Consequently, if \(M^{(i)}=\max_{b\ne a_i}m_b\) is the largest multiplicity among the other roots, then
 \[
-\sum_{j\ne i}|K_j|=\delta-|K_i|\ge m_i.\tag{4}
+\boxed{|S_i|\le n-m_i-M^{(i)}.}\tag{3}
 \]
 
-This is the mixed interior–boundary strengthening: it does not require a second interior label as the comparison root. If \(a_i\) itself is a maximum-multiplicity root, use instead a root \(b\) of largest multiplicity among the other labels; (2) then gives
+This bound counts *all* derivative orders at least \(m_i\) assigned to \(a_i\), not only the top \(\delta\) orders. By the chosen assignment, every non-maximum root can only be assigned one of the top \(\delta\) orders, so for such a root \(a_i\), \(S_i\) is exactly its top-order witness set \(K_i\). Thus
+\[
+\boxed{|K_i|\le\delta-m_i\quad\text{for every non-maximum root }a_i.}\tag{4}
+\]
+Equivalently, at least \(m_i\) of the top \(\delta\) derivative orders must be witnessed at *other* interior labels:
+\[
+\sum_{j\ne i}|K_j|=\delta-|K_i|\ge m_i.\tag{5}
+\]
+If \(a_i\) itself has maximum multiplicity \(M\), (3) instead gives
 \[
 |K_i|\le n-M-M_2,
 \]
-where \(M_2\) is the second-largest root multiplicity.
+where \(M_2\) is the largest multiplicity among the remaining roots.
+
+This is a mixed interior–boundary restriction: the second root in (1) can be any root, and in particular can be a boundary root of maximum multiplicity. It does not require a second interior label.
 
 ### Exactly two interior labels
 
-The existing pairwise Pascal theorem shows that neither of two interior labels can have multiplicity \(M\), so a maximum root is a boundary label. Write the two interior roots as \(a,b\), with multiplicities \(u,v\). Their assignment sets partition all top derivative orders:
+The existing pairwise Pascal theorem shows that neither of two interior labels can have multiplicity \(M\), so a maximum root is a boundary label. Write the two interior roots as \(a,b\), with multiplicities \(u,v\). Their selected top-order witness sets partition all \(\delta\) orders:
 \[
 |K_a|+|K_b|=\delta.
 \]
-Apply (3) to each:
+Apply (4) to each:
 \[
 |K_a|\le\delta-u,\qquad |K_b|\le\delta-v.
 \]
 Consequently
 \[
-\boxed{|K_a|\ge v,\qquad |K_b|\ge u.}\tag{5}
+\boxed{|K_a|\ge v,\qquad |K_b|\ge u.}\tag{6}
 \]
-Thus the centroid/interior witness pattern cannot concentrate the top derivative orders at one of the two interior roots: each must witness at least as many top derivatives as the *other* root's multiplicity.
+Thus each interior label must witness at least as many top derivatives as the *other* interior root's multiplicity.
 
-This sharpens the bookkeeping in the existing two-interior-label boundary-maximum reduction. It does not by itself exclude the two-interior-label case. In that note's notation, (5) restricts the binary assignment set \(T\) by
-\[
-u\le |T|\le\delta-v.
-\]
-The remaining obstruction is still the branch where \(h(1)=0\) (and more generally the simultaneous Hermite conditions after \(M\)-fold integration); no universal resultant or incompatibility has been proved.
+This sharpens the bookkeeping in the existing two-interior-label boundary-maximum reduction. It does not exclude that case: the constraints in (6) are compatible with the available \(\delta\) orders, since the two interior multiplicities are part of the total deficiency.
 
-## 3. Why this does not yet close the growing-root-count gap
+## 3. Why this does not close the growing-root-count gap
 
-For \(t\ge3\) interior labels, (4) says every interior label must have at least its multiplicity many top-order witnesses elsewhere. These are genuine cross-label constraints, but they remain compatible with a growing number of interior labels and with the near-squarefree profile \(M=2\). When all interior multiplicities are \(1\), (4) merely says each selected label must have at least one top derivative witnessed away from itself.
+For three or more interior labels, (5) says every non-maximum interior label must have at least its multiplicity many top-order witnesses assigned elsewhere. These are genuine cross-label constraints, but they remain compatible with an increasing number of interior labels and with the near-squarefree profile \(M=2\). If all interior multiplicities are one, each label merely needs one top derivative witnessed away from itself.
 
-A tempting stronger statement would count the same missing Taylor coefficients against *two or more* comparison roots simultaneously. We do **not** use that claim. The repository's hostile examples for multipoint Pascal extensions show that naive multipoint row-counting can be singular even with distinct interior nodes and extra higher-derivative rows. The proof above deliberately uses one second root, where the Pascal minor is genuinely totally positive.
+A tempting stronger statement would count the same missing Taylor coefficients against *two or more* comparison roots simultaneously. We do not use that claim. The repository's hostile examples for multipoint Pascal extensions show that naive multipoint row-counting can be singular even with distinct interior nodes and extra higher-derivative rows. The proof above deliberately uses exactly two roots, where the Pascal minor is genuinely totally positive.
 
-The next general step would be a multi-root Hermite/Pascal statement that incorporates the *specific complete consecutive family* of high derivative witnesses, and survives those hostile sparse examples. No such statement is established here. Alternatively, one needs to combine the caps (2) for the same marked labels at different primes; (2) alone does not identify the same label across places.
+The remaining general task is to obtain a multi-root Hermite/Pascal statement that incorporates the *complete consecutive family* of high derivative witnesses and survives those hostile sparse examples, or to combine (2) for the same marked labels across different primes. The present inequality alone does not identify the same label across places and does not bound the number of interior labels.
 
 ## 4. Sharpness and exact computation
 
-The polynomial inequality (1) is sharp as a general polynomial statement. For \(1\le M<n\), take
+The polynomial inequality (1) is sharp. For any \(1\le u<n\), take
 \[
-f(X)=X^n-X^M,\quad a=0,\quad b=1,\quad
-S=\{M+1,\ldots,n-1\}.
+f(X)=X^n-X^u,\quad a=0,\quad b=1,\quad
+S=\{u+1,\ldots,n-1\}.
 \]
-The root at \(0\) has multiplicity \(u=M\), the root at \(1\) is simple, and \(f^{(q)}(0)=0\) for every \(q\in S\). Hence
+The root at zero has multiplicity \(u\), the root at one is simple, and \(f^{(q)}(0)=0\) for every \(q\in S\). Hence
 \[
-u+v+|S|=M+1+(n-M-1)=n.
+u+1+|S|=u+1+n-u-1=n.
 \]
-This is not a CA counterexample; it verifies that the numerical bound cannot be improved without using further CA structure.
+This is not a CA counterexample; it shows that the numerical bound cannot be improved without using further CA structure.
 
-The accompanying exact Python audit independently enumerates every cutoff \(M\), multiplicities \(1\le u,v\le M\), and every subset \(S\subseteq\{M,\ldots,n-1\}\), through \(n=14\). Whenever \(u+v+|S|>n\), it constructs the exact square Pascal minor from the proof and computes its determinant by fraction-free Bareiss elimination. The run checks 194,062 incidence patterns; 16,143 violating patterns all have strictly positive integer determinants. It also checks 190 sharp examples \(X^n-X^M\) through degree 20. This finite audit checks indexing and determinant arithmetic; the LGV proof above is the all-degree argument.
+The exact Python audit enumerates all feasible root multiplicities \(u,v\) (with \(u+v\le n\)) and every subset \(S\subseteq\{u,\ldots,n-1\}\), through degree 14. Whenever \(u+v+|S|>n\), it constructs the square Pascal minor from the proof and computes its determinant by fraction-free Bareiss elimination. The run checks **360,482** incidence patterns; all **180,241** violating patterns have strictly positive integer determinants. It also checks the **190** sharp examples \(X^n-X^u\) through degree 20. This finite audit checks indexing and determinant arithmetic; the LGV proof above is the all-degree argument.
 
-The small arithmetic consequence (5) is formalized in MixedBoundaryPascal.lean. Its axiom audit is part of the file. That Lean file formalizes the natural-number allocation consequence only; it does not pretend to formalize the complex-polynomial Pascal determinant proof.
+The Lean module formalizes the arithmetic witness-allocation consequences only; it does not pretend to formalize the complex-polynomial Pascal determinant proof. Its axiom audit is included in the file.
