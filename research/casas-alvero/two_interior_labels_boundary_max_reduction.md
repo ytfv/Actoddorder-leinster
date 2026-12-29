@@ -125,3 +125,49 @@ so |A|>1. The condition f(1)=0, using A≠1 and the same formula for R_{M+3,M}(1
 Both roots of this quadratic have squared modulus 2/[M(M+1)]<1, contradicting |A|>1.
 
 Therefore no nontrivial CA polynomial with exactly two interior root labels can have δ=2 or δ=3. This is an all-degree statement in M, not a finite-degree search. The unresolved two-interior case begins at δ≥4; the unrestricted many-interior-label case remains open.
+
+
+## Analytic elimination when δ=4
+
+The same two-interior configuration is also excluded for δ=4, uniformly in M. The two-endpoint restriction and the h(0)/h(1) dichotomy leave exactly six witness sets:
+\[
+T=\{2\},\{3\},\{2,3\},\{4\},\{2,4\},\{3,4\}.
+\]
+The corresponding monic centered polynomials h=f^(M), obtained directly from recurrence (3), are respectively
+\[
+\begin{array}{c|l}
+T&h(X)\\
+\{2\}&X^4-6X^2\\
+\{3\}&X^4-4X\\
+\{2,3\}&X^4-6X^2+8X\\
+\{4\}&X^4-1\\
+\{2,4\}&X^4-6X^2+5\\
+\{3,4\}&X^4-4X+3.
+\end{array}
+\]
+
+For a general h(X)=\sum_{j=0}^4 c_jX^j, the unique f with f^(M)=h and an M-fold root at A is
+\[
+f(X)=\sum_{j=0}^4 c_j\frac{j!}{(M+j)!}R_{M+j,M}(X;A).
+\]
+The identities
+\[
+R_{M+j,M}(0;A)=(-1)^M A^{M+j}\binom{M+j-1}{M-1},
+\]
+\[
+R_{M+j,M}(1;A)=(1-A)^M
+\sum_{s=0}^j\binom{M+s-1}{s}A^s
+\]
+show that f(0)=f(1)=0 is equivalent, since A≠0,1, to
+\[
+P_M(A):=\sum_{j=0}^4\frac{c_jA^j}{M+j}=0,
+\]
+\[
+Q_M(A):=\sum_{j=0}^4c_j\frac{j!}{(M+1)(M+2)\cdots(M+j)}
+\left(\sum_{s=0}^j\binom{M+s-1}{s}A^s\right)=0.
+\]
+The exact symbolic certificate [two_interior_delta_four_resultant.py](two_interior_delta_four_resultant.py) computes the numerator of Res_A(P_M,Q_M) for each of the six T.
+
+For T={2},{3},{2,3},{4},{3,4}, after substituting M=t+2, every coefficient of the resultant numerator has one strict sign, so it is nonzero for every integer t≥0. For T={2,4}, the exact Sturm variation counts of the shifted resultant numerator at t=0,1,2,+∞ are 3,3,2,2. Hence it has no root in [0,1], exactly one root in (1,2), and no root in [2,+∞); in particular it has no nonnegative integer root. Thus all six resultants are nonzero for every integer M≥2. No complex A can satisfy both f(0)=0 and f(1)=0.
+
+Consequently the exactly-two-interior-label case is excluded for δ=2,3,4 in all degrees. This is a general deficiency restriction, not a finite-degree search. The argument still does not control δ≥5, nor does it handle three or more interior labels.
