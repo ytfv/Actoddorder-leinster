@@ -1,6 +1,6 @@
 # Frobenius cluster quotient and marked-witness descent
 
-**Status (29 December 2026).** An all-degree necessary condition derived from the zero-cover hypothesis. It combines the binomial-normalized Hasse recurrence with the characteristic-\(p\) Frobenius reduction and retains the actual witness labels. It is not a proof of the unrestricted Casas–Alvero conjecture. The exceptional quotient case below is real and prevents a stronger estimate from the quotient alone; its first characteristic-zero lift layer is subsequently excluded by [critical_witness_coefficient_lift.md](critical_witness_coefficient_lift.md).
+**Status (29 December 2026): synthesis and strategy audit, not a novelty claim.** The Frobenius quotient descent is already recorded in [unbounded_root_count_quotient_and_load_bounds.md](unbounded_root_count_quotient_and_load_bounds.md), and the stronger all-index normalized Appell-witness sequence is already recorded in [frobenius_contraction_marked_witnesses.md](frobenius_contraction_marked_witnesses.md). The exact characteristic-zero lift then closes the entire range \(q\le\delta<2q\) in [critical_witness_coefficient_lift.md](critical_witness_coefficient_lift.md), including the exceptional quotient congruence \(N\equiv1\pmod p\). The genuinely additional combinatorial calculation in this note is the exact valuation of every binary descent word in the endpoint model \(\delta=q\); since that endpoint is already excluded by the lift theorem, this calculation is a limitation of the binary-only strategy, not progress on the remaining \(\delta\ge2q\) range.
 
 ## 1. The quotient theorem
 
@@ -323,6 +323,37 @@ If \(1\le k\le n-1\) is divisible by two distinct prime powers \(q_p,q_s\), then
 \tag{6}
 \]
 In particular, the quotient-centroid residue classes for two primes must intersect the same actual witness set whenever the corresponding indices coincide. This is a genuine cross-prime restriction on marked labels, rather than an unmarked multiplicity-profile test.
+
+### Exact vacuity of cross-prime intersections in the deficiency-one quotient
+
+In the exceptional quotient branch \(N\equiv1\pmod p\), the condition (6) is actually vacuous at every common index coming from a *different* prime power.
+
+The quotient is
+\[
+S_p(X)=X^{N-1}(X-1)=X^N-X^{N-1}.
+\]
+For \(1\le\ell\le N-1\),
+\[
+S_p^{[N-\ell]}(X)
+=\binom N\ell X^\ell-\binom{N-1}{\ell-1}X^{\ell-1}.
+\tag{6a}
+\]
+Write \(N=1+pA\). If \(p\nmid\ell\) and \(\ell\not\equiv1\pmod p\), Lucas's theorem makes both binomial coefficients in (6a) zero modulo \(p\), so the derivative is identically zero. If \(\ell=1+pB\), Lucas gives
+\[
+\binom N\ell\equiv\binom AB
+\equiv\binom{N-1}{\ell-1}\pmod p.
+\]
+Thus in this case the derivative is either zero or a scalar multiple of
+\[
+X^{\ell-1}(X-1).
+\]
+For \(\ell\ge2\), both quotient roots \(0\) and \(1\) are roots of this polynomial.
+
+Now let \(q_s=s^{v_s(n)}\) be a different exact prime-power divisor of \(n\). Then \(p\nmid q_s\) and \(q_s\ge2\). At a common index \(k=q_pq_s\le\delta\), the quotient order is \(\ell=q_s\), so the derivative root condition accepts **both** residue classes \(0,1\), or is identically zero. Consequently
+\[
+\mathcal A_{p,q_s}=\{\text{all original root labels}\}.
+\]
+The same is true with \(p,s\) interchanged whenever the corresponding quotient is also deficiency one. Hence the cross-prime intersection (6) supplies no restriction at all in the simultaneous deficiency-one branch. This is an exact obstruction to trying to close that branch by intersecting only the first-level quotient derivative root sets; higher lift information or a quotient of deficiency at least two is necessary.
 
 The condition is not automatically contradictory: if \(q_pq_s>n-1\), there is no common divisible index, and even when there is one, the quotient derivative root sets may intersect. The most useful portion for the original zero-cover gap is the subrange \(k\le\delta\). A complete proof would need to show that the intersections in (6), across enough common indices, are incompatible with the characteristic-zero witness equations.
 
