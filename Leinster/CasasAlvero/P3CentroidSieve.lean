@@ -161,7 +161,7 @@ theorem p3_two_block_2_18_is_hasseCA_at_endpoints :
 
 #print axioms p3_no_three_nonzero_coefficients
 #print axioms p3_patterns_are_classified
-#print axioms p3_first_six_force_9_11
+#print axioms p3_other_six_force_9_11
 #print axioms p3_last_profile_patterns
 #print axioms p3_two_block_11_9_fails
 #print axioms p3_two_block_2_18_is_hasseCA_at_endpoints
