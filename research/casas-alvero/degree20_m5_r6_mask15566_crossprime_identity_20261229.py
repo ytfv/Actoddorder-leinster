@@ -1,27 +1,20 @@
 #!/usr/bin/env python3
 """Exact cross-prime exclusion certificate for degree-20 M=5 mask J=15566.
 
-Uses only the Python standard library. Run from any directory; source data are
-read from the directory containing this script (or pass no arguments).
-
-The p=19 phase projection is an upstream input. This script validates the
-stored phase record and its residual polynomial, and independently replays
-all four p=17 witness branches by integer arithmetic.
+Uses only the Python standard library. The p=19 phase record and the p=17
+survivor classification are transcribed as explicit upstream inputs below.
+This verifier independently checks the residual-polynomial factorization,
+the exact coefficient identity, and all sixteen p=17 residue branches; it
+does not regenerate the global p=19 phase projection.
 """
 from __future__ import annotations
 
 import json
 from math import comb
-from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
 J = 15566
 P = 17
 P19 = 19
-
-
-def mod(x: int, p: int) -> int:
-    return x % p
 
 
 def poly_mul_mod(a: list[int], b: list[int], p: int) -> list[int]:
