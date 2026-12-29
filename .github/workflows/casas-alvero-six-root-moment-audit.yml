@@ -6,6 +6,7 @@ on:
       - assistant/casas-alvero-six-root-moment-audit-20261229
     paths:
       - research/casas-alvero/degree20_six_root_moment_audit.py
+      - research/casas-alvero/degree20_six_root_groebner_moment.py
       - research/casas-alvero/degree20_six_root_groebner_exclusion.py
       - .github/workflows/casas-alvero-six-root-moment-audit.yml
 
@@ -42,4 +43,4 @@ jobs:
       - name: Install SymPy
         run: python -m pip install sympy==1.14.0
       - name: Verify exact witness systems
-        run: python research/casas-alvero/degree20_six_root_groebner_exclusion.py --shard ${{ matrix.shard }} --shards 4
+        run: python research/casas-alvero/degree20_six_root_groebner_moment.py --shard ${{ matrix.shard }} --shards 4
