@@ -90,3 +90,12 @@ The specialist reports all C branches excluded. Continue independent proof audit
 For K=F19[r]/h above, verify h irreducible by \(r^{19^{17}}=r\) and gcd(h,X^19−X)=1. Let Pmon=Pnorm/(6−2r), f4=product(X−α) for α=1,r,u,v. Directly check f4 divides Pmon and gcd(Pmon,Pmon')=1. For Q=Pmon/f4 of degree13 and q=19^17, test \(X^{q^{13}}\equiv X\bmod Q\) and gcd(Q,X^q−X)=1; alternatively DDF checks k=1,…,6 suffice to prove the residual degree-13 factor is irreducible. Enumerate (0,1,r,u,v)^3 and check the unique triple.
 
 For rational double residues 9,13 in r=1 case, choose integer lifts; differences due to residue arithmetic have valuation≥1, greater than 2s. In normalized P_t, if a relative shift η from a double residue has valuation τ<s, the unit quadratic contribution η² dominates all tP1 changes (P1 vanishes at the residue) and all t² terms, contradiction. Therefore corrections have relative order at least t. First H4/19 variation is t·linear(r), multiplying A−3X^17 which vanishes to order2 at a repeated root; second H5 term uses residue alone. These facts justify omitting unknown higher H4 variation in the displayed P2 evaluation. Independent recheck remains required.
+
+
+## Independent coordinator verification of the two H3-unit cases
+
+The finite-field residue enumeration and second-order Hensel test for the first two hard supports have now been independently reconstructed in [degree20_six_support_residue_audit.py](degree20_six_support_residue_audit.py), using only the Python standard library. The verifier checks irreducibility of its degree-10 field modulus by Rabin's criterion, factors the squarefree initial polynomial over \(\mathbb F_{19^{10}}\) with deterministic-seed Cantor–Zassenhaus, and enumerates every compatible residue tuple.
+
+It reproduces 49 and 289 total tuples for the two cases. After excluding the one-value patterns, there are 42 and 238 simple-root tuples, all rejected by the second-order compatibility equation. The double-root counts are 6 and 49: no signed first-order branch exists in the first case; in the second, exactly 15 survive first order, all with the double root only at the zero-weight second coordinate, and all 15 fail the second-order test. The verifier is now included in GitHub Actions.
+
+This independently checks the finite-field and Taylor arithmetic only. The Newton-polygon hypotheses, residue initial forms, and full characteristic-zero lifting argument remain separate proof obligations. The two higher-degeneracy supports \([2,4,10,17,18,19]\) and \([4,10,16,17,18,19]\) remain open.
