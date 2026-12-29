@@ -29,3 +29,8 @@ jobs:
         run: python -m py_compile research/casas-alvero/degree20_p5_multiplicity_profiles.py
       - name: Check p=5 simple-root multiplicity profiles
         run: python research/casas-alvero/degree20_p5_multiplicity_profiles.py
+      - name: Check p-adic root-moment descent
+        run: |
+          cd research/casas-alvero
+          python -m unittest -v test_degree20_p19_moment_descent.py
+          python degree20_p19_moment_descent.py
