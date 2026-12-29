@@ -1,6 +1,6 @@
 # Degree-20 support-size-six frontier
 
-**Status:** Exact necessary-condition census. It is not an exclusion of the 14 supports and not a degree-20 solution.
+**Status:** Exact necessary-condition census, now followed by corrected local exclusions of all nine H2-unit supports and the direct p=13 three-index case. Four named hard supports remain; this is not a degree-20 solution.
 
 After the size-five candidate proof in [sparse_five_support.md](sparse_five_support.md), support size six is the next case. There are
 \[
@@ -27,7 +27,7 @@ leaves 14 supports:
 
 The census is implemented in [size6_filter.js](size6_filter.js) and independently in [size6_filter.py](size6_filter.py). Both assert the exact total, first-stage count, and final ordered list. The GitHub Actions workflow runs both implementations.
 
-The next mathematical step is to exploit the structure of the 14 supports, especially their reductions at 13 and 17, and then extend the \(19\)-adic Taylor/Newton analysis without assuming that distinct witnesses have identical higher-order lifts.
+The fourteen supports above are the initial necessary-condition frontier. The direct p=13 triple exclusion and the corrected H2-unit calculation below leave four named hard configurations A--D, detailed in [degree20_six_support_checkpoint.md](degree20_six_support_checkpoint.md).
 
 
 ## Additional exact exclusion: at most two nonzero witness values
@@ -39,10 +39,19 @@ The script [size6_two_value.py](size6_two_value.py) checks all \(14\cdot31=434\)
 Therefore the five remaining support-index witnesses cannot all lie in \(\{1,x\}\) for any single value \(x\). Equivalently, at least **two distinct values other than 1** must occur among those five witnesses. The argument does not prove three distinct non-1 values; that stronger statement would be an overcount. This is a stronger local restriction, but it does not yet eliminate the 14 supports.
 
 
-## Exploratory H2-unit raw Taylor calculation — no exclusion established
+## Independent H2-unit Hensel exclusion (29 December 2026)
 
-The file [size6_h2_unit_exclusion.py](size6_h2_unit_exclusion.py) explores the nine supports with \(H_2(1)/19\ne0\). It enumerates the leading \(\mu_{17}\)-residue patterns and evaluates raw quadratic/cubic homogeneous pieces of \(G=f(1)/19\).
+The older [size6_h2_unit_exclusion.py](size6_h2_unit_exclusion.py) remains exploratory: it omits the first Hensel corrections and is not an exclusion certificate. The corrected independent audit is [degree20_six_support_h2unit_hensel_audit.py](degree20_six_support_h2unit_hensel_audit.py), with its derivation in [degree20_six_support_h2unit_hensel_audit.md](degree20_six_support_h2unit_hensel_audit.md).
 
-**This is not an exclusion certificate.** The calculation does not include the first Hensel corrections to the leading witness residues. Since \(G\) has a nonzero linear part, those corrections contribute at the same order as the displayed quadratic term and may cancel it. The script is retained for exploratory residue data but is deliberately excluded from proof CI.
+The simple-root correction is
+\[
+\delta(z)=\gamma z(z-1),\qquad
+\gamma=\frac{A_3(0)-A_2(0)}{17A_2(0)}\pmod{19}.
+\]
+It changes the second-order equation to
+\[
+Q_G(r)+\gamma\sum_i E_i r_i^2=0,
+\]
+using the first-order relation \(E\cdot r=0\). Exact enumeration in \(\mathbb F_{19^8}\), together with the two-value witness exclusion from [size6_two_value.py](size6_two_value.py), gives no corrected-quadratic patterns in seven supports. The two remaining supports each have 16 patterns; their cubic residuals are \(z(z^2-3)\) and \(14\), respectively, and are nonzero. On these forced coordinate subspaces, the terms involving the next root correction vanish. Thus all nine H2-unit supports are excluded under the stated p=19 root-fibre and two-value hypotheses.
 
-Accordingly, the certified support-size-six frontier remains the 14 supports listed above, subject only to the separately documented direct characteristic-13 and case-specific Hensel exclusions. No reduction to five supports follows from the raw Taylor script. A valid H2-unit exclusion must derive the next root-polynomial coefficient and include its uniquely determined simple-root corrections in the next \(G\)-equation, as done in the separate Case-C audits.
+Together with the direct characteristic-13 three-index exclusion, this reduces the initial fourteen-support frontier to the four hard configurations A--D in [degree20_six_support_checkpoint.md](degree20_six_support_checkpoint.md). The other four cases retain separate valuation and applicability proof obligations. This is not a degree-20 proof or a solution of the unrestricted conjecture.
