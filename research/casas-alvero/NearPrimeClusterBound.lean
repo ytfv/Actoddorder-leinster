@@ -1,5 +1,6 @@
 import Mathlib.Algebra.Polynomial.Degree.Lemmas
 import Mathlib.Algebra.CharP.Lemmas
+import Mathlib.Algebra.Polynomial.HasseDeriv
 import Mathlib.Tactic
 
 open Polynomial
@@ -37,4 +38,101 @@ theorem cluster_bound (p u m : ℕ) [Fact p.Prime] [CharP K p]
   omega
 
 #print axioms cluster_bound
+theorem hasse_eval_descending (P : K[X]) (j : ℕ) (hj : j≤P.natDegree) (w : K) :
+    (hasseDeriv (P.natDegree-j) P).eval w =
+      ∑ i ∈ Finset.range (j+1), ((P.natDegree-i).choose (j-i):K) *
+        P.coeff (P.natDegree-i) * w^(j-i) := by
+  let n := P.natDegree
+  have hdeg : (hasseDeriv (n-j) P).natDegree<j+1 := by
+    have ht := natDegree_hasseDeriv_le P (n-j)
+    change (hasseDeriv (n-j) P).natDegree ≤ n-(n-j) at ht
+    have hnj : j≤n := hj
+    omega
+  change (hasseDeriv (n-j) P).eval w = _
+  rw [eval_eq_sum_range' hdeg]
+  rw [← Finset.sum_range_reflect (fun k => (hasseDeriv (n-j) P).coeff k * w^k) (j+1)]
+  apply Finset.sum_congr rfl
+  intro i hi
+  have hij : i≤j := by have := Finset.mem_range.mp hi; omega
+  have hnj : j≤n := hj
+  simp only [Nat.add_sub_cancel]
+  rw [hasseDeriv_coeff, show j-i+(n-j)=n-i by omega,
+      Nat.choose_symm_of_eq_add (show n-i=(n-j)+(j-i) by omega)]
+
+
+/-- Every vanishing binomial coefficient forces the corresponding descending
+coefficient of the CA polynomial to vanish, in arbitrary characteristic.
+This is stronger than just the prime-power-divisibility support statement. -/
+theorem triangular_binomial_support (n δ : ℕ) (a w : ℕ → K)
+    (hw : ∀ j : ℕ, 0 < j → j ≤ δ →
+      ∑ i ∈ Finset.range (j+1), ((n-i).choose (j-i):K)*a i*(w j)^(j-i)=0) :
+    ∀ j : ℕ, j≤δ → (n.choose j : K)=0 → a j=0 := by
+  intro j
+  induction j using Nat.strong_induction_on with
+  | ind j ih =>
+    intro hjδ hjzero
+    have hj : 0 < j := by
+      by_contra h
+      have hh : j=0 := by omega
+      subst j
+      simp at hjzero
+    have he := hw j hj hjδ
+    rw [Finset.sum_range_succ] at he
+    simp only [Nat.sub_self, Nat.choose_zero_right, Nat.cast_one, one_mul, pow_zero, mul_one] at he
+    have hz : (∑ i ∈ Finset.range j, ((n-i).choose (j-i):K)*a i*(w j)^(j-i))=0 := by
+      apply Finset.sum_eq_zero
+      intro i hi
+      have hij := Finset.mem_range.mp hi
+      by_cases hi0 : (n.choose i : K)=0
+      · rw [ih i hij (hij.le.trans hjδ) hi0, mul_zero, zero_mul]
+      · have hc : (n.choose j : K)*(j.choose i : K) =
+            (n.choose i : K)*((n-i).choose (j-i):K) := by
+          have hnat := Nat.choose_mul (n:=n) (k:=j) (s:=i) hij.le
+          simpa only [Nat.cast_mul] using congrArg (fun t : ℕ => (t : K)) hnat
+        rw [hjzero,zero_mul] at hc
+        have h0 : ((n-i).choose (j-i):K)=0 := (mul_eq_zero.mp hc.symm).resolve_left hi0
+        rw [h0,zero_mul,zero_mul]
+    rwa [hz,zero_add] at he
+
+/-- Positive-characteristic Hasse witnesses constrain the full support to
+Lucas-allowed exponents, with no condition that p divides the degree. -/
+theorem CA_binomial_support (P : K[X])
+    (hCA : ∀ j : ℕ, 0 < j → j < P.natDegree → ∃ w : K,
+      P.eval w=0 ∧ (hasseDeriv j P).eval w=0) :
+    ∀ k : ℕ, (P.natDegree.choose k : K)=0 → P.coeff k=0 := by
+  classical
+  let n := P.natDegree
+  have hwex (j : ℕ) : ∃ w : K, (0<j ∧ j<n) →
+      (hasseDeriv (n-j) P).eval w=0 := by
+    by_cases hj : 0<j ∧ j<n
+    · obtain ⟨w,_,hw⟩ := hCA (n-j) (by omega) (by omega)
+      exact ⟨w,fun _ => hw⟩
+    · exact ⟨0, fun h => (hj h).elim⟩
+  choose w hw using hwex
+  have htri : ∀ j : ℕ, 0<j → j≤n-1 →
+      ∑ i ∈ Finset.range (j+1), ((n-i).choose (j-i):K)*
+        P.coeff (n-i)*(w j)^(j-i)=0 := by
+    intro j hj hle
+    have hjn : j<n := by omega
+    have hh := hw j ⟨hj,hjn⟩
+    have he := hasse_eval_descending P j hjn.le (w j)
+    exact he.symm.trans hh
+  have hsup := triangular_binomial_support n (n-1) (fun i => P.coeff (n-i)) w htri
+  intro k hk
+  by_cases hkn : k≤n
+  · have hkp : 0<k := by
+      by_contra hh
+      have h0 : k=0 := by omega
+      subst k
+      simp at hk
+    have hzero : (n.choose (n-k) : K)=0 := by
+      change (n.choose k : K)=0 at hk
+      rw [Nat.choose_symm hkn]
+      exact hk
+    have he := hsup (n-k) (by omega) hzero
+    rwa [show n-(n-k)=k by omega] at he
+  · exact coeff_eq_zero_of_natDegree_lt (Nat.lt_of_not_ge hkn)
+
+#print axioms CA_binomial_support
+
 end CasasAlvero.NearPrimeClusterBound
