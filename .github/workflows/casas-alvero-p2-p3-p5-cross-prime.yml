@@ -4,13 +4,10 @@ on:
   push:
     branches:
       - assistant/degree20-p2-p3-p5-cross-prime-sieve-20261229
-  pull_request:
-    paths:
-      - research/casas-alvero/degree20_p2_p3_p5_cross_prime_sieve.py
-      - research/casas-alvero/degree20_p2_p3_p5_cross_prime_sieve.md
-      - research/casas-alvero/degree20_p2_p3_p5_projective_exclusion.py
-      - research/casas-alvero/degree20_p2_p3_p5_projective_exclusion.md
-      - .github/workflows/casas-alvero-p2-p3-p5-cross-prime.yml
+
+concurrency:
+  group: casas-alvero-p2-p3-p5-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   exact-cross-prime-sieve:
