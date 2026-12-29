@@ -96,12 +96,12 @@ Separating the maximum-multiplicity label \(\alpha\) from the remaining total we
 \[
 \begin{aligned}
 V(f)
-&\le\frac1n\left(M\delta+\frac{\delta^2}{2}\right)
+&\le\frac1n\left(M\delta+\frac{\delta(\delta-1)}{2}\right)
        D_{\rm roots}^2\\
-&=\delta\left(1-\frac{\delta}{2n}\right)D_{\rm roots}^2.
+&=\delta\left(1-\frac{\delta+1}{2n}\right)D_{\rm roots}^2.
 \end{aligned}\tag{3}
 \]
-Indeed, the pairs involving \(\alpha\) have total weight \(M\delta\), while the sum of pair weights among all other labels is at most \(\delta^2/2\).
+Indeed, the pairs involving \(\alpha\) have total weight \(M\delta\), while the sum of pair weights among all other labels is at most \(\delta(\delta-1)/2\), since \(\sum_{i\ne\alpha}m_i^2\ge\sum_{i\ne\alpha}m_i=\delta\).
 
 The centroid itself is close to \(\alpha\):
 \[
@@ -115,7 +115,7 @@ On the other hand, (2) and (3) give, uniformly for every \(1\le k\le\delta\),
 |w_k-c|^2
 &\le V(f^{(n-k)})\\
 &\le\frac{\delta(\delta-1)}{n(n-1)}
-       \,\delta\left(1-\frac{\delta}{2n}\right)
+       \,\delta\left(1-\frac{\delta+1}{2n}\right)
        D_{\rm roots}^2.
 \end{aligned}
 \]
@@ -123,7 +123,7 @@ Consequently, with
 \[
 s_{n,\delta}
 =\sqrt{\frac{\delta-1}{n-1}
-                 \left(1-\frac{\delta}{2n}\right)},
+                 \left(1-\frac{\delta+1}{2n}\right)},
 \]
 we have
 \[
@@ -158,7 +158,7 @@ Therefore
 \varepsilon_{n,\delta}
 =\frac{\delta}{n}\left(
 1+\sqrt{\frac{\delta-1}{n-1}
-                 \left(1-\frac{\delta}{2n}\right)}
+                 \left(1-\frac{\delta+1}{2n}\right)}
 \right).
 }\tag{6}
 \]
