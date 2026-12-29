@@ -254,3 +254,22 @@ The degree-20 case is still open; these five require higher-order lifting.
 - Independently derived the exceptional U=(3,4,10,18) case split and checked its exact polynomial identities. The key identities are H=tH1 with H1≡2, J≡12, G linear part 4u+17w+17t, and the two finite-field gcds for P(X)=5X^17+12X+2. The t=0 and t≠0 cases both contradict the exact parent-root equation. See [size5-exceptional-case.md](size5-exceptional-case.md) and [size5_exceptional_case.py](size5_exceptional_case.py).
 - **Conclusion:** all degree-20 supports of size at most five are excluded. Together with the four-support result, a hypothetical degree-20 counterexample must have at least six nonleading nonzero binomial coefficients. The existing exact size-six frontier has 14 candidates; it remains unresolved.
 - This is not a degree-20 proof or a solution of the unrestricted conjecture. The p-adic algebraic-realization bridge and the finite certificates still need Lean formalization and independent external review. No novelty claim is made.
+
+## Independent degree-20 six-support audit additions (29 December 2026)
+
+The 14-support frontier has been sharpened as follows:
+
+- The p=19 all-unit normalization is justified by the simple-root fibre argument: modulo 19 the centered polynomial is (X(X-1)^{19}), and the exact root 0 is the unique root reducing to 0. Every nonzero support-index witness therefore reduces to 1.
+- The candidate ((3,4,9,10,12,19)) is excluded by a **direct characteristic-13** three-index calculation. Its binomial-basis reduction has surviving indices ((3,4,19)); [degree20_p13_three_support_exclusion.js](degree20_p13_three_support_exclusion.js) uses exact integer binomial coefficients and checks the algebraic gcd system over (mathbb F_{13}). This is not an application of the large-prime characteristic-zero reduction theorem at p=13.
+- The two H3-unit cases ((2,4,10,12,18,19)) and ((3,4,10,13,18,19)) have independent exact finite-field Hensel arithmetic checks in [degree20-six-support-hensel-audit.py](degree20-six-support-hensel-audit.py), cross-checked by [degree20_six_support_residue_audit.py](degree20_six_support_residue_audit.py). The 49/289 residue-tuple counts, double-root sign conditions, and zero second-order survivors are reproduced. The valuation/Newton-polygon bridge still needs a consolidated proof.
+- Case C with (e=0,d\ne0) is independently excluded in [degree20_caseC_e0d1_audit.py](degree20_caseC_e0d1_audit.py): the factor degrees (1,4,5,6), irreducibility checks, factor-field enumerations, and mixed-degree argument leave only ((a,b,c)=(1,1,1)), contradicting the exact two-value exclusion.
+- Case C with (d=0,e\ne0) has a separate exact audit in [degree20_caseC_d0e1_audit.py](degree20_caseC_d0e1_audit.py). Case C with (d=e=0) and (d,e\ne0) remains to be independently closed.
+- The final case-D checkpoint reports exclusions of all its valuation branches, and the generic quotient-ring calculation has been independently reproduced by the coordinator. The earlier branch calculations and the full applicability bridge still need a consolidated hostile audit; do not yet promote this to a completed formal exclusion.
+
+The nine H2-unit supports are separately eliminated by [size6_h2_unit_exclusion.py](size6_h2_unit_exclusion.py). Thus the active size-six work is now concentrated in the four supports
+[
+(2,4,10,12,18,19), (2,4,10,17,18,19),(3,4,10,13,18,19), (4,10,16,17,18,19),
+]
+with the first and third having independently checked finite-field Hensel arithmetic, the second having the two remaining case-C branches, and the fourth awaiting consolidated audit of its reported branch exclusions.
+
+The CI workflow has been extended to execute the new direct-p13, Taylor, Hensel, and case-C factor-field audit scripts. The unrestricted Casas–Alvero conjecture remains open; no degree-20 proof is claimed.
