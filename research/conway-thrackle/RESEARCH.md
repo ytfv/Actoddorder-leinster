@@ -23,7 +23,7 @@ The rows of \(U,V\) are interval indicators. Applying the discrete-difference ma
 \(T=J+K_AK_B+K_BK_A+U^TU+V^TV\), with \(K_A,K_B\) the two total-order matrices.
 
 Full proof and nonclaims: mixed_defect_quotient_reduction.md.
-Dependency-free exact checker: mixed_interval_rank_certificate.js. Its interval-rank identity was independently replayed on 66,066 exhaustive even-interval families (through \(M=8\)) and 3,000 deterministic random multigraph families (through \(M=64\)). This is a reduction of the last matrix equation, not its solution; the Conway/figure-eight exclusion remains open.
+Dependency-free exact checker: mixed_interval_rank_certificate.js. Its interval-rank identity was independently replayed on 66,066 exhaustive even-interval families (through \(M=8\)) and 3,000 deterministic random multigraph families (through \(M=64\)); the checker also tests the mixed-order matrix identity on 3,000 deterministic random pairs of permutations (through \(M=32\)). These are finite consistency checks, not substitutes for the algebraic proofs in the note. This is a reduction of the last matrix equation, not its solution; the Conway/figure-eight exclusion remains open.
 
 ## Parallel independent work
 1. Topology: touching rotation, arc winding and topology of two even cycles.
