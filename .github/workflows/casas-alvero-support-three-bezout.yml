@@ -12,6 +12,7 @@ on:
   pull_request:
     branches:
       - main
+      - casas20-support3-witness-sweep
     paths:
       - "Leinster/CasasAlvero/support_three_witness_bezout_certificates.py"
       - "Leinster/CasasAlvero/verify_support_three_witness_bezout_certificates.py"
