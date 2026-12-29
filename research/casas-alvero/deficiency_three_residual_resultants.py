@@ -61,12 +61,30 @@ expected = {
     "BB": -2 * (M + 1)**2 * (M + 2)
           * (3*M**4 + 19*M**3 + 27*M**2 - 15*M - 16),
 }
+def sylvester_determinant(left, right):
+    """The 4x4 Sylvester determinant for two quadratic polynomials."""
+    lc, lb, la = Poly(left, b).all_coeffs()
+    rc, rb, ra = Poly(right, b).all_coeffs()
+    matrix = Matrix([
+        [lc, lb, la, 0],
+        [0, lc, lb, la],
+        [rc, rb, ra, 0],
+        [0, rc, rb, ra],
+    ])
+    return factor(matrix.det())
+
+
 actual = {
-    "CC": factor(resultant(P, Q1, b)),
-    "CB": factor(resultant(P, S, b)),
-    "BC": factor(resultant(R, Q1, b)),
-    "BB": factor(resultant(R, S, b)),
+    "CC": sylvester_determinant(P, Q1),
+    "CB": sylvester_determinant(P, S),
+    "BC": sylvester_determinant(R, Q1),
+    "BB": sylvester_determinant(R, S),
 }
+# Cross-check the explicit Sylvester determinants against SymPy resultants.
+assert factor(actual["CC"] - resultant(P, Q1, b)) == 0
+assert factor(actual["CB"] - resultant(P, S, b)) == 0
+assert factor(actual["BC"] - resultant(R, Q1, b)) == 0
+assert factor(actual["BB"] - resultant(R, S, b)) == 0
 for key in expected:
     assert factor(actual[key] - expected[key]) == 0, (key, actual[key])
 
@@ -84,6 +102,6 @@ for m in range(1, 501):
     assert t4 > 0
 
 print("PASS: Q and all four derivative-evaluation identities verified symbolically.")
-print("PASS: all four resultant factorizations verified identically in M.")
+print("PASS: all four 4x4 Sylvester determinants and resultant factorizations verified identically in M.")
 print("PASS: auxiliary sign factors checked for every 1 <= M <= 500.")
 print("The unrestricted positive-integer M conclusion uses the note's inequalities.")
