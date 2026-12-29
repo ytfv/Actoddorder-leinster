@@ -8,7 +8,7 @@ function pairPossible(n,a,b,p) {
   const trim=f=>{while(f.length && f.at(-1)===0) f.pop(); return f;};
   const inv=x=>{for(let j=1;j<p;j++) if(mod(j*x,p)===1) return j; throw Error("zero inverse");};
   const rem=(f,g)=>{let r=f.slice(),v=inv(g.at(-1)); while(r.length>=g.length){const k=r.length-g.length,t=mod(r.at(-1)*v,p);for(let j=0;j<g.length;j++)r[j+k]=mod(r[j+k]-t*g[j],p);trim(r);}return r;};
-  const add=(f,g)=>trim(Array.from({length:Math.max(f.length,g.length)},(_,i)=>mod((f[i]||0)+(g[i]||0,p))));
+  const add=(f,g)=>trim(Array.from({length:Math.max(f.length,g.length)},(_,i)=>mod((f[i]||0)+(g[i]||0),19)));
   const mono=(v,k)=>mod(v,p)===0?[]:[...Array(k).fill(0),mod(v,p)];
   const P=add(add([mod(1+A,p)],mono(-c,b)),mono(-A*e,b-a));
   const Q=add(mono(1-c,a),[mod(A*(1-e),p)]);
