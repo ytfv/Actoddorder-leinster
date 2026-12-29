@@ -1,6 +1,8 @@
-# Degree 20, M=5, mask 467: restricted certificates and open phase-coverage gap
+# Historical intermediate checkpoint: degree-20 M=5 mask 467 restricted certificates
 
-**Current status: NOT EXCLUDED.** The prior complete-exclusion claim was withdrawn after the phase-coverage audit. The full nonzero-active (c0=13) branch, including all mixed phases, is now excluded by degree20_m5_r6_mask467_nonzero_phase_E2_resultant_20261229.md. The all-zero-active (c0=0) branch remains open.
+**Superseded status:** this file records the correct intermediate conclusion before the E2--E5 lift. The local mask is now fully excluded by [degree20_m5_r6_mask467_full_exclusion_E2_E5_20261229.md](degree20_m5_r6_mask467_full_exclusion_E2_E5_20261229.md). The nonzero-active branch is covered by the E2/resultant certificate; the all-zero-active branch is now forced through E2, E3, E4, and E5 to all-zero outer phases, after which the exact 256-assignment deeper-root sieve closes it.
+
+**Historical status at this checkpoint: NOT EXCLUDED.** The prior complete-exclusion claim was withdrawn after the phase-coverage audit. The full nonzero-active (c0=13) branch, including all mixed phases, is now excluded by degree20_m5_r6_mask467_nonzero_phase_E2_resultant_20261229.md. The all-zero-active (c0=0) branch remains open.
 1. nonzero-active branch: full exact E2/resultant proof in degree20_m5_r6_mask467_nonzero_phase_E2_resultant_20261229.md (the older specialised E/F certificates remain valid for their narrower assignments);
 2. all-zero-active branch: only the restricted {0,t} assignments are covered by degree20_m5_r6_mask467_deeper_branch_bezout_20261229.js; nonzero thirteenth-root phases and any mixed deeper-root lifts remain open.
 
@@ -259,4 +261,4 @@ The active variables are only \(8,10,18\); the free indices \(7,14,15,16,17\) do
 
 ## Update: the nonzero-active branch is now fully excluded
 
-The earlier coverage objection for the c0=13 branch is resolved by [degree20_m5_r6_mask467_nonzero_phase_E2_resultant_20261229.md](degree20_m5_r6_mask467_nonzero_phase_E2_resultant_20261229.md). That proof retains all phases of the free indices and uses the exact quadratic part of E plus a resultant/Bezout certificate to exclude the entire nonzero-active branch. The c0=0 branch remains open. Accordingly the overall status at the top of this file remains NOT EXCLUDED.
+The earlier coverage objection for the c0=13 branch is resolved by [degree20_m5_r6_mask467_nonzero_phase_E2_resultant_20261229.md](degree20_m5_r6_mask467_nonzero_phase_E2_resultant_20261229.md). That proof retains all phases of the free indices and uses the exact quadratic part of E plus a resultant/Bezout certificate to exclude the entire nonzero-active branch. The c0=0 branch remains open. That was the status when this intermediate note was written. The later E2--E5 plus 256-assignment proof above now supersedes it; see the full exclusion note linked at the top.
