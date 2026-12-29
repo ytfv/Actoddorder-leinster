@@ -100,3 +100,45 @@ It reproduces the four reported residues exactly:
 - \((2,5,10,14,16,18)\), pattern \((1,1,9,9,0,0)\): \(3\).
 
 All four are nonzero modulo 19, so these four specific leading-residue tuples cannot lift. The verifier is now in CI. This independently checks the final four tuple calculations, but it does **not** independently reproduce the earlier specialist reductions of the other branches among the thirteen \(H_3\)-unit supports; those remain conditional on their separate proofs.
+
+
+## Independent S1 simple-residue partial exclusion — 29 December 2026
+
+For \(S_1=(3,4,10,12,14,15,19)\), the exact first-order centroid fibre
+forces \(a=c=d\). When \(a\ne0\), the common residue is a simple root of
+the normalized residual root polynomial. Since all three witness points
+are roots of the same polynomial \(f\), simple-root Hensel uniqueness
+identifies their actual lifts, not just their residues. This makes the
+combined linear contribution to the centroid equation divisible by 19.
+The recurrence-derived quadratic residual is then
+\[
+G_2=6u^2+3ub+8b^2+17ef+f^2,\qquad a=c=d=u.
+\]
+An exact \(\mathbb F_{19^{14}}\) enumeration checks all \(17\cdot18^3
+=99\,144\) assignments for \(b,e,f\in\{0\}\cup\operatorname{Roots}
+(Z^{17}+Z-2)\); none has \(G_2=0\). The checker is
+\`degree20_seven_no18_S1_nonzero_audit.py\), with the derivation and
+valuation comparison in its accompanying note.
+
+This excludes only the \(a\ne0\) branch. For \(a=0\), the residual
+zero-root has multiplicity two, and the first Hensel correction may
+contribute to the centroid equation at the same order as \(G_2\). The
+same script records a conditional 5,712-assignment \(G_2\) check, but it
+is not promoted to an exclusion until the exact zero-residue lifting
+statement is proved. S1 remains unresolved.
+
+## Exact two-value exclusions for the 12 H2-degenerate seven-support masks
+
+The new checker \`degree20_seven_h2degenerate_two_value_audit.py\) covers
+all 12 support masks listed above. For each mask it rules out the
+all-\(1\) assignment by its exact centroid obstruction, and rules out
+each of the 63 nonempty assignments of its six free support witnesses
+to \(\{1,x\}\) by a degree-preserving coprime reduction of \(f(1)\) and
+\(f(x)\) modulo 1009 or 1013. Thus all 756 such two-value assignments
+are impossible over characteristic zero.
+
+This strengthens the support-pattern constraints but is not a
+seven-support theorem: configurations with at least three distinct free
+witness values remain, as do the 43 H2-unit supports. Full details are in
+\`degree20_seven_h2degenerate_two_value_audit.md\`. The workflow runs
+both this audit and the S1 simple-residue checker.
