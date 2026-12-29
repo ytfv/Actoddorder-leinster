@@ -413,6 +413,78 @@ For every assignment, the equations are homogeneous in \((a,b,s)\), and the grev
 This does **not** solve the degree-20 Casas–Alvero case or the unrestricted conjecture. The broader support-size/valuation frontier and the applicability proofs recorded above remain open. The p=5/p=19 40-set census remains a reproducible intermediate checkpoint, not the current bottleneck for the six-root profile.
 
 
+
+
+## Integrated S1 seven-support case split (29 December 2026)
+
+The S1 audit now treats both residual constants and all zero/nonzero witness
+patterns. The following scripts are run together by the integration branch's
+workflow.
+
+### \(C\ne0\)
+
+1. The \(a=0\) chart is excluded directly from the first two residual
+   identities in the root-cluster proof.
+2. If \(c=0\) or \(d=0\), the centroid identity forces the other to be
+   \(2a\), hence \(a^{16}=2\). The resulting forced values \(e/a=12\) or
+   \(9\) fail the \(P_C(e)=0\) equation (residuals \(6\) and \(2\) in
+   \(\mathbb F_{19}\)). This exact zero-coordinate check is now part of
+   degree20_seven_S1_residual_exclusion.py.
+3. For the squarefree \(e\ne0\) subchart with nonzero \(a,c,d,e\), the
+   global residue audit uses a degree-15/degree-289 gcd to force
+   \(a=c=d\), then \(e=a^{17}-a\). Its parameter equation factors into
+   the repeated-root value \(q=2\) and an irreducible degree-17 factor;
+   the former is handled by the separate repeated-root audit, and the
+   latter by an exact gcd in \(\mathbb F_{19^{17}}[F]\). The residual
+   resultant verifier separately checks \(b=0\), \(f=0\), and
+   \(b=f=0\), rather than assuming those witnesses are nonzero.
+4. The \(e=0\) squarefree chart is checked by the unit-ideal certificate
+   \[
+   \langle X P_0(X),\,Y P_0(Y),\,6+8X^2+3X+Y^2\rangle
+   =\langle1\rangle
+   \]
+   over \(\mathbb F_{19}\), which explicitly includes zero witness values.
+5. In the repeated-root case,
+   \(\bar F(Z)=Z^{17}+Z+C\) is non-squarefree exactly when \(C^{16}=15\).
+   There is one double root \(t\), with \(t^{16}=10\) and \(C=8t\).
+   Scaling by \(t\) gives the fixed degree-17 residual polynomial whose
+   factor degrees are \(1,2,2,5,5\), forcing residue degree divisible by
+   \(40\). The two first-order witness equations, exhaustively checked on
+   the complete zero-or-root label set, leave
+   \((w_3,w_{10},w_{12},w_{14})=(10,10,10,10)\). The second-order
+   centroid equation has no zero on any of the \(17^2=289\) choices for
+   the remaining two labels.
+
+### \(C=0\)
+
+The exact residue census forces \(a=c=d=e=0\) and then \(b=f=0\) at the
+first-residue level. This does not identify an actual zero displacement
+with the exceptional higher-valuation root. The valuation comparison
+reduces the remaining case to four \(\Delta=\pi^2\eta\) mixed charts.
+The upstream higher-lift audit excludes masks 1, 6, and 11 at order
+\(\pi^3\), and the final mask 14 at order \(\pi^4\), treating separately
+\(u_{15}=0\) and \(u_{15}=\Delta\). Its nonzero centroid coefficients are
+\(B^4\) and \(12B^4\), respectively. The independent standard-library
+audit in degree20_seven_S1_C0_mask14_fourth_order_audit.py reconstructs
+the recurrence and checks both cases in
+\(\mathbb F_{19}[B]/(B^{16}+1)\), alongside the existing exact higher-lift
+implementation.
+
+### Scope
+
+Taken together, these exact local calculations exclude the seven-support
+degree-20 profile
+\[
+S_1=(3,4,10,12,14,15,19)
+\]
+conditional on the algebraization and p-adic normalization, common integral
+root-factor construction, valuation reductions, and exact two-value
+certificate stated in
+degree20_seven_S1_root_cluster_bridge.md. This is a support-specific
+exclusion only. Other degree-20 support profiles remain, so this does not
+solve the full degree-20 case or the unrestricted Casas--Alvero conjecture.
+
+
 ## S1 C=0 valuation-two chart: next-order elimination (29 December 2026)
 
 The first mixed-lift census leaves four leading charts when the exceptional
