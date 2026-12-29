@@ -29,7 +29,7 @@ N\equiv1\pmod p.
 \]
 Put \(s=v_p(N-1)\), so \(s\ge1\).
 
-The p-adic normalization in the quotient theorem therefore has exactly two residue classes, of original total multiplicities \\(q(N-1)\\) and \\(q\\). Since \\(N\\ge3\\) under (3), we have \\(M=n-\\delta>q(N-2)\\ge q\\). A maximum-multiplicity root therefore lies in the class of mass \\(q(N-1)\\), not in the class of mass \\(q\\). Translate that maximum root to \\(0\\), and scale a root in the other class to \\(1\\). The reduced polynomial is
+The p-adic normalization in the quotient theorem therefore has exactly two residue classes, of original total multiplicities \(q(N-1)\) and \(q\). Since \(N\\ge3\) under (3), we have \(M=n-\\delta>q(N-2)\\ge q\). A maximum-multiplicity root therefore lies in the class of mass \(q(N-1)\), not in the class of mass \(q\). Translate that maximum root to \(0\), and scale a root in the other class to \(1\). The reduced polynomial is
 \[
 \bar f(X)=X^{q(N-1)}(X-1)^q.
 \tag{4}
