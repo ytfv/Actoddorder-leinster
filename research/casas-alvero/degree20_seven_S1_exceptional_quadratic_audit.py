@@ -120,23 +120,41 @@ def linear_form_g1(a, c, d):
 
 
 def unique_joint_first_order_tuple(roots):
-    """Combine the H_2 constant equation with the new f(1)=0 equation."""
-    relation_solutions = enumerate_relation_solutions(roots)
-    assert len(relation_solutions) == 44
+    """Combine both first-order equations, including exact-zero witnesses.
 
+    A support witness may equal 1, in which case its displacement is exactly
+    zero. The complete label set is therefore {0} union the 16 nonzero
+    residual roots, not just the residual root set itself.
+    """
+    choices = [ZERO10] + list(roots)
+    h2_solutions = []
     joint = []
-    for i, j, k, ell in relation_solutions:
-        a, c, d = roots[i], roots[j], roots[k]
-        if linear_form_g1(a, c, d) == ZERO10:
-            joint.append((i, j, k, ell))
+    target = const10(8)
+    inverse_18 = pow(18, -1, P)
 
+    for i, a in enumerate(choices):
+        for j, c in enumerate(choices):
+            for k, d in enumerate(choices):
+                partial = add10(
+                    add10(scale10(a, 10), scale10(c, 17)),
+                    scale10(d, 9),
+                )
+                e = scale10(sub10(target, partial), inverse_18)
+                if e not in choices:
+                    continue
+                h2_solutions.append((i, j, k, choices.index(e)))
+                if linear_form_g1(a, c, d) == ZERO10:
+                    joint.append((i, j, k, choices.index(e)))
+
+    assert len(h2_solutions) == 49, len(h2_solutions)
     assert len(joint) == 1, joint
-    i, j, k, ell = joint[0]
+    indices = joint[0]
     root10 = const10(10)
-    assert roots[i] == roots[j] == roots[k] == roots[ell] == root10
+    assert indices == (1, 1, 1, 1), indices
+    assert all(choices[i] == root10 for i in indices)
     # The root W=10 of W^17+2W+16 is simple.
     assert (17 * pow(10, 16, P) + 2) % P == 13
-    return joint[0]
+    return indices
 
 
 def quadratic_jet_value(values):
@@ -160,12 +178,13 @@ def quadratic_jet_value(values):
 
 
 def exceptional_branch_quadratic_obstruction(roots) -> dict[str, int]:
-    """Check that no two remaining labels can satisfy the corrected G_2."""
+    """Check all remaining labels, including witnesses exactly equal to 1."""
     root10 = const10(10)
+    choices = [ZERO10] + list(roots)
     zero_pairs = 0
     checked_pairs = 0
-    for b in roots:
-        for f in roots:
+    for b in choices:
+        for f in choices:
             # A=C=D=E=10; the three linear correction terms for A,C,D
             # cancel because 14+12+12=38=0 in F_19.
             generic = quadratic_jet_value((root10, b, root10, root10, root10, f))
@@ -181,7 +200,7 @@ def exceptional_branch_quadratic_obstruction(roots) -> dict[str, int]:
             if generic == ZERO10:
                 zero_pairs += 1
 
-    assert checked_pairs == 16**2
+    assert checked_pairs == 17**2
     assert zero_pairs == 0
     return {"pairs_checked": checked_pairs, "zero_pairs": zero_pairs}
 
@@ -194,7 +213,7 @@ def verify_exceptional_branch() -> dict[str, int]:
     obstruction = exceptional_branch_quadratic_obstruction(roots)
     return {
         "root_values": len(roots),
-        "H2_relation_survivors": 44,
+        "H2_relation_survivors": 49,
         "joint_first_order_survivors": 1,
         "simple_root_label": 10,
         **obstruction,
@@ -206,11 +225,11 @@ def verify_exceptional_branch() -> dict[str, int]:
 def main() -> None:
     result = verify_exceptional_branch()
     print("S1 exceptional double-root branch: EXCLUDED")
-    print("the H_2 and f(1) first-order equations force")
+    print("including zero-displacement witnesses, the H_2 and f(1) equations force")
     print("w_3 = w_10 = w_12 = w_14 = 10")
     print("the common residual root 10 is simple, so the four actual witnesses coincide")
     print("the corrected second-order f(1)/19 equation has no solution")
-    print("exact finite-field pairs checked:", result["pairs_checked"])
+    print("all 17^2 zero-or-residual pairs checked:", result["pairs_checked"])
     print("zero pairs:", result["zero_pairs"])
     print("checked data:", result)
 
