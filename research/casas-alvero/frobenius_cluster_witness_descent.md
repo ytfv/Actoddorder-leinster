@@ -1,6 +1,6 @@
 # Frobenius cluster quotient and marked-witness descent
 
-**Status (29 December 2026).** An all-degree necessary condition derived from the zero-cover hypothesis. It combines the binomial-normalized Hasse recurrence with the characteristic-\(p\) Frobenius reduction and retains the actual witness labels. It is not a proof of the unrestricted Casas–Alvero conjecture. The exceptional quotient case below is real and prevents a stronger unconditional deficiency estimate.
+**Status (29 December 2026).** An all-degree necessary condition derived from the zero-cover hypothesis. It combines the binomial-normalized Hasse recurrence with the characteristic-\\(p\\) Frobenius reduction and retains the actual witness labels. It is not a proof of the unrestricted Casas–Alvero conjecture. The exceptional quotient case below is real and prevents a stronger estimate from the quotient alone; its first characteristic-zero lift layer is subsequently excluded by [critical_witness_coefficient_lift.md](critical_witness_coefficient_lift.md).
 
 ## 1. The quotient theorem
 
@@ -222,6 +222,8 @@ A common nonzero root would force \(\binom nq=1\), impossible for \(1\le q<n\); 
 
 This exact near-miss is the residue-level form of the descent-word obstruction in [two_cluster_marked_descent_obstruction.md](two_cluster_marked_descent_obstruction.md): for \(T=\{q\}\), \(\beta_n(T)=\binom nq-1\), which need only be divisible by \(p\), not by \(p^a\). It forces the next step to use more than the residue field: it must detect the higher \(p\)-adic precision of the critical coefficient \(\binom nq\), or couple it to another prime/another lift equation. A proof based only on the two residue classes and the reduced Appell root cover cannot close the exceptional case.
 
+**Characteristic-zero lift resolution of this first layer.** The stronger [critical-witness coefficient-lift theorem](critical_witness_coefficient_lift.md) performs exactly the needed higher-precision comparison: when \(q\le\delta<2q\), it compares the root equation and the order-\((n-q)\) Hasse equation at the *same* marked witness. The resulting valuation contradiction proves \(\delta\ge2q\) for the original characteristic-zero configuration. Thus the residue model above is a genuine obstruction to residue-only arguments, but it does not lift to a characteristic-zero CA configuration in this deficiency range.
+
 ### Exact valuation of every binary word when \(\delta=q\)
 
 The obstruction is not confined to \(T=\{q\}\). Suppose
@@ -340,4 +342,4 @@ The arithmetic Lucas step is covered by the existing kernel-checked divisibility
 
 This descent adds a uniform, all-degree object to the research program: for every \(p^{v_p(n)}\parallel n\), a smaller nontrivial characteristic-\(p\) Casas–Alvero quotient equipped with the images of the original marked witnesses. It improves the deficiency lower bound to \(2q_p\) unless the complementary factor \(n/q_p\) is \(1\) modulo \(p\), and identifies the precise rigid residue pattern whenever \(\delta<2q_p\).
 
-It does **not** prove \(\delta<q_{\max}\), nor does it force one \(Y_k\ne0\). The unresolved case includes complementary factors \(N_p\equiv1\pmod p\), where the exact deficiency-one quotient above is possible. The next genuine target is to combine (5)–(6), for several primes and several divisible indices, with the lift-level equations and the all-root witness budgets, without replacing residue-class weights by individual root multiplicities. No unrestricted proof or characteristic-zero counterexample is claimed.
+It does **not** prove \(\delta<q_{\max}\), nor does it force one \(Y_k\ne0\). In combination with [critical_witness_coefficient_lift.md](critical_witness_coefficient_lift.md), it rules out the entire first layer \(q_p\le\delta<2q_p\) for every exact prime-power divisor \(q_p\parallel n\), including the exceptional congruence \(N_p\equiv1\pmod p\). The remaining p-adic cases have \(\delta\ge2q_p\) for every such prime power. The next target is to combine (5)–(6), for several primes and several divisible indices, with lift-level equations and all-root witness budgets, without replacing residue-class weights by individual root multiplicities. No unrestricted proof or characteristic-zero counterexample is claimed.
