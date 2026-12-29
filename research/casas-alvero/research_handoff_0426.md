@@ -18,3 +18,5 @@ No full solution. Maintain strict separation of established deductions, speciali
 Latest GitHub runs for NearPrime.lean were cancelled without jobs (52448112887 and 52448112831). Local cloud computer successfully downloaded exact Lean 4.38.0-rc2 and cloned ONLY this user's repo to compile independently; Mathlib dependencies and caches being materialized. Local edits not pushed to other repos. Verify all declarations independently before a compiler-success claim.
 
 Continue general proof attacks alongside remaining 11 support masks, degree-8-u multiplicity-six branch, and audits. 
+
+**04:30 correction:** specialist's C-mask shorthand cubic grouping misidentified d^3 as f^3. Withdraw the claimed simple W≠0 and repeated W with f=c=1 exclusions pending recomputation. Other full-map calculations unaffected; C was already retained among the 11 independently unresolved masks. The m6 specialist now reports all 45 low-free r8 masks excluded (40 provisional remain), independent audit pending. General bivariate Frobenius radical argument saved separately. Local Mathlib cache completed; Lean execution underway.
