@@ -65,3 +65,63 @@ The boundary maximum A and the non-centroid interior root b are both different f
 ## Exact exploratory audit
 
 The companion script two_interior_boundary_hermite_audit.py enumerates both branches above for 2≤M≤8 and 2≤δ≤8. It constructs h by the exact integer recurrence, integrates M times, imposes an M-fold root at a symbolic nonzero boundary point A, and computes the exact gcd of the resulting condition f(A)=0 with f(1)=0. It checks 1,778 branch/parameter cases and finds no common complex A in any case. This is reproducible evidence for a possible all-degree exclusion of the two-interior-label case, not a proof of that exclusion; the determinant/gcd identity for arbitrary M,δ is still missing.
+
+
+## Analytic elimination when δ≤3
+
+The preceding reductions give a complete exclusion of the two-interior-label case for deficiencies δ=2 and δ=3, in every degree n=M+δ.
+
+- If δ=2, the branch h(0)=0 has T=∅ and is excluded by the sparse-root multiplicity lemma. The branch h(1)=0 has T={2}, so the boundary root A and the non-centroid root 1 witness every derivative order 1,…,n−2, contradicting the two-endpoint witness obstruction.
+- If δ=3, the two-endpoint obstruction excludes T={2,3}. The only remaining patterns are T={2} with h(X)=X³−3X, or T={3} with h(X)=X³−1. The following exact calculation excludes both for every M≥2.
+
+Set w=1 and let A≠0,1 be the boundary root of multiplicity M. For r≥M define the Taylor remainder
+\[
+R_{r,M}(X;A)=X^r-\sum_{q=0}^{M-1}\binom rq A^{r-q}(X-A)^q.
+\]
+It has a zero of order M at A. Since f^(M)=h, the unique polynomial f with this M-th derivative and an M-fold zero at A is:
+
+**Case T={2}.** Here
+\[
+f=\frac{6}{(M+3)!}R_{M+3,M}
+-\frac{3}{(M+1)!}R_{M+1,M}.
+\]
+Using
+\[
+R_{r,M}(0;A)=(-1)^M A^r\binom{r-1}{M-1}
+\]
+in f(0)=0 gives
+\[
+A^2=\frac{3(M+3)}{M+1}\le5.
+\tag{7}
+\]
+Also
+\[
+R_{M+1,M}(1;A)=(1-A)^M(1+MA),
+\]
+\[
+R_{M+3,M}(1;A)=(1-A)^M
+\left(1+MA+\frac{M(M+1)}2A^2+
+\frac{M(M+1)(M+2)}6A^3\right).
+\]
+Since A≠1, f(1)=0 simplifies, after using (7), to
+\[
+MA+M^2+2M-2=0.
+\]
+Thus A=−M−2+2/M, whose absolute value is at least 3 for M≥2. This contradicts (7), which gives |A|≤√5<3.
+
+**Case T={3}.** Here
+\[
+f=\frac{6}{(M+3)!}R_{M+3,M}
+-\frac{1}{M!}R_{M,M}.
+\]
+The condition f(0)=0 gives
+\[
+A^3=\frac{M+3}{M},
+\]
+so |A|>1. The condition f(1)=0, using A≠1 and the same formula for R_{M+3,M}(1;A), simplifies to
+\[
+1+MA+\frac{M(M+1)}2A^2=0.
+\]
+Both roots of this quadratic have squared modulus 2/[M(M+1)]<1, contradicting |A|>1.
+
+Therefore no nontrivial CA polynomial with exactly two interior root labels can have δ=2 or δ=3. This is an all-degree statement in M, not a finite-degree search. The unresolved two-interior case begins at δ≥4; the unrestricted many-interior-label case remains open.
