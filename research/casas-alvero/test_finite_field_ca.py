@@ -49,6 +49,25 @@ class FiniteFieldCasasAlveroTests(unittest.TestCase):
             (18, 1),
         )
 
+    def test_degree_twenty_p5_residue_witness_classes(self):
+        # These are the three normalized degree-four Hasse-CA polynomials
+        # U(X) over F_5. Orders 1 and 3 are witnessed at the double root;
+        # order 2 is witnessed at one of the simple roots.
+        quartics = (
+            ((0, 3, 0, 1, 1), ((4, 1), (0, 3, 1), (4, 1))),
+            ((0, 1, 0, 3, 1), ((2, 1), (0, 4, 1), (2, 1))),
+            ((0, 0, 4, 0, 1), ((0, 1), (4, 0, 1), (0, 1))),
+        )
+        for polynomial, expected_gcds in quartics:
+            for order, expected in enumerate(expected_gcds, start=1):
+                with self.subTest(polynomial=polynomial, order=order):
+                    actual = polynomial_gcd(
+                        polynomial,
+                        hasse_derivative(polynomial, order, 5),
+                        5,
+                    )
+                    self.assertEqual(actual, expected)
+
     def test_nonprime_moduli_are_rejected(self):
         with self.assertRaises(ValueError):
             hasse_derivative((1, 0, 1), 1, 4)
