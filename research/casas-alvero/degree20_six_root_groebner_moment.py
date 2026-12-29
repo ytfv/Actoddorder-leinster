@@ -89,7 +89,7 @@ def main() -> None:
         basis = sp.groebner(
             generators,
             *VARIABLES,
-            order="grlex",
+            order="grevlex",
             domain=sp.QQ,
             method="f5b",
         )
