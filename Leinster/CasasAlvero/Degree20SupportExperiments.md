@@ -31,3 +31,15 @@ These samples are not representative evidence for all 816 supports. The exact Gr
 ## Immediate objective
 
 Run all 816 supports with a resource-bounded queue, record each status separately (unit ideal / non-unit / timeout), and prioritise supports whose reduced equations have unusually low degree or sparse structure. A timeout is not evidence that a support is possible. A non-unit ideal is not itself a counterexample: the torus and all original equations must be checked.
+
+### Additional exact tests
+
+A second batch of three degree-20 support strata also returned the unit ideal over \(\mathbb Q\):
+
+| Support | Outcome |
+|---|---|
+| \(\{1,2,4\}\) | Empty torus stratum |
+| \(\{1,3,5\}\) | Empty torus stratum |
+| \(\{2,3,4\}\) | Empty torus stratum |
+
+The total is now six individually tested supports. The support \(\{8,12,18\}\) computation timed out and remains unclassified. These are isolated cases only; no extrapolation to all 816 supports is justified.
