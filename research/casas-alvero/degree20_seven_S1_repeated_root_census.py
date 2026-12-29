@@ -233,6 +233,34 @@ def main():
     assert solutions == [expected], solutions
     assert evaluate(R, const(10)) == ZERO
 
+    # On this unique tuple a=c=d=e=10*rho, so C=16*a and
+    # a^16=2.  The remaining scaled witnesses x=b/a and y=f/a
+    # lie in {0} union roots of Q(T)=2*T^17+T+16.
+    Qpoly = [const(16), ONE] + [ZERO] * 15 + [const(2)]
+    assert poly_gcd(Qpoly, derivative(Qpoly)) == [const(-2), ONE]
+    Qsquarefree, remainder = poly_divmod(Qpoly, [const(-2), ONE])
+    assert remainder == [] and len(Qsquarefree) == 17
+    assert poly_gcd(Qsquarefree, derivative(Qsquarefree)) == [ONE]
+    Qroots = split_completely(Qsquarefree, Random(20261230))
+    assert len(Qroots) == 16 and len(set(Qroots)) == 16
+    assert all(evaluate(Qpoly, root) == ZERO for root in Qroots)
+    Qallowed = set(Qroots) | {ZERO}
+
+    # Substitute c=d=e=a into the exact second homogeneous centroid form:
+    # G_2/a^2 = 6 + 3*x + 8*x^2 + y^2 + 17*y.
+    checked_second_order = 0
+    for x in Qallowed:
+        for y in Qallowed:
+            value = add(
+                const(6),
+                add(scale(x, 3),
+                    add(scale(mul(x, x), 8),
+                        add(mul(y, y), scale(y, 17))))
+            )
+            assert value != ZERO, (x, y)
+            checked_second_order += 1
+    assert checked_second_order == 17 * 17 == 289
+
     # At 10*rho the residual derivative is 16, hence this root is simple:
     # 17*(10*rho)^16+1 = 17*(10^16*10)+1 = 16 in F_19.
     assert (17 * pow(10, 16, P) * 10 + 1) % P == 16
@@ -242,6 +270,7 @@ def main():
     print("PASS: all 272 algebraic-closure candidate pairs were exhausted.")
     print("PASS: repeated-root compatibility forces (a/rho,c/rho,d/rho,e/rho)=(10,10,10,10).")
     print("PASS: the common residue 10*rho is a simple root of Fbar.")
+    print("PASS: all 289 second-order assignments for the remaining b,f witnesses give G2 != 0.")
 
 
 if __name__ == "__main__":
