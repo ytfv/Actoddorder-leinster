@@ -101,11 +101,13 @@ derivative-witness assignments, impose the common-root equations, or replace
 Jandhyala's 26 checks. In particular, this count is not a new exclusion
 result for degree 20.
 
-The useful next task is to recover the exact 26-check case split from
-Jandhyala's paper and archived code, then independently audit whether a
-formal certificate can be extracted for each finite computation. Do not
-re-run a looser partition enumeration and describe it as progress on the
-conjecture.
+The immediate next task is to mark the p=5 residue cluster of the witnesses
+for derivative orders 5, 10, and 15, and combine those marked constraints
+with the p=17 and p=19 equations. In parallel, recover the exact 26-check
+case split from Jandhyala's paper and archived code, then independently
+audit whether a formal certificate can be extracted for each finite
+computation. Do not re-run an unmarked partition enumeration and describe it
+as progress on the conjecture.
 
 ## Reproducibility
 
