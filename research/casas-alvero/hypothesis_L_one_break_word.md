@@ -20,3 +20,90 @@ Discard the root-location ratio restriction m≥ν entirely. Repeated-root equat
 
 ## Even shorter p-adic proof of final repeated-root exclusion (geometry specialist, independently audited)
 Write s=m−1. The same f=X^n−Σ_{j=0}^{s+1}C(n,j)(X−1)^j+λ(X−1), λ integer from f(0)=0 (sign as above). A repeated root r0 distinct 0,1 has y=1−r0 satisfying E_s(y)=1+n(y+...+y^s)=0. Choose any prime p|n, a=v_p(n)>0. Newton polygon of E_s one segment slope a/s, so all its roots satisfy v_p(y)=−a/s, hence v_p(r0)=−a/s. Yet f'(r0)=n r0^(n−1)−n Σ_{j=0}^s C(n−1,j)(r0−1)^j+λ. All terms in Taylor sum have valuation≥a−j a/s≥0, and λ integral. Leading term has valuation a−(n−1)a/s<0 since s≤n−3. Unique minimum, contradiction. This proves all one-break words without irreducibility and offers a possible template for higher-switch valuations. Repeated-root endpoints previously excluded.
+
+
+## Independent audit details for the p-adic closure
+
+Here are the intermediate identities behind the final valuation argument, so that the repeated-root and Newton-polygon steps can be checked without relying on the shorter summary.
+
+Put \(m=n-\nu\) and \(s=m-1\). From the two-block coefficient conditions, after the affine normalization \(a=0,b=1\), the polynomial has
+\[
+f(1+Y)=Y P(Y),\qquad
+P(Y)=\ell+\sum_{k=m+1}^{n}\binom nkY^{k-1},
+\]
+where \(P(-1)=0\) and
+\[
+\ell=(-1)^{m+1}\binom{n-1}{m}\ne0.
+\]
+Thus \(f'(1)=\ell\ne0\). Also the already-derived identity
+\[
+P'(-1)=\ell\left(\frac{mn}{n-1}-1\right)\ne0
+\]
+shows that \(0\) is not a repeated root. If \(\rho\) is a repeated root supplied by the two equal labelled zero coordinates, then \(\rho\ne0,1\), and with \(x=1-\rho\) we have
+\[
+P(-x)=P'(-x)=0.
+\]
+
+For \(Q(Y)=Y(P(Y)-\ell)\), direct coefficient comparison gives
+\[
+(1+Y)Q'(Y)-nQ(Y)
+=(m+1)\binom{n}{m+1}Y^m.
+\]
+At \(Y=-x\), the equalities \(P(-x)=P'(-x)=0\) imply \(Q(-x)=\ell x\) and \(Q'(-x)=-\ell\). Substitution, using
+\((m+1)\binom{n}{m+1}=n\binom{n-1}{m}\) and the displayed value of \(\ell\), gives
+\[
+nx^m=(n-1)x+1.
+\]
+Since \(x\ne1\), factorization yields
+\[
+0=nx^m-(n-1)x-1
+=(x-1)\left(1+n(x+x^2+\cdots+x^{m-1})\right).
+\]
+Therefore
+\[
+E_s(x):=1+n(x+x^2+\cdots+x^s)=0,\qquad s=m-1.
+\]
+
+Now choose any prime \(p\mid n\) and set \(a=v_p(n)>0\), with \(v_p(p)=1\), extending this valuation to the algebraic closure. The coefficient points of \(E_s\) are
+\[
+(0,0),(1,a),(2,a),\ldots,(s,a).
+\]
+The lower Newton polygon is the single segment from \((0,0)\) to \((s,a)\): every intermediate point \((j,a)\), \(0<j<s\), lies strictly above the line of slope \(a/s\). Hence every root \(x\) of \(E_s\) satisfies
+\[
+v_p(x)=-a/s<0.
+\]
+It follows that \(v_p(\rho)=v_p(1-x)=-a/s\) and
+\(v_p(\rho-1)=v_p(-x)=-a/s\).
+
+Finally, differentiating
+\[
+f(X)=X^n-\sum_{j=0}^{s+1}\binom nj(X-1)^j+\lambda(X-1)
+\]
+gives
+\[
+f'(\rho)=
+n\rho^{n-1}
+-n\sum_{j=0}^{s}\binom{n-1}{j}(\rho-1)^j+\lambda.
+\]
+The first term has valuation
+\[
+a-\frac{(n-1)a}{s}<0,
+\]
+because \(s=m-1\le n-3\). Each summand in the displayed finite sum has valuation at least
+\[
+a-\frac{ja}{s}\ge0\qquad(0\le j\le s),
+\]
+since the binomial coefficients are integers. Also \(\lambda\) is an integer: the condition \(f(0)=0\) gives
+\[
+\lambda=-\sum_{j=0}^{s+1}(-1)^j\binom nj
+=(-1)^{s+2}\binom{n-1}{s+1}\in\mathbb Z.
+\]
+Thus the leading term \(n\rho^{n-1}\) is the unique term of strictly smallest valuation in \(f'(\rho)\), which is incompatible with \(f'(\rho)=0\). This closes the one-break exclusion.
+
+### Audit note on the alternative irreducibility route
+
+The preceding complex irreducibility route uses a proper factor of the reciprocal polynomial that omits the distinguished root \(Y_0=1/x_0\). To justify that selection, it is enough to note that \(x_0\in(-2/n,0)\) is a simple root of \(R_m(x)=1+n(x+\cdots+x^{m-1})\): writing \(x_0=-u\), \(0<u<2/n\le2/5\), the terms \(k u^{k-1}\) strictly decrease with \(k\), so the alternating sum
+\[
+R_m'(x_0)/n=1-2u+3u^2-\cdots
+\]
+is positive. Hence \(Y_0\) is simple and belongs to exactly one irreducible factor. The \(p\)-adic argument above avoids this extra factor-selection step and is the preferred closure.
