@@ -69,11 +69,12 @@ class IndependentPairObstructionTests(unittest.TestCase):
                         checked += 1
         self.assertEqual(checked, 396)
 
-    def test_characteristic_seven_pair_witness(self):
-        # This is a positive characteristic pair CA configuration.  It is a
-        # guard against accidentally strengthening the sieve: y=3 witnesses
-        # the second active Hasse order for support (8,11) over F_7.
-        a, b, p, y = 8, 11, 7, 3
+    def test_characteristic_three_coincident_pair_witness(self):
+        # This is a genuine positive-characteristic pair CA configuration.
+        # Both active Hasse orders are witnessed by y=1.  It exercises the
+        # degenerate K-A=0 branch in pair_possible, where consistency rather
+        # than division determines whether the pair remains possible.
+        a, b, p, y = 9, 18, 3, 1
         A = comb(20, a) % p
         B = comb(20, b) % p
         C = comb(20 - a, b - a) % p
