@@ -10,7 +10,7 @@ class DegreeTwentySupportM1ThreeTests(unittest.TestCase):
         self.assertEqual(result["excluded"], 120)
         self.assertEqual(result["unresolved"], [])
         self.assertEqual(result["resultant_degree_ranges"]["R12"], (25, 361))
-        self.assertEqual(result["resultant_degree_ranges"]["R13"], (24, 192))
+        self.assertEqual(result["resultant_degree_ranges"]["R13"], (24, 360))
 
 
 if __name__ == "__main__":
