@@ -100,3 +100,37 @@ It reproduces the four reported residues exactly:
 - \((2,5,10,14,16,18)\), pattern \((1,1,9,9,0,0)\): \(3\).
 
 All four are nonzero modulo 19, so these four specific leading-residue tuples cannot lift. The verifier is now in CI. This independently checks the final four tuple calculations, but it does **not** independently reproduce the earlier specialist reductions of the other branches among the thirteen \(H_3\)-unit supports; those remain conditional on their separate proofs.
+
+
+## Audited support-specific calculations ported to the refreshed research head
+
+This branch adds three exact finite calculations and their scope notes:
+
+- For \(S_1=(3,4,10,12,14,15,19)\), the finite \(\mathbb F_{19^{14}}\)
+  calculation verifies the 17 simple roots of \(Z^{17}+Z-2\), the
+  first-order centroid fibre \(a=c=d\), and nonvanishing of the quadratic
+  centroid residual on all 99,144 assignments with \(a\ne0\).
+  **This is not yet an unconditional characteristic-zero exclusion:**
+  the three actual witness roots must first be shown to belong to one
+  common integral local root polynomial reducing to \(Z^{17}+Z-2\).
+  The separate Hensel-bridge note records this missing implication.
+- For S1, the all-one witness assignment has exact centroid obstruction
+  \(-53\,019\,368\,368\); all 63 nonempty assignments of the six free
+  witnesses to \(\{1,x\}\) have degree-preserving coprime reductions
+  modulo 1009 or 1013.
+- For the twelve listed \(H_2\)-degenerate seven-support masks, all
+  all-one assignments have nonzero exact centroid constants and all
+  756 nonempty \(\{1,x\}\)-assignments have degree-preserving coprime
+  modular gcd certificates.
+
+Neither S1 lift branch is claimed solved by these checks. The S1
+multiple-zero branch still needs its exceptional-root valuation and
+prime-17 endpoint calculation reproduced in executable form. The two-value
+checks leave configurations with at least three distinct free witness
+values, and do not address the 43 \(H_2\)-unit support masks. These are
+support-pattern restrictions, not a degree-20 or full-conjecture proof.
+
+The full workflow on this branch runs these three scripts after the
+existing S1 Taylor-data audit. The local Hensel bridge assumptions and the
+limits of every calculation are documented in
+\`degree20_seven_no18_S1_hensel_bridge.md\` and the corresponding audit notes.
