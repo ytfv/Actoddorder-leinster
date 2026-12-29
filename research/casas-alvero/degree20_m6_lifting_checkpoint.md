@@ -105,4 +105,16 @@ For q=y6 of valuation1/12, use \(A(z)=\sum_{i=6}^{18}A_i b_i q^{i-7} z^{i-6}\) w
 Remaining formerly capped masks 2058 and 7170 were reportedly completely excluded via support-projected q³ lifts. For target k expand b_i(Y),E(Y) mod19 truncated at total degree k. Keep union of variables in E monomials of degree≤k, and in b_i monomials with degree+i−7≤k−1 for correction terms; include pivot6. Omitted witnesses provably do not affect E coefficients through q^k according to recurrence. For k=3 projected support 2058=[6,8,14,15,16,18], 7170=[6,13,14,15]. Enumerate only projected labels with compatible p5 pattern, q¹ and q² constraints. Exactly five each remain, all ten fail q³; 210 and 41 DFS nodes.
 
 **Updated provisional total:** all 76 r7 masks with 6 outside J excluded, plus all 175 r6 masks; 89 of initial 340 m6 masks remain, four r7 with 6 in J and r≥8 classes. Entire verification is specialist-reported pending independent code reconstruction. This is still a partial search within degree20.
-\n\n## Independent reconstruction of the r=7 mask front end\n\nAdded `degree20_m6_r7_mask_audit.py` and wired it into CI. The standard-library implementation independently regenerates the finite-field front end rather than importing the earlier scripts:\n\n- It enumerates exactly 135,254 admissible p=5 labels.\n- The p=19 first-order equation leaves 494 masks before p=5 compatibility; the compatibility filter leaves exactly 340.\n- The first-unit-index histogram is `6:175, 7:80, 8:49, 9:16, 10:11, 11:4, 12:3, 13:1, 14:1`.\n- The 80 masks with first unit index 7 split into 4 with `6 in J` and 76 with `6 outside J`. There is no contradiction: J is the p=5 label-equality mask, whereas the first-unit index is the first nonzero coefficient B_i; B_6 can vanish even when 6 belongs to J.\n- Independently, `H(z)=6z^13+z-7` factors as `6(z-1)(z-9)(z-14)h_10(z)`, where h_10 is irreducible over F_19 by the degree-10 Rabin test.\n\nScope: this verifies the mask census and the residual-field factorization only. It does not yet reproduce the q^2 root correction or the later reported 31/43/76-mask exclusions. Those remain separate proof obligations.\n
+
+
+## Independent reconstruction of the r=7 mask front end
+
+Added `degree20_m6_r7_mask_audit.py` and wired it into CI. The standard-library implementation independently regenerates the finite-field front end rather than importing the earlier scripts:
+
+- It enumerates exactly 135,254 admissible p=5 labels.
+- The p=19 first-order equation leaves 494 masks before p=5 compatibility; the compatibility filter leaves exactly 340.
+- The first-unit-index histogram is `6:175, 7:80, 8:49, 9:16, 10:11, 11:4, 12:3, 13:1, 14:1`.
+- The 80 masks with first unit index 7 split into 4 with `6 in J` and 76 with `6 outside J`. There is no contradiction: J is the p=5 label-equality mask, whereas the first-unit index is the first nonzero coefficient B_i; B_6 can vanish even when 6 belongs to J.
+- Independently, `H(z)=6z^13+z-7` factors as `6(z-1)(z-9)(z-14)h_10(z)`, where h_10 is irreducible over F_19 by the degree-10 Rabin test.
+
+Scope: this verifies the mask census and the residual-field factorization only. It does not yet reproduce the q^2 root correction or the later reported 31/43/76-mask exclusions. Those remain separate proof obligations.
