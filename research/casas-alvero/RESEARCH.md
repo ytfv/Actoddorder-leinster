@@ -325,3 +325,14 @@ Together with the independent Hensel arithmetic for the two H3-unit supports A/B
 as the remaining six-support audit bottleneck. The specialist checkpoint reports all D valuation branches excluded; the generic quotient-ring branch now has an independent verifier (degree20-six-support-d-generic-audit.py), and the small-degree reductions have an exact checker (degree20_six_support_small_degree_audit.py). The other D branch calculations and, crucially, the full applicability/valuation bridge still need one consolidated hostile proof audit.
 
 Do not claim the degree-20 case solved yet. The next task is to finish the independent D branch audit, then formalize the shared Newton-polygon, exceptional-shift, integrality, and Hensel-expansion lemmas so the finite-field scripts are actually connected to every characteristic-zero hypothetical CA polynomial. The unrestricted Casas–Alvero conjecture remains open.
+
+
+## Additional independent case-C checks (29 December 2026)
+
+Two more alternate-field implementations have been added and wired into CI:
+- `degree20_caseC_de_zero_audit.py` uses a different quadratic-field presentation to recheck the (d=e=0) bulk residues. It finds exactly 16 first-order triples: zero and ((\zeta,11\zeta,\zeta)) for the 15th roots of unity. The simple-root Hensel corrections give second-order (G)-residual (3\pmod{19}). This is conditional on the exceptional shifts being exactly zero; it does not prove that valuation subcase.
+- `degree20_caseC_de_nonzero_audit.py` independently reconstructs the degree-17 ratio branch in (\mathbb F_{19^{17}}): the residual degree-13 factor is irreducible, the only triple among the four base-field roots and zero satisfying the centroid equation is ((r,r,r)), and the final quadratic obstruction is nonzero. The sparse Frobenius argument is still a separate mathematical lemma, stated in the checkpoint.
+
+The existing (r=1) repeated-root audit had two implementation defects: the degree-six modulus test computed (gcd(X^{19^k},M)) instead of (gcd(X^{19^k}-X,M)), and the constant-field embedding helper was missing. Both have been corrected, and the audit is now included in the workflow. Do not count it as passed until an uncancelled Actions run completes.
+
+The remaining case-C review is therefore concentrated on the exceptional-shift valuation bridge in (d=e=0), the corrected (r=1) repeated-root correction equations, and their derivation from the exact Taylor data. Case D's generic quotient-ring branch now has its own standard-library verifier; the special D branches and the p-adic applicability chain still need a consolidated hostile audit. No degree-20 or unrestricted Casas–Alvero proof is claimed.
