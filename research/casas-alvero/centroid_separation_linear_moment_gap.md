@@ -19,3 +19,22 @@ At ANY finite place over p, normalize centered polynomial by unit maximal-norm n
 A covariance sharpening from Hermitian compression: centered roots as vectors, C=(1/n) sum aa^T. Direction by direction, compression of diagonal root matrix to 1-perp has derivative roots as eigenvalues; Hermitian real part Frobenius bound via Schur gives sum squared projected derivative roots <=(n−2)/n times original sum. Iterate to degree j: sum beta beta^T <=j(j−1)/(n−1) C. A witness b hence Mahalanobis b^T C^dagger b <=j(j−1)/(n−1) (in range). Replacing circular separation by covariance separation gives an anisotropic square-root moment trigger, complementary to the stronger circular linear argument.
 
 No uniform contradiction without controlling support/valuation geometry. 
+
+
+## Refined nonzero multiplicity and fractional moment bound
+Replace n by delta0=n−m(centroid) in |sum a_i^k|<=delta0. Since k<=number of nonzero distinct roots<=delta0,
+```
+rho <= (k/n)(delta0/k)^(1/k) <= max(sqrt(2 delta0)/n,2k/n).
+```
+Same split delta0/k<2^k or >=2^k. Thus linear bootstrap triggers already when rho>sqrt(2 delta0)/n, stronger for high centroid multiplicity.
+
+Fixed missing wedge half-angle theta, choose narrower beta<theta, h=pi/(2beta). For F(z)=integral a/(z−a)dmu, in sector distance |z−a|>=|a|sin(theta−beta) forces |F|<=M=1/sin(theta−beta), independent of tiny roots. Harmonic barrier gives |F(t)|<=M exp(−K log2 (t/2)^h) for 0<t<=2. Take 0<b<min(1,pi/[2(pi−theta)]), principal branch (-z)^b off positive real axis. On support Re(-z)^b>=c|z|^b, c=cos(b(pi−theta))>0. Standard beta integral by analytic continuation from negative real z gives
+```
+(-z)^b = −(sin(pi b)/pi) integral_0^infty t^(b−1) z/(t−z) dt.
+```
+Integrate mu, use F bounds and at t>=2 moment series |F(t)|<=2 t^(−K−1). This yields
+```
+E_mu |z|^b <= sin(pi b)/(pi c) *
+ [ M 2^b Gamma(b/h)/(h (K log2)^(b/h)) + 2^(b−K)/(K+1−b) ].
+```
+Thus <=constant K^(−b/h) for K>=1, minimum radius rho<=C K^(−1/h), and fraction outside fixed radius r0 <=C r0^(−b) K^(−b/h). Combine linear K>=rho n/2−1 when triggered: for fixed missing wedge, rho=O(n^(−1/(h+1))) for every narrower beta (or already below sqrt(2 delta0)/n). Unlike corridor theorem, this also shows most nonzero mass collapses toward centroid in any sequence with growing moment gap and fixed wedge. Does not exclude rotationally surrounding measures or arbitrary small centroid separation.
