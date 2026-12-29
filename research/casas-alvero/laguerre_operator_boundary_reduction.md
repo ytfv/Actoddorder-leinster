@@ -18,8 +18,8 @@ f^{(m+s)}(c_s)=0.
 \]
 This is always possible, by a two-case argument.
 
-- If some maximum-multiplicity root A (multiplicity M) lies on the boundary, choose B=A, so m=M. Then m+s≥M for every s, and the boundary-witness lemma says no boundary root can witness f^(m+s). Any CA witness is therefore an interior root, hence a root of g in the open right half-plane.
-- If no maximum-multiplicity root lies on the boundary, choose any boundary B. Then m<M and choose a maximum root A in the interior. For 0≤s<M−m, the order m+s is less than M, so A itself is a common root of f and f^(m+s) by multiplicity. For M−m≤s≤d−1, the derivative order is at least M, so the boundary-witness lemma forces every CA witness into the interior. Thus all the selected c_s are interior roots of f, and hence roots of g in the open right half-plane.
+- If some maximum-multiplicity root A (multiplicity M) lies on the boundary, choose B=A, so m=M. Then m+s≥M for every s, and the boundary-witness lemma says no boundary root can witness f^(m+s). Any CA witness lies strictly off the supporting line, hence in the open right half-plane and is a root of g.
+- If no maximum-multiplicity root lies on the boundary, choose any boundary B. Then m<M and choose a maximum root A in the interior. For 0≤s<M−m, the order m+s is less than M, so A itself is a common root of f and f^(m+s) by multiplicity. For M−m≤s≤d−1, the derivative order is at least M, so the boundary-witness lemma forces every CA witness off the supporting line and into the open right half-plane. Thus all selected c_s are roots of f in the open right half-plane, hence roots of g.
 
 So (1) is unconditional, including the case where every maximum-multiplicity root is interior. The argument does not assume that the chosen boundary root B has maximum multiplicity.
 
@@ -85,7 +85,7 @@ but
 \]
 The last inequality is exact: the quadratics 49s²−299s+416 and 81s²−392s+336 are coprime, and s_0 is not 6. Also h''(z)=120(z−1), so h'' shares the centroid root 1 with g.
 
-Thus this f has a double boundary root at 0, three simple positive interior roots, and:
+Thus this f has a double boundary root at 0, three simple positive roots of g (all in the open right half-plane), and:
 - f''=h shares a root with f;
 - f'''=h' shares no root with f;
 - f''''=h'' shares the centroid root 1 with f.
@@ -103,7 +103,7 @@ and choose the marked node c_(q−m) for each q=m,…,n−1. The equation f^(q)(
 \boxed{a_q=-\sum_{j=q+1}^{n}\binom jq a_jc_{q-m}^{j-q}.}
 \tag{4}
 \]
-This determines a_m,…,a_(n−1) successively in descending order as exact polynomials in the marked nodes. Every interior root c_i of f must then satisfy
+This determines a_m,…,a_(n−1) successively in descending order as exact polynomials in the marked nodes. Every root c_i of g must then satisfy
 \[
 \boxed{\sum_{j=m}^{n}a_jc_i^j=0.}
 \tag{5}
@@ -129,9 +129,9 @@ where \((x)_{\underline m}=x(x-1)\cdots(x-m+1)\). For a nonzero witness node c_i
 (\ell)_{\underline s}b_\ell c_s^\ell=0.
 \tag{6}
 \]
-The second equation is imposed once for every s=0,…,d−1. Keeping just the root-value rows for the interior roots of g gives a rectangular generalized confluent-Vandermonde system with one value row for each interior root and d marked derivative rows. These nodes all lie in the open right half-plane. Boundary roots of g give additional value rows, which can only strengthen the system and need not be used in the candidate lemma.
+The second equation is imposed once for every s=0,…,d−1. Keeping just the root-value rows for the distinct selected witness nodes C⊂Z(g)∩{Re z>0} gives a rectangular generalized confluent-Vandermonde system with one value row for each selected node and d marked derivative rows. These nodes all lie in the open right half-plane. Boundary roots of g give additional value rows, which can only strengthen the system and need not be used in the candidate lemma.
 
-A natural candidate is that this full consecutive system has trivial kernel for distinct nodes in a common open half-plane. This is **only a conjectural interpolation lemma** at present: it is not used as a theorem in this repository. The exact example in §3 shows that omitting even one middle derivative row can leave a nonzero kernel. A proof must exploit all d rows and the half-plane geometry, not merely the number of rows.
+A natural candidate is that this full consecutive system has trivial kernel for distinct selected witness nodes in a common open half-plane. This is **only a conjectural interpolation lemma** at present: it is not used as a theorem in this repository. The exact example in §3 shows that omitting even one middle derivative row can leave a nonzero kernel. A proof must exploit all d rows and the half-plane geometry, not merely the number of rows.
 
 ## 6. Centroid-reflection constraint on every marked witness
 
