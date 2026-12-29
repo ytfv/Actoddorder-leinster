@@ -21,9 +21,10 @@ witnessed by 0 because their coefficients are nonzero.
 
 If two active orders shared the same nonzero witness, then 0 together with
 that witness and at most one other nonzero witness would form a recycling
-set of size at most three. Massri's degree-20 theorem excludes type-2
-counterexamples (a recycling set of three roots). Hence the three active
-orders must have three distinct nonzero witnesses.
+set of size at most three. Marashdeh excludes recycling sets of size at most
+two in characteristic zero, and Massri's degree-20 theorem excludes size
+three. Hence the three active orders must have three distinct nonzero
+witnesses.
 
 This is the exact scenario tested below. It is not an assumption that the
 three witnesses are arbitrary roots; it follows from the support pattern
@@ -90,9 +91,10 @@ three-distinct-nonzero-witness scenario.
 ## 4. Exact scope
 
 This excludes degree-20 CA polynomials with exactly four nonzero terms
-whose support-index triple has smallest index 2 or 3, provided the active
-conditions are witnessed by three distinct nonzero roots. The distinctness
-is forced by the type-2 exclusion described above.
+whose support-index triple has smallest index 3. The three-distinct-witness
+scenario is forced by the recycling-set lower bound described above.
+Together with Attack 04B, this removes the support triples with smallest
+index 2 or 3.
 
 It does not cover:
 - support triples with \(m_1\geq4\);
