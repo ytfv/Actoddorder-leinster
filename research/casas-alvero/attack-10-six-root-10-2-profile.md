@@ -72,7 +72,28 @@ unit ideals, with no surviving witness orbit. The tests also verify that the sta
 
 ## Why this rules out a characteristic-zero solution
 
-Suppose such a characteristic-zero Casas–Alvero polynomial existed. The minimum-valuation normalization puts \(x,y,z,w\) in the valuation ring. The four witness equations have coefficients integral at \(19\), and their reductions therefore give a common zero in the residue field, which may be an extension of \(\mathbb F_{19}\). The orbit reduction is valid because it uses only permutations of roots of equal multiplicity while fixing both the centroid root and the minimum-valuation root.
+First justify passing to a number field. For each fixed multiplicity chart and
+witness assignment, the normalized root-difference equations are polynomial
+equations over \(\mathbb Q\), together with the open conditions that the six
+roots be distinct. If a complex Casas–Alvero configuration existed, the
+corresponding locally closed scheme of finite type over \(\mathbb Q\) would
+be nonempty. It therefore has a closed point; by Zariski's lemma its residue
+field is a finite extension of \(\mathbb Q\). Thus a hypothetical complex
+configuration gives an algebraic configuration to which a place above 19
+can be extended. (The normalization and witness labels are retained in
+that finite-type parameter space.)
+
+Now suppose such an algebraic characteristic-zero configuration exists.
+Extend the 19-adic valuation to its number field. Translate the centroid
+root to zero, choose a non-centroid root of minimum valuation, and scale it
+to one. The other normalized root coordinates have nonnegative valuation.
+The multiplicity of the eliminated root is 2 in each of the three charts,
+so the centroid equation can be solved using a 19-adic unit denominator.
+The four witness equations have coefficients integral at 19, and their
+reductions therefore give a common zero in the residue field, which may be
+an extension of \(\mathbb F_{19}\). The orbit reduction is valid because
+it uses only permutations of roots of equal multiplicity while fixing both
+the centroid root and the minimum-valuation root.
 
 But in each of the 673 representative systems, the ideal is the unit ideal over \(\mathbb F_{19}\). A Bézout identity expressing \(1\) as a combination of the four generators remains valid over every extension of \(\mathbb F_{19}\), so no such common zero can exist. This contradiction excludes the profile in characteristic zero. No distinctness assumption is imposed after reduction; the unit-ideal calculation covers the entire affine coordinate space, including points where some reduced roots coincide.
 
