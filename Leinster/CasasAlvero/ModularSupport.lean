@@ -318,6 +318,42 @@ theorem degree20_centered_root_is_simple (P : Polynomial K) [CharP K 19]
     rw [← Polynomial.coeff_zero_eq_eval_zero, Polynomial.hasseDeriv_coeff]
     simpa using hcoeff
 
+
+/-- The simple-centroid statement gives the exact polynomial root
+multiplicity, not merely a nonzero first Hasse value.  In the centered
+degree-20 characteristic-19 reduction, the order-19 centroid root has
+multiplicity exactly one. -/
+theorem degree20_centered_rootMultiplicity_one (P : Polynomial K)
+    [CharP K 19]
+    (hn : P.natDegree = 20) (hm : P.Monic)
+    (h0 : P.coeff 0 = 0) (h19 : P.coeff 19 = 0)
+    (hroot : ∀ j : ℕ, 0 < j → j < 20 →
+      ∃ x : K, (Polynomial.hasseDeriv j P).eval x = 0)
+    (hunit : ∃ x : K, x ≠ 0 ∧ Polynomial.eval x P = 0) :
+    Polynomial.rootMultiplicity (0 : K) P = 1 := by
+  have hs := degree20_centered_root_is_simple P hn hm h0 h19 hroot hunit
+  have hcoeff1 : P.coeff 1 ≠ 0 := by
+    have h := hs.2
+    rw [← Polynomial.coeff_zero_eq_eval_zero,
+      Polynomial.hasseDeriv_coeff] at h
+    simpa using h
+  have hP0 : P ≠ 0 := hm.ne_zero
+  have hdiv : Polynomial.X ∣ P :=
+    Polynomial.X_dvd_iff.mpr h0
+  have hnot : ¬ (Polynomial.X : Polynomial K) ^ 2 ∣ P := by
+    intro hpow
+    have hvanish := (Polynomial.X_pow_dvd_iff).mp hpow 1 (by decide)
+    exact hcoeff1 hvanish
+  have hlower : 1 ≤ Polynomial.rootMultiplicity (0 : K) P := by
+    rw [Polynomial.le_rootMultiplicity_iff hP0]
+    simpa using hdiv
+  have hupper : Polynomial.rootMultiplicity (0 : K) P ≤ 1 := by
+    rw [Polynomial.rootMultiplicity_le_iff hP0 (0 : K) 1]
+    simpa using hnot
+  omega
+
+#print axioms degree20_centered_rootMultiplicity_one
+
 #print axioms degree20_centered_shape
 #print axioms degree20_linear_coeff_ne_zero
 
