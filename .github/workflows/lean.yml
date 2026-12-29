@@ -6,7 +6,7 @@ concurrency:
 
 on:
   push:
-    branches: [main]
+    branches: [main, casas-alvero-ci-audit]
   workflow_dispatch:
 
 jobs:
