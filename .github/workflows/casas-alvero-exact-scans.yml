@@ -45,6 +45,18 @@ jobs:
           python Leinster/CasasAlvero/scripts/scan_degree20_three_witness.py
           --csv degree20-three-witness-certificates.csv
 
+      - name: Scan degree-20 four-support two-witness cases
+        run: >-
+          python Leinster/CasasAlvero/scripts/scan_degree20_four_support_two_witness.py
+          --csv degree20-four-support-two-witness-certificates.csv
+
+      - name: Upload support-four two-witness certificate table
+        uses: actions/upload-artifact@v4
+        with:
+          name: degree20-support4-two-witness-certificates
+          path: degree20-four-support-two-witness-certificates.csv
+          if-no-files-found: error
+
       - name: Upload finite-field certificate table
         uses: actions/upload-artifact@v4
         with:
