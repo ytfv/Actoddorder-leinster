@@ -1,5 +1,9 @@
 name: Casas-Alvero degree-20 support-three certificates
 
+concurrency:
+  group: casas-alvero-support-three-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
   push:
     branches: [main, casas-alvero-active-20261229]
