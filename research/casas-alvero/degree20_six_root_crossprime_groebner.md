@@ -36,15 +36,15 @@ The witness restrictions leave exactly
 \[
 1\cdot2\cdot3\cdot4=24
 \]
-assignments for the four orders \(18,17,16,15\). For each assignment, the verifier constructs the four Hasse evaluation polynomials exactly, clears only nonzero rational denominators and integer contents, and computes a Gröbner basis over \(\mathbb Q[u,v,w]\) using SymPy's exact F5B implementation. Every reduced basis is \(\{1\}\).
+assignments for the four orders \(18,17,16,15\). For each assignment, the verifier constructs the four Hasse evaluation polynomials exactly, clears only nonzero rational denominators and integer contents, and computes a Gröbner basis over \(\mathbb Q[u,v,w]\) using SymPy's exact F5B implementation with graded reverse lexicographic order. Every reduced basis is \(\{1\}\).
 
-A unit ideal rules out a common complex solution for that witness assignment. Since a Casas–Alvero polynomial would have to realize one of the 24 assignments, the profile is excluded under the stated residue and transfer inputs.
+A uniform local replay using the same graded reverse lexicographic order checked all 24 ideals and returned {1} in every case. The four-shard Actions job repeats that exact check on pushes to the research branch.\n\nA unit ideal rules out a common complex solution for that witness assignment. Since a Casas–Alvero polynomial would have to realize one of the 24 assignments, the profile is excluded under the stated residue and transfer inputs.
 
 ## Scope and reproducibility
 
 Run:
-\`\`\`bash
+```bash
 python3 research/casas-alvero/degree20_six_root_crossprime_groebner.py
-\`\`\`
+```
 
 The main Casas-Alvero Lean certificates workflow runs this check after the cross-prime witness-label sieve. This 24-system check is a compact constrained cross-check; it does not replace the separate 776-system unrestricted-assignment calculation, and neither calculation formalizes the p-adic transfer or the external degree-20 multiplicity bound. Even together with the other current degree-20 reductions, this does not settle the unrestricted Casas–Alvero conjecture in all degrees.
