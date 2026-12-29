@@ -45,9 +45,9 @@ def centred_support(exponents: tuple[int, int, int, int]) -> tuple[int, ...]:
 
 
 def _gcd_many(polynomials, variable):
-    result = sp.Poly(polynomials[0], variable, domain=sp.ZZ)
+    result = sp.Poly(polynomials[0], variable, domain=sp.QQ)
     for polynomial in polynomials[1:]:
-        result = sp.gcd(result, sp.Poly(polynomial, variable, domain=sp.ZZ))
+        result = sp.gcd(result, sp.Poly(polynomial, variable, domain=sp.QQ))
     return result
 
 
@@ -103,8 +103,8 @@ def generic_branch(support: tuple[int, int, int, int]):
         + sp.binomial(u, t) * Dz * delta * X ** (u - t)
     )
 
-    Rs = sp.Poly(sp.resultant(P0, Hs0, X), Z, domain=sp.ZZ)
-    Rt = sp.Poly(sp.resultant(P0, Ht0, X), Z, domain=sp.ZZ)
+    Rs = sp.Poly(sp.resultant(P0, Hs0, X), Z, domain=sp.QQ)
+    Rt = sp.Poly(sp.resultant(P0, Ht0, X), Z, domain=sp.QQ)
     common = sp.gcd(Rs, Rt)
     singular = _gcd_many([delta, A0, B0, C0], Z)
     return (
