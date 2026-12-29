@@ -17,9 +17,9 @@ from degree20_p5_multiplicity_profiles import REDUCTIONS, compatible_profiles
 
 
 EXPECTED = {
-    "U1": {"profiles": 1225, "m_ge_4": 945, "survivors": 933, "excluded": 12},
-    "U2": {"profiles": 1225, "m_ge_4": 945, "survivors": 933, "excluded": 12},
-    "U3": {"profiles": 1274, "m_ge_4": 974, "survivors": 963, "excluded": 11},
+    "U1": {"profiles": 1225, "m_ge_4": 945, "mass_two": 1213, "survivors": 933, "excluded": 12},
+    "U2": {"profiles": 1225, "m_ge_4": 945, "mass_two": 1213, "survivors": 933, "excluded": 12},
+    "U3": {"profiles": 1274, "m_ge_4": 974, "mass_two": 1263, "survivors": 963, "excluded": 11},
 }
 
 
@@ -80,8 +80,7 @@ def analyse(output: Path | None = None) -> dict[str, dict[str, int]]:
             "profiles": EXPECTED[reduction.name]["profiles"],
             "m_ge_4": EXPECTED[reduction.name]["m_ge_4"],
             "m_le_3": EXPECTED[reduction.name]["profiles"] - EXPECTED[reduction.name]["m_ge_4"],
-            "noncentroid_mass_two": EXPECTED[reduction.name]["survivors"]
-                - (EXPECTED[reduction.name]["profiles"] - EXPECTED[reduction.name]["m_ge_4"]),
+            "noncentroid_mass_two": EXPECTED[reduction.name]["mass_two"],
             "survivors": EXPECTED[reduction.name]["survivors"]
                 + (EXPECTED[reduction.name]["profiles"] - EXPECTED[reduction.name]["m_ge_4"]),
             "excluded": EXPECTED[reduction.name]["excluded"],
