@@ -43,11 +43,14 @@ Divide the \(q\)-th equation by \(q!\). In the coefficient vector \((A_j)_{j\in 
 P_{q,j}=\binom jq,\qquad 0\le q<N,\quad j\in C.
 \]
 
-List the exponents increasingly as \(c_0<\cdots<c_{N-1}\). Since they are distinct integers at least \(u\), we have \(c_i\ge u+i\ge i\). The Pascal-minor lemma already proved in the repository's pairwise Pascal witness obstruction says that for strictly increasing nonnegative integer sequences \(r_i,c_i\) with \(r_i\le c_i\),
+List the exponents increasingly as \(c_0<\cdots<c_{N-1}\). The determinant has the exact formula
 \[
-\det\!\left[\binom{c_j}{r_i}\right]_{i,j=0}^{N-1}>0.
+\det\!\left[\binom{c_j}{i}\right]_{0\le i,j<N}
+=\frac{\prod_{0\le i<j<N}(c_j-c_i)}
+       {\prod_{i=0}^{N-1}i!}>0.
+\tag{2}
 \]
-Apply it with \(r_i=i\). The matrix \(P\) is invertible, so all \(A_j\) for \(j\in C\) vanish. All coefficients outside \(C\) were already zero, contradicting \(A_n=1\). This proves (1). \(\square\)
+Indeed, the row polynomial \(x\mapsto\binom{x}{i}=(x)_{\underline i}/i!\) has degree \(i\) and leading coefficient \(1/i!\). Passing from the monomial evaluation matrix \([c_j^i]\) to these falling-factorial rows is a lower-triangular row operation with diagonal entries \(1/i!\). Its determinant is therefore the ordinary Vandermonde determinant divided by \(\prod i!\), giving (2). In particular \(P\) is invertible, so all \(A_j\) for \(j\in C\) vanish. All coefficients outside \(C\) were already zero, contradicting \(A_n=1\). This proves (1). \square
 
 ## 2. Application to every CA polynomial
 
