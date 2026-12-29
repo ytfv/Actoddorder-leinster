@@ -180,7 +180,7 @@ The missing step is an all-\(\delta\), all-\(M\) proof that the two reduced mome
 
 ## 8. Unbounded-M resultant exclusion for deficiency at most five
 
-A supplementary symbolic resultant certificate now proves the endpoint-integral coprimality statement for every positive integer maximum multiplicity M, provided the deficiency satisfies 1 <= delta <= 5. This is an infinite family of total degrees n=M+delta, not a finite-degree sweep.
+A supplementary symbolic resultant certificate now proves the endpoint-integral coprimality statement for every positive integer maximum multiplicity M, provided the deficiency satisfies 1 <= delta <= 6. This is an infinite family of total degrees n=M+delta, not a finite-degree sweep.
 
 For each nonzero endpoint word with final entry zero, form
 
@@ -196,12 +196,17 @@ The complete word census is:
 | 3 | 3 | 14 | 6 |
 | 4 | 7 | 171 | 12 |
 | 5 | 15 | 1,982 | 20 |
-| **Total** | **26** | **2,168** | **20** |
+| 6 | 31 | 58,570 | 30 |
+| **Total** | **57** | **60,738** | **30** |
 
 The script `two_point_low_deficiency_resultants.py` recomputes the resultants over exact rational function fields, primitive integer numerators, every positive divisor, and SHA-256 digests of the complete coefficient vectors. The digest records make the finite symbolic output auditable without storing a large table of coefficients in the note. The all-zero word is coprime directly as explained in Section 5. No floating-point calculation is used.
 
-**Consequence:** the exactly-two-interior-root reduction is fully excluded when delta<=5, for arbitrarily large n. This is stronger than the earlier M<=15 gcd sweep, but it is still only a bounded-deficiency result.
+**Consequence:** the exactly-two-interior-root reduction is fully excluded when delta<=6, for arbitrarily large n. This is stronger than the earlier M<=15 gcd sweep, but it is still only a bounded-deficiency result.
 
 ## 9. Updated precise remaining obstacle
 
-For the exactly-two-interior-root branch, the endpoint-integral coprimality statement is now proved for delta<=5 and every M>=1. The unresolved cases begin at delta>=6, where the number of endpoint words grows as 2^(delta-1) and the symbolic resultant numerators become larger. The all-degree claim for arbitrary delta remains unproved. More importantly, configurations with three or more distinct interior root labels are still not covered by this two-endpoint reduction. The unrestricted Casas--Alvero conjecture therefore remains open; no full proof or counterexample is claimed.
+For the exactly-two-interior-root branch, the endpoint-integral coprimality statement is now proved for delta<=6 and every M>=1. The unresolved cases begin at delta>=7, where the number of endpoint words grows as 2^(delta-1) and the symbolic resultant numerators become larger. The all-degree claim for arbitrary delta remains unproved. More importantly, configurations with three or more distinct interior root labels are still not covered by this two-endpoint reduction. The unrestricted Casas--Alvero conjecture therefore remains open; no full proof or counterexample is claimed.
+
+## 10. Deficiency-seven obstruction to the resultant method
+
+The next symbolic sweep was attempted for all 63 nonzero words at delta=7. SymPy's exact rational-function resultant calculation exceeded the available single-call compute window before completion. No partial outputs from that interrupted run are used. This is a computational limitation of the current resultant representation, not evidence for or against the coprimality conjecture. A better fraction-free resultant, subresultant, or modular reconstruction is needed to advance beyond delta=6.
