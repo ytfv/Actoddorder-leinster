@@ -234,6 +234,10 @@ def test_prime(
     Returned factor records are (irreducible_degree, multiplicity, gcd_degree).
     """
     a, b, c = support
+    # Preserve the declared degree of H(v) so its resultant specializes
+    # faithfully after reduction modulo p (Omega is monic of degree c).
+    if int(sp.binomial(degree, c)) % p == 0:
+        return False, []
     Psi, _, _ = polynomial_data(degree, support)
     psi_mod = sp.Poly(Psi, U, modulus=p)
     if psi_mod.is_zero or psi_mod.degree() != c:
@@ -298,15 +302,25 @@ def certificate_for_support(
     support: tuple[int, int, int],
 ) -> tuple[int, int, list[tuple[int, int, int]]] | None:
     """Find a good prime giving a modular exclusion certificate."""
-    _, b, _ = support
-    leading_coefficient = 1 - int(sp.binomial(degree, b))
+    _, b, c = support
+    leading_coefficient_psi = 1 - int(sp.binomial(degree, b))
+    leading_coefficient_h = -int(sp.binomial(degree, c))
 
     for p in PRIMES:
-        if not sp.isprime(p) or leading_coefficient % p == 0:
+        if (
+            not sp.isprime(p)
+            or leading_coefficient_psi % p == 0
+            or leading_coefficient_h % p == 0
+        ):
             continue
         certified, factors = test_prime(degree, support, p)
         if certified:
-            return p, leading_coefficient % p, factors
+            return (
+                p,
+                leading_coefficient_psi % p,
+                leading_coefficient_h % p,
+                factors,
+            )
 
     return None
 
@@ -321,13 +335,14 @@ def scan_degree_twenty() -> tuple[list[dict[str, str | int]], list[tuple[int, in
             unresolved.append(support)
             continue
 
-        p, lc_mod, factors = certificate
+        p, lc_psi_mod, lc_h_mod, factors = certificate
         rows.append(
             {
                 "degree": 20,
                 "support": ",".join(map(str, support)),
                 "prime": p,
-                "lc_psi_mod_prime": lc_mod,
+                "lc_psi_mod_prime": lc_psi_mod,
+                "lc_h_mod_prime": lc_h_mod,
                 "psi_factor_degrees": ";".join(
                     f"{factor_degree}^{multiplicity}"
                     for factor_degree, multiplicity, _ in factors
@@ -368,6 +383,7 @@ def main() -> int:
             "support",
             "prime",
             "lc_psi_mod_prime",
+            "lc_h_mod_prime",
             "psi_factor_degrees",
             "extension_gcd_degrees",
         ]
