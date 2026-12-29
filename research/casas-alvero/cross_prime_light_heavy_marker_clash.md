@@ -1,0 +1,187 @@
+# Cross-prime light/heavy marker clash
+
+**Status (29 December 2026):** A proved conditional incompatibility for two specified Frobenius-quotient profiles, together with an infinite family of compatible numerical parameters for which those profiles cannot coexist. This is a marked-witness theorem, not an unrestricted Casas–Alvero proof and not a characteristic-zero counterexample.
+
+The point is to use the same original derivative witness at one complementary index in two different residue characteristics. One quotient forces that witness away from the maximum-multiplicity root; the other forces it to be exactly that root.
+
+## 1. Marked quotient input
+
+Let \(f\in\overline{\mathbb Q}[X]\) be a hypothetical nontrivial characteristic-zero Casas–Alvero polynomial of degree \(n\). Let \(M\) be its maximum root multiplicity and set
+\[
+\delta=n-M.
+\]
+Choose once and for all, globally, a labelled witness \(w_k\) for every complementary index \(1\le k\le\delta\):
+\[
+f(w_k)=f^{[n-k]}(w_k)=0.
+\]
+Here \(f^{[j]}\) is the Hasse derivative. The word “globally” matters: the same algebraic number \(w_k\) is used when the configuration is embedded at different primes.
+
+The algebraic reduction is legitimate for a hypothetical complex counterexample. Fix its root multiplicities and its witness-label assignment. The equations for the roots and the selected witnesses, together with inverse variables imposing pairwise distinctness of the distinct root labels, form a finite polynomial system over \(\mathbb Q\). A complex solution makes the ideal proper, so the weak Nullstellensatz gives a solution over \(\overline{\mathbb Q}\) with the same multiplicity and witness incidence data. We may therefore work with a number field containing all root labels and all \(w_k\).
+
+For an exact prime power \(q=p^{v_p(n)}\parallel n\), put \(m_p=n/q\). The marked Frobenius contraction theorem already established in this repository gives a monic nontrivial Hasse–Casas–Alvero quotient \(F_p\) of degree \(m_p\). After a \(p\)-adic normalization that sends a chosen maximum-multiplicity root \(\alpha\) to residue \(0\), it has the property
+\[
+\overline{w_{q\ell}}\in
+Z(F_p)\cap Z(F_p^{[m_p-\ell]})
+\quad
+(1\le \ell\le \delta(F_p)).
+\tag{1}
+\]
+The same selected algebraic witness \(w_k\) can be used in (1) at every prime. We use only this marked form of quotient descent below.
+
+## 2. General light/heavy collision lemma
+
+Let \(q=p^a\parallel n\) and \(q'=\ell^b\parallel n\) be exact powers of distinct primes. Write
+\[
+m_p=n/q,\qquad m_\ell=n/q'.
+\]
+Suppose \(k=qd_p=q'h\le\delta\), where \(d_p,h\ge1\). Assume that the corresponding marked quotient data satisfy:
+
+1. \(F_p^{[m_p-d_p]}(0)\ne0\). Then (1) forces the \(p\)-adic residue of \(w_k-\alpha\) to be nonzero, so \(w_k\ne\alpha\).
+2. \(Z(F_\ell^{[m_\ell-h]})=\{0\}\). Then (1) forces the \(\ell\)-adic residue of \(w_k-\alpha\) to be zero.
+3. The \(\ell\)-adic residue block containing \(\alpha\) has total root multiplicity exactly \(M\).
+
+These three conditions are incompatible.
+
+**Proof.** Condition 1 gives \(w_k\ne\alpha\). By condition 2, the root label \(w_k\) belongs to the zero residue block at \(\ell\). But that block has total multiplicity \(M\), and already contains \(\alpha\) with multiplicity \(M\). Since every distinct root label has positive multiplicity, no other label can lie in this block. Thus \(w_k=\alpha\), a contradiction. \(\square\)
+
+This argument does not compare unrelated witnesses: it uses the one globally fixed \(w_k\). It also does not require the two primes to share a residue embedding; equality or inequality of the algebraic root labels is an absolute statement.
+
+### A convenient two-term sufficient condition
+
+For a prime \(p\), consider a quotient of the form
+\[
+F_p(X)=X^{m_p-d_p}(X^{d_p}-c_p),
+\qquad c_p\ne0,\quad p\nmid d_p.
+\tag{2}
+\]
+If
+\[
+\binom{m_p}{d_p}\equiv1\pmod p,
+\tag{3}
+\]
+then \(F_p\) is a nonmonomial Hasse–Casas–Alvero polynomial. Indeed, for derivative orders \(j<m_p-d_p\), both terms of \(F_p^{[j]}\) vanish at \(0\); at \(j=m_p-d_p\), the derivative is \(X^{d_p}-c_p\), which vanishes at every nonzero root of \(F_p\); and for \(j>m_p-d_p\), the lower monomial is killed and the derivative vanishes at \(0\). The condition \(p\nmid d_p\) makes the \(d_p\) nonzero roots distinct.
+
+For this profile,
+\[
+F_p^{[m_p-d_p]}(0)=-c_p\ne0.
+\tag{4}
+\]
+At a second prime \(\ell\), suppose its quotient has the analogous form
+\[
+F_\ell(X)=X^{m_\ell-d_\ell}(X^{d_\ell}-c_\ell),
+\quad c_\ell\ne0,\quad \ell\nmid d_\ell,
+\tag{5}
+\]
+with \(\binom{m_\ell}{d_\ell}\equiv1\pmod\ell\). If \(h<d_\ell\) and \(\binom{m_\ell}{h}\not\equiv0\pmod\ell\), then
+\[
+F_\ell^{[m_\ell-h]}(X)
+=\binom{m_\ell}{h}X^h
+\tag{6}
+\]
+has the unique root \(0\). Finally, if \(d_\ell=\delta/q'\), then the zero block has mass
+\[
+q'(m_\ell-d_\ell)=n-q'd_\ell=n-\delta=M.
+\tag{7}
+\]
+Thus (2)–(7), together with \(qd_p=q'h\le\delta\) and \(h<d_\ell\), trigger the collision lemma.
+
+## 3. An exact infinite family of incompatible quotient profiles
+
+Take any positive integer
+\[
+u\equiv1\pmod{36},
+\]
+and set
+\[
+n=78u,\qquad \delta=12,\qquad M=78u-12.
+\]
+Then \(2\parallel n\) and \(3\parallel n\). The two quotient degrees are
+\[
+m_2=39u,\qquad m_3=26u.
+\]
+
+Consider the following two proposed marked Frobenius quotients:
+\[
+F_2(X)=X^{39u-3}(X^3-1)
+\quad\text{over }\overline{\mathbb F}_2,
+\tag{8}
+\]
+\[
+F_3(X)=X^{26u-4}(X^4-1)
+\quad\text{over }\overline{\mathbb F}_3.
+\tag{9}
+\]
+Both are genuine nonmonomial Hasse–Casas–Alvero polynomials.
+
+To verify the critical binomial congruences, \(u\equiv1\pmod4\) gives
+\[
+m_2=39u\equiv3\pmod4.
+\]
+Lucas's theorem in base \(2\) therefore gives
+\[
+\binom{m_2}{3}\equiv1\pmod2.
+\]
+Likewise \(u\equiv1\pmod9\) gives \(m_3=26u\equiv8\pmod9\). Since \(8=(22)_3\), \(4=(11)_3\), and \(2=(02)_3\), Lucas's theorem in base \(3\) gives
+\[
+\binom{m_3}{4}\equiv
+\binom21\binom21=1\pmod3,
+\qquad
+\binom{m_3}{2}\equiv
+\binom20\binom22=1\pmod3.
+\tag{10}
+\]
+Also \(2\nmid3\) and \(3\nmid4\), so the nonzero roots in (8) and (9) are distinct. The two-term criterion proves the full Hasse–Casas–Alvero property of both quotients, not just the two derivative identities used next.
+
+The same original index
+\[
+k=2\cdot3=3\cdot2=6
+\tag{11}
+\]
+is marked in both quotients.
+
+- In characteristic \(2\), the critical derivative of (8) is
+  \[
+  F_2^{[39u-3]}(X)
+  =\binom{39u}{3}X^3-1
+  =X^3-1.
+  \]
+  It has no zero at \(0\). Hence the original witness \(w_6\) has nonzero residue relative to \(\alpha\) at \(2\), so \(w_6\ne\alpha\).
+
+- In characteristic \(3\), the index \(h=2\) is below \(d_3=4\). By (10),
+  \[
+  F_3^{[26u-2]}(X)
+  =\binom{26u}{2}X^2
+  =X^2.
+  \]
+  Its only root is \(0\). Thus the same \(w_6\) lies in the zero residue block at \(3\).
+
+But the mass of that zero block is exactly
+\[
+3(26u-4)=78u-12=M.
+\]
+It already contains the maximum-multiplicity root \(\alpha\), so it contains no other distinct root label. Therefore \(w_6=\alpha\), contradicting the characteristic-two requirement.
+
+**Conclusion:** for every \(u\equiv1\pmod{36}\), the pair of quotient profiles (8)–(9) cannot arise from one characteristic-zero Casas–Alvero polynomial of degree \(78u\) and deficiency \(12\), with the same global witness choices.
+
+At \(u=1\), this reads
+\[
+n=78,\quad M=66,\quad
+F_2=X^{36}(X^3-1),\quad
+F_3=X^{22}(X^4-1).
+\]
+The relevant binomial coefficients are
+\[
+\binom{39}{3}=9139\equiv1\pmod2,\quad
+\binom{26}{4}=14950\equiv1\pmod3,\quad
+\binom{26}{2}=325\equiv1\pmod3.
+\]
+
+## 4. What this proves—and what it does not
+
+The result is genuinely root-count-independent: it does not assume a bound on the number of distinct roots and uses only one common marked derivative index. It also shows why cross-prime information should be applied to the same original witness label, rather than to independent quotient witnesses.
+
+It does **not** exclude all characteristic-zero CA polynomials in degrees \(78u\). A hypothetical polynomial could have other prime-to-\(p\) quotient profiles at \(2\) or \(3\), and the present argument does not prove that (8) or (9) is forced. The positive-characteristic quotient equations admit many other Hasse–CA possibilities; the two displayed profiles are a specific, verified branch of the quotient problem.
+
+The next global task is therefore precise: classify or constrain the simultaneous marked quotient profiles at two exact prime powers strongly enough that every possible profile pair either triggers the collision lemma or contradicts another exact lift equation. No such classification has been proved here. This note supplies a reusable criterion and one infinite family of profile-pair exclusions, not an unrestricted proof or counterexample.
+
+No Lean theorem is claimed. The reduction depends on the p-adic marked-contraction input already recorded in frobenius_contraction_marked_witnesses.md; the new collision argument and the binomial arithmetic are elementary once that input is available.
