@@ -10,12 +10,16 @@ on:
       - "research/casas-alvero/degree20_six_root_profile15.py"
       - "research/casas-alvero/degree20_six_root_profile14_chart.py"
       - "research/casas-alvero/attack-12-profile14-first-chart.md"
+      - "research/casas-alvero/degree20_six_root_profile14_chart.py"
+      - "research/casas-alvero/attack-12-profile14-first-chart.md"
       - ".github/workflows/casas-alvero-six-root-profile-sweep.yml"
   pull_request:
     paths:
       - "research/casas-alvero/degree20_six_root_profile_sweep.py"
       - "research/casas-alvero/test_degree20_six_root_profile_sweep.py"
       - "research/casas-alvero/degree20_six_root_profile15.py"
+      - "research/casas-alvero/degree20_six_root_profile14_chart.py"
+      - "research/casas-alvero/attack-12-profile14-first-chart.md"
       - ".github/workflows/casas-alvero-six-root-profile-sweep.yml"
   workflow_dispatch:
 
