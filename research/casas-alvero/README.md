@@ -47,7 +47,7 @@ The exact three-witness support-size-three scan is complete: all 816 triples are
 
 The central opportunity is to turn Ghosh's analytic hypothesis into a finite algebraic membership problem at the explicitly defined grid points. The paper already gives an exact algebraic description of the maximal admissible coefficient open set. Our first task is to understand, compute and exploit its obstruction ideals, not to re-prove the generic estimate.
 
-The six-root multiplicity stratum has now been extended beyond the previously recorded profile \\(5,3,3,3,3,3)\\): [Attack 14](attack-14-six-root-4-4-3-3-3-3.md) excludes the profile \\(4,4,3,3,3,3)\\) by 1,349 exact Gröbner unit-ideal certificates over \\(\\mathbb F_{19}\\), across all four centroid/minimum-valuation charts. The full six-root profile sweep remains incomplete: the other profiles have not thereby been excluded, and profiles with seven or more distinct roots remain outside this finite calculation.
+The six-root multiplicity stratum has now been extended beyond the profile `(5,3,3,3,3,3)`: [Attack 14](attack-14-six-root-4-4-3-3-3-3.md) excludes `(4,4,3,3,3,3)` by 1,349 exact Gröbner unit-ideal certificates over `F_19`, across all four centroid/minimum-valuation charts. [Attack 15](attack-15-six-root-four-plus-two-profiles.md) excludes two more profiles, `(2,2,2,2,6,6)` and `(2,2,4,4,4,4)`, with 2,698 further exact `F_19` certificates. The profile sweep still has many untested multiplicity partitions; this does not exclude all six-root cases, and profiles with seven or more distinct roots remain outside these calculations.
 
 ## Working rules
 
