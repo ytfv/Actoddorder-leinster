@@ -101,10 +101,11 @@ Every Q_i is weighted-homogeneous for wt(a_j)=20-j. Hence if the common zero loc
 - No degree-20 case has been excluded by this note; no proof of the conjecture is claimed.
 
 
-## Follow-up update — support-three elimination and first support-four cases
+## Follow-up update — support-three elimination and support-four frontier
 
 Subsequent work on this branch has advanced beyond the original plan above:
 
-- **Support size three:** using the older degree-20 multiplicity bound \(M\le10\) (so this does not depend on the newer \(M\le6\) preprint result), the 760 possible supports with \(r=\min S\le10\) have all been excluded by the exact triangular reduction. For each support, the univariate polynomials \(F(w)\) and \(\operatorname{Res}_v(G_0,G_1)\) have gcd 1 over \(\mathbb Q[w]\). A degree-preserving modular check at \(p=65521\) certifies this: exact degrees are preserved and every modular gcd is 1. See `Degree20SupportThree.md` and `support_three_modular_certificate.py`. A second-CAS audit remains outstanding.
-- **Support size four:** exact eliminations now exclude supports \(\{1,2,3,4\}\) and \(\{1,2,4,5\}\), including both nonsingular and coincident-endpoint branches. See `Degree20SupportFour.md` and `support_four_examples.py`.
-- **Remaining target:** support sizes \(|S|\ge4\) in general. The older multiplicity bound leaves 2,990 support-four cases before further reductions; no full degree-20 proof is claimed.
+- **Support size three:** using the older degree-20 multiplicity bound \(M\le10\), the 760 possible supports with \(r=\min S\le10\) have been excluded by exact triangular elimination. For every support, the univariate polynomial \(F(w)\) and \(\operatorname{Res}_v(G_0,G_1)\) have gcd \(1\) over \(\mathbb Q[w]\). The certificate uses degree-preserving reduction modulo \(p=65521\), with all input and resultant degrees checked. A second independently implemented CAS audit remains outstanding.
+- **Centroid reduction:** the 19-adic argument in Degree20CentroidSimpleRoot.md, conditional on Jandhyala's Lemma 2.1, forces the centroid to be a simple root. Thus the actual centred support has \(1\in S\). In particular, the actual support-three family has only \(\binom{17}{2}=136\) members; the completed 760-case scan covers this family as a subset.
+- **Support size four:** ten exact exclusions are recorded: all nine supports \(\{1,2,3,u\}\) for \(4\le u\le12\), and \(\{1,2,4,5\}\). The generic, singular, and coincident-witness branches are checked for every one of these supports.
+- **Remaining degree-20 target:** centroid normalisation leaves 680 possible support-four sets. Ten are excluded, leaving 670 unchecked. Supports of size five and above are also untreated. No full degree-20 proof is claimed.
