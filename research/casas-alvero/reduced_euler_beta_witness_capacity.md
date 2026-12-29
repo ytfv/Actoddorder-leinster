@@ -310,3 +310,63 @@ The unresolved step can now be stated precisely:
 > Prove a valuation-sensitive, block-level analogue of the rootwise Pascal-minor lemma for all original labels in a residue cluster of total weight \(q\mu_C\), retaining the actual marked zeros \(H_{\delta-q\ell}R(\alpha)=0\) and the Schur factors in (15)–(17).
 
 The existing rootwise theorem controls one exact root of multiplicity \(m\). It does not automatically replace \(m\) by the total p-adic cluster weight \(W\): distinct roots in the same residue class are not equal in characteristic zero. Making that replacement without a proved block argument would be invalid. No such block-level inequality is established here.
+
+
+### Integer Pascal transform and the tail-cancellation condition
+
+There is a useful equivalent form of (19) with no rational matrix entries. A coefficientwise binomial convolution gives
+\[
+\boxed{
+\frac{H_jR(X)}{\binom{M+j}{M}}
+=\sum_{h=0}^{\delta-j}\binom Mh X^hH_{j+h}Q(X).
+}
+\tag{20}
+\]
+To verify it on \(Q=X^k\), use
+\[
+\sum_h\binom Mh\binom{k}{j+h}
+=\binom{M+k}{M+j},
+\quad
+\binom{M+j}{M}\binom{M+k}{M+j}
+=\binom{M+k}{M}\binom kj.
+\]
+Linearity proves (20).
+
+At a nonzero p-adic cluster root \(\alpha\), put
+\[
+x_i=\alpha^iH_iQ(\alpha),\qquad
+y_j=\frac{\alpha^jH_jR(\alpha)}{\binom{M+j}{M}}.
+\]
+Then (20) and its inverse are the finite Pascal transforms
+\[
+y_j=\sum_{h=0}^{\delta-j}\binom Mh x_{j+h},
+\qquad
+x_i=\sum_{h=0}^{\delta-i}(-1)^h
+\binom{M+h-1}{h}y_{i+h}.
+\tag{21}
+\]
+The inverse in (21) is exactly the totally-positive Pascal matrix used in the rootwise support proof, after conjugating alternate signs.
+
+Suppose the cluster has mass \(W\), so \(v(x_i)\ge(W-i)t\) for \(i<W\). For any \(j<W\), split the first sum in (21):
+\[
+y_j=
+\underbrace{\sum_{0\le h<W-j}\binom Mh x_{j+h}}_{A_j}
++
+\underbrace{\sum_{W-j\le h\le\delta-j}\binom Mh x_{j+h}}_{B_j}.
+\]
+The cluster estimate yields the exact lower bound
+\[
+v(A_j)\ge
+\nu_j:=
+\min_{0\le h<W-j}
+\left(v\binom Mh+(W-j-h)t\right).
+\tag{22}
+\]
+Therefore, whenever \(H_jR(\alpha)=0\), one has \(y_j=0\) and hence
+\[
+\boxed{v(B_j)=v(-A_j)\ge\nu_j.}
+\tag{23}
+\]
+This says that a marked zero jet below the cluster mass forces a p-adic cancellation in the uncontrolled high Taylor tail. It is stronger information than merely saying the jet is zero, and it avoids denominators in the forward transform.
+
+For the exceptional two-cluster quotient, \(W=q\) at the light root and the only guaranteed marked index is \(j=\delta-q\). It lies below \(W\) exactly when \(\delta<2q\), the range already eliminated by the critical-witness lift. For \(\delta\ge2q\), this marker lies outside the controlled block, so (23) gives no condition. For a quotient with deficiency at least two, additional marked indices may enter the range \(j<W\); the necessary combinatorial problem is to show that enough of them are assigned to a common original cluster/root set to make (23) incompatible with the tail coefficients. The current argument does not prove that assignment or the resulting contradiction.

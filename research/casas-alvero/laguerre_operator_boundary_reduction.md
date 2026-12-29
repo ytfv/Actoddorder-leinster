@@ -102,3 +102,25 @@ This determines a_M,…,a_(n−1) successively in descending order as exact poly
 \tag{4}
 \]
 For two witness labels, specializations of (3) reduce to the descent-set/Pascal obstruction already proved. For three or more labels, (3)–(4) is the multivariate marked-witness system that must be shown inconsistent under the common-half-plane condition. A row-count argument alone is insufficient: the repository's exact multipoint rank counterexamples show that incomplete derivative families can have nontrivial kernels.
+
+
+## 6. The exact multipoint matrix still to control
+
+Write
+\[
+g(z)=\sum_{\ell=0}^{\delta}b_\ell z^\ell,
+\qquad
+h(z)=\sum_{\ell=0}^{\delta}(M+\ell)_{\underline M}b_\ell z^\ell,
+\]
+where \((x)_{\underline M}=x(x-1)\cdots(x-M+1)\). For a nonzero witness node c_i, the conditions g(c_i)=0 and h^(s)(c_i)=0 become
+\[
+\sum_{\ell=0}^{\delta}b_\ell c_i^\ell=0,
+\]
+\[
+\sum_{\ell=0}^{\delta}(M+\ell)_{\underline M}
+(\ell)_{\underline s}b_\ell c_i^\ell=0.
+\tag{5}
+\]
+The second equation is imposed at one selected node c_(i(s)) for each s=0,…,δ−1. Thus the global obstruction is a rectangular generalized confluent-Vandermonde system with t root-value rows and δ marked derivative rows.
+
+A natural candidate is that this full consecutive system has trivial kernel when the nodes lie in a common open half-plane. This is **only a conjectural interpolation lemma** at present: it is not used as a theorem in this repository. The exact example in §3 shows that omitting even one middle derivative row can leave a nonzero kernel. A proof must exploit all δ rows and the half-plane geometry, not merely the number of rows.

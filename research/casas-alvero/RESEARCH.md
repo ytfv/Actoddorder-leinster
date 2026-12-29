@@ -472,28 +472,39 @@ for the squared variance of the roots of any monic complex degree-\(d\) polynomi
 V(f^{(n-k)})\le\frac{k(k-1)}{n(n-1)}V(f).
 \]
 
-For a maximum-multiplicity root of multiplicity \(n-\delta\), this puts every selected zero-cover witness \(w_k\), \(1\le k\le\delta\), within
+**Audit correction — the original displayed radius is not justified.** The compression variance contraction
 \[
-\frac{\delta}{n}
-\sqrt{\frac{\delta-1}{n-1}\left(1-\frac{\delta+1}{2n}\right)}
-\,\operatorname{diam}_\infty(\mathrm{Roots}(f))
+V(f^{(n-k)})\le\frac{k(k-1)}{n(n-1)}V(f)
 \]
-of the centroid. Including the maximum root gives the rank-independent skeleton estimate
+and the root-diameter variance bound remain valid. But direct substitution gives an extra factor \(\sqrt n\) inside the square root compared with equation (5) of `archimedean_witness_variance.md`. The elementary consequence is
+\[
+|w_k-c|\le
+\frac{\delta}{n}
+\sqrt{\frac{n(\delta-1)}{n-1}
+\left(1-\frac{\delta+1}{2n}\right)}
+\,\operatorname{diam}_\infty(\mathrm{Roots}(f)).
+\]
+A stronger bound follows by using the zero-sum relation among the \(k\) roots of \(f^{(n-k)}\):
+\[
+\rho_{n,\delta}
+=(\delta-1)\sqrt{\frac{\delta}{n(n-1)}
+\left(1-\frac{\delta+1}{2n}\right)},\qquad
+|w_k-c|\le\rho_{n,\delta}D_{\rm roots}.
+\]
+Thus the valid skeleton consequence from these variance estimates is
 \[
 \operatorname{diam}_\infty(W_\alpha)
-\le\varepsilon_{n,\delta}\operatorname{diam}_\infty(\mathrm{Roots}(f)),
-\quad
-\varepsilon_{n,\delta}
-=\frac{\delta}{n}\left(1+
-\sqrt{\frac{\delta-1}{n-1}\left(1-\frac{\delta+1}{2n}\right)}\right).
+\le \varepsilon^\#_{n,\delta}D_{\rm roots},\qquad
+\varepsilon^\#_{n,\delta}
+=\max\left\{\frac{\delta}{n}+\rho_{n,\delta},\,2\rho_{n,\delta}\right\}.
 \]
-Combined with the audited equality of root and complete-witness diameters at all non-Archimedean places, this proves the necessary height bound
+This is a contraction in particular when \(\delta=o(n^{2/3})\), but it does **not** establish the claimed contraction for every \(\delta<n/2\). The exact rational stress test and standard-library checker are in [archimedean_variance_scale_audit_0546.md](archimedean_variance_scale_audit_0546.md) and [archimedean_variance_scale_audit_0546.py](archimedean_variance_scale_audit_0546.py). The stress test is not a CA counterexample; it shows the smaller radius does not follow from the stated variance inputs.
+
+Conditional on the existing finite-place root/skeleton diameter equality, the corrected radius gives only
 \[
-h_{\rm diam}(\mathrm{Roots}(f))\ge-\log\varepsilon_{n,\delta}.
+h_{\rm diam}(\mathrm{Roots}(f))\ge-\log\varepsilon^\#_{n,\delta}
 \]
-
-This is a new uniform Archimedean upper-concentration constraint on the same marked witness labels, complementary to the previous \\(6n\\) lower comparison. Together they give a two-sided diameter ratio. It does not close the unrestricted gap: it is a lower bound on root-diameter height, while neither the p-adic cluster theory nor the Hasse recurrence currently supplies a contradictory upper bound. No proof of \(\delta<q_{\max}\), and no solution of the unrestricted conjecture, is claimed.
-
+when \(\varepsilon^\#_{n,\delta}<1\). This remains a **lower** bound on root-diameter height, not the upper bound needed for contradiction. The unrestricted gap remains open; neither the corrected variance estimate nor the p-adic lower bounds currently give a contradictory upper bound.
 
 ## 2026-12-29 — unbounded prime-to-p quotient deficiencies and the exact lift obstruction
 
