@@ -137,6 +137,6 @@ The 459 nonzero-support label/case pairs (each with 13 first assignments related
 
 ## 6. Current conclusion and audit boundary
 
-The staged calculation eliminates every enumerated branch with exact root multiplicity six and first unit index \(r=6\). Combined with the previously published exclusion of multiplicity at least seven in degree 20, this would leave only hypothetical degree-20 counterexamples whose root multiplicities are all at most five.
+The staged calculation eliminates every enumerated branch with exact root multiplicity six and first unit index \(r=6\). The separate claim that multiplicities at least seven are impossible comes from Jandhyala's primarily AI-generated, not-yet-human-verified Hexagon v1 submission. Thus the conclusion that only multiplicities at most five remain is conditional on that external claim and on completing the independent audit of this staged computation.
 
 **Do not yet cite this as a theorem.** The first-order calculation is reproducible in degree20_m6_linear_test.py; the full staged search and its branch bookkeeping still need to be consolidated into a single deterministic script and independently checked. The next repository task is precisely that audit, followed by the multiplicity-five case. The unrestricted Casas–Alvero conjecture remains open.
