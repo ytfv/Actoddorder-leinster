@@ -84,3 +84,9 @@ T^{\mathsf T}T=ST,\qquad
 \operatorname{rank}T=p+q-1-\dim(W\cap\ker B)\le p+q-2.
 \]
 Equality holds exactly when W∩ker(B) is the forced radical <a>. The uniform proof and the finite exact rank checker are recorded in the two files. This is a partial reduction only: no contradiction with the full crossing-order constraints, and no proof of the conjecture, has been established.
+
+A second exact full-block filter follows immediately from the Gram identity: with (G=U^TU), (H=V^TV), (F=L^2+L),
+[
+\operatorname{rank}(L^2+L)\leq \operatorname{rank}U+\operatorname{rank}V\leq \frac{p(p-3)+q(q-3)}2.
+]
+It is saved in `gram_commutant_lemma.md`. This can reject a fixed mixed crossing order before considering the self-crossing orders; a uniform lower bound showing it always rejects has not been proved.
