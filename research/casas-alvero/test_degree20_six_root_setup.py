@@ -6,6 +6,7 @@ from degree20_six_root_setup import (
     DERIVATIVE_ORDERS,
     canonical_configurations,
     canonical_witness_assignments,
+    max_multiplicity_configurations,
     enumeration_counts,
     hasse_witness_equation,
     hasse_witness_equation_moments,
@@ -18,14 +19,33 @@ from degree20_six_root_setup import (
 class SixRootSetupTests(unittest.TestCase):
     def test_exhaustive_multiplicity_and_witness_counts(self):
         profiles = multiplicity_profiles()
-        configurations = canonical_configurations()
+        valuation_charts = canonical_configurations()
+        max_charts = max_multiplicity_configurations()
         self.assertEqual(len(profiles), 90)
-        self.assertEqual(len(configurations), 324)
-        self.assertEqual(enumeration_counts(), (90, 324, 419_904, 186_759))
+        self.assertEqual(len(valuation_charts), 1038)
+        self.assertEqual(len(max_charts), 324)
+        self.assertEqual(
+            enumeration_counts(),
+            (90, 1038, 1_345_248, 745_578, 324, 419_904, 186_759),
+        )
         self.assertEqual(sum(1 for _ in witness_assignments()), 6**4)
         self.assertTrue(all(max(p) <= 15 for p in profiles))
-        self.assertTrue(all(m[1] == max(m[1:]) for m in configurations))
-        self.assertTrue(all(tuple(sorted(m, reverse=True)) in profiles for m in configurations))
+        self.assertTrue(set(max_charts).issubset(set(valuation_charts)))
+        self.assertTrue(all(m[1] == max(m[1:]) for m in max_charts))
+        self.assertTrue(
+            all(tuple(sorted(m, reverse=True)) in profiles for m in valuation_charts)
+        )
+        expected_max_charts = set()
+        for profile in profiles:
+            for centroid_mult in set(profile):
+                remaining = list(profile)
+                remaining.remove(centroid_mult)
+                unit_mult = max(remaining)
+                remaining.remove(unit_mult)
+                expected_max_charts.add(
+                    (centroid_mult, unit_mult, *sorted(remaining, reverse=True))
+                )
+        self.assertEqual(set(max_charts), expected_max_charts)
 
     def test_equal_multiplicity_symmetry_quotient_covers_raw_assignments(self):
         multiplicities = (1, 6, 4, 4, 4, 1)
