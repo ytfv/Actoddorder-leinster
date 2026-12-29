@@ -9,6 +9,8 @@ on:
       - 'research/casas-alvero/verify_degree20_six_root_111566_bezout_certificates.py'
       - 'research/casas-alvero/test_degree20_six_root_111566_profile.py'
       - 'research/casas-alvero/attack-11-six-root-profile-1-1-1-5-6-6.md'
+      - 'Leinster/CasasAlvero.lean'
+      - 'Leinster/CasasAlvero/Degree20SixRoot111566Bezout.lean'
       - '.github/workflows/casas-alvero-six-root-111566.yml'
   pull_request:
     paths:
@@ -39,3 +41,14 @@ jobs:
         run: python research/casas-alvero/verify_degree20_six_root_111566_bezout_certificates.py
       - name: Check chart coverage and Hasse identities
         run: python -m unittest discover -s research/casas-alvero -p "test_degree20_six_root_111566_profile.py" -v
+
+  lean-certificate-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+      - name: Kernel-check all degree-20 finite-field Bezout certificates
+        run: lake build Leinster.CasasAlvero
