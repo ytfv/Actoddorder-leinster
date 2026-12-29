@@ -20,7 +20,7 @@ S={20-u,20-t,20-s,20-r}.
 
 The exact calculation covers two families:
 
-- ({r,s,t,u}={1,2,3,u}), for (4le ule18): 15 supports;
+- ({r,s,t,u}={1,2,3,u}), for (4le ule18): 114 supports;
 - ({r,s,t,u}={1,2,4,u}), for (5le ule9): 5 supports.
 
 In centred-support notation these are respectively
@@ -31,7 +31,7 @@ and
 [
 S={20-u,16,18,19},quad 11le20-ule15.
 ]
-They are 20 of the (inom{18}{4}=3060) possible support-four sets.
+They are 29 of the (inom{18}{4}=3060) possible support-four sets.
 
 ## 2. Why the elimination covers every witness pattern
 
@@ -115,6 +115,6 @@ Write the per-support certificate index:
 python research/casas-alvero/degree20_support_four_high_exponent_families.py --json degree20_support_four_high_exponent_families.json
 ```
 
-The implementation uses exact SymPy polynomial resultants and gcds over (mathbb Z) and (mathbb Q), and checks the Cramer identities and the coincident-branch equations symbolically. The complete 20-case calculation was independently rerun with direct rational resultants and gcds. A second computer-algebra system audit remains desirable.
+The implementation uses exact SymPy polynomial resultants and gcds over (mathbb Z) and (mathbb Q), and checks the Cramer identities and the coincident-branch equations symbolically. The complete 29-case calculation was independently rerun with direct rational resultants and gcds. A second computer-algebra system audit remains desirable.
 
-This excludes all witness patterns for these 20 support sets, including the three- and four-distinct-nonzero-witness cases. It is not conditional on Jandhyala's claimed multiplicity bound (Mle6), and it does not rely on the finite-field specialization step in Attack 07. The other 3,040 support-four sets, all support sizes five and above, and the unrestricted Casas–Alvero conjecture remain open.
+This excludes all witness patterns for these 29 support sets, including the three- and four-distinct-nonzero-witness cases. It is not conditional on Jandhyala's claimed multiplicity bound (Mle6), and it does not rely on the finite-field specialization step in Attack 07. The other 3,031 support-four sets, all support sizes five and above, and the unrestricted Casas–Alvero conjecture remain open.
