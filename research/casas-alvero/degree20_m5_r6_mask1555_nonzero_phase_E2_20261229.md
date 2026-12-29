@@ -2,7 +2,7 @@
 
 **Scope.** This certificate excludes the branch of the \(J=1555\) witness mask in which at least one of the two first-order active free witnesses has nonzero outer phase. It does **not** exclude the all-zero-active/deeper-root branch, and it does not close all of \(M=5\) or degree 20.
 
-The exact verifier is \`degree20_m5_r6_mask1555_nonzero_phase_E2_20261229.py\`. It uses only the Python standard library and was run successfully with Python 3.
+The exact verifier is `degree20_m5_r6_mask1555_nonzero_phase_E2_20261229.py`. It uses only the Python standard library and was run successfully with Python 3.
 
 ## 1. Mask and normalized recurrence
 
@@ -38,7 +38,7 @@ and the outer witness polynomial
 H_0(Z)=Z+c_0-(1+c_0)Z^{14}.
 \tag{1}
 \]
-These are the \(L,K\) rows for mask 1555 in \`degree20_m5_r6_centroid_special_checkpoint.md\`. The exact \(E\)-descent below independently recomputes the displayed \(E_1,E_2\) coefficients from the binomial recurrence.
+These are the \(L,K\) rows for mask 1555 in `degree20_m5_r6_centroid_special_checkpoint.md`. The exact \(E\)-descent below independently recomputes the displayed \(E_1,E_2\) coefficients from the binomial recurrence.
 
 ## 2. The nonzero-active phase forces \(\alpha_8=\alpha_{18}=1\)
 
@@ -154,7 +154,7 @@ Combining (4), (8), and (10), the term \(q^2Q(\alpha_7,\alpha_{13},\alpha_{17})\
 
 ## 5. Reproduction and exact scope
 
-Run \`python3 degree20_m5_r6_mask1555_nonzero_phase_E2_20261229.py\`. The script reconstructs the constant, linear and quadratic terms from the witness recurrence; proves the two extension polynomials irreducible; verifies the complete 15-element phase set; checks all 3375 values; and verifies the product (10). It uses only exact integer and \(\mathbb F_{19^{15}}\) arithmetic, with no floating-point operations or third-party packages.
+Run `python3 degree20_m5_r6_mask1555_nonzero_phase_E2_20261229.py`. The script reconstructs the constant, linear and quadratic terms from the witness recurrence; proves the two extension polynomials irreducible; verifies the complete 15-element phase set; checks all 3375 values; and verifies the product (10). It uses only exact integer and \(\mathbb F_{19^{15}}\) arithmetic, with no floating-point operations or third-party packages.
 
 **Remaining branch for this mask.** If \(\alpha_8=\alpha_{18}=0\), then \(c_0=0\) and the outer polynomial is
 \[
