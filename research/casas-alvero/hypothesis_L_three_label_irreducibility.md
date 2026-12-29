@@ -43,3 +43,23 @@ All cases exclude common roots if either form irreducible.
 
 ## Independent finite checks and limitations
 Coordinator exact BigInt recurrence independently replayed all words containing both nonzero labels, counts n4..12: 2,12,50,180,602,1932,6050,18660,57002. ZERO satisfy the necessary collapse ratio identity R11=R10+R01. Specialist exact SymPy factorization through n10 gives no words with BOTH forms reducible; U_r alone sometimes reducible (n6 word 0102 gives U_r(1,z)=-(z+1)(z²-14)). The all-degree obstruction is rigorous, but does not prove that both forms cannot be reducible or cannot have a common proper factor. This remains a genuine algebraic gap even in the three-label class. No claim that unrestricted Hypothesis L is closed. Ghosh v3: https://arxiv.org/html/2501.09272v3.
+
+
+## General adjacent nondivisibility, any affine origin
+For every d with 1<=d<=n-2, arbitrary centers a_1,...,a_(d+1) in {0,a,b}, U_d does not divide U_(d+1). Proof repeats the previous argument with m=n-d, J,K orders >=m, y=P^[m-1](1)/P(1), x=P'(1)/P(1). Shifted row s=m-1,l=1 gives x>m-1; monotonicity of y uses Pascal Pluecker rows0,m-1, and full J gives y=n/(n-m+1)>1 when m>=2. Collapse denominator U_d nonzero at all three points (m>=2), numerator nonzero at both axes. For m>=3 and final center nonzero, ratio identity necessary L(J*)=y(J), L=(y+x-m)/(x-m+1). If previous center0, min exponent m+1 implies x>m so L-y=(x-m)(1-y)/(x-m+1)<0. If previous center opposite, take J0 without m, d0=P^[m](1)/P(1); adding row m gives x*=(x-m d0)/(1-d0), y*=(y-m d0)/(1-d0). Sign reversal and x*>m-1 give denominator x-m+1-d0<0. Difference L(J*)-y has numerator
+```
+(d0-x+m)(y-m)-(m-1)(x-m).
+```
+It is positive: shifted positivity gives x>m and y-m>(m-1)(x-m), since for j=m+u
+```
+binom(j,m-1)=m+(m-1)u+sum_{l=2}^{m-1}(m-l)binom(u+l-1,l)
+```
+and each shifted appended row s=m+1-l,l is positive (min exponent>=m+1). Also d0-x+m>1. Thus L(J*)<y(J0)<=y(J). If same previous center, repeat sensitivity proof verbatim with A_{m+1}=P_(J without m)(1), Hasse evaluation m-1 replacing order2; its sign is opposite A, and variation polynomial at k in K has degree k>m, so monotonicity proof of y_Q<y_P still holds. Final center0 ratio proof unchanged.
+
+For m=2, y=x. Final nonzero center a forces R11=-2+(y+x-2)/(x-1)=0, R10=-1+x(J), R01=-1; linear identity would force x(J)=2. If order2 not marked a, min exponent>=3 gives x>2 by shifted row positivity. If order2 marked a, same Pascal identity with evaluation row1 and monotonicity gives x(J)<=x({2})=(n-2 binom(n,2))/(1-binom(n,2))<2. Final center0 as before. Thus all adjacent forms nondivisible, including last pair without a repeated zero label.
+
+Choose any of the three distinct selected labels as affine origin and use complete derivative word length n-1. Then actual CA forces U_(n-2)=U_(n-1)=0 because after removing two nonzero selected roots and one zero root the leftover elementary coefficient series has degree <=n-3. Common factor cannot be a or b (axis collapses nonzero); nondivisibility gives that if either form is irreducible in any origin choice, no candidate exists.
+
+If final zero run has length L>=1 in word length q=r+1, recurrence U_j=-(a+b)U_(j-1)-ab U_(j-2) throughout that run. Axis nonvanishing makes gcd(U_j,U_(j-1)) equal gcd(U_(j-1),U_(j-2)) up to scalar. Thus gcd(U_q,U_r)=gcd(U_(r+1-L),U_(r-L)); for r-L>=1 its degree <=r-L-1 by adjacent nondivisibility, while r-L=0 gives gcd1. This is a genuine bound for trailing repeated-zero blocks, not all words.
+
+Specialist exact irreducibility census extended through n12 (57002 words, 182 U_r reducible, none both reducible); all lower n also no both-reducible. Independent ratio replay through n12 recorded above. No proof of general disjoint reducibility: possible common proper factors still need exclusion.
