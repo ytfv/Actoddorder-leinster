@@ -83,4 +83,4 @@ The word is normalised by \(j_1=1\), with unused label \(u=n\). Grid indices are
 cd research/casas-alvero && python3 -m unittest -v test_grid_reduction.py
 ```
 
-The test suite exhausts every normalized restricted-growth word through degree eight and checks the factorial slice counts and disjointness. This is a combinatorial/indexing regression test, not a check of the homogeneous polynomial systems.
+The test suite exhausts every normalized restricted-growth word through degree eight, checks factorial slice counts and disjointness, and reproduces aggregate specialization counts through degree ten. This is a combinatorial/indexing regression test, not a check of the homogeneous polynomial systems.
