@@ -130,6 +130,71 @@ p_2=2+(-1+i\sqrt2)^2+(-1-i\sqrt2)^2=0,
 \]
 while \(p_3=12\). Thus \(q=s=3\), with unequal multiplicities and nonconstant root moduli. The normalized order-2 Hasse derivative is \(X^3-2/5\), and its gcd with \(H\) is one; all other proper Hasse orders have a common root (order one at \(1\), orders three and four at zero). This is another exact near-miss, not a CA counterexample. The verifier checks these statements over \(\mathbb Q\) using exact algebraic expressions for the roots.
 
+## A stronger product constraint when \(s=q\)
+
+There is additional structure in the extremal case where the first nonzero moment is the last one detected by the Vandermonde argument. Let
+\[
+P(X)=\prod_{i=1}^{q}(X-a_i),\qquad N=\sum_{i=1}^{q}m_i=n-m_0.
+\]
+Assume \(p_1=\cdots=p_{q-1}=0\), so \(s=q\).
+
+Lagrange interpolation at the distinct points \(a_i\) gives
+\[
+\sum_i\frac{a_i^j}{P'(a_i)}=0\quad(0\le j\le q-2),
+\qquad
+\sum_i\frac{a_i^{q-1}}{P'(a_i)}=1.
+\]
+Thus the vector with coordinates \(1/(a_iP'(a_i))\) lies in the one-dimensional kernel of the \((q-1)\times q\) moment matrix \((a_i^j)\). The multiplicity vector lies in the same kernel, so for some nonzero constant \(C\),
+\[
+m_i=\frac{C}{a_iP'(a_i)}.
+\]
+It follows that
+\[
+p_q=C\sum_i\frac{a_i^{q-1}}{P'(a_i)}=C.
+\]
+The partial-fraction identity
+\[
+\frac1{P(X)}=\sum_i\frac1{P'(a_i)(X-a_i)}
+\]
+evaluated at \(X=0\) gives
+\[
+\sum_i\frac1{a_iP'(a_i)}=-\frac1{P(0)},
+\qquad C=-N P(0).
+\]
+
+Let \(\alpha=a_h\) be the common witness from the first-switch theorem. Since
+\[
+\alpha^q=\frac{p_q}{q\binom nq},
+\]
+we obtain the exact product identity
+\[
+\boxed{\quad
+\prod_{i\ne h}a_i=(-1)^{q+1}
+\frac{q\binom nq}{N}\,\alpha^{q-1}.
+\quad}
+\]
+Writing \(K=q\binom nq/N\), the product of the other root moduli is \(K|\alpha|^{q-1}\). Since it is at most \(R^{q-1}\) and \(\rho\le|\alpha|\),
+\[
+\frac{\rho}{R}\le K^{-1/(q-1)}
+\le n^{-1/(q-1)}.
+\]
+For the last inequality, \(N\le n-1\) and
+\[
+K\ge\frac{q\binom nq}{n-1}
+=\frac{n}{n-1}\binom{n-1}{q-1}\ge n,
+\]
+where \(1\le q-1\le n-3\).
+
+### Corollary: three distinct roots are impossible
+
+If \(q=2\), then \(s=q=2\). Let the two nonzero roots be \(a,b\), with multiplicities \(u,v\), so \(N=u+v\). The centroid condition gives \(ua+vb=0\). If the first-switch witness is \(a\), the product identity forces
+\[
+b=-\frac{n(n-1)}{N}a,
+\]
+hence \(u/v=n(n-1)/N\). But \(u/v\le N-1\), while \(n\ge N+1\) implies \(n(n-1)/N\ge N+1\), a contradiction. The case where the witness is \(b\) is symmetric. Thus no nontrivial characteristic-zero CA polynomial has exactly three distinct roots.
+
+The \(s=q\) hypothesis is essential for this product identity: when \(s<q\), the first \(s-1\) moment equations leave a higher-dimensional kernel and the argument does not isolate a unique barycentric-weight vector.
+
 ## What this does and does not close
 
 This provides a root-geometry constraint that does not require a bound on the number of distinct roots. It generalizes the second-moment/centroid calculation to the first nonzero complex power sum, with an exact identification of the derivative order and its witness.
