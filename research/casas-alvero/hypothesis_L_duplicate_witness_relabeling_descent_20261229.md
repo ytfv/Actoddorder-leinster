@@ -123,19 +123,15 @@ For clarity, this permutation-plus-translation is an isomorphism between the two
 
 After the permutation in §3, the degree-\(n\) word \(\widehat{\mathbf j}\) has no occurrence of label \(n\), and label \(n\) is its unused auxiliary-zero index. Lift it to a word of length \(n-1\) in the degree-\((n+1)\) ring \(R_n\) by keeping each \(\widehat j_i\) unchanged (all lie in \([n-1]\)). Append
 \[
-\widetilde j_n=widehat j_1.
-]
+\widetilde j_n=\widehat j_1.
+\]
 The resulting length-\(n\) word has at most \(w\) distinct labels, by (5). Hence \(C(n+1,w)\) says that its full sequence in \(R_n\) is regular. Its prefix of length \(n-1\),
 \[
 F_1,\ldots,F_{n-1},
 \]
 is therefore regular.
 
-Under Ghosh's lift, the old auxiliary label \(n\) becomes the unused label \(n+1\) in degree \(n+1\). Since \(n\notin W_{\widehat{\mathbf j}}\), we have
-\[
-n+1\notin W_{\widetilde{\mathbf j}}.
-]
-Ghosh's Lemma 6.1 applies with this unused index and shows that the origin is an isolated zero of the degree-\(n\) map
+In the notation of Lemma 6.1, the unused index is the original degree-\(n\) label \(u=n\in U_{\widehat{\mathbf j}}\). Under the lift this same root is represented by label \(n+1\), so it remains absent from the lifted word. Ghosh's Lemma 6.1, applied to the lifted regular prefix and this original unused index \(u=n\), shows that the origin is an isolated zero of the degree-\(n\) map
 \[
 Q^{\widehat{\mathbf j},n}_{\mathbf 1}.
 \tag{7}
