@@ -106,3 +106,12 @@ Choose that simple centroid as the root moved to zero for the p=5 transfer. The 
 Using the external multiplicity cap \(6\), the five-distinct-roots theorem, and the simple-centroid condition, the pure-Python enumerator leaves \(1,225\), \(1,225\), and \(1,274\) unordered residue-cluster profile types for \(U_1,U_2,U_3\), respectively: \(3,724\) total. The exact counts and assumptions are documented in [degree20_p5_multiplicity_profiles.md](../../research/casas-alvero/degree20_p5_multiplicity_profiles.md) and tested in [degree20_p5_multiplicity_profiles.py](../../research/casas-alvero/degree20_p5_multiplicity_profiles.py).
 
 This is a stronger finite necessary-condition filter, not an exclusion. The witnesses for distinct derivative orders may reduce to the same residue without being the same characteristic-zero root. The remaining task is to retain the full witness-label incidence data and derive the local equations at 17 and 19 for the simple-centroid normalisation.
+
+
+## 7. Support-size-three witness equations: new finite-field computation
+
+The old statement in Section 2 that six coefficient-resultant samples do not classify all 816 coefficient-resultant ideals remains correct. A separate computation now treats the witness-root systems directly, using the unit-lower-triangular coefficient recurrence rather than the coefficient resultants. See SupportThreeWitnessSweep.md, support_three_witness_sweep.py, and support_three_witness_prime_table.csv.
+
+For every deficiency support \(S\subseteq\{2,\ldots,19\}\) of size three, all six bijections from the three active Hasse orders \(20-m\) to three distinct nonzero witness roots have a unit ideal modulo at least one prime in \(\{2,3,5,11,13\}\). The prime table and CI rerun are committed alongside the derivation. If the p-adic descent argument and cited recycled-root hypotheses are accepted, this excludes the support-size-three case in characteristic zero and raises the minimum number of nonzero terms (including the leading term) to five.
+
+This is still a computation-backed partial result, not a Lean theorem. The next certification step is to export independently checkable Bézout or Gröbner proof objects; only after that should the arithmetic be reflected as a theorem in the Lean library.
