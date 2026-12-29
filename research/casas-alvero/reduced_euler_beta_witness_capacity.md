@@ -265,7 +265,7 @@ No valuation inequality sufficient for the exceptional \(N\equiv1\pmod p\) branc
 
 The beta transform also gives a direct bridge to the nested cluster theorem.
 
-Let \(v\) be a finite-place valuation in the normalization of padic_cluster_depths.md, with all roots integral. Fix a nonzero residue cluster \(C\) at depth \(t>0\), and let its total root multiplicity be \(W\). Choose an actual root \(\alpha\in C\). Since \(C\) is a cluster, every root \(\beta\in C\) satisfies
+Let \(v\) be a finite-place valuation in the normalization of padic_cluster_depths.md, with all roots integral. Fix a nonzero residue cluster \(C\) at depth \(t>0\), and let its total root multiplicity be \(W\). Choose any integral point \(\alpha\) in the closed cluster disk (in particular, the anchored maximum root may be used even though it is not a root of \(Q\)). Since \(C\) is a cluster, every root \(\beta\in C\) satisfies
 \[
 v(\alpha-\beta)\ge t.
 \]
