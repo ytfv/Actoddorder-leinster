@@ -1,4 +1,4 @@
-# Degree 20: a mandatory linear coefficient
+# Degrees one above a prime: a mandatory linear coefficient
 
 **Proposition.** If a nontrivial centered Casas–Alvero polynomial of degree 20 exists over characteristic zero, then its coefficient of (X) is nonzero. Equivalently, in
 \[
@@ -36,6 +36,6 @@ Thus the reduced polynomial is exactly \(X^{20}\). But at least one scaled witne
 
 ## Consequence and relation to existing certificates
 
-The reduction is independent of support size. Combined with the existing exact support sieve, which excludes every support of size at most three, it says that a hypothetical nontrivial degree-20 example must have at least four nonleading nonzero coefficients, one of which is the linear coefficient.
+The reduction is independent of support size and applies in every degree one above a prime. In degree 20, combined with the existing exact support sieve, which excludes every support of size at most three, it says that a hypothetical nontrivial example must have at least four nonleading nonzero coefficients, one of which is the linear coefficient.
 
-The argument uses a single prime, 19, and a simple divisibility identity; it is not a finite enumeration over candidate supports. It does not resolve degree 20, since supports containing 19 and at least three further indices remain possible. The algebraic-realization and valuation-scaling bridge should be formalized separately before this is treated as a machine-checked theorem. No novelty claim is made.
+The argument uses the prime $p=n-1$ and a simple divisibility identity; it is not a finite enumeration over candidate supports. It does not resolve degree 20, since supports containing 19 and at least three further indices remain possible. The algebraic-realization and valuation-scaling bridge should be formalized separately before this is treated as a machine-checked theorem. No novelty claim is made.
