@@ -1,0 +1,52 @@
+name: Casas-Alvero degree-20 s=2 support-four exact certificates
+
+on:
+  push:
+    branches:
+      - "casas-alvero-*"
+    paths:
+      - "Leinster/CasasAlvero/support_four_s2_family.py"
+      - "Leinster/CasasAlvero/support_four_generic_modular_scan.py"
+      - ".github/workflows/casas-alvero-support-four-s2.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "Leinster/CasasAlvero/support_four_s2_family.py"
+      - "Leinster/CasasAlvero/support_four_generic_modular_scan.py"
+      - ".github/workflows/casas-alvero-support-four-s2.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: casas-alvero-support-four-s2-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  support-four-s2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install exact-algebra dependency
+        run: python -m pip install --disable-pip-version-check "sympy==1.14.0"
+      - name: Check certificate scripts
+        run: |
+          python -m py_compile \
+            Leinster/CasasAlvero/support_four_generic_modular_scan.py \
+            Leinster/CasasAlvero/support_four_s2_family.py
+      - name: Certify all 120 supports {1,2,t,u}
+        run: |
+          mkdir -p artifacts
+          python Leinster/CasasAlvero/support_four_s2_family.py \
+            --prime 65521 \
+            > artifacts/support-four-s2-family.csv
+      - name: Upload exact support-four family certificates
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: casas-alvero-degree20-support-four-s2-family
+          path: artifacts/support-four-s2-family.csv
+          if-no-files-found: warn
