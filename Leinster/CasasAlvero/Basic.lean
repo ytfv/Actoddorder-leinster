@@ -4,10 +4,9 @@ import Mathlib
 # Casas–Alvero: Lean interface
 
 The root-witness definition uses precisely Hasse derivative orders
-1,...,natDegree P - 1. Order zero is not a Casas–Alvero condition, and the
-top-order derivative is excluded because the polynomial is monic and the
-centering argument treats order natDegree P - 1 separately only as a
-normalisation witness.
+1,...,natDegree P - 1. Order zero and order natDegree P are excluded;
+the last nontrivial order natDegree P - 1 is included and supplies the
+root used in the centred normalisation.
 -/
 
 namespace Leinster.CasasAlvero
