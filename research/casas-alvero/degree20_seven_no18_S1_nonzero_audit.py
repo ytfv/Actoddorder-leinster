@@ -254,9 +254,9 @@ assert (14 + 12 + 12) % P == 0
 # coefficients (b,e,f) are also divisible by 19.  No first Hensel
 # correction can contribute at order pi^2 on this branch.
 #
-# The two-distinct-nonzero-witness obstruction says that among
-# (a,b,c,d,e,f), at least two distinct nonzero residues occur.  Since
-# a=c=d=u!=0, this is exactly the condition imposed below on (u,b,e,f).
+# No two-distinct-residue condition is imposed: b,e,f may each be any
+# of the 18 possible residues.  This keeps possible zero-residue lifts in
+# the search instead of silently discarding them.
 products = {(i, j): mul(choices[i], choices[j])
             for i in range(18) for j in range(18)}
 quadratic_terms = []
