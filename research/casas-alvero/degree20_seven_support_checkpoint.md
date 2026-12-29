@@ -37,7 +37,7 @@ At μ16 roots \(P_2=C_1(X-1)+h_5(X^2-1)+(g-B-h)(X-1)\); unknown second variation
 
 All five remaining repeated-root e≠0 patterns were reportedly eliminated by half-order G. They have nonzero residues only 1 (simple actual t) and 2 (double). Roots at residue2 split at relative order \(t^{1/2}\), since P1(2) unit. Total E sum over entries with residue2 is zero; signed leading cancellation forces each actual root group's E sum zero. Gquadratic at initial residues zero; order \(t^{5/2}\) then gives \(u\sum_{j:r_j=2}\mathrm{sign}_j\partial_j G_2(r)\). Enumerate balanced signs (fix first plus), and all five are reportedly nonzero: [2,4,6,10,15,18,19]/[1,1,2,1,2,1], [2,3,8,10,16,18,19]/[1,2,1,1,1,1], [3,10,11,15,16,18,19] with patterns [2,1,0,2,2,1], [0,1,2,0,0,1], [2,1,2,2,2,1].
 
-The exclusion of these thirteen \(H_3\)-unit, index-18-present branches is specialist-reported and has not been independently audited here. The twelve listed masks below are the reported remaining \(H_2\)-degenerate cases only. They are not the complete frontier because the corrected \(H_2\)-unit first-term computation leaves all 43 unit-\(H_2\) masks unexcluded by that argument. Do not assert a size-seven theorem.
+The exclusion of these thirteen \\(H_3\\)-unit, index-18-present branches is specialist-reported and has not been independently audited here. The twelve listed masks below are reported remaining \\(H_2\\)-degenerate cases only. They do not constitute a complete enumeration of the unresolved H2-degenerate frontier; specialist exclusions in this list remain provisional until independently checked. The separate corrected H2-unit result is described at the top of this checkpoint and in degree20_seven_H2_unit_sieve.md. Do not assert a size-seven theorem.
 
 
 ### Twelve reported unresolved size-seven H2-degenerate support candidates
@@ -63,7 +63,7 @@ b(18a+10b)=0,\qquad f(9e+5f)=0
 \]
 is not justified: the revised Taylor-data audit explicitly warns that the support-index derivative-root equations are already encoded by the normalized recurrence and that truncated versions cannot be added as independent residue constraints. The asserted implications (b=f=0), and hence the later enumeration over (a=c=d), therefore have not been derived from the actual full Hasse equations.
 
-The finite-field enumeration and the 272 evaluations only verify the conditional calculation after those unsupported restrictions. They do not establish that every characteristic-zero candidate is represented by one of those 272 pairs. S1 must remain on the unresolved list until a correct Newton/Hensel derivation imposes the needed restrictions from the full equations. The quadratic script is retained as an exploratory calculation, but is removed from CI and must not be cited as an exclusion.
+The finite-field enumeration and the 272 evaluations only verify the conditional calculation after those unsupported restrictions. They do not establish that every characteristic-zero candidate is represented by one of those 272 pairs. This audit still invalidates the old quadratic script; it does not invalidate the separate, newer common-root-factor argument developed on PR #134. That PR supplies a new normalization, root-cluster, and residual-constant analysis for S1, but remains open and unmerged pending independent review and CI. The old 272-case quadratic script remains exploratory and must not be cited as the proof.
 
 ## Independent Taylor-data audit for the first two no-index-18 masks — 29 December 2026
 
