@@ -372,7 +372,7 @@ theorem degree20_p17_partition_active_block_structure :
     ∀ part ∈ degree20P17AdmissiblePartitions,
       degree20P17ActiveCount part ≤ 2 ∧
       (degree20P17ActiveCount part = 0 →
-        degree20P17NonCentroidMasses part.length = 1) ∧
+        (degree20P17NonCentroidMasses part).length = 1) ∧
       (degree20P17ActiveCount part = 2 →
         degree20P17InactiveCount part = 0) := by
   decide +kernel
