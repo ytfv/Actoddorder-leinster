@@ -46,3 +46,10 @@ This is not yet a contradiction: no upper bound on \(H\) sufficiently small foll
 
 Furthermore, the profile \((2,1^{n-2})\) is compatible with the partition of any nonmonomial characteristic-p Hasse-CA reduction: the first derivative condition ensures a repeated root, so assign the original double label to a residue block of weight at least two and distribute all simple labels to fill the remaining weights. Consequently no argument relying solely on separate residue-profile feasibility at each prime can eliminate that profile unless it proves that some prime is good for degree \(n\) itself. A general proof must exploit actual lift-level equations or genuinely coupled cross-prime/archimedean constraints.
 
+
+
+For clarity, using the coarse exact thresholds \(t_b=(a-b+1)/n\), \(t_{a+1}=0\), let \(C_b=\max(0,(np^b-\sum_i m_i^2)/2)\). Layering the weighted pair count gives
+\[
+HW\ge \sum_{p\mid n}\frac{\log p}{n}\sum_{b=1}^{v_p(n)} C_b.
+\]
+One may replace the coarse thresholds by \(\lambda_b\) using their successive differences to improve the lower bound. When \(n\) itself is a prime power, the unique possible weight-\(n\) cluster at positive depth contradicts normalized diameter one, recovering the classical prime-power theorem directly.
