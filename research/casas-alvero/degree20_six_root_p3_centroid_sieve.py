@@ -54,6 +54,31 @@ def two_block_is_CA(a,b):
     """Exact two-block Hasse-CA criterion from modular_root_profile_sieve.md."""
     return all(not (comb(a,k)%P and comb(b,k)%P) for k in range(1,a+b))
 
+def poly_mul_mod(a,b,mod):
+    out=[0]*(len(a)+len(b)-1)
+    for i,x in enumerate(a):
+        for j,y in enumerate(b):
+            out[i+j]=(out[i+j]+x*y)%mod
+    return out
+
+def power_linear_factor(root,multiplicity,mod):
+    return [comb(multiplicity,j)*pow(-root,multiplicity-j,mod)%mod
+            for j in range(multiplicity+1)]
+
+def hasse_value(poly,order,root,mod):
+    return sum(comb(j,order)*poly[j]*pow(root,j-order,mod)
+               for j in range(order,len(poly)))%mod
+
+def three_block_is_CA():
+    """Check X^9 (X-1) (X+1)^10 at every proper Hasse order over F_3."""
+    poly=[1]
+    for root,multiplicity in ((0,9),(1,1),(2,10)):
+        poly=poly_mul_mod(poly,power_linear_factor(root,multiplicity,P),P)
+    return all(
+        any(hasse_value(poly,k,root,P)==0 for root in (0,1,2))
+        for k in range(1,20)
+    )
+
 def main():
     assert ALLOWED=={1,2,9,10,11,18,19,20}
     assert len(PROFILES)==7
@@ -69,14 +94,18 @@ def main():
     # The remaining profile can realize a centroid block of weight 2 and
     # another block of weight 18; the two-block reduction is Hasse-CA.
     assert two_block_is_CA(2,18)
+    # The second surviving configuration has block weights (9,1,10)
+    # at roots (0,1,-1), giving X^9(X-1)(X+1)^10.
+    assert three_block_is_CA()
     print("p=3 Lucas-allowed block weights:",sorted(ALLOWED))
     print("Centroid-compatible block patterns:")
     for p in sorted(PROFILES):
         print(" ",p,"->",sorted(patterns[p]))
     print("Six profiles force X^11(X-1)^9, which fails Hasse-CA at order 11:")
     print("  H_11(0)=(-1)^9=2 mod 3; H_11(1)=binom(11,2)=1 mod 3.")
-    print("The remaining profile (1,1,2,5,5,6) admits block weights (2,18);")
-    print("X^2(X-1)^18 is Hasse-CA by the disjoint base-3 digit criterion.")
+    print("The remaining profile (1,1,2,5,5,6) has two surviving p=3 patterns:")
+    print("  (2,18): X^2(X-1)^18 is Hasse-CA by the disjoint base-3 digit criterion.")
+    print("  (9,1,10): X^9(X-1)(X+1)^10 passes all 19 Hasse-order checks.")
     print("The p=3 sieve reduces the seven p=17 survivors to one necessary profile.")
 
 if __name__=="__main__":main()
