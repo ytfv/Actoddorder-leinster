@@ -16,6 +16,6 @@ namespace Leinster.CasasAlvero
 is at most 6. The excluded supports are exactly the triples in {7,...,18}. -/
 theorem degree20_filtered_support_triples :
     Nat.choose 18 3 - Nat.choose 12 3 = 596 := by
-  norm_num
+  decide
 
 end Leinster.CasasAlvero
