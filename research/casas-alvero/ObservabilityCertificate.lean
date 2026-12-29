@@ -4,6 +4,33 @@ namespace CasasAlvero.ObservabilityCertificate
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
 variable [FiniteDimensional K V]
 
+/-- Any sequence of vectors in finite dimension has a first dependent
+prefix; its final vector lies in the preceding independent span. -/
+theorem exists_dependent_prefix (r : ℕ → V) :
+    ∃ s : ℕ, s ≤ Module.finrank K V ∧
+      LinearIndependent K (fun i : Fin s => r (i:ℕ)) ∧
+      r s ∈ Submodule.span K (Set.range (fun i : Fin s => r (i:ℕ))) := by
+  classical
+  by_contra! hnone
+  have hind : ∀ s : ℕ, s ≤ Module.finrank K V+1 →
+      LinearIndependent K (fun i : Fin s => r (i:ℕ)) := by
+    intro s
+    induction s with
+    | zero =>
+      intro _
+      exact linearIndependent_empty_type
+    | succ s ih =>
+      intro hsd
+      have hpre := ih (by omega)
+      apply linearIndependent_finSucc'.mpr
+      constructor
+      · change LinearIndependent K (fun i : Fin s => r (Fin.init id i : ℕ))
+        simpa only [Fin.init, id_eq, Fin.val_castSucc] using hpre
+      · change r s ∉ Submodule.span K (Set.range (fun i : Fin s => r (i:ℕ)))
+        exact hnone s (by omega) hpre
+  have h := (hind (Module.finrank K V+1) (by omega)).fintype_card_le_finrank
+  simp at h
+
 /-- A finite linearly independent semilinear orbit span is invariant as
 soon as the next iterate lies in the span. This is the generic row-space
 step of the tensor observability proof. -/
@@ -60,6 +87,7 @@ theorem mem_of_map_mem_orbit_span (σ : K ≃+* K) [RingHomSurjective σ.toRingH
   obtain ⟨v, hv, he⟩ := Submodule.mem_map.mp hw
   exact hT he ▸ hv
 
+#print axioms exists_dependent_prefix
 #print axioms orbit_span_map_eq
 #print axioms mem_of_map_mem_orbit_span
 end CasasAlvero.ObservabilityCertificate
