@@ -142,7 +142,7 @@ Primary source and provenance: V. Jandhyala, [Root multiplicities of hypothetica
 **Literature correction:** Castryck–Laterveer–Ounaïes, Theorem 13, already establish at least five distinct roots for every complex CA polynomial. See [arXiv:1208.5404](https://arxiv.org/abs/1208.5404). The four-root calculation above is a reproducibility check only. Jandhyala's [degree-20 multiplicity preprint](https://hexagonmath.org/2612.04894v1) explicitly identifies itself as primarily AI-generated and not human-verified, so its M ≤ 6 claim must remain conditional pending independent proof audit.
 
 
-- [Attack 12: fixed-prime six-root descent](attack-12-common-prime-per-profile.md) makes the p-adic quantifiers explicit. For each fixed multiplicity profile, one prime must work across every chart and witness assignment in that profile; the prime may vary between the 90 profiles. This avoids treating per-assignment prime searches as a profile exclusion.
+- [Attack 12: fixed-prime six-root descent](attack-12-common-prime-per-profile.md) makes the p-adic quantifiers explicit. The whole-profile condition is sufficient but stronger than necessary: a prime may vary by centroid/witness-assignment orbit, provided it is common across every minimum-root chart induced by that case. See Attack 14 for the refined quantifier and complete orbit grouping.
 
 - [Attack 13: balanced six-root profile exclusion](attack-13-balanced-six-root-profile.md) excludes multiplicity profile (5,3,3,3,3,3) by 673 exact unit-ideal checks over F_19, with a separate direct-Hasse/graded-lex audit. This is one profile only, not a degree-20 or unrestricted proof.
 
