@@ -33,9 +33,11 @@ jobs:
       - name: Verify exact degree-20 support arithmetic
         run: |
           node research/casas-alvero/size5_filter.js
+          node research/casas-alvero/size6_filter.js
           python3 research/casas-alvero/size5_taylor.py
           python3 research/casas-alvero/degree20_p5_low_multiplicity.py
           python3 research/casas-alvero/size5_residue_filter.py
+          python3 research/casas-alvero/size6_filter.py
           python3 research/casas-alvero/size5_first_order_audit.py
           node research/casas-alvero/degree20-six-support-frontier.js
           python3 research/casas-alvero/degree20-six-support-taylor-audit.py
