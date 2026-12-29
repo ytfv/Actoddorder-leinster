@@ -348,6 +348,6 @@ A concrete sufficient target for this route is a bound, uniform in \(r\), on
 \[
 \Lambda_p(S)
 \]
-for support sets arising from a CA witness allocation, stronger than the unconstrained maximum over all \(S_i\) with \(0,\delta_i\in S_i\). It must use the fact that each \(k=1,\ldots,\delta\) is omitted from at least one \(S_i\), together with the common Appell-chain identities \(Q_k'=Q_{k-1}\) and the p-adic cluster/marked-witness equations. The abstract support pattern above shows that the omission condition and Hall inequalities alone are insufficient.
+for support sets arising from a CA witness allocation, stronger than the unconstrained maximum over all \(S_i\) with \(0,\delta_i\in S_i\). It must use the fact that each \(k=1,\ldots,\delta\) is omitted from at least one \(S_i\), the zero-run budget (8c), the non-maximum row-density bound (8e), the cross-root exponential shift (8d), and the p-adic cluster/marked-witness equations. The abstract support pattern above shows that zero-cover, centroid, Hall, carry, zero-run, and row-density constraints alone are insufficient; the remaining leverage must come from the actual value-level Appell shift identities (or an equivalent algebraic relation among the \(G_i\)).
 
 No claim is made that (14) proves \(\delta<q\), where \(q\) is the largest prime power dividing \(n\). No characteristic-zero counterexample is known. The unrestricted Casas–Alvero conjecture remains open in this repository.
