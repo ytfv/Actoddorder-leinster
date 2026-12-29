@@ -64,7 +64,34 @@ For comparison with residue tables that place the centroid label \(C\) at zero, 
 
 There is a second completeness point: the residue field of \(K_p\) can be a finite extension of \(\mathbb F_p\), not necessarily \(\mathbb F_p\) itself. The transfer lemma in the source TeX of Jandhyala's paper is stated over \(\overline{\mathbb F}_p\), so it does not impose a prime-field restriction. What must be checked is that the finite profile enumerations are exhaustive over this algebraic closure, not merely over \(\mathbb F_p\).
 
-For the present labelled profile, the p=17 check can be made explicit. The coefficient-vanishing lemma and Lucas' theorem restrict each positive residue-block mass \(s\) by \(\binom{20}{s}\not\equiv0\pmod{17}\), hence \(s\in\{1,2,3,17,18,19,20\}\). An exact enumeration of all 203 set partitions of the six labelled multiplicities gives nine partitions whose block masses all lie in this set. In every one of these nine, at most two non-centroid block masses are nonzero modulo 17. If there is one nonzero coefficient, the centroid equation is impossible because its block residue is nonzero. If the two coefficients are \(a,b\), distinct nonzero block residues \(x,y\) solve \(ax+by=0\) if and only if \(a+b\ne0\pmod{17}\): when this holds, normalize \(x=1\) and take \(y=-a/b\); when it fails, the equation forces \(x=y\). The zero-coefficient case imposes no further equation. Exactly three labelled partitions survive:
+For the present labelled profile, the p=17 block-mass restriction can be justified directly from Lemma 2.1 and the binomial normal form; it is not an assumption about the residue field.
+
+**Block-mass lemma.** Fix a prime \(p\) and one of the p-adic embeddings above. The residue blocks are the equivalence classes for
+\[
+\alpha_i\sim\alpha_j
+\quad\Longleftrightarrow\quad
+v_p(\alpha_i-\alpha_j)> \rho,
+\qquad
+\rho=\min_{i\ne j}v_p(\alpha_i-\alpha_j).
+\]
+Equivalently, after dividing all differences by a difference of least valuation, two roots are in the same block exactly when their normalized residues agree. This is an equivalence relation by the ultrametric inequality. Its classes are unchanged if we choose a different root as the origin and divide by a difference of the same least valuation.
+
+Now fix any block \(B\), choose \(\alpha\in B\), translate \(\alpha\) to zero, and scale by a root difference of least valuation. Every root remains integral; the roots in \(B\) reduce to zero and roots outside \(B\) reduce to nonzero elements. Lemma 2.1 gives integral binomial-normal-form coefficients
+\[
+g(X)=\sum_{i=0}^{20}\binom{20}{i}b_iX^i,
+\qquad b_i\in\mathcal O_{K_p}.
+\]
+If \(w_B=\sum_{i\in B}m_i\), then \(X^{w_B}\) is the exact power of \(X\) dividing the reduction \(\bar g\): the zero residue has multiplicity precisely \(w_B\). Thus the coefficient of \(X^{w_B}\) in \(\bar g\) is nonzero. But the coefficient of \(X^i\) is \(\binom{20}{i}\bar b_i\), so it vanishes whenever \(p\mid\binom{20}{i}\). Necessarily
+\[
+\binom{20}{w_B}\not\equiv0\pmod p.
+\]
+This argument is applied separately to each block; the p-adic affine normalisation may change, but the block itself and its original root labels do not.
+
+For \(p=17\), Lucas' theorem therefore restricts every positive block mass to
+\[
+w_B\in\{1,2,3,17,18,19,20\}.
+\]
+An exact enumeration of all 203 set partitions of the six labelled multiplicities gives nine nontrivial partitions whose block masses all lie in this set. In every one of these nine, at most two non-centroid block masses are nonzero modulo 17. If there is one nonzero coefficient, the centroid equation is impossible because its block residue is nonzero. If the two coefficients are \(a,b\), distinct nonzero block residues \(x,y\) solve \(ax+by=0\) if and only if \(a+b\ne0\pmod{17}\): when this holds, normalize \(x=1\) and take \(y=-a/b\); when it fails, the equation forces \(x=y\). The zero-coefficient case imposes no further equation. Exactly three labelled partitions survive:
 - \(\{C,B\}\) at residue 0 and \(\{A,D,E,F\}\) at residue 1, with block masses \(3,17\);
 - \(\{C,D,E,F\}\) at residue 0, \(A\) at residue 15 and \(B\) at residue 1, with block masses \(17,1,2\);
 - \(C\) at residue 0, \(A\) at residue 1 and \(\{B,D,E,F\}\) at residue 16, with block masses \(1,1,18\).
