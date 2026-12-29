@@ -272,13 +272,14 @@ def main():
     E0, H, bpoly = descend_E_mod19()
     assert E0 == 17665471255
     assert E0 % 19 == 0 and (E0 // 19) % 19 != 0
+
     # Also certify the outer Newton data directly from the same exact descent.
     b5_zero = bpoly[5].get(ZERO_EXP, 0)
     b6_zero = bpoly[6].get(ZERO_EXP, 0)
     assert b5_zero == 27766467 == 19 * 1461393
     assert b6_zero == -2477098 and b6_zero % 19 == 8
     b5_linear = {}
-    for exponent, coefficient in bpoly[5].items():
+    for exponent, coefficient in bpole[5].items():
         if sum(exponent) == 1:
             b5_linear[FREE[exponent.index(1)]] = coefficient
     assert b5_linear == {
@@ -293,6 +294,8 @@ def main():
     }
     assert A5 == 816 and A6 == 2040
     assert c0_linear == {8: 6, 13: 0, 18: 7}
+    # In the nonzero-active branch alpha_8=alpha_18=1, so
+    # b5^(1) is a unit mod 19 (independently of alpha_13): c0=13.
     assert (c0_linear[8] + c0_linear[18]) % 19 == 13
 
     def vp19(n):
@@ -303,6 +306,9 @@ def main():
             e += 1
         return e
 
+    # Coefficients of g=f/X^5 at q=0: constant valuation 2,
+    # linear coefficient valuation 1, interior coefficients >=1,
+    # and the X^14,X^15 coefficients are units.
     assert vp19(comb(20, 5) * b5_zero) == 2
     assert vp19(comb(20, 6) * b6_zero) == 1
     assert all(vp19(comb(20, i)) >= 1 for i in range(7, 19))
