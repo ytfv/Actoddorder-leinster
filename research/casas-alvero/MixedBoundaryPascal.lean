@@ -2,6 +2,14 @@ import Mathlib
 
 namespace CasasAlvero.MixedBoundaryPascal
 
+/-- The two-root Pascal interpolation bound implies this arithmetic
+upper bound on the number of derivative orders assigned to one root. -/
+theorem two_root_witness_count_cap
+    (n u v k : ℕ)
+    (h : u + v + k ≤ n) :
+    k ≤ n - u - v := by
+  omega
+
 /-- If the top derivative orders split between two interior labels and
 each label satisfies the mixed Pascal cap, then each label must receive
 at least the other label's root multiplicity. The Pascal cap itself is
@@ -22,6 +30,7 @@ theorem complementary_witnesses_cover_multiplicity
     m ≤ δ - k := by
   omega
 
+#print axioms two_root_witness_count_cap
 #print axioms two_interior_assignment_lower_bounds
 #print axioms complementary_witnesses_cover_multiplicity
 
