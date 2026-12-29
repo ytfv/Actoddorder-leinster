@@ -146,14 +146,14 @@ The 71 sets compatible only with \(b_{18}=1\) are exactly the surviving sets con
 
 After the p=17 analysis, 166 candidate sets have first unit index \(r=6\). In every such case \(6\in J\), so the centroid is the order-6 witness and every free witness \(y_k\), \(k\notin J\), reduces to 0 modulo 19.
 
-The Newton polygon at 19 gives valuation \(1/13\) for every nonzero root reducing to 0. With a uniformizer \(q\) of valuation \(1/13\), the scaled root polynomial is
+The reduction is \(\bar f(X)=X^{19}(X-1)\). Since 1 is a simple root, Hensel uniqueness shows that a witness not equal to the centroid cannot reduce to 1; hence every free witness reduces to 0. The Newton polygon at 19 then gives valuation \(1/13\) for every nonzero root reducing to 0. With a uniformizer \(q\) of valuation \(1/13\), the scaled root polynomial is
 \[
 P(Z)=A_6 Z(1-Z^{13}),\qquad
 A_6=\binom{20}{6}/19\equiv7\pmod {19}.
 \]
 Thus every scaled free witness \(x_k=y_k/q\) is either 0 or a 13th root of unity, and these roots are simple.
 
-All roots of the scaled polynomial are simple, so Hensel uniqueness implies that equal scaled labels correspond to equal actual free witnesses. The degree-one homogeneous part of the centroid equation is a linear form
+All roots of the scaled polynomial are simple, so Hensel uniqueness implies that equal scaled labels correspond to equal actual free witnesses. Write the exact centroid equation as \(E_J=-1+\sum_{i=6}^{18}(\binom{20}{i}/19)b_i=0\). Its first nonzero homogeneous part modulo 19 is a linear form
 \[
 \Lambda_J=\sum_{k\notin J}\lambda_k x_k=0
 \quad\text{over }\mathbb F_{19}.
@@ -164,7 +164,7 @@ For these 166 patterns it is nonzero. Also
 \]
 so \(\Phi_{13}(Z)=1+Z+\cdots+Z^{12}\) is irreducible over \(\mathbb F_{19}\). Any linear relation involving at most six distinct 13th roots must therefore cancel separately within each group of equal roots: for every nonzero label \(\rho\), the sum of the coefficients \(\lambda_k\) assigned to \(\rho\) is zero.
 
-Let \(g(J)\) be the maximum number of pairwise disjoint nonempty zero-sum subsets of the coefficient multiset \(\{\lambda_k\}\), and let \(e(J)\) be the number of free indices outside the support of \(\Lambda_J\). Then at most \(g(J)+e(J)\) distinct nonzero free-witness roots can occur. The chosen witnesses, together with the multiple root 0 and the centroid \(c\), form a recycling set of size at most
+Let \(g(J)\) be the maximum number of pairwise disjoint nonempty zero-sum subsets of the coefficient multiset \(\{\lambda_k\}\), and let \(e(J)\) be the number of free indices outside the support of \(\Lambda_J\). Then at most \(g(J)+e(J)\) distinct nonzero free-witness roots can occur. The chosen witnesses, together with the multiple root 0 and the centroid \(c\), form a recycling set. The degree-20 bound \(\operatorname{type}(f)\ge3\) (see [Niedbala Giraudin](https://hexagonmath.org/pdf/2611.00040v1)) requires every recycling set to contain at least four roots. The selected set has size at most
 \[
 2+g(J)+e(J).
 \]
