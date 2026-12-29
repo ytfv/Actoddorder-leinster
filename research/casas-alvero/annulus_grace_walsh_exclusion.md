@@ -23,3 +23,23 @@ Further, if M>=r−1 (where r distinct roots) and
 R/rho < 1+(M-r+2)/[(delta-1)(r-1)],
 ```
 all nonmax labels are excluded as witnesses for k=1,...,r−1 by previous threshold. Then maximal alpha must witness every such k. But g_(1..r−1,alpha)=0 implies weighted power sums of the r−1 distinct nonzero root differences vanish for powers1..r−1 by Newton identities. The Vandermonde matrix times diagonal of distinct nonzero differences is invertible, so multiplicities would all be zero. Contradiction. More precisely first nonzero g_(s,alpha) has s<=r−1, and if s<=M, required nonmax witness must satisfy s>=(M+1)/(1+(delta−1)(R/rho−1)). This strengthens the annulus family even when M<delta. No general CA closure.
+
+
+## Genuine central-cluster exclusion (not a single multiple root)
+Choose any cluster C of M root occurrences in disk radius epsilon about alpha. Remaining delta=n−M occurrences in annulus rho<=|a_j-alpha|<=R, rho>epsilon, M>=delta>=2. Let eta=(M−delta+1)/[(delta−1)delta]. Then **both**
+```
+R < rho + eta(rho−epsilon),
+2 M delta epsilon/(rho−epsilon) < log 2
+```
+exclude every nontrivial CA configuration, with no bound on distinct root count.
+
+For an outside root a_i normalize by b=a_i-alpha. Cluster differences divided by b in disk(1,epsilon/|b|), other outside differences in disk(1,R/|b|). Apply Grace-Walsh-Szego successively to the two groups of symmetric multiaffine variables: a zero coefficient at k=delta would give common x,y lying in the respective disks with sum binom(M,delta−j)binom(e,j)x^(delta−j)y^j=0, e=delta−m_i. x!=0, so y/x<=−eta by same hypergeometric real-root/Enestrom analysis (e0 gives nonzero). Hence |y−1|>=1+eta Re(x)>=1+eta(1−epsilon/|b|), giving R>=|b|+eta(|b|−epsilon)>=rho+eta(rho−epsilon), contrary to first condition.
+
+For any inside cluster root z, factor f=P_C Q (both monic). Hasse product at order M, divided by Q(z)!=0, is 1+sum_{l>=1} H_(M−l)P_C(z) H_l Q(z)/Q(z). Tail absolute bound sum binom(M,l)binom(delta,l)[2epsilon/(rho−epsilon)]^l <= exp(2Mdelta epsilon/(rho−epsilon))−1 <1. Thus no inside witness of order M=n−delta either. Contradiction.
+
+For M<delta, pick any k<=min(M,delta) with q_k=H_(delta−k)Q(alpha)!=0 and set eta_k=(M−k+1)/(k(delta−1)). First condition R<rho+eta_k(rho−epsilon) excludes outside k witnesses. At inside z the leading H_(n−k)f(z) term differs from q_k by at most
+```
+binom(delta,k)[(R+epsilon)^k−R^k]
++ sum_{l=1}^{min(M,k)} binom(M,l)(2epsilon)^l binom(delta,k−l)(R+epsilon)^(k−l).
+```
+This follows by expanding products of root differences for translation and the Hasse product. If absolute q_k exceeds this bound, no inside witness. In particular M>=number of distinct outer roots ensures some k<=that count has nonzero q_k by Newton/Vandermonde; sufficiently tight central cluster and thin outer annulus exclude given configuration. This is an arbitrary-root-count geometric class, not a proof that all CA candidates have such cluster geometry.
