@@ -2,8 +2,7 @@ name: Casas-Alvero two-witness modular certificates
 
 on:
   push:
-    branches:
-      - "casas-alvero/**"
+    branches: [main]
     paths:
       - "Leinster/CasasAlvero/**"
       - ".github/workflows/cas-alvero-two-witness.yml"
