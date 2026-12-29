@@ -30,3 +30,16 @@ First shape X²(X−1)^p: r0 congruent0 mod p, hence r0=±p. At x=p=n−2 origin
 Second shape X^p(X²−1): r0 congruent−1 modp and range (−p−1,p+2), plus odd parity, gives r0=−1. Then P=(X³−X)H², h_(d−1)=0, coefficient X^(n−2)=2 h_(d−2)−1 odd. But w2=1 means it equals −binom(p+2,2), even when p≡3 mod4. Contradiction. **Residual height2 branch p≡1 mod4 only**. This is a restricted result, not a general all-degree proof.
 
 In that residual branch H,H-derived cofactor L=P'/nH are integral monic and Eisenstein at p: Hbar=X^d, v_p H(0)=1 from Newton slope, Lbar=X^(d+2), L(0)=−H(0)/n val1. nL=2(X³−X)H'+(3X²−1)H; at 0,±1 gives n divides H at all three since n odd. Therefore P endpoint derivatives have n² divisibility, with B0=−H(0)^2 and B1=2H(1)^2. At each odd prime ell^a exactly dividing n, q=ell^a, Frobenius pure q-power residue forces Hbar=(X³−X)^((q−1)/2) K^q, and contracted F=(X³−X)K². Hasse conditions descend to all quotient orders with binary witnesses0,1; quotient derivative1 forces K root0 or1. Hence n/q>=5 (n/q=3 would K constant). If n/q=5, K linear and centroid0 forces K=X, then F=X⁵−X³ and Hasse order3=10X²−1 gives ell=3. Hostile finite-field shape X^(ell^r)(X²−1) shows not all such contractions can be ruled out by residue conditions alone. Higher valuations and residual p≡1 mod4 remain open.
+
+
+## Hostile high-characteristic example, and further residual arithmetic
+Even characteristic ell>m does NOT exclude the contracted binary square shape. Exact F over F_71 of degree21:
+```
+K=X^9+2X^7,
+F=(X³−X)K² = X^15(X²−1)(X²+2)² = X^21+3X^19−4X^15.
+```
+For each Hasse order j=1,...,20 except 15,19, the constant coefficient derivative at0 is zero. At1, H_15=binom(21,15)+3binom(19,15)-4=0 mod71, and H_19=binom(21,19)+3=213=0 mod71. Thus a genuine finite-field binary CA with this square shape and p>degree. This is NOT characteristic-zero counterexample and refutes a proposed residue-only strategy.
+
+In the height2 shape P=(X³−X)H², Q=P'/n=HL, nL=2S H'+S'H, S=X³−X. At odd ell^a|n, near b in {0,±1}, S=(X-b)U, U(b) unit. Define J=H sqrt(U/U(b)) in ell-adic integral formal series (odd ell). Then nL=U(b)sqrt(U/U(b)) [2(X-b)J'+J], giving v_ell(J_j)>=max(0,a-v_ell(2j+1)). Therefore modulo ell^c for 1<=c<=a, H divisible by (X³−X)^((ell^(a-c+1)-1)/2): each local Taylor order less than that power forced divisible ell^c; the three monic factors coprime modulo ell and over ell^c since ell odd. This is exact higher-digit strengthening; the hostile ell71 example shows still need characteristic-zero constraints.
+
+Specialist exhaustive parity observation: every odd n<=27 binary word tested satisfied P(-1)=0 iff all selected normalized coefficient indices even. Additional arbitrary-degree exact integer-root isolation for largest odd selected index<=21 and >=3 odd cuts (680616 patterns), and two odd cuts through maximal index35, also found no counterexample. Not a proved identity in all degrees; naive alternating magnitude or last-sign argument fails, so do not invoke without proof.
