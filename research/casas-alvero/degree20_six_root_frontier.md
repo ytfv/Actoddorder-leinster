@@ -177,6 +177,15 @@ exact Gröbner bases over the indicated prime fields.
 | 17 | 620 | 156 | this chart fails to give a complete unit-ideal screen |
 | 19 | 0 | 776 | this chart gives no unit-ideal certificates |
 
+A third prime also fails on this chart: at (p=23), witness assignment
+((j_{18},j_{17},j_{16},j_{15})=(0,0,1,1)) has the explicit common zero
+((x,y,z)=(13,21,21)\in\mathbb F_{23}^3). The corresponding reduced
+Gröbner basis is
+[
+z^2+4z+4,\qquad x+10,\qquad y+z+4,
+]
+which vanishes at that point.
+
 The reproducible script is \`degree20_six_root_modular_pilot.py\`. Run it from
 the research directory with:
 \`\`\`sh
