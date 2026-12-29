@@ -23,16 +23,17 @@ The common root may depend on i. This dependence is essential.
 
 The unrestricted characteristic-zero statement remains listed as open in the Formal Conjectures catalogue as checked on 2026-12-29. Soham Ghosh's v3 preprint (10 November 2026) proves the conjecture in every degree conditional on Hypothesis L, a uniform local Łojasiewicz estimate. The same paper proves unconditional uniform estimates on a nonempty Zariski-open coefficient set, but explicitly notes that nonemptiness does not imply that the required finite rational grid is contained in that open set.
 
-Do not state that the full conjecture is solved. Do not repeat the inaccurate claim that all degrees through 19 are settled without a primary-source degree-by-degree audit. The secure known families summarized in Ghosh's v3 introduction include degrees p^k, 2p^k, 3p^k (p>3), 4p^k (p>4, with stated exceptions), 5p^k and further computationally classified cases, as well as degree 12. A December 2026 preprint gives new root-multiplicity restrictions for hypothetical degree-20 counterexamples; it is not a proof of the degree-20 case.
+Do not state that the full conjecture is solved. Do not repeat the inaccurate claim that all degrees through 19 are settled without a primary-source degree-by-degree audit. The secure known families summarized in Ghosh's v3 introduction include degrees p^k, 2p^k, 3p^k (p>3), 4p^k (p>4, with stated exceptions), 5p^k and further computationally classified cases, as well as degree 12. A December 2026 preprint by Jandhyala reports the sharper bound that every root of a hypothetical degree-20 counterexample has multiplicity at most 6 (improving Massri's bound 10). The degree-20 result is computer-assisted and not yet peer reviewed; it is a restriction on hypothetical counterexamples, not a proof of the degree-20 case.
 
 ## Current attack sequence
 
 - [Attack 01: finite grid obstruction](attack-01-grid-obstruction.md) identifies the local obstruction ideal and separates it from the global fibre obstruction.
 - [Audit 01: homogeneous obstruction equivalence](attack-01-equivalence-audit.md) records Ghosh's Theorem 5.2: the uniform estimate is equivalent to the absence of a nonzero common zero of the lowest homogeneous forms.
 - [Attack 02: local grid fibres](attack-02-local-grid-fibres.md) gives an exact local-algebra formulation at rational grid points, but now explicitly records that this is not automatically an easier problem than the homogeneous obstruction.
+- [Attack 03: first-change grid compression](attack-03-first-change-compression.md) implements Ghosh's Theorem 7.1 and Corollary 7.2: for each word, only the disjoint slices F_nu indexed by its first-change set need be tested; words with empty first-change set are disposed of by that corollary.
 - [Exact finite-field checker](finite_field_ca.py) and its tests support separate reduction/descent investigations. Positive-characteristic CA polynomials are not characteristic-zero counterexamples.
 
-The immediate computational task is to determine whether exact local-fibre certificates reveal structure beyond the homogeneous system. If not, switch effort to a genuinely new invariant or a stronger structural reduction; do not mistake a reformulation for progress.
+The immediate computational task is to use the first-change reduction to enumerate only genuinely relevant grid centres, then study the first-change forms structurally. Theorem 5.2 still makes the local-fibre and homogeneous obstructions equivalent, so fewer specializations alone are not a proof strategy.
 
 The central opportunity is to turn Ghosh's analytic hypothesis into a finite algebraic membership problem at the explicitly defined grid points. The paper already gives an exact algebraic description of the maximal admissible coefficient open set. Our first task is to understand, compute and exploit its obstruction ideals, not to re-prove the generic estimate.
 
@@ -53,7 +54,7 @@ The central opportunity is to turn Ghosh's analytic hypothesis into a finite alg
 - H. Graf von Bothmer, O. Labs, J. Schicho, C. van de Woestijne, [The Casas-Alvero conjecture for infinitely many degrees](https://doi.org/10.1016/j.jalgebra.2007.07.014).
 - W. Castryck, R. Laterveer, M. Ounaïes, [Constraints on counterexamples to the Casas-Alvero conjecture and a verification in degree 12](https://doi.org/10.1090/S0025-5718-2013-02758-0).
 - C. Massri, [The Casas-Alvero conjecture for three recycled roots in degree 20](https://arxiv.org/abs/1806.09561).
-- V. Jandhyala, [Root multiplicities of hypothetical Casas-Alvero counterexamples: degree twenty and the degrees 8p^a](https://arxiv.org/abs/2612.04894).
+- V. Jandhyala, [Root multiplicities of hypothetical Casas-Alvero counterexamples: degree twenty and the degrees 8p^a](https://hexagonmath.org/2612.04894v1) (20 December 2026; preprint, computer-assisted degree-20 bound M ≤ 6).
 - D. Niedbala Giraudin, [Recycled Roots Under Reduction and Descent in the Casas-Alvero Problem](https://arxiv.org/abs/2611.00040).
 - [Formal Conjectures: CasasAlvero](https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/Paper/CasasAlvero/).
 
@@ -72,3 +73,14 @@ sage research/casas-alvero/local_fibre.sage \
 The word is normalised by \(j_1=1\), with unused label \(u=n\). Grid indices are zero-based in the factor order \(i=2,\ldots,n-1\). The helper `restricted_growth_words(n)` enumerates canonical set-partition patterns modulo relabelling of selected labels.
 
 **Execution status:** the harness has been committed, but SageMath/Singular is not installed in the current execution environment, so no primary-decomposition output is being reported as computed. The degree-four defining-polynomial formulas were independently cross-checked by exact symbolic expansion. Before treating any higher-degree result as evidence, run the harness under SageMath and independently verify its primary-decomposition certificates.
+
+
+## Reduced-grid enumerator
+
+`grid_reduction.py` enumerates the first-change slices from Ghosh's Corollary 7.2 using exact rational arithmetic. Run its regression tests with:
+
+```sh
+cd research/casas-alvero && python3 -m unittest -v test_grid_reduction.py
+```
+
+The test suite exhausts every normalized restricted-growth word through degree eight and checks the factorial slice counts and disjointness. This is a combinatorial/indexing regression test, not a check of the homogeneous polynomial systems.
