@@ -115,6 +115,14 @@ If all four projective coordinates \(a,b,c,d\) reduced to zero, then \(\alpha_3\
 
 The actual characteristic-zero witnesses for orders 15–18 have one of the 144 allowed label patterns. Their Hasse equations reduce to the four homogeneous equations for that pattern over the algebraic closure of the residue field. This contradicts the four unit-ideal chart certificates. Therefore the fixed six-root profile \((1,1,2,5,5,6)\), with the stated upstream residue constraints, is excluded in characteristic zero.
 
+### Why the prime may depend on the witness pattern
+
+A related six-root audit in this repository correctly warns that a prime chosen separately for each witness assignment is insufficient when the calculation checks only the single affine chart obtained by fixing one prescribed root difference to 1. The valuation-minimal root is selected only after the prime is fixed, so that one-chart computation would not necessarily cover the chart arising from the hypothetical polynomial.
+
+The present computation avoids that quantifier gap. For each fixed witness pattern it does **not** prescribe which non-centroid root is the valuation-minimal one. Instead, it forms the homogeneous equations in all four centroid coordinates ((a,b,c,d)), and proves that the equations have no point on **any** of the four standard projective charts for its selected prime. Given a hypothetical characteristic-zero polynomial with that fixed witness pattern, apply the p-adic normalization at this pattern's prime. At least one nonzero root difference is then a unit. Because the centroid equation expresses the eliminated coordinate (alpha_3) as an integral linear combination of (a,b,c,d) (the denominator 5 is a unit), the vector ((a,b,c,d)) cannot reduce to zero. It therefore lies in one of the four checked projective charts, contradicting that chart's unit-ideal certificate. Thus the prime may depend on the witness pattern here: each pattern's certificate covers every possible valuation-minimal-root chart, rather than just one chart.
+
+This is the reason the per-pattern prime selection in this particular projective argument is stronger than the per-assignment diagnostic warned against in the single-chart sweep. The claim relies on the projective homogeneity and the completeness of all four chart computations, both of which the script checks.
+
 The transfer uses the external p-adic normalization lemma; that lemma is not proved by this script. The exact Gröbner calculations are over prime fields, not a direct characteristic-zero Gröbner calculation.
 
 ## 5. Reproduction
