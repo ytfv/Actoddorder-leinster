@@ -114,6 +114,70 @@ def check_frobenius_moment(prime: int) -> None:
         assert lhs == rhs
 
 
+
+def elementary_two(values: list[Fraction]) -> Fraction:
+    """Compute e_2 exactly from a finite multiset."""
+    total = sum(values, Fraction(0))
+    return (total * total - sum((value * value for value in values), Fraction(0))) / 2
+
+
+def check_second_order_identities(prime: int) -> int:
+    """Check both q=2 formulas behind the ramification-index obstruction.
+
+    The sample has total non-centroid multiplicity p and satisfies the exact
+    centroid relation p + delta * sum(m_i beta_i) = 0. It checks the
+    centroid-witness and non-centroid-witness expressions by direct e_2
+    expansion over Q. It does not execute a p-adic valuation argument.
+    """
+    if prime <= 2 or prime % 2 == 0:
+        raise ValueError("the second-order ramification check requires odd p")
+
+    weights = (1, prime - 1)
+    betas = (Fraction(1), Fraction(-3, prime - 1))
+    delta = Fraction(prime, 2)
+    alphas = tuple(1 + delta * beta for beta in betas)
+
+    weighted_beta_sum = sum(
+        (weight * beta for weight, beta in zip(weights, betas)),
+        Fraction(0),
+    )
+    weighted_alpha_sum = sum(
+        (weight * alpha for weight, alpha in zip(weights, alphas)),
+        Fraction(0),
+    )
+    assert prime + delta * weighted_beta_sum == 0
+    assert weighted_alpha_sum == 0
+
+    weighted_beta_square_sum = sum(
+        (weight * beta * beta for weight, beta in zip(weights, betas)),
+        Fraction(0),
+    )
+    centroid_differences = [Fraction(0)]
+    for weight, alpha in zip(weights, alphas):
+        centroid_differences.extend([-alpha] * weight)
+    centroid_e2 = elementary_two(centroid_differences)
+    expected_centroid_e2 = (
+        Fraction(prime) - delta * delta * weighted_beta_square_sum
+    ) / 2
+    assert centroid_e2 == expected_centroid_e2
+
+    checks = 1
+    for j, alpha_j in enumerate(alphas):
+        differences = [alpha_j]
+        squared_correction_sum = Fraction(0)
+        for weight, beta_i in zip(weights, betas):
+            difference = delta * (betas[j] - beta_i)
+            differences.extend([difference] * weight)
+            squared_correction_sum += weight * (betas[j] - beta_i) ** 2
+        direct_e2 = elementary_two(differences)
+        expected_e2 = (
+            Fraction(prime * (prime + 2)) * alpha_j * alpha_j
+            - delta * delta * squared_correction_sum
+        ) / 2
+        assert direct_e2 == expected_e2
+        checks += 1
+    return checks
+
 def check_prime(prime: int) -> int:
     """Check every Newton step used by the degree-(p+1) argument."""
     if prime < 2:
@@ -127,6 +191,8 @@ def check_prime(prime: int) -> int:
                 cases += 1
     check_vandermonde(prime)
     check_frobenius_moment(prime)
+    if prime > 2 and prime % 2 == 1:
+        check_second_order_identities(prime)
     # A positive sum of multiples of p, bounded by p+1, must be p.
     possible_positive_cluster_masses = [
         mass for mass in range(1, prime + 2) if mass % prime == 0
@@ -142,7 +208,7 @@ def main() -> None:
         total += cases
         print(
             f"p={prime}: {cases} exact Newton samples; "
-            "binomial, Frobenius, Vandermonde and cluster checks passed"
+            "binomial, Frobenius, Vandermonde, cluster and q=2 identity checks passed"
         )
     print("total exact Newton samples:", total)
 
