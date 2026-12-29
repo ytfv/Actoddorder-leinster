@@ -41,6 +41,7 @@ theorem coeff_eq_zero_of_not_mem_support (K : Type*) [Semiring K]
     (hi : i ∈ Finset.Icc 1 (n - 2))
     (h : i ∉ CoefficientSupport P n) :
     P.coeff i = 0 := by
+  classical
   by_contra hne
   exact h (Finset.mem_filter.mpr ⟨hi, hne⟩)
 
@@ -51,8 +52,9 @@ theorem automatic_common_root_for_missing_support_index (K : Type*) [Semiring K]
     (h0 : P.coeff 0 = 0)
     (hi : i ∈ Finset.Icc 1 (n - 2))
     (h : i ∉ CoefficientSupport P n) :
-    eval 0 P = 0 ∧ eval 0 (hasseDeriv i P) = 0 :=
-  common_root_at_zero_of_coeff_eq_zero K P i h0
+    eval 0 P = 0 ∧ eval 0 (hasseDeriv i P) = 0 := by
+  classical
+  exact common_root_at_zero_of_coeff_eq_zero K P i h0
     (coeff_eq_zero_of_not_mem_support K P n i hi h)
 
 /-- In the centred normal form, the full Casas–Alvero witness condition is
@@ -65,6 +67,7 @@ theorem hasCasasAlveroRootProp_iff_support
     HasCasasAlveroRootProp P ↔
       ∀ i : ℕ, i ∈ CoefficientSupport P n →
         ∃ a : K, eval a P = 0 ∧ eval a (hasseDeriv i P) = 0 := by
+  classical
   constructor
   · intro h i hi
     simp only [CoefficientSupport, Finset.mem_filter] at hi
@@ -77,8 +80,9 @@ theorem hasCasasAlveroRootProp_iff_support
     exact h i (Finset.mem_Icc.mpr ⟨hi_pos, hi_upper⟩)
   · intro h i hi
     by_cases hcoeff : P.coeff i = 0
-    · exact common_root_at_zero_of_coeff_eq_zero K P i
-        hcenter.2.2.1 hcoeff
+    · rcases common_root_at_zero_of_coeff_eq_zero K P i
+        hcenter.2.2.1 hcoeff with ⟨hP, hD⟩
+      exact ⟨0, hP, hD⟩
     · have hi_mem := Finset.mem_Icc.mp hi
       have hi_pos : 1 ≤ i := hi_mem.1
       have hi_lt_n : i < n := by

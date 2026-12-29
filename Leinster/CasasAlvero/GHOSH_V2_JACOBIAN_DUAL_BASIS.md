@@ -74,25 +74,25 @@ Here (alpha_1=1), (q(1)=F_0(1)=(-1)^n), and the alpha values are a permutation o
 |Delta_(1,...,1)| = (n-1)! * product_{k=1}^{n-3} k!.
 ```
 
-## 4. A stronger conjecture suggested by exact computation
+## 4. A stronger conjecture, now checked through degree 9
 
-Let
-```
-C_n = (n-1)! * product_{k=1}^{n-3} k!.
-```
-Exhaustive exact computations at the universal test point found
-```
-|Delta_j| >= C_n
-```
-for every normalized word (j_1=1) in degrees n=3,4,5,6, with equality at the constant word (and one additional word at n=3). The n=7 sample also had minimum exactly (C_7=207360).
+Let C_n=(n-1)!*product_{k=1}^{n-3}k!. The exact and modular computations at the universal test point establish
+
+    |Delta_j| >= C_n
+
+for every normalized word in degrees 3 through 9. Equality occurs twice in degree 3, at (1,1,1) and (1,1,2), and only at the constant word in degrees 4 through 9.
+
+Degrees 3 through 7 were exhaustively checked with exact integer recurrence and Bareiss determinants. Degree 8 was exhaustively certified using residues modulo 2,147,483,647 and 1,000,000,007; the CRT modulus exceeds 2C_8 and there were no ambiguous cases. Degree 9 used the same modular certificate on all 43,046,721 words; 42 ambiguous cases were then checked exactly with arbitrary-precision integers. The smallest absolute determinant among those 42 is 22,643,600,978,432,559,894,174,720,000, far above C_9.
+
+The full reproduction details and exact exceptional-case checks are in `ABEL_GONCHAROFF_DEGREE9_CERTIFICATE.md`; the modular enumerator is `abel_goncharoff_modular.cpp`.
 
 The signs vary with the word. Thus the useful conjecture is an absolute-value lower bound, not positivity of the determinant.
 
-If this lower bound holds for all n and all normalized words, it proves the dominance required in the v2 image-intersection step. The dual-basis formula reduces the task to a structured determinant involving a confluent interpolation matrix and the suffix values (F_{i+1}(\gamma_i)).
+If this lower bound holds for all n and all normalized words, it proves the dominance required in the v2 image-intersection step. The dual-basis formula reduces the task to a structured determinant involving a confluent interpolation matrix and the suffix values F_{i+1}(gamma_i).
 
 ## 5. Status and cautions
 
 - The basis identity and determinant formula are algebraic identities, not yet formalised in Lean.
 - The constant-word determinant formula is proved by the Lagrange evaluation argument above.
-- The lower bound for arbitrary words is conjectural; it is only exhaustively checked through n=6 and sampled at n=7.
+- The lower bound is verified through n=9 by exact enumeration or modular certificates as documented; the all-degree statement remains conjectural.
 - Even a proof of this lower bound repairs only the projective-image step. The remainder of the v2 proof must still be audited independently.

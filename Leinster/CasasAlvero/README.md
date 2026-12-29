@@ -63,7 +63,7 @@ These are starting points for verification, not endorsements of any claimed solu
 - Schaub and Spivakovsky, *A note on the Casas-Alvero Conjecture*, arXiv:2312.08742. Studies a resultant-ideal/height approach.
 - Ghosh, *A conditional proof of the Casas-Alvero conjecture*, arXiv:2501.09272 (revised 2026). The result is conditional; it is not an unconditional resolution.
 - Marashdeh, *A descent-set obstruction for the Casas-Alvero conjecture*, arXiv:2608.14726 (2026). Develops constraints using centred forms, supports, and descent-set determinants.
-- *Root multiplicities of hypothetical Casas-Alvero counterexamples: degree twenty and the degrees 8p^a*, arXiv:2612.04894 (2026). Records recent multiplicity restrictions.
+- Vamshi Jandhyala, *Root multiplicities of hypothetical Casas-Alvero counterexamples: degree twenty and the degrees 8p^a*, Hexagon Math preprint 2612.04894v1 (2026), https://hexagonmath.org/2612.04894v1. This is not an arXiv identifier; the similarly numbered arXiv record is unrelated. Treat the work as a preprint and audit its claims independently.
 
 ## Research log
 
@@ -124,3 +124,10 @@ These pure powers certify zero-dimensionality. Each resultant is weighted-homoge
 - Exact Groebner calculation completed for degree 5: 26 basis elements; leading monomials include \(a_1^{10},a_2^7,a_3^5\).
 - Degree 6 Groebner computation was interrupted before completion; no degree-6 result is claimed.
 - The degree-4 hand proof and degree-5 computational result are new entries in this workspace, not a resolution of the general conjecture.
+
+### 2026-12-29 — Abel–Goncharoff projective Jacobian through degree 9
+
+- Replaced the Fraction-based exploratory determinant script with an exact-integer recurrence and fraction-free Bareiss determinant; added a base-n `--codes` mode for exact checking of exceptional words.
+- Added a self-contained two-prime modular/CRT checker. It certifies the proposed lower bound for every normalized word in degree 8 and, with 42 exact arbitrary-precision checks, in degree 9.
+- Recorded the full finite-degree result and reproduction procedure in `GHOSH_V2_PROJECTIVE_DOMINANCE.md` and `ABEL_GONCHAROFF_DEGREE9_CERTIFICATE.md`.
+- This is a finite-degree result for one projective-Jacobian step in the v2 route. It is not an all-degree proof and does not solve the Casas–Alvero conjecture.
