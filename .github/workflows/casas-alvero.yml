@@ -27,6 +27,8 @@ jobs:
         run: lake env lean Leinster/CasasAlvero/Basic.lean
       - name: Compile p=5 quartic classification
         run: lake env lean Leinster/CasasAlvero/P5Quartic.lean
+      - name: Build characteristic-19 reduction
+        run: lake build Leinster.CasasAlvero.ModularSupport
       - name: Compile research enumerator
         run: python -m py_compile research/casas-alvero/degree20_p5_multiplicity_profiles.py
       - name: Check p=5 multiplicity profiles
