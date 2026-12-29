@@ -241,17 +241,22 @@ assert G1 == {
 }
 assert (14 + 12 + 12) % P == 0
 
-# For a nonzero first coordinate, the centroid fibre above forces
-# a=c=d=u.  The corresponding nonzero root u of Z^17+Z-2 is simple,
-# so Hensel uniqueness makes the three actual witness shifts exactly
-# equal, not merely equal modulo the uniformizer.  Hence their linear
-# G-contribution has coefficient divisible by 19; the other linear
-# coefficients (b,e,f) are also divisible by 19.  No first Hensel
-# correction can contribute at order pi^2 on this branch.
+# Conditional Hensel step for a != 0:
+# If the three characteristic-zero witnesses encoded by a,c,d are roots
+# of one common integral local root polynomial whose reduction is P0,
+# then their common simple residue u forces their exact normalized lifts
+# to agree. Their first corrections are equal, so the correction-sensitive
+# linear contribution is (14+12+12)*v = 38*v = 0 mod 19; the b,e,f
+# coefficients of G1 are already zero mod 19.
+#
+# The residue and separability checks above do not construct that common
+# local polynomial or prove the witness-to-root correspondence. That bridge
+# is stated explicitly in degree20_seven_no18_S1_hensel_bridge.md.
 #
 # The two-distinct-nonzero-witness obstruction says that among
-# (a,b,c,d,e,f), at least two distinct nonzero residues occur.  Since
-# a=c=d=u!=0, this is exactly the condition imposed below on (u,b,e,f).
+# (a,b,c,d,e,f), at least two distinct nonzero residues occur. Since
+# a=c=d=u!=0, the exhaustive check below (which even includes assignments
+# failing that extra condition) covers every admissible (u,b,e,f).
 products = {(i, j): mul(choices[i], choices[j])
             for i in range(18) for j in range(18)}
 quadratic_terms = []
@@ -283,6 +288,6 @@ for iu in range(1, 18):  # a=c=d is a nonzero simple residue u
 assert checked == 17 * (18 ** 3) == 99144
 print("GF(19^14) is a field; Z^17+Z-2 has 17 distinct simple nonzero roots.")
 print("The full first-order centroid fibre is a=c=d; the a!=0 part has 99,144 assignments.")
-print("For a!=0, Hensel uniqueness identifies the actual a,c,d witness roots.")
-print("Their combined linear G-term is 19-divisible; all 99,144 quadratic G2 values are nonzero.")
-print("Thus every a!=0 first-order branch is excluded. The a=0 double-residue branch remains open.")
+print("All 99,144 G2 values on the a!=0 centroid fibre are nonzero.")
+print("Conditional: the nonzero-a chart is excluded if the common-local-polynomial Hensel bridge applies.")
+print("The script does not prove that bridge; the a=0 double-residue branch also remains open.")
