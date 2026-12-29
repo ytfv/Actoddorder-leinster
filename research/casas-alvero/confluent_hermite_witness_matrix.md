@@ -101,7 +101,16 @@ Define the nonzero coefficient support at root \(a_i\) by
 S_i=\{\ell\in\{0,\ldots,\delta_i\}:Q_\ell(a_i)\ne0\}.
 \tag{8}
 \]
-Then \(0,\delta_i\in S_i\), while every assigned witness index \(k\in K_i\) is absent from \(S_i\). By (4), the support of row \((i,j)\) is exactly the translate \(j+S_i\).
+Then \(0,\delta_i\in S_i\), while every assigned witness index \(k\in K_i\) is absent from \(S_i\). There is also a rigid first-order constraint. If
+\[
+c=\frac1n\sum_i m_i a_i
+\]
+is the weighted centroid, then \(P_1(X)=n(X-c)\) and \(Q_1(X)=X-c\). The CA condition at derivative order \(n-1\) forces \(c=a_{i_0}\) for a unique root label \(i_0\). Consequently
+\[
+1\notin S_{i_0},\qquad 1\in S_i\ (i\ne i_0),\qquad 1\in K_{i_0}.
+\tag{9}
+\]
+By (4), the support of row \((i,j)\) is exactly the translate \(j+S_i\).
 
 Since (5) is nonzero, the bipartite graph of nonzero entries has a perfect matching. Hall's theorem therefore gives the following necessary inequalities, for every choice of subsets \(J_i\subseteq\{0,\ldots,m_i-1\}\):
 \[
@@ -127,12 +136,17 @@ Equations (6)–(11) are a rank-independent restriction on the complete witness 
 
 ### Why Hall alone does not close the gap
 
-The set conditions \(0,\delta_i\in S_i\), \(K_i\cap S_i=\varnothing\), \(\bigsqcup K_i=\{1,\ldots,\delta\}\), and the Hall inequalities are not contradictory as abstract finite-set conditions. For example, with \(n=r=5\), all \(m_i=1\), and \(\delta_i=4\), take
+The set conditions \(0,\delta_i\in S_i\), \(K_i\cap S_i=\varnothing\), the witness partition, the unique-centroid rule (9), and all Hall inequalities still do not force a positive carry cost as abstract finite-set conditions. Take \(n=4\), multiplicities \((m_1,m_2,m_3)=(2,1,1)\), so \(M=2,\delta=2\), and choose
 \[
-S_1=\{0,4\},\quad S_2=\{0,2,4\},\quad
-S_3=\{0,1,4\},\quad S_4=\{0,3,4\},\quad S_5=\{0,1,2,3,4\}.
+S_1=\{0,2\},\qquad S_2=\{0,1,3\},\qquad
+S_3=\{0,1,2,3\}.
 \]
-Every \(k=1,2,3,4\) is omitted by at least one \(S_i\), while the union of all \(S_i\) is the full column set, so the sole Hall condition for \(m_i=1\) holds. This is only an abstract support pattern; it is not asserted to come from a polynomial. A successful argument must use the algebraic relations between the \(S_i\), not just Hall's theorem.
+These have the required endpoints \(\delta_1=2,\delta_2=\delta_3=3\), the unique-centroid support pattern \(1\notin S_1\) and \(1\in S_2,S_3\), and the zero-cover assignment \(K_1=\{1\},K_2=\{2\},K_3=\varnothing\). A perfect matching is
+\[
+(1,0)\mapsto0,\quad (1,1)\mapsto1,\quad
+(2,0)\mapsto3,\quad (3,0)\mapsto2.
+\]
+Thus every Hall inequality holds, but for \(p=2\) every matched addition \(j+(\sigma(i,j)-j)\) has zero carries, so the minimum carry statistic in (16) is \(0\). This is only an abstract support pattern; it is not asserted to arise from a polynomial. In fact, the pattern's crucial extra zero \(Q_2(a_2)=0\) must be ruled out using the common algebraic origin of all \(G_i\), not Hall or carry combinatorics alone.
 
 ## 4. Exact hostile test: total zero-incidence bounds fail
 
