@@ -220,3 +220,13 @@ The degree-17 ratio branch now has a standard-library exact verifier: [degree20_
 The verifier exhausts all \(5^3=125\) triples from \(\{0,1,r,u,v\}^3\); only \((r,r,r)\) satisfies \(4a-2b-c=r\). The degree-13 roots are excluded from a sparse relation by the Frobenius argument: \(\operatorname{ord}_{13}(q)=12\), so \(\Phi_{13}\) is irreducible over \(K\); applying \(\sigma-1\) to a putative relation forces a polynomial with at most three nonzero terms to be divisible by \(\Phi_{13}\), impossible because no nonempty subset of \((4,-2,-1)\) sums to zero. Finally, \(11r^2+16r+11\ne0\) in \(K\), giving the quadratic contradiction after the four simple residues coalesce.
 
 This audits the finite-field and sparse-relation part of the reported branch. Its use in the conjecture proof remains conditional on the documented Newton-polygon/initial-form reduction and the simple-residue Hensel uniqueness step.
+
+
+### Independent reproduction: Case C with both \(d,e\ne0\)
+
+The two remaining ratio branches have now been independently encoded:
+
+- **Ratio \(r=d/e=1\):** [degree20_caseC_ratio_one_audit.py](degree20_caseC_ratio_one_audit.py) constructs \(\mathbb F_{19^6}\), factors the squarefree part of \(P_0=4Z^{17}+5Z^2-Z+11\), exhausts the 16 centroid-compatible triples, checks all 12 non-rational simple-root tuples using the second-order correction, and checks the three repeated-root patterns using their explicit \(\mathbb F_{19^2}\) correction polynomials.
+- **Ratio \(r\) of degree 17:** [degree20_caseC_de_both_nonzero_audit.py](degree20_caseC_de_both_nonzero_audit.py) verifies the degree-17 field, the squarefree normalized root polynomial, the residual irreducible degree-13 factor, the sparse Frobenius relation obstruction, the unique triple \((r,r,r)\), and the final quadratic \(G\)-obstruction.
+
+Both scripts are standard-library exact arithmetic and are now included in CI. Together they independently reproduce the finite-field and second-order calculations for the \(d,e\ne0\) branch. The overall Case-C exclusion still depends on the earlier Newton-polygon/initial-form reduction and the simple-root Hensel uniqueness argument; those valuation bridges remain part of the proof audit, not consequences of the finite-field scripts alone.
