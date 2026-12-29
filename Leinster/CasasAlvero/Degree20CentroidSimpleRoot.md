@@ -99,7 +99,7 @@ so there are exactly
 \]
 such supports, rather than the 2,990 supports obtained by allowing \(1\le\min S\le10\).
 
-Twenty-nine support-four configurations now have complete exclusions: \(\{1,2,3,u\}\) for \(u=4,\ldots,18\), and \(\{1,2,4,u\}\) for \(u=5,\ldots,18\). The singular and coincident-witness branches have been reduced for all 680 supports; the distinct-endpoint generic branch remains open for 651 supports.
+All 680 support-four configurations \(\{1,s,t,u\}\), \(2\le s<t<u\le18\), now have local exact characteristic-zero exclusions in all three branches: singular Cramer, coincident-witness, and distinct-endpoint generic. The generic-branch lift uses minimum-weight Sylvester valuations to force a common factor over \(\mathbb Q[z]\), then degree preservation and Gauss' lemma to prove it is the full gcd. The GitHub Actions reproduction of this 680-case scan is pending. This closes only the support-size-four stratum; support sizes five and above remain open.
 
 ## Formal interface
 
