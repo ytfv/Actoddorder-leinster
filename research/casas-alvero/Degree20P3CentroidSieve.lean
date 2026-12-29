@@ -192,6 +192,26 @@ theorem p3_two_block_2_18_is_hasseCA_at_endpoints :
     p3TwoBlockEndpointOK 2 18 = true := by
   decide +kernel
 
+
+/-- Three-block residue with masses (1,9,10), centroid mass 9.
+The corresponding polynomial has roots 0, 1, -1 with those multiplicities. -/
+def p3ThreeBlockPolynomial : Polynomial (ZMod 3) :=
+  Polynomial.X ^ 9 * (Polynomial.X - Polynomial.C 1) *
+    (Polynomial.X + Polynomial.C 1) ^ 10
+
+/-- Every proper positive Hasse derivative of the (1,9,10) residue has
+at least one zero among its three roots. -/
+def p3ThreeBlockEndpointOK : Bool :=
+  (List.range 19).all (fun i =>
+    let d := Polynomial.hasseDeriv (i + 1) p3ThreeBlockPolynomial
+    decide (d.eval (0 : ZMod 3) = 0) ||
+      decide (d.eval (1 : ZMod 3) = 0) ||
+      decide (d.eval (-1 : ZMod 3) = 0))
+
+theorem p3_three_block_1_9_10_is_hasseCA :
+    p3ThreeBlockEndpointOK = true := by
+  decide +kernel
+
 #print axioms p3_no_three_nonzero_coefficients
 #print axioms p3_patterns_are_classified
 #print axioms p3_first_six_force_9_11
@@ -199,5 +219,6 @@ theorem p3_two_block_2_18_is_hasseCA_at_endpoints :
 #print axioms p3_two_block_11_9_order11_nonzero
 #print axioms p3_two_block_11_9_fails
 #print axioms p3_two_block_2_18_is_hasseCA_at_endpoints
+#print axioms p3_three_block_1_9_10_is_hasseCA
 
 end CasasAlvero
