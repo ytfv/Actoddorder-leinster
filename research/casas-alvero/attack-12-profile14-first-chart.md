@@ -53,4 +53,4 @@ The JSON output records the witness assignment and chosen certificate prime for 
 
 ## 4. Scope
 
-This excludes only the chart \((1,1,1,1,2,14)\) within the unordered profile \(14+2+1+1+1+1\). A complete profile exclusion still requires its other six charts. The all-profile reduction is tracked separately in attack-11-six-root-all-profiles.md; it enumerates 90 profiles and 1,038 charts but does not certify all of them. Seven-or-more-root degree-20 cases remain open, and this work does not solve the unrestricted conjecture.
+This excludes only the chart \((1,1,1,1,2,14)\) within the unordered profile \(14+2+1+1+1+1\). Together with Attacks 13 and 14, three of the seven charts are excluded; four remain. The all-profile reduction is tracked separately in attack-11-six-root-all-profiles.md; it enumerates 90 profiles and 1,038 charts but does not certify all of them. Seven-or-more-root degree-20 cases remain open, and this work does not solve the unrestricted conjecture.
