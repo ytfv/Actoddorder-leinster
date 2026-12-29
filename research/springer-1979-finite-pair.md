@@ -60,6 +60,24 @@ q\le k+3,\qquad
 $$
 Here $\operatorname{den}$ means positive reduced denominator. To see why this works, put $r=\chi(g)$ and $s=r^3-3r$. Squaring a determinant-one matrix changes its trace by $t\mapsto t^2-2$. In lowest terms this squares the denominator at every step. The bound forces $s$ integral, and then $r$ is integral by the monic cubic equation. If $|s|\ge3$, one squaring already gives at least $7$ and each later squaring increases the value by at least one. This violates the upper bound. Thus $|s|\le2$, giving $r\in\{-2,-1,0,1,2\}$. In every case two squarings after cubing give trace two. Conversely, in the quotient use $k=0$, $U(1/12)$ and $J$.
 
+## A criterion using only inequalities on fractions
+
+There are two further equivalents of the quotient, checked as `quotient_iff_small_power` and `quotient_iff_all_roots`.
+
+* For some $g,a\in G$ and some positive integer $n$, put $m=n!$, $L=3\cdot 2^{n+2}$ and $u=g^{2mL}$. Write $q=\chi(u)$ and $s=\chi(ua)-\chi(a)$ in lowest terms. Then
+  $
+  \operatorname{den}(q)\le 2^{n+2},\qquad q\le n+3,\qquad 0<|\operatorname{num}(s)|\le n .
+  $
+* In $\rho(G)$ there is one $X\ne I$ for which every positive integer $r$ admits some $Y_r\in \rho(G)$ with $Y_r^r=X$. There is no compatibility condition between these roots.
+
+For the first condition, the previous trace estimate applied to $g^{2m}$ gives $q=2$. The nonzero numerator rules out the identity. In a suitable rational basis $\rho(u)=U(c)$ with $c\ne 0$. Put $Y=\rho(g^L)$. As $Y^{2m}=U(c)$, $Y$ commutes with $U(c)$. Comparing entries gives $Y_{21}=0$ and equal diagonal entries. Their product is one. Thus $Y^2=U(d)$ with $md=c$.
+
+Writing $A=\rho(a)$ gives $s=cA_{21}$. Since $0<|\operatorname{num}(s)|\le n$, this numerator divides $m$. Therefore $j=m/s$ is a signed integer. The image contains $(Y^2)^j=U(jd)$, and its trace difference against $A$ is $jdA_{21}=js/m=1$. This gives the required pair.
+
+For the second condition write $X=\rho(u)$. Take $k$ sufficiently large that the fixed rational trace of $X$ satisfies both bounds in the previous trace estimate. Apply that estimate to a $(3\cdot2^{k+2})$-th root of $X$. It gives $\chi(u)=2$. Irreducibility now supplies an $a$ for which the trace difference is nonzero, by moving the unique fixed line of $X$. Take $n$ equal to the absolute numerator of the difference and lift a $(2n! \cdot 3\cdot 2^{n+2})$-th root to $g$. This proves the first condition.
+
+Finally a quotient provides all roots of $U(1)$ via $U(1/r)$, and the given degree-two representation is equivalent to the one from the quotient.
+
 ## Remaining question
 
 Does the representation hypothesis alone force `UnitPair ρ`? This is the unresolved implication of 19.79. In particular the proof of triviality of finite images here uses the integral generators already obtained from the pair. Using that proof upstream to assert the pair would be circular. The [growth argument](springer-1979-growth.md) has a separate hypothesis on the number of integral elements. None of the equivalences above supplies that hypothesis.
