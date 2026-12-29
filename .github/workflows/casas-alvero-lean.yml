@@ -51,6 +51,7 @@ jobs:
           python3 research/casas-alvero/size5_first_order_audit.py
           node research/casas-alvero/degree20-six-support-frontier.js
           node research/casas-alvero/degree20_p13_three_support_exclusion.js
+          # Verify every projective witness normalization chart over F_13.
           python3 research/casas-alvero/degree20_p13_three_support_all_charts.py
           python3 research/casas-alvero/degree20-six-support-taylor-audit.py
           python3 research/casas-alvero/degree20-six-support-hensel-audit.py
