@@ -1,6 +1,6 @@
 # Prime-power obstruction at deficiency \(q+1\)
 
-**Status:** Exact all-degree p-adic lift obstruction, using the cluster-depth theorem in `padic_cluster_depths.md`). It excludes the next case after the two-block endpoint obstruction in `prime_power_deficiency_two_cluster_obstruction.md`). It is not a proof of the unrestricted Casas–Alvero conjecture.
+**Status:** Exact all-degree p-adic lift obstruction, using the cluster-depth theorem in `padic_cluster_depths.md`.. It excludes the next case after the two-block endpoint obstruction in `prime_power_deficiency_two_cluster_obstruction.md`.. It is not a proof of the unrestricted Casas–Alvero conjecture.
 
 ## Theorem
 
