@@ -74,6 +74,12 @@ over the odd-degree extension \(\mathbb F_{19^5}\).
 There are \(16^4=65\,536\) possible ordered values for
 \((w_3,w_{10},w_{12},w_{14})\). Exhausting them in the explicit field
 representation gives exactly **44** solutions of the boxed linear relation.
+Each support witness also differs from both 0 and 1: it cannot be 0
+because its own supported Hasse derivative at 0 is
+\(\binom{20}{m}b_m\ne0\), and it cannot be 1 because that would make
+\(g(1)=h_2=0\), hence \(C=0\). Thus each of the six scaled witness
+residues is indeed one of the roots of \(Q\).
+
 The two other support witnesses \(w_4,w_{15}\) do not occur in this first
 linear relation, so this filter leaves
 \[
