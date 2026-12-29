@@ -555,3 +555,22 @@ The following independent notes and exact audits were added without modifying ex
 **Verification status:** the two exact audits were independently re-executed during this session using integer/rational arithmetic: 22,560 two-root parameter triples passed; 1,793 Pascal minors were positive, the smallest being 2. A dedicated GitHub Actions run for the repository scripts was queued after adding the workflow; its result must be checked before claiming CI success. The Lean file's compiler result was also pending at the latest check.
 
 **Exact remaining obstacles:** (i) the witness-diameter height comparison has no contradictory upper bound; the existing layered p-adic lower bound remains below the archimedean loss audited in witness_diameter_height_scale_audit.md; (ii) per-root witness capacities and pairwise Pascal budgets still do not bound the number of distinct roots; (iii) the two-root digit classification does not control quotient polynomials with three or more distinct roots; and (iv) the q+2 marker-shadow model in prime_power_deficiency_q_plus_two_marker_shadow.md prevents a root-by-root extension of the q+1 valuation pinning. The strongest current root-count-independent necessary condition remains the other agent's coefficient-lift theorem \(\delta\ge2p^{v_p(n)}\), conditional on the p-adic cluster/Frobenius quotient setup recorded in its source note. No full unrestricted proof or characteristic-zero counterexample is claimed.
+
+
+## Odd-prime cofactor-one third-band lift obstruction (29 December 2026)
+
+Added [prime_power_third_band_cofactor_one_lift.md](prime_power_third_band_cofactor_one_lift.md).
+
+For every exact odd-prime power \(q=p^{v_p(n)}\parallel n\), if the cofactor \(N=n/q\) satisfies \(N\equiv1\pmod p\), the combined Frobenius quotient and deficiency-two classification force the prime-to-\(p\) quotient to have deficiency one whenever \(\delta<3q\). Thus the original residue polynomial has exactly the two root classes \(0,1\), with weights \(n-q,q\), and the marked \(q\)-witness is a unit. Normalize that actual witness to \(1\).
+
+The exact subtraction of \(f(1)=0\) and \(f^{[n-q]}(1)=0\) gives the coefficient identity (8) in the new note. With \(e=v_p(N-1)\), all terms in that identity have valuation at least \(e+1\) except the constant and the \(2q\)-coefficient. The binomial product identities force
+\[
+b_{2q}\equiv2\pmod p.
+\]
+But the marked witness \(w_{2q}\) reduces to \(0\) or \(1\), and its triangular Hasse recurrence, using \(\binom{2q}{q}\equiv2\pmod p\), forces \(b_{2q}\in\{0,1\}\pmod p\). Since \(p\) is odd this is a contradiction. Hence \(\delta\ge3q\) in the entire cofactor-one branch, with no dependence on the number of distinct roots.
+
+Combining with the existing deficiency-two quotient classification, a hypothetical counterexample with \(2q\le\delta<3q\) can only have
+\[
+N\bmod p\in\{2,-1\}\cup\{x:x^2-2x-1=0\}
+\]
+for an odd prime-power divisor \(q\). The exceptional residues are not eliminated; the q+2 marker-shadow example remains an obstruction to rootwise valuation pinning. The new synthesis is not yet formalized in Lean, and the unrestricted conjecture remains open.
