@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Exact finite-field audit of the corrected nonzero S1 residual obstruction.
+"""Conditional exact finite-field audit of the reported S1 residual obstruction.
 
-This script independently reconstructs the Taylor data used to form the
-common scaled root polynomial, then verifies the final F_19 resultant.
-The preceding residue reductions forcing c=d=e=a are a separate p-adic
-argument recorded in degree20_seven_S1_full_independent_audit.md.
+The script independently reconstructs the Taylor data and verifies the
+factorization/resultant calculations for the specialist-reported residual
+polynomial. It does NOT derive that polynomial as a common local polynomial
+for the different Hasse-derivative witnesses. The preceding p-adic reduction
+and common-root bridge remain separate proof obligations.
 """
 from math import comb
 import degree20_seven_no18_initial_audit as initial
@@ -167,14 +168,14 @@ assert specialized == {
     (0, 0): 6, (1, 0): 3, (2, 0): 8, (0, 1): 17, (0, 2): 1
 }, specialized
 
-# The common scaled polynomial is
-#   f(1+aZ)/(19 a^3) -> Z^2 (L Z^17 + Z - (L+1)).
-# This is the polynomial obtained from q=-L-1, A_3 -> 1, and
-# f(1+a)=0.  The normalized Hasse coefficient H_19(1)=20 gives
-# the Z^19 term; H_20(1)=1 contributes only O(a).
-ROOT_POLY = [(-L - 1) % P, 1] + [0] * 15 + [L]
+# Conditional input from the specialist's nonzero-branch reduction:
+# the proposed common residual factor is P(Z)=L Z^17+Z-(L+1),
+# with L=2. This verifier checks its exact F_19 arithmetic only; it does
+# not derive a common integral root polynomial for the distinct Hasse
+# derivatives or prove that every witness lift is a root of this P.
+RESIDUAL_POLY = [(-L - 1) % P, 1] + [0] * 15 + [L]
 OLD_POLY = [P - 2, 1] + [0] * 15 + [1]
-assert ROOT_POLY == [16, 1] + [0] * 15 + [2]
+assert RESIDUAL_POLY == [16, 1] + [0] * 15 + [2]
 
 # Complete factorization over F_19 (the four non-linear factors
 # are irreducible by Rabin, so the splitting field has degree 10).
@@ -189,22 +190,24 @@ FACTORS = [
 factor_product = [1]
 for factor in FACTORS:
     factor_product = mul(factor_product, factor)
-assert ROOT_POLY == scale(factor_product, 2)
+assert RESIDUAL_POLY == scale(factor_product, 2)
 assert all(irreducible_rabin(FACTORS[i]) for i in (2, 3, 4, 5))
 
-# The simple root 1 is suitable for the exact common-root Hensel lemma;
-# 2 is exactly double and is deliberately not treated as simple.
-dROOT = derivative(ROOT_POLY)
+# Root multiplicities of the proposed residual polynomial. Simplicity at
+# 1 would give Hensel uniqueness only after a common-polynomial bridge is
+# established; this program does not establish that bridge. Root 2 is
+# exactly double and is never treated as simple.
+dROOT = derivative(RESIDUAL_POLY)
 ddROOT = derivative(dROOT)
-assert eval_poly(ROOT_POLY, 1) == 0
+assert eval_poly(RESIDUAL_POLY, 1) == 0
 assert eval_poly(dROOT, 1) == 16 == (1 - 2 * L) % P
-assert eval_poly(ROOT_POLY, 2) == 0
+assert eval_poly(RESIDUAL_POLY, 2) == 0
 assert eval_poly(dROOT, 2) == 0
 assert eval_poly(ddROOT, 2) != 0
 
 # The older Z^17+Z-2 model is not the same residual polynomial.
 # They have only Z=1 in common.
-assert gcd_poly(ROOT_POLY, OLD_POLY) == [P - 1, 1]
+assert gcd_poly(RESIDUAL_POLY, OLD_POLY) == [P - 1, 1]
 
 # On the branch a=c=d=e=1, G_2=0 gives
 # f^2 - 2 f + 8 b^2 + 3 b + 6 = 0.
@@ -230,21 +233,23 @@ resultant = add(
     scale(mul(A_b, mul(R1, R1)), -1),
 )
 assert len(resultant) - 1 == 34
-assert gcd_poly(ROOT_POLY, resultant) == [1]
+assert gcd_poly(RESIDUAL_POLY, resultant) == [1]
 
-# Zero-residue coordinates belong to the Z^2 factor and are handled
-# separately, rather than silently discarded from the root enumeration.
+# The pair checks include zero leading residues separately. They are
+# conditional leading-residue arithmetic, not a proof that zero-residue
+# witness lifts are exactly zero or that no higher-order term intervenes.
 assert resultant[0] == 16
-assert gcd_poly(ROOT_POLY, [6, 3, 8]) == [1]  # f=0
+assert gcd_poly(RESIDUAL_POLY, [6, 3, 8]) == [1]  # f=0
 assert 6 != 0  # b=f=0
 
 print("PASS: S1 Taylor recurrence gives G1 and H2/19 linear data exactly.")
 print("PASS: the nonzero chart a=c=d=e=1 gives q=-3 and L=2.")
-print("PASS: common residual polynomial is Z^2(2 Z^17 + Z - 3).")
+print("PASS: specialist-reported residual factor P is 2 Z^17 + Z - 3.")
 print("PASS: factorization and Rabin irreducibility checks over F_19.")
 print("PASS: Z=1 is simple (derivative 16); Z=2 is exactly double.")
 print("PASS: old Z^17+Z-2 model shares only Z=1 with the corrected polynomial.")
 print("PASS: degree-34 resultant is coprime to 2 b^17+b-3.")
-print("PASS: zero-residue b/f cases are separately excluded.")
-print("Scope: finite arithmetic is verified; the prior reduction forcing")
-print("c=d=e=a and the separate a=0 exceptional branch remain distinct proof obligations.")
+print("PASS: the specialized quadratic is nonzero on every pair from {0} union roots(P).")
+print("Scope: conditional finite arithmetic only. The prior residue reduction,")
+print("common-root/Hensel bridge across different Hasse derivatives, and a=0")
+print("exceptional branch remain unproved by this verifier.")
