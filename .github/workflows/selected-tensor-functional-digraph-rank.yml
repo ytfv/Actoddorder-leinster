@@ -1,0 +1,37 @@
+name: Selected tensor functional-digraph rank audit
+
+on:
+  push:
+    branches:
+      - assistant/selected-tensor-functional-graph-rank-20261229
+    paths:
+      - 'research/casas-alvero/selected_tensor_functional_digraph_rank.py'
+      - 'research/casas-alvero/selected_tensor_functional_digraph_rank_audit.csv'
+      - '.github/workflows/selected-tensor-functional-digraph-rank.yml'
+  pull_request:
+    branches:
+      - research/casas-alvero
+    paths:
+      - 'research/casas-alvero/selected_tensor_functional_digraph_rank.py'
+      - 'research/casas-alvero/selected_tensor_functional_digraph_rank_audit.csv'
+      - '.github/workflows/selected-tensor-functional-digraph-rank.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-eigenvalue-collision-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run exact symbolic-signature enumeration
+        run: |
+          python research/casas-alvero/selected_tensor_functional_digraph_rank.py | tee /tmp/selected-tensor-audit.txt
+      - name: Match the checked-in exact census
+        run: |
+          head -n 28 /tmp/selected-tensor-audit.txt > /tmp/selected-tensor-census.csv
+          diff -u research/casas-alvero/selected_tensor_functional_digraph_rank_audit.csv /tmp/selected-tensor-census.csv
