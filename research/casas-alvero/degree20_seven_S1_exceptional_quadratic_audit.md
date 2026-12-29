@@ -22,7 +22,21 @@ or equivalently
 \[
 H(W):=W^{17}+2W+16=0.
 \]
-The distinct root set \(\mathcal R\) has 16 elements: one double root value \(W=1\) and fifteen simple values. The preceding [exceptional-witness relation checker](degree20_seven_S1_exceptional_witness_relation.py) constructs all 16 values in \(\mathbb F_{19^{10}}\), verifies the factorization and Frobenius irreducibility checks, and exhausts the witness labels. Repeated choices are allowed: the six support witnesses need not be pairwise distinct.
+The distinct nonzero residual root set \(\mathcal R\) has 16 elements: one
+double root value \(W=1\) and fifteen simple values. The preceding
+[exceptional-witness relation checker](degree20_seven_S1_exceptional_witness_relation.py)
+constructs all 16 values in \(\mathbb F_{19^{10}}\), verifies the factorization
+and Frobenius irreducibility checks, and exhausts the witness labels.
+
+A support witness may equal the normalized root \(1\). Its displacement is
+then exactly zero, which is not a root of \(\bar F\) because \(C\ne0\).
+Thus the correct label set for each witness is
+\[
+\mathcal R_0:=\{0\}\cup\mathcal R,
+\]
+with 17 values. This zero sentinel is included in every complete census
+below. Repeated labels are allowed; the six support witnesses need not be
+pairwise distinct.
 
 Write
 \[
