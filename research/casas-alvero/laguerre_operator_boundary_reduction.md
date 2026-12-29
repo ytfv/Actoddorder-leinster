@@ -1,59 +1,73 @@
-# Boundary normalization and the Laguerre operator
+# Boundary-root normalization and the Laguerre operator
 
-**Purpose.** Recast the unrestricted many-interior-root problem as a stability/interpolation problem for one degree-δ polynomial. This is an exact reduction, not a proof of the remaining interpolation statement.
+**Status.** This is an unconditional exact reduction of a hypothetical nontrivial CA polynomial to a marked multipoint interpolation problem in a half-plane. The remaining interpolation nonvanishing statement is explicitly conjectural and is not used as a theorem. No full proof or counterexample is claimed.
 
-## 1. Boundary normalization
+## 1. Normalize at a boundary root
 
-Let f be a nontrivial monic Casas–Alvero polynomial of degree n, and **assume** that a root A of maximum multiplicity M lies on the boundary of the convex hull of the roots. This assumption is automatic in the exactly-two-interior-label case, because then the pairwise Pascal inequality and the fact that all high witnesses are assigned to those two labels give m_i+m_j≤M. It is not currently known for three or more interior labels; the reduction below is conditional on a boundary maximum.
-
-Translate A to 0. Choose a supporting line through 0 and rotate coordinates so all roots lie in the closed right half-plane. Then
+Let f be a nontrivial monic Casas–Alvero polynomial of degree n. Choose any root B on the relative boundary of the convex hull of its distinct roots, and let m be its multiplicity. Such a boundary root exists. Translate B to 0 and rotate coordinates so that a supporting line through 0 has all roots in the closed right half-plane. Then
 \[
-f(z)=z^M g(z),\qquad \deg g=\delta=n-M,\quad g(0)\ne0.
+f(z)=z^m g(z),\qquad d=n-m,\qquad g(0)\ne0,
 \]
-All roots of g lie in the closed right half-plane. Gauss–Lucas puts every root of f^(q) in that closed half-plane. If a root of f^(q) lay on the supporting line, the strict boundary case of Gauss–Lucas would force it to be a root of f; the boundary multiplicity lemma would then force multiplicity at least q+1>M. Hence every root of f^(q), q≥M, is in the open right half-plane.
+and all roots of g lie in the closed right half-plane.
 
-The centroid c of the roots of f is a root of f because it is the unique root of f^(n−1); it is not on the supporting line, so c is a root of g in the open right half-plane. Every high-order CA witness is also a root of g in the open right half-plane.
+We now choose a marked node c_s for every s=0,…,d−1 such that
+\[
+c_s\in Z(g)\cap\{\Re z>0\},\qquad
+f^{(m+s)}(c_s)=0.
+\tag{1}
+\]
+This is always possible, by a two-case argument.
+
+- If some maximum-multiplicity root A (multiplicity M) lies on the boundary, choose B=A, so m=M. Then m+s≥M for every s, and the boundary-witness lemma says no boundary root can witness f^(m+s). Any CA witness is therefore an interior root, hence a root of g in the open right half-plane.
+- If no maximum-multiplicity root lies on the boundary, choose any boundary B. Then m<M and choose a maximum root A in the interior. For 0≤s<M−m, the order m+s is less than M, so A itself is a common root of f and f^(m+s) by multiplicity. For M−m≤s≤d−1, the derivative order is at least M, so the boundary-witness lemma forces every CA witness into the interior. Thus all the selected c_s are interior roots of f, and hence roots of g in the open right half-plane.
+
+So (1) is unconditional, including the case where every maximum-multiplicity root is interior. The argument does not assume that the chosen boundary root B has maximum multiplicity.
+
+The centroid c of f is a root of f because it is the unique root of f^(n−1), and it lies in the relative interior of the root hull. Hence c is a root of g in the open right half-plane.
 
 ## 2. Exact Laguerre-operator identity
 
 Let E=zD be the Euler differential operator. For every polynomial g,
 \[
-\boxed{D^M(z^M g)=\prod_{j=1}^{M}(E+j)g.}
-\tag{1}
+\boxed{D^m(z^m g)=\prod_{j=1}^{m}(E+j)g.}
+\tag{2}
 \]
 Proof on monomials: for g(z)=z^\ell, both sides equal
 \[
-\frac{(M+\ell)!}{\ell!}z^\ell
-=\prod_{j=1}^{M}(\ell+j)z^\ell.
+\frac{(m+\ell)!}{\ell!}z^\ell
+=\prod_{j=1}^{m}(\ell+j)z^\ell.
 \]
 Write
 \[
-h:=f^{(M)}=L_Mg,\qquad L_M:=\prod_{j=1}^{M}(E+j).
+h:=f^{(m)}=L_mg,\qquad L_m:=\prod_{j=1}^{m}(E+j).
 \]
-Then for every s=0,…,δ−1,
+Then (1) is exactly
 \[
-h^{(s)}=f^{(M+s)}
+\boxed{\forall s\in\{0,\ldots,d-1\},\quad
+\exists c_s\in Z(g)\cap\{\Re z>0\}:\ h^{(s)}(c_s)=0,
+\qquad h=L_mg.}
+\tag{3}
 \]
-has a common root with g. In other words, there must be a finite set C of roots of g in the open right half-plane such that
-\[
-\boxed{\forall s\in\{0,\ldots,\delta-1\},\quad
-\exists c_s\in C:\ h^{(s)}(c_s)=0,\quad h=L_Mg.}
-\tag{2}
-\]
-The centroid c is one of the roots of g and is the centroid of h as well. Indeed, if g is monic and its roots sum to nc, the coefficients of z^δ and z^(δ−1) are multiplied by (δ+1)_M and (δ)_M respectively under L_M, whose ratio is δ/(δ+M)=δ/n; hence the roots of h sum to δc. Thus h^(δ−1)(c)=0, as required by (2).
+This is a full consecutive derivative-witness family: no derivative order is missing. All roots of g lie in the closed right half-plane, while every selected witness node lies in the open half-plane.
 
-This formulation retains the crucial half-plane geometry and all marked derivative witnesses. It does not replace them by an unmarked root-count profile.
+The centroid c is the centroid of h as well. Indeed, g is monic of degree d and its roots sum to nc, since f has m roots at 0 and centroid c. Under L_m, the coefficients of z^d and z^(d−1) are multiplied by (d+1)_m and (d)_m, respectively. Their ratio is
+\[
+\frac{(d)_m}{(d+1)_m}=\frac{d}{d+m}=\frac dn.
+\]
+Thus the roots of h sum to dc, so h^(d−1) has its unique root at c. This is consistent with (3), since c is a root of g.
+
+The unrestricted conjecture is therefore reduced to excluding nonconstant g with roots in a closed half-plane and h=L_mg such that every derivative h^(s), s=0,…,d−1, shares a root with g in the open half-plane, with the centroid constraint above.
 
 ## 3. Hostile test: a tempting stronger lemma is false
 
-A tempting shortcut would be to claim that g and L_Mg are always coprime when the roots of g lie in the right half-plane and the centroid c of f is a root of g. This is false, even with all roots positive real.
+A tempting shortcut would be to claim that g and L_mg are always coprime when the roots of g lie in the right half-plane and the centroid c of f is a root of g. This is false, even with all roots positive real.
 
 Let
 \[
 s_0=\frac{299+11\sqrt{65}}{98},\qquad
 g(z)=(z-1)(z^2-4z+s_0).
 \]
-Since 0<s_0<4 and s_0\ne3, the three roots 1 and 2±√(4−s_0) are distinct and positive. Their sum is 5. With M=2 and f(z)=z^2g(z), the degree is n=5 and the centroid is 1, which is a root of g.
+Since 0<s_0<4 and s_0\ne3, the three roots 1 and 2±√(4−s_0) are distinct and positive. With m=2 and f(z)=z^2g(z), the degree is n=5 and the centroid is 1, which is a root of g.
 
 The operator gives
 \[
@@ -76,63 +90,66 @@ Thus this f has a double boundary root at 0, three simple positive interior root
 - f'''=h' shares no root with f;
 - f''''=h'' shares the centroid root 1 with f.
 
-It is not a Casas–Alvero counterexample: the middle derivative order is missing. It is an exact counterexample to the shortcut “one high derivative sharing a root with g is impossible,” and shows why the *entire consecutive witness family* in (2) must be used.
+It is not a Casas–Alvero counterexample: the middle derivative order is missing. It is an exact counterexample to the shortcut “one high derivative sharing a root with g is impossible,” and shows why the *entire consecutive witness family* in (3) must be used.
 
-## 4. Precise remaining obstacle
+## 4. Exact marked-witness recurrence
 
-Conditional on a boundary maximum, the remaining problem is to exclude nonconstant g with roots in a closed half-plane, at least one selected root in its open half-plane, and h=L_Mg such that every derivative h^(s), s=0,…,δ−1, shares a root with g in the open half-plane, together with the centroid constraint above. The separate case where every maximum-multiplicity root lies in the interior is not covered by this reduction.
-
-A viable proof must use the whole marked sequence c_0,…,c_(δ−1), not just gcd(g,h), root multiplicity profiles, or the fact that h is half-plane-rooted. The exact example in §3 rules out the first of those shortcuts. No general multipoint interpolation theorem has been proved here; no Lean formalization or full Casas–Alvero proof is claimed.
-
-
-## 5. Marked-witness recurrence in the boundary coordinate
-
-The same reduction gives a triangular exact system. Write
+The boundary normalization gives a triangular system with no conjectural step. Write
 \[
-f(z)=\sum_{j=M}^{n}a_jz^j,\qquad a_n=1,
+f(z)=\sum_{j=m}^{n}a_jz^j,\qquad a_n=1,
 \]
-and choose one marked witness \(\omega_q\in Z(g)\cap\{\Re z>0\}\) for each q=M,…,n−1. The equation f^(q)(ω_q)=0 is equivalent to
+and choose the marked node c_(q−m) for each q=m,…,n−1. The equation f^(q)(c_(q−m))=0 is equivalent to
 \[
-\boxed{a_q=-\sum_{j=q+1}^{n}\binom jq a_j\omega_q^{j-q}.}
-\tag{3}
-\]
-This determines a_M,…,a_(n−1) successively in descending order as exact polynomials in the marked witnesses. Every interior root c_i of f must then satisfy the additional equations
-\[
-\boxed{\sum_{j=M}^{n}a_jc_i^j=0.}
+\boxed{a_q=-\sum_{j=q+1}^{n}\binom jq a_jc_{q-m}^{j-q}.}
 \tag{4}
 \]
-For two witness labels, specializations of (3) reduce to the descent-set/Pascal obstruction already proved. For three or more labels, (3)–(4) is the multivariate marked-witness system that must be shown inconsistent under the common-half-plane condition. A row-count argument alone is insufficient: the repository's exact multipoint rank counterexamples show that incomplete derivative families can have nontrivial kernels.
+This determines a_m,…,a_(n−1) successively in descending order as exact polynomials in the marked nodes. Every interior root c_i of f must then satisfy
+\[
+\boxed{\sum_{j=m}^{n}a_jc_i^j=0.}
+\tag{5}
+\]
+Equations (4)–(5) are the multivariate marked-witness system for the unrestricted problem. The first M−m marked nodes in the second case of §1 are all the same maximum root A; the later nodes are genuine high-order CA witnesses. In the first case, all marked nodes are high-order witnesses.
 
+For two witness labels, specializations of (4) reduce to the descent-set/Pascal obstruction and the exact two-interior resultants recorded elsewhere in this folder. For three or more labels, a multivariate nonvanishing theorem for (4)–(5) is still missing.
 
-## 6. The exact multipoint matrix still to control
+## 5. The exact multipoint matrix
 
 Write
 \[
-g(z)=\sum_{\ell=0}^{\delta}b_\ell z^\ell,
+g(z)=\sum_{\ell=0}^{d}b_\ell z^\ell,
 \qquad
-h(z)=\sum_{\ell=0}^{\delta}(M+\ell)_{\underline M}b_\ell z^\ell,
+h(z)=\sum_{\ell=0}^{d}(m+\ell)_{\underline m}b_\ell z^\ell,
 \]
-where \((x)_{\underline M}=x(x-1)\cdots(x-M+1)\). For a nonzero witness node c_i, the conditions g(c_i)=0 and h^(s)(c_i)=0 become
+where \((x)_{\underline m}=x(x-1)\cdots(x-m+1)\). For a nonzero witness node c_i, the conditions g(c_i)=0 and h^(s)(c_s)=0 become
 \[
-\sum_{\ell=0}^{\delta}b_\ell c_i^\ell=0,
+\sum_{\ell=0}^{d}b_\ell c_i^\ell=0,
 \]
 \[
-\sum_{\ell=0}^{\delta}(M+\ell)_{\underline M}
-(\ell)_{\underline s}b_\ell c_i^\ell=0.
-\tag{5}
-\]
-The second equation is imposed at one selected node c_(i(s)) for each s=0,…,δ−1. Thus the global obstruction is a rectangular generalized confluent-Vandermonde system with t root-value rows and δ marked derivative rows.
-
-A natural candidate is that this full consecutive system has trivial kernel when the nodes lie in a common open half-plane. This is **only a conjectural interpolation lemma** at present: it is not used as a theorem in this repository. The exact example in §3 shows that omitting even one middle derivative row can leave a nonzero kernel. A proof must exploit all δ rows and the half-plane geometry, not merely the number of rows.
-
-
-## 7. Centroid-reflection constraint on every marked witness
-
-There is also a direct geometric condition on the marked nodes. Let c be the centroid of f, and let b be a common root of f and f^(n−k), where k=n−q≥2. The roots of f^(n−k) have centroid c and lie in the convex hull H of the roots of f, by the coefficient formula and iterated Gauss–Lucas. Removing the root b, the remaining k−1 roots have average
-\[
-\boxed{\frac{kc-b}{k-1}=c+\frac{c-b}{k-1}\in H.}
+\sum_{\ell=0}^{d}(m+\ell)_{\underline m}
+(\ell)_{\underline s}b_\ell c_s^\ell=0.
 \tag{6}
 \]
-For the quadratic derivative (k=2), this says that if b witnesses f^(n−2), then the reflected point 2c−b is also a root of f^(n−2) and lies in H.
+The second equation is imposed once for every s=0,…,d−1. Thus the global obstruction is a rectangular generalized confluent-Vandermonde system with one root-value row for every distinct root of g and d marked derivative rows.
 
-This is an unconditional necessary condition, but it is not yet a contradiction: the reflected point need not be a root of f, and a convex hull can contain it. It may be useful when combining the marked sequence with the supporting half-plane and the operator system (5).
+A natural candidate is that this full consecutive system has trivial kernel when the nodes lie in a common open half-plane. This is **only a conjectural interpolation lemma** at present: it is not used as a theorem in this repository. The exact example in §3 shows that omitting even one middle derivative row can leave a nonzero kernel. A proof must exploit all d rows and the half-plane geometry, not merely the number of rows.
+
+## 6. Centroid-reflection constraint on every marked witness
+
+Let c be the centroid of f, and let c_s be a common root of f and f^(n−k), where k=n−m−s≥2. The roots of f^(n−k) have centroid c and lie in the convex hull H of the roots of f, by the coefficient formula and iterated Gauss–Lucas. Removing the root c_s, the remaining k−1 roots have average
+\[
+\boxed{\frac{kc-c_s}{k-1}=c+\frac{c-c_s}{k-1}\in H.}
+\tag{7}
+\]
+For the quadratic derivative (k=2), this says that if c_s witnesses f^(n−2), then the reflected point 2c−c_s is also a root of f^(n−2) and lies in H.
+
+This is an unconditional necessary condition, but it is not yet a contradiction: the reflected point need not be a root of f, and a convex hull can contain it. It may be useful when combining the marked sequence with the supporting half-plane and the operator system (6).
+
+## 7. Precise remaining obstacle
+
+The boundary normalization and operator identity are unconditional. The missing step is a theorem excluding a nonconstant polynomial g with all roots in a closed half-plane, a marked sequence c_0,…,c_(d−1) of roots in the open half-plane, and
+\[
+(L_mg)^{(s)}(c_s)=0\qquad(0\le s<d),
+\]
+subject also to the centroid constraint inherited from f. The exact recurrence (4) and matrix (6) retain all witness labels; no residue-profile or row-count shortcut is being substituted for them.
+
+No general multipoint interpolation theorem has been proved, no Lean formalization has been completed, and no full Casas–Alvero proof or counterexample is claimed.
