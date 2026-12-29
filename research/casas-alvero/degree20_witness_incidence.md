@@ -105,3 +105,29 @@ The verifier now also counts how many of orders 5, 10, and 15 use the centroid i
 In every one of the 690,438 assignments, at least one of orders 5, 10, or 15 is witnessed at a non-centroid root, so the four marked orders touch both p=19 residue classes. For U1 and U2, orders 5 and 15 are forced into a p=5 class different from the centroid class. For U3, order 10 is forced into a nonzero p=5 class. These are cross-checks on witness identity, not further exclusions.
 
 The script checks this distribution and asserts that both p=19 residue classes occur in every partial assignment. The p=5 and p=19 labels are only joined through the characteristic-zero root token; residue labels from the two different normalisations are never equated.
+
+
+## 7. The order-1 witness must be a non-centroid multiple root
+
+The Casas–Alvero condition at order 1 says that \(f\) and \(f'\) have a common root, so at least one characteristic-zero root has multiplicity at least two. The centroid is simple, hence it cannot be this witness. For a fixed p=5 multiplicity profile, the order-1 witness can therefore be any non-centroid root token whose multiplicity is \(2,\ldots,6\).
+
+Exactly one of the 1,225, 1,225, and 1,274 profiles in U1, U2, and U3, respectively, has all twenty roots simple. Those three profiles are incompatible with the order-1 Casas–Alvero condition. The verifier checks that the remaining counts are:
+
+| Reduction | Profiles with an order-1 multiple-root candidate | Possible order-1 root tokens | Partial assignments for orders 1, 5, 10, 15, 19 |
+|---|---:|---:|---:|
+| U1 | 1,224 | 5,600 | 885,354 |
+| U2 | 1,224 | 5,600 | 885,354 |
+| U3 | 1,273 | 5,656 | 1,002,000 |
+| **Total** | **3,721** | **16,856** | **2,772,708** |
+
+The partial-assignment count independently chooses the order-1 multiple-root token, the order-5 and order-15 witnesses from their forced p=5 class, and the order-10 witness from either permitted class; order 19 remains fixed at the centroid. Witnesses may coincide. Grouped by the multiplicity of the chosen order-1 witness, the combined counts are:
+
+| Multiplicity of order-1 witness | Partial assignments |
+|---:|---:|
+| 2 | 1,560,602 |
+| 3 | 655,422 |
+| 4 | 341,764 |
+| 5 | 173,326 |
+| 6 | 41,594 |
+
+These are counts of available labels, not solutions of the derivative equations. Apart from removing the three all-simple profiles, they do not eliminate any of the remaining profiles.
