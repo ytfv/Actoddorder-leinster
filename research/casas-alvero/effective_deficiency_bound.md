@@ -94,3 +94,12 @@ Combining with the proven tensor recurrence deficiency bound \(B_r=\frac{rD(D-1)
 \boxed{n\le\operatorname{lcm}(1,\ldots,B_r)}.
 \]
 If \(B_r=0\), no nontrivial example with \(r\) roots exists. The elementary prime-power multiplicity restriction may be established prior work, but its combination with the tensor recurrence supplies an effective resolution of the bounded-root finiteness problem in this argument. For growing degrees, \(B_r\le r^{2r+1}\) and \(\operatorname{lcm}(1,\ldots,B_r)\le B_r!\) imply \(r=\Omega(\log\log n/\log\log\log n)\) along any hypothetical unbounded sequence.
+
+
+## Obstruction to generic polynomial observability-rank compression
+
+Consider the root coordinates \(a_1,\dots,a_r\) algebraically independent, with any positive multiplicities. Let \(L_i\) be the leading coefficient in T of numerator companion matrix \(U_i(T)\). Its characteristic polynomial is \(\prod_{j\ne i}(\lambda+(a_i-a_j))\) (the coefficients come from \(A_i\)), so its eigenvalues \(a_j-a_i\) are simple and nonzero, and each companion eigenvector has nonzero first coordinate.
+
+For the tensor leading matrix \(L=\bigotimes_iL_i\), eigenvectors correspond to maps \(\phi:[r]\to[r]\), \(\phi(i)\ne i\). Their eigenvalues are \(\prod_i(a_{\phi(i)}-a_i)\), and the observation row e does not annihilate any such tensor eigenvector. Fix \(\phi(1)=2,\phi(2)=1\); independently choose \(\phi(i)\in\{1,2\}\) for every i≥3. Their \(2^{r-2}\) eigenvalue products are distinct over the rational-function field by unique factorization into pairwise nonassociate linear forms. Vandermonde then gives row independence of \(eL^j\) for \(j=0,\ldots,2^{r-2}-1\).
+
+The polynomial forward row \(R_j(T)\) has leading coefficient \(eL^j\) in degree rj, so the same row independence holds generically over the fraction field: a corresponding minor has nonzero leading coefficient. Hence generic observability rank is at least \(2^{r-2}\). A uniform polynomial-in-r bound cannot come solely from generic rank compression of this tensor system. Need additional CA witness restrictions or genuinely different structure. This is an obstruction to this particular proof shortcut, not a negative result about the conjecture.
