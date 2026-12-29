@@ -44,10 +44,14 @@ Write
 \frac{1}{\pi}(u_3,u_4,u_{10},u_{12},u_{14},u_{15}),
 \qquad \pi^{16}=19.
 \]
-In the exceptional case every one of these six normalized shifts is a root of \(\bar F\), so there are \(A,B,C_1,D,E,F\in\mathcal R\) with
+A support witness may equal \(1\), in which case its displacement is
+exactly zero and is not a root of \(\bar F\). Otherwise the displacement is
+a nonzero root of the common factor and its scaled reduction lies in
+\(\mathcal R\). Thus the six labels lie in
 \[
-(a,b,c,d,e,f)=\rho(A,B,C_1,D,E,F).
+\mathcal R_0=\{0\}\cup\mathcal R,
 \]
+not merely in \(\mathcal R
 Here \(C_1\) is a root label, not the constant term \(C\) of \(\bar F\).
 
 The \(H_2\)-constant equation from the root-cluster bridge is
