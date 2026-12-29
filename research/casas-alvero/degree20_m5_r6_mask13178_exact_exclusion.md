@@ -2,7 +2,7 @@
 
 **Status: this one witness mask is excluded.** This is not a proof of the full maximum-multiplicity-five case, still less of degree 20 as a whole.
 
-The companion verifier is \`degree20_m5_r6_mask13178_exact_exclusion.py\`. It uses exact integer, rational, and finite-field arithmetic; no floating-point computation or numerical root finding is used.
+The companion verifier is `degree20_m5_r6_mask13178_exact_exclusion.py`. It uses exact integer, rational, and finite-field arithmetic; no floating-point computation or numerical root finding is used.
 
 ## 1. Locate the mask in the cross-prime census
 
@@ -289,7 +289,7 @@ This integer is congruent to 1 modulo 3, hence is nonzero. Therefore \(P\) and \
 
 ## 5. Reproduction and precise scope
 
-From a checkout of the \`research/casas-alvero\` branch, run:
+From a checkout of the `research/casas-alvero` branch, run:
 
 ```bash
 python degree20_m5_r6_mask13178_exact_exclusion.py
@@ -297,9 +297,9 @@ python degree20_m5_r6_mask13178_exact_exclusion.py
 
 The script reads the three existing input files in the same directory:
 
-- \`degree20_m5_p19_p17_census.json\`;
-- \`degree20_m5_r5_signed_gradient_checkpoint.json\`;
-- \`degree20_m5_r6_p19_e2_phase_checkpoint.json\`.
+- `degree20_m5_p19_p17_census.json`;
+- `degree20_m5_r5_signed_gradient_checkpoint.json`;
+- `degree20_m5_r6_p19_e2_phase_checkpoint.json`.
 
 It checks the cross-prime mask membership, reconstructs \(E_0,E_1,E_2\) directly from (1), reconstructs the phase vector table from the irreducible factors of (3), exhausts all first-order phase choices and all second-order exceptional branches, and recomputes the exact characteristic-zero resultant and its coefficient lists.
 
