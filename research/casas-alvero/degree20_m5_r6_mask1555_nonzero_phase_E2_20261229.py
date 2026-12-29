@@ -72,7 +72,7 @@ def descend_E_mod19():
     for e, c in E.items():
         if c % P:
             homogeneous[sum(e)][e] = c % P
-    return E[ZERO_EXP], homogeneous
+    return E[ZERO_EXP], homogeneous, b
 
 
 # Polynomial arithmetic over F_19, coefficient arrays in ascending order.
@@ -269,9 +269,44 @@ def e2_value(a, b, c):
 
 def main():
     # The exact descent yields E_0=17,665,471,255, v_19(E_0)=1.
-    E0, H = descend_E_mod19()
+    E0, H, bpoly = descend_E_mod19()
     assert E0 == 17665471255
     assert E0 % 19 == 0 and (E0 // 19) % 19 != 0
+    # Also certify the outer Newton data directly from the same exact descent.
+    b5_zero = bpoly[5].get(ZERO_EXP, 0)
+    b6_zero = bpoly[6].get(ZERO_EXP, 0)
+    assert b5_zero == 27766467 == 19 * 1461393
+    assert b6_zero == -2477098 and b6_zero % 19 == 8
+    b5_linear = {}
+    for exponent, coefficient in bpoly[5].items():
+        if sum(exponent) == 1:
+            b5_linear[FREE[exponent.index(1)]] = coefficient
+    assert b5_linear == {
+        8: -75784800,
+        13: -173738565,
+        18: -129817170,
+    }
+    A5, A6 = comb(20, 5) // 19, comb(20, 6) // 19
+    c0_linear = {
+        i: (A5 * coefficient * pow((A6 * b6_zero) % 19, -1, 19)) % 19
+        for i, coefficient in b5_linear.items()
+    }
+    assert A5 == 816 and A6 == 2040
+    assert c0_linear == {8: 6, 13: 0, 18: 7}
+    assert (c0_linear[8] + c0_linear[18]) % 19 == 13
+
+    def vp19(n):
+        assert n != 0
+        e = 0
+        while n % 19 == 0:
+            n //= 19
+            e += 1
+        return e
+
+    assert vp19(comb(20, 5) * b5_zero) == 2
+    assert vp19(comb(20, 6) * b6_zero) == 1
+    assert all(vp19(comb(20, i)) >= 1 for i in range(7, 19))
+    assert vp19(comb(20, 19) * (-1)) == 0
 
     # Verify the full linear and quadratic homogeneous parts mod 19.
     expected_e1 = {
@@ -326,6 +361,13 @@ def main():
         "active_indices": [8, 18],
         "E0": E0,
         "v19_E0": 1,
+        "outer_newton_data": {
+            "b5_constant": b5_zero,
+            "b6_constant": b6_zero,
+            "b5_first_order_linear": b5_linear,
+            "c0_linear_mod19": c0_linear,
+            "root_scale_v19": "1/13",
+        },
         "E1_mod19": "8*alpha_8 + 11*alpha_18",
         "E2_mod19": (
             "alpha_7*alpha_8 + 9*alpha_7^2 + 7*alpha_8*alpha_18 "
