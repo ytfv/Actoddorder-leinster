@@ -532,19 +532,70 @@ zero, and zero need not be an actual root of \(F\). In a mixed
 zero/\(\Delta\) chart, the linear part \(G_1\) can therefore contribute
 before, or at the same valuation as, the quadratic term \(G_2\).
 
-For example, in the chart
+The first boundary requiring a genuine mixed lift is
 \[
-U_3=U_{12}=U_{14}=\Delta,\qquad U_{10}=0,
+\Delta=\pi^2\eta,\qquad \eta\in k^\times,
 \]
-the residue of the linear coefficient is \(14+12=7\ne0\). If
-\(v_\pi(\Delta)=2\), this linear contribution and the \(b,f\) quadratic
-terms both occur at order \(\pi^2\); the present residue-only calculation
-does not decide whether they can cancel. This is the exact-zero lifting
-chart that remains to be analysed. If instead \(b=f=0\) at the residue
-level, then all six support displacements lie in \(\{0,\Delta\}\), and
-the two-value certificate would exclude that subcase; the unresolved
-possibility is when at least one of \(b,f\) is a nonzero root of
-\(Z^{17}+Z\) and the higher-order centroid terms must be retained.
+where \(k\) is the residue field. Let \(B,F\in k\) be the residues of
+\(U_4/\pi,U_{15}/\pi\). Each is either zero or a root of
+\(T^{17}+T\), so a nonzero one has sixteenth power \(-1\).
+Write
+\[
+\epsilon=(\epsilon_a,\epsilon_c,\epsilon_d,\epsilon_e)\in\{0,1\}^4
+\]
+for the pattern \(U_3,U_{10},U_{12},U_{14}\in\{0,\Delta\}\), and set
+\[
+\alpha=10\epsilon_a+17\epsilon_c+9\epsilon_d+18\epsilon_e,\qquad
+\beta=14\epsilon_a+12\epsilon_c+12\epsilon_d
+\quad\pmod {19}.
+\]
+The recurrence for \(h_2/19\), independently recomputed through total
+degree two by the C-zero mixed-lift checker, gives the
+leading residual-root and centroid equations
+\[
+(1+\alpha)\eta+15B^2+7F^2=0,\qquad
+\beta\eta+8B^2+F^2=0.
+\tag{30}
+\]
+Eliminating \(\eta\) yields
+\[
+\bigl(15\beta-8(1+\alpha)\bigr)B^2+
+\bigl(7\beta-(1+\alpha)\bigr)F^2=0.
+\tag{31}
+\]
+
+The checker classifies the zero/nonzero patterns as follows. When
+\(\beta=0\), the centroid equation forces \(F^2/B^2=-8=11\) if both
+\(B,F\) are nonzero. But then \((F/B)^{16}=11^8=7\ne1\), impossible.
+If exactly one is zero, the centroid equation is also impossible. If
+\(B=F=0\), the first equation requires \(1+\alpha=0\); among the four
+\(\beta=0\) masks, this occurs only for
+\(\epsilon=(0,0,0,1)\). That chart has every support witness in
+\(\{1,1+\Delta\}\), and is excluded by the existing exact two-value
+certificate.
+
+For \(\beta\ne0\), the case \(B=0,F\ne0\) has no solution. The case
+\(B=F=0\) is impossible because \(\eta\ne0\) and the centroid equation
+would give \(\beta\eta=0\). Exactly four nontrivial leading charts survive:
+\[
+\begin{array}{c|c|c|c}
+\epsilon & (F/B)^2 & \eta/B^2 & \text{nonzero high displacements}\\
+\hline
+(1,0,0,0)&1&17&U_3\\
+(0,1,1,0)&1&2&U_{10},U_{12}\\
+(1,1,0,1)&-1&-1&U_3,U_{10},U_{14}\\
+(0,1,1,1)&0&6&U_{10},U_{12},U_{14}
+\end{array}
+\tag{32}
+\]
+The first three have \(B,F\ne0\); the fourth has \(F=0,B\ne0\).
+The exhaustive check also verifies there is no \(B=0,F\ne0\) chart.
+These are leading-order possibilities, not solutions of the original
+polynomial equations: terms of higher \(\pi\)-adic order have not yet
+been imposed. The present computation is specifically the
+\(v_\pi(\Delta)=2\) boundary and does not claim to handle every possible
+higher valuation of \(\Delta\).
+
 
 Accordingly, the \(C=0\) branch is **not closed** by the current
 finite-field certificate. The next proof obligation is to expand the
