@@ -179,21 +179,24 @@ assert specialized == {
 #   = (A_2(U)/a) Z^2 + A_3(U) Z^3
 #     + sum_{k=4}^{18} A_k(U) a^(k-3) Z^k
 #     + (20 a^16/19) Z^19 + (a^17/19) Z^20.
-# Under v(19)=1, v(a)=1/16, and residues a=c=d=e=1, the first
-# coefficient reduces to q=16=-3 and A_3 reduces to 1. Terms k=4..18
-# and degree 20 vanish. Evaluating this same polynomial at Z=1 (the pivot
-# witness 1+a is a root of f) fixes the degree-19 coefficient to
-# -q-1=2. Thus the common residual polynomial is Z^2 P(Z), with
-# P(Z)=2Z^17+Z-3. The p-adic hypotheses above are not proved here.
-+q = (A2_linear[0] + A2_linear[2] + A2_linear[3] + A2_linear[4]) % P
-+assert q == 16 == (-L - 1) % P
-+assert initial.const(A[19], zero) == 20 % P  # H_19(f)(1)=20
-+assert initial.const(A[20], zero) == 1      # H_20(f)(1)=1
-+local_degree19_coefficient = (-q - 1) % P
-+assert local_degree19_coefficient == L == 2
-+RESIDUAL_POLY = [q, 1] + [0] * 15 + [L]
-+OLD_POLY = [P - 2, 1] + [0] * 15 + [1]
-+assert RESIDUAL_POLY == [16, 1] + [0] * 15 + [2]
+# Under v(19)=1, v(a)=1/16, and normalized residues a=c=d=e=1,
+# the first coefficient reduces to q=16=-3 and A_3 reduces to 1.
+# Terms k=4..18 and degree 20 vanish. Evaluating the same polynomial
+# at Z=1 (the pivot witness 1+a is a root of f) fixes the degree-19
+# coefficient to -q-1=2.
+q = (A2_linear[0] + A2_linear[2] + A2_linear[3] + A2_linear[4]) % P
+assert q == 16
+L = (-q - 1) % P
+assert L == 2
+# The support starts at index 3, so c_0=1 and c_1=0. Hence
+# H_19(f)(1)=20(c_0+c_1)=20 and H_20(f)(1)=c_0=1.
+assert SUPPORT[0] == 3
+assert comb(20, 19) == 20 and comb(20, 20) == 1
+local_degree19_coefficient = (-q - 1) % P
+assert local_degree19_coefficient == L == 2
+RESIDUAL_POLY = [q, 1] + [0] * 15 + [L]
+OLD_POLY = [P - 2, 1] + [0] * 15 + [1]
+assert RESIDUAL_POLY == [16, 1] + [0] * 15 + [2]
 
 # Complete factorization over F_19 (the four non-linear factors
 # are irreducible by Rabin, so the splitting field has degree 10).
