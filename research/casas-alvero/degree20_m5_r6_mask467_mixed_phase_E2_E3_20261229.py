@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Exact mixed-phase E2/E3 lift for degree-20 M=5, r=6, mask 467.
+"""Exact mixed-phase E2--E5 lift for degree-20 M=5, r=6, mask 467.
 
 The c0=13 branch is excluded for every free-witness phase assignment.
-The c0=0 branch is narrowed but not closed. Python standard library only.
+The c0=0 branch is reduced to all-zero phases; see the exact 256-case deeper-root certificate. Python standard library only.
 Run from research/casas-alvero, or pass the checkpoint JSON path.
 """
 from __future__ import annotations
@@ -25,7 +25,7 @@ def zadd(a, b, scale=1):
     return out
 
 
-def zmul(a, b, max_q=3):
+def zmul(a, b, max_q=5):
     out = {}
     for (qa, ea), va in a.items():
         for (qb, eb), vb in b.items():
@@ -83,6 +83,8 @@ E0 = E.get((0, ZERO_EXP), 0)
 E1 = qpart(E, 1)
 E2 = {e: v % P for e, v in qpart(E, 2).items() if v % P}
 E3 = {e: v % P for e, v in qpart(E, 3).items() if v % P}
+E4 = {e: v % P for e, v in qpart(E, 4).items() if v % P}
+E5 = {e: v % P for e, v in qpart(E, 5).items() if v % P}
 
 assert E0 == -8818498367
 assert len(E1) == 3
@@ -106,6 +108,23 @@ assert len(E3) == 22
 # E2 and E3 omit alpha_14 and alpha_15. E2 also omits alpha_16.
 assert all(e[3] == e[4] == 0 for e in list(E2) + list(E3))
 assert all(e[5] == 0 for e in E2)
+assert len(E4) == 51
+assert len(E5) == 99
+
+def restrict_to_alpha14_alpha15(part):
+    out = {}
+    for e, coefficient in part.items():
+        if all(e[k] == 0 for k in (0, 1, 2, 5, 6, 7)):
+            key = (e[3], e[4])
+            out[key] = (out.get(key, 0) + coefficient) % P
+    return {key: value for key, value in out.items() if value}
+
+# With alpha_7, alpha_8, alpha_10, alpha_16, alpha_17, alpha_18
+# all zero as outer phases, these are the exact remaining leading forms.
+E4_two_phase = restrict_to_alpha14_alpha15(E4)
+E5_two_phase = restrict_to_alpha14_alpha15(E5)
+assert E4_two_phase == {(0, 4): 5}, E4_two_phase
+assert E5_two_phase == {(0, 5): 18, (1, 4): 17, (5, 0): 8}, E5_two_phase
 # On the all-zero-active branch with alpha_7=alpha_17=0, the q^3
 # polynomial specializes exactly to 18*alpha_16^3.
 E3_alpha16_only = {
@@ -392,6 +411,10 @@ print({
     "v19_E1": valuation19(E1_at_nonzero),
     "E2_terms_mod19": len(E2),
     "E3_terms_mod19": len(E3),
+    "E4_terms_mod19": len(E4),
+    "E5_terms_mod19": len(E5),
+    "all_zero_active_E4_on_remaining_phases": "5*alpha15^4; excludes alpha15 nonzero",
+    "all_zero_active_E5_after_alpha15_zero_phase": "8*alpha14^5; excludes alpha14 nonzero",
     "F19_3_and_F19_5_moduli_irreducible": True,
     "nonzero_active_phase_set_size": len(roots15),
     "nonzero_active_E2_pairs_checked": len(roots15) ** 2,
@@ -402,10 +425,8 @@ print({
     "all_zero_active_E2_zero_pairs": zero_pairs_0,
     "all_zero_active_E3_specialization": "18*alpha16^3; excludes alpha16 in mu13",
     "remaining_gap": (
-        "c0=0: alpha7=alpha16=alpha17=0 as outer phases; "
-        "resolve alpha14/alpha15 phases and all zero-phase witnesses "
-        "(exact 0 or the unique deeper nonzero root) using actual "
-        "p=17,5,2 witness identities"
+        "after E2, E3, E4, E5, all eight free outer phases are zero; "
+        "finish by applying the 256 exact 0/deeper-root subset certificates"
     ),
-    "status": "c0=13 branch excluded; c0=0 branch narrowed, not closed",
+    "status": "both outer-phase branches reduced to the 256 exact deeper-root assignments",
 })
