@@ -189,7 +189,8 @@ theorem no_root_outside_witness_radius
       D * r ^ (n-1) < r * r ^ (n-1) :=
         mul_lt_mul_of_pos_right hz (pow_pos hr _)
       _ = r ^ (n - 1 + 1) := by
-        rw [← pow_succ]
+        rw [pow_succ]
+        ring
       _ = r ^ n := by congr 1 <;> omega
   exact (not_lt_of_ge hle hstrict)
 
