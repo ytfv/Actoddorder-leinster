@@ -1,10 +1,10 @@
-# Degree 20: simple-root multiplicity profiles over the three p=5 residue roots
+# Degree 20: centroid-root multiplicity profiles over the three p=5 residue roots
 
 **Status:** exact finite combinatorial reduction of a hypothetical counterexample. This is not an exclusion of the remaining cases and is not a proof of the degree-20 case.
 
-## 1. Select a simple root
+## 1. Select the centroid
 
-The p=19 argument in [degree20_p19_simple_root.md](degree20_p19_simple_root.md) proves that every hypothetical degree-20 counterexample has a simple root. We choose that simple root and translate it to \(0\). Thus the root selected for the p=5 transfer has characteristic-zero multiplicity exactly \(1\).
+The p=19 argument in [degree20_p19_simple_root.md](degree20_p19_simple_root.md) proves that the centroid of any hypothetical degree-20 counterexample is a simple root. We translate this centroid to \(0\) before applying the p=5 transfer lemma. The root selected for the p=5 transfer therefore has characteristic-zero multiplicity exactly \(1\), and it is the witness for derivative order \(19\).
 
 We also use two established structural inputs:
 - every root of a hypothetical degree-20 counterexample has multiplicity at most \(6\), by Jandhyala's computer-assisted result;
@@ -40,7 +40,7 @@ The roots of these three polynomials all lie in \(\mathbb F_5\). Their root mult
 
 The last column follows from \(X^5-r=(X-r)^5\) for \(r\in\mathbb F_5\). Thus the characteristic-zero roots, grouped by their reductions modulo the chosen prime above \(5\), must split into three residue classes whose total multiplicities are the three numbers in that column.
 
-The selected simple root lies in the residue-zero class. Hence the multiplicity partition of that class must contain a part equal to \(1\).
+The selected centroid is simple and lies in the residue-zero class. Hence the multiplicity partition of that class must contain a part equal to \(1\).
 
 ## 3. Exact finite partition filter
 
@@ -51,7 +51,7 @@ The allowed partitions are finite:
 - mass \(10\): \(35\) partitions.
 
 For each candidate \(U_j\), form every triple of class partitions with the required masses. Retain a triple only if:
-1. the residue-zero partition contains the selected simple root, a part equal to \(1\);
+1. the residue-zero partition contains the selected centroid, a part equal to \(1\);
 2. every part is at most \(6\);
 3. the total number of parts is at least \(5\).
 
@@ -64,7 +64,7 @@ The resulting number of unordered marked profiles is:
 | \(U_3\) | **1,274** |
 | **Total** | **3,724** |
 
-The selected simple root is marked only by its multiplicity and residue class; permuting equal-multiplicity roots within one residue class does not produce a new profile type. These are necessary combinatorial possibilities only. They are not claimed to be realisable by a Casas–Alvero polynomial.
+The selected centroid is marked by its multiplicity and residue class; permuting equal-multiplicity roots within one residue class does not produce a new profile type. These are necessary combinatorial possibilities only. They are not claimed to be realisable by a Casas–Alvero polynomial.
 
 ## 4. Witness residues retained by the p=5 reduction
 
@@ -76,13 +76,13 @@ D^{[5k]}(U(X^5))=(D^{[k]}U)(X^5),
 
 so the reduced witnesses are common roots of \(U\) and its first three Hasse derivatives.
 
-| Reduction | Order \(5\) witness residue | Order \(10\) witness residue(s) | Order \(15\) witness residue |
-|---|---|---|---|
-| \(U_1\) | \(1\) | \(0\) or \(2\) | \(1\) |
-| \(U_2\) | \(3\) | \(0\) or \(1\) | \(3\) |
-| \(U_3\) | \(0\) | \(1\) or \(4\) | \(0\) |
+| Reduction | Order \(5\) witness residue | Order \(10\) witness residue(s) | Order \(15\) witness residue | Order \(19\) centroid residue |
+|---|---|---|---|---|
+| \(U_1\) | \(1\) | \(0\) or \(2\) | \(1\) | \(0\) |
+| \(U_2\) | \(3\) | \(0\) or \(1\) | \(3\) | \(0\) |
+| \(U_3\) | \(0\) | \(1\) or \(4\) | \(0\) | \(0\) |
 
-Thus each candidate leaves two residue choices for the order-10 witness, while the order-5 and order-15 witnesses are forced into the same residue class. This is a statement about reductions of witnesses; it does **not** say that the corresponding characteristic-zero witnesses are equal.
+The order-19 witness is the centroid itself, translated to zero. The p=5 calculation alone does not identify the characteristic-zero witnesses for the other orders; roots with the same residue need not be equal.
 
 ## 5. Reproducibility
 
@@ -92,13 +92,13 @@ Run:
 python research/casas-alvero/degree20_p5_multiplicity_profiles.py
 \`\`\`
 
-The script uses only the Python standard library. Its internal checks verify the partition counts, all cluster sums, the multiplicity cap, the selected simple root, and the five-root lower bound. It also checks that the recorded witness residues lie among the roots of the corresponding quartic.
+The script uses only the Python standard library. Its internal checks verify the partition counts, all cluster sums, the multiplicity cap, the selected simple centroid, and the five-root lower bound. It also checks that the recorded witness residues lie among the roots of the corresponding quartic.
 
 ## 6. Exact scope and next gap
 
-This reduction does not yet use the complete order-by-order witness assignment or derive the necessary high-precision local equations for the selected-simple-root branch. Jandhyala's degree-20 witness-label tables in Sections 5–9 are for a selected root of exact multiplicity \(m\ge7\), so they cannot be applied verbatim here. The argument in [degree20_p19_simple_root.md](degree20_p19_simple_root.md) uses only the integrality part of his Lemma 2.1.
+This reduction does not yet use the complete order-by-order witness assignment or derive the necessary high-precision local equations for the centroid/simple-root branch. Jandhyala's degree-20 witness-label tables in Sections 5–9 are for a selected root of exact multiplicity \(m\ge7\), so they cannot be applied verbatim here. The p=19 argument in [degree20_p19_simple_root.md](degree20_p19_simple_root.md) uses only the integrality part of his Lemma 2.1.
 
-The next substantive step is to derive and combine the witness equations appropriate to a simple root, retaining all derivative-order labels. Roots with the same residue need not be equal in characteristic zero, and an argument must not identify their witnesses merely from residue equality.
+The next substantive step is to derive and combine the witness equations appropriate to a centroid-normalised simple root, retaining all derivative-order labels. Roots with the same residue need not be equal in characteristic zero, and an argument must not identify their witnesses merely from residue equality.
 
 ## References
 
