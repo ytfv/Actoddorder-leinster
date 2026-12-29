@@ -82,7 +82,17 @@ satisfies
 \[
 \lambda(z)^T M(z)=(0,0,\Delta(z)).
 \]
-Therefore singular consistency requires \(\Phi(z)=\lambda(z)^Tb(z)=0\), where \(b(z)\) is the right-hand side of the Cramer system. The exact sweep independently checks
+Write
+\[
+b(z)=\begin{pmatrix}-1-D\\-20-uD\\-z^{20}-Dz^u\end{pmatrix},
+\qquad D=-\binom{20}{u}z^{20-u}.
+\]
+Therefore singular consistency requires
+\[
+\Phi(z)=\lambda(z)^Tb(z)
+=(z^s-sz)(-1-D)+(z-z^s)(-20-uD)+(s-1)(-z^{20}-Dz^u)=0.
+\]
+The exact sweep independently checks
 \[
 \gcd(\Delta,\Phi)=z(z-1)^2
 \]
