@@ -98,6 +98,23 @@ theorem eq_X_pow_of_all_choose_zero (P : Polynomial K) (n : ℕ)
 #print axioms eq_X_pow_of_all_choose_zero
 
 
+/-- The lowest base-p digit alone forces a coefficient gap even when
+n exceeds 2p. This is the support lemma for bivariate Frobenius reduction. -/
+theorem unit_digit_coeff_zero (P : Polynomial K) (n p k : ℕ)
+    [Fact p.Prime] [CharP K p]
+    (hn : P.natDegree ≤ n)
+    (hroot : ∀ j : ℕ, 0 < j → j < n →
+      ∃ x : K, (Polynomial.hasseDeriv j P).eval x = 0)
+    (hk : k ≤ n) (hd : n % p < k % p) : P.coeff k = 0 := by
+  apply coeff_zero_of_choose_zero P n hn hroot k hk
+  have hmod := Choose.choose_modEq_choose_mod_mul_choose_div_nat
+    (n := n) (k := k) (p := p)
+  have hz : (n % p).choose (k % p) = 0 := Nat.choose_eq_zero_iff.mpr hd
+  rw [hz, zero_mul] at hmod
+  exact (CharP.cast_eq_zero_iff K p (n.choose k)).2 (Nat.modEq_zero_iff_dvd.mp hmod)
+
+#print axioms unit_digit_coeff_zero
+
 /-- Lucas's theorem forces the coefficient gap in degree p+u.
 For a prime characteristic p and 0 ≤ u < p, every coefficient whose
 index k lies strictly between u and p vanishes in a Hasse-CA polynomial
