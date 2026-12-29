@@ -61,6 +61,12 @@ The preceding theorem applies to this complete witness list. Thus, at every fini
 
 This is a genuine root-count-independent reduction when the maximum multiplicity is large. It does **not** assert that the number of distinct roots is at most \(\delta+1\); the other roots can lie inside the same local disks.
 
+A useful assignment constraint also follows from sparse Taylor support. For any non-maximum root label \(b\) of multiplicity \(m_b\), let \(K_b\subseteq\{1,\ldots,\delta\}\) be the high derivative indices whose chosen witness is \(b\). Then
+\[
+m_b+|K_b|\leq\delta.
+\]
+Indeed, in the Taylor expansion at \(b\), the first \(m_b\) coefficients and the \(|K_b|\) distinct coefficients of degrees \(n-k\geq M\) vanish. If their number were at least \(\delta+1\), at most \(M\) monomials would remain, yet the distinct maximum-multiplicity root would still be a nonzero root of multiplicity \(M\), contradicting the sparse-root multiplicity lemma. This works whether or not the maximum root is on the hull boundary; see nonmax_root_witness_load_bound.md. It constrains each allocation bin, but summing over an unbounded number of labels does not close the problem.
+
 There is an independent geometric strengthening already established elsewhere on this branch. The centroid \(c\) is the unique witness for derivative order \(n-1\), and the centroid-plus-one-witness theorem rules out a complete witness set with only two labels. Consequently
 \[
 3\leq |W_\alpha|\leq\delta+1.
