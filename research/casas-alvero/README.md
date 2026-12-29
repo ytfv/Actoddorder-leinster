@@ -121,6 +121,12 @@ Conditional on the unaudited claim (M\leq6), there are 282 unordered multiplicit
 
 Primary source and provenance: V. Jandhyala, [Root multiplicities of hypothetical Casas-Alvero counterexamples: degree twenty and the degrees 8p^a](https://hexagonmath.org/2612.04894v1), Hexagon v1 (20 December 2026).
 
+## Six-root frontier: the partition 15+1^5
+
+[Attack 09](attack-09-six-root-profile15.md) gives an exact modular exclusion of the degree-20 six-distinct-root multiplicity partition \(15+1+1+1+1+1\), without using the unverified global \(M\leq6\) claim. The four Hasse orders 18, 17, 16 and 15 yield four root-difference equations in three variables after centering at the order-19 root and normalizing a valuation-minimal nonzero root. All three multiplicity charts and all 522 valid canonical witness systems have unit Gröbner basis over the single common field \(\mathbb F_{103}\). The test [test_degree20_six_root_profile15.py](test_degree20_six_root_profile15.py) reruns the complete scan.
+
+This removes only the partition \(15+1^5\). The other 89 unordered six-part multiplicity profiles, and all cases with seven or more distinct roots, remain open. The result is a finite computer-assisted stratum exclusion, not a proof of degree 20 or of the unrestricted conjecture.
+
 
 ## Degree-20 residual-profile computations
 
