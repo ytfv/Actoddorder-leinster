@@ -13,6 +13,7 @@ on:
       - 'research/casas-alvero/test_degree20_six_root_443333.py'
       - 'research/casas-alvero/degree20_six_root_profiles_independent_buchberger.py'
       - 'research/casas-alvero/test_degree20_six_root_profiles_independent_buchberger.py'
+      - 'research/casas-alvero/verify_degree20_six_root_profiles_bezout.py'
       - 'research/casas-alvero/attack-13-six-root-443333.md'
       - '.github/workflows/casas-alvero-sixroot-p19-profiles.yml'
   workflow_dispatch:
@@ -45,8 +46,10 @@ jobs:
         run: python -m unittest discover -s research/casas-alvero -p 'test_degree20_six_root_443333.py' -v
       - name: Verify independent equation, orbit, and Buchberger regression tests
         run: python -m unittest discover -s research/casas-alvero -p 'test_degree20_six_root_profiles_independent_buchberger.py' -v
-      - name: Independently run sparse Buchberger on all 4,047 profile systems (no CAS)
-        run: python research/casas-alvero/degree20_six_root_profiles_independent_buchberger.py
+      - name: Generate explicit Bezout identities for all 4,047 systems (no CAS)
+        run: python research/casas-alvero/degree20_six_root_profiles_independent_buchberger.py --certificates /tmp/casas-alvero-sixroot-bezout.jsonl
+      - name: Independently verify every Bezout identity from direct Taylor expansions (no CAS)
+        run: python research/casas-alvero/verify_degree20_six_root_profiles_bezout.py /tmp/casas-alvero-sixroot-bezout.jsonl
       - name: Run both exact Groebner algorithms on the first profile
         run: python research/casas-alvero/degree20_six_root_662222.py --method both --csv /tmp/degree20-six-root-662222.csv
       - name: Run both exact Groebner algorithms on the second profile
@@ -64,3 +67,4 @@ jobs:
             /tmp/degree20-six-root-444422-buchberger.csv
             /tmp/degree20-six-root-443333-f5b.csv
             /tmp/degree20-six-root-443333-buchberger.csv
+            /tmp/casas-alvero-sixroot-bezout.jsonl
