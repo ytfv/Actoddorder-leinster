@@ -281,3 +281,72 @@ theorem CA_contract_descent (P : K[X]) (e : ℕ) (hn : p^e ∣ P.natDegree)
 #print axioms CA_polynomial_support
 #print axioms CA_contract_descent
 end CasasAlvero.PrimePowerResidue
+
+namespace CasasAlvero.PrimePowerResidue
+open Polynomial
+variable {K : Type*} [Field K] (p : ℕ) [Fact p.Prime] [CharP K p]
+
+/-- A characteristic-p CA polynomial with a power of X dividing it and
+a nonzero root must have deficiency at least every prime-power divisor
+of its degree. -/
+theorem CA_power_factor_bound (P : K[X]) (e M : ℕ) (hm : P.Monic)
+    (hn : p^e ∣ P.natDegree) (hpow : (X:K[X])^M ∣ P)
+    (hroot : ∃ w : K, w≠0 ∧ P.eval w=0)
+    (hCA : ∀ j : ℕ, 0<j → j<P.natDegree → ∃ w : K,
+      P.eval w=0 ∧ (hasseDeriv j P).eval w=0) :
+    p^e ≤ P.natDegree-M := by
+  have hs := CA_polynomial_support p P e hn hCA
+  by_contra h
+  have hlt : P.natDegree-M<p^e := Nat.lt_of_not_ge h
+  have he : P=X^P.natDegree := by
+    apply Polynomial.ext
+    intro k
+    by_cases hk : k=P.natDegree
+    · subst k
+      rw [hm.coeff_natDegree, coeff_X_pow_self]
+    · rw [coeff_X_pow, if_neg hk]
+      by_cases hkn : k<P.natDegree
+      · by_cases hkM : k<M
+        · obtain ⟨Q,hQ⟩ := hpow
+          rw [hQ, coeff_X_pow_mul', if_neg (Nat.not_le_of_gt hkM)]
+        · have hM : M≤k := Nat.le_of_not_gt hkM
+          apply hs k
+          intro hd
+          have hdiff : p^e ∣ P.natDegree-k := Nat.dvd_sub hn hd
+          have hp : 0<P.natDegree-k := Nat.sub_pos_of_lt hkn
+          have hle := Nat.le_of_dvd hp hdiff
+          omega
+      · apply coeff_eq_zero_of_natDegree_lt
+        exact lt_of_le_of_ne (Nat.le_of_not_gt hkn) (Ne.symm hk)
+  obtain ⟨w,hw0,hw⟩ := hroot
+  rw [he, eval_pow, eval_X] at hw
+  exact (pow_ne_zero _ hw0) hw
+
+/-- Mapping an actual monic polynomial and its integral witnesses through a
+ring homomorphism into a characteristic-p field preserves the CA equations.
+The only normalization hypotheses are divisibility by X^M and a root whose
+image is nonzero. This isolates the remaining existence-of-normalization
+step of the mixed-characteristic prime-power argument. -/
+theorem normalized_map_deficiency_bound {R : Type*} [CommRing R]
+    (φ : R →+* K) (P : R[X]) (e M : ℕ) (hm : P.Monic)
+    (hn : p^e ∣ P.natDegree) (hpow : (X:R[X])^M ∣ P)
+    (hroot : ∃ w : R, φ w≠0 ∧ P.eval w=0)
+    (hCA : ∀ j : ℕ, 0<j → j<P.natDegree → ∃ w : R,
+      P.eval w=0 ∧ (hasseDeriv j P).eval w=0) :
+    p^e ≤ P.natDegree-M := by
+  rw [← hm.natDegree_map φ]
+  apply CA_power_factor_bound p (P.map φ) e M (hm.map φ)
+  · rwa [hm.natDegree_map]
+  · have he := Polynomial.map_dvd φ hpow
+    rwa [Polynomial.map_pow, Polynomial.map_X] at he
+  · obtain ⟨w,hw0,hw⟩ := hroot
+    exact ⟨φ w,hw0,by rw [eval_map_apply,hw,map_zero]⟩
+  · intro j hj hjn
+    rw [hm.natDegree_map] at hjn
+    obtain ⟨w,hw0,hwj⟩ := hCA j hj hjn
+    exact ⟨φ w, by rw [eval_map_apply,hw0,map_zero],
+      by rw [hasseDeriv_map,eval_map_apply,hwj,map_zero]⟩
+
+#print axioms CA_power_factor_bound
+#print axioms normalized_map_deficiency_bound
+end CasasAlvero.PrimePowerResidue
