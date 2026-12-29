@@ -436,3 +436,43 @@ This is only a next-order necessary-condition calculation. The remaining
 mask-14 chart, including the exact-zero versus higher-valuation choice for
 the \(F=0\) witness, still needs higher \(\pi\)-adic terms. Therefore S1,
 degree 20, and the unrestricted conjecture are not claimed solved.
+
+
+### Fourth-order closure of the final C=0 mask (29 December 2026)
+
+The follow-up [mask-14 audit](degree20_seven_S1_C0_mask14_fourth_order_audit.md)
+now eliminates the only chart left by the preceding next-order calculation.
+The zero-first-residue witness at index 15 has exactly two possibilities:
+it is the centre itself (\(u_{15}=0\)), or it is the same unique
+higher-valuation root as \(u_{10},u_{12},u_{14}\)
+(\(u_{15}=\Delta\)). The verifier treats both cases separately.
+
+In \(\mathbb F_{19}[B]/(B^{16}+1)\), the successive lifts are
+\[
+B_1=5B^2,\quad \eta_1=7B^3,\quad B_2=-B^3,
+\]
+and
+\[
+\eta_2=
+\begin{cases}
+7B^4,&u_{15}=0,\\
+5B^4,&u_{15}=\Delta.
+\end{cases}
+\]
+After substituting into the centroid equation \(G=f(1)/19=0\), the first
+four coefficients vanish, while
+\[
+[\pi^4]G=
+\begin{cases}
+B^4,&u_{15}=0,\\
+12B^4,&u_{15}=\Delta.
+\end{cases}
+\]
+Since \(B^{16}=-1\), both coefficients are nonzero. Thus the final mask-14
+chart is impossible, completing the C=0 valuation-two chart census.
+
+The new exact recurrence verifier and three tests are included in the
+Casas--Alvero workflow. This closes this particular S1 local branch under
+the hypotheses of the root-cluster bridge; it is not by itself a proof of
+the unrestricted conjecture, and the full S1 argument and degree-20 case
+still require all other branches and hypotheses to be checked.
