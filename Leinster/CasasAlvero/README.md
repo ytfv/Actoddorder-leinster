@@ -124,3 +124,8 @@ These pure powers certify zero-dimensionality. Each resultant is weighted-homoge
 - Exact Groebner calculation completed for degree 5: 26 basis elements; leading monomials include \(a_1^{10},a_2^7,a_3^5\).
 - Degree 6 Groebner computation was interrupted before completion; no degree-6 result is claimed.
 - The degree-4 hand proof and degree-5 computational result are new entries in this workspace, not a resolution of the general conjecture.
+
+
+### Degree-20 combined constraints
+
+The note [Degree20CombinedConstraints.md](Degree20CombinedConstraints.md) combines the support-size reduction, the lower bound of five distinct roots, the three-recycled-root obstruction, and the December 2026 root-multiplicity bound of six. It records a concrete route for coupling the root-witness assignments with the exact support-stratum equations. This is a reduction programme, not a proof of degree 20.
