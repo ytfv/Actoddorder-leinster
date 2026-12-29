@@ -6,7 +6,9 @@ on:
       - "assistant/casas-alvero-crossprime-groebner-20261229"
     paths:
       - "research/casas-alvero/degree20_six_root_crossprime_groebner_independent.py"
+      - "research/casas-alvero/Degree20CrossPrimeWitnessSieve.lean"
       - "research/casas-alvero/degree20_six_root_crossprime_witness_sieve.py"
+      - "research/casas-alvero/Degree20CrossPrimeWitnessSieve.lean"
       - ".github/workflows/casas-alvero-crossprime-independent-audit.yml"
   pull_request:
     paths:
