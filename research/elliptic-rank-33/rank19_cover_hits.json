@@ -1,0 +1,13 @@
+{
+  "source": "arXiv:2608.25406v1 equations (11)-(12)",
+  "status": "exact simultaneous square condition only; extra sections must be specialized and certified",
+  "screened": 194711,
+  "hits": [
+    {
+      "m": 79,
+      "n": 250,
+      "t": "-190/13",
+      "cover2sqrt": "117689/13"
+    }
+  ]
+}
