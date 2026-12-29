@@ -4,7 +4,7 @@
 1. nonzero-active outer phase, by degree20_m5_r6_mask467_nonzero_phase_bezout_20261229.md and the independent phase classifier degree20_m5_r6_mask467_phase_classifier_20261229.js;
 2. all-zero outer phase with its possible deeper root, by the exhaustive exact verifier degree20_m5_r6_mask467_deeper_branch_bezout_20261229.js.
 
-This is one mask exclusion, not a proof of all \(M=5\) or of the degree-20 conjecture.
+These are restricted subbranch calculations, not a complete exclusion of mask 467. The mixed-phase lift remains open.
 
 ## 1. Setup and branch dichotomy
 
