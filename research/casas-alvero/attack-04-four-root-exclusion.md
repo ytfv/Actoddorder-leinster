@@ -57,32 +57,32 @@ For each of the 22 tuples, the code constructs \(P_2,P_3\) exactly in \(\mathbb 
 
 A second implementation constructs the same elementary-symmetric products directly in \(\mathbb F_{19}[x]\), without using SymPy's rational polynomial expansion. The two constructions are checked to agree up to nonzero scalar, and a separately implemented Euclidean algorithm verifies gcd 1.
 
-| Multiplicities \((m_1,m_2,m_3,m_4)\) | \(\deg P_2\) | \(\deg P_3\) | \(\operatorname{lc}(P_2)\bmod19\) | \(\operatorname{lc}(P_3)\bmod19\) |
+| Multiplicities \((m_1,m_2,m_3,m_4)\) | \(\deg P_2\) | \(\deg P_3\) | \(\operatorname{lc}(P_2)\bmod19\) | \(\operatorname{lc}(P_3)\bmod19\) | \(\operatorname{Res}(P_2,P_3)\bmod19\) |
 |---|---:|---:|---:|---:|
-| (2,6,6,6) | 8 | 10 | 8 | 17 |
-| (6,2,6,6) | 8 | 10 | 18 | 3 |
-| (6,6,2,6) | 8 | 12 | 10 | 11 |
-| (3,5,6,6) | 8 | 10 | 8 | 3 |
-| (3,6,5,6) | 8 | 12 | 10 | 5 |
-| (5,3,6,6) | 8 | 10 | 12 | 6 |
-| (5,6,3,6) | 8 | 12 | 2 | 5 |
-| (6,3,5,6) | 8 | 12 | 10 | 5 |
-| (6,5,3,6) | 8 | 12 | 14 | 9 |
-| (6,6,3,5) | 8 | 12 | 1 | 14 |
-| (4,4,6,6) | 8 | 10 | 18 | 7 |
-| (4,6,4,6) | 8 | 12 | 13 | 10 |
-| (6,4,4,6) | 8 | 12 | 13 | 10 |
-| (6,6,4,4) | 8 | 10 | 4 | 11 |
-| (4,5,5,6) | 8 | 12 | 14 | 8 |
-| (4,6,5,5) | 8 | 10 | 16 | 17 |
-| (5,4,5,6) | 8 | 12 | 14 | 8 |
-| (5,5,4,6) | 8 | 12 | 14 | 4 |
-| (5,6,4,5) | 8 | 12 | 14 | 15 |
-| (6,4,5,5) | 8 | 10 | 16 | 11 |
-| (6,5,4,5) | 8 | 12 | 4 | 15 |
-| (5,5,5,5) | 8 | 10 | 1 | 17 |
+| (2,6,6,6) | 8 | 10 | 8 | 17 | 11 |
+| (6,2,6,6) | 8 | 10 | 18 | 3 | 9 |
+| (6,6,2,6) | 8 | 12 | 10 | 11 | 9 |
+| (3,5,6,6) | 8 | 10 | 8 | 3 | 9 |
+| (3,6,5,6) | 8 | 12 | 10 | 5 | 6 |
+| (5,3,6,6) | 8 | 10 | 12 | 6 | 1 |
+| (5,6,3,6) | 8 | 12 | 2 | 5 | 11 |
+| (6,3,5,6) | 8 | 12 | 10 | 5 | 9 |
+| (6,5,3,6) | 8 | 12 | 14 | 9 | 9 |
+| (6,6,3,5) | 8 | 12 | 1 | 14 | 1 |
+| (4,4,6,6) | 8 | 10 | 18 | 7 | 1 |
+| (4,6,4,6) | 8 | 12 | 13 | 10 | 1 |
+| (6,4,4,6) | 8 | 12 | 13 | 10 | 7 |
+| (6,6,4,4) | 8 | 10 | 4 | 11 | 9 |
+| (4,5,5,6) | 8 | 12 | 14 | 8 | 1 |
+| (4,6,5,5) | 8 | 10 | 16 | 17 | 9 |
+| (5,4,5,6) | 8 | 12 | 14 | 8 | 1 |
+| (5,5,4,6) | 8 | 12 | 14 | 4 | 1 |
+| (5,6,4,5) | 8 | 12 | 14 | 15 | 16 |
+| (6,4,5,5) | 8 | 10 | 16 | 11 | 7 |
+| (6,5,4,5) | 8 | 12 | 4 | 15 | 6 |
+| (5,5,5,5) | 8 | 10 | 1 | 17 | 1 |
 
-In every row the modular gcd has degree zero. The nonzero leading coefficients certify that the exact degrees survive reduction.
+In every row the modular gcd has degree zero, and the displayed resultant residue is nonzero. The nonzero leading coefficients certify that the exact degrees survive reduction; the nonzero resultant residues are the compact certificates that the exact rational polynomials are coprime.
 
 ## 5. Reproduction
 
