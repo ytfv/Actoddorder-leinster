@@ -91,6 +91,20 @@ A unit ideal over \(\mathbb F_{19}\) remains a unit ideal over its algebraic clo
 
 ## Characteristic-zero transfer
 
+### Algebraic point with distinct roots
+
+The number-field step must retain the open condition that the six roots are distinct. Relabel the centroid root as \(\alpha_0\) and translate so that \(\alpha_0=0\). For a fixed four-tuple of Hasse-witness labels, use variables \(\alpha_1,\ldots,\alpha_5,u\) and impose the centroid relation
+\[
+\sum_{i=1}^{5}m_i\alpha_i=0,
+\]
+the four root-difference Hasse equations for the selected witnesses, and
+\[
+u\prod_{0\le i<j\le5}(\alpha_i-\alpha_j)-1=0.
+\]
+The last equation is the inverse-Vandermonde condition; it makes pairwise distinctness an affine equation rather than silently passing from an open set to its closure. A hypothetical solution over any characteristic-zero extension gives a point of this \(\mathbb Q\)-scheme, so its defining ideal is proper. After extension to \(\overline{\mathbb Q}\) it remains proper, and the weak Nullstellensatz supplies an algebraic point with the same nonvanishing Vandermonde product. Its coordinates lie in a finite number field \(L\).
+
+Only after this step do we choose a place of \(L\) above the fixed prime and normalize a nonzero root difference of minimum valuation to \(1\). The chosen root may depend on the place; the complete centroid/minimum-root chart list covers every possibility. The inverse-Vandermonde condition guarantees that the characteristic-zero roots are still distinct when the minimum is chosen. Reduction may subsequently make roots coincide, which is allowed because a unit ideal excludes all affine common zeros, including such residue-field degenerations.
+
 Assume a characteristic-zero solution with this exact multiplicity profile exists. Fix its four witness labels. This gives a nonempty finite-type scheme over \(\mathbb Q\), hence a closed point over a finite extension of \(\mathbb Q\). Choose a place of that number field above \(19\).
 
 The centroid and minimum-valuation normalization put all five nonzero root coordinates in the valuation ring, with one equal to \(1\). The normalized configuration belongs to one of the seven charts. Since \(19\) divides none of \(2,4,8\), the centroid equation still eliminates \(w\) after reduction. The four Hasse-witness equations are integral polynomial equations in the normalized coordinates, so their common zero reduces to a common zero over the algebraic closure of \(\mathbb F_{19}\).
