@@ -19,3 +19,16 @@ Six surviving supports within these thirteen:
 - [3,10,11,15,16,18,19], e≠0: three.
 
 Therefore 18 size-seven support masks provisionally remain (six above plus twelve other H2-zero masks). To continue, reconstruct exact coefficient gradients and higher homogeneous terms from normalized recurrence already in size5_taylor.py, independently execute all filters and group enumerations, and eliminate the higher-order conditions without accepting a finite-field assignment for an actual CA polynomial. Keep hypotheses and exact outputs separate from unresolved proof steps.
+
+
+## Latest specialist update (independent reproduction pending)
+
+The remaining four μ16 tuples, spanning three supports, were reportedly eliminated by third-order implicit expansion. Normalize first nonzero residue1. Set \(B=\nabla H_3\cdot r,\ C_1=\nabla H_4\cdot r,\ h=H_4(1)/19,\ h_5=H_5(1)/19,\ g=H_3(1)/19\).
+\[
+P_0=g(1-X^{16}),\quad P_1=B(1-X^{16})+h(X-X^{16})-gX^{16}(X-1).
+\]
+At μ16 roots \(P_2=C_1(X-1)+h_5(X^2-1)+(g-B-h)(X-1)\); unknown second variation of H3 multiplies \(1-X^{16}\) and vanishes. Corrections \(v=-P_1/P_0'\), \(w=-[(P_0''/2)v^2+P_1'v+P_2]/P_0'\). Evaluate \(E\cdot w+\nabla G_2(r)\cdot v+G_3(r)\). Tuple residuals modulo19 reported: support [2,5,8,10,16,18,19] pattern [0,0,1,9,1,0] gives4; [2,8,10,12,16,18,19] patterns [1,0,9,1,1,0] and [1,9,9,9,9,0] give8,10; [2,5,10,14,16,18,19] [1,1,9,9,0,0] gives3 (indices j+1 encode powers of μ16, 0 denotes zero).
+
+All five remaining repeated-root e≠0 patterns were reportedly eliminated by half-order G. They have nonzero residues only 1 (simple actual t) and 2 (double). Roots at residue2 split at relative order \(t^{1/2}\), since P1(2) unit. Total E sum over entries with residue2 is zero; signed leading cancellation forces each actual root group's E sum zero. Gquadratic at initial residues zero; order \(t^{5/2}\) then gives \(u\sum_{j:r_j=2}\mathrm{sign}_j\partial_j G_2(r)\). Enumerate balanced signs (fix first plus), and all five are reportedly nonzero: [2,4,6,10,15,18,19]/[1,1,2,1,2,1], [2,3,8,10,16,18,19]/[1,2,1,1,1,1], [3,10,11,15,16,18,19] with patterns [2,1,0,2,2,1], [0,1,2,0,0,1], [2,1,2,2,2,1].
+
+Thus the thirteen H3-unit m18-present supports have reportedly all been excluded; twelve size-seven support masks remain, pending independent audit of this entire wave. Do not assert the size-seven theorem.
