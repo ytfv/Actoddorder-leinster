@@ -143,3 +143,18 @@ Coordinate computation using ordinary exact JS integer modular arithmetic verifi
 - gcd(M, Gquadratic after identifying a=b=c = \(2c^2+15cd+2d^2\)) is the degree17 polynomial F=[7,2,17,8,1,4,0,18,13,7,15,17,8,1,4,0,18,1] ascending. Reducing c modulo F gives exactly [0,1], i.e. c=d. Since P'(c) unit, w17 also equals the same actual witness. Substituting first four shifts W and last t in G gives vanishing linear and quadratic modulo19 and cubic \(2W^3+13W^2t+6Wt^2+17t^3\). Exact gcd(F,17+6d+13d²+2d³)=1 verified independently. This excludes the latest generic branch, conditional on earlier root-lifting and coefficient identities (which must be audited).
 
 Specialist reports all six-index supports excluded, candidate bound ≥7 nonleading coefficients (≥8 total terms) in centered degree20. No general degree20 conclusion. The generic degree305 quotient-ring calculation was independently reproduced by the coordinator; full Lean certificate and earlier-branch reproduction outstanding.
+
+
+## Independent D-branch audit
+
+The independent reviewer rederived the local degree4/5 characteristic19 reductions: choose maximal-norm exceptional deep shift λ, all other deep shifts lie in its disk, and Taylor identities give the required lower coefficient bounds. Only marked Hasse witnesses for low derivative orders need to lie in that disk, not every original witness. Higher terms vanish after local normalization since \(14v(\lambda)>1\) (or the analogous unit H4 normalization). Direct exact checks found no centered degree4/5 Hasse-CA counterexample modulo19: singleton binoms never 1, pair compatibility fails; direct three-support d5 test gave \(F=1+5y+4y^2+5y^3+10y^4+13y^5\), radical \(3+2y+13y^2+y^3\), quotient Euclid gcd1.
+
+Independent finite-field Euclid and Rabin checks reproduced the prior D affine branches:
+- e=d=0,c≠0: affine gcd X−1, Q(−1)=2, Q(1/2)=4, Q'(1)=3.
+- e=0,d≠0: c=0 affine scaling gcd1; for nonzero c, factor degrees1,5,11 as [18,1], [16,6,5,4,3,1], [15,15,8,14,4,15,15,11,16,8,5,1]; all irreducible. Each LC and Q(0),Q(−c),Q(c/2),Q'(c) nonzero; affine gcd X−c; Gquad [2,15,2] nonzero except c=1.
+- e≠0,c=0: R_d monic factors [18,1], [12,18,2,1], [15,2,12,13,3,17,15,7,15,14,18,2,8,14,18,1]; irreducible by Rabin, L,P(0) nonzero and scaling gcd1 each. c=d=0 also gcd1.
+- e≠0,d=0,c≠0: R_c factors [18,1], [11,16,16,9,9,9,9,9,9,9,9,9,9,9,9,9,9,1]; both irreducible; all unit tests and affine gcd X−c hold.
+- B=0,d=1: R_c factors [14,1], [18,1], [4,4,5,1], [1,6,9,2,9,10,17,13,6,4,2,4,1]; all irreducible, LC,P0,P(−c),P(c/2),P'(c),P'(1) nonzero and affine gcd X−c; quadratic condition holds only c=1 (violates witness-type).
+- For D, local two-nonzero-witness exclusion (independent of Massri) verified by exact integer recurrence: all 31 nonempty masks assigning first five \(w_m\in\{1,t\},w_{19}=1\) have leading coefficient of f(1) a unit modulo1009 and gcd(f(1),f(t))=1 over F1009. All witnesses1 gives f(1)=4858754955≠0.
+
+No hidden lifting gap found in these D checks. P(0) nonzero rules out exceptional zero-residue roots when e≠0; for e=0,d≠0 the actual H2=0 gives the same conclusion. Simple roots force equality of actual witnesses upon equal residues; the identified coincidence patterns have vanishing G-linear terms modulo19 exactly so unknown higher corrections cannot cancel quadratic/cubic leading terms. Generic D degree305 computation was independently reproduced as above. This confirms D's arithmetic and valuation argument internally; a complete independent six-index audit must still check all earlier classes and maintain distinction from the unrestricted problem.
