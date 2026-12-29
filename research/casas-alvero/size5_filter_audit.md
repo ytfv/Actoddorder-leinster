@@ -1,67 +1,57 @@
 # Audit of the degree-20 support-size-five filter
 
-**Status: first-stage census reproduced; second-stage five-candidate reduction not certified.** This is an audit note, not a claim that the five reported supports are impossible or possible Casas–Alvero supports.
+**Current status: exact first-order residue filter independently reproduced; 28 supports remain. This is a necessary-condition census, not a degree-20 proof.**
 
-## Reproduction
+## First-stage finite-field sieve
 
-Running the committed `size5_filter.js` with Node reproduces:
+There are \(\binom{18}{5}=8568\) five-element supports in \(\{2,\ldots,19\}\). The prime-by-prime necessary filter in \`size5_filter.js\`, using \(p=2,3,5,11,13,17,19\), leaves 54. Its finite-field polynomial gcd calculations are exact.
 
-- total five-element supports in `{2,...,19}`: 8,568;
-- survivors of the first prime-by-prime filter: 54;
-- outputs of the additional second-stage routine: five supports.
+This stage still rests on the valuation-normalized reduction argument in \`RESEARCH.md\). The code does not itself prove that bridge from a hypothetical characteristic-zero CA polynomial to the residue-field configuration.
 
-The first-stage routine is a necessary-filter computation based on the p-adic coefficient-vanishing argument and the two-index finite-field compatibility test. Its mathematical applicability still depends on the valuation-normalized reduction stated in `RESEARCH.md` and the exact correctness of the pair gcd implementation; it is not a proof of degree 20.
+## Corrected \(p=19\) residue-pattern step
 
-## Obstruction in the second stage
-
-For a centered degree-20 polynomial
-[
-f(X)=X^{20}+sum_{min S}a_mX^{20-m},
-]
-the witness recurrence at the index (m) is
-[
-a_m=-inom{20}{m}r_m^m
--sum_{substack{jin S\j<m}}
-inom{20-j}{m-j}a_jr_m^{m-j}.
-]
-There is a separate common-root witness (r_m) for each (min S). The valuation-normalization argument guarantees that all roots are integral and that at least one root is a unit. It does **not** by itself show that every (r_m) is a unit, that all (r_m) have the same residue, or that they can all be normalized to (1) simultaneously.
-
-The second-stage loop in `size5_filter.js`, for each (m<19), computes
-[
-b_m=-inom{20}{m}/19
--sum_{substack{jin S\j<m}}inom{20-j}{m-j}b_j
-pmod {19}.
-]
-This is the specialization one obtains from the recurrence after imposing (a_j=19b_j) and (r_m=1) for the indices being processed. The script does not carry witness variables (r_m), nor does the current written argument prove those simultaneous conditions. Requiring (19in S) does not fill this gap: it says that the coefficient of (X) is nonzero, not that its associated derivative witness is the unit root selected by valuation normalization. The final test (sum j b_j=1pmod {19}) also needs an explicit derivation from the original witness equations.
-
-Therefore the five outputs of the second stage are **not currently established as a necessary restriction**. They must not be used to claim that only five degree-20 supports remain.
-
-## Required repair
-
-1. Start from the full recurrence with independent variables (r_m), and state precisely which valuations and residues are forced by the chosen normalization.
-2. Derive every division by (19) from an integral congruence at the required precision; do not divide a congruence known only modulo (19).
-3. Derive the final linear condition directly from a specified polynomial or derivative witness equation.
-4. If the conditions require a special witness-residue pattern, split into all possible patterns and prove that the discarded patterns are impossible or are covered elsewhere.
-5. Re-run the exact enumeration only after the algebraic necessity proof is complete; independently check the resulting finite list.
-
-Until these steps are supplied, retain the reproducible first-stage count of 54 as a computational checkpoint, mark the second-stage count of five as exploratory only, and continue attacking the full five-support witness system without assuming a common witness residue.
-
-
-## Additional audit: the Taylor checker is also restricted
-
-The script `size5_taylor.py` is not an exhaustive verification of the five supports.
-
-After reduction modulo 19, the prime-plus-one coefficient obstruction leaves
+For a nontrivial centered degree-20 CA polynomial write
 \[
-\bar f(X)=X^{20}+\bar a_{19}X.
+f(X)=X^{20}+\sum_{m\in S}a_mX^{20-m}.
 \]
-The unit-root normalization forces \(\bar a_{19}=-1\), so
+The prime-plus-one coefficient obstruction gives \(19\mid a_m\) for \(2\le m\le18\). The normalized reduction has a unit root, so \(a_{19}\) must be a unit. Scaling that unit root to \(1\) gives
 \[
-\bar f(X)=X^{20}-X=X(X-1)^{19},\qquad
-\overline{f^{[1]}}(X)=X^{19}-1=(X-1)^{19}.
+\bar f(X)=X^{20}-X=X(X-1)^{19}.
 \]
-Consequently the common-root witness for derivative order 1 (the index \(m=19\)) must reduce to \(1\), not \(0\). In the one-variable gcd loop, however, `S=U+(19,)` and `range(1,16)` leave the fifth mask bit unset, so that loop assigns witness (0) to (m=19). It therefore checks a pattern that cannot be the normalized reduction of a CA polynomial.
+The derivative-order-one witness \(r_{19}\) is the unique nonzero common root, so \(r_{19}\equiv1\pmod {19}\). Every other witness \(r_m\) reduces to either \(0\) or \(1\).
 
-There is a second limitation: the gcd loop uses one common indeterminate for every selected nonzero witness. The reduction only says that these witnesses have residue (1); their higher-order (19)-adic lifts need not coincide. The multivariate Taylor section covers only the first three of the five supports and a small selection of witness-label patterns. Neither computation currently excludes the full five-support case.
+Write \(a_m=19b_m\) for \(m<19\). If \(r_m\equiv0\pmod {19}\), the recurrence implies \(b_m\equiv0\pmod {19}\). If \(r_m\equiv1\pmod {19}\), it gives
+\[
+b_m\equiv-\binom{20}{m}/19
+-\sum_{\substack{j\in S\\j<m}}\binom{20-j}{m-j}b_j
+\pmod {19}.
+\]
+Thus all \(2^4=16\) residue patterns for the four indices in \(S\setminus\{19\}\) must be considered; it is not legitimate to assume that all four witnesses reduce to \(1\).
 
-The Python file has been relabelled accordingly: its successful output is a restricted one-parameter computation, not an exhaustive CA certificate. A valid continuation must keep (r_{19}\equiv1\pmod{19}), allow independent lifts for all unit-residue witnesses, and handle all five support candidates and all 16 patterns for the other four witnesses.
+The two equations \(f(r_{19})=f'(r_{19})=0\), with \(r_{19}\equiv1\pmod {19}\), imply
+\[
+f'(1)-f(1)\equiv0\pmod {19^2}.
+\]
+Indeed \(f(1)\), \(f'(1)\), and \(f''(1)\) are divisible by \(19\), so replacing \(r_{19}\) by \(1\) in \(f'(X)-f(X)/X\) changes it by a multiple of \(19^2\). Since
+\[
+f'(1)-f(1)=19+\sum_{m\in S\setminus\{19\}}(19-m)a_m,
+\]
+division by \(19\) yields the necessary condition
+\[
+\sum_{m\in S\setminus\{19\}}m\,b_m\equiv1\pmod {19}.
+\]
+
+The corrected JavaScript implementation enumerates all 16 patterns and leaves 28 supports. The separate standard-library Python implementation \`size5_residue_filter.py\` independently reproduces the full first-stage sieve, all residue patterns, and the exact 28-element output list:
+- 8,568 total supports;
+- 54 first-stage survivors;
+- 28 corrected \(p=19\) survivors.
+
+The earlier five-support output came from imposing the all-unit pattern on the four other witnesses. It was not a necessary restriction and must not be cited.
+
+## Scope of the Taylor experiment
+
+\`size5_taylor.py\` remains exploratory. Its one-parameter gcd loop fixes the \(m=19\) witness to zero, although the correct residue is \(1\), and it forces selected nonzero witnesses to share one indeterminate. Its multivariate Taylor calculations cover only some supports and selected patterns. The file is explicitly labelled as a restricted computation and does not certify the full five-support case.
+
+## Next mathematical task
+
+For each of the 28 supports and each of its admissible 0/1 residue patterns, retain independent \(19\)-adic lifts for every unit-residue witness and derive higher-order compatibility equations. Do not collapse distinct witness lifts to a common variable. Any further pruning must be justified as a necessary condition before it is encoded as a finite certificate.
