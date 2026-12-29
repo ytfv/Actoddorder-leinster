@@ -228,6 +228,167 @@ def eval_coeffs(coeff,x,prime):
     return value
 
 
+def hungarian_min_cost(cost):
+    """Minimum-cost perfect assignment with explicit primal/dual output."""
+    n = len(cost)
+    if not n or any(len(row) != n for row in cost):
+        raise ValueError("assignment matrix must be nonempty and square")
+    inf = 10**18
+    u = [0] * (n + 1)
+    v = [0] * (n + 1)
+    p = [0] * (n + 1)
+    way = [0] * (n + 1)
+    for i in range(1, n + 1):
+        p[0] = i
+        j0 = 0
+        minv = [inf] * (n + 1)
+        used = [False] * (n + 1)
+        while True:
+            used[j0] = True
+            i0 = p[j0]
+            delta = inf
+            j1 = 0
+            for j in range(1, n + 1):
+                if not used[j]:
+                    cur = cost[i0 - 1][j - 1] - u[i0] - v[j]
+                    if cur < minv[j]:
+                        minv[j] = cur
+                        way[j] = j0
+                    if minv[j] < delta:
+                        delta = minv[j]
+                        j1 = j
+            if delta >= inf // 2:
+                raise ArithmeticError("no perfect matching in valuation matrix")
+            for j in range(n + 1):
+                if used[j]:
+                    u[p[j]] += delta
+                    v[j] -= delta
+                else:
+                    minv[j] -= delta
+            j0 = j1
+            if p[j0] == 0:
+                break
+        while True:
+            j1 = way[j0]
+            p[j0] = p[j1]
+            j0 = j1
+            if j0 == 0:
+                break
+    assignment = [-1] * n
+    for j in range(1, n + 1):
+        if p[j]:
+            assignment[p[j] - 1] = j - 1
+    if any(j < 0 for j in assignment):
+        raise ArithmeticError("incomplete valuation assignment")
+    return assignment, u, v
+
+
+def sylvester_entry_polynomials(f, g):
+    """Return the Sylvester matrix with entries in ZZ[Z]."""
+    m, n = f.degree(), g.degree()
+    size = m + n
+    fcoeff = [
+        None if sp.expand(f.nth(k)) == 0
+        else sp.Poly(sp.expand(f.nth(k)), Z, domain=sp.ZZ)
+        for k in range(m, -1, -1)
+    ]
+    gcoeff = [
+        None if sp.expand(g.nth(k)) == 0
+        else sp.Poly(sp.expand(g.nth(k)), Z, domain=sp.Z)
+        for k in range(n, -1, -1)
+    ]
+    rows = []
+    for shift in range(n):
+        row = [None] * size
+        for index, coefficient in enumerate(fcoeff):
+            if coefficient is not None:
+                row[shift + index] = coefficient
+        rows.append(row)
+    for shift in range(m):
+        row = [None] * size
+        for index, coefficient in enumerate(gcoeff):
+            if coefficient is not None:
+                row[shift + index] = coefficient
+        rows.append(row)
+    if len(rows) != size or any(len(row) != size for row in rows):
+        raise AssertionError("incorrect Sylvester matrix dimensions")
+    return rows
+
+
+def valuation_by_factor(poly, factor):
+    """Exact exponent of an irreducible primitive factor in a ZZ[Z] entry."""
+    if poly is None or poly.is_zero:
+        return None
+    quotient = poly
+    order = 0
+    while not quotient.is_zero and quotient.rem(factor).is_zero:
+        quotient = quotient.exquo(factor)
+        order += 1
+    return order
+
+
+def min_valuation_matching(matrix, factor):
+    """Lower-bound ord_factor(det(Sylvester)) by minimum assignment weight.
+
+    Every nonzero determinant monomial selects a perfect matching of entries.
+    Its factor valuation is the sum of the selected entry valuations, so the
+    minimum-weight perfect matching is a rigorous lower bound for the
+    determinant's valuation. A Hungarian primal/dual check certifies the
+    minimum rather than relying only on the returned assignment.
+    """
+    n = len(matrix)
+    weights = [[None] * n for _ in range(n)]
+    for i, row in enumerate(matrix):
+        for j, entry in enumerate(row):
+            if entry is not None and not entry.is_zero:
+                weights[i][j] = valuation_by_factor(entry, factor)
+    finite = [w for row in weights for w in row if w is not None]
+    if not finite:
+        raise ArithmeticError("empty Sylvester coefficient support")
+    missing = 10**9
+    costs = [
+        [missing if weight is None else weight for weight in row]
+        for row in weights
+    ]
+    assignment, dual_u, dual_v = hungarian_min_cost(costs)
+    for i in range(n):
+        for j in range(n):
+            if weights[i][j] is not None:
+                if costs[i][j] - dual_u[i+1] - dual_v[j+1] < 0:
+                    raise ArithmeticError(
+                        f"valuation Hungarian dual infeasible at {(i,j)}"
+                    )
+    for i, j in enumerate(assignment):
+        if weights[i][j] is None:
+            raise ArithmeticError("valuation matching used a zero entry")
+        if costs[i][j] - dual_u[i+1] - dual_v[j+1] != 0:
+            raise ArithmeticError("valuation Hungarian matched edge is not tight")
+    primal = sum(costs[i][j] for i, j in enumerate(assignment))
+    dual = sum(dual_u[1:]) + sum(dual_v[1:])
+    if primal != dual:
+        raise ArithmeticError("valuation Hungarian primal/dual values disagree")
+    return sum(weights[i][j] for i, j in enumerate(assignment))
+
+
+def guaranteed_singular_common_factor(delta, P0, Hs0, Ht0):
+    """Construct a guaranteed common divisor supported on Z*Delta over Q[Z]."""
+    base = sp.Poly(sp.expand(Z * delta.as_expr()), Z, domain=sp.ZZ)
+    _, factors = sp.factor_list(base.as_expr(), Z)
+    matrix_s = sylvester_entry_polynomials(P0, Hs0)
+    matrix_t = sylvester_entry_polynomials(P0, Ht0)
+    divisor = sp.Integer(1)
+    details = []
+    for factor_expr, _multiplicity in factors:
+        factor = sp.Poly(factor_expr, Z, domain=sp.ZZ)
+        vs = min_valuation_matching(matrix_s, factor)
+        vt = min_valuation_matching(matrix_t, factor)
+        exponent = min(vs, vt)
+        if exponent:
+            divisor *= factor.as_expr() ** exponent
+        details.append((str(factor.as_expr()), vs, vt, exponent))
+    return sp.Poly(sp.expand(divisor), Z, domain=sp.ZZ), details
+
+
 def scan_support(s,t,u,prime):
     delta,P0,Hs0,Ht0=build_polynomials(s,t,u)
     delta_mod=sp.Poly(delta.as_expr(),Z,modulus=prime)
@@ -279,10 +440,30 @@ def scan_support(s,t,u,prime):
     singular=sp.Poly(Z*delta_mod.as_expr(),Z,modulus=prime).sqf_part().monic()
     radical=common.sqf_part().monic()
     supported=sp.rem(radical,singular).is_zero
+
+    # Lift the modular gcd to characteristic zero whenever its degree matches
+    # a common factor forced by exact Sylvester valuation bounds. For each
+    # irreducible q | Z*Delta, the minimum assignment weight of ord_q(entry)
+    # is a lower bound for ord_q of the determinant. Their common product is
+    # therefore an exact characteristic-zero divisor of both resultants.
+    guaranteed, valuation_details = guaranteed_singular_common_factor(
+        delta, P0, Hs0, Ht0
+    )
+    guaranteed_mod = sp.Poly(guaranteed.as_expr(), Z, modulus=prime)
+    guaranteed_degree_preserved = guaranteed_mod.degree() == guaranteed.degree()
+    exact_lift = (
+        guaranteed_degree_preserved
+        and common.degree() == guaranteed_mod.degree()
+        and sp.rem(common, guaranteed_mod).is_zero
+    )
+
     sha_s=hashlib.sha256(b"".join(a.to_bytes(4,"big") for a in cs)).hexdigest()[:16]
     sha_t=hashlib.sha256(b"".join(a.to_bytes(4,"big") for a in ct)).hexdigest()[:16]
+    details_text=";".join(f"{q}:{vs}:{vt}:{e}" for q,vs,vt,e in valuation_details)
     return (s,t,u,delta.degree(),bs,ds,bt,dt,common.degree(),
-            radical.degree(),int(supported),str(common.as_expr()),sha_s,sha_t)
+            radical.degree(),int(supported),str(common.as_expr()),sha_s,sha_t,
+            guaranteed.degree(),int(exact_lift),str(guaranteed.as_expr()),
+            int(guaranteed_degree_preserved),details_text)
 
 
 def main():
@@ -303,28 +484,37 @@ def main():
     started=time.time()
     rows=[]
     off_singular=[]
+    exact_lifts=[]
     for idx,support in enumerate(supports[args.start:args.stop],start=1):
         row=scan_support(*support,args.prime)
         rows.append(row)
         if row[10]!=1:
             off_singular.append(row)
+        if row[15]==1:
+            exact_lifts.append(row)
         if idx%10==0:
             print(
                 f"checked {args.start+idx}/{args.stop}; "
-                f"off-singular gcds={len(off_singular)}; "
+                f"off-singular modular gcds={len(off_singular)}; "
+                f"exact characteristic-zero lifts={len(exact_lifts)}; "
                 f"elapsed={time.time()-started:.1f}s",
                 file=sys.stderr,flush=True
             )
-    writer=csv.writer(sys.stdout,lineterminator="\n")
+    writer=csv.writer(sys.stdout,lineterminator="\\n")
     writer.writerow([
         "s","t","u","degree_Delta","bound_Rs","degree_Rs_mod",
         "bound_Rt","degree_Rt_mod","degree_gcd_mod","degree_gcd_radical",
-        "gcd_radical_supported_on_zDelta","gcd_mod","sha256_Rs","sha256_Rt"
+        "gcd_radical_supported_on_zDelta","gcd_mod","sha256_Rs","sha256_Rt",
+        "degree_guaranteed_common_factor","exact_charzero_gcd_lift",
+        "guaranteed_common_factor","guaranteed_factor_degree_preserved",
+        "factor_valuation_bounds"
     ])
     writer.writerows(rows)
     print(
-        f"PASS: {len(rows)} supports scanned; off-singular modular gcds="
-        f"{len(off_singular)}; elapsed={time.time()-started:.1f}s",
+        f"SCREEN COMPLETE: {len(rows)} supports; off-singular modular gcds="
+        f"{len(off_singular)}; exact characteristic-zero lifts="
+        f"{len(exact_lifts)}; unresolved lifts={len(rows)-len(exact_lifts)}; "
+        f"elapsed={time.time()-started:.1f}s",
         file=sys.stderr,flush=True
     )
     if off_singular:
