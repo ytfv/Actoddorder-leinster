@@ -1,7 +1,7 @@
 name: Lean build (research libraries)
 
 concurrency:
-  group: lean-\${{ github.ref }}
+  group: lean-${{ github.ref }}
   cancel-in-progress: false
 
 on:
