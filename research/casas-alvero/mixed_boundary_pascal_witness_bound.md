@@ -109,6 +109,20 @@ Consequently
 \]
 Thus each interior label must witness at least as many top derivatives as the *other* interior root's multiplicity.
 
+\[
+\delta=|K_a|+|K_b|
+\le(\delta-u)+(\delta-v),
+\]
+so we obtain the stronger combined restriction
+\[
+\boxed{u+v\le\delta=n-M.}\tag{7}
+\]
+Together with the existing pairwise-interior inequality \(u+v\le M\), this gives
+\[
+u+v\le\min(M,n-M).
+\]
+Thus the two interior labels together carry at most the deficiency of the boundary maximum-multiplicity root. This is still a necessary restriction, not an exclusion.
+
 This sharpens the bookkeeping in the existing two-interior-label boundary-maximum reduction. It does not exclude that case: the constraints in (6) are compatible with the available \(\delta\) orders, since the two interior multiplicities are part of the total deficiency.
 
 ## 3. Why this does not close the growing-root-count gap
