@@ -103,3 +103,21 @@ Consider the root coordinates \(a_1,\dots,a_r\) algebraically independent, with 
 For the tensor leading matrix \(L=\bigotimes_iL_i\), eigenvectors correspond to maps \(\phi:[r]\to[r]\), \(\phi(i)\ne i\). Their eigenvalues are \(\prod_i(a_{\phi(i)}-a_i)\), and the observation row e does not annihilate any such tensor eigenvector. Fix \(\phi(1)=2,\phi(2)=1\); independently choose \(\phi(i)\in\{1,2\}\) for every i≥3. Their \(2^{r-2}\) eigenvalue products are distinct over the rational-function field by unique factorization into pairwise nonassociate linear forms. Vandermonde then gives row independence of \(eL^j\) for \(j=0,\ldots,2^{r-2}-1\).
 
 The polynomial forward row \(R_j(T)\) has leading coefficient \(eL^j\) in degree rj, so the same row independence holds generically over the fraction field: a corresponding minor has nonzero leading coefficient. Hence generic observability rank is at least \(2^{r-2}\). A uniform polynomial-in-r bound cannot come solely from generic rank compression of this tensor system. Need additional CA witness restrictions or genuinely different structure. This is an obstruction to this particular proof shortcut, not a negative result about the conjecture.
+
+
+## Sharper degree estimate from forced negative roots of the observability minor
+
+A further independently derived refinement (proof checked by the coordinator) removes forced factors from the degree budget. Let s be the generic observability rank, d=r−1, D=d^r. Let \(\beta_1\le\cdots\le\beta_D\) be the multiset of integers \(\ell=0,\ldots,r\), with multiplicity \(\binom r\ell(d-1)^\ell\). For the numerator companion \(U_i(T)\) at T=−1, the subdiagonal vanishes, the first row has nonzero last entry \(A_{id}(N_i+d)\), and determinant vanishing order is exactly d−1. Its local Smith exponents are therefore one 0 and d−1 copies of 1. Tensoring the diagonal Smith forms shows the exponents for U(T) at −1 are exactly the above multiset.
+
+For each h=0,…,s−2, at T=−h−1, the last q=s−h−1 observation rows \(R_{h+1},\ldots,R_{s-1}\) share the right matrix factor U(T+h)⋯U(T). Cauchy–Binet shows every q×q minor of these rows is divisible by \((T+h+1)^{\beta_1+\cdots+\beta_q}\), using the Smith exponents of U(T+h). Laplace expansion along these q rows gives the same forced factor in the chosen s×s observation minor Δ. These negative roots are disjoint from the positive forced roots \(1,\ldots,S\) proved above. Subtracting their total multiplicities yields
+\[
+S\le\frac{rs(s-1)}2-\sum_{q=1}^{s-1}\sum_{j=1}^{q}\beta_j
+=\sum_{j=1}^{s-1}(s-j)(r-\beta_j).
+\]
+The bound is monotone in s≤D. Taking s=D gives a sharper explicit estimate; a simpler estimate is
+\[
+S\le(D-1)\sum_{j=1}^{D}(r-\beta_j)
+=(D-1)r d^{r-1},
+\qquad n-\max m_i\le r d^{r-1}(D-1)-r+2.
+\]
+This improves the original bound by an asymptotic factor at least about \((r-1)/2\), though still grows exponentially and does not resolve unrestricted CA.
