@@ -291,11 +291,40 @@ def p1_evaluator(r, case):
     return p1, p0_derivative
 
 
+def audit_double_root_splitting(tuples, roots, case):
+    """Verify the double residue is exactly double and P1(2) is always nonzero."""
+    root_two = s(2)
+    if case == "A":
+        k, g, ell = 16, 1, 2
+    else:
+        k, g, ell = 2, 12, 5
+    p0 = base_poly([k, g] + [0] * 15 + [ell])
+    p0_prime = fderivative(p0)
+    p0_second = fderivative(p0_prime)
+    assert eval_poly(p0, root_two) == ZERO
+    assert eval_poly(p0_prime, root_two) == ZERO
+    assert eval_poly(p0_second, root_two) != ZERO
+    for root in roots:
+        if root != root_two:
+            assert eval_poly(p0_prime, root) != ZERO
+
+    checked = 0
+    for values, _distinct_count in tuples:
+        r = values + (ONE,)
+        p1, _ = p1_evaluator(r, case)
+        assert p1(root_two) != ZERO
+        checked += 1
+    return checked
+
+
 def second_order_simple(tuples, weights, case):
     checked = 0
     surviving = 0
-    for values, distinct_count in tuples:
-        if distinct_count < 2 or any(x == s(2) for x in values):
+    for values, _distinct_count in tuples:
+        # Deliberately include the all-{0,1} residue patterns too. They are
+        # already excluded by the separate two-value lemma, but testing them
+        # makes this second-order screen strictly more conservative.
+        if any(x == s(2) for x in values):
             continue
         checked += 1
         r = values + (ONE,)
@@ -374,10 +403,15 @@ def main():
     assert sum(count >= 2 for _, count in tuples_a) == 48
     assert sum(count >= 2 for _, count in tuples_b) == 287
 
+    split_a = audit_double_root_splitting(tuples_a, roots, "A")
+    split_b = audit_double_root_splitting(tuples_b, roots, "B")
+    assert split_a == 49
+    assert split_b == 289
+
     simple_a = second_order_simple(tuples_a, weights_a, "A")
     simple_b = second_order_simple(tuples_b, weights_b, "B")
-    assert simple_a == (42, 0)
-    assert simple_b == (238, 0)
+    assert simple_a == (43, 0)
+    assert simple_b == (240, 0)
 
     double_a = double_root_sign_audit(tuples_a, weights_a, "A")
     double_b = double_root_sign_audit(tuples_b, weights_b, "B")
@@ -386,9 +420,10 @@ def main():
 
     print("GF(19^10) initial polynomial factorization: 16 distinct roots,")
     print("including a double root at 2 (multiplicity in P_0).")
-    print("Case A: 49 E-compatible tuples; 42 simple cases, 6 double-root")
+    print("P1(2) is nonzero for every E-compatible tuple in both cases.")
+    print("Case A: 49 E-compatible tuples; 43 simple cases, 6 double-root")
     print("cases; no simple case or signed double-root branch survives.")
-    print("Case B: 289 E-compatible tuples; 238 simple cases, 49 double-root")
+    print("Case B: 289 E-compatible tuples; 240 simple cases, 49 double-root")
     print("cases; 15 signed branches survive first order, all at the")
     print("zero-weight second coordinate; none survives second order.")
     print("Independent exact residue/Hensel arithmetic audit passed.")
