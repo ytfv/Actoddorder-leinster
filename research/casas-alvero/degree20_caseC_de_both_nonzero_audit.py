@@ -1,5 +1,6 @@
 """Independent exact audit of Case C, d/e of degree 17 over F_19."""
 from itertools import product
+from math import comb
 
 P = 19
 N = 17
@@ -224,6 +225,55 @@ for root in (ONE, R, u, v):
 
 Pmon = [mul(c, inv(lead)) for c in Pnorm]
 assert len(pgcd(Pmon, pderiv(Pmon))) == 1
+Pnorm_derivative = pderiv(Pnorm)
+assert all(peval(Pnorm_derivative, root) != ZERO for root in (ONE, R, u, v))
+
+# Independently expand G=f(1)/19 to quadratic order in the five witness
+# shifts and verify its restriction a=b=c=d=W, e=t is 11W^2+16Wt+11t^2.
+def taylor_G_quadratic_caseC():
+    d = 5
+    zero_exp = (0,) * d
+    def const(value):
+        return {zero_exp: value % P} if value % P else {}
+    def addp(a, b, scale=1):
+        out = a.copy()
+        for exponent, value in b.items():
+            out[exponent] = out.get(exponent, 0) + scale * value
+        return {e: v % P for e, v in out.items() if v % P}
+    def mulp(a, b):
+        out = {}
+        for e, x in a.items():
+            for f, y in b.items():
+                exponent = tuple(i + j for i, j in zip(e, f))
+                if sum(exponent) <= 2:
+                    out[exponent] = (out.get(exponent, 0) + x * y) % P
+        return {e: v for e, v in out.items() if v}
+    def powp(a, n):
+        out = const(1)
+        for _ in range(n):
+            out = mulp(out, a)
+        return out
+    coeff = {0: const(1)}
+    G = const(-1)
+    for i, m in enumerate((2, 4, 10, 17, 18)):
+        witness = const(1)
+        witness[tuple(1 if j == i else 0 for j in range(d))] = 1
+        current = {}
+        for j, value in coeff.items():
+            current = addp(current, mulp(value, powp(witness, m-j)), -comb(m,j))
+        coeff[m] = current
+        weight = (comb(20,m)-20*comb(19,m))//19
+        G = addp(G, current, weight)
+    restricted = {}
+    for exponent, value in G.items():
+        if sum(exponent) == 2:
+            key = (sum(exponent[:4]), exponent[4])
+            restricted[key] = (restricted.get(key, 0) + value) % P
+    assert {k:v for k,v in restricted.items() if v} == {
+        (2,0):11, (1,1):16, (0,2):11
+    }
+
+taylor_G_quadratic_caseC()
 
 
 def linear_factor(root):
