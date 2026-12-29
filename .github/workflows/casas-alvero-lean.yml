@@ -1,7 +1,7 @@
 name: Casas-Alvero Lean certificates
 on:
   push:
-    branches: [research/casas-alvero, research/casas-alvero-s1-lifting-final-20261229, assistant/casas-alvero-s1-root-cluster-bridge-20261229]
+    branches: [research/casas-alvero, research/casas-alvero-s1-lifting-final-20261229, assistant/casas-alvero-s1-root-cluster-bridge-20261229, assistant/casas-alvero-s1-c0-next-order-20261229, assistant/casas-alvero-s1-integrated-20261229]
     paths:
       - 'research/casas-alvero/**/*.lean'
       - 'research/casas-alvero/*.lean'
@@ -64,6 +64,18 @@ jobs:
           python3 -m unittest discover -s research/casas-alvero -p "test_degree20_seven_S1_C0_higher_lift_audit.py" -v
           python3 research/casas-alvero/degree20_seven_S1_residual_exclusion.py
           python3 -m unittest discover -s research/casas-alvero -p "test_degree20_seven_S1_root_cluster_bridge.py" -v
+          python3 research/casas-alvero/degree20_seven_S1_discriminant.py
+          python3 -m unittest discover -s research/casas-alvero -p "test_degree20_seven_S1_discriminant.py" -v
+          python3 research/casas-alvero/degree20_seven_S1_exceptional_witness_relation.py
+          python3 -m unittest discover -s research/casas-alvero -p "test_degree20_seven_S1_exceptional_witness_relation.py" -v
+          python3 research/casas-alvero/degree20_seven_S1_exceptional_quadratic_audit.py
+          python3 -m unittest discover -s research/casas-alvero -p "test_degree20_seven_S1_exceptional_quadratic_audit.py" -v
+          python3 research/casas-alvero/degree20_seven_S1_nonzero_residue_global_audit.py
+          python3 -m unittest discover -s research/casas-alvero -p "test_degree20_seven_S1_nonzero_residue_global_audit.py" -v
+          python3 research/casas-alvero/degree20_seven_S1_C0_next_order_audit.py
+          python3 -m unittest discover -s research/casas-alvero -p "test_degree20_seven_S1_C0_next_order_audit.py" -v
+          python3 research/casas-alvero/degree20_seven_S1_C0_mask14_fourth_order_audit.py
+          python3 -m unittest discover -s research/casas-alvero -p "test_degree20_seven_S1_C0_mask14_fourth_order_audit.py" -v
           python3 research/casas-alvero/degree20_seven_S1_two_value_audit.py
           python3 research/casas-alvero/degree20_seven_h2degenerate_two_value_audit.py
           python3 research/casas-alvero/degree20_seven_h3unit_third_order_audit.py
