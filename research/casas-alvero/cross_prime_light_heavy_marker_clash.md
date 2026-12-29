@@ -298,7 +298,7 @@ has the unique root \(0\). Moreover, the \(3\)-adic zero-block mass is
 \[
 3(2t-3)=6t-9=M.
 \]
-The collision lemma therefore rules out this pair of quotient profiles for every \(t\equiv25\pmod{36}\).
+The collision lemma therefore rules out this pair of profiles as marked p-adic contractions of one algebraic characteristic-zero CA polynomial for every \(t\equiv25\pmod{36}\).
 
 The first instance is \(t=25\):
 \[
