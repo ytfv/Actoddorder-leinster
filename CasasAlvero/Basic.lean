@@ -15,10 +15,10 @@ namespace CasasAlvero
 variable {K : Type*} [Field K] [IsAlgClosed K] [CharZero K]
 
 /-- The k-th Hasse derivative, defined by its coefficient formula. -/
-def hasseDerivative (k : ℕ) (f : Polynomial K) : Polynomial K :=
+noncomputable def hasseDerivative (k : ℕ) (f : Polynomial K) : Polynomial K :=
   ∑ i ∈ Finset.range (f.natDegree + 1),
     if k ≤ i then
-      Polynomial.C (Nat.choose i k) * Polynomial.C (f.coeff i) *
+      Polynomial.C (Nat.cast (Nat.choose i k) : K) * Polynomial.C (f.coeff i) *
         Polynomial.X ^ (i - k)
     else 0
 
