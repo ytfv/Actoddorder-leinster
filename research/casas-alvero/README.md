@@ -35,10 +35,10 @@ python -m unittest -v research/casas-alvero/test_degree20_p19_moment_descent.py
 python research/casas-alvero/degree20_p19_moment_descent.py
 ~~~
 
-The p=5 profile enumerator checks necessary residue-class constraints only. It does not establish that any profile lifts to characteristic zero, and it does not eliminate all profiles. A new local witness analysis for the centroid/simple-root branch is still required; the high-multiplicity p=17/p=19 tables from Jandhyala's proof do not apply unchanged.
+The p=5 profile enumerator checks necessary residue-class constraints only. It does not establish that any profile lifts to characteristic zero, and it does not eliminate all profiles. The independent p=19 root-moment argument now proves centroid simplicity and the full residue collapse, and its order-18 Hasse equation shows that every algebraic realization must be ramified above 19 (ramification index at least 2). The remaining local witness analysis must control the ramified higher-order lift; the high-multiplicity p=17/p=19 tables from Jandhyala's proof do not apply unchanged.
 
 ## External inputs and status
 
-- Jandhyala's December 2026 preprint claims the degree-20 root-multiplicity bound of six by a computer-assisted finite case analysis at p=2,5,17,19. This M ≤ 6 input remains external and unaudited in this repository. The p=19 centroid-simple-root and residue-collapse deduction no longer relies on that preprint's Lemma 2.1; see the independent root-moment proof above.
+- Jandhyala's December 2026 preprint claims the degree-20 root-multiplicity bound of six by a computer-assisted finite case analysis at p=2,5,17,19. This M ≤ 6 input remains external and unaudited in this repository. The p=19 centroid-simple-root and residue-collapse deduction no longer relies on that preprint's Lemma 2.1; see the independent root-moment and second-order ramification proof above.
 - Marashdeh's August 2026 preprint proves structural constraints including at least five distinct roots and at least three recycled roots.
 - These are cited inputs, not results newly proved by this repository. In particular, the Jandhyala multiplicity theorem is not yet formalised here.
