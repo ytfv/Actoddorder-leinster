@@ -2,7 +2,7 @@
 """Exact local-fibre tests for the Casas--Alvero Q-family.
 
 Run with SageMath (which delegates primary decomposition to Singular):
-    sage local_fibre.py --degree 5 --word 1,1,1,1 --grid-index 0,0,0
+    sage local_fibre.sage --degree 5 --word 1,1,1,1 --grid-index 0,0,0
 Indices in --grid-index are zero-based positions in the factors
 [(n+1-i)/r : r=1,...,i-1], for i=2,...,n-1.
 
@@ -85,8 +85,7 @@ def evaluate_at_origin(poly):
 
 
 def local_dimension(ideal, R):
-    """Return (local_dimension, number_of_minimal_components_through_origin)."""
-    m = R.ideal(R.gens())
+    """Return (local_dimension, number_of_primary_components_through_origin)."""
     primes = [Q.radical() for Q in ideal.primary_decomposition()]
     through_origin = []
     for P in primes:
