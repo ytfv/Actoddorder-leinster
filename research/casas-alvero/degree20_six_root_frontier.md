@@ -46,7 +46,40 @@ a hypothetical six-root CA polynomial must satisfy
 
 after substituting the centroid equation for w. Thus every fixed multiplicity/witness pattern gives four explicit polynomials in F_p[x,y,z] for any prime p > 15.
 
-## 3. Exhaustive index counts
+## 3. Moment compression of the four equations
+
+The elementary-symmetric equations admit a substantially smaller representation. Put
+
+    mu_r = sum_j m_j * alpha_j^r,   mu_0 = 20,   mu_1 = 0.
+
+For a proposed witness root t = alpha_j, the power sums of its root-difference multiset are
+
+    p_r(t) = sum_l m_l * (t-alpha_l)^r
+           = sum_{s=0}^r (-1)^s * binom(r,s) * t^(r-s) * mu_s.
+
+Newton's identities recover the elementary symmetric functions:
+
+    q * e_q = sum_{r=1}^q (-1)^(r-1) * e_(q-r) * p_r,
+    e_0 = 1.
+
+Consequently the four witness equations can be written using only the first five weighted moments. Explicitly, the equations for derivative orders 18, 17, 16 and 15 are respectively
+
+    2 e_2 = 380 t^2 - mu_2 = 0,
+
+    3 e_3 = 3420 t^3 - 27 mu_2 t - mu_3 = 0,
+
+    24 e_4 = 3 mu_2^2 - 1836 mu_2 t^2 - 136 mu_3 t
+             - 6 mu_4 + 116280 t^4 = 0,
+
+    30 e_5 = 60 mu_2^2 t + 5 mu_2 mu_3 - 12240 mu_2 t^3
+             - 1360 mu_3 t^2 - 120 mu_4 t - 6 mu_5
+             + 465120 t^5 = 0.
+
+The factors 2, 3, 24 and 30 are invertible in each proposed screening characteristic p > 15. The order-18 condition is especially simple: its witness root must satisfy 380 t^2 = mu_2. This may help classify witness assignments before any three-variable Gröbner computation.
+
+The implementation now contains two equation builders: a repeated-factor elementary-symmetric recurrence and a weighted-moment / Newton-identity recurrence. The regression test compares both builders and a direct shifted-polynomial coefficient expansion for every one of the six possible witness roots and all four derivative orders in a sample six-root configuration. The moment form is an algebraic compression, not an exclusion by itself.
+
+## 4. Exhaustive index counts
 
 The script degree20_six_root_setup.py enumerates:
 
@@ -56,7 +89,7 @@ The script degree20_six_root_setup.py enumerates:
 
 Sorting the final four multiplicities is only a relabelling convention: all 6^4 witness assignments are still included for each canonical configuration. The canonical reduction therefore does not identify or omit any witness choice.
 
-## 4. Characteristic-zero transfer route
+## 5. Characteristic-zero transfer route
 
 A possible exact strategy is to show, for every one of the 1,345,248 systems, that its four equations generate the unit ideal over the algebraic closure of some prime field of characteristic p > 15. Such a certificate would exclude the corresponding characteristic-zero system as well:
 
@@ -68,7 +101,7 @@ A possible exact strategy is to show, for every one of the 1,345,248 systems, th
 
 This is a proof strategy, not a completed certificate. The unresolved technical task is to find an efficient exact three-variable elimination method and run it exhaustively. A finite-field point search is not enough: the certificate must exclude solutions over the algebraic closure, for example by a verified Gröbner basis equal to {1} or another exact elimination identity.
 
-## 5. Reproducibility and scope
+## 6. Reproducibility and scope
 
 The module constructs each Hasse equation using the elementary-symmetric recurrence. The regression test independently computes the relevant coefficient in the shifted polynomial product and checks agreement for all six possible witness roots and all four derivative orders in a sample multiplicity configuration. It also checks the centroid identity and all enumeration counts.
 
