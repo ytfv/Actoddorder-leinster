@@ -52,15 +52,15 @@ For each pattern, recurrence (1) determines the four coefficients as
 integer polynomials in \(\lambda,\mu\). The three distinct witness values
 must all be roots of \(f\). Writing
 \[
-G(z)=z^c+a_a z^{c-a}+a_bz^{c-b}+a_cz^{c-c}+a_{19}z^{c-19},
-\qquad c=19,
+G(z)=z^d+a_a z^{d-a}+a_bz^{d-b}+a_cz^{d-c}+a_d,
+\qquad d=19,
 \]
 the necessary equations are
 \[
 G(1)=G(\lambda)=G(\mu)=0.
 \tag{2}
 \]
-(Equivalently, \(f(z)=z^{20-c}G(z)\).)
+(Equivalently, \(f(z)=z^{20-d}G(z)\).)
 
 ## 3. Projective finite-field certificate
 
