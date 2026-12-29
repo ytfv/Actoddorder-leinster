@@ -29,3 +29,28 @@ At r=5 with p>=11, hypothetical monic quadratic repeated factor consumes four ce
 
 ## Stronger unconditional near-prime subclass: v_p(f'(1))<=2
 For n=p+1, p odd prime (centroid normalized to0), fbar=X(X-1)^p. As proved above, f'(1) valuation1 gives a primitive height-one Newton face (1,1) to (p,0), all nonendpoint cluster roots simple. Suppose valuation2. Newton polygon at1 starts (1,2), ends (p,0), every intermediate coefficient has valuation >=1 (or infinity). If any height-one point lies strictly below this chord, i<(p+1)/2, two height-one faces give only simple roots, by inertia/primitive slopes. If none, a single height-two face runs from (1,2) to (p,0), possible intermediate height-one point only at i=(p+1)/2. Even if its residual quadratic has repeated root, every root on this face has valuation 2/(p-1), so ramification index divisible by d=(p-1)/2. A repeated global monic irreducible integral factor H must have degree>=d. The simple roots 0,1 leave only p-1 other roots counting multiplicity; consequently deg H=d and **f=X(X-1)H²**. But coefficient of X^(n-1) is 2 h_(d-1)-1, odd, whereas binary centroid at0 or1 forces 0 or -n, both even. Contradiction. Thus all binary words in n=p+1 with valuation <=2 are squarefree, including the explicit hostile r10 example above. No residual discriminant hypothesis needed. More generally any even-n binary higher word has aggregate square-factor degree at most (n-4)/2 by exactly this parity argument. Valuation>=3 not universally closed.
+
+
+## Complex repeated-root radius, centroid-zero binary words
+**Every repeated root v of a centroid-zero binary higher word satisfies |v|<10n/9.** Use repeated-root equation above, b1=0. Its normalized nonconstant magnitudes are at most (n/|v|)^j |b_j|/j!, since (n)_j<=n^j and prefactor <=1. For a fixed descent pattern of length j positions, partition positions into disjoint consecutive blocks of 6 plus remainder s. Relative orders of independent disjoint position blocks are independent uniform permutations, and specified full descents imply all internal block descents. Thus |b_j|/j! <= c_6^floor(j/6) c_s. Here c_l=max exact descent-set count in S_l normalized by l!, l=0..6; exact values [1,1,1/2,1/3,5/24,16/120,61/720] follow by elementary inclusion-exclusion recurrence over at most32 words (script below). If |v|>=10n/9 set r=9/10. Absolute sum of terms j>=2 bounded by
+```
+(sum_{s=0}^5 c_s r^s)/(1-c_6 r^6) - 1 - r < 1
+```
+(the exact rational inequality gives approximately0.9937083). Hence the constant1 cannot be canceled, contradiction. This sharpens previous complex bound 1.3n and works independent of switches; not full squarefreeness. Exact finite block certificate:
+```python
+from math import comb,factorial
+from fractions import Fraction as F
+M=[1]
+for n in range(1,7):
+    vals=[]
+    for mask in range(1<<(n-1)):
+        b={0:1}
+        for j in range(1,n):
+            if mask>>(j-1)&1: b[j]=-sum(comb(j,i)*v for i,v in b.items())
+        vals.append(abs(sum(comb(n,i)*v for i,v in b.items())))
+    M.append(max(vals))
+assert M==[1,1,1,2,5,16,61]
+r=F(9,10); c=[F(v,factorial(i)) for i,v in enumerate(M)]
+assert sum(c[i]*r**i for i in range(6))/(1-c[6]*r**6)-1-r<1
+```
+The bounds apply to all conjugates of a repeated integral factor, contracting allowable traces/norms. This improves coefficient height bounds in near-prime Hensel candidate searches, not an unconditional proof of CA.
