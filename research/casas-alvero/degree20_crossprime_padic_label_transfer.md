@@ -52,6 +52,10 @@ Then \(x_{a_p,p}=0\), \(x_{b_p,p}=1\), and
 \]
 for every label \(i\). Thus all six normalized roots are integral and at least two of their residues are distinct. The maximizing pair may depend on \(p\); this does not change any of the six original labels.
 
+For comparison with residue tables that place the centroid label \(C\) at zero, make one further integral affine normalisation. Translate by \(-x_{C,p}\), so that \(C\) is at zero; all coordinates remain integral. Since at least two residue blocks occur, choose a label \(j_p\) whose translated residue is nonzero. The element \(x_{j_p,p}-x_{C,p}\) is then a unit. Divide every translated coordinate by this unit. The resulting coordinates are still integral, have \(C\) at zero, and have the chosen label \(j_p\) at one. The label \(j_p\) can depend on \(p\); no fixed characteristic-zero root is being silently assumed to be the normalising root at every prime. Any residue-profile enumeration using this normalisation must cover every possible choice of the block containing \(j_p\).
+
+There is a second completeness point: the residue field of \(K_p\) can be a finite extension of \(\mathbb F_p\), not necessarily \(\mathbb F_p\) itself. A classification that lists only configurations with coordinates in \(\mathbb F_p\) is sufficient only after proving that every admissible residue configuration is affine-equivalent to one of those listed prime-field configurations. For the displayed two- and three-block patterns this can be checked from the centroid relation once the block partition is fixed; the general upstream p-adic profile classifications still need to document this field-of-definition point.
+
 Set
 \[
 g_p(X)=\prod_i(X-x_{i,p})^{m_i}\in\mathcal O_{K_p}[X].
