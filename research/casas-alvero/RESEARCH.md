@@ -301,3 +301,10 @@ The joint p=2, p=5, p=19 residue-fibre sieve, together with the root-multiplicit
 I added `degree20_five_root_CA_exclusion.py`. For each profile, it places the centroid root at 0, scales a root of multiplicity equal to the second profile entry to 1, and eliminates the final root using the weighted-centroid relation. For each derivative order 6, 12, and 18, the CA property requires one of the five roots to be a witness. All 5^3 = 125 assignments per profile are checked. In every one of the 375 cases, the exact Groebner basis over Q[x,y] is {1}; hence no complex solution exists. I independently reran this computation with exact SymPy arithmetic, and the script is now in the CI workflow.
 
 Consequently, subject to the cited multiplicity and residue-fibre inputs, a degree-20 counterexample must have at least six distinct roots. This does not address six or more roots, and the Groebner computation is not yet Lean-formalized. See `degree20_five_root_CA_exclusion.md` for the full argument and scope.
+
+
+### Independent r=7 front-end audit (29 Dec 2026)
+
+Added `degree20_m6_r7_mask_audit.py` and included it in `.github/workflows/casas-alvero-lean.yml`. The independent standard-library reconstruction reproduces 135,254 p=5 labels, 494 p=19 first-order masks, and 340 p=5-compatible masks. The first-unit-index histogram is 6:175, 7:80, 8:49, 9:16, 10:11, 11:4, 12:3, 13:1, 14:1. The 80 first-unit-index-7 masks split into four with 6 in J and 76 with 6 outside J. It also verifies that H(z)=6z^13+z-7 factors as 6(z-1)(z-9)(z-14)h_10(z), with h_10 irreducible over F_19.
+
+This independently confirms only the r=7 mask front end and residual-field factorization. The q^2 root correction and the reported 31/43/76-mask exclusions remain unverified by this audit. The corresponding GitHub Actions run was cancelled before any job steps began; this is not a passing CI result.
