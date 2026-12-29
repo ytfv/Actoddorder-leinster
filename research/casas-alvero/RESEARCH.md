@@ -98,3 +98,8 @@ Consequently every nontrivial centered degree-20 CA polynomial must have at leas
 ## Degree 20: all-support obstruction
 
 A further all-support argument is recorded in [degree20-linear-coefficient-obstruction.md](degree20-linear-coefficient-obstruction.md). It proves that every nontrivial centered degree-20 characteristic-zero CA polynomial must have a nonzero coefficient of \(X\), i.e. its support must contain index 19. The key point is that for every \(2\le m\le18\), \(19\mid\binom{20}{m}\). In the valuation-normalized reduction modulo 19, the triangular Hasse-derivative recurrence therefore forces every coefficient with index below 19 to vanish if index 19 is absent, leaving \(X^{20}\), which cannot have a unit witness. This does not assume a support-size bound. Combined with the existing size-at-most-three exclusion, any hypothetical degree-20 example must have at least four nonleading coefficients and include its linear term. The algebraic-point and valuation-scaling bridge remains to be formalized in Lean; this is not a degree-20 solution.
+
+
+## Degree 20: next support frontier
+
+The all-support prime-plus-one obstruction is proved in [degree20-linear-coefficient-obstruction.md](degree20-linear-coefficient-obstruction.md). The next finite case is support size four. The exact census in [degree20-four-support-candidates.md](degree20-four-support-candidates.md), reproduced by [degree20-four-support-census.py](degree20-four-support-census.py), reduces the 3060 possible four-index supports to eight after the successive filters modulo 19, 2, 5, and 17. These eight are candidates for further elimination only; none is claimed realizable. This identifies a concrete next target beyond the existing size-at-most-three exclusion.
