@@ -7,7 +7,7 @@ three-variable elimination and makes no exclusion claim.
 """
 from __future__ import annotations
 
-from itertools import product
+from itertools import permutations, product
 from typing import Iterable
 
 import sympy as sp
