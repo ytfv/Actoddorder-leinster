@@ -290,5 +290,106 @@ def main() -> None:
     )
 
 
+def symbolic_binomial(x, k: int):
+    """Polynomial extension of binomial(x,k), valid over QQ(M)."""
+    return sp.prod(x - j for j in range(k)) / sp.factorial(k)
+
+
+def sturm_variations_at(chain, variable, point) -> int:
+    """Count sign changes in a Sturm chain at a rational point or +infinity."""
+    signs = []
+    for polynomial in chain:
+        value = (
+            sp.Poly(polynomial, variable).LC()
+            if point is sp.oo
+            else sp.expand(polynomial).subs(variable, point)
+        )
+        signs.append(1 if value > 0 else -1 if value < 0 else 0)
+    nonzero = [sign for sign in signs if sign]
+    return sum(
+        left * right < 0
+        for left, right in zip(nonzero, nonzero[1:])
+    )
+
+
+def audit_symbolic_delta_four() -> None:
+    """Prove the candidate A,B coprimality for delta=4 and every M>=2."""
+    mvar, zvar, tvar = sp.symbols("M Z t")
+    delta = 4
+
+    for mask in range(1 << (delta - 1)):
+        n = mvar + delta
+        u = u_values(delta, mask)
+
+        a_expr = sum(
+            symbolic_binomial(n, j)
+            * symbolic_binomial(n - j - 1, delta - j)
+            * u[j]
+            * zvar**j
+            for j in range(delta + 1)
+        )
+        b_expr = sum(
+            symbolic_binomial(n, j)
+            * u[j]
+            * zvar**j
+            * symbolic_binomial(n - j, ell)
+            * (zvar - 1)**(delta - j - ell)
+            for j in range(delta + 1)
+            for ell in range(delta - j + 1)
+        )
+
+        a_poly = sp.Poly(
+            sp.expand(a_expr), zvar, domain=sp.QQ.frac_field(mvar)
+        )
+        b_poly = sp.Poly(
+            sp.expand(b_expr), zvar, domain=sp.QQ.frac_field(mvar)
+        )
+
+        if mask == 0:
+            # The empty T gives A(Z)=binom(M+3,4), independent of Z.
+            expected = mvar * (mvar + 1) * (mvar + 2) * (mvar + 3) / 24
+            assert a_poly.degree() == 0
+            assert sp.factor(a_poly.as_expr() - expected) == 0
+            # This is nonzero for every integer M>=2.
+            continue
+
+        resultant = sp.factor(a_poly.resultant(b_poly))
+        numerator, _denominator = sp.fraction(sp.together(resultant))
+        shifted = sp.Poly(
+            sp.expand(numerator.subs(mvar, tvar + 2)), tvar
+        )
+
+        if mask == 5:
+            # The unique sign-indefinite resultant. Its real roots are
+            # controlled by an exact Sturm chain, not numerical estimates.
+            chain = sp.sturm(shifted.as_expr(), tvar)
+            variations = [
+                sturm_variations_at(chain, tvar, point)
+                for point in (0, 1, 2, sp.oo)
+            ]
+            assert variations == [3, 3, 2, 2], variations
+            assert shifted.count_roots(0, 1) == 0
+            assert shifted.count_roots(1, 2) == 1
+            assert shifted.count_roots(2, sp.oo) == 0
+            assert shifted.eval(1) != 0 and shifted.eval(2) != 0
+        else:
+            coefficient_signs = {
+                1 if coefficient > 0
+                else -1 if coefficient < 0
+                else 0
+                for coefficient in shifted.all_coeffs()
+            }
+            assert coefficient_signs in ({1}, {-1}), (
+                mask, coefficient_signs, shifted.as_expr()
+            )
+
+    print(
+        "Symbolic delta=4 resultant audit: all 8 witness masks excluded "
+        "for every integer M>=2; the sole mixed-sign case is settled "
+        "by exact Sturm variations [3, 3, 2, 2]."
+    )
+
+
 if __name__ == "__main__":
     main()
+    audit_symbolic_delta_four()
