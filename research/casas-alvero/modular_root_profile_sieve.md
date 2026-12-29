@@ -36,3 +36,12 @@ For \(n=p+u,\ 0\le u<p\), Lucas support yields \(F(X)=X^pA(X)+B(X)\), \(\deg A=u
 A stronger conditional descent: if the large α-block has multiplicity >p, then α is a root of A. Hasse product and degree imply \(H_{p+j}F=H_jA\) for 0≤j<u; hence A shares all its derivatives with its own roots, and is nonmonomial since another residue block exists. If degree-u CA is valid in characteristic p, any large block must therefore have exactly weight p. A large block is forced whenever some original multiplicity exceeds u or \(ru<n\). Under those hypotheses, one original subset must sum exactly u (the complement of the p-block). A profile lacking such a subset forces a nonmonomial characteristic-p CA polynomial of the smaller degree u; it is not automatically excluded by knowledge of characteristic-zero CA at u.
 
 This gives a general systematically checkable arithmetic profile sieve, not a universal impossibility theorem. A promising route is to combine it with the interior-root geometric bound and exact contracted residue classification.
+
+
+## Exact two-block criterion
+
+For any characteristic p and normalized reduced polynomial \(F=X^a(X-1)^b\) with positive a,b and n=a+b, the Hasse derivative of order n−k evaluates at 0 and 1 (respectively) as \((-1)^k\binom bk\) and \(\binom ak\) for \(1\le k<n\); this follows by expanding at the two roots. Here the binomial coefficient is zero if k exceeds its top index.
+
+Thus F is CA exactly when these two binomial coefficients are never both nonzero modulo p. By Lucas's theorem this is equivalent to disjoint nonzero digit supports of a and b in base p: for every digit index i, \(a_i b_i=0\). If a common nonzero digit exists, k=p^i simultaneously gives both nonzero; conversely, if both coefficients are nonzero then some nonzero digit of k is admissible in both. This is stronger than the condition that a,b are individually Lucas-admissible in n, which merely means no carries when adding them. It gives an exact feasible two-block test, with no Gröbner computation.
+
+In particular every prime p allows either a proper original subset sum a whose base-p digit support is disjoint from that of n−a, or a reduction with at least three residue blocks. For n=p+u with 0<u<p, a two-block partition must have exact weights p and u. The arithmetic profile sieve should use this condition before generic elimination.
