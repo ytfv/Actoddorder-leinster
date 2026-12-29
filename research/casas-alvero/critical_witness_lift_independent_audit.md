@@ -168,3 +168,69 @@ There are two exact cases, which must not be conflated:
   Here \(W-j_*=q(p^s-1)\). The bound is the direct termwise valuation estimate; it retains the actual witness \(\beta\) and does not replace the cluster by a coincident root.
 
 Thus the first later marker gives a genuine dichotomy: a vanishing coefficient \(q_{j_*}\), or a nonzero heavy-cluster root satisfying the second tail-cancellation equation (5). The light marker at \(q\) gives the separate critical-witness identity (9). Coupling these two cases through the common coefficients of \(Q\) is the outstanding step. In the witness-at-zero case, any such coupling must use the exact coefficient equation \(q_{j_*}=0\), not a division by \(\beta\).
+
+
+## 6. The full Lucas family of heavy-cluster markers
+
+The first later marker in §5 is part of a larger exact family. Write
+\[
+N-1=p^s u,\qquad p\nmid u.
+\]
+For any integer \(r\) with
+\[
+1\le r\le u,\qquad \binom ur\not\equiv0\pmod p,
+\]
+put \(\ell_r=rp^s\). The deficiency-one quotient
+\(S(X)=X^{N-1}(X-1)=X^N-X^{N-1}\) satisfies
+\[
+S^{[N-\ell_r]}(X)
+=\binom N{\ell_r}X^{\ell_r}
+ -\binom{N-1}{\ell_r-1}X^{\ell_r-1}.
+\]
+Lucas gives
+\[
+\binom N{rp^s}\equiv\binom ur\not\equiv0\pmod p,
+\qquad
+\binom{N-1}{rp^s-1}\equiv0\pmod p,
+\]
+because the lower \(s\) base-\(p\) digits of \(N-1\) are zero, while those of \(rp^s-1\) are all \(p-1\). Hence
+\[
+\boxed{
+S^{[N-rp^s]}(X)\equiv\binom ur X^{rp^s}\pmod p.
+}
+\tag{6}
+\]
+This is a nonzero monomial, so its only root is the heavy quotient root \(0\).
+
+Consequently, for every such \(r\) with
+\[
+q r p^s\le\delta,
+\tag{7}
+\]
+the original zero-cover witness for complementary index \(k_r=q r p^s\) must reduce to the heavy p-adic residue class. Let
+\[
+j_r=\delta-q r p^s,\qquad W=\delta-q,
+\]
+where \(W\) is the remaining \(Q\)-mass in the heavy residue class after removing the anchored maximum root. Since \(r p^s\ge2\),
+\[
+0\le j_r<W,\qquad W-j_r=q(rp^s-1).
+\tag{8}
+\]
+There are again two exact possibilities for the actual original witness \(w_{k_r}\):
+
+- If \(w_{k_r}=0\), its Hasse equation forces the corresponding coefficient \(q_{j_r}\) of \(Q\) to vanish exactly.
+- If \(w_{k_r}=\beta_r\ne0\), then \(\beta_r\) is a root of \(Q\) in the heavy residue class and
+  \[
+  H_{j_r}R(\beta_r)=0.
+  \]
+  The cluster jet bound and the integer Pascal transform (21) in reduced_euler_beta_witness_capacity.md therefore give the tail-cancellation constraint (23), now with the longer controlled block of length \(q(rp^s-1)\).
+
+The number of available markers is governed by the base-\(p\) digits of \(u\): without the truncation (7), the number of \(r\in[1,u]\) with \(\binom ur\not\equiv0\pmod p\) is
+\[
+\prod_j(u_j+1)-1,
+\]
+where \(u=\sum_j u_jp^j\). This can be much larger than one, but the actual original witnesses may be different labels \(\beta_r\). Thus (6) gives many marked zeros in one *residue cluster*, not many zeros at one common root. A block-level interpolation theorem that combines the corresponding tail-cancellation constraints is still missing.
+
+In the first unresolved dyadic band \(p=2\), \(s=1\), the first marker is \(k=2q\), and additional markers occur at \(k=2rq\) when \(\binom ur\) is odd and \(2rq\le\delta\). For odd \(p\), the first possible marker is at least \(pq\), so this family does not enter the strict third band \(\delta<3q\). This explains why it is relevant to the dyadic \(2q\)-and-beyond attack but does not replace the odd-prime third-band lift arguments.
+
+**Limitation.** The conclusion that all these witnesses lie in the heavy residue class is exact. The stronger assertion that they lie at the same original root, or that their zero equations can be combined as if the whole cluster were one root of multiplicity \(W\), is not justified. The \(q+2\) marker-shadow example in prime_power_deficiency_q_plus_two_marker_shadow.md is an explicit warning that symmetric contributions from several roots in one cluster can cancel.
