@@ -9,6 +9,22 @@ By Woodall's path doubling and Conway doubling, a minimal counterexample can be 
 Ivan Filković, Conway's thrackle conjecture: an upper bound 6n/5, Dec2026, https://arxiv.org/html/2612.39642v1. Reports all connected bicyclic cases through16 vertices and even figure-eights p+q≤22 excluded by exact SAT necessary-condition encodings + LRAT checks and Lean4 formalized checker/encoder soundness (compiled checks). Bounds floor(6(n−1)/5), bipartite floor(6(n−2)/5); still conjecture open. The stronger face inequalities are sharp (subdivided hexagonal grids), so merely repeating discharging cannot settle universal. First unchecked even pair overall p+q=24 includes (6,18),(8,16),(10,14),(12,12); (12,12) balanced stress test, not all-degree target.
 A potential rigorous approach is sign/crossing-order constraints (T triangles, K cut/winding) plus cycle-space ribbon intersection form (full planarization genus zero). A satisfying relaxed SAT assignment is not necessarily a drawing: verify all topological conditions or actual rotation-system genus. Existing source may be read but never commit or publish to external repositories.
 
+## New exact mixed-block compression (29 Dec 2026)
+
+The full block equations give a useful exact support reduction for the remaining mixed equation. With
+\(T=W^2+W+U^TU+V^TV\), the other five idempotence block equations imply
+\(UT=VT=0\), and \(Ba=0\) gives \(T\mathbf1=0\). Since \(T\) is symmetric, it factors as a bilinear form through
+\(\mathbb F_2^{pq-4}/(\operatorname{row}U+\operatorname{row}V+\langle\mathbf1\rangle)\).
+The final equation is equivalent to the induced quotient form vanishing. A rank bound gives residual dimension at least
+\((-(p-q)^2+3(p+q)-10)/2\), hence at least 13 when \(p=q=6\).
+
+The rows of \(U,V\) are interval indicators. Applying the discrete-difference map identifies their row ranks with incidence-matrix ranks of gap multigraphs:
+\(\operatorname{rank}U=M+1-\kappa(H_U)\), and similarly for \(V\). The mixed defect also has an explicit crossing-order expression
+\(T=J+K_AK_B+K_BK_A+U^TU+V^TV\), with \(K_A,K_B\) the two total-order matrices.
+
+Full proof and nonclaims: mixed_defect_quotient_reduction.md.
+Dependency-free exact checker: mixed_interval_rank_certificate.js. Its interval-rank identity was independently replayed on 66,066 exhaustive even-interval families (through \(M=8\)) and 3,000 deterministic random multigraph families (through \(M=64\)). This is a reduction of the last matrix equation, not its solution; the Conway/figure-eight exclusion remains open.
+
 ## Parallel independent work
 1. Topology: touching rotation, arc winding and topology of two even cycles.
 2. Algebra: ribbon intersection form, rank, mod2 global identities.
