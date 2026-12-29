@@ -44,6 +44,20 @@ class Degree20SixRootCommonPrimeTests(unittest.TestCase):
         self.assertEqual(result["systems_checked"], 673)
         self.assertEqual(result["unit_ideals"], 673)
 
+    def test_fixed_prime_19_reproduces_the_5_3_profile_exclusion(self):
+        # Independent positive control: PR #111 excludes (5,3,3,3,3,3)
+        # with the same 19-adic valuation fixed across all three charts.
+        # Recheck it through the generic profile-wide runner so that this
+        # code path is tested beyond the (10,2,2,2,2,2) example.
+        profile = (3, 3, 3, 3, 3, 5)
+        charts = charted_profiles(profile)
+        self.assertEqual(len(charts), 3)
+        result = audit_partition_at_prime(profile, 19)
+        self.assertTrue(result["common_prime_certificate"], result)
+        self.assertEqual(result["systems_total"], 673)
+        self.assertEqual(result["systems_checked"], 673)
+        self.assertEqual(result["unit_ideals"], 673)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
