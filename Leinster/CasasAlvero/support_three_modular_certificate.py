@@ -40,8 +40,16 @@ def certificate(r: int, s: int, t: int, p: int) -> tuple[int, int, int]:
     # d*C, d*B, d*A. Multiplying both witness polynomials by d
     # changes their resultant only by a nonzero rational scalar.
     C = -d * top * w ** (20 - t)
-    B = (1 - beta) - (gamma - 1) * top * w ** (20 - t)
+    B = (1 - beta) + (gamma - 1) * top * w ** (20 - t)
     A = -d - B - C
+
+    # Check the two linear equations at the normalised witness u=1.
+    # A, B, C are d times the original polynomial coefficients.
+    alpha = d + 1
+    if sp.expand(A + B + C + d) != 0:
+        raise ArithmeticError(f"normalisation equation failed at {(r, s, t)}")
+    if sp.expand(d * beta + A + alpha * B + gamma * C) != 0:
+        raise ArithmeticError(f"Hasse equation at u=1 failed at {(r, s, t)}")
 
     # d times the P(w)=0 equation after using H^[t]P(w)=0.
     F = d * (1 - top) * w ** (20 - r) + A + B * w ** (s - r)
