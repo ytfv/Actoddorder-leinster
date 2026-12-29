@@ -219,7 +219,7 @@ def run_extended_checks() -> None:
         assert is_ca == (p % 4 == 1)
         print(f"{p}, {roots}, {is_ca}")
 
-    for p, d in [(13, 4), (13, 6), (17, 4), (19, 3), (37, 6), (41, 10)]:
+    for p, d in [(3, 1), (13, 4), (13, 6), (17, 4), (19, 3), (37, 6), (41, 10)]:
         verify_general_quotient_identity(p, d)
     check_divisor_quotient_counterexample()
     print("general quotient identity and (p,d)=(13,4) obstruction: verified")
@@ -227,7 +227,7 @@ def run_extended_checks() -> None:
 
 def main() -> None:
     primes = [
-        5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41,
+        3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41,
         73, 97, 193, 257,
     ]
     print("p, distinct_roots, witnessed_orders, missing_orders")
