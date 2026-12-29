@@ -4,7 +4,7 @@
 
 ## 1. Boundary normalization
 
-Let f be a nontrivial monic Casas–Alvero polynomial of degree n, and let A be a root of maximum multiplicity M on the boundary of the convex hull of the roots. Such a boundary maximum exists whenever there are at least two distinct interior root labels: the pairwise Pascal inequality gives m_i+m_j≤M for any two interior labels, so neither can have multiplicity M.
+Let f be a nontrivial monic Casas–Alvero polynomial of degree n, and **assume** that a root A of maximum multiplicity M lies on the boundary of the convex hull of the roots. This assumption is automatic in the exactly-two-interior-label case, because then the pairwise Pascal inequality and the fact that all high witnesses are assigned to those two labels give m_i+m_j≤M. It is not currently known for three or more interior labels; the reduction below is conditional on a boundary maximum.
 
 Translate A to 0. Choose a supporting line through 0 and rotate coordinates so all roots lie in the closed right half-plane. Then
 \[
@@ -80,7 +80,7 @@ It is not a Casas–Alvero counterexample: the middle derivative order is missin
 
 ## 4. Precise remaining obstacle
 
-The unrestricted problem is reduced here to excluding nonconstant g with roots in a closed half-plane, at least one selected root in its open half-plane, and h=L_Mg such that every derivative h^(s), s=0,…,δ−1, shares a root with g in the open half-plane, together with the centroid constraint above.
+Conditional on a boundary maximum, the remaining problem is to exclude nonconstant g with roots in a closed half-plane, at least one selected root in its open half-plane, and h=L_Mg such that every derivative h^(s), s=0,…,δ−1, shares a root with g in the open half-plane, together with the centroid constraint above. The separate case where every maximum-multiplicity root lies in the interior is not covered by this reduction.
 
 A viable proof must use the whole marked sequence c_0,…,c_(δ−1), not just gcd(g,h), root multiplicity profiles, or the fact that h is half-plane-rooted. The exact example in §3 rules out the first of those shortcuts. No general multipoint interpolation theorem has been proved here; no Lean formalization or full Casas–Alvero proof is claimed.
 
