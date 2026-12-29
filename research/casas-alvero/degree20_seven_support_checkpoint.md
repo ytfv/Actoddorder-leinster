@@ -106,12 +106,15 @@ All four are nonzero modulo 19, so these four specific leading-residue tuples ca
 
 The current integration branch contains three reproducible finite checks:
 
-- For \(S_1=(3,4,10,12,14,15,19)\), the nonzero first-residue branch has
-  \(a=c=d=u\ne0\) by the full first-order centroid fibre. Simple-root
-  Hensel uniqueness identifies the actual witness roots in those three
-  slots. The recurrence-derived quadratic centroid residual is nonzero
-  on all \(17\cdot18^3=99\,144\) assignments for \(b,e,f\) in the
-  \(\mathbb F_{19^{14}}\) residue set. This excludes only \(a\ne0\).
+- For \(S_1=(3,4,10,12,14,15,19)\), the finite first-residue calculation
+  gives \(a=c=d=u\ne0\) by the full centroid fibre. The recurrence-derived
+  quadratic centroid residual is nonzero on all \(17\cdot18^3=99\,144\)
+  assignments for \(b,e,f\). Promoting this to a characteristic-zero
+  exclusion requires the three actual witness roots to lie in one common
+  integral local root polynomial reducing to \(Z^{17}+Z-2\). That
+  root-cluster/Hensel bridge has not been proved by the script; see
+  degree20_seven_no18_S1_hensel_bridge.md. The nonzero-\(a\) case
+  therefore remains conditional, not excluded.
 - For S1, the all-one witness assignment has exact centroid obstruction
   \(-53\,019\,368\,368\), and each of the 63 nonempty assignments of the
   six free witnesses to \(\{1,x\}\) has a degree-preserving coprime
@@ -121,12 +124,14 @@ The current integration branch contains three reproducible finite checks:
   nonzero, and all 756 nonempty \(\{1,x\}\) assignments have
   degree-preserving coprime modular gcd certificates.
 
-The zero first-residue S1 branch remains open in this integration: the
-repository's separate \`degree20_seven_S1_full_independent_audit.md\`
-reports a more refined exceptional-root lift, but the exact residual
-pattern enumeration and the subsequent prime-17 reduction are not yet
-reproduced by an executable checker here. The conditional 5,712-value
-quadratic check is not treated as a proof. The two-value restrictions do
+Both S1 lift obligations remain open in this integration. The repository's
+separate degree20_seven_S1_full_independent_audit.md reports an
+exceptional-root calculation, but its eight residual patterns, valuation
+bridge, and prime-17 endpoint reduction are not yet independently
+reproduced by an executable checker. The 99,144-value nonzero-residue
+calculation and conditional 5,712-value zero-residue calculation are
+finite-field evidence only until their respective common-root lifting
+hypotheses are established. The two-value restrictions do
 not eliminate configurations with three or more distinct free witness
 values, nor do they address the 43 \(H_2\)-unit supports. No size-seven,
 degree-20, or full-conjecture theorem is claimed.
