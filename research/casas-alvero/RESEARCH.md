@@ -120,3 +120,12 @@ The elementary modular support filter leaves eight intermediate four-index suppo
 - **Ghosh route:** continue attempting universal sharp local intersection multiplicity. Abstract complete-intersection regularity alone is insufficient; genuine elementary-symmetric structure is needed.
 
 The project is running sustained active research every 30 minutes, using available concurrent specialist tracks in rotating waves and continuing compiler checks. Stop research only on a complete unconditional proof or exact counterexample after independent verification, or a user stop instruction.
+
+
+## Later handoff (03:25 UTC)
+
+- The [general support/Frobenius/Lucas Lean checks](https://github.com/ytfv/Actoddorder-leinster/actions/runs/52440126670) all compiled; \`#print axioms\` reports standard axioms only. Both the finite and general arithmetic work are kernel verified.
+- [Effective deficiency bound](effective_deficiency_bound.md): independently audited shorter tensor-recursion proof implies explicit degree bound \(n\mid\operatorname{lcm}(1,\ldots,B_r)\), \(B_r=r((r-1)^r)((r-1)^r-1)/2-r+2\). This would establish the bounded-root surmise effectively. Novelty and external review still outstanding. It does not settle unbounded root count.
+- [Five-index supports](sparse_five_support.md): all excluded in degree 20 by exact filters, gcd certificates and p19 Taylor/Newton arguments; the coordinator independently executed both size-five scripts and two agents audited the p-adic argument. The degree-20 theorem remains open. Preliminary size-six work now has four hard supports with both low-order coefficients vanishing; no final exclusion there.
+- [Multiplicity-six lifting attack](degree20_m6_lifting_checkpoint.md): specialist reported conservative mask count reduced from 340 to at most 172, including 4117 further excluded (3422 assignments; all fail through q^7). Independently reconstruct full verifier and audit before definitive claims. Masks 3585 and 4225 had capped enumeration and are unresolved.
+- Next run: prioritize (i) attack the actual unrestricted theorem by seeking a stronger root-count/observability bound or new invariant; (ii) formalize the tensor proof and prime-power bound in Lean; (iii) attack the four remaining size-six supports and complete exact multiplicity-six certificates; (iv) explore Ghosh sharp multiplicity and the three-witness classes without recycling disproved shortcuts. Run GitHub CI on every Lean change, repair failures and inspect #print axioms.
