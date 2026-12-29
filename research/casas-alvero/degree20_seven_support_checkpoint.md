@@ -84,3 +84,15 @@ This is coefficient-data verification only, not an exclusion. In particular, the
 ### Follow-up audit of the full S1 residue fibre
 
 A later exploratory script, degree20_seven_no18_S1_full_audit.py, correctly avoids the unsupported derivative-root constraints and exhausts the full leading-residue fibre. However, it still evaluates only the raw \(G_2\) term. It omits the first Hensel corrections to the simple roots, whose contribution through \(G_1\) occurs at the same order and can cancel \(G_2\). It has therefore also been removed from proof CI and is **not** an exclusion certificate. S1 remains unresolved until the next root-polynomial coefficient and its simple-root corrections are computed.
+
+
+## Independent reproduction of the four final H3-unit residuals
+
+The new standard-library verifier [degree20_seven_h3unit_third_order_audit.py](degree20_seven_h3unit_third_order_audit.py) independently reconstructs \(G,H_3,H_4,H_5\) from the normalized coefficient recurrence for the three supports listed in the specialist update. It computes \(B=\nabla H_3\cdot r\), \(C_1=\nabla H_4\cdot r\), the first and second simple-root corrections \(v,w\), and the corrected third-order \(G\)-residual.
+
+It reproduces the four reported residues exactly:
+- \((2,5,8,10,16,18)\), pattern \((0,0,1,9,1,0)\): \(4\).
+- \((2,8,10,12,16,18)\), patterns \((1,0,9,1,1,0)\) and \((1,9,9,9,9,0)\): \(8\) and \(10\).
+- \((2,5,10,14,16,18)\), pattern \((1,1,9,9,0,0)\): \(3\).
+
+All four are nonzero modulo 19, so these four specific leading-residue tuples cannot lift. The verifier is now in CI. This independently checks the final four tuple calculations, but it does **not** independently reproduce the earlier specialist reductions of the other branches among the thirteen \(H_3\)-unit supports; those remain conditional on their separate proofs.
