@@ -93,6 +93,25 @@ class IndependentPairObstructionTests(unittest.TestCase):
         self.assertTrue(pair_possible(a, b, p))
         self.assertTrue(direct_pair_possible(a, b, p))
 
+        # Check the full CA property, not just the two active orders:
+        # every other derivative order is witnessed automatically at zero.
+        full_polynomial = sp.Poly(Y**20 + Y**11 + Y**2, Y, domain=sp.GF(p))
+        self.assertEqual(f, full_polynomial)
+        for order in range(1, 20):
+            derivative = sp.Poly(
+                sum(
+                    (comb(j, order) % p) * full_polynomial.nth(j) * Y ** (j - order)
+                    for j in range(order, 21)
+                ),
+                Y,
+                domain=sp.GF(p),
+            )
+            self.assertGreater(
+                sp.gcd(full_polynomial, derivative).degree(),
+                0,
+                msg=f"order {order} has no common root",
+            )
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
