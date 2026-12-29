@@ -219,52 +219,21 @@ C\ne0\quad\Longrightarrow\quad a\ne0.
 \]
 This argument uses only the common root polynomial and the exact first-order equations; it does not identify different lifts merely from equal residues.
 
-The remaining nonzero-\(C\) problem is now confined to \(a\ne0\). The repeated-root case can be narrowed further by an exact algebraic-closure census.
-
-Suppose \(\bar F\) has a repeated root \(\rho\). Then
+The repeated-root census is retained as an independent cross-check of the Hensel collision. It shows that if \(\bar F\) has a repeated root \(\rho\), then
 \[
 17\rho^{16}+1=0,\qquad \rho^{16}=10,\qquad C=-11\rho.
 \]
-Put
+On setting \(x=a/\rho, y=c/\rho, z=d/\rho, w=e/\rho\), the residual equations reduce to roots (or zero) of
 \[
-x=a/\rho,\quad y=c/\rho,\quad z=d/\rho,\quad w=e/\rho.
+R(T)=10T^{17}+T-11,qquad y+z=2x,quad w=11+9x+8y.
 \]
-Every nonzero one of these four coordinates is a root of
-\[
-R(T)=10T^{17}+T-11,
-\]
-and each of \(y,z,w\) may additionally be zero. Equations (15)–(16) become
-\[
-y+z=2x,\qquad w=11+9x+8y.
-\tag{18}
-\]
-The polynomial \(R\) factors over \(\mathbb F_{19}\) as
-\[
-\begin{aligned}
-R(T)={}&10(T+9)(T-1)^2(T^2+3T-6)(T^2-5T-2)\\
-&\cdot(T^5+T^4+7T^3-6T^2-7)\\
-&\cdot(T^5-6T^4+2T^3+7T^2-T+4).
-\end{aligned}
-\]
-All factor degrees divide \(10\), so every root lies in \(\mathbb F_{19^{10}}\). The new standard-library audit verifies the irreducibility of its field modulus, splits the squarefree part of \(R\), and exhausts all \(16\cdot17=272\) choices of \(x\) and \(y\). The only solution of (18) with \(x\) a nonzero root and \(y,z,w\) each zero or a root is
+The exact degree-ten field census in degree20_seven_S1_repeated_root_census.py exhausts all 272 possible \((x,y)\) choices and finds only
 \[
 (x,y,z,w)=(10,10,10,10).
-\tag{19}
 \]
-This is an algebraic-closure statement, not merely an \(\mathbb F_{19}\)-point search, because the chosen field contains every root of \(R\).
+Consequently the four corresponding displacements share the simple residue \(10\rho\), so Hensel uniqueness again gives \(u_3=u_{10}=u_{12}=u_{14}\). This independent repeated-root calculation is supplementary; the complete \(C\ne0\) exclusion by the centroid resultant is given below.
 
-Consequently \(a=c=d=e=10\rho\). This common root of \(\bar F\) is simple:
-\[
-\bar F'(10\rho)=17(10\rho)^{16}+1=16\ne0.
-\]
-All four corresponding displacements are roots of the same integral polynomial \(F\); Hensel uniqueness therefore gives the exact characteristic-zero equality
-\[
-u_3=u_{10}=u_{12}=u_{14}.
-\tag{20}
-\]
-Thus even on the repeated-root discriminant locus, the four support witnesses at indices \(3,10,12,14\) coincide exactly. The remaining S1 problem is now an exact characteristic-zero analysis with this equality imposed, together with the two still-free witnesses \(u_4,u_{15}\) and the original root equations. The census does not by itself exclude that remaining system.
-
-The multiple-zero chart in the older S1 note must still distinguish a witness that is exactly 1 from a witness whose scaled displacement has zero residue. Equation (13) supplies the common polynomial needed to make that distinction, but no full exceptional-branch exclusion is claimed here.
+The intermediate root-cluster lemma alone is not enough to exclude S1: the residual analysis below is required to resolve both constant branches.
 
 ## Reproduction
 
@@ -277,7 +246,7 @@ python3 -m unittest research/casas-alvero/test_degree20_seven_S1_root_cluster_br
 
 The checker verifies the first-order recurrence inputs (4)–(5), the coefficient \(b_{19}\bmod19\), and the binomial divisibility giving (2). The valuation deductions (6)–(14) are proved above and are not inferred from a finite-field search.
 
-**Scope:** this improves the S1 Hensel bridge but does not eliminate S1, all seven-support profiles, degree 20, or the full Casas–Alvero conjecture.
+**Scope of this intermediate section:** the root-cluster lemma alone does not eliminate S1. The completed support-specific exclusion is proved in the following section; other support profiles and the full Casas–Alvero conjecture remain open.
 
 
 ## Completing the S1 support exclusion
