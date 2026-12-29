@@ -29,7 +29,7 @@ Until those items are available and checked, retain S1 on the unresolved list. T
 
 The specialist report states that the minimum shift valuation is \(s=1/16\), even if the \(A_2\) constant merely vanishes modulo 19 instead of identically: its valuation is at least 1 while \(s<1\), and \(H_3\) is a unit after division by 19. Normalize actual shift \(a\). The reported residual equations give \(q=-L-1\) and \(c+d=2\). Put \(c=1+u,d=1-u\). The sum of the 17th-power equations is reported to yield a polynomial whose quotient by \(u^2\) has factors (ascending coefficient lists)
 \[
-[2,11,1],\quad [2,8,1],\quad [13,1,8,12,1],\quad [6,1,1,8,7,1].
+[2,11,1],\quad [2,8,1],\quad [13,1,18,8,12,1],\quad [6,1,1,8,7,1].
 \]
 In each field, the report states \(L=2,\ e=1+8u\ne0,\ P(e)\ne0\); at \(u=\pm1\), it gives \(e=9,12\) and \(P(e)=2,6\). It then concludes \(c=d=1\). The relation for \(q\) is reported to yield \(e=L-1\), with cases \(e=0,1,\deg17\). Finally, it claims \(P'(1)=1-2L\) and the constant \(P_0\) are units, so the actual \(a,c,d\) are the same simple root and the \(G\)-linear contribution is negligible.
 
