@@ -17,7 +17,7 @@ We first justify the geometric input used by the witness assignment. The centroi
 f^{(q)}(a_i)\ne0\qquad(m_i\le q\le n-1).
 \]
 
-To see the strict boundary step, choose a supporting line \(L\) of the original root hull through \(a_i\), and use a complex affine coordinate in which \(a_i=0\) and all roots of the polynomial under consideration lie in \(\{\operatorname{Im}z\ge0\}\). Its centroid is not on \(L\), so at least one of its roots is strictly above \(L\). If \(P(0)\ne0\), then
+To see the strict boundary step, choose an **ambient** supporting line \(L\) of the original root hull through \(a_i\), with the hull on one side and the centroid strictly on the inner side. If the hull is two-dimensional, take any supporting line at \(a_i\). If the root labels are collinear, take the line perpendicular to their affine line through the endpoint \(a_i\); the segment lies in one of its closed half-planes and its centroid lies strictly inside that half-plane. In either case, use a complex affine coordinate in which \(L\) is the real axis, \(a_i=0\), and all roots of the polynomial under consideration lie in \(\{\operatorname{Im}z\ge0\}\). Its centroid is strictly above \(L\), so at least one of its roots is strictly above \(L\). If \(P(0)\ne0\), then
 \[
 \frac{P'(0)}{P(0)}
  =\sum_\rho\frac{\operatorname{mult}_P(\rho)}{-\rho}
