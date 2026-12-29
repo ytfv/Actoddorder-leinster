@@ -106,3 +106,49 @@ Choose that simple centroid as the root moved to zero for the p=5 transfer. The 
 Using the external multiplicity cap \(6\), the five-distinct-roots theorem, and the simple-centroid condition, the pure-Python enumerator leaves \(1,225\), \(1,225\), and \(1,274\) unordered residue-cluster profile types for \(U_1,U_2,U_3\), respectively: \(3,724\) total. The exact counts and assumptions are documented in [degree20_p5_multiplicity_profiles.md](../../research/casas-alvero/degree20_p5_multiplicity_profiles.md) and tested in [degree20_p5_multiplicity_profiles.py](../../research/casas-alvero/degree20_p5_multiplicity_profiles.py).
 
 This is a stronger finite necessary-condition filter, not an exclusion. The witnesses for distinct derivative orders may reduce to the same residue without being the same characteristic-zero root. The remaining task is to retain the full witness-label incidence data and derive the local equations at 17 and 19 for the simple-centroid normalisation.
+
+## 7. A sharp witness-label reduction when the coefficient support has size three
+
+This section combines the support normal form with the degree-20 four-recycled-root theorem. It is a necessary condition that should be used before attempting Gröbner elimination on a support-three stratum.
+
+Suppose
+\[
+f(X)=X^{20}+\sum_{j\in S}a_jX^j,\qquad |S|=3,
+\]
+with every \(a_j\ne0\), and let \(c=0\) be the centroid. The order-19 Hasse derivative is \(20X\), so every recycling set contains \(0\).
+
+For each \(i\in S\), choose one common root \(\alpha_i\) of \(f\) and \(D^{[i]}f\), as guaranteed by the Casas–Alvero property. For every \(i\notin S\), the coefficient \(a_i\) is zero, and
+\[
+D^{[i]}f(0)=a_i=0=f(0).
+\]
+Consequently
+\[
+R=\{0\}\cup\{\alpha_i:i\in S\}
+\]
+is itself a recycling set: it covers all derivative orders, with \(0\) covering every order outside \(S\).
+
+The general lower bound and Massri's degree-20 exclusion of three-root recycling sets imply \(|R|\ge4\). But the construction gives \(|R|\le4\). Therefore \(|R|=4\), and the three selected witnesses \(\alpha_i\) are necessarily **nonzero and pairwise distinct**.
+
+This conclusion is independent of which common root is selected for each supported order: every choice of one witness per supported order must produce four distinct roots after adjoining the centroid.
+
+### Algebraic incidence system for a support triple
+
+For each \(S=\{i_1,i_2,i_3\}\subseteq\{1,\ldots,18\}\), the strengthened system should use coefficient variables \(a_{i_1},a_{i_2},a_{i_3}\) and witness variables \(\alpha_{i_1},\alpha_{i_2},\alpha_{i_3}\), imposing
+\[
+\begin{aligned}
+f(\alpha_{i_t})&=0,\\
+D^{[i_t]}f(\alpha_{i_t})&=0
+\qquad(t=1,2,3),
+\end{aligned}
+\]
+together with the saturation condition
+\[
+z\left(\prod_{i\in S}a_i\right)
+ \left(\prod_{i\in S}\alpha_i\right)
+ \left(\prod_{i<j,\ i,j\in S}(\alpha_i-\alpha_j)\right)-1=0.
+\]
+The saturation encodes that all supported coefficients are nonzero and that the three witnesses are nonzero and pairwise distinct.
+
+The existing support_stratum.py tests the weaker resultant system, which asks separately for a common root for each supported derivative but does not retain the root labels or enforce their distinctness. A unit-ideal result for that weaker system still excludes the entire stratum. A non-unit result, however, must not be treated as a candidate polynomial until the labelled incidence system and the remaining root-count/multiplicity conditions have also been checked.
+
+This reduces the support-three search from arbitrary assignments of all 19 derivative orders to a fixed three-witness incidence pattern. It does **not** yet eliminate the 816 support triples; no exhaustive certificate is claimed here.
