@@ -135,9 +135,29 @@ The optional CSV contains one row per support/assignment, its two polynomial
 degrees, the rational gcd degree, the certificate prime, and the modular gcd
 degree. The CI workflow uploads this table as an artifact.
 
+## 6.1 The one-witness case
+
+The omitted case in which all four nonzero witnesses coincide is also
+excluded by a simpler exact scan. Normalize their common value to \(1\).
+The same triangular recurrence (1), now with every \(\theta_m=1\), determines
+all four coefficients as integers. The polynomial must additionally satisfy
+\(f(1)=0\).
+
+For every one of the 3,060 supports, the recurrence gives \(f(1)>0\).
+The exact pure-integer scan is in
+\`scripts/scan_degree20_support_four_one_witness.py\`; its regression checks
+the complete support count and the exact extremal values:
+\[
+\min_S f_S(1)=3876,\qquad
+\max_S f_S(1)=288294050521.
+\]
+It therefore rules out the one-witness case for all support-four sets.
+The scan imposes no nonvanishing conditions on the recursively determined
+coefficients, so it tests a superset of the genuine support-four locus.
+
 ## 6. Exact scope and next gap
 
-This eliminates only support size four with exactly two distinct nonzero
+This eliminates support size four with exactly one or two distinct nonzero
 witness values. It does **not** eliminate support size four with three or
 four distinct witness values, and it says nothing about support sizes five
 and above. The new result complements the support-size-three eliminations
