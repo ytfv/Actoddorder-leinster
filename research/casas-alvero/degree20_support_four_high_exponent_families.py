@@ -30,7 +30,7 @@ FAMILIES = {
         "resultant_degrees": (471, 451),
     },
     "124": {
-        "supports": range(5, 10),
+        "supports": range(5, 19),
         "delta": "z*(z - 1)**2*(z + 2)",
         "singular_gcd": "z*(z - 1)**2",
         "generic_gcd": "z**36*(z - 1)**72*(z + 2)**16",
