@@ -1,0 +1,92 @@
+name: Rank 33 corrected minimal-discriminant descent
+on:
+  push:
+    branches: ["research/elliptic-rank-33"]
+    paths: [".github/workflows/rank33-minimal-descent.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bound:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        include:
+          - id: "4239-1"
+            t: "-25826/22775"
+            ainvs: "815051226915148,-193054952976840903866798370528,-42956673664865097032925566514189902678992896,7951927002751416193265068149149619714815941913521497292800,0"
+            bad: "2,3,19,23,37,97,65870900557440270486033147950360245148987577419922674318403940938760809165481422174786416814782124203654541511958350225660137343"
+          - id: "848-3"
+            t: "-4631/5704"
+            ainvs: "-1951397040806,2453567705692206222099615,8443232873552212425517823645640238080,-8711450089370586422924481813808776265167876375600,0"
+            bad: "2,3,5,7,6047,165038338990982121221002536601152475134626988268915839999072044100981968921975503126700727770780027206140279380540159444696129"
+          - id: "3897-5"
+            t: "-6972/137"
+            ainvs: "12854460276340,-17589046467203393197795416,-11447947539344467174156835726800428912,16927324050389460783599694039763310416669609250640,0"
+            bad: "2,3,7,19,23,199,74203,174540105037982594243241366809804673634762717902332021915831074201430017211208234625603543418029466805982905218449901"
+          - id: "4239-6"
+            t: "5186/3637"
+            ainvs: "-2642140619300,-7509761789533863873206400,-19149436881324995951926551439139097600,-38353415810715625808990954342816752501634509209600,0"
+            bad: "2,3,5,7,23,1193569301193481445371774499433361850976447502159841329006008655631724998274256217827374956220835455153894983"
+          - id: "4239-7"
+            t: "12972/10585"
+            ainvs: "-31561308133688,669870900618081938440032852,3776612006826313275999636029039463674496,110739039052170089073396666628293278093418356244138240,0"
+            bad: "2,3,23,29,13367,600182813351615144557699903037385817808331447505614744948056343292499561633036960736347266381235545851309545892274664644461784665161"
+    steps:
+      - name: Install pinned arithmetic tool
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends pari-gp libgmp-dev gmp-ecm
+          python -m venv /tmp/rankbound-env
+          /tmp/rankbound-env/bin/pip install 'git+https://github.com/rjain2470/rankbound@529546a4d003b8c81e3c2318f3a112cc3afb1db6'
+          gp --version
+      - name: Verify complete discriminant prime support
+        env:
+          CURVE: ${{ matrix.ainvs }}
+          BAD: ${{ matrix.bad }}
+        run: |
+          python - <<'PY'
+          import os,math
+          a1,a2,a3,a4,a6=map(int,os.environ["CURVE"].split(","))
+          b2=a1*a1+4*a2
+          b4=a1*a3+2*a4
+          b6=a3*a3+4*a6
+          b8=a1*a1*a6+4*a2*a6-a1*a3*a4+a2*a3*a3-a4*a4
+          n=abs(-b2*b2*b8-8*b4**3-27*b6*b6+9*b2*b4*b6)
+          assert n>0
+          primes=list(map(int,os.environ["BAD"].split(",")))
+          assert primes==sorted(set(primes))
+          for p in primes:
+              assert p>1 and n%p==0
+              while n%p==0:n//=p
+          assert n==1
+          print("Exact divisibility and full factor product verified")
+          PY
+          result=$(printf 'v=[%s];print(prod(i=1,#v,isprime(v[i])))\n' "$BAD" | timeout 180s gp -q)
+          test "$result" = 1
+          echo "PARI isprime proves each supplied factor prime"
+      - name: Timed rank upper-bound screen with verified bad primes
+        env:
+          CURVE: ${{ matrix.ainvs }}
+          BAD: ${{ matrix.bad }}
+        run: |
+          # Raw discriminant support was proved prime above. Restrict to minimal discriminant.
+          minimal=$(printf 'E=ellminimalmodel(ellinit([%s]));D=abs(E.disc);B=[%s];F=select(p->D%%p==0,B);for(i=1,#F,while(D%%F[i]==0,D/=F[i]));if(D!=1,error("incomplete support"));print(F)\n' "$CURVE" "$BAD" | timeout 180s gp -q)
+          badmin=$(printf '%s' "$minimal" | tr -d '[] ')
+          test -n "$badmin"
+          echo "Minimal discriminant prime support: $badmin"
+          timeout 110m /tmp/rankbound-env/bin/rankbound bound "$CURVE" --bad-primes "$badmin" --max-hours 2.5
+      - name: Report witness metadata
+        if: always()
+        run: find rankbound_work -name '*.witness.json.gz' -print -exec sha256sum {} \; 2>/dev/null || true
+      - name: Preserve any bound witness
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bound-${{ matrix.id }}
+          path: rankbound_work/**/*.witness.json.gz
+          if-no-files-found: ignore
+          retention-days: 5
