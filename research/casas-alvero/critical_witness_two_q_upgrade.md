@@ -62,7 +62,13 @@ N\equiv1\pmod p.\tag{4}
 \]
 Moreover the unique common root of \(S\) and \(S^{[N-1]}\) is \(1\). The marked-witness descent therefore forces the residue of every original witness for \(f^{[n-q]}\), in particular a selected witness \(w=w_q\), to be \(1\).
 
-Use the p-adic two-cluster normalization with the maximum-multiplicity root translated to zero and the other residue class scaled to \(1\). The witness \(w\) is a \(p\)-adic unit. Every root, and hence every selected witness, is integral.
+The case \(N=2\) is impossible here: \(p\nmid N\), whereas (4) would require \(2\equiv1\pmod p\). Thus \(N\ge3\). Since \(\delta<2q\), the maximum multiplicity satisfies
+\[
+M=n-\delta>q(N-2)\ge q.
+\]
+The light residue class has total multiplicity \(q\), so it cannot contain a root of multiplicity \(M\). Hence a maximum-multiplicity root lies in the heavy class of weight \(q(N-1)\).
+
+Use the p-adic two-cluster normalization with this maximum-multiplicity root translated to zero and the light residue class scaled to \(1\). The witness \(w\) is a \(p\)-adic unit. Every root, and hence every selected witness, is integral.
 
 Put \(s=v_p(N-1)\). By (4), \(s\geq1\).
 
