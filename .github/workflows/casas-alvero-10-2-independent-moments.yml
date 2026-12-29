@@ -1,0 +1,35 @@
+name: Casas-Alvero independent moment audit (10,2,2,2,2,2)
+
+on:
+  push:
+    branches:
+      - "assistant/casas-alvero-10-2-independent-moments-20261229"
+    paths:
+      - "research/casas-alvero/degree20_six_root_10_2_independent_audit.py"
+      - "research/casas-alvero/degree20_six_root_10_2_profile.py"
+      - ".github/workflows/casas-alvero-10-2-independent-moments.yml"
+  pull_request:
+    paths:
+      - "research/casas-alvero/degree20_six_root_10_2_independent_audit.py"
+      - "research/casas-alvero/degree20_six_root_10_2_profile.py"
+      - ".github/workflows/casas-alvero-10-2-independent-moments.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  independent-moment-f5b-audit:
+    name: Moment/Newton equations and 673 F5B unit-ideal checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned SymPy
+        run: python -m pip install "sympy==1.14.0"
+      - name: Run independent equation builder and F5B audit
+        run: python research/casas-alvero/degree20_six_root_10_2_independent_audit.py
