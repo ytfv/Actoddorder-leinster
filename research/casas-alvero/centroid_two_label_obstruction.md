@@ -121,3 +121,21 @@ m_i+m_j\le n-\delta=M.
 In particular, neither of the two interior labels can have maximum multiplicity; a maximum-multiplicity root must lie on the boundary.
 
 This is a genuine all-degree geometric restriction. It is not a contradiction: it still permits three or more interior labels, and even with exactly two it only forces their combined multiplicity to be at most \(M\).
+
+## Consequence for the maximum-multiplicity witness skeleton
+
+Let \(\alpha\) be a root of maximum multiplicity \(M\), and choose one genuine CA witness \(w_k\) for each derivative order \(M\le k<n\). The top derivative has the unique witness \(w_{n-1}=c\), the centroid. Define
+\[
+W_\alpha=\{\alpha\}\cup\{w_M,\ldots,w_{n-1}\}.
+\]
+For orders \(1\le k<M\), the root \(\alpha\) itself is an automatic witness by multiplicity, so \(W_\alpha\) is a complete witness set for all derivative orders.
+
+The centroid-plus-one-witness theorem gives
+\[
+\boxed{|W_\alpha|\ge3.}
+\]
+Moreover, every \(w_k\) with \(k\ge M\) is interior by (3). Therefore:
+- if a maximum-multiplicity root \(\alpha\) is interior, the polynomial has at least **three distinct interior root labels**;
+- if \(\alpha\) is on the boundary, \(W_\alpha\) contains at least **two distinct interior witness labels**, one of which is the centroid.
+
+This sharpens the small-skeleton statement in `all_anchor_witness_diameter.md`: its \(\delta+1\) points cannot collapse to just a maximum root and the centroid. The conclusion is still combinatorial/geometric; it does not bound the heights of these marked labels.
