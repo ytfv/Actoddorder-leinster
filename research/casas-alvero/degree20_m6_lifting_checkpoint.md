@@ -7,6 +7,10 @@ In the degree-20 normalization of the December 2026 Jandhyala preprint [2612.048
 b_i=-\sum_{j>i}\binom{20-i}{j-i}b_j y_i^{j-i}.
 \]
 
+
+
+**Scope clarification (29 December 2026):** the exactly-six-distinct-root profile \((1,1,2,5,5,6)\) is now separately excluded by the cross-prime witness-label and compact Groebner checkers (see degree20_six_root_crossprime_groebner_exclusion.md). This checkpoint remains relevant to maximum-root-multiplicity six with **seven or more distinct roots**; it does not inherit the six-root exclusion.
+
 ## Exact finite algorithm
 1. Label generator mod 5: enumerate \(c\in\{0,1\}\), \(s_i\in\{0,\pm1\}\) for i=18 down to 6, with \(s_{15}=0,s_{10}=\pm1\). Set \(b_{20}=1,b_{19}=-c\); use recurrence with \(y_i=s_i\). Require \(b_{10}=-1,b_{15}=0\), some \(s_6,\ldots,s_9\ne0\), and
 \[
