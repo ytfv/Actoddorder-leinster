@@ -50,7 +50,7 @@ theorem tensorMatrix_one :
       by_contra hn
       apply hab
       funext i
-      exact not_exists.mp hn i
+      exact not_not.mp (not_exists.mp hn i)
     rcases hdiff with ⟨i, hi⟩
     have hzero : (1 : Matrix α α K) (a i) (b i) = 0 := by
       simp [hi]
