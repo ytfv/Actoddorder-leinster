@@ -1,0 +1,29 @@
+name: Springer translation check
+on:
+  push:
+    branches: [research/springer-1979-quotient, research/springer-1979-translation]
+    paths:
+      - 'Springer/Translation.lean'
+      - '.github/workflows/springer-translation.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  translation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Load the repository toolchain and Mathlib
+        run: |
+          lake --version
+          lake exe cache get
+      - name: Check the translation reduction
+        run: lake env lean Springer/Translation.lean
