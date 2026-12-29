@@ -103,3 +103,12 @@ Summing over all normalized restricted-growth words (one per set-partition patte
 | 10 | 21,147 | 2 | 852,647,040 | 97,229,499 | 11.4% |
 
 These are exact counts of coefficient specializations over normalized word patterns, not counts of geometrically distinct obstruction systems after all possible automorphisms. The two empty-first-change words are precisely the patterns with all entries \(j_2,\ldots,j_{n-1}\) equal; they are the one- and two-selected-root cases. The table measures the size of the input reduction only and makes no claim about Gröbner or primary-decomposition runtime.
+
+
+## 7. Combinatorial meaning of the first-change set
+
+There is exactly one element of \(\mathscr B_{\mathbf j}\) for each distinct label among \(j_2,\ldots,j_{n-1}\), other than the terminal label \(j_{n-1}\): it is the last position at which that label occurs. Hence
+\[
+|\mathscr B_{\mathbf j}|=|\{j_2,\ldots,j_{n-1}\}|-1.
+\]
+Consequently \(\mathscr B_{\mathbf j}\) is empty exactly when all entries \(j_2,\ldots,j_{n-1}\) are equal. Under restricted-growth normalization there are exactly two such words (the constant word 1 and the word with first entry 1 followed by constant 2s). This identifies precisely which witness patterns are removed by the empty-set clause; all words with at least three selected labels still require further analysis.
