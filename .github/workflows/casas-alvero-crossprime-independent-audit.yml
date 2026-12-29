@@ -12,6 +12,7 @@ on:
       - "research/casas-alvero/degree20_p17_p5_profile_sieve.md"
       - "research/casas-alvero/degree20_six_root_prime_partition_audit.py"
       - "research/casas-alvero/Degree20CrossPrimeWitnessSieve.lean"
+      - "research/casas-alvero/Degree20P5P17ProfileSieve.lean"
       - "research/casas-alvero/degree20_six_root_crossprime_witness_sieve.py"
       - "research/casas-alvero/degree20_six_root_crossprime_witness_sieve_independent.py"
       - "research/casas-alvero/test_degree20_six_root_crossprime_sieve_independent.py"
@@ -72,6 +73,8 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Fetch Mathlib cache
         run: lake exe cache get
+      - name: Compile p=5/p=17 profile derivation
+        run: lake env lean research/casas-alvero/Degree20P5P17ProfileSieve.lean
       - name: Compile cross-prime residue certificate
         run: lake env lean research/casas-alvero/Degree20CrossPrimeWitnessSieve.lean
       - name: Install pinned SymPy
