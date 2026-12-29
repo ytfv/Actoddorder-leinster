@@ -158,7 +158,42 @@ Moreover, (2) says every row interval has even cardinality. Hence \(r_x-\ell_x\)
 \]
 The more useful upper bounds in (4) are the row-count bounds; (5) is an exact certificate that can sharpen them for a specific crossing order.
 
-## 4. What this does and does not close
+## 4. Explicit expression in the two mixed-crossing orders
+
+Index the \(M\) mixed symbols by their labels, and let \(a(c)\) and \(b(c)\) be the zero-based positions of symbol \(c\) in the mixed-occurrence orders along the first and second lobes. Define order matrices \(K_A,K_B\) by
+\[
+(K_A)_{cd}=
+\begin{cases}
+1,&c\ne d\text{ and }a(c)<a(d),\\
+a(c)\bmod2,&c=d,\\
+0,&c\ne d\text{ and }a(c)>a(d),
+\end{cases}
+\]
+and analogously for \(K_B\). Let \(J=\mathbf1\mathbf1^\top\).
+
+For any total order on an even number \(M\) of labels, its matrix \(K\) has
+\[
+K^2=K,\qquad KJ=J,\qquad JK=0.
+\tag{6}
+\]
+For \(c\ne d\), assume \(c\) has rank \(s\) and \(d\) rank \(t>s\). In the \((c,d)\) entry of \(K^2\), the intermediate labels strictly between them contribute \(t-s-1\), while the two endpoint terms contribute \(s+t\) modulo two. Their sum is \(1\), which is \(K_{cd}\). The diagonal identity is immediate because exactly one of \(K_{cd},K_{dc}\) is \(1\) for each \(d\ne c\). The row sum of row \(c\) is \((M-1-s)+s=M-1=1\pmod2\), whereas column \(c\) has \(s+s=0\pmod2\). This proves (6).
+
+Two mixed symbols interlace in the concatenated Euler word precisely when their relative orders along the two lobes agree. Including the diagonal chosen by \(W\mathbf1=0\), this gives
+\[
+W=J+K_A+K_B.
+\]
+Since \(M\) is even, \(J^2=0\). Using (6), expansion in characteristic two yields the exact identity
+\[
+W^2+W=J+K_AK_B+K_BK_A.
+\]
+Therefore the mixed defect has the order-explicit form
+\[
+\boxed{T=J+K_AK_B+K_BK_A+U^\top U+V^\top V.}
+\tag{7}
+\]
+In (7), \(U,V\) are still the interval-incidence matrices from §3. Thus the quotient equation (3) is now an explicit condition on the two prescribed mixed-crossing permutations together with the self-crossing interval endpoints.
+
+## 5. What this does and does not close
 
 The reduction isolates the unsolved content of the full matrix system:
 
