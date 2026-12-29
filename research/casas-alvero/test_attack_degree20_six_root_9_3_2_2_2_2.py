@@ -62,7 +62,14 @@ class SixRoot932222Tests(unittest.TestCase):
                     expanded = sp.Poly(
                         sp.expand(shifted), T, *VARIABLES, domain=sp.QQ
                     )
-                    direct_coefficient = expanded.coeff_monomial(T**derivative_order)
+                    direct_coefficient = sum(
+                        coefficient
+                        * VARIABLES[0] ** monomial[1]
+                        * VARIABLES[1] ** monomial[2]
+                        * VARIABLES[2] ** monomial[3]
+                        for monomial, coefficient in expanded.terms()
+                        if monomial[0] == derivative_order
+                    )
                     self.assertEqual(
                         polynomial_mod_prime(direct_coefficient),
                         equations[witness, elementary_degree],
