@@ -69,12 +69,12 @@ jobs:
       - name: Certify support group
         run: >-
           python Leinster/CasasAlvero/scripts/scan_degree20_support_four_three_witness.py
-          --first-index \${{ matrix.first_index }}
-          --csv degree20-support-four-three-witness-\${{ matrix.first_index }}.csv
+          --first-index ${{ matrix.first_index }}
+          --csv degree20-support-four-three-witness-${{ matrix.first_index }}.csv
 
       - name: Upload projective certificates
         uses: actions/upload-artifact@v4
         with:
-          name: degree20-support-four-three-witness-\${{ matrix.first_index }}
-          path: degree20-support-four-three-witness-\${{ matrix.first_index }}.csv
+          name: degree20-support-four-three-witness-${{ matrix.first_index }}
+          path: degree20-support-four-three-witness-${{ matrix.first_index }}.csv
           if-no-files-found: error
