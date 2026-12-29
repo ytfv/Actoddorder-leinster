@@ -147,4 +147,8 @@ The separate [Attack 11 note](attack-11-six-root-662222.md) treats the exact six
 
 A second unconditional profile-specific candidate is recorded in [Attack 12](attack-12-six-root-444422.md): multiplicities \((4,4,4,4,2,2)\). It has the same four-chart structure and 1,349 symmetry-reduced witness systems. Local runs with both f5b and buchberger found all ideals unit over F_19; all 96 root/order identities also agree with direct Taylor-shift expansion. It uses no global M <= 6 hypothesis. The dedicated six-root profile workflow is configured to rerun both profile scans and retain their CSV audit tables as an Actions artifact; CI is pending.
 
+
+
+An additional algorithm/order cross-check is in [degree20_six_root_443333_grlex.py](degree20_six_root_443333_grlex.py), with tests in [test_degree20_six_root_443333_grlex.py](test_degree20_six_root_443333_grlex.py). It rebuilds the root-difference equations by direct factor insertion and recomputes all 1,349 systems with SymPy's grlex strategy. This is a third algorithmic cross-check within SymPy, not an independent CAS.
+
 A third profile-specific candidate is [Attack 13](attack-13-six-root-443333.md): multiplicities \((4,4,3,3,3,3)\). Its four valuation-normalized charts again give 1,349 symmetry-reduced witness systems; local exact runs with f5b and buchberger found every ideal unit over F_19, and all 96 direct Taylor/Hasse checks agree. It uses no global M <= 6 assumption. The dedicated CI workflow now reruns all three profiles under both algorithms and uploads six CSV audit tables; the run is pending.
