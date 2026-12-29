@@ -31,6 +31,8 @@ Do not state that the full conjecture is solved. Do not repeat the inaccurate cl
 - [Audit 01: homogeneous obstruction equivalence](attack-01-equivalence-audit.md) records Ghosh's Theorem 5.2: the uniform estimate is equivalent to the absence of a nonzero common zero of the lowest homogeneous forms.
 - [Attack 02: local grid fibres](attack-02-local-grid-fibres.md) gives an exact local-algebra formulation at rational grid points, but now explicitly records that this is not automatically an easier problem than the homogeneous obstruction.
 - [Exact finite-field checker](finite_field_ca.py) and its tests support separate reduction/descent investigations. Positive-characteristic CA polynomials are not characteristic-zero counterexamples.
+- [Audit 03: degree-20 multiplicity profiles](audit-03-degree20-multiplicity-profiles.md) records the exact partition count implied by Jandhyala's multiplicity bound, including the repeated-root condition. It explicitly distinguishes distinct roots from recycled witness roots.
+- [Degree-20 profile enumerator](degree20_profiles.py) and `test_degree20_profiles.py` provide an exact, tested combinatorial check. The dedicated workflow `.github/workflows/casas-alvero.yml` runs the Python research tests on Casas–Alvero branches.
 
 The immediate computational task is to determine whether exact local-fibre certificates reveal structure beyond the homogeneous system. If not, switch effort to a genuinely new invariant or a stronger structural reduction; do not mistake a reformulation for progress.
 
