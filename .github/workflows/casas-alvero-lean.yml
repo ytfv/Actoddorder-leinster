@@ -1,7 +1,7 @@
 name: Casas-Alvero Lean compilation
 
 concurrency:
-  group: casas-alvero-lean-\${{ github.ref }}
+  group: casas-alvero-lean-active
   cancel-in-progress: false
 
 on:
