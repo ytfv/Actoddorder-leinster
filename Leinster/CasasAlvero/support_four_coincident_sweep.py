@@ -1,214 +1,249 @@
 #!/usr/bin/env python3
-"""Modular certificate for every degree-20 support-four z=1 branch.
+"""Degree-preserving modular certificates for all degree-20 support-four
+coincident-witness branches (the order-1 and order-u witnesses both equal 1).
 
-For support {1,s,t,u}, the coincident-witness branch has the order-1 and
-order-u witnesses both equal to 1.  The equations at 1 determine D and
-express A,B linearly in a remaining parameter c=C.  The two other required
-witnesses force two resultants in c to vanish.
+For each support {1,s,t,u}, the equations P(1)=P^[1](1)=P^[u](1)=0
+solve A,B,D as affine functions of c=C. The remaining two Casas--Alvero
+conditions force two resultants in c to have a common root.
 
-This script computes those resultants modulo a prime.  To make the modular
-gcd certificate valid over Q, it also proves that each resultant's degree
-in c is preserved: a matching bound on the c-dependent entries of the
-Sylvester matrix is an upper bound for the determinant's c-degree, and the
-modular resultant attains that bound.  Thus neither resultant can lose
-degree on reduction.  A modular gcd of 1 consequently rules out a
-nonconstant common factor over Q.
-
-The default run covers all binom(17,3)=680 supports 2 <= s < t < u <= 18.
+The resultants are computed modulo the prime 65521. Their degree in c is
+bounded by a maximum matching in the Sylvester matrix: any determinant term
+can use c-dependent entries only in a set of positions with distinct rows
+and columns. Interpolation at d+1 points reconstructs a polynomial of
+known degree at most d exactly over the finite field. Attaining the matching
+bound proves that the characteristic-zero resultant has the same degree.
+Consequently, modular gcd 1 proves exact gcd 1 over Q[c].
 """
 from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import math
 import sys
+import time
 
 import sympy as sp
 
-x, c = sp.symbols("x c")
+P_MOD = 65521  # prime
+x = sp.Symbol("x")
 
 
-def maximum_matching_size(adjacency: list[list[int]], n_columns: int) -> int:
-    """Cardinality of a maximum matching in a bipartite graph."""
-    matched_row = [-1] * n_columns
+def max_matching_degree(
+    m: int,
+    n: int,
+    f_exponents: tuple[int, ...],
+    g_exponents: tuple[int, ...],
+) -> int:
+    """Maximum c-entry matching in the Sylvester matrix of f (deg m), g (deg n)."""
+    size = m + n
+    adjacency: list[list[int]] = []
+    # There are n shifted rows of f and m shifted rows of g.
+    for shift in range(n):
+        adjacency.append([shift + m - exponent for exponent in f_exponents])
+    for shift in range(m):
+        adjacency.append([shift + n - exponent for exponent in g_exponents])
+
+    matched_row = [-1] * size
 
     def augment(row: int, seen: list[bool]) -> bool:
         for column in adjacency[row]:
-            if seen[column]:
-                continue
-            seen[column] = True
-            if matched_row[column] == -1 or augment(matched_row[column], seen):
-                matched_row[column] = row
-                return True
+            if 0 <= column < size and not seen[column]:
+                seen[column] = True
+                if matched_row[column] < 0 or augment(matched_row[column], seen):
+                    matched_row[column] = row
+                    return True
         return False
 
-    size = 0
-    for row in range(len(adjacency)):
-        if augment(row, [False] * n_columns):
-            size += 1
-    return size
+    return sum(augment(row, [False] * size) for row in range(size))
 
 
-def parameter_degree_bound(
-    f_depends: list[bool],
-    g_depends: list[bool],
-    deg_f: int,
-    deg_g: int,
-) -> int:
-    """Upper-bound deg_c Res_x(f,g) by a Sylvester-matrix matching.
+def scalar_resultant(s: int, t: int, u: int, c_value: int, order: int) -> int:
+    """Evaluate a denominator-cleared resultant at c=c_value in GF(P_MOD)."""
+    p = P_MOD
+    scale = s - 1
+    d = -math.comb(20, u)
+    c_mod = c_value % p
 
-    Each row of the Sylvester matrix is a shifted coefficient row of f or g.
-    An entry is marked precisely when that coefficient depends on c.  Every
-    determinant monomial selects one entry in each row and column, so the
-    number of c-dependent factors in a monomial is at most this maximum
-    matching size.  Since all coefficients are affine-linear in c, this is
-    an upper bound for the degree in c of the resultant.
-    """
-    size = deg_f + deg_g
-    adjacency: list[list[int]] = []
+    # B_scaled=(s-1)B and A_scaled=(s-1)A are integral.
+    b_scaled = -(19 + (t - 1) * c_mod + (u - 1) * d) % p
+    a_scaled = (-scale - b_scaled - scale * c_mod - scale * d) % p
 
-    # There are deg_g shifted rows of f and deg_f shifted rows of g.
-    for shift in range(deg_g):
-        adjacency.append(
-            [index + shift for index, dependent in enumerate(f_depends) if dependent]
-        )
-    for shift in range(deg_f):
-        adjacency.append(
-            [index + shift for index, dependent in enumerate(g_depends) if dependent]
-        )
+    f_terms = {
+        20: scale,
+        1: a_scaled,
+        s: b_scaled,
+        t: scale * c_mod,
+        u: scale * d,
+    }
+    if order == s:
+        g_terms = {
+            20 - s: scale * math.comb(20, s),
+            0: b_scaled,
+            t - s: scale * math.comb(t, s) * c_mod,
+            u - s: scale * math.comb(u, s) * d,
+        }
+    elif order == t:
+        g_terms = {
+            20 - t: scale * math.comb(20, t),
+            0: scale * c_mod,
+            u - t: scale * math.comb(u, t) * d,
+        }
+    else:
+        raise ValueError(f"order must be s or t, got {order}")
 
-    if len(adjacency) != size:
-        raise AssertionError("incorrect Sylvester matrix row count")
-    return maximum_matching_size(adjacency, size)
+    f = sp.Poly.from_dict(
+        {(exponent,): coefficient % p for exponent, coefficient in f_terms.items()
+         if coefficient % p},
+        (x,), modulus=p,
+    )
+    g = sp.Poly.from_dict(
+        {(exponent,): coefficient % p for exponent, coefficient in g_terms.items()
+         if coefficient % p},
+        (x,), modulus=p,
+    )
+    return int(f.resultant(g)) % p
 
 
-def parameter_flags(expression: sp.Expr, variable: sp.Symbol, parameter: sp.Symbol,
-                    degree: int) -> list[bool]:
-    """Flags for the c-dependent coefficients, in descending x-degree."""
-    polynomial = sp.Poly(expression, variable)
-    return [
-        not sp.Poly(sp.diff(polynomial.nth(degree - index), parameter), parameter).is_zero
-        for index in range(degree + 1)
-    ]
+def interpolate_from_values(values: list[int]) -> list[int]:
+    """Newton forward interpolation at 0,...,d; return low-first coefficients."""
+    p = P_MOD
+    degree_bound = len(values) - 1
+    differences = [value % p for value in values]
+    answer = [0] * (degree_bound + 1)
+    # The kth Newton basis polynomial is binomial(X,k).
+    basis = [1]
+
+    for k in range(degree_bound + 1):
+        leading_difference = differences[0]
+        for index, coefficient in enumerate(basis):
+            answer[index] = (answer[index] + leading_difference * coefficient) % p
+        differences = [
+            (differences[index + 1] - differences[index]) % p
+            for index in range(len(differences) - 1)
+        ]
+        if k < degree_bound:
+            inverse = pow(k + 1, -1, p)
+            next_basis = [0] * (len(basis) + 1)
+            for index, coefficient in enumerate(basis):
+                next_basis[index] = (
+                    next_basis[index] - k * coefficient * inverse
+                ) % p
+                next_basis[index + 1] = (
+                    next_basis[index + 1] + coefficient * inverse
+                ) % p
+            basis = next_basis
+
+    while len(answer) > 1 and answer[-1] == 0:
+        answer.pop()
+    return answer
 
 
-def certificate(s: int, t: int, u: int, prime: int) -> tuple[int, int, int, int]:
-    """Return resultant degrees and matching bounds for one support."""
+def support_certificate(s: int, t: int, u: int) -> tuple:
+    """Return modular gcd and Sylvester degree-bound data for one support."""
     if not (2 <= s < t < u <= 18):
         raise ValueError(f"invalid support {(s, t, u)}")
-    if prime <= 20:
-        raise ValueError("prime must exceed 20 so all fixed binomial coefficients survive")
 
-    denominator = s - 1
-    D = -math.comb(20, u)
+    # In P, c occurs only at X, X^s, X^t. In H^[s], it occurs at
+    # 1 and X^(t-s); in H^[t], it occurs only at 1.
+    bound_s = max_matching_degree(20, 20 - s, (1, s, t), (0, t - s))
+    bound_t = max_matching_degree(20, 20 - t, (1, s, t), (0,))
 
-    # B = B0/(s-1), A = A0/(s-1), with c=C.  These follow by solving
-    # P(1)=H^[1]P(1)=H^[u]P(1)=0; multiplying through by s-1 clears
-    # every denominator without changing the roots or resultant gcd.
-    B0 = -19 - (u - 1) * D - (t - 1) * c
-    A0 = denominator * (-1 - D - c) - B0
+    values_s = [scalar_resultant(s, t, u, k, s) for k in range(bound_s + 1)]
+    values_t = [scalar_resultant(s, t, u, k, t) for k in range(bound_t + 1)]
+    coefficients_s = interpolate_from_values(values_s)
+    coefficients_t = interpolate_from_values(values_t)
 
-    P = sp.expand(
-        denominator * x**20 + A0 * x + B0 * x**s
-        + denominator * c * x**t + denominator * D * x**u
-    )
-    Hs = sp.expand(
-        denominator * math.comb(20, s) * x**(20 - s)
-        + B0
-        + denominator * math.comb(t, s) * c * x**(t - s)
-        + denominator * math.comb(u, s) * D * x**(u - s)
-    )
-    Ht = sp.expand(
-        denominator * math.comb(20, t) * x**(20 - t)
-        + denominator * c
-        + denominator * math.comb(u, t) * D * x**(u - t)
-    )
-
-    coefficient_ring = sp.GF(prime).poly_ring(c)
-    P_mod = sp.Poly(P, x, domain=coefficient_ring)
-    Hs_mod = sp.Poly(Hs, x, domain=coefficient_ring)
-    Ht_mod = sp.Poly(Ht, x, domain=coefficient_ring)
-
-    expected_degrees = (20, 20 - s, 20 - t)
-    actual_degrees = (P_mod.degree(), Hs_mod.degree(), Ht_mod.degree())
-    if actual_degrees != expected_degrees:
+    degree_s = len(coefficients_s) - 1
+    degree_t = len(coefficients_t) - 1
+    if degree_s != bound_s or degree_t != bound_t:
         raise ArithmeticError(
-            f"input x-degree drop for {(s, t, u)}: "
-            f"{actual_degrees} != {expected_degrees}"
+            f"degree not preserved at {(s,t,u)}: "
+            f"R_s {degree_s}/{bound_s}, R_t {degree_t}/{bound_t}"
         )
 
-    # Specialisation commutes with the Sylvester determinant because the
-    # input x-degrees are preserved modulo prime.
-    Rs = sp.Poly(P_mod.resultant(Hs_mod), c, modulus=prime)
-    Rt = sp.Poly(P_mod.resultant(Ht_mod), c, modulus=prime)
+    resultant_s = sp.Poly.from_list(list(reversed(coefficients_s)), gens=sp.Symbol("c"), modulus=P_MOD)
+    resultant_t = sp.Poly.from_list(list(reversed(coefficients_t)), gens=sp.Symbol("c"), modulus=P_MOD)
+    gcd_mod = sp.gcd(resultant_s, resultant_t).monic()
 
-    bound_s = parameter_degree_bound(
-        parameter_flags(P, x, c, 20),
-        parameter_flags(Hs, x, c, 20 - s),
-        20,
-        20 - s,
+    # Independent interpolation checks at points not used in reconstruction.
+    for order, coefficients in ((s, coefficients_s), (t, coefficients_t)):
+        for point in (1001, 23456, P_MOD - 1):
+            actual = scalar_resultant(s, t, u, point, order)
+            predicted = sum(
+                coefficient * pow(point, exponent, P_MOD)
+                for exponent, coefficient in enumerate(coefficients)
+            ) % P_MOD
+            if actual != predicted:
+                raise ArithmeticError(
+                    f"interpolation check failed at {(s,t,u,order,point)}"
+                )
+
+    digest_s = hashlib.sha256(
+        b"".join(value.to_bytes(4, "big") for value in coefficients_s)
+    ).hexdigest()[:16]
+    digest_t = hashlib.sha256(
+        b"".join(value.to_bytes(4, "big") for value in coefficients_t)
+    ).hexdigest()[:16]
+    return (
+        s, t, u, degree_s, bound_s, degree_t, bound_t,
+        gcd_mod.degree(), str(gcd_mod.as_expr()), digest_s, digest_t,
     )
-    bound_t = parameter_degree_bound(
-        parameter_flags(P, x, c, 20),
-        parameter_flags(Ht, x, c, 20 - t),
-        20,
-        20 - t,
-    )
-
-    if Rs.degree() != bound_s or Rt.degree() != bound_t:
-        raise ArithmeticError(
-            f"resultant degree not certified for {(s, t, u)}: "
-            f"deg(Rs)={Rs.degree()} bound={bound_s}; "
-            f"deg(Rt)={Rt.degree()} bound={bound_t}"
-        )
-
-    gcd_degree = Rs.gcd(Rt).degree()
-    if gcd_degree != 0:
-        raise ArithmeticError(
-            f"nontrivial modular gcd for {(s, t, u)}: degree {gcd_degree}"
-        )
-
-    return Rs.degree(), bound_s, Rt.degree(), bound_t
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--prime", type=int, default=65521)
-    parser.add_argument("--min-s", type=int, default=2)
-    parser.add_argument("--max-s", type=int, default=17)
+    if not sp.isprime(P_MOD):
+        raise RuntimeError(f"certificate modulus {P_MOD} is not prime")
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--start", type=int, default=0,
+                        help="inclusive zero-based support index (default: 0)")
+    parser.add_argument("--stop", type=int, default=680,
+                        help="exclusive zero-based support index (default: 680)")
     args = parser.parse_args()
 
-    if not sp.isprime(args.prime):
-        raise ValueError(f"--prime must be prime, got {args.prime}")
-    if not (2 <= args.min_s <= args.max_s <= 17):
-        raise ValueError("--min-s and --max-s must satisfy 2 <= min <= max <= 17")
+    all_supports = [
+        (s, t, u)
+        for s in range(2, 18)
+        for t in range(s + 1, 19)
+        for u in range(t + 1, 19)
+    ]
+    if not (0 <= args.start < args.stop <= len(all_supports)):
+        parser.error(f"require 0 <= --start < --stop <= {len(all_supports)}")
+
+    started = time.time()
+    rows = []
+    exceptions = []
+    for count, support in enumerate(all_supports[args.start:args.stop], 1):
+        row = support_certificate(*support)
+        rows.append(row)
+        if row[7] != 0 or row[8] != "1":
+            exceptions.append(row)
+        if count % 25 == 0:
+            print(
+                f"checked {args.start + count}/{args.stop}; "
+                f"nontrivial gcds={len(exceptions)}; "
+                f"elapsed={time.time() - started:.1f}s",
+                file=sys.stderr,
+                flush=True,
+            )
+
+    if exceptions:
+        raise AssertionError(f"nontrivial modular gcds: {exceptions[:10]}")
 
     writer = csv.writer(sys.stdout, lineterminator="\n")
     writer.writerow([
-        "s", "t", "u", "deg_Rs_mod_p", "bound_Rs",
-        "deg_Rt_mod_p", "bound_Rt", "gcd_degree_mod_p",
+        "s", "t", "u", "degree_Rs_mod", "bound_Rs", "degree_Rt_mod",
+        "bound_Rt", "degree_gcd_mod", "gcd_mod", "coeff_sha256_Rs",
+        "coeff_sha256_Rt",
     ])
-
-    count = 0
-    for s in range(args.min_s, args.max_s + 1):
-        for t in range(s + 1, 19):
-            for u in range(t + 1, 19):
-                deg_rs, bound_rs, deg_rt, bound_rt = certificate(
-                    s, t, u, args.prime
-                )
-                writer.writerow([
-                    s, t, u, deg_rs, bound_rs, deg_rt, bound_rt, 0
-                ])
-                count += 1
-
-    expected = sum(math.comb(18 - s, 2) for s in range(args.min_s, args.max_s + 1))
-    if count != expected:
-        raise AssertionError(f"enumerated {count} supports, expected {expected}")
-
+    writer.writerows(rows)
     print(
-        f"PASS: {count} coincident-witness supports; prime={args.prime}; "
-        "input degrees and both resultant degrees preserved; every modular gcd is 1",
+        f"PASS: supports {args.start}:{args.stop}; all {len(rows)} resultants "
+        f"attain their Sylvester degree bounds and all modular gcds are 1; "
+        f"elapsed={time.time() - started:.1f}s",
         file=sys.stderr,
+        flush=True,
     )
 
 
