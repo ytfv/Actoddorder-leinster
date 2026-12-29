@@ -1,12 +1,12 @@
 # Attack 04 — exclude four distinct roots in degree 20
 
-**Status:** exact finite algebraic exclusion, conditional only on the degree-20 multiplicity bound \(M\leq6\) from Jandhyala's December 2026 preprint. The polynomial identities are exact; the final 22 coprimality checks have modular certificates over \(\mathbb F_{19}\).
+**Status:** exact finite algebraic rederivation, conditional on the degree-20 multiplicity bound \(M\leq6\) claimed in Jandhyala's December 2026 preprint. **This is not a new theorem:** Castryck–Laterveer–Ounaïes (2014), Theorem 13, already prove unconditionally that every complex Casas–Alvero polynomial has at least five distinct roots. The calculation below is therefore a redundant degree-20 certificate, not a new restriction. The Jandhyala source page also labels the work primarily AI-generated and says no part has been checked and understood by a human; treat its multiplicity bound as unverified until independently audited. The 22 polynomial coprimality checks themselves are exact and have modular certificates over \(\mathbb F_{19}\).
 
 ## 1. Proposition
 
 Assume a monic degree-20 Casas–Alvero polynomial has every root multiplicity at most 6. Then it cannot have exactly four distinct roots.
 
-Consequently, assuming Jandhyala's Theorem B, a degree-20 counterexample (if one exists) has at least five distinct roots.
+Consequently, assuming the unverified Jandhyala multiplicity bound, this calculation also yields at least five distinct roots in degree 20. This conclusion is already subsumed by the unconditional 2014 theorem cited above.
 
 ## 2. Root-difference formula
 
@@ -96,4 +96,4 @@ The script uses SymPy for the exact \(\mathbb Q[x]\) construction and an indepen
 
 ## 6. What remains
 
-This excludes only four-distinct-root profiles, conditional on the multiplicity-six input. The residual degree-20 problem now has at least five distinct roots and multiplicity at most 6. The next target is the 18 five-root multiplicity profiles; after centroid and affine normalization, these lead to two-variable systems. No degree-20 solution is claimed.
+This excludes only four-distinct-root profiles, conditional on the multiplicity-six input. Since the at-least-five-distinct-roots conclusion is already known unconditionally, this calculation adds no new theorem. The residual degree-20 problem is still governed by the unresolved higher-root configurations; the multiplicity-at-most-6 input remains unverified. The next target is the 18 five-root multiplicity profiles; after centroid and affine normalization, these lead to two-variable systems. No degree-20 solution is claimed.
