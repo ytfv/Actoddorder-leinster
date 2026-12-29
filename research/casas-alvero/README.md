@@ -6,7 +6,7 @@ The unrestricted characteristic-zero Casas–Alvero conjecture remains open. Thi
 
 - [Basic.lean](../../Leinster/CasasAlvero/Basic.lean) defines the characteristic-zero root-witness property and the conjecture statement.
 - [P5Quartic.lean](../../Leinster/CasasAlvero/P5Quartic.lean) formalises the degree-20 p=5 quartic classification over `ZMod 5`, using exact resultants to encode common factors over the algebraic closure.
-- [ModularSupport.lean](../../Leinster/CasasAlvero/ModularSupport.lean) formalises Lucas-based coefficient vanishing and the characteristic-19 centred shape `X^20 + a₁X`; under the normalized existence of a nonzero root it proves `a₁ ≠ 0`, so the centroid root is simple in the residue field. The p-adic normalization bridge remains external. The valuation-normalisation bridge remains documented rather than formalised.
+- [ModularSupport.lean](../../Leinster/CasasAlvero/ModularSupport.lean) formalises Lucas-based coefficient vanishing and the characteristic-19 centred shape `X^20 + a₁X`; under the normalized existence of a nonzero root it proves `a₁ ≠ 0`, so the centroid root is simple in the residue field. The p-adic valuation/integrality normalization bridge remains documented rather than formalised.
 
 ## Degree-20 p=5 branch
 
