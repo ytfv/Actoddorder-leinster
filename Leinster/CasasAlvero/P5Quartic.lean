@@ -48,7 +48,8 @@ theorem quartic_classification (A B : ZMod 5) (h : hasseCA A B) :
     | exact Or.inl (by ext i <;> norm_num [quartic, U1])
     | exact Or.inr (Or.inl (by ext i <;> norm_num [quartic, U2]))
     | exact Or.inr (Or.inr (by ext i <;> norm_num [quartic, U3]))
-    | have hfalse : ¬ hasseCA _ _ := by native_decide
+    | have hfalse : ¬ hasseCA _ _ := by
+        norm_num [hasseCA, quartic, Polynomial.resultant] <;> native_decide
       exact (hfalse h).elim
 
 /-- The three classified quartics really do satisfy the Hasse-resultant
