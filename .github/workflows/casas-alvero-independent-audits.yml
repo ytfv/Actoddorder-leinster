@@ -1,0 +1,20 @@
+name: Casas-Alvero independent exact audits
+on:
+  push:
+    branches: [research/casas-alvero]
+    paths:
+      - 'research/casas-alvero/two_root_hasse_ca_audit.py'
+      - 'research/casas-alvero/boundary_max_witness_load_audit.py'
+      - '.github/workflows/casas-alvero-independent-audits.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-audits:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify two-root Hasse quotient classification
+        run: python3 research/casas-alvero/two_root_hasse_ca_audit.py
+      - name: Verify boundary witness-load Pascal minors
+        run: python3 research/casas-alvero/boundary_max_witness_load_audit.py --max-delta 8

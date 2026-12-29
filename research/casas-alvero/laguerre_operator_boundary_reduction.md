@@ -83,3 +83,22 @@ It is not a Casas–Alvero counterexample: the middle derivative order is missin
 The unrestricted problem is reduced here to excluding nonconstant g with roots in a closed half-plane, at least one selected root in its open half-plane, and h=L_Mg such that every derivative h^(s), s=0,…,δ−1, shares a root with g in the open half-plane, together with the centroid constraint above.
 
 A viable proof must use the whole marked sequence c_0,…,c_(δ−1), not just gcd(g,h), root multiplicity profiles, or the fact that h is half-plane-rooted. The exact example in §3 rules out the first of those shortcuts. No general multipoint interpolation theorem has been proved here; no Lean formalization or full Casas–Alvero proof is claimed.
+
+
+## 5. Marked-witness recurrence in the boundary coordinate
+
+The same reduction gives a triangular exact system. Write
+\[
+f(z)=\sum_{j=M}^{n}a_jz^j,\qquad a_n=1,
+\]
+and choose one marked witness \(\omega_q\in Z(g)\cap\{\Re z>0\}\) for each q=M,…,n−1. The equation f^(q)(ω_q)=0 is equivalent to
+\[
+\boxed{a_q=-\sum_{j=q+1}^{n}\binom jq a_j\omega_q^{j-q}.}
+\tag{3}
+\]
+This determines a_M,…,a_(n−1) successively in descending order as exact polynomials in the marked witnesses. Every interior root c_i of f must then satisfy the additional equations
+\[
+\boxed{\sum_{j=M}^{n}a_jc_i^j=0.}
+\tag{4}
+\]
+For two witness labels, specializations of (3) reduce to the descent-set/Pascal obstruction already proved. For three or more labels, (3)–(4) is the multivariate marked-witness system that must be shown inconsistent under the common-half-plane condition. A row-count argument alone is insufficient: the repository's exact multipoint rank counterexamples show that incomplete derivative families can have nontrivial kernels.
