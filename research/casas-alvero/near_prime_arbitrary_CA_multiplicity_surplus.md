@@ -31,3 +31,14 @@ For p>3, if M>3 or n−r>3, the dichotomy above forces fbar=(X−β)^p A with ce
 If β≠0, F(0)=0 forces b=0. If a=0 scale β=1: F=X³(X−1)^p. Otherwise A has three simple roots 0,±sqrt(−a), none shared by H1A, so β is the witness and 3β²+a=0. Scale β=1: F=X(X²−3)(X−1)^p.
 If β=0, then b≠0. If a=0 scale a nonzero cube root to obtain F=X^p(X³−1). If a≠0, H1A cannot vanish at β and so A has a repeated root α≠0; centroid gives A=(X−α)^2(X+2α), scaled α=1. F=X^p(X−1)^2(X+2).
 Conversely each of these four shapes satisfies residue Hasse-CA: j<p witness β, H_p=A witness A-root, H_{p+1}=H1A as above and H_{p+2}=3X witness0. Thus this is exact classification of the proportional-shadow family for degree p+3, not an exclusion of lifts or the nonproportional low-multiplicity branch.
+
+## Nonproportional p+3 with a triple residue cluster: unique exact hostile shape
+Let p>3, centered fbar=X^p A+B, A=X³+aX+b, B degree≤3, B(0)=0, not proportional. Suppose a residue root γ has multiplicity≥3 (necessarily exactly3 by pointwise lemma). If γ=0, then B=cX³ with c≠0; H_p=A forces A(0)=0, and H_3=X^p+c has unique nonzero witness β. Its root equation forces a=0, yielding proportional A,B, impossible.
+Hence scale γ=1. Multiplicity3 implies A+B=λ(X−1)^3 with λ≠0. Common H_p witness must be1, so b=−λ, a=λ−1. Thus A=X³+(λ−1)X−λ and B=λ(X−1)^3−A. H_3=X^p+λ−1 has unique witness β with β^p=1−λ. Substituting in fbar(β)=0 gives λ(β−1)(β^p−3β)=0 up to sign, so β^p=3β (β=1 impossible λ≠0). If β=0 then λ=1, producing
+  F=X^p(X³−1)−3X²+3X.
+If β≠0, H_{p+1}=3X²+λ−1 forces a nonzero witness t with t²=β, λ=1−3t². Then η=t^p/t satisfies η²=3. Since t=1 would give β^p=1≠3, t≠1. At t, A(t)=−(t−1)²(2t+1). The F root equation gives
+  3t²+(2η−3)t+η−3=0.
+Apply p-Frobenius, η^p=εη (ε=±1), t^p=ηt:
+  9t²+(6ε−3η)t+εη−3=0.
+Subtract three times the former; (6ε+9−9η)t+(ε−3)η+6=0. If ε=1, coefficient and constant cannot both vanish (would force η=3,η²=3 in p>3). Therefore t∈F_p, contradicting t^p=ηt since η²=3≠1. If ε=−1 then η∉F_p, coefficient nonzero; t∈F_p(η)=F_{p²}. Yet t^{p²}=−3t, contradicting t^{p²}=t for p>3. Hence β=0 only.
+The resulting F genuinely is Hasse–CA in every p>3: root1 triple handles orders1,2; order3 shares0; j=4..p−1 identically zero; H_p=A shares1; H_{p+1}=3X² and H_{p+2}=3X share0. This is a hostile positive-characteristic example, not characteristic-zero counterexample. Thus for degree p+3 with a triple cluster, nonproportional shape is uniquely this F up to centered scaling. General low-multiplicity nonproportional shapes and characteristic-zero lifting remain open.
