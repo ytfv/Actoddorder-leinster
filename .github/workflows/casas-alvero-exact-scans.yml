@@ -37,7 +37,7 @@ jobs:
         run: >-
           python Leinster/CasasAlvero/scripts/scan_three_support_two_witness_modular.py
           --min-degree 5
-          --max-degree 60
+          --max-degree 70
           --verbose
 
       - name: Scan all degree-20 three-witness support triples
