@@ -333,92 +333,19 @@ theorem degree20_centered_shape_of_root_prop
 #print axioms hasCasasAlveroRootProp_hasseRoots
 #print axioms degree20_centered_shape_of_root_prop
 
-
-
-/-- In characteristic 19, if a monic degree-20 Hasse-Casas-Alvero
-polynomial has a multiple root at zero and also has 1 as a root, then its
-reduction is exactly X^19 (X - 1). This is the finite-field step in the
-simple-root reduction used in the degree-20 p=19 argument. -/
-theorem degree20_multiple_root_factorization (P : Polynomial K) [CharP K 19]
-    (hn : P.natDegree = 20) (hm : P.Monic)
-    (h0 : P.coeff 0 = 0) (h1 : P.coeff 1 = 0)
-    (hroot : ∀ j : ℕ, 0 < j → j < 20 →
-      ∃ x : K, (Polynomial.hasseDeriv j P).eval x = 0)
-    (hunit : Polynomial.eval 1 P = 0) :
-    P = Polynomial.X ^ 19 * (Polynomial.X - Polynomial.C (1 : K)) := by
-  letI : Fact (Nat.Prime (19 : ℕ)) := ⟨by norm_num⟩
-  have hshape :
-      P = Polynomial.X ^ 20 + Polynomial.C (P.coeff 19) * Polynomial.X ^ 19 := by
-    ext k
-    by_cases hk0 : k = 0
-    · subst k
-      simp [h0]
-    by_cases hk1 : k = 1
-    · subst k
-      simp [h1]
-    by_cases hk19 : k = 19
-    · subst k
-      simp
-    by_cases hk20 : k = 20
-    · subst k
-      have hlead : P.coeff 20 = 1 := by
-        rw [← hn, Polynomial.coeff_natDegree]
-        exact hm
-      simp [hlead]
-    by_cases hlt : k < 20
-    · have hk2 : 2 ≤ k := by omega
-      have hk19' : k < 19 := by omega
-      have hz := prime_plus_one_interior_coeff_zero P 19 k (by omega) hroot
-        hk2 hk19'
-      simp [hz]
-    · have hkgt : 20 < k := by omega
-      have hz : P.coeff k = 0 :=
-        Polynomial.coeff_eq_zero_of_natDegree_lt (by omega)
-      simp [hz, hkgt]
-  have heval := congrArg (fun Q : Polynomial K => Polynomial.eval 1 Q) hshape
-  have hsum : (1 : K) + P.coeff 19 = 0 := by
-    simpa [hunit] using heval.symm
-  have hcoeff : P.coeff 19 = -1 := by
-    linear_combination hsum
-  rw [hcoeff] at hshape
-  calc
-    P = Polynomial.X ^ 20 + Polynomial.C (-1 : K) * Polynomial.X ^ 19 := by
-      simpa using hshape
-    _ = Polynomial.X ^ 19 * (Polynomial.X - Polynomial.C (1 : K)) := by
-      ring
-
-/-- The residue factorisation can be read directly from the root-witness
-Casas-Alvero predicate, once the polynomial is in the multiple-root-at-zero,
-unit-root-at-one normalisation. -/
-theorem degree20_multiple_root_factorization_of_root_prop
+/-- In the centroid normalization, the first coefficient is nonzero:
+the order-19 common root at zero is therefore simple in characteristic 19,
+provided the normalized reduction has a nonzero root. -/
+theorem degree20_centroid_simple_root_of_root_prop
     (P : Polynomial K) [CharP K 19]
     (hn : P.natDegree = 20) (hm : P.Monic)
-    (h0 : P.coeff 0 = 0) (h1 : P.coeff 1 = 0)
+    (h0 : P.coeff 0 = 0) (h19 : P.coeff 19 = 0)
     (hCA : HasCasasAlveroRootProp P)
-    (hunit : Polynomial.eval 1 P = 0) :
-    P = Polynomial.X ^ 19 * (Polynomial.X - Polynomial.C (1 : K)) := by
-  apply degree20_multiple_root_factorization P hn hm h0 h1
-  · exact hasCasasAlveroRootProp_hasseRoots P 20 hn hCA
-  · exact hunit
+    (hunit : ∃ x : K, x ≠ 0 ∧ Polynomial.eval x P = 0) :
+    P.coeff 1 ≠ 0 := by
+  exact degree20_linear_coeff_ne_zero P hn hm h0 h19
+    (hasCasasAlveroRootProp_hasseRoots P 20 hn hCA) hunit
 
-/-- In the reduction X^19 (X - 1), the residue class 1 is a simple
-root: its first Hasse derivative evaluates to 1. -/
-theorem degree20_simple_residue_root (P : Polynomial K) [CharP K 19]
-    (hn : P.natDegree = 20) (hm : P.Monic)
-    (h0 : P.coeff 0 = 0) (h1 : P.coeff 1 = 0)
-    (hroot : ∀ j : ℕ, 0 < j → j < 20 →
-      ∃ x : K, (Polynomial.hasseDeriv j P).eval x = 0)
-    (hunit : Polynomial.eval 1 P = 0) :
-    Polynomial.eval 1 (Polynomial.hasseDeriv 1 P) = 1 := by
-  have hfac := degree20_multiple_root_factorization P hn hm h0 h1 hroot hunit
-  rw [Polynomial.hasseDeriv_one, hfac, Polynomial.derivative_mul,
-    Polynomial.derivative_X_pow]
-  have hlin : Polynomial.derivative
-      (Polynomial.X - Polynomial.C (1 : K)) = 1 := by
-    simp
-  rw [hlin]
-  have h19zero : (19 : K) = 0 := by
-    exact (CharP.cast_eq_zero_iff K 19 19).2 (dvd_refl 19)
-  simp [h19zero]
+#print axioms degree20_centroid_simple_root_of_root_prop
 
 end Leinster.CasasAlvero
