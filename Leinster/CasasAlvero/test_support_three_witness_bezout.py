@@ -11,6 +11,7 @@ from support_three_witness_bezout import (
 )
 from verify_support_three_witness_bezout import (
     check_identity,
+    is_prime,
     witness_polynomials,
 )
 
@@ -58,6 +59,15 @@ class SupportThreeBezoutTests(unittest.TestCase):
         self.assertTrue(check_identity(support, prime, assignment, raw))
         raw[0][0][2] = (raw[0][0][2] + 1) % prime
         self.assertFalse(check_identity(support, prime, assignment, raw))
+
+
+    def test_verifier_rejects_nonprime_moduli(self):
+        for prime in (2, 3, 5, 11, 13, 97):
+            with self.subTest(prime=prime):
+                self.assertTrue(is_prime(prime))
+        for composite in (0, 1, 4, 9, 15, 21, 25, 91):
+            with self.subTest(composite=composite):
+                self.assertFalse(is_prime(composite))
 
     def test_generator_and_verifier_reconstruct_the_same_equations(self):
         for support, prime in self.CASES:
