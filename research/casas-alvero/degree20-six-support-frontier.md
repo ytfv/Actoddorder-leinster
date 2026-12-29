@@ -76,3 +76,16 @@ The output's `gradient` and `quadraticUpper` arrays are ordered by increasing su
 Attack these fourteen cases individually. First derive the full Taylor constraints from (f^{[k]}(1)=0) for every derivative witness (w_m), not just the parent equation (f(1)=0). Then determine whether the resulting initial forms force incompatible residue patterns or a Newton polygon whose root count contradicts the support. Any finite-field gcd or valuation exclusion must be checked with exact arithmetic and all degeneracies (zero coefficients, coincident witnesses, and non-squarefree reductions) handled conservatively.
 
 The size-five result is a useful template, but it cannot simply be extrapolated: five independent witness deviations now enter the local system. A timeout or an empty search over selected residue assignments is not a proof.
+
+## Reconciliation with the root-fibre lemma and later six-support work
+
+The all-unit first-order filter used above is justified by the same degree-20 root-fibre argument recorded in [size5-first-order-audit.md](size5-first-order-audit.md): modulo 19 the polynomial is (X(X-1)^{19}); the root 0 is simple and is already an exact root, so it is the only root reducing to 0. Every support-index witness is nonzero because its corresponding Hasse derivative has nonzero constant term. Hence every such witness reduces to 1 after scaling the derivative-one witness to 1. The fourteen supports above are therefore the all-unit first-order survivors, not merely one optional residue pattern.
+
+The p=13 triple reduction removes ((3,4,9,10,12,19)), since its surviving reduced support is ((3,4,19)), already excluded by the three-support certificate. The subsequent [degree-20 six-support checkpoint](degree20_six_support_checkpoint.md) reports nine further Hensel exclusions and four difficult supports:
+[
+(2,4,10,12,18,19),quad
+(3,4,10,13,18,19),quad
+(2,4,10,17,18,19),quad
+(4,10,16,17,18,19).
+]
+Those nine lifting exclusions remain specialist-reported pending independent reproduction. The exact low-degree Taylor expansions for all four remaining supports have now been independently reconstructed and checked modulo 19 in [degree20-six-support-taylor-audit.py](degree20-six-support-taylor-audit.py). That confirms the coefficient algebra only; it does not certify the finite-field tuple counts, Newton polygons, or Hensel-lifting contradictions.
