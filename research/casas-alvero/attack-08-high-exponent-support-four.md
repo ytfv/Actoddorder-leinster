@@ -22,14 +22,16 @@ Thus exponent support {r,s,t,u} corresponds to centred support {20-u,20-t,20-s,2
 The exact calculation covers two families:
 
 - {r,s,t,u} = {1,2,3,u}, for u=4,...,18: 15 supports;
-- {r,s,t,u} = {1,2,4,u}, for u=5,...,18: 14 supports.
+- {r,s,t,u} = {1,2,4,u}, for u=5,...,18: 14 supports;
+- {r,s,t,u} = {1,2,5,u}, for u=6,...,11: 6 supports.
 
 In centred-support notation these are respectively:
 
 - S = {20-u,17,18,19}, with 20-u in {2,...,16};
-- S = {20-u,16,18,19}, with 20-u in {2,...,15}.
+- S = {20-u,16,18,19}, with 20-u in {2,...,15};
+- S = {20-u,15,18,19}, with 20-u in {9,...,14}.
 
-They are 29 of the binomial(18,4)=3,060 possible support-four sets.
+They are 35 of the binomial(18,4)=3,060 possible support-four sets.
 
 ## 2. Why the elimination covers every witness pattern
 
@@ -121,7 +123,7 @@ B = -4*c - 19 + (u-1)*T.
 
 For each u=6,...,11, the remaining order-2 and order-5 resultants in QQ[c] have gcd 1. Thus the coincident-witness branch is impossible too.
 
-## 5. Reproduction and scope
+## 6. Reproduction and scope
 
 Run the full 35-support scan from the repository root:
 
