@@ -58,6 +58,10 @@ In the h(0)=0 branch, the nonempty-T formula is compatible with f(w)=0 because t
 This is a focused route to exclude the two-interior-label case with a boundary maximum. It is not yet a theorem excluding that case, and no claim is made for three or more interior labels.
 
 
+## Extra restriction from the two-endpoint obstruction
+
+The boundary maximum A and the non-centroid interior root b are both different from the centroid 0. The two-endpoint witness obstruction therefore says that A and b cannot cover every derivative order 1,…,n−2. Since A witnesses all orders below M and every order at least M has an interior witness, at least one order q∈{M,…,n−2} must be witnessed by the centroid 0. In the notation above, the b-witness set T cannot be all of {2,…,δ}. Thus in the h(w)=0 branch, T contains δ but omits at least one index in {2,…,δ−1}. This is a genuine additional restriction on the exceptional branch; it still does not by itself prove the required Hermite gcd identity.
+
 ## Exact exploratory audit
 
 The companion script two_interior_boundary_hermite_audit.py enumerates both branches above for 2≤M≤8 and 2≤δ≤8. It constructs h by the exact integer recurrence, integrates M times, imposes an M-fold root at a symbolic nonzero boundary point A, and computes the exact gcd of the resulting condition f(A)=0 with f(1)=0. It checks 1,778 branch/parameter cases and finds no common complex A in any case. This is reproducible evidence for a possible all-degree exclusion of the two-interior-label case, not a proof of that exclusion; the determinant/gcd identity for arbitrary M,δ is still missing.
