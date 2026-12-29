@@ -44,6 +44,30 @@ EXPECTED_WITNESSES = {
     15: {"A", "B", "C", "F"},
 }
 
+EXPECTED_ALL_WITNESSES = {
+    1: {"A", "B", "D", "E", "F"},
+    2: {"B", "D", "E", "F"},
+    3: {"A", "D", "E", "F"},
+    4: {"D", "E", "F"},
+    5: {"A", "B", "C", "F"},
+    6: {"A", "B", "C", "D", "E", "F"},
+    7: {"A", "B", "C", "D", "E", "F"},
+    8: {"A", "B", "C", "D", "E", "F"},
+    9: {"A", "B", "C", "D", "E", "F"},
+    10: {"D", "E"},
+    11: {"B", "D", "E", "F"},
+    12: {"A", "B", "C", "D", "E", "F"},
+    13: {"A", "B", "C", "D", "E", "F"},
+    14: {"A", "B", "C", "D", "E", "F"},
+    15: {"A", "B", "C", "F"},
+    16: {"A", "B", "C"},
+    17: {"B", "C"},
+    18: {"C"},
+    19: {"C"},
+}
+
+P5_SWAPPED = [(0, ["C", "A", "B", "F"]), (1, ["E"]), (4, ["D"])]
+
 
 def check_cross_prime_pruning() -> dict[int, set[str]]:
     """Recompute and check the finite-field label restrictions."""
@@ -62,11 +86,22 @@ def check_cross_prime_pruning() -> dict[int, set[str]]:
     assert intersections(P3_B, P17_B)[18] == set()
 
     surviving = intersections(P3_A, P17_A)
-    for order, expected in EXPECTED_WITNESSES.items():
+    for order, expected in EXPECTED_ALL_WITNESSES.items():
         assert surviving[order] == expected, (
             f"unexpected cross-prime labels at Hasse order {order}: "
             f"{surviving[order]}"
         )
+    for order, expected in EXPECTED_WITNESSES.items():
+        assert surviving[order] == expected, (
+            f"unexpected high-order labels at Hasse order {order}: "
+            f"{surviving[order]}"
+        )
+
+    # The p=5 D/E swap must preserve the entire cross-prime table, not merely
+    # the list of empty orders.
+    for p3 in (P3_A, P3_B):
+        for p17 in (P17_A, P17_B):
+            assert intersections(p3, p17, P5_SWAPPED) == intersections(p3, p17)
     return surviving
 
 
