@@ -2,6 +2,8 @@
 
 **Status.** This is an unconditional exact reduction of a hypothetical nontrivial CA polynomial to a marked multipoint interpolation problem in a half-plane. The remaining interpolation nonvanishing statement is explicitly conjectural and is not used as a theorem. No full proof or counterexample is claimed.
 
+This is complementary to [reduced_euler_beta_witness_capacity.md](reduced_euler_beta_witness_capacity.md): that note anchors at a maximum-multiplicity root and proves rootwise jet-capacity bounds; the present reduction anchors at an arbitrary boundary root and constructs a full consecutive witness sequence, including the initial repeated maximum-root block when the maximum is interior.
+
 ## 1. Normalize at a boundary root
 
 Let f be a nontrivial monic Casas–Alvero polynomial of degree n. Choose any root B on the relative boundary of the convex hull of its distinct roots, and let m be its multiplicity. Such a boundary root exists. Translate B to 0 and rotate coordinates so that a supporting line through 0 has all roots in the closed right half-plane. Then
