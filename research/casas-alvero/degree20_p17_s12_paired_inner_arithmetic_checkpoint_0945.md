@@ -1,0 +1,55 @@
+# Paired p17 s=12 checkpoint for masks 6400 and 6592
+29 Dec 2026, arithmetic worker. This is a scoped computational proof note, not a proof of full degree 20 or of unrestricted Casas–Alvero. Remaining generic repeated OUTER phase at s=12 is assigned separately to algebra. The finite-field phase classifications attributed to geometry/r3audit/algebra are their independently computed residue classifications; this note records the lift equations, certificates and the corrected distinction between masks. Tool runtime reset destroyed the worker's private JS store, so the tables below preserve exact arithmetic outcomes for reconstruction; they are not a standalone executable certificate.
+
+## Setup
+For m=6, n=20, at p=17, normalize the actual centroid=1 and repeated root=0. For masks J containing 17,18, centroid and cluster reduction are fbar=X^17(X-1)^3. In both rows here the binary labels have b12=13, b13=3, b14=12, b16=1, b17=-1,b18=1,b19=-1,b20=1, and b6..11=0, b15=0 mod17. The free heavy witnesses are y6..11,y15. In mask6400 the p17 free label word is 0000001101 on F=(6,7,8,9,10,11,12,13,15,16); its free light witnesses y12,y13,y16 are noncentroid. In mask6592 row00000001 on F=(6,7,8,9,10,11,15,16), y12,y13 are exactly the centroid, and only y16 is free light. All noncentroid light deviations from 1 have v17=1/2 because f'(1)/17=6 mod17, H3 f(1)=1 mod17 and H2 f(1) divisible17. Their leading deviations are opposite, with d²/17=-6=11. At most two distinct free light actual roots.
+
+Use b20=1, b_i=-sum_{j>i} binom(20-i,j-i)b_j y_i^(j-i); A_i=binom(20,i)/17 for 6<=i<=16. E17=sum_{i=6..20} ((binom(20,i)-binom(3,i-17))/17)b_i, with out-of-range binomial zero. H17 f(1)=0, so E17=0 exactly. Binary E17=-327522, E17/17=12 mod17. Pure-heavy leading triangular homogeneous forms mod17, taking light vars exactly1:
+E1=6(y11-y15);
+after setting y11=y15=t, E2=-(y10-t)^2;
+after y10=t, E3=8(y9-t)^3;
+after y9=t, E4=(y8-t)^4;
+after y8=t, E5=5(y7-t)^5;
+after y7=t, E6=3(y6-t)^6.
+Expand light variables 1+d_i; taking weights heavy2 (outer depth1/5), light5, all mixed terms vanish through weight<10. At weight10 the only light term is 5d13²; at weight12 the light terms are (3y11+9y15)d13². Hence the leading pure-light+constant residue divided by17 is 12+5*11=16 for6400, but **12 for6592**, because d13=0 exactly. Never transfer a lift across these masks without that correction. p5 label sieve for6400 has y10 nonzero (all 5127 patterns S10=±1), hence also6592 by its additional fixed witness constraints. In particular, a zero residual phase at y10 must correspond to a deeper actual nonzero root.
+
+## Simple nonzero common OUTER phase
+Let q=y11=y15 (simple phase implies exact equality), v17(q)=1/5. Successively E2,E3,E4 (strictly below valuation1) force y10=y9=y8=q exactly; again phase simplicity. Put u=y7/q; c12=1 normalized, actual scale A12*b12=8. Lower scaled coefficients c11=5,c10=15,c9=1,c8=2,c7=u+15u²+2u³+16u⁴+7u⁵. H(z)=sum_{i=6..12}c_i z^(i-6)-P1 z^11, P1=sum c_i. Root q gives 17/q^5=1/(8P1) mod17. E5 tie gives P1=1/[5*8*(u-1)^5] for6400; for6592 P1=1/[8*(u-1)^5]. u=1 impossible; c6=P1-sum c7..12. Impose uH(u)=0 (u=0 permitted). Clearing denominator:
+- 6400 factors u(u-1)(u+1) and irred9 ascending [15,0,3,3,1,13,12,10,5,1]; u=0,-1 and degree9 have c6 nonzero; gcd(H,H6)=1 each.
+- 6592 factors u(u-1), irred2 [9,5,1], irred8 [16,9,1,13,9,1,15,7,1]; all three valid factor classes c6 nonzero, gcd(H,H6)=1.
+Here H6=Σ binom(i,6)c_i z^(i-6), and y6 must be a nonzero phase because c6≠0 and actual y6 nonzero. Contradiction.
+
+## All-low-inner, simple nonzero anchor
+If all selected heavy roots deeper than outer depth1/5, inner degree12 factor (6 fixed zero multiplicity) obeys local CA char17 for y6..11. If y11 has nonzero simple phase, E1 implies y15 same actual root t. Normalize t=y11=y15, beta=v17(t)>1/5. E2..4 plus constant+light² above imply beta is one of 1/2,1/3,1/4: if k beta<1, successive simple equal phases force preceding high labels exactly t; if the next degree exceeds1 the nonzero constant+light² is isolated. beta≥1 impossible as E1 cancels exactly and all heavy higher terms have depth>1. At tie k=2/3/4 respectively y10/y9/y8 differs from t. Let u be the corresponding phase, L=17/t^k. For6400 L=- (u-1)^2,8(u-1)^3,(u-1)^4 respectively. For6592 L=(u-1)^2/12,-8(u-1)^3/12,-(u-1)^4/12 respectively. Light d²/t^k=11L.
+
+### Lift equations
+Use formal epsilon with t=epsilon^h, p=epsilon^(kh)L, h=2 when k=3, otherwise h=1. Let light deviations epsilon^(kh/2) D_i, D_i=±D, D²=11L. One common actual root per simple phase, distinct repeated roots treated by divided difference. Unknowns: independent non-anchor phase ratios, D for each chosen actual light root, L. For each digit recursively compute b_i with y_i=t*z_i for low free heavy, y15=t, free light 1+epsilon^(kh/2)D_i, J fixed1. Use coefficients modulo17^5 lifted from finite field; replace carries 17=epsilon^(kh)L digitwise. Normalize E17 by epsilon^(kh). Root G(z)=f(tz)/(17*t^12*z^6) at each distinct marked nonzero phase; for terms i<=16 use A_i b_i t^(i-12) z^(i-6); for i>=17 use binom(20,i)b_i epsilon^(h(i-12)-kh)/L * z^(i-6). Include light equations [f(1+d)-f(1)]/(d*epsilon^(kh)), expanding binomially before carry. For repeated split phase, replace duplicate root equation by divided G. The listed nonzero projected residual means the augmented linear system is inconsistent over indicated finite field; all lower digits consistent where stated. All outer unmarked roots need not be introduced in this chart. Full rank means no smaller fractional perturbation.
+
+### beta=1/4
+Geometry and r3audit independently classified: normalize y11=y10=y9=1, v=y8≠1, c12..9=(1,5,15,1), c8 from H8 recurrence; P(1)=P(v)=0 determine c7,c6. For v≠0, resultant gcd factors (v+3)(v+5)^2(v-8)^2; v=0 separately gives c7=0. Four tuples y6..11: (14,0,0,1,1,1),(14,0,14,1,1,1),(1,8,12,1,1,1),(1,8,8,1,1,1). Additional y6 phase0 tuples at v8/12 have P0 simple, active deeper y6 contradiction by degree7 local H6. For6400 first two full-rank first digit residuals 12 and 9/10 (sign of d13 relative d12). For6592 residues13,15 (both signs of sole light D). Last two singular: c12 actual8,c13/c12=10; normalized G at roots1,a=y7/t,b=y8/t. For (a,b)=(8,12) Jacobian has zero projected rows G(1),G(b), tangent kernel db=4da, pure tangent quadratic vector C2=(2,13,3); for (8,8) shared ratio, C2=(2,13,13), all first derivatives zero. 6400 first t forcing B=(15,9,10) or (15,3,3); determinants in projected rows 1,b are8,2 nonzero. 6592 B=(0,13,5) or (0,7,7), determinants7,3. Therefore no fractional scale balances either, via leading q/t forcing or tangent square, even when H phase12 repeated.
+
+### beta=1/3
+Geometry/r3audit exact simple-anchor classification: y10=y11=1, y9 differs. Tuples (7,7,0,2,1,1),(8,8,3,8,1,1),(6,1,6,12,1,1), all squarefree (zero-phase candidates with active y6 deeper excluded via degree7, repeated anchor classified separately). For generic y9=u!=0,1 and novel y8=v, c7 from P(u), c6 from P(1), T=P(v)/((v-1)(v-u)); interpolation of Res_v(T,Res(P,H6)),Res_v(T,c7 Res(P,H7)) degree140 each, gcd (u-8)(u-12), giving v3/6. Degenerate y8 in {0,1,u} gives first tuple and no other simple candidates.
+All joint lifts full rank, second epsilon-digit projected residual for6400 respectively7/8,1/9,6/7 by light d13 sign. For6592 residues8,9,7, both possible residue signs. epsilon^6=17/L formal as above.
+
+### beta=1/2
+Normalize y11=1 and u=y10≠1. Geometry exact phase partition classification ≤2 novel nonzero phases among y10,y9,y8; r3audit three-novel resultant projection gcd_a=(a+6)^30, specializing a11 gives gcd_c=c² only, incompatible distinct nonzero c. Any y10 phase0 with P0≠0 is ruled out by p5 actual nonzero. One multiple-zero P=x^4(x-1)(x-11) has y6..9 inside deeper degree10 CA factor. Full GF17 classification by geometry+r3audit is y6=y8=y9=s,y7=5s (other higher mult phase impossible). Normalize deeper c10=1,c11=2 eta+o(eta), eta=s/t; normalized G at roots1,5 Jacobian in y7/s [16,10], first eta forcing [5,13], determinant12 nonzero. Higher c12 O(eta²), high x17 correction depth7v(s)-2>v(eta). This multiscale obstruction transfers unchanged.
+
+Remaining tuples and first-digit projected residues. The 6400 pair is by sign d13 relative d12; 6592 value for both sole-light signs:
+- (5,3,1,0,11,1): 4/8; paired8.
+- (1,11,0,1,10,1):8/11; paired11.
+- (15,11,0,1,10,1):6/3; paired3.
+- (2,0,1,1,8,1):11/8; paired8.
+- (1,0,11,11,11,1):9/13; paired13.
+- (1,4 or10,10,0,2,1):11/13; paired13.
+- (1,11,15,1,10,1):15/5; paired5.
+- (15,11,15,1,10,1):5/10; paired10; if y6 and y8 distinct actual roots with repeated phase15, replace duplicate root G by divided difference, residual15/6; paired6.
+- (1,5,12,5,12,1):8/8; paired8.
+- (1,1,11,6,11,1):15/3; paired3.
+- (16+5a,0,16+5a,a,a,1), a²+4a+10=0, embed a=15+4theta,theta²=6: residues [14,5]/[10,3] ascending theta coeffs; paired [10,3].
+For6400 D=theta(u-1); paired D=±5(u-1), because L=(u-1)²/12. Other repeated phases single marked group and full joint Jacobian. All nonzero residues.
+
+## Inner anchor phase0 / repeated
+Algebra independently handled repeated nonzero inner anchor P'(1)=0 phase classification; geometry confirmed ≤2 novel impossible (only projected phase a11 degenerate, P simple zero where H6 active deeper impossible), algebra reports all remaining repeated inner modes excluded. This note relies on that phase classification rather than asserting new proof.
+For b=y11=y15 phase0, y10 phase0 actual nonzero forces P0=0; algebra audited all possible low outer pivots via prior outer b0 Q7/Q8/Q9 resultants specialized K=0, none. If b=0 and P0≠0, y11=y15 exact0 and y10 actual nonzero phase normalized1; beta=1/2. Coefficients c12=1,c11=0,c10=2,c9=14u+u³ (u=y9), c8 from H8(v), v=y8. For u,v distinct nonzero≠1, use P(1)=P(u)=P(v)=0 to determine c6,c7,c8, then T=H8(v). Double interpolation over GF17³ (x³+x+3) of Res_v(T,Res_z(zP,H6/H7)) gives degrees160,140, gcd u^6(u-1)^2(u²+5u+5). Over quadratic u field, tower split T into degrees1/3 removed by H7/H6 gcd1 respectively. For u=0,1 and novel v, resultant gcds (v²+3)^2 and v-8. First yields P zero mult2, y6,y7 inside deeper degree8 CA impossible. Second is genuine residual (10,0,8,1,1,0), coefficients c6..12=[3,0,13,15,2,0,1] (do NOT claim intrinsic absence). Algebra handled u≠0,1 v∈{0,1,u} and u0/1 v0/1; further genuine simple extension u²+2u-2=0, y6=8+11u,y7=1+2u,y8=y9=u,y10=1,y11=0. Embed u=16+3theta,theta²=6. Both masks corrected light lifts: 6400 base tuple L=-1,D²=6, first digit residual8 all signs; extension algebra first root Jacob inconsistent. 6592 base and extension L=1/12=10,D=±5, first digit residual8,[13,9] respectively. Algebra confirms all other local b0 with residual zero capacity eliminated (outer pivot y6,7,8,9,10 impossible K0 or degree7/8 active deeper).
+Thus both paired **all-selected-heavy-inner** branches and simple nonzero common outer phase branches closed in the scoped phase classifications. Generic repeated OUTER branch remains separately assigned; this note does not claim the whole masks or degree20.
