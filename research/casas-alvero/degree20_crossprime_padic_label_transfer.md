@@ -151,3 +151,27 @@ The proof above gives a route to this lemma. A formalisation should make explici
 ## 5. Scope
 
 Even after this bridge is fully verified, the current six-root exclusion also depends on the degree-20 multiplicity cap \(M\le6\) and on the upstream p=2,3,5,17,19 residue-profile classifications. The cap is supplied by a recent computer-assisted preprint, not by this PR. No claim is made here that the unrestricted Casas–Alvero conjecture is solved.
+
+
+## Formalized finite components on the ACT branch
+
+The purely algebraic affine-invariance statement is now isolated in
+`Leinster/CasasAlvero/AffineHasse.lean`. It proves, with no project-specific
+axioms, that
+[
+H^{[k]}(f(aX+b))(x)=a^k H^{[k]}f(ax+b),
+]
+and hence that a nonzero affine scale preserves and reflects Hasse-witness
+zeroes at corresponding points.
+
+The finite residue/witness calculations are imported into
+`Leinster/CasasAlvero/CrossPrimeWitnessSieve.lean`. This module kernel-checks
+the p=2,3,5,17,19 residue models, the rejected partition patterns, all 19
+same-label witness intersections, and the 24-assignment count. It is imported
+by `Leinster/CasasAlvero.lean` so the ordinary Lean library build includes
+these declarations.
+
+These formalizations do not prove the labelled p-adic reduction lemma above:
+the algebraic-point / number-field step, extension of p-adic valuations,
+integral normalization, residue-block construction, and external M≤6 input
+remain mathematical dependencies outside the current Lean development.
