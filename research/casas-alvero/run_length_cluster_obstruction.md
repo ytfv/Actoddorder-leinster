@@ -45,7 +45,7 @@ The lemma applies to every run, not just the initial one. It says what a long ru
 
 ## 3. A sharp coarse model with no long run
 
-Fix an integer \(q\ge5\), let \(n=\ell q\) with \(\ell\ge2\), and put
+Fix a prime \(p\), an exponent \(e\ge1\) with \(q=p^e\ge5\), and an integer \(\ell\ge2\) with \(p\nmid\ell\). Let \(n=\ell q\), so \(q\) is the exact \(p\)-power dividing \(n\), and put
 \[
 M=(\ell-1)q,\qquad \delta=q.
 \]
@@ -55,13 +55,13 @@ Consider the following root/multiplicity data:
 
 For the complex geometry, choose \(b_1,b_2,b_3\) as the vertices of a large triangle centred at zero, and choose \(b_4,\ldots,b_q\) as the vertices of a sufficiently small regular \((q-3)\)-gon centred at zero (for \(q-3=2\), use an antipodal pair). All the latter points and \(a_0\) are strictly inside the triangle. Thus there are exactly three displayed boundary labels, all assigned witness labels below are interior, and the weighted centroid is \(a_0=0\).
 
-At a place above the prime whose exact power in \(n\) is \(q\), use the following *abstract residue-block profile*:
+At a place above \(p\), use the following *abstract residue-block profile*:
 \[
 C_0=\{a_0\},\quad \mathrm{mass}(C_0)=M;
 \qquad
 C_1=\{b_1,\ldots,b_q\},\quad \mathrm{mass}(C_1)=q.
 \]
-Both block masses are divisible by \(q\). Give the two blocks distinct residues, so their mutual distance is the root diameter. This is the extremal two-block mass pattern left open by the p-adic lower bound when \(\delta=q\).
+Both block masses are divisible by \(q\). Give the two blocks distinct residues, so their mutual distance is the root diameter. This is the extremal two-block mass pattern left open by the p-adic lower bound when \(\delta=q\). This residue partition is stipulated as abstract data; no claim is made here that the chosen archimedean point configuration has been realized by algebraic numbers with this p-adic reduction.
 
 Now assign the \(\delta=q\) high-derivative indices as follows:
 \[
