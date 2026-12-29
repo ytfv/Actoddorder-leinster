@@ -108,7 +108,7 @@ c=\frac1n\sum_i m_i a_i
 is the weighted centroid, then \(P_1(X)=n(X-c)\) and \(Q_1(X)=X-c\). The CA condition at derivative order \(n-1\) forces \(c=a_{i_0}\) for a unique root label \(i_0\). Consequently
 \[
 1\notin S_{i_0},\qquad 1\in S_i\ (i\ne i_0),\qquad 1\in K_{i_0}.
-\tag{9}
+\tag{8a}
 \]
 By (4), the support of row \((i,j)\) is exactly the translate \(j+S_i\).
 
@@ -136,7 +136,7 @@ Equations (6)–(11) are a rank-independent restriction on the complete witness 
 
 ### Why Hall alone does not close the gap
 
-The set conditions \(0,\delta_i\in S_i\), \(K_i\cap S_i=\varnothing\), the witness partition, the unique-centroid rule (9), and all Hall inequalities still do not force a positive carry cost as abstract finite-set conditions. Take \(n=4\), multiplicities \((m_1,m_2,m_3)=(2,1,1)\), so \(M=2,\delta=2\), and choose
+The set conditions \(0,\delta_i\in S_i\), \(K_i\cap S_i=\varnothing\), the witness partition, the unique-centroid rule (8a), and all Hall inequalities still do not force a positive carry cost as abstract finite-set conditions. Take \(n=4\), multiplicities \((m_1,m_2,m_3)=(2,1,1)\), so \(M=2,\delta=2\), and choose
 \[
 S_1=\{0,2\},\qquad S_2=\{0,1,3\},\qquad
 S_3=\{0,1,2,3\}.
@@ -146,7 +146,12 @@ These have the required endpoints \(\delta_1=2,\delta_2=\delta_3=3\), the unique
 (1,0)\mapsto0,\quad (1,1)\mapsto1,\quad
 (2,0)\mapsto3,\quad (3,0)\mapsto2.
 \]
-Thus every Hall inequality holds, but for \(p=2\) every matched addition \(j+(\sigma(i,j)-j)\) has zero carries, so the minimum carry statistic in (16) is \(0\). This is only an abstract support pattern; it is not asserted to arise from a polynomial. In fact, the pattern's crucial extra zero \(Q_2(a_2)=0\) must be ruled out using the common algebraic origin of all \(G_i\), not Hall or carry combinatorics alone.
+Thus every Hall inequality holds, but for \(p=2\) every matched addition \(j+(\sigma(i,j)-j)\) has zero carries, so the minimum carry statistic in (16) is \(0\). This is only an abstract support pattern; it is not asserted to arise from a polynomial. In fact, its extra zero \(Q_2(a_2)=0\) is impossible for this multiplicity profile once the centroid relation is imposed: after translating the centroid root \(a_1\) to \(0\), the weighted centroid equation forces \(a_3=-a_2=: -u\), and
+\[
+f(X)=X^2(X-u)(X+u)=X^4-u^2X^2,\qquad
+Q_2(X)=\frac{6X^2-u^2}{12}.
+\]
+Thus \(Q_2(a_2)=5u^2/12\ne0\). This identifies precisely the additional algebraic relation that the abstract support model forgets.
 
 ## 4. Exact hostile test: total zero-incidence bounds fail
 
