@@ -1,0 +1,15 @@
+# Uniform annulus exclusion for hypothetical Casas–Alvero roots
+
+**Proved genuine all-degree geometric restriction, with arbitrary distinct root count.** Let f nontrivial CA, maximal root alpha of multiplicity M, deficiency delta=n-M. Assume M>=delta. Let R=max_{a_j!=alpha}|a_j-alpha|, rho=min_{a_j!=alpha}|a_j-alpha|>0. Then necessarily
+```
+R/rho >= 1+(M-delta+1)/[(delta-1)delta]
+```
+when delta>=2 (delta=1 is impossible already). Thus sufficiently thin annular nonmaximal roots cannot form counterexamples, independently of how many labels they occupy.
+
+Proof. For any other root a_i of multiplicity m_i, set b=a_i-alpha, e=delta-m_i. Its translated coefficient polynomial G_i(t) has M factors (1+bt) and e other factors (1+b(1+c_j)t), with c_j=−(a_j-alpha)/b indexed by multiplicity occurrences other than alpha,a_i. Then |c_j|<=R/rho. The coefficient g_{k,i}/b^k is symmetric multiaffine in these e occurrences. By the Grace–Walsh–Szego coincidence theorem on the closed disk, if this coefficient vanishes then it also vanishes at a common c with |c|<=R/rho. The resulting univariate expression, y=1+c, is
+```
+sum_{j=0}^{min(e,k)} binom(e,j) binom(M,k-j) y^j.
+```
+For 1<=k<=M, all displayed coefficients positive, including constant. Its roots are strictly negative real: this is elementary symmetric e_k in M variables specialized to1 and e variables specialized to y, which is real stable, hence diagonal avoids upper half-plane (real coefficients and positive constant imply strictly negative real roots). For e=0 coefficient nonzero. Otherwise Enestrom-Kakeya lower modulus bound for roots in y is min A_j/A_(j+1)=(M-k+1)/(e k), as ratios (j+1)(M-k+j+1)/[(e-j)(k-j)] increase. Therefore |c|=1+|y|>=1+(M-k+1)/(e k). If R/rho is smaller no such witness a_i can cover k. At k=delta<=M, the maximal root has top g_{delta,alpha} nonzero by exact multiplicity, hence some other root must witness. Since e<=delta-1 this gives the asserted lower annulus ratio. Same calculation gives witness-specific radial depth constraints at each k<=M.
+
+No uniform contradiction when R/rho is large or M<delta. Classical theorem use, restricted exclusion, no general proof or novelty claim.
