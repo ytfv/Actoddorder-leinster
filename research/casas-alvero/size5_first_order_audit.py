@@ -1,3 +1,12 @@
+"""Diagnostic only: deliberately relaxes the residue-zero Hensel obstruction.
+
+The 32 supports / 53 active-subset pairs printed here are NOT actual CA
+candidate cases. For an actual degree-20 CA polynomial with support U∪{19},
+the reduced polynomial is x(x-1)^19. Since zero is simple and f(0)=0
+exactly, Hensel uniqueness forces every support-index witness to reduce to
+1. Thus the actual active subset must be all of U; see
+size5-first-order-audit.md.
+"""
 from itertools import combinations
 from math import comb
 
@@ -6,7 +15,6 @@ N = 20
 
 
 def all_one_recurrence(active):
-    """Return c_m modulo 19 for the normalized witness recurrence y_m=1."""
     c = {0: 1}
     for m in active:
         c[m] = -sum(comb(m, j) * value for j, value in c.items())
@@ -14,7 +22,6 @@ def all_one_recurrence(active):
 
 
 def obstruction(active):
-    """The residue of -1 + sum W(m)c_m, computed as an integer."""
     c = all_one_recurrence(active)
     total = -1
     for m in active:
@@ -25,47 +32,41 @@ def obstruction(active):
 
 
 def elementary_support_filter(U):
-    # The support is U union {19}; these are the existing necessary
-    # conditions from reductions modulo 2, 5, and 17.
     S = set(U) | {19}
-    p2 = bool(S & {4, 16})
-    p5 = 10 in S or {5, 15} <= S
-    p17 = bool(S & {3, 17}) or {2, 18} <= S
-    return p2 and p5 and p17
+    return (bool(S & {4, 16})
+            and (10 in S or {5, 15} <= S)
+            and (bool(S & {3, 17}) or {2, 18} <= S))
 
 
-def compatible_active_subsets(U):
+def relaxed_active_subsets(U):
     return [
-        A
-        for size in range(1, len(U) + 1)
+        A for size in range(1, len(U) + 1)
         for A in combinations(U, size)
         if obstruction(A) == 0
     ]
 
 
 def main():
-    supports = [
-        U for U in combinations(range(2, 19), 4)
-        if elementary_support_filter(U)
-    ]
+    supports = [U for U in combinations(range(2, 19), 4)
+                if elementary_support_filter(U)]
     assert len(supports) == 58
-
     scenarios = [(U, A) for U in supports
-                 for A in compatible_active_subsets(U)]
-    survivors = sorted({U for U, _ in scenarios})
-    assert len(survivors) == 32
+                 for A in relaxed_active_subsets(U)]
+    relaxed_supports = sorted({U for U, _ in scenarios})
+    assert len(relaxed_supports) == 32
     assert len(scenarios) == 53
     assert sum(len(A) == 2 for _, A in scenarios) == 27
     assert sum(len(A) == 3 for _, A in scenarios) == 21
     assert sum(len(A) == 4 for _, A in scenarios) == 5
-    assert sum(obstruction(U) == 0 for U in supports) == 5
 
+    actual = [U for U in supports if obstruction(U) == 0]
+    assert len(actual) == 5
     print(f"elementary-filter supports: {len(supports)}")
-    print(f"corrected support survivors: {len(survivors)}")
-    print(f"active-subset scenarios: {len(scenarios)}")
-    for U in survivors:
-        active = compatible_active_subsets(U)
-        print(f"{U}: {active}")
+    print(f"relaxed diagnostic supports (not actual cases): {len(relaxed_supports)}")
+    print(f"relaxed diagnostic pairs (not actual cases): {len(scenarios)}")
+    print(f"actual all-active first-order survivors: {len(actual)}")
+    for U in actual:
+        print(U)
 
 
 if __name__ == "__main__":

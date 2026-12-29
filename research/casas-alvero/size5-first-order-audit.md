@@ -1,69 +1,54 @@
-# Audit correction: degree-20 five-support residue sieve
+# Audit of degree-20 five-support residue sieve: apparent gap resolved
 
 **Date:** 2026-12-29  
-**Status:** Exact first-order correction, independently derived and reproduced. This does not exclude any of the 32 remaining support patterns and is not a degree-20 solution.
+**Status:** The suspected missing active-subset cases are ruled out by a simple-root Hensel argument. The original all-active condition G(U)=0 is necessary. The five supports in size5_taylor.py are therefore not missing the zero-residue cases. This note corrects the earlier diagnostic audit; it does not claim that the remaining five-support cases have all been excluded.
 
-## The issue
+## The apparent issue
 
-The current size-five script enumerates supports of the form S=U∪{19}, with |U|=4, and retains U only when G(U)=0, where G(U) is computed by assuming every witness y_m for m∈U reduces to 1 modulo 19.
+The normalized reduction modulo 19 has roots with residues 0 and 1. At first sight, this seems to allow a proper nonempty subset A⊊U of coefficient indices to have witnesses reducing to 1, with the remaining witnesses reducing to 0. A relaxed exact enumeration of this possibility leaves 32 supports and 53 pairs (U,A).
 
-That is only the case in which all four lower-index witnesses have residue 1. The reduction does not force this: each witness can reduce to 0 or 1. The necessary condition must be imposed on the nonempty active subset
-A={m∈U : y_m≡1 mod 19}, not automatically on all of U.
+That relaxation omits an important fact: zero is a simple root of the reduced polynomial, and zero is already an exact root of the original polynomial.
 
-## Derivation of the corrected condition
+## Why every support-index witness reduces to 1
 
-Use the normalized binomial basis
+Write
 \[
 f(x)=\sum_{m=0}^{20}\binom{20}{m}b_mx^{20-m},
-\quad b_0=1,\ b_1=b_{20}=0.
+\quad b_0=1,\ b_1=b_{20}=0,
 \]
-The support is S=U∪{19}. Choose a prime-19 valuation normalization making all roots integral and at least one root a unit. Since 19 divides \binom{20}{m} for 2≤m≤18, the reduction of f is
+and suppose the support is S=U∪{19}. Normalize at the 19-adic valuation so all roots are integral and at least one root is a unit. Since 19 divides \binom{20}{m} for 2≤m≤18, the reduction is
 \[
 \bar f(x)=x^{20}+20\bar b_{19}x.
 \]
-The unit-root condition forces b_19 to be a unit. The root y_19 shared by f and f' is also a unit: after dividing f'(y_19)=0 by 20, the equation is
+The unit-root condition forces b_19 to be a unit. Let y_19 be the common root of f and f' (equivalently, of the first Hasse derivative). Its equation is
 \[
 \sum_{m=0}^{19}\binom{19}{m}b_my_{19}^{19-m}=0.
 \]
-If y_19 were in the maximal ideal, every term except b_19 would be in that ideal, a contradiction. Scale y_19 to 1. The derivative equation then gives b_19≡−1 (mod 19), so
+If y_19 were in the maximal ideal, every term except b_19 would lie in that ideal, impossible. Hence y_19 is a unit; scale it to 1. Its derivative equation gives b_19≡−1 (mod 19), and therefore
 \[
 \bar f(x)=x^{20}-x=x(x-1)^{19}.
 \]
-Thus every root, and in particular every witness y_m, reduces to either 0 or 1.
 
-The normalized Hasse-derivative recurrence is
-\[
-b_m=-\sum_{j<m}\binom mj b_jy_m^{m-j}.
-\]
-For m∈U with y_m≡0, this gives b_m≡0. For m∈U with y_m≡1, it gives
-\[
-b_m\equiv-\sum_{j<m}\binom mj b_j\pmod {19}.
-\]
-Consequently the residues b_m are exactly the recurrence c_m(A) obtained by running the all-ones recurrence only on the active subset A; indices outside A have residue zero.
+Now let m∈U and let y_m be its CA witness. It is a root of f, so its residue is either 0 or 1. But 0 is a simple root of \bar f, since \bar f'(0)=-1. Hensel's lemma says there is exactly one root of f in the residue class 0. Since f(0)=0 exactly, that unique root is 0 itself. If y_m reduced to 0, it would follow that y_m=0. The normalized derivative equation at y_m=0 has constant term b_m, so it forces b_m=0, contrary to m∈U being in the actual support. Thus every y_m with m∈U reduces to 1.
 
-Finally, f(1)=f'(1)=0 and elimination of b_19 give
+This proves that the active subset A is necessarily all of U. The all-ones recurrence used in size5_taylor.py is the correct one for every actual five-support CA candidate.
+
+## Correct first-order condition
+
+With every y_m≡1, the recurrence
+\[
+b_m=-\sum_{j<m}\binom mj b_jy_m^{m-j}
+\]
+reduces to the all-ones recurrence c_m(U). Eliminating b_19 between f(1)=0 and f'(1)=0 gives
 \[
 -1+\sum_{m\in U}W(m)b_m=0,
-\qquad
+\quad
 W(m)=\frac{\binom{20}{m}-20\binom{19}{m}}{19}.
 \]
-Reducing modulo 19 yields the necessary condition
-\[
-G(A):=-1+\sum_{m\in A}W(m)c_m(A)\equiv0\pmod {19}.
-\]
-The active set A cannot be empty, since then the left side is −1. There is no justification for replacing A by all of U.
+Reduction modulo 19 gives G(U)=0. Thus the original filter in size5_taylor.py is justified. Its five U values are the correct survivors of this particular first-order necessary condition, after the elementary 2-, 5-, and 17-filters.
 
-## Exact enumeration
+## Diagnostic script and correction
 
-Applying the already-used elementary support conditions at 2, 5, and 17 to S=U∪{19} leaves 58 four-element sets U. Testing G(A)=0 for every nonempty A⊆U leaves:
+size5_first_order_audit.py intentionally computes the over-relaxed subset count (32 supports, 53 pairs) as a diagnostic. Those pairs are not actual CA scenarios: every proper subset A⊊U includes an index whose witness would reduce to 0, which the simple-root Hensel argument rules out. Do not cite the 32/53 count as an enlargement of the true candidate frontier.
 
-- **32** support sets U;
-- **53** compatible active-subset scenarios (27 of size 2, 21 of size 3, and 5 of size 4).
-
-The existing all-active filter G(U)=0 leaves only five supports. It therefore omits 27 supports that pass the corrected necessary condition. The exact reproducible enumeration is in size5_first_order_audit.py.
-
-This identifies a coverage gap in the current size-five search, not a counterexample to any of its individual calculations. In particular, its Taylor and local-lifting checks for the five all-active supports may remain valid in those cases; they do not yet cover all 53 active-subset scenarios.
-
-## Next proof obligation
-
-Extend the Taylor/Hensel analysis to each of the 53 pairs (U,A), including the witnesses reducing to zero. Keep the support U distinct from the active subset A throughout. Do not claim the degree-20 five-support case excluded until every scenario is either rigorously eliminated or shown impossible by a common lemma.
+The remaining work is to audit the subsequent Taylor, finite-field, and Hensel-lifting eliminations for the five actual supports. No degree-20 solution or full Casas–Alvero proof is claimed.
