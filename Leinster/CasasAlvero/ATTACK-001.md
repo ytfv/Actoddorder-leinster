@@ -175,5 +175,5 @@ After that, the three-distinct-witness case for \(|S|=3\) remains the next unres
 - Re-derived the support-index Hasse-derivative recurrence (1).
 - Reduced the \(t=2\), \(|S|=3\) scenario to the three assignments (2) and the two univariate equations (3).
 - Ran the exact bounded SymPy gcd scan through degree 24: 26,565 assignments, no positive-degree gcd.
-- Added a recurrence-based modular-certificate scanner; per-degree local runs through degree 60 gave 1,365,378 certificates and no uncertified cases. The repository CI rerun is pending.
+- Added a recurrence-based modular-certificate scanner; per-degree local runs through degree 70 gave 2,593,503 certificates and no uncertified cases. The repository CI rerun is pending.
 - No all-degree theorem has been proved. The uniform coprimality statement and the \(t=3\), \(|S|=3\) scenario remain open.
