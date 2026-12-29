@@ -140,11 +140,38 @@ D=-15504,\qquad A=2c-46494,\qquad B=61997-3c.
 \]
 The resultants for derivative orders 2 and 4 have gcd 1 in \(\mathbb Q[c]\). Thus this support is also excluded.
 
+### The family \(S=\{1,2,3,u\}\), \(4\le u\le12\)
+
+The exact calculation was extended to every \(u=6,\ldots,12\). Together with the existing \(u=4,5\) computations, all nine supports in this family are excluded. For each of them:
+\[
+\Delta(z)=z(z-1)^2,\qquad
+\gcd(\Delta,A_0,B_0,C_0)=z(z-1)^2,
+\]
+the two generic-branch resultants have degrees \(471\) and \(451\), and
+\[
+\gcd(R_2,R_3)=z^{37}(z-1)^{74}.
+\]
+Thus no nonsingular solution with \(z\ne0,1\) exists, and the only consistent singular value other than the impossible \(z=0\) is \(z=1\). The coincident-witness branch \(z=1\) was checked separately for every \(u\); its two remaining resultants, as polynomials in the free coefficient \(c=C\), have gcd \(1\).
+
+The exact parameter solutions in the \(z=1\) branch for the newly checked cases are:
+
+| \(u\) | \(A(c)\) | \(B(c)\) | \(D\) | gcd of the two \(z=1\) resultants |
+|---:|---|---|---:|---:|
+| 6 | \(c-155022\) | \(193781-2c\) | \(-38760\) | \(1\) |
+| 7 | \(c-387582\) | \(465101-2c\) | \(-77520\) | \(1\) |
+| 8 | \(c-755802\) | \(881771-2c\) | \(-125970\) | \(1\) |
+| 9 | \(c-1175702\) | \(1343661-2c\) | \(-167960\) | \(1\) |
+| 10 | \(c-1478030\) | \(1662785-2c\) | \(-184756\) | \(1\) |
+| 11 | \(c-1511622\) | \(1679581-2c\) | \(-167960\) | \(1\) |
+| 12 | \(c-1259682\) | \(1385651-2c\) | \(-125970\) | \(1\) |
+
+The support_four_examples.py script now checks both branches for all nine values \(u=4,\ldots,12\), as well as the separate support \(\{1,2,4,5\}\). No claim is made about \(u\ge13\) or about supports with \(s>2\).
+
 ## 3. Reproduction and remaining work
 
 The three examples are reproducible with support_four_examples.py, which checks the Cramer determinants, both generic-branch resultants, the singular-consistency gcd, and the coincident-witness gcd using exact SymPy arithmetic.
 
-The same procedure can be applied to the remaining 677 support quadruples, with careful treatment of:
+The same procedure can be applied to the remaining 670 support quadruples, with careful treatment of:
 - roots of \(\Delta\) where the linear system is inconsistent;
 - consistent singular values other than \(z=1\);
 - the coincident-endpoint branch \(z=1\);
