@@ -99,9 +99,9 @@ B = -3*c - 19 + (u-1)*T.
 
 For each u=5,...,18, the remaining order-2 and order-4 resultants in QQ[c] have gcd 1. Thus this branch is impossible too.
 
-## 5. Family {1,2,5,u}, 6 <= u <= 11
+## 5. Family {1,2,5,u}, 6 <= u <= 18
 
-For every one of these six supports, exact resultants over QQ[z] give:
+For every one of these 13 supports, exact resultants over QQ[z] give:
 
 ```
 Delta(z) = z*(z-1)^2*(z^2+2*z+3)
