@@ -157,6 +157,33 @@ X^D-1=(X^d-1)^q.
 \]
 Consequently the reduced polynomial \(H_{p,b}^q\) has zero and the \(d\)-th roots of unity as its root labels, and the reduced critical Appell polynomial \(P_D=X^D-1\) vanishes at every nonzero one of them. Thus the full first-residue Appell root-cover holds at every complementary index, including the one whose exact characteristic-zero derivative fails.
 
+### Why this does not force all low-index witnesses into the heavy root in an arbitrary lift
+
+There is a tempting but invalid strengthening: because the explicit two-term lift has \(P_k=X^k\) for \(k<D\), one might try to conclude that every hypothetical characteristic-zero lift with the same first reduction has its \(k\)-witness reducing to zero for all \(k<D\). The reduction \(\bar f\) does **not** determine the normalized coefficients \(b_i\) well enough for this.
+
+For an arbitrary integral normalized lift
+\[
+f(X)=\sum_{i=0}^n\binom ni b_iX^{n-i},
+\qquad b_i\in\mathcal O_p,
+\]
+with the same reduction \(\bar f=X^n-X^{n-D}\), coefficient comparison gives only
+\[
+\binom ni\,\bar b_i=0\quad\text{in }\overline{\mathbb F}_p
+\qquad(0<i<D).
+\tag{10}
+\]
+Write \(n=qm\), \(q=p^e\). Lucas's theorem says:
+- if \(q\nmid i\), then \(\binom ni\equiv0\pmod p\), so (10) places no restriction on \(\bar b_i\);
+- if \(i=qj\), then \(\binom n{qj}\equiv\binom mj\pmod p\), so \(\bar b_{qj}=0\) is forced only when \(\binom mj\not\equiv0\pmod p\).
+
+Thus the coefficients \(b_i\) in the binomial kernel may have nonzero residues at many indices \(i<D\). Those residues enter
+\[
+\bar P_k(X)=\sum_{i=0}^k\binom ki\bar b_iX^{k-i},
+\]
+and can change the root set of \(\bar P_k\) away from \(\{0\}\). The identity \(P_k=X^k\) for \(k<D\) is a property of the **particular** two-term near-CA lift (4), not a consequence of the quotient polynomial (9).
+
+So the heavy residue class having total multiplicity \(n-D\) does not, by itself, force every low-index witness to be the unique maximum-multiplicity root: one first needs a theorem controlling these binomial-kernel coefficients or the higher \(p\)-adic digits of the Appell sequence. This is the precise algebraic obstruction to the naive “single heavy cluster, hence all early witnesses equal the heavy root” argument.
+
 This distinction matters: at the critical index \(D\), \(P_D\) has no common root with \(F_{p,b,e}\) in characteristic zero, but its reduction does have common roots with \(H_{p,b}^q\). The residue quotient alone cannot see the failed lift equation.
 
 ## 4. An infinite family clearing the recorded prime-power deficiency tests
