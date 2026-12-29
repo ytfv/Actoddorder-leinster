@@ -51,8 +51,15 @@ def compatible_centroid_patterns(profile):
     return patterns
 
 def two_block_is_CA(a,b):
-    """Exact two-block Hasse-CA criterion from modular_root_profile_sieve.md."""
-    return all(not (comb(a,k)%P and comb(b,k)%P) for k in range(1,a+b))
+    """Exact endpoint Hasse test for X^a (X-1)^b in characteristic three."""
+    for k in range(1, a + b):
+        # Coefficient of T^k in f(T) = T^a (T-1)^b.
+        at_zero_is_zero = k < a or comb(b, k - a) % P == 0
+        # Coefficient of T^k in f(1+T) = (1+T)^a T^b.
+        at_one_is_zero = k < b or comb(a, k - b) % P == 0
+        if not (at_zero_is_zero or at_one_is_zero):
+            return False
+    return True
 
 def main():
     assert ALLOWED=={1,2,9,10,11,18,19,20}
@@ -63,8 +70,10 @@ def main():
     assert len(excluded)==6
     for p in excluded:
         assert patterns[p]=={((9,11),11)}
-    # For F=X^11(X-1)^9, k=9 gives H_11 values 2 and 1 at its two roots.
-    assert comb(9,9)%P==1 and comb(11,9)%P==1
+    # At Hasse order 11 for X^11(X-1)^9, the endpoint coefficients are
+    # (-1)^9 * C(9,0) = 2 and C(11,2) = 1 modulo 3.
+    assert comb(9, 0) % P == 1 and comb(11, 2) % P == 1
+    assert not two_block_is_CA(11, 9)
     assert not two_block_is_CA(11,9)
     # The remaining profile can realize a centroid block of weight 2 and
     # another block of weight 18; the two-block reduction is Hasse-CA.
