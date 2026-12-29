@@ -42,3 +42,20 @@ Let \(\delta=\min_{\epsilon_i\ne0}v(\epsilon_i)\). A nonzero moment \(T_L\) of v
 L\le p-M_1,\quad r\ge L+2,\quad e_p\ge L,
 \]
 where \(e_p\) is the ramification index of a splitting field. Every k>p−M1 has zero prefix; holes \(h>p-M_1+1\) must therefore have \(d_h=0\) (no effective jump). If \(L=p-M_1\), the shifted cluster polynomial after removing its zero roots has a single Newton slope 1/L and leading residual binomial of degree L<p; all the remaining p−M1 roots are simple, and their leading normalized directions are a scaled full set of L-th roots of unity. This produces a concrete higher-lift target even for nearly squarefree original profiles.
+
+
+## A genuinely higher-order exclusion in an infinite degree family
+
+The fixed hole pattern \(\{2,3,6\}\) has \(d_2=1,d_3=-1,d_6=10\), giving exact rational first-order cancellation \(G=1-1/2-1/6-1/3=0\) for every prime \(p\ge7\), with last nonzero prefix \(L=5\). Thus first-order congruences alone cannot rule it out.
+
+The maximal permitted repeated-root multiplicity \(M_1=p-5\) is nevertheless impossible for this hole pattern in every degree \(p+1\), \(p\ge7\). In that branch the shifted cluster quotient is Eisenstein of degree 5, so exactly five other unit roots are all at valuation-distance \(1/5\) from 1. Set \(u=w_4,v=w_5\), the common-root witnesses in normalized derivative degrees 4,5. Recurrence gives \(c_4=-u^4,c_5=5u^4v-v^5\). The holes are exactly 2,3,6, and the multiplicity at 1 implies \(D_m(1)=0\) for all \(m\ge7\). Taylor at 1 and \(f(0)=0\) imply
+\[
+0=\sum_{m=0}^6(-1)^m\binom{p+1}mD_m(1).
+\]
+Substitute \(D_m(1)=1+\binom m4 c_4+\binom m5 c_5\) and divide by the nonzero \(\binom{p+1}4(p-5)\). The exact equation is
+\[
+F(u,v)=\frac{(p-3)(p-4)}{30(p+1)}
+-\frac{p-4}{2}u^4+\frac{p-3}{5}(5u^4v-v^5)=0.
+\]
+At \(u=v=1\), \(F(1,1)=p(p-1)/(3(p+1))\), valuation 1. The \(u\)-partial at (1,1) is \(2p-4\), a p-unit, while the \(v\)-partial vanishes exactly. If \(u\ne1\), its linear term has unique minimum valuation \(1/5\), contradiction, since all remaining terms have valuation at least \(2/5\). Thus \(u=1\). If \(v\ne1\), the quadratic coefficient in \(v-1\) is \(-2(p-3)\), a unit, giving unique minimum valuation \(2/5\), contradiction. So \(u=v=1\), but the exact \(F(1,1)\ne0\). This verifies a nontrivial higher-lift obstruction in the maximal-M1 branch. Other multiplicities below \(p-5\) remain open for this support.
+
