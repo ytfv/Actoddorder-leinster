@@ -1,6 +1,6 @@
 # Attack 04B — complete degree-20 support-triple exclusion
 
-**Status:** exact finite-slice exclusion for every support of size three, in the three-distinct-nonzero-witness scenario. This is not a proof of the degree-20 case or of the full conjecture.  
+**Status:** exact finite-slice exclusion for every support of size three, in the three-distinct-nonzero-witness scenario. The deduction that this is the only possible scenario for a degree-20 CA polynomial is conditional on Massri's 2018 preprint result excluding three-recycled-root counterexamples in degree 20. The resultant calculations themselves are exact. This is not a proof of the degree-20 case or of the full conjecture.  
 **Status date:** 2026-12-29.  
 **Reproducible code:** `support_scenario_degree20_all_triples.py`; the earlier `support_scenario_degree20_m1_2.py` remains as the original (m_1=2) subcase.
 
@@ -13,7 +13,7 @@ f(X)=X^{20}+\sum_{m\in S}a_mX^{20-m},
 \]
 Marashdeh's support theorem gives \(|S|\geq3\): a nontrivial characteristic-zero counterexample has at least four nonzero terms including the leading term.
 
-For every \(i\notin\{20-m:m\in S\}\), the origin is automatically a common root of \(f\) and \(H_i(f)\). In particular, \(H_{19}(f)=20X\), so the origin belongs to every minimal recycling set. Marashdeh's one-root obstruction shows that a counterexample needs at least three recycled roots, while Massri excludes degree-20 counterexamples with exactly three recycled roots. Hence a degree-20 counterexample would need at least four recycled roots, including the origin, and therefore at least three distinct nonzero witnesses.
+For every \(i\notin\{20-m:m\in S\}\), the origin is automatically a common root of \(f\) and \(H_i(f)\). In particular, \(H_{19}(f)=20X\), so the origin belongs to every minimal recycling set. Marashdeh's one-root obstruction shows that a counterexample needs at least three recycled roots, while Assuming Massri's 2018 preprint theorem excluding degree-20 counterexamples with exactly three recycled roots, Hence a degree-20 counterexample would need at least four recycled roots, including the origin, and therefore at least three distinct nonzero witnesses.
 
 When \(|S|=3\), there are exactly three active Hasse-derivative conditions. Each active condition has a nonzero witness. Since a minimal recycling set must contain at least three nonzero roots and there are only three active conditions, the three active conditions must be witnessed by three distinct nonzero roots, one each. Thus the scenario below covers the only possible witness pattern for a degree-20 counterexample with support size three.
 
@@ -98,7 +98,7 @@ Equivalently, any hypothetical degree-20 counterexample must have support size a
 
 This excludes the whole minimum-support stratum, not merely the earlier \(m_1=2\) slice. It does **not** exclude supports of size four or larger, and it does not settle degree 20.
 
-The multiplicity-six claim from Jandhyala's December 2026 Hexagon submission is not used anywhere in this support-triple calculation.
+The multiplicity-six claim from Jandhyala's December 2026 Hexagon submission is not used anywhere in this support-triple calculation. The logical reduction from arbitrary support-three CA polynomials to the three-distinct-nonzero-witness scenario does, however, use Massri's type-2 exclusion.
 
 ## 5. Next target: support size four
 
