@@ -1,4 +1,4 @@
-# Witness-load capacity at every non-maximum root
+# Witness-load capacity away from a chosen maximum root
 
 **Status:** Unconditional all-degree necessary condition. It uses only the sparse-root multiplicity lemma and the exact CA witness identities. It is stronger than the boundary-maximum Pascal-minor variant in boundary_max_witness_load_bound.md. This is not a proof of the unrestricted conjecture.
 
@@ -17,7 +17,7 @@ Then
 \boxed{v+|K_b|\leq\delta.} \tag{1}
 \]
 
-In particular, every non-maximum root can witness at most \(\delta-v\) of the \(\delta\) high derivatives \(f^{(M)},\ldots,f^{(n-1)}\). No boundary, reality, or distinct-root-count hypothesis is needed.
+In particular, every root label other than the chosen \(\alpha\) can witness at most \(\delta-v\) of the \(\delta\) high derivatives \(f^{(M)},\ldots,f^{(n-1)}\). No boundary, reality, or distinct-root-count hypothesis is needed.
 
 ## Proof
 

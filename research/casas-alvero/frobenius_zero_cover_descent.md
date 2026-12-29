@@ -1,6 +1,6 @@
 # Frobenius descent of the marked zero-cover
 
-**Status:** Exact structural reduction derived from the positive-depth p-adic cluster theorem in \`padic_cluster_depths.md\`. It preserves the marked zero-cover at all indices divisible by an exact prime-power divisor of the degree. It is not a characteristic-zero counterexample or a proof of the unrestricted conjecture.
+**Status:** Exact structural reduction derived from the positive-depth p-adic cluster theorem in `padic_cluster_depths.md`. It preserves the marked zero-cover at all indices divisible by an exact prime-power divisor of the degree. It is not a characteristic-zero counterexample or a proof of the unrestricted conjecture.
 
 ## 1. Setup and the p-adic block partition
 
@@ -20,7 +20,7 @@ The zero-cover property is
 \tag{1}
 \]
 
-Fix a prime power \(q=p^a\parallel n\) and write \(n=qm\), so \(p\nmid m\). Use the algebraic realization and p-adic normalization of \`padic_cluster_depths.md\`. Its positive-depth cluster conclusion, applied at exponent \(a\), gives a finite partition of the distinct root labels into nonempty blocks \(B\) such that:
+Fix a prime power \(q=p^a\parallel n\) and write \(n=qm\), so \(p\nmid m\). Use the algebraic realization and p-adic normalization of `padic_cluster_depths.md`. Its positive-depth cluster conclusion, applied at exponent \(a\), gives a finite partition of the distinct root labels into nonempty blocks \(B\) such that:
 
 - roots in one block have the same residue \(\alpha_B\);
 - different blocks have distinct residues;
@@ -31,7 +31,11 @@ Write that block weight as \(q u_B\). Then
 u_B\in\mathbb Z_{>0},\qquad \sum_Bu_B=m.
 \tag{2}
 \]
-The construction is at a positive radius, so at least two blocks occur: the normalized root set has diameter one, and roots at maximal separation cannot all belong to one positive-depth block.
+To make the blocks have distinct *ordinary* residues, not merely distinct points in a deeper cluster tree, choose the threshold below every positive root-difference valuation. The root set is finite. If some pair of distinct roots has positive valuation difference, let \(\eta>0\) be the minimum of all such positive valuations; otherwise impose no additional upper bound. Choose a rational \(t\) with
+\[
+0<t<\lambda_a,\qquad t<\eta\quad\text{when }\eta\text{ is defined}.
+\]
+All roots are integral, so two distinct roots have the same residue exactly when their difference has positive valuation. By the choice of \(t\), the equivalence classes \(v(a_i-a_j)\ge t\) are therefore exactly the ordinary residue classes. The cluster theorem applies at this \(t\), so each ordinary residue class has weight divisible by \(q\). There are at least two such classes because the normalized root set has diameter one: some pair has difference of valuation zero.
 
 All reductions below are in the residue field \(\kappa\), which has characteristic \(p\). We use only the exact block divisibility (2), distinctness of the \(\alpha_B\), and the original exact zeros (1).
 
@@ -190,6 +194,41 @@ The descent adds three pieces of information to the existing repository results:
 2. It forces the original witness at index \(q\) into a unique quotient centroid block.
 3. At indices \(\ell q\), it gives an explicit degree-\(\ell\) polynomial whose roots contain all possible quotient witness blocks (when \(\binom m\ell\not\equiv0\pmod p\)).
 
-These constraints can be intersected across the different prime-power divisors of \(n\), retaining the identities of the original witness labels as in \`cross_prime_marked_witness_sieve.md\`. They do not yet give an unconditional contradiction: the characteristic-\(p\) quotient can itself be nonmonomial, and no general theorem has been proved forcing the unique centroid blocks from different primes, or their higher-index marked blocks, into an impossible common pattern.
+These constraints can be intersected across the different prime-power divisors of \(n\), retaining the identities of the original witness labels as in `cross_prime_marked_witness_sieve.md`. They do not yet give an unconditional contradiction: the characteristic-\(p\) quotient can itself be nonmonomial, and no general theorem has been proved forcing the unique centroid blocks from different primes, or their higher-index marked blocks, into an impossible common pattern.
 
 **Conclusion:** this is a proved structural descent conditional on the p-adic model-transfer and cluster theorem already recorded in the repository. The unrestricted characteristic-zero zero-cover gap remains open.
+
+## 7. Cross-prime intersection of the same marked witness
+
+The blockwise identity (5) is not restricted to the index \(q\). Fix one global witness label \(i_k\) for every original zero-cover index \(1\le k\le\delta\); this choice is made in the characteristic-zero algebraic incidence system, before choosing any prime. For each exact prime-power divisor \(q=p^a\parallel n\), let \(\Pi_q\) be its block partition, and for \(\ell\ge1\) put
+\[
+\mathcal W_{q,\ell}
+=\{\,i:\ i\text{ lies in a block }B\in\Pi_q
+               \text{ with }\Phi_{q,\ell}(\beta_B)=0\,\}.
+\tag{11}
+\]
+Here \(\Phi_{q,\ell}\) is (9) for the quotient associated with \(q\). Then the same original label \(i_k\) satisfies
+\[
+\boxed{\quad
+i_k\in\bigcap_{\substack{q\parallel n\\q\mid k}}
+          \mathcal W_{q,k/q}
+\quad(1\le k\le\delta).
+\quad}
+\tag{12}
+\]
+In particular, whenever the least common multiple of two distinct exact prime powers \(q,s\parallel n\) is at most \(\delta\), the corresponding two candidate block unions must contain a common original root label at that index. If \(\binom{n/q}{k/q}\) and \(\binom{n/s}{k/s}\) are nonzero in their respective residue fields, the two quotient candidate sets use at most \(k/q\) and \(k/s\) blocks, respectively.
+
+There is also a canonical top-tail instance for each \(q\). Let \(\delta'_q\) be the quotient deficiency. By (6), \(q\delta'_q\le\delta\). At quotient index \(\ell=\delta'_q\), the maximum block \(B_{\max}\) cannot witness: its coefficient is the leading coefficient of \(\widetilde G_{B_{\max}}\), a nonzero product of differences of distinct \(\beta\)'s. Hence
+\[
+i_{q\delta'_q}\in
+\bigcup_{B\ne B_{\max}}B,
+\qquad
+\sum_{B\ne B_{\max}}\sum_{i\in B}m_i=q\delta'_q.
+\tag{13}
+\]
+Thus the top quotient index has a witness in a labelled tail of exactly \(q\delta'_q\) original multiplicity. If two prime-power descents happen to have the same top index,
+\(q\delta'_q=s\delta'_s\), the same marked root label lies in both of their exact-mass tails.
+
+For a degree with exactly two distinct prime divisors, the least common multiple of their exact prime powers is \(n\), so no common positive index in (12) is available below \(\delta<n\). This recovers the obstruction already noted in `cross_prime_marked_witness_sieve.md\). With three or more prime divisors, proper pairwise least common multiples can occur; when one is at most \(\delta\), (12) gives an actual same-label intersection condition rather than two unrelated residue-profile tests.
+
+This is an all-degree, all-prime necessary condition. It is not yet contradictory in general: the sets \(\mathcal W_{q,\ell}\) can contain many original labels because a single quotient block may contain many roots. The outstanding step is to bound or characterize these intersections using the exact higher-lift equations, not merely count quotient blocks.

@@ -1,0 +1,25 @@
+name: Casas-Alvero two-interior witness-word census
+on:
+  push:
+    branches: [research/casas-alvero]
+    paths:
+      - 'research/casas-alvero/two_interior_witness_word_census.py'
+      - '.github/workflows/casas-alvero-two-interior-word.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-word-census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned exact algebra dependency
+        run: python -m pip install "sympy==1.14.0"
+      - name: Verify exact binary witness-word census
+        run: python research/casas-alvero/two_interior_witness_word_census.py
