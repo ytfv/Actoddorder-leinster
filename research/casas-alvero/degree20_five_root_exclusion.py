@@ -1,18 +1,16 @@
-"""Unconditional exact degree-20 five-distinct-root exclusion.
+"""Unconditional exact exclusion of five distinct roots in degree 20.
 
-For each ordered multiplicity tuple summing to 20, the centroid root is 0
-and a second root is normalized to 1. The remaining roots are x,y,z, with z
-eliminated by the centroid equation. Since there are five distinct roots,
-the largest multiplicity is automatically at most 16; no external
-multiplicity bound is assumed.
+For each ordered multiplicity tuple, the centroid root is 0 and a second
+root is normalized to 1. The remaining roots are x,y,z, with z eliminated
+by the centroid equation. Five positive multiplicities summing to 20 imply
+that every multiplicity is at most 16, so Hasse derivative orders 16,17,18
+apply at every root without an external multiplicity bound.
 
-For derivative orders 18,17,16, the Hasse-root conditions become
-E_{j,2}=E_{k,3}=E_{l,4}=0 for some j,k,l in {0,...,4}. The script checks
-all 84 five-part multiplicity profiles, all 885 ordered tuples after
-quotienting the permutation of the final three free roots, and all 125
+This script checks all 84 five-part multiplicity profiles, all 885 ordered
+tuples after quotienting permutations of the three free roots, and all 125
 witness assignments per tuple. Every ideal in Q[x,y] has Groebner basis
-{1}. This is an exact computer-assisted exclusion, not a Lean proof or a
-proof of the full Casas-Alvero conjecture.
+{1}. The exclusion is exact and unconditional for the five-root case, but
+it is not a degree-20 or unrestricted Casas-Alvero proof.
 """
 from __future__ import annotations
 
