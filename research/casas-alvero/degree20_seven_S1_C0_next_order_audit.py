@@ -126,6 +126,12 @@ def exact_center_hasse_constants():
         b[m] = -sum(
             comb(m, j) * value for j, value in b.items() if j < m
         )
+    # The order-one witness theta_19=1 is part of S1 too. Its coefficient
+    # is not among the six free displacement variables, but it contributes
+    # to f(1) and must be restored for the exact centre constant.
+    b[19] = -sum(
+        comb(19, j) * value for j, value in b.items() if j < 19
+    )
 
     h = {}
     for order in (2, 3, 4):
