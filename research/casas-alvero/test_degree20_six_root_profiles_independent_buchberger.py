@@ -6,6 +6,7 @@ import math
 import unittest
 
 import degree20_six_root_profiles_independent_buchberger as audit
+import verify_degree20_six_root_profiles_bezout as independent_verifier
 
 
 def poly_power(poly, exponent):
@@ -68,8 +69,41 @@ class IndependentSixRootBuchbergerTests(unittest.TestCase):
             (1, 1, 0): 1,
             (0, 0, 0): -1 % audit.PRIME,
         }
-        self.assertTrue(audit.is_unit_ideal((audit.X, xy_minus_one))[0])
-        self.assertFalse(audit.is_unit_ideal((audit.X, audit.Y))[0])
+        unit_certificate, _, _ = audit.unit_bezout_certificate(
+            (audit.X, xy_minus_one, {}, {})
+        )
+        nonunit_certificate, _, _ = audit.unit_bezout_certificate(
+            (audit.X, audit.Y, {}, {})
+        )
+        self.assertIsNotNone(unit_certificate)
+        self.assertIsNone(nonunit_certificate)
+
+    def test_sample_bezout_certificates_verify_from_direct_taylor_equations(self):
+        for chart_index, witnesses in ((0, (0, 1, 2, 3)), (4, (3, 2, 1, 0)), (11, (0, 4, 2, 5))):
+            profile, multiplicities, _expected = audit.PROFILE_CHARTS[chart_index]
+            equations = {
+                (witness, degree): audit.hasse_root_difference_equation(
+                    multiplicities, witness, degree
+                )
+                for witness in range(6)
+                for degree in range(2, 6)
+            }
+            generators = (
+                equations[witnesses[0], 2],
+                equations[witnesses[1], 3],
+                equations[witnesses[2], 4],
+                equations[witnesses[3], 5],
+            )
+            certificate, _, _ = audit.unit_bezout_certificate(generators)
+            self.assertIsNotNone(certificate)
+            record = {
+                "profile": profile,
+                "chart": chart_index % 4 + 1,
+                "multiplicities": list(multiplicities),
+                "witnesses_for_orders_18_17_16_15": list(witnesses),
+                "q": [audit.serialize_polynomial(poly) for poly in certificate],
+            }
+            self.assertTrue(independent_verifier.verify_identity(record))
 
     def test_all_288_hasse_equations_match_direct_taylor_products(self):
         checked = 0
