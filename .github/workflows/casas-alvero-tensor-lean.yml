@@ -9,7 +9,8 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: casas-alvero-formalization
+  # Keep a compile check for each Lean snapshot; do not replace a queued one.
+  group: casas-alvero-formalization-${{ github.sha }}
   cancel-in-progress: false
 jobs:
   compile:
