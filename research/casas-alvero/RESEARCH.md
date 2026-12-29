@@ -755,3 +755,12 @@ a,b,c\in\{0\}\cup\{H_0=0\}.
 An exact computation in \(\mathbb F_{19^{15}}\) checks the full 15-element phase set and all 3375 triples; the product of all \(Q\)-values is the nonzero scalar \(8\). Thus this branch of \(J=1555\) is excluded by the valuation comparison \(v_{19}(q)=1/13\). The standalone verifier is [degree20_m5_r6_mask1555_nonzero_phase_E2_20261229.py](degree20_m5_r6_mask1555_nonzero_phase_E2_20261229.py), and the proof is [degree20_m5_r6_mask1555_nonzero_phase_E2_20261229.md](degree20_m5_r6_mask1555_nonzero_phase_E2_20261229.md).
 
 **Precise gap:** the all-zero-active branch has \(H_0(Z)=Z(1-Z^{13})\), so zero outer phase may hide a deeper nonzero witness. This certificate does not cover that branch. The other four r=6 centroid-\(y_5\) masks, higher-\(r\) M=5 cases, M=4,3,2, and degree 20 as a whole remain open. No full-mask exclusion is claimed.
+
+
+## 7. M5 centroid mask 10907: exact five/six-root stratum exclusion (2026-12-29)
+
+New files:
+- `degree20_m5_J10907_centroid_rootcount_exclusion_20261229.md`
+- `degree20_m5_J10907_centroid_rootcount_exclusion_20261229.py`
+
+For the still-open r=6, centroid-y5 mask J=10907, an exact characteristic-zero Groebner calculation uses only the centroid-witness equations at indices 18, 16, 14, 12 (and only 18, 16, 14 for the five-root case). It excludes every multiplicity profile with exactly five or exactly six distinct roots. The root-profile enumeration uses the simple-centroid input from `degree20-linear-coefficient-obstruction.md`; the new note gives its p-adic proof and the complete profile-by-profile certificate. The remaining J=10907 possibility has at least seven distinct roots. This does **not** close the mask: the seven-or-more-root strata, the other four centroid-y5 masks, the remaining r>=7 M5 masks, and M=2,3,4 remain open.
