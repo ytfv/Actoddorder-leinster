@@ -61,6 +61,8 @@ jobs:
           python3 -m unittest discover -s research/casas-alvero -p "test_degree20_seven_S1_root_cluster_bridge.py" -v
           python3 research/casas-alvero/degree20_seven_S1_discriminant.py
           python3 -m unittest discover -s research/casas-alvero -p "test_degree20_seven_S1_discriminant.py" -v
+          python3 research/casas-alvero/degree20_seven_S1_exceptional_witness_relation.py
+          python3 -m unittest discover -s research/casas-alvero -p "test_degree20_seven_S1_exceptional_witness_relation.py" -v
           python3 research/casas-alvero/degree20_seven_S1_two_value_audit.py
           python3 research/casas-alvero/degree20_seven_h2degenerate_two_value_audit.py
           python3 research/casas-alvero/degree20_seven_h3unit_third_order_audit.py
