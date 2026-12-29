@@ -24,7 +24,7 @@ a_m=-\binom{20}{m}r_m^m-
 \tag{1}
 \]
 
-We may take an algebraic-number solution of this finite polynomial system with the prescribed (a_m\ne0): encode each nonvanishing condition by an auxiliary inverse variable and apply the weak Nullstellensatz. Embed its number field into an algebraic closure of \(\mathbb Q_{19}\). Scale all roots by a root of minimum valuation. Then every scaled witness and every scaled coefficient is integral, and at least one witness is a unit. The Casas–Alvero equations and the support are preserved by this scaling.
+We may take an algebraic-number solution of this finite polynomial system with the prescribed (a_m\ne0): encode each nonvanishing condition by an auxiliary inverse variable and apply the weak Nullstellensatz. Embed its number field into an algebraic closure of \(\mathbb Q_{19}\). Pass to a splitting field of the polynomial and scale all of its roots by a root of minimum valuation among the full root multiset. Then every scaled root, every witness (each of which is a root of the polynomial), and every scaled coefficient is integral, and at least one root of the polynomial is a unit. The Casas–Alvero equations and the support are preserved by this scaling.
 
 For every integer (m\) with (2\le m\le18),
 \[
