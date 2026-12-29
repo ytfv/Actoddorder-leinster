@@ -125,17 +125,17 @@ CASES=(
   "A2":[((0,0,0,0,2),15),((1,0,0,0,1),17),((0,1,0,0,1),12),((0,0,1,0,1),7),((0,0,0,1,1),16)],
   "A3grad":(7,15,4,1,0),
   "G2":[((2,0,0,0,0),14),((1,1,0,0,0),14),((1,0,1,0,0),14),((0,1,1,0,0),6),((1,0,0,1,0),18),((0,1,0,1,0),11),((0,0,1,1,0),6),((0,0,0,0,2),4),((1,0,0,0,1),2),((0,1,0,0,1),7),((0,0,1,0,1),12),((0,0,0,1,1),3)],
-  "expected":(49,43,6,0,0)},
+  "expected":(49,43,42,6,0,0)},
  {"name":"B","E":(9,0,3,9,17),"g":12,"L":5,"h4":3,
   "A2":[((0,0,0,0,2),1),((1,0,0,0,1),15),((0,0,1,0,1),4),((0,0,0,1,1),13)],
   "A3grad":(14,0,5,2,0),
   "G2":[((2,0,0,0,0),9),((0,2,0,0,0),14),((1,1,0,0,0),10),((0,0,2,0,0),5),((1,0,1,0,0),17),((0,0,0,2,0),14),((1,0,0,1,0),8),((0,0,1,1,0),15),((0,0,0,0,2),18),((1,0,0,0,1),4),((0,0,1,0,1),15),((0,0,0,1,1),6)],
-  "expected":(289,240,49,15,0)}
+  "expected":(289,240,238,49,15,0)}
 )
 
 def run_case(case):
     E=case["E"]; g=case["g"]; L=case["L"]; h4=case["h4"]
-    total=no_double=double=sign_ok=second_ok=0
+    total=no_double=no_double_distinct=double=sign_ok=second_ok=0
     inv_derivative={}
     for r in ROOTS:
         if r==ROOT2: continue
@@ -166,13 +166,15 @@ def run_case(case):
             assert case["name"]=="B" and double_ids==[1] and E[1]==0
         else:
             no_double+=1
+            if len({x for x in r if x!=ZERO})>=2:
+                no_double_distinct+=1
         second=eval_form(r,case["G2"])
         for i,ri in enumerate(r):
             if ri==ZERO or ri==ROOT2: continue
             delta=tscale(-1,tmul(P1(ri),inv_derivative[ri]))
             second=tadd(second,tscale(E[i],delta))
         if second==ZERO: second_ok+=1
-    result=(total,no_double,double,sign_ok,second_ok)
+    result=(total,no_double,no_double_distinct,double,sign_ok,second_ok)
     assert result==case["expected"],(case["name"],result,case["expected"])
     print(case["name"],result)
 
