@@ -231,7 +231,7 @@ The 14 size-six survivors also pass a further exact local exclusion: all 434 ass
 - This uses the prime-plus-one reduction as well as the two residue classifications. It is a sharp bound for the three-prime marginal constraints only, not a realization or a contradiction.
 
 
-Further \(19\)-adic Taylor analysis eliminates all nine of the 14 size-six supports for which \(H_2(1)/19\ne0\). The exact \( \mathbb F_{19^8}\) root-of-unity and quadratic checks are in [size6_h2_unit_exclusion.py](size6_h2_unit_exclusion.py). Only five \(H_2\)-degenerate size-six supports remain:
+Further \(19\)-adic Taylor analysis eliminates all nine of the 14 size-six supports for which \(H_2(1)/19\ne0\). The exact \( \mathbb F_{19^8}\) root-of-unity and quadratic/cubic checks are in [size6_h2_unit_exclusion.py](size6_h2_unit_exclusion.py). Only five \(H_2\)-degenerate size-six supports remain:
 \[
 (2,4,10,12,18,19),\ (2,4,10,17,18,19),\
 (3,4,9,10,12,19),\ (3,4,10,13,18,19),\
