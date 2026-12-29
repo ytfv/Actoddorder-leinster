@@ -2,14 +2,17 @@
 """Independent resultant cross-check for the degree-20 support-three sweep.
 
 This reconstructs each finite-field witness system directly over GF(p), then
-excludes common affine zeros using only univariate pairwise resultants and gcds.
+excludes common affine zeros using univariate pairwise elimination polynomials.
 It deliberately does not call SymPy's Groebner-basis implementation.
 
 For three bivariate equations F_0,F_1,F_2, a common zero (u0,v0) forces
-each pairwise resultant Res_u(F_i,F_j)(v0) to vanish. Therefore, if the gcd
-of the nonzero pairwise resultants is a unit in GF(p)[v], the three equations
-have no common zero over the algebraic closure. The same test is attempted
-with u and v interchanged if needed.
+each pairwise resultant in the eliminated variable to vanish. If both
+equations are independent of that variable, their univariate gcd is used
+instead: the conventional degree-zero resultant 1 is not a valid common-root
+detector in this degenerate case. Therefore, if the gcd of the resulting
+nonzero elimination polynomials is a unit, the three equations have no
+common zero over the algebraic closure. The same test is attempted with u
+and v interchanged if needed.
 
 This is a sufficient obstruction, not a general ideal-membership algorithm.
 """
@@ -69,16 +72,33 @@ def projection_gcd(
     eliminate: sp.Symbol,
     remain: sp.Symbol,
 ) -> sp.Poly | None:
-    """Return the gcd of nonzero pairwise resultants, or None if all are zero."""
-    resultants: list[sp.Poly] = []
+    """Return the gcd of pairwise elimination polynomials, or None if all zero."""
+    eliminants: list[sp.Poly] = []
     for i, j in PAIRS:
         left = sp.Poly(equations[i].as_expr(), eliminate, remain,
                        domain=equations[i].domain)
         right = sp.Poly(equations[j].as_expr(), eliminate, remain,
-                        domain=equations[j].domain)
-        resultants.append(left.resultant(right))
+                        domain=equations[i].domain)
 
-    nonzero = [result for result in resultants if not result.is_zero]
+        # If both equations have degree zero in the eliminated variable,
+        # SymPy's conventional resultant is 1. That is not a common-root
+        # detector: both coefficient polynomials can still vanish at the same
+        # value of the remaining variable. Their univariate gcd is the right
+        # elimination polynomial in this case.
+        left_constant = left.is_zero or left.degree(eliminate) == 0
+        right_constant = right.is_zero or right.degree(eliminate) == 0
+        if left_constant and right_constant:
+            left_univariate = sp.Poly(
+                equations[i].as_expr(), remain, domain=equations[i].domain
+            )
+            right_univariate = sp.Poly(
+                equations[j].as_expr(), remain, domain=equations[j].domain
+            )
+            eliminants.append(sp.gcd(left_univariate, right_univariate))
+        else:
+            eliminants.append(left.resultant(right))
+
+    nonzero = [result for result in eliminants if not result.is_zero]
     if not nonzero:
         return None
 
@@ -88,7 +108,6 @@ def projection_gcd(
         if common.degree() == 0:
             break
     return common
-
 
 def resultant_obstruction(
     equations: tuple[sp.Poly, sp.Poly, sp.Poly],
