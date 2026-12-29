@@ -16,7 +16,7 @@ Assume a characteristic-zero Casas–Alvero counterexample of degree 20 exists.
 
 3. **Root multiplicities in degree 20.** Jandhyala's December 2026 preprint proves, by a computer-assisted argument with two independent implementations, that every root of a hypothetical degree-20 counterexample has multiplicity at most six. Combining this with (2), the multiplicity partition of 20 has at least five parts and every part is at most six.
 
-There is also a separate witness-count constraint: a counterexample requires at least three recycled roots, meaning at least three distinct roots are needed to realise the derivative common-root conditions. Do not conflate this with the total number of distinct roots: the latter is at least five.
+There is also a separate witness-count constraint. A general characteristic-zero result requires at least three recycled roots; Massri's degree-20 theorem excludes counterexamples with three recycled roots, so a degree-20 counterexample would require at least four. This is a different invariant from the total number of distinct roots, which is at least five. See [Massri, *The Casas-Alvero conjecture for three recycled roots in degree 20*](https://arxiv.org/abs/1806.09561).
 
 ## 2. What the existing support-stratum program actually tests
 
@@ -46,7 +46,7 @@ The current experiment log records six support-three unit-ideal computations and
 The two viewpoints should be coupled rather than run as independent filters.
 
 - Enumerate the partitions 20=m_1+⋯+m_r with r≥5 and 1≤m_i≤6. These are the only possible root-multiplicity profiles under the cited bounds.
-- For each profile, encode the 19 derivative orders by a witness-root label. Retain only assignments using at least three distinct recycled roots.
+- For each profile, encode the 19 derivative orders by a witness-root label. Retain only assignments using at least four distinct recycled roots.
 - For each assignment, write the Hasse equations D^[i]f(α_{w_i})=0, together with the root multiplicity equations at the distinct roots. Keep repeated witnesses and coincident algebraic constraints; do not impose injectivity of the witness map.
 - Eliminate root locations and coefficients only after fixing translation and scale. Compare the resulting elimination ideal with the support-stratum resultant ideal. The two descriptions must be shown equivalent on each stratum before using either as a certificate.
 - Use exact rational arithmetic and retain explicit ideal-membership certificates (or a checkable Gröbner basis), not just a software unit-ideal flag.
