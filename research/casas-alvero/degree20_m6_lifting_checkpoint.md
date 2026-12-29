@@ -43,3 +43,27 @@ R(z)=6z^{17}+5z^2+8=0
 for each nonzero scaled witness residue, while the first-order centroid equation is (4a+17b+18c=0). Exact enumeration in (mathbb F_{19^{20}}) shows that the only assignment ((a,b,c)\in(\{0\}\cup\operatorname{Roots}(R))^3) satisfying the centroid equation is ((0,0,0)). Together with (d=0,e=1), this leaves only one distinct nonzero scaled deviation, contradicting the size-six two-value exclusion in [size6_two_value.py](size6_two_value.py).
 
 This closes only the (d=0,e\ne0) branch. The (d\ne0,e\ne0), (e=0,d\ne0), and (d=e=0) branches of case C, as well as case D, remain open. The initial-form reduction itself also remains a separate proof obligation.
+
+
+## Additional specialist result: complete r=6 subclass exclusion (provisional)
+
+The computation specialist reports full elimination of 175/175 initial r=6 masks, after resolving capped masks 3585 and 4225 and remaining mask 1121. Combined with two r=7 exclusions leaves 163 of the initial 340 m6 masks. The coordinator has not independently run the entire enumeration; reproduce before accepting the complete subclass theorem.
+
+For each listed mask, \(E(Y)\) denotes the exact integer centroid polynomial defined above. Under r=6, each nonzero shifted witness has valuation 1/13; after normalizing one nonzero witness, leading ratios lie in \(\mu_{13}\), simple residual roots. Equality of scaled residues implies equality of actual roots. The leading homogeneous terms below are exact recurrence computations modulo19.
+
+**3585 (J={6,15,16,17}):**
+- L=17y18 → y18=0. Q=6y13²+7y13y14 → y13=0 (otherwise y14/y13=10∉μ13∩F19).
+- Cubic y12²(7y14+4y12) and quartic y11³(11y14+2y11) force y12=y11=0.
+- Degree6 \(y_9(4y_{10}^4 y_{14}+3y_{10}^5+3y_9^4y_{14}+9y_9^5)\). If y9≠0 normalize y9=1; exact 14² test over {0,μ13} permits only y10=y14=y9. Substitute the actual equality. Next degree7 \(17y_8^2y_9^5+16y_8^6y_9+14y_8^7+y_9^7\), normalized y9=1 has no root y8 from {0,μ13}. Hence y9=0.
+- Next degree7 \(y_8^2(7y_{10}^4y_{14}+10y_{10}^5+16y_8^4y_{14}+14y_8^5)\). Normalize y8=1; exact 14² test no pairs → y8=0. Degree8 \(y_7^3(14y_{10}^4y_{14}+y_{10}^5+11y_7^4y_{14}+y_7^5)\) similarly forces y7=0.
+- Remaining y10,y14: E mod19 identically zero, but exact E(0)=−27998932 has v19=1; all nonconstant terms divisible by19 and of higher valuation. Contradiction.
+
+**4225 (J={6,13,18}):**
+- L=9y12 forces y12=0. Q=9y11²+10y16²+18y16y17. If y16≠0 normalize to1; 14² tests only (y11,y17)=(1,0). Substitute y11=y16, y17=0 actual; cubic 2y15y16²+12y15³+6y16³ (normalized y16=1) no y15∈{0,μ13}. Thus y16=y11=0.
+- Cubic y15²(2y17+12y15) forces y15=0. Quartic 13y9y10³+11y9⁴+7y14³y17+3y14⁴. With y9 normalized to1, 14³ tests no solutions in y10,y14,y17; hence y9=0 and y14³(7y17+3y14) forces y14=0.
+- Degree5 y8²(18y10³+2y8³) forces y8=0. Degree6 y7³(17y10³+2y7³) forces y10=y7 if y7≠0 (gcd(3,13)=1). Substitute actual equality; degree11 y7^10(6y17+17y7) forces y7=0.
+- Remaining y10,y17: E mod19 identically zero, exact E(0)=104798889 has valuation1. Contradiction.
+
+**1121 (J={6,11,12,16}):** full finite-label enumeration yielded only three assignments: y10 only nonzero; y7=y10 nonzero; y7 and y10 distinct nonzero, all other free witnesses zero. First two contradict local ≤3 recycled-root restriction. Third yields leading degree4 y7³(5y10+13y7), forcing ratio5∉μ13∩F19. Contradiction.
+
+Verify each homogeneous term and exact constant via coefficient recurrence in the first section, each μ13 test by constant-vector representation, and all other mask enumeration counts with independent source. The r≥7 and m≤5 classes remain open.
