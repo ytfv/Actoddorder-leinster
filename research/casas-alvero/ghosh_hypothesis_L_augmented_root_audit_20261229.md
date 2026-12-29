@@ -164,9 +164,9 @@ is invertible, the holomorphic inverse function theorem makes (0,v_0) an isolate
 
 Thus a valid proof of Hypothesis L needs a special identity forcing every possible leading base point to be non-isolated in this blow-up chart for the *fixed* coefficient vector c=1 (or another argument excluding the base point). The known Möbius deformation does not do this: it moves the coefficients to the grid, and its tangent ratios are (d_i+1)/r_i. Conversely, a genuine counterexample to Hypothesis L would require a base point of the special E_i for which the blow-up fibre \Phi has an isolated zero at t=0, together with the isolatedness of the original c=1 fibre. No such special-family point is known here.
 
-## 6. Base locus and the Casas--Alvero assertion
+## 6. Base locus and the Casas--Alvero assertion: quantifiers
 
-For completeness, a nonzero common zero p of E_2,...,E_{n-1} is precisely a nontrivial degree-n Casas--Alvero polynomial with a labelled witness word and a repeated root at the unused pair.
+Fix the word j and unused index u throughout this section. A nonzero common zero p of E_2,...,E_{n-1} is precisely a nontrivial degree-n Casas--Alvero polynomial equipped with the *specified labelled witness assignment* and with the repeated root at the two positions j_1 and u.
 
 Indeed, define
 \[
@@ -177,16 +177,24 @@ The two indices j_1 and u give a root 0 of multiplicity at least two, so f and f
 f^{[i]}(z_{j_i}(p))
 =(-1)^{n-i}E_i(p)
 \]
-shows that f and its i-th Hasse derivative share the root z_{j_i}(p). Since p≠0, f is not X^n. Thus f is a nontrivial Casas--Alvero polynomial.
+shows that f and its i-th Hasse derivative share the root z_{j_i}(p). Since p≠0, f is not X^n. Thus f is a nontrivial Casas--Alvero polynomial with the specified witness word.
 
-Conversely, if f is a nontrivial monic degree-n Casas--Alvero polynomial over an algebraically closed field of characteristic zero, choose a common root of f and f^{[1]}; it is a root of multiplicity at least two. Translate it to 0 and use two of its root indices as j_1 and u. For each i=2,...,n-1 choose a root index j_i witnessing the common-root condition for f and f^{[i]}. The resulting nonzero root vector p satisfies all E_i(p)=0. Therefore
+Conversely, any nontrivial monic degree-n Casas--Alvero polynomial over an algebraically closed field of characteristic zero can be encoded by *some* word and unused index: choose a common root of f and f^{[1]}, which has multiplicity at least two; translate it to 0 and assign two of its root indices to j_1 and u. For each i=2,...,n-1 choose an index j_i witnessing the common-root condition for f and f^{[i]}. The resulting nonzero root vector p satisfies all E_i(p)=0.
+
+Therefore the precise statements are:
 \[
-V(E_2,\ldots,E_{n-1})\setminus\{0\}\ne\varnothing
+V(E^{\mathbf j,u}_2,\ldots,E^{\mathbf j,u}_{n-1})\setminus\{0\}\ne\varnothing
+\]
+if and only if there is a nontrivial Casas--Alvero polynomial realizing that fixed labelled word and unused-index placement; and
+\[
+\bigcup_{\mathbf j,u}
+\left(V(E^{\mathbf j,u}_2,\ldots,E^{\mathbf j,u}_{n-1})\setminus\{0\}\right)
+\ne\varnothing
 \quad\Longleftrightarrow\quad
 \text{a nontrivial degree-n Casas--Alvero polynomial exists}.
 \tag{5}
 \]
-This is why an unconditional proof that the leading forms have no nonzero common zero cannot be inserted as a lemma without already settling the Casas--Alvero conjecture.
+Thus proving the leading-form base-locus exclusion for **every** word and unused index is equivalent to the Casas--Alvero conjecture. For one fixed word, the base-locus statement is only the corresponding labelled subproblem.
 
 The remaining implication specific to Hypothesis L is subtler:
 \[
@@ -194,4 +202,4 @@ The remaining implication specific to Hypothesis L is subtler:
 \ \Longrightarrow\
 \text{the exceptional divisor contains no common zero}.
 \]
-For arbitrary homogeneous-plus-higher-order systems it is false (Section 3). Whether the special elementary-symmetric identities force it for all words is the unresolved question.
+For arbitrary homogeneous-plus-higher-order systems it is false (Section 3). Whether the special elementary-symmetric identities force it for all words satisfying the isolated-fibre premise is the unresolved question.
