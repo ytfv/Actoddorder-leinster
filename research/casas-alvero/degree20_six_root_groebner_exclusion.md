@@ -1,10 +1,10 @@
 # Exact six-root degree-20 witness-system exclusion
 
-**Status: submitted to four-shard exact-arithmetic CI; do not treat as closed until all four shards pass.** This calculation is conditional on the upstream degree-20 multiplicity bound, the characteristic-zero-to-p-adic transfer, and the p=2,5,19,17 residue-profile reductions. It is not a Lean formalization of those inputs.
+**Status: submitted to four-shard exact-arithmetic CI; do not treat as closed until all four shards pass.** This calculation is conditional on the upstream degree-20 multiplicity bound, the characteristic-zero-to-p-adic transfer, and the p=2,5,19,17,3 residue-profile reductions. It is not a Lean formalization of those inputs.
 
 ## Profile covered by this certificate
 
-The joint p=2, p=5, p=19 residue-fibre census has 13 six-root multiplicity profiles. The p=17 centroid-fibre argument narrows these to **seven**, not one; the exact surviving list is recorded in [degree20_six_root_p17_centroid_sieve.md](degree20_six_root_p17_centroid_sieve.md). This Gröbner certificate treats only the profile
+The joint p=2, p=5, p=19 residue-fibre census has 13 six-root multiplicity profiles. The p=17 centroid-fibre argument narrows these to seven; the subsequent p=3 centroid-fibre argument excludes six of those, leaving exactly one profile. The p=3 partition enumeration is documented in [degree20_six_root_p3_centroid_sieve.md](degree20_six_root_p3_centroid_sieve.md). This Gröbner certificate treats that remaining profile
 \[
 (1,1,2,5,5,6),
 \]
