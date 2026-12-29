@@ -147,7 +147,7 @@ def modular_unit_certificate(
         for poly in generators
     ]
     basis = sp.groebner(
-        expressions, *VARIABLES, modulus=prime, method="f5b", order="lex"
+        expressions, *VARIABLES, modulus=prime, method="f5b", order="grevlex"
     )
     is_unit = any(poly.as_expr() == 1 for poly in basis.polys)
     return is_unit, len(basis.polys)
