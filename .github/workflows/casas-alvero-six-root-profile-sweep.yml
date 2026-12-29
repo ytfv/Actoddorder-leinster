@@ -15,10 +15,12 @@ on:
       - "research/casas-alvero/attack-12-profile14-first-chart.md"
       - "research/casas-alvero/attack-13-profile14-second-chart.md"
       - "research/casas-alvero/attack-14-profile14-third-chart.md"
+      - "research/casas-alvero/attack-15-profile14-fourth-chart.md"
       - "research/casas-alvero/degree20_six_root_profile14_chart.py"
       - "research/casas-alvero/attack-12-profile14-first-chart.md"
       - "research/casas-alvero/attack-13-profile14-second-chart.md"
       - "research/casas-alvero/attack-14-profile14-third-chart.md"
+      - "research/casas-alvero/attack-15-profile14-fourth-chart.md"
       - ".github/workflows/casas-alvero-six-root-profile-sweep.yml"
   pull_request:
     paths:
@@ -32,6 +34,7 @@ on:
       - "research/casas-alvero/attack-12-profile14-first-chart.md"
       - "research/casas-alvero/attack-13-profile14-second-chart.md"
       - "research/casas-alvero/attack-14-profile14-third-chart.md"
+      - "research/casas-alvero/attack-15-profile14-fourth-chart.md"
       - ".github/workflows/casas-alvero-six-root-profile-sweep.yml"
   workflow_dispatch:
 
@@ -79,6 +82,11 @@ jobs:
           python research/casas-alvero/degree20_six_root_profile14_chart.py
           --chart 1,14,1,1,1,2
           --output degree20_profile14_chart_3_certificates.json
+      - name: Certify all 371 systems in chart (2,1,1,1,1,14)
+        run: >-
+          python research/casas-alvero/degree20_six_root_profile14_chart.py
+          --chart 2,1,1,1,1,14
+          --output degree20_profile14_chart_4_certificates.json
       - name: Upload exact modular certificate tables
         uses: actions/upload-artifact@v4
         with:
@@ -87,6 +95,7 @@ jobs:
             degree20_profile14_chart_certificates.json
             degree20_profile14_chart_2_certificates.json
             degree20_profile14_chart_3_certificates.json
+            degree20_profile14_chart_4_certificates.json
 
   profile443333:
     runs-on: ubuntu-latest
