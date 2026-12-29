@@ -122,3 +122,14 @@ The exhaustive refinement is [degree20_joint_three_prime_root_count.py](degree20
 | 6 | 5 |
 
 The (M=6) lower bound improves from four to five: the two-prime matrix alone gave four; the (p=19) singleton raises it to five. Thus **every hypothetical degree-20 counterexample has at least five distinct roots**, and the (M\le4) cases have at least seven. The bounds are sharp for the three-prime marginal constraints alone, not asserted to be realized by CA polynomials. This is a stronger necessary condition, not a contradiction.
+
+
+## 7. Stronger root-count bound from the simple centroid root
+
+The all-support prime-plus-one proposition in [degree20-linear-coefficient-obstruction.md](degree20-linear-coefficient-obstruction.md) shows that, after translating the centroid root to zero, the coefficient of X is nonzero. Thus every hypothetical degree-20 CA polynomial has a simple centroid root. Jandhyala's degree-20 theorem gives multiplicity at most six for every root.
+
+If there were at most four distinct roots, the total degree would therefore be at most
+\[
+1+3\cdot6=19,
+\]
+which is impossible. Hence every hypothetical degree-20 CA polynomial has at least **five distinct roots**. This is stronger and simpler than the earlier four-root joint-fibre argument; the latter remains useful as a separate check on the simultaneous p=2 and p=5 residue partitions.
