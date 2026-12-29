@@ -5,3 +5,4 @@ import Leinster.CasasAlvero.P3CentroidSieve
 import Leinster.CasasAlvero.AffineHasse
 import Leinster.CasasAlvero.CrossPrimeWitnessSieve
 import Leinster.CasasAlvero.ModularSupport
+import Leinster.CasasAlvero.Degree20RootCount
