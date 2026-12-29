@@ -219,3 +219,11 @@ All 45 low-free r8 masks independently excluded. Independent census: 135254 p5 l
 
 No unsupported indexing/implicit corrections found. Forty masks left at this checkpoint, of which 6301,7285,6957 have since been specialist-eliminated but not independently audited, leaving 37 provisionally; 3094 sole r8 exception now has 27 provisional assignments at \(\tau=5\delta\).
 
+
+
+## 04:43 UTC provisional specialist exception closures
+All four r8 exceptional masks 6301,7285,6957,3094 reportedly excluded. Thus all49 r8 masks eliminated by specialist (45 independently audited), remaining36 at r9…14. Detailed exception audit pending. The 3094 last branch had τ=5δ and 27 assignments; q=y11,T=y6=q⁵t, pattern p=(y9,y15,y18)/T one of (0,0,0),(1,1,1),(13,13,13). At order q15, b7−b8 T=6p0 T³+O(q16), other inner root S=13T+4p0 T³+O(q16). Substitute labels 0,T,S in recurrence over Z/361 through q15; solve R=b7−b8T−6p0T³ normalized q5…15 for t series (initial t=−10/A, A=5,13,14 respectively). Compute p-adic carry from p/q11=(20−q)/(Σ A_i b_i q^{i−8}) through order4. Normalize integer coefficients c_j modulo19 and add ((c_j−res)/19) times reciprocal coefficient to degree j+11+k. All27 reportedly fail at q15; requires exact independent code and carry validation.
+
+r9 outer-y6 initial reduction (q=y6, x=y7/q,y=y8/q):
+\(P/B9=-9x²z+6x²-xyz+7xy-7yz²+6y+5z³-2,\quad H=P-P(1)z^{13}.\)
+Necessary xH(x)=yH(y)=0 gives zero-dimensional GF19 grevlex basis length5 max degree27. Exact resultant in y degree229, y and y−1 multiplicity16 each; other simple factor degrees 1 (−8,6,4,3,2), 2×3,3×2,5,6×2,8,9,146. Degree146 component dominates; use sparse group constraints or irreducible-field methods. Inner-y6 and lower pivot cases also unresolved. 
