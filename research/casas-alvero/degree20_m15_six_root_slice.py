@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Exact degree-20 exclusion for one six-root multiplicity stratum.
+"""Exact degree-20 exclusion for the six-root multiplicity profile (15,1^5).
 
-The fixed configuration is (m_0,...,m_5)=(1,15,1,1,1,1):
-the centroid root is simple, the unique multiplicity-15 root is scaled to 1,
-and the four remaining roots are simple. All calculations are over QQ.
+There are two possible positions for the order-19 centroid root:
+it is either simple or the unique root of multiplicity 15. Both normalized
+configurations are checked, with every Hasse-witness assignment included.
+All Gröbner calculations are exact over QQ.
 """
 from __future__ import annotations
 
@@ -12,16 +13,21 @@ from itertools import product
 import sympy as sp
 
 DEGREE = 20
-MULTIPLICITIES = (1, 15, 1, 1, 1, 1)
+CONFIGURATIONS = (
+    ("centroid_simple", (1, 15, 1, 1, 1, 1)),
+    ("centroid_multiplicity_15", (15, 1, 1, 1, 1, 1)),
+)
 VARIABLES = sp.symbols("x y z")
 ORDERS = (15, 16, 17, 18)
 
 
-def root_coordinates():
+def root_coordinates(multiplicities: tuple[int, ...]) -> tuple[sp.Poly, ...]:
     """Return (0, 1, x, y, z, w) after solving the centroid equation."""
+    if len(multiplicities) != 6 or sum(multiplicities) != DEGREE:
+        raise ValueError("expected six positive multiplicities summing to 20")
     x, y, z = VARIABLES
-    # 1*0 + 15*1 + x + y + z + w = 0.
-    w = -15 - x - y - z
+    _, m1, m2, m3, m4, m5 = multiplicities
+    w = -(m1 + m2 * x + m3 * y + m4 * z) / m5
     return tuple(
         sp.Poly(value, *VARIABLES, domain=sp.QQ)
         for value in (0, 1, x, y, z, w)
@@ -29,7 +35,10 @@ def root_coordinates():
 
 
 def elementary_difference_polynomial(
-    roots: tuple[sp.Poly, ...], witness: int, order: int
+    roots: tuple[sp.Poly, ...],
+    multiplicities: tuple[int, ...],
+    witness: int,
+    order: int,
 ) -> sp.Poly:
     """Compute e_order of the multiset of root differences at one root."""
     if not 0 <= witness < 6:
@@ -41,7 +50,7 @@ def elementary_difference_polynomial(
     coefficients = [sp.Poly(1, *VARIABLES, domain=sp.QQ)] + [
         zero for _ in range(order)
     ]
-    for other, multiplicity in enumerate(MULTIPLICITIES):
+    for other, multiplicity in enumerate(multiplicities):
         if other == witness:
             continue
         difference = roots[witness] - roots[other]
@@ -57,9 +66,10 @@ def elementary_difference_polynomial(
 def canonical_witness_orbits() -> list[tuple[int, int, int, int]]:
     """Represent all 6^4 assignments modulo permutations of roots 2,3,4,5.
 
-    Roots 0 and 1 are fixed (the centroid and the multiplicity-15 root).
-    The other four roots all have multiplicity one, so their labels may be
-    permuted. First-occurrence relabelling gives a canonical representative.
+    Roots 0 and 1 are fixed (the centroid and the scaled non-centroid root).
+    The other four roots are all simple in both configurations, so their
+    labels may be permuted. First-occurrence relabelling selects one
+    representative from each S_4 orbit.
     """
     def canonicalise(assignment: tuple[int, ...]) -> tuple[int, ...]:
         relabel: dict[int, int] = {}
@@ -95,12 +105,6 @@ def exact_generators(
 
 
 def run_exact_exclusion() -> dict[str, int]:
-    roots = root_coordinates()
-    equations = {
-        (root, order): elementary_difference_polynomial(roots, root, order)
-        for root in range(6)
-        for order in range(2, 6)
-    }
     assignments = canonical_witness_orbits()
     if len(assignments) != 151:
         raise AssertionError(f"expected 151 witness orbits, got {len(assignments)}")
@@ -108,38 +112,49 @@ def run_exact_exclusion() -> dict[str, int]:
     checked = 0
     unit_ideals = 0
     unresolved = []
-    for assignment in assignments:
-        generators = exact_generators(assignment, equations)
-        if any(poly.is_zero for poly in generators):
-            unresolved.append((assignment, "zero generator"))
-            continue
-        # Exact Buchberger/F5 computation over QQ, not a modular heuristic.
-        basis = sp.groebner(
-            [poly.as_expr() for poly in generators],
-            *VARIABLES,
-            order="grevlex",
-            domain=sp.QQ,
-            method="f5b",
-        )
-        checked += 1
-        if len(basis.polys) == 1 and basis.polys[0].as_expr() == 1:
-            unit_ideals += 1
-        else:
-            unresolved.append(
-                (assignment, [p.as_expr() for p in basis.polys])
+    for configuration_name, multiplicities in CONFIGURATIONS:
+        roots = root_coordinates(multiplicities)
+        equations = {
+            (root, order): elementary_difference_polynomial(
+                roots, multiplicities, root, order
             )
+            for root in range(6)
+            for order in range(2, 6)
+        }
+        for assignment in assignments:
+            generators = exact_generators(assignment, equations)
+            if any(poly.is_zero for poly in generators):
+                unresolved.append((configuration_name, assignment, "zero generator"))
+                continue
+            # Exact Buchberger/F5 computation over QQ, not a modular heuristic.
+            basis = sp.groebner(
+                [poly.as_expr() for poly in generators],
+                *VARIABLES,
+                order="grevlex",
+                domain=sp.QQ,
+                method="f5b",
+            )
+            checked += 1
+            if len(basis.polys) == 1 and basis.polys[0].as_expr() == 1:
+                unit_ideals += 1
+            else:
+                unresolved.append(
+                    (configuration_name, assignment, [p.as_expr() for p in basis.polys])
+                )
 
+    expected = len(CONFIGURATIONS) * len(assignments)
     if unresolved:
         raise AssertionError(
             f"{len(unresolved)} witness orbits not excluded; "
             f"first cases: {unresolved[:3]}"
         )
-    if checked != 151 or unit_ideals != 151:
-        raise AssertionError("the exact scan did not cover all 151 witness orbits")
+    if checked != expected or unit_ideals != expected:
+        raise AssertionError("the exact scan did not cover all witness orbits")
 
     return {
-        "labelled_witness_assignments": 6**4,
-        "symmetry_orbits": len(assignments),
+        "centroid_placements": len(CONFIGURATIONS),
+        "labelled_witness_assignments": len(CONFIGURATIONS) * 6**4,
+        "symmetry_orbits": expected,
         "exact_QQ_groebner_checks": checked,
         "unit_ideals": unit_ideals,
         "unresolved": 0,
@@ -149,4 +164,4 @@ def run_exact_exclusion() -> dict[str, int]:
 if __name__ == "__main__":
     for name, value in run_exact_exclusion().items():
         print(f"{name}: {value}")
-    print("PASS: this centroid-simple six-root multiplicity stratum is excluded")
+    print("PASS: the six-root multiplicity profile (15,1,1,1,1,1) is excluded")
