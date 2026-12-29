@@ -130,3 +130,23 @@ jobs:
       - name: Verify exact witness systems
         run: |
           python research/casas-alvero/degree20_six_root_groebner_exclusion.py --shard ${{ matrix.shard }} --shards 4
+
+  degree20-six-root-independent-audit:
+    name: Independent six-root Taylor/Hasse and Groebner audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned exact algebra dependency
+        run: python -m pip install "sympy==1.14.0"
+      - name: Independently recompute five-prime labels by Taylor-shift Horner evaluation
+        run: python research/casas-alvero/degree20_six_root_crossprime_witness_sieve_independent.py
+      - name: Cross-check label tables against the primary implementation
+        run: >-
+          python -m unittest discover -s research/casas-alvero
+          -p "test_degree20_six_root_crossprime_sieve_independent.py" -v
+      - name: Independently exclude all 24 exact witness systems
+        run: python research/casas-alvero/degree20_six_root_crossprime_groebner_independent.py
