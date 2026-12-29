@@ -68,12 +68,29 @@ S=\{0\}\cup\{a\in\overline{\mathbb F}_{19}:H_0(a)=0\},
 \tag{3}
 \]
 
-For the valuation comparison below, the outer scaling is the r=6 Newton balance. In \(f(X)/X^5\), the \(X\)-term has coefficient \(\binom{20}{6}b_6\) of valuation exactly \(1\), since \(b_6\) is a unit for this mask, while the \(X^{14}\)-term has coefficient \(\binom{20}{19}b_{19}=-20\), a 19-adic unit. The two corresponding terms both survive in (2), so if \(v_{19}(q)=t\), their valuations agree:
+The outer valuation scale can be justified directly from the exact recurrence, rather than assumed. Put \(b_i(q)=b_i^{(0)}+q b_i^{(1)}+O(q^2)\) after substituting \(y_i=1\) for \(i\in J_0\) and \(y_i=qz_i\) for \(i\in F\). Exact descent gives
 \[
-1+t=14t,\qquad\text{hence}\qquad v_{19}(q)=\frac1{13}.
+b_5^{(0)}=27\,766\,467=19\cdot1\,461\,393,\qquad
+b_6^{(0)}=-2\,477\,098\equiv8\pmod{19},
+\]
+and
+\[
+b_5^{(1)}
+=-75\,784\,800z_8-173\,738\,565z_{13}-129\,817\,170z_{18}.
+\]
+With \(A_i=\binom{20}{i}/19\), we have \(A_5=816,\ A_6=2040\), and the first-order constant in the normalized outer polynomial is
+\[
+c_0=\frac{A_5b_5^{(1)}}{A_6b_6^{(0)}}\pmod{19}
+=6\alpha_8+7\alpha_{18};
+\]
+the \(z_{13}\)-coefficient is zero modulo 19. In the nonzero-active branch, \(E_1=0\) gives \(\alpha_8=\alpha_{18}\ne0\), and after normalization both equal 1, so \(c_0=13\) and \(b_5^{(1)}\) is a unit.
+
+For completeness, let \(t\) be the minimum valuation among the fourteen non-centroid roots. If \(t\ge1\), then \(v_{19}(b_5)\ge1\) from the constant recurrence term above, while \(b_6\) is a unit. The coefficient points of \(g(X)=f(X)/X^5\) have valuation at least 2 at degree 0, exactly 1 at degree 1, at least 1 at degrees 2 through 13, and valuation 0 at degrees 14 and 15. Its Newton polygon therefore has an edge from \((1,1)\) to \((14,0)\), giving thirteen roots of valuation \(1/13\), contrary to \(t\ge1\). Thus \(t<1\). Now \(b_5=b_5^{(0)}+q b_5^{(1)}+O(q^2)\), and \(b_5^{(1)}\) is a unit, so \(v_{19}(b_5)=t\). The coefficient points for \(g\) are now \((0,1+t)\), \((1,1)\), points of height at least 1 at degrees 2 through 13, and \((14,0),(15,0)\). If \(t<1/13\), the lower hull has an edge from \((0,1+t)\) to \((14,0)\), giving fourteen roots of valuation \((1+t)/14>t\), impossible by the definition of \(t\). If \(t>1/13\), the edge from \((1,1)\) to \((14,0)\) gives thirteen roots of valuation \(1/13<t\), also impossible. Hence
+\[
+v_{19}(q)=t=\frac1{13}.
 \tag{4}
 \]
-This is also the scale encoded by the \(Z\) and \(Z^{14}\) terms in (1).
+This proves the outer scale and accounts for all fourteen non-centroid roots in the \(c_0=13\) branch.
 
 ## 3. Exact first and second homogeneous parts of \(E\)
 
