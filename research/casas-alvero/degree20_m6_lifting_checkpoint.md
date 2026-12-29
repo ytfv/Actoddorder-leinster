@@ -85,3 +85,13 @@ The b7' term cancels; actual zero has u(0)=0. The E coefficient at q² is \(Q(\x
 Excluded masks: 26,126,134,442,510,1506,2090,2138,3022,3118,3194,3286,3318,3542,3574,3582,3694,3758,4110,4158,4542,5774,6030,6178,6222,6330,6362,6422,7022,7318,7590.
 
 Updated specialist mask total: 134 of 340 remain (175 r6 plus 31 r7 exclusions). Multiplicity six and degree20 remain unresolved; no claim of independent reproduction of this latest lift yet.
+
+## Independent audit update: branch C with e=0, d nonzero
+
+The branch (e=0,d\ne0) has now been independently reproduced in [degree20_caseC_e0d1_audit.py](degree20_caseC_e0d1_audit.py). With (d=1), the nonzero residue equation is
+\[
+Q(z)=15z^{16}+5z-1=0,
+\]
+and the centroid equation is (4a-2b-c=1). The factorization over (mathbb F_{19}) has irreducible degrees (1,4,5,6). The checker verifies the factorization and Rabin irreducibility, exhausts the assignments in each single factor field, and uses field-intersection degrees to exclude mixed factor types. The only global solution is ((a,b,c)=(1,1,1)), so all five deviations lie in ({0,1}), contrary to the exact size-six two-value exclusion.
+
+This closes that branch conditional on the exceptional-shift reduction and the displayed initial polynomial. The (d=e=0) and (d,e\ne0) branches of case C remain to be audited.
