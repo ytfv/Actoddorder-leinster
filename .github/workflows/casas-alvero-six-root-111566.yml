@@ -5,12 +5,16 @@ on:
     branches: [main]
     paths:
       - 'research/casas-alvero/degree20_six_root_111566_profile.py'
+      - 'research/casas-alvero/degree20_six_root_111566_bezout_certificates.json'
+      - 'research/casas-alvero/verify_degree20_six_root_111566_bezout_certificates.py'
       - 'research/casas-alvero/test_degree20_six_root_111566_profile.py'
       - 'research/casas-alvero/attack-11-six-root-profile-1-1-1-5-6-6.md'
       - '.github/workflows/casas-alvero-six-root-111566.yml'
   pull_request:
     paths:
       - 'research/casas-alvero/degree20_six_root_111566_profile.py'
+      - 'research/casas-alvero/degree20_six_root_111566_bezout_certificates.json'
+      - 'research/casas-alvero/verify_degree20_six_root_111566_bezout_certificates.py'
       - 'research/casas-alvero/test_degree20_six_root_111566_profile.py'
       - 'research/casas-alvero/attack-11-six-root-profile-1-1-1-5-6-6.md'
       - '.github/workflows/casas-alvero-six-root-111566.yml'
@@ -28,8 +32,10 @@ jobs:
       - name: Install pinned computer algebra dependency
         run: python -m pip install --disable-pip-version-check sympy==1.14.0
       - name: Check Python syntax
-        run: python -m py_compile research/casas-alvero/degree20_six_root_111566_profile.py research/casas-alvero/test_degree20_six_root_111566_profile.py
+        run: python -m py_compile research/casas-alvero/degree20_six_root_111566_profile.py research/casas-alvero/test_degree20_six_root_111566_profile.py research/casas-alvero/verify_degree20_six_root_111566_bezout_certificates.py
       - name: Recompute all 2,848 unit ideals with two algorithms
         run: python research/casas-alvero/degree20_six_root_111566_profile.py
-      - name: Check chart coverage and direct Hasse identities
+      - name: Independently verify all 2,848 degree-five Bezout identities
+        run: python research/casas-alvero/verify_degree20_six_root_111566_bezout_certificates.py
+      - name: Check chart coverage and Hasse identities
         run: python -m unittest discover -s research/casas-alvero -p "test_degree20_six_root_111566_profile.py" -v
