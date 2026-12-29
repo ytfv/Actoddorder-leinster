@@ -17,3 +17,12 @@ All inconsistent, full rank; recurrence E=-1+sum A_i b_i; P=sum A_i b_i q^(i-10)
 
 
 All trivial high=b D-branch candidates excluded, u,a,b simple including zero exact. Unequal a,b E2=3(a−b)^2 nonzero; equal a=b1,u!=1 E3=8(u−1)^3 nonzero; u1 entire exact q gives E1..E4=0 mod19,E5=6 nonzero. Both0,u!=0 E3=8u³ nonzero; u0 H13 zero forbidden. Two independent specialists confirm D(a)=0,a!=1: a9,b18,D(b)13,V17; a14,b8,D(b)2,V8; degree10 a=theta modulus ascending [3,9,6,-5,9,-6,-9,-4,9,5,1], b ascending [12,3,8,17,6,12,10,2,5,17], D(b)=[7,7,3,9,14,13,10,16,11,8], V=[9,17,1,9,11,0,14,15,16,7]. Each gcd cubic V(u)-V with uH(u)=1. Hence special denominator-zero/base pairs branch specialist complete conditional on full low/high phase enumeration, independent exact checks of D(a)≠1. Generic large block and anchored nontrivial norm scan remaining. No whole-mask claim.
+
+Anchored mask5552 extra six rational tuples all first-digit impossible, simple used phases and H0 nonzero. Tuples (a,b,u;p,r;s), J,rhs:
+(18,0,15;15,1;1), [[13,12],[5,2],[10,0]],[15,5,16];
+(3,0,18;0,1;3), [[15,5],[8,3],[0,18]],[8,2,2];
+(3,0,18;3,3;1), [[15,5],[8,3],[0,13]],[8,2,10];
+(3,0,18;1,3;0), [[15,5],[8,3],[0,3]],[8,2,9];
+(3,0,18;18,3;18), [[15,5],[8,3],[9,3]],[8,2,14];
+(10,1,1;0,1;10), [[12],[18]],[18,0].
+All inconsistent. Trivial D branches verified; a0,D(b) independent N(b)=15 at b9,5 at b14, [4,13,4,0,17,0,...] at degree10 root, so only b1 survives. No full-mask claim.
