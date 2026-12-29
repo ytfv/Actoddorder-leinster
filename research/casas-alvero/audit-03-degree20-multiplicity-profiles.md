@@ -1,9 +1,9 @@
-# Audit 03 — degree-20 multiplicity profiles: correct the finite count
+# Audit 03 — degree-20 multiplicity profiles: combine both root bounds
 
 **Status:** exact combinatorial bookkeeping only. This is not a new exclusion
 result and does not prove the degree-20 Casas–Alvero case.
 
-## Source theorem
+## Source theorems
 
 Jandhyala's December 2026 preprint, Theorem B, states that every root of a
 hypothetical degree-20 Casas–Alvero counterexample has multiplicity at most
@@ -16,7 +16,15 @@ counterexamples: degree twenty and the degrees 8p^a*, v1 (13 December 2026),
 Theorem B and §§5–10:
 https://arxiv.org/abs/2612.04894
 
-## What follows immediately
+There is a second, independent constraint which must not be omitted:
+every hypothetical characteristic-zero CA counterexample has at least
+**five distinct roots**. This was proved by Laterveer and Ounaïes.
+
+Reference: R. Laterveer and M. Ounaïes, *Constraints on hypothetical
+counterexamples to the Casas-Alvero conjecture*, 2012, Theorem 13:
+https://arxiv.org/abs/1204.0450
+
+## Two different profile counts
 
 If the root multiplicities of a degree-20 polynomial are
 \[
@@ -26,36 +34,44 @@ then
 \[
 20\leq 6r,
 \]
-so \(r\geq\lceil20/6\rceil=4\). Thus the multiplicity theorem forces at
-least **four distinct roots**, not five.
+so Jandhyala's bound alone forces \(r\geq\lceil20/6\rceil=4\).
+The order-one common-root condition also forces a repeated root. These
+weaker conditions give **281** integer-partition profiles.
 
-In characteristic zero, the order-one common-root condition
-\(\gcd(f,f')\ne1\) also forces at least one repeated root. Combining these
-necessary conditions gives **281** integer-partition profiles.
+However, the five-distinct-root theorem is an additional published
+constraint. Combining it with Jandhyala's multiplicity bound gives the
+actual necessary profile set
+\[
+m_1+\cdots+m_r=20,\qquad 1\leq m_i\leq6,\qquad r\geq5,
+\]
+which has **276** profiles. The earlier working note was right to impose
+five roots; its justification should cite Laterveer–Ounaïes, not claim that
+five follows from Jandhyala's multiplicity bound alone.
 
-The earlier working note in this conversation asserted at least five roots
-and quoted 276 profiles. That was too strong: 276 is the count only after
-adding the extra restriction \(r\geq5\), which is not a consequence of
-Theorem B. The correct unrestricted lower bound gives **281** profiles.
+The four-root profile \((6,6,6,2)\) illustrates the distinction: it is
+allowed by the multiplicity bound alone, but excluded by the independent
+five-root theorem.
 
 Also, the number of distinct roots is not automatically the number of
 *recycled roots* used as common-root witnesses for the derivative orders.
-No lower bound on the size of a chosen recycling set follows merely by
-counting multiplicity parts. Keep these notions separate.
+The separate lower bound of three recycled roots is a statement about the
+witness set, not a substitute for the five-distinct-roots theorem. Keep
+these notions separate.
 
 ## Exact enumeration
 
 A profile is a nonincreasing tuple of positive integers summing to 20, with
-each part at most 6, at least four parts, and at least one part at least 2.
-The last condition is forced by the order-one derivative condition. The
-exact generator and unit tests are:
+each part at most 6. The script's default min_roots=4 records the weaker
+consequence of Jandhyala's theorem plus the order-one condition; setting
+min_roots=5 incorporates the Laterveer–Ounaïes theorem. The exact generator
+and unit tests are:
 
-- `degree20_profiles.py`
-- `test_degree20_profiles.py`
+- degree20_profiles.py
+- test_degree20_profiles.py
 
 The results are:
 
-| Maximum part | Profiles with at least 4 parts | Profiles with at least 5 parts |
+| Maximum part | At least 4 parts | At least 5 parts |
 |---:|---:|---:|
 | 2 | 10 | 10 |
 | 3 | 33 | 33 |
@@ -64,17 +80,18 @@ The results are:
 | 6 | 90 | 86 |
 | **Total** | **281** | **276** |
 
-The four-root lower bound is sharp at the level of integer partitions: for
-example, \((6,6,6,2)\) is a profile with four parts. This does **not** say
-that such a profile is compatible with the Casas–Alvero witness equations.
+The five-root lower bound is sharp at the level of integer partitions; for
+example, \((6,6,4,2,2)\) has five parts and maximum part six. This does
+**not** say that such a profile is compatible with the Casas–Alvero witness
+equations.
 
 ## What this does not accomplish
 
-The 281 profiles are only possible multiplicity partitions after applying
-Theorem B and the order-one condition. They do not enumerate the
+The 276 profiles are only possible multiplicity partitions after applying
+both cited root-count and multiplicity theorems. They do not enumerate the
 derivative-witness assignments, impose the common-root equations, or replace
-Jandhyala's 26 checks. In particular, this count is not a new reduction of
-the degree-20 problem.
+Jandhyala's 26 checks. In particular, this count is not a new exclusion
+result for degree 20.
 
 The useful next task is to recover the exact 26-check case split from
 Jandhyala's paper and archived code, then independently audit whether a
@@ -86,10 +103,10 @@ conjecture.
 
 Run:
 
-```sh
+~~~sh
 python -m unittest discover -s research/casas-alvero -p 'test_*.py' -v
 python research/casas-alvero/degree20_profiles.py
-```
+~~~
 
 These tests validate only the integer-partition enumerator. They do not
-validate the paper's multiplicity theorem or any algebraic-geometric claim.
+validate either cited theorem or any algebraic-geometric claim.
