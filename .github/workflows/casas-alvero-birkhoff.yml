@@ -5,6 +5,7 @@ on:
       - research/casas-alvero-birkhoff-interpolation
     paths:
       - 'research/casas-alvero/two_interior_birkhoff_audit.py'
+      - 'research/casas-alvero/two_point_low_deficiency_resultants.py'
       - 'research/casas-alvero/two_interior_birkhoff_reduction.md'
       - '.github/workflows/casas-alvero-birkhoff.yml'
   pull_request:
@@ -30,5 +31,7 @@ jobs:
           python-version: '3.12'
       - name: Install exact algebra dependency
         run: python -m pip install 'sympy==1.14.0'
-      - name: Run Birkhoff, Sturm, and gcd certificates
-        run: python research/casas-alvero/two_point_birkhoff_audit.py
+      - name: Run Birkhoff, Sturm, and bounded-deficiency gcd certificates
+        run: |
+          python research/casas-alvero/two_point_birkhoff_audit.py
+          python research/casas-alvero/two_point_low_deficiency_resultants.py
