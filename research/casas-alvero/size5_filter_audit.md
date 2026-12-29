@@ -1,72 +1,61 @@
-# Audit of the degree-20 support-size-five filter
+# Independent audit of the degree-20 five-support exclusion
 
-**Current status: the first-order \(p=19\) filter leaves five supports. The all-unit witness pattern is justified by Hensel uniqueness. This is a necessary-condition census, not a degree-20 proof.**
+**Current assessment:** the five-candidate modular filter is justified; the subsequent Taylor/Newton argument has been independently checked at the exact-arithmetic level and appears coherent in this pass. The degree-20 conjecture itself remains open.
 
-## First-stage finite-field sieve
+## Correction to the initial audit
 
-There are \(\binom{18}{5}=8568\) five-element supports in \(\{2,\ldots,19\}\). The prime-by-prime necessary filter in \`size5_filter.js\`, using \(p=2,3,5,11,13,17,19\), leaves 54. The finite-field polynomial gcd calculations use exact arithmetic.
+An earlier version of this note objected that the (p=19) recurrence assumed all derivative witnesses had the same residue. That objection missed the simple-root argument and was incorrect.
 
-This stage still rests on the valuation-normalized reduction argument in \`RESEARCH.md\). The code does not itself prove that bridge from a hypothetical characteristic-zero CA polynomial to the residue-field configuration.
+After valuation normalization and the first support filter,
+[
+ar f(X)=X^{20}+ar a_{19}X,qquad ar a_{19}
+e0.
+]
+Over the algebraic closure of the residue field, scale the unique nonzero root to (1):
+[
+ar f(X)=X(X-1)^{19}.
+]
+The root (0) is simple in the reduction and is already an exact root of (f). Since (f) splits into integral roots, it is the only root reducing to (0). For each (min S), the witness (r_m) is nonzero: the relevant Hasse derivative evaluated at (0) is (a_m
+e0). Therefore every witness reduces to (1). The common-residue recurrence is justified, although the witnesses' higher (19)-adic lifts need not be equal.
 
-## Why all support-index witnesses reduce to 1
+The corrected [size5_filter.js](size5_filter.js) records this argument and reproduces 54 first-stage supports and the five second-stage candidates:
+[
+(3,4,10,18,19), (3,10,16,17,19),(4,5,10,17,19), (4,10,12,17,19),(8,10,16,17,19).
+]
 
-The detailed argument is in [size5-first-order-audit.md](size5-first-order-audit.md). In brief, the prime-plus-one obstruction and a unit-root normalization give
-\[
-\bar f(X)=X^{20}-X=X(X-1)^{19}
-\]
-over the residue field of characteristic 19. The residue root 0 is simple, and \(f(0)=0\) exactly. Hensel uniqueness therefore says that the only root of \(f\) reducing to 0 is 0 itself. But if a support-index witness \(r_m\) were 0, its Hasse-derivative equation would force the nonzero support coefficient \(a_m\) to vanish. Hence every witness indexed by \(m\in S\) reduces to 1. The all-unit specialization is not an extra assumption.
+## Exact-arithmetic verification
 
-## Exact first-order condition and enumeration
+I independently executed the current [size5_taylor.py](size5_taylor.py) source. All assertions passed, including:
 
-With all support-index witnesses reducing to 1, the normalized binomial-basis recurrence is
-\[
-c_0=1,\qquad c_m=-\sum_{\substack{j<m\\j\in\{0\}\cup U}}\binom mj c_j
-\pmod {19},
-\]
-where \(S=U\cup\{19\}\). Eliminating the coefficient at index 19 between \(f(1)=0\) and \(f'(1)=0\) gives
-\[
-G(U):=-1+\sum_{m\in U}
-\frac{\binom{20}{m}-20\binom{19}{m}}{19}\,c_m
-\equiv0\pmod {19}.
-\]
+- the weaker 58-support initial enumeration and the exact five candidates;
+- the five exact nonzero values of (f(1)/19) when all witnesses are (1);
+- the stated Taylor gradients and low-degree coefficients;
+- the finite-field gcd identities over (mathbb F_{19});
+- all 75 one-parameter gcd checks over (mathbb F_{1009}).
 
-The exact census is independently reproduced by \`size5_first_order_audit.py\` and by the all-prime support sieve in \`size5_filter.js\` / \`size5_residue_filter.py\):
-- 8,568 total supports;
-- 54 first-stage survivors;
-- five first-order survivors:
-  \[
-  \{3,4,10,18,19\},\quad
-  \{3,10,16,17,19\},\quad
-  \{4,5,10,17,19\},\quad
-  \{4,10,12,17,19\},\quad
-  \{8,10,16,17,19\}.
-  \]
+The last loop is deliberately a restricted lemma, not a full witness search. For each support it tests all 15 nonempty subsets of the four indices below 19 by setting the selected witnesses to one common indeterminate (x) and all other witnesses to (1). Together with the separately checked all-(1) case, this rules out a solution in which all witnesses take at most two values ({1,x}). The fifth mask bit is unset because (r_{19}=1) is fixed by the derivative-witness normalization; exponent zero in the code means the witness value (1), not the root value (0).
 
-The earlier 28-support output came from over-relaxing the residue pattern and allowing some witnesses to reduce to 0. Those cases are impossible by the simple-root Hensel argument and must not be treated as actual CA scenarios.
+This two-value lemma is used in the Taylor proof to force the additional distinct witness roots in the (A/B) and (C,d=0) cases. It should not be described as exhaustive over independent witness lifts.
 
-## Scope of the Taylor experiment and next task
+## Newton-polygon correction in case C
 
-\`size5_taylor.py\` remains exploratory. Its one-parameter gcd loop is not an exhaustive lifting proof: it forces selected witnesses to share one indeterminate, and its Taylor calculations cover only selected patterns. The script is explicitly labelled as restricted.
+The original wording said that the edge from ((3,1)) to ((19,0)) always accounts for exactly 16 roots of valuation (1/16). The count depends on (d):
 
-The next task is to audit and strengthen the independent-lift Taylor/Hensel calculations for the five actual supports. No degree-20 solution or full Casas-Alvero proof is claimed.
+- If (d
+e0), the linear term (2U_{18}) in (H_2/19) has valuation (s). Thus the point ((2,1+s)) lies on the same lower edge when (s=1/16), and there are 17 shifted roots of valuation (1/16).
+- If (d=0), the point ((2,v(H_2))) lies strictly above that edge (or (H_2=0)); there are 16 shifted roots of valuation (1/16), with at most one additional nonzero shifted root of greater valuation.
 
+The proof's later split into (d
+e0) and (d=0) is consistent with these two cases. The support proof has been edited to state the split explicitly.
 
-## Final reconciliation — 2026-12-29
+## Remaining hostile-audit obligations
 
-The temporary 28-support census allowed formal residue patterns in which a
-nonzero derivative witness reduced to 0. Those patterns are impossible.
-After the p=19 coefficient reduction, f=XQ with Q(0) a unit and the residue
-polynomial has a simple root at 0. If a nonzero root r reduced to 0, then
-Q(r) would reduce to Q(0) and could not vanish. Equivalently, the exact root
-0 is the only root in that residue class. Every support-index witness is
-nonzero because its corresponding Hasse derivative has constant term
-a_m != 0. Hence all four witnesses other than r_19 reduce to the same
-nonzero residue as r_19. Scaling by r_19 makes every witness residue 1,
-without identifying their higher 19-adic lifts.
+The exact arithmetic checks do not replace a proof of the valuation arguments. The most delicate remaining steps to formalize or independently expand are:
 
-The current size5_filter.js and independent size5_residue_filter.py use this
-all-unit recurrence and both return the same five supports. The temporary
-28-support script was a conservative over-enumeration and is superseded.
-The five-support Taylor/Newton argument remains separate and must be audited
-case by case; the restricted size5_taylor.py output alone is not an
-exhaustive certificate.
+1. The Newton-polygon deductions in case C, including the precise multiplicity count in both (d)-cases.
+2. The initial-form equation (e^{17}+12e+2d=0), its simple-root/Hensel implications, and the gcd exclusions used to identify coincident witnesses.
+3. The valuation comparison in the (d=0) case after (t=2s=1/8), including the vanishing of every omitted Taylor term after division by (19U^3).
+4. The reduction of the final two supports modulo 13 and the exact invocation of the earlier three-/four-support certificates.
+5. A Lean formalization of the algebraic-number realization, valuation normalization, Hensel uniqueness, and finite certificates.
+
+No full degree-20 proof or unrestricted Casas–Alvero proof is claimed. The five-support exclusion is a substantial intermediate result; the next degree-20 frontier is support size six.
