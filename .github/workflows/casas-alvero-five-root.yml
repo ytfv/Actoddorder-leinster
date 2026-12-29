@@ -16,7 +16,7 @@ permissions:
 
 concurrency:
   group: casas-alvero-five-root-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   exact-groebner-audit:
