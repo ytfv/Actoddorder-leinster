@@ -32,7 +32,7 @@ permissions:
 jobs:
   fixed-prime-regression:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -56,10 +56,17 @@ jobs:
           --output fixed_prime_5_3_profile.json
       - name: Test complete witness-case orbit coverage and assignment-wise prime control
         run: python -m unittest discover -s research/casas-alvero -p "test_degree20_six_root_assignmentwise_prime.py" -v
+      - name: Attempt complete witness-case prime audit of the (14,2,1,1,1,1) profile
+        run: >-
+          python research/casas-alvero/degree20_six_root_assignmentwise_prime.py
+          --partition 1,1,1,1,2,14
+          --output assignmentwise_14_2_profile.json
       - name: Upload the reproducible profile certificate summaries
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: casas-alvero-fixed-prime-profile-certificates
           path: |
             fixed_prime_10_2_profile.json
             fixed_prime_5_3_profile.json
+            assignmentwise_14_2_profile.json
