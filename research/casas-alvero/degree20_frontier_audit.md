@@ -32,7 +32,7 @@ Consequently, conditional on the cited \(M\le10\) bound and correctness of the r
 
 ### Support size four
 
-Conditional on the centroid-simple-root reduction, every support-four polynomial has the form
+The self-contained centroid-simple-root argument in [Degree20CentroidSimpleRoot.md](../../Leinster/CasasAlvero/Degree20CentroidSimpleRoot.md) forces \(a_1\ne0\), so every support-four polynomial has the form
 \[
 P(x)=x^{20}+Ax+Bx^s+Cx^t+Dx^u,\qquad 2\le s<t<u\le18.
 \]
@@ -40,11 +40,13 @@ There are \(\binom{17}{3}=680\) such supports.
 
 For all 680 supports:
 
-- The singular Cramer branch has been reduced by the exact singular sweep to \(z=0\) or \(z=1\); \(z=0\) is impossible because the supported coefficient \(D\) is nonzero.
-- The coincident-endpoint branch \(z=1\) is excluded by the modular resultant certificate in [support_four_coincident_sweep.py](../../Leinster/CasasAlvero/support_four_coincident_sweep.py). The degree-preservation check uses a maximum-matching upper bound for the parameter degree of each Sylvester determinant. The branch records a local three-batch run over all 680 supports; its dedicated GitHub Actions rerun is tracked separately.
-- Sixteen supports are fully excluded, including their nonsingular generic branches: \\(\\{1,2,3,u\\}\\) for \\(u=4,\\ldots,18\\), and \\(\\{1,2,4,5\\}\\). The six additional cases \\(u=13,\\ldots,18\\) have a separate degree-preserving modular resultant certificate in `support_four_123_family.py`.
+- The singular Cramer branch is reduced by the exact singular sweep to \(z=0\) or \(z=1\); \(z=0\) is impossible because the supported coefficient \(D\) is nonzero.
+- The coincident-endpoint branch \(z=1\) is excluded by the modular resultant certificate in [support_four_coincident_sweep.py](../../Leinster/CasasAlvero/support_four_coincident_sweep.py).
+- Twenty-nine supports are fully excluded, including their nonsingular generic branches: \(\{1,2,3,u\}\) for \(u=4,\ldots,18\), and \(\{1,2,4,u\}\) for \(u=5,\ldots,18\). The first ten are reproduced by support_four_examples.py, the six additional \(\{1,2,3,u\}\) cases by support_four_123_family.py, and the 13 \(\{1,2,4,u\}\) cases by support_four_124_family.py.
 
-The **remaining 664 nonsingular generic branches are open**. They require excluding common roots of the two generic-branch resultants away from \(z=0,1\). The coincident-endpoint case is no longer part of the outstanding work.
+A full generic-branch scanner, support_four_generic_modular_scan.py, is also in the branch. It interpolates each resultant over a finite field, proves the resultant degree via a Sylvester maximum-weight matching, and computes guaranteed common factors using minimum-weight Sylvester valuations at irreducible factors of \(z\Delta(z)\). A row is an exact characteristic-zero gcd certificate only when the guaranteed factor has preserved degree and equals the complete modular gcd. The four-way GitHub Actions scan is queued; its output is not yet being counted as an exclusion.
+
+The **remaining 651 nonsingular generic branches are not yet excluded by individually completed certificates**. The singular Cramer and coincident-endpoint cases are no longer part of the outstanding work.
 
 ### Support sizes five and above
 
@@ -56,7 +58,7 @@ There is no complete support-five or larger support-stratum certificate in this 
 |---|---|---|
 | \(|S|\le2\) | Excluded by the published support/descent-set reductions | None for these strata |
 | \(|S|=3\) | All 760 candidates allowed by the older \(M\le10\) bound have a degree-preserving modular gcd certificate; same-CAS rerun recorded | Independent second-CAS audit and verification of external multiplicity dependency |
-| \(|S|=4\) | For all 680 centroid-normalised supports, singular and \(z=1\) branches excluded; sixteen supports fully excluded | Nonsingular generic branch for 664 supports |
+| \(|S|=4\) | For all 680 centroid-normalised supports, singular and \(z=1\) branches excluded; 29 supports fully excluded | Nonsingular generic branch for 651 supports |
 | \(|S|\ge5\) | No complete all-support computation | Exclude every admissible support, or prove a uniform structural theorem |
 
 | Maximum root multiplicity | Current evidence | Remaining work |
@@ -75,7 +77,7 @@ This is a potentially useful restriction on witness assignments, but it is not i
 
 ## 5. Immediate research targets
 
-1. Finish the nonsingular generic resultant gcd for the remaining 664 support-four cases, with exact input-degree and resultant-degree certificates.
+1. Finish the nonsingular generic resultant gcd for the remaining 651 support-four cases, using the degree-preserving Sylvester and exact-lifting certificates.
 2. Independently audit the support-three computation in a second exact CAS.
 3. Audit Jandhyala's multiplicity and p-adic reductions before treating them as unconditional dependencies.
 4. Develop a complete attack on \(|S|\ge5\), keeping the root-multiplicity and witness-assignment constraints coupled rather than conflating them.
