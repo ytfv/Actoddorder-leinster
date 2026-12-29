@@ -62,79 +62,6 @@ theorem equalWitnessRatio_power_positive
   exact div_pos (neg_pos.mpr hL) hK
 
 
-/-- The actual binomial data from a support triple satisfies all four
-multiplicative identities and the three lower bounds needed by the
-equal-witness sign lemma. -/
-theorem equalWitnessBinomialSignReduction (d a b c : ℕ)
-    (ha : 2 ≤ a) (hab : a < b) (hbc : b < c) (hcd : c < d) :
-    0 < 1 - chooseQ d b + chooseQ d c * (chooseQ c b - 1) ∧
-      -chooseQ d a + chooseQ d b * chooseQ b a +
-        chooseQ d c * (chooseQ c a - chooseQ c b * chooseQ b a) < 0 := by
-  let A : ℚ := chooseQ d a
-  let B : ℚ := chooseQ d b
-  let C : ℚ := chooseQ d c
-  let p : ℚ := chooseQ b a
-  let q : ℚ := chooseQ c a
-  let r : ℚ := chooseQ c b
-  let U : ℚ := chooseQ (d - a) (b - a)
-  let V : ℚ := chooseQ (d - a) (c - a)
-  let W : ℚ := chooseQ (d - b) (c - b)
-  let S : ℚ := chooseQ (c - a) (b - a)
-  change 0 < 1 - B + C * (r - 1) ∧
-    -A + B * p + C * (q - r * p) < 0
-
-  have hIds := choose_quadruple_identities d a b c
-    (Nat.le_of_lt hab) (Nat.le_of_lt hbc) (Nat.le_of_lt hcd)
-  rcases hIds with ⟨hBp0, hCq0, hCr0, hVS0⟩
-  have hBp : B * p = A * U := by
-    simpa [A, B, p, U, chooseQ] using hBp0
-  have hCq : C * q = A * V := by
-    simpa [A, C, q, V, chooseQ] using hCq0
-  have hCr : C * r = B * W := by
-    simpa [B, C, r, W, chooseQ] using hCr0
-  have hVS : V * S = U * W := by
-    simpa [U, V, W, S, chooseQ] using hVS0
-
-  have hA : 0 < A := by
-    dsimp [A, chooseQ]
-    exact_mod_cast (Nat.choose_pos (show a ≤ d by omega))
-  have hB : 0 < B := by
-    dsimp [B, chooseQ]
-    exact_mod_cast (Nat.choose_pos (show b ≤ d by omega))
-  have hU : 0 < U := by
-    dsimp [U, chooseQ]
-    exact_mod_cast (Nat.choose_pos (show b - a ≤ d - a by omega))
-
-  have hWnat : 2 ≤ Nat.choose (d - b) (c - b) := by
-    have hlow : 2 ≤ d - b := by omega
-    have hchoose : d - b ≤ Nat.choose (d - b) (c - b) :=
-      choose_ge_n_of_between (d - b) (c - b) (by omega) (by omega)
-    exact hlow.trans hchoose
-  have hW : 2 ≤ W := by
-    dsimp [W, chooseQ]
-    exact_mod_cast hWnat
-
-  have hrnat : 4 ≤ Nat.choose c b := by
-    have hlow : 4 ≤ c := by omega
-    have hchoose : c ≤ Nat.choose c b :=
-      choose_ge_n_of_between c b (by omega) (by omega)
-    exact hlow.trans hchoose
-  have hr : 4 ≤ r := by
-    dsimp [r, chooseQ]
-    exact_mod_cast hrnat
-
-  have hSnat : 2 ≤ Nat.choose (c - a) (b - a) := by
-    have hlow : 2 ≤ c - a := by omega
-    have hchoose : c - a ≤ Nat.choose (c - a) (b - a) :=
-      choose_ge_n_of_between (c - a) (b - a) (by omega) (by omega)
-    exact hlow.trans hchoose
-  have hS : 2 ≤ S := by
-    dsimp [S, chooseQ]
-    exact_mod_cast hSnat
-
-  exact equalWitnessCoefficientSigns A B C p q r U V W S
-    hA hB hU hW hr hS hBp hCq hCr hVS
-
 /-- Multiplicativity of binomial coefficients:
 \(\binom d b\binom b a=\binom d a\binom{d-a}{b-a}\). -/
 theorem choose_mul_choose_identity (d a b : ℕ)
@@ -240,6 +167,80 @@ theorem equalWitnessCoefficientSigns
     rw [hLidentity]
     exact mul_neg_of_pos_of_neg hA hLfactor
   exact ⟨hKpos, hLneg⟩
+
+
+/-- The actual binomial data from a support triple satisfies all four
+multiplicative identities and the three lower bounds needed by the
+equal-witness sign lemma. -/
+theorem equalWitnessBinomialSignReduction (d a b c : ℕ)
+    (ha : 2 ≤ a) (hab : a < b) (hbc : b < c) (hcd : c < d) :
+    0 < 1 - chooseQ d b + chooseQ d c * (chooseQ c b - 1) ∧
+      -chooseQ d a + chooseQ d b * chooseQ b a +
+        chooseQ d c * (chooseQ c a - chooseQ c b * chooseQ b a) < 0 := by
+  let A : ℚ := chooseQ d a
+  let B : ℚ := chooseQ d b
+  let C : ℚ := chooseQ d c
+  let p : ℚ := chooseQ b a
+  let q : ℚ := chooseQ c a
+  let r : ℚ := chooseQ c b
+  let U : ℚ := chooseQ (d - a) (b - a)
+  let V : ℚ := chooseQ (d - a) (c - a)
+  let W : ℚ := chooseQ (d - b) (c - b)
+  let S : ℚ := chooseQ (c - a) (b - a)
+  change 0 < 1 - B + C * (r - 1) ∧
+    -A + B * p + C * (q - r * p) < 0
+
+  have hIds := choose_quadruple_identities d a b c
+    (Nat.le_of_lt hab) (Nat.le_of_lt hbc) (Nat.le_of_lt hcd)
+  rcases hIds with ⟨hBp0, hCq0, hCr0, hVS0⟩
+  have hBp : B * p = A * U := by
+    simpa [A, B, p, U, chooseQ] using hBp0
+  have hCq : C * q = A * V := by
+    simpa [A, C, q, V, chooseQ] using hCq0
+  have hCr : C * r = B * W := by
+    simpa [B, C, r, W, chooseQ] using hCr0
+  have hVS : V * S = U * W := by
+    simpa [U, V, W, S, chooseQ] using hVS0
+
+  have hA : 0 < A := by
+    dsimp [A, chooseQ]
+    exact_mod_cast (Nat.choose_pos (show a ≤ d by omega))
+  have hB : 0 < B := by
+    dsimp [B, chooseQ]
+    exact_mod_cast (Nat.choose_pos (show b ≤ d by omega))
+  have hU : 0 < U := by
+    dsimp [U, chooseQ]
+    exact_mod_cast (Nat.choose_pos (show b - a ≤ d - a by omega))
+
+  have hWnat : 2 ≤ Nat.choose (d - b) (c - b) := by
+    have hlow : 2 ≤ d - b := by omega
+    have hchoose : d - b ≤ Nat.choose (d - b) (c - b) :=
+      choose_ge_n_of_between (d - b) (c - b) (by omega) (by omega)
+    exact hlow.trans hchoose
+  have hW : 2 ≤ W := by
+    dsimp [W, chooseQ]
+    exact_mod_cast hWnat
+
+  have hrnat : 4 ≤ Nat.choose c b := by
+    have hlow : 4 ≤ c := by omega
+    have hchoose : c ≤ Nat.choose c b :=
+      choose_ge_n_of_between c b (by omega) (by omega)
+    exact hlow.trans hchoose
+  have hr : 4 ≤ r := by
+    dsimp [r, chooseQ]
+    exact_mod_cast hrnat
+
+  have hSnat : 2 ≤ Nat.choose (c - a) (b - a) := by
+    have hlow : 2 ≤ c - a := by omega
+    have hchoose : c - a ≤ Nat.choose (c - a) (b - a) :=
+      choose_ge_n_of_between (c - a) (b - a) (by omega) (by omega)
+    exact hlow.trans hchoose
+  have hS : 2 ≤ S := by
+    dsimp [S, chooseQ]
+    exact_mod_cast hSnat
+
+  exact equalWitnessCoefficientSigns A B C p q r U V W S
+    hA hB hU hW hr hS hBp hCq hCr hVS
 
 
 /-- Interior binomial coefficients are at least their upper index:
