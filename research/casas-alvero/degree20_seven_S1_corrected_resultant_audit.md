@@ -182,15 +182,17 @@ Run from the repository root:
     python3 research/casas-alvero/degree20_seven_no18_initial_audit.py
     python3 research/casas-alvero/degree20_seven_S1_corrected_resultant_audit.py
 
-**Verified here:** the Taylor coefficients; the specialization
-\(q=-3\); the factorization and root multiplicities of the
-specialist-reported \(P\); the old-polynomial mismatch; and the
-degree-34 resultant/gcd and leading-residue table.
+**Verified here:** the normalized Taylor coefficients; the conditional
+Hasse--Taylor derivation of the common local root polynomial; the
+simple-root Hensel identification of the \(a,c,d,e\) lifts; the
+factorization and root multiplicities of \(P\); the old-polynomial
+mismatch; and the degree-34 resultant/gcd excluding every leading
+residue pair in the nonzero-pivot chart.
 
-**Still open:** the p-adic reduction forcing \(c=d=e=a\) and \(L=2\);
-the common-root/Hensel bridge across the different Hasse derivatives;
-the higher-order analysis at multiple/zero residues; and the separate
-\(a=0\) exceptional branch (including its eight-pattern enumeration
-and prime-17 endpoint step). Therefore S1 is not declared eliminated
-by this audit. The other seven-support cases, degree 20 as a whole, and
-the Casas--Alvero conjecture remain unresolved.
+**Still open:** an independent derivation of the p-adic valuation
+\(v(a)=1/16\) and the preceding reduction placing \(a,c,d,e\) in the
+simple residue class \(1\); and the separate \(a=0\) exceptional branch
+(including its eight-pattern enumeration, higher-order correction
+elimination, and prime-17 endpoint step). Therefore S1 is not declared
+eliminated by this audit. The other seven-support cases, degree 20 as a
+whole, and the Casas--Alvero conjecture remain unresolved.
