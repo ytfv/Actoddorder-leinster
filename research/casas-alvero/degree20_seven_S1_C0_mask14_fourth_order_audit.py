@@ -10,6 +10,8 @@ from __future__ import annotations
 from functools import lru_cache
 from math import comb
 
+from degree20_seven_S1_C0_mixed_lift_chart import exact_chart_census
+
 P = 19
 SUPPORT = (3, 4, 10, 12, 14, 15)
 DIM = len(SUPPORT)
@@ -332,6 +334,14 @@ def solve_last_chart(eps_f):
 
 
 def verify_fourth_order_obstruction():
+    # Tie this final lift to the exact preceding first mixed-lift chart census.
+    _, charts = exact_chart_census()
+    assert charts == [
+        (1, (1, 0, 0, 0), 1, 17, "a"),
+        (6, (0, 1, 1, 0), 1, 2, "c,d"),
+        (11, (1, 1, 0, 1), 18, 18, "a,c,e"),
+        (14, (0, 1, 1, 1), 0, 6, "c,d,e; F=0"),
+    ], charts
     zero_case = solve_last_chart(0)
     shared_high_root_case = solve_last_chart(1)
     assert zero_case["B1"] == rscale(rpow(B, 2), 5)
