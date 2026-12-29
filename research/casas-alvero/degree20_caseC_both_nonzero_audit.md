@@ -1,0 +1,81 @@
+# Degree-20 case C: exclusion of d,e both nonzero
+
+**Date:** 2026-12-29  
+**Status:** The both-nonzero first-scale branch is excluded by exact finite-field root enumeration and the quadratic parent-root equation. Together with the d=e=0 audit and the existing one-zero audits, this closes all case-C branches, conditional on the case-C initial-form reduction in degree20_m6_lifting_checkpoint.md. It does not by itself settle the other degree-20 six-support cases.
+
+## Reduction
+
+For S_C=(2,4,10,17,18,19), let (a,b,c,d,e) be the five scaled witness deviations. In the case-C first-scale equation, every nonzero witness residue r satisfies
+\[
+\lambda r^{17}+5r^2-dr+8e^2+3de=0,
+\]
+and the centroid equation is
+\[
+4a+17b+18c+18d=0.
+\]
+Assume d,e are both nonzero and scale all deviations so e=1. Substituting the witness r=e=1 into the root equation gives
+\[
+\lambda=6-2d.
+\]
+Thus the residue polynomial for every nonzero witness is
+\[
+R_d(r)=(6-2d)r^{17}+5r^2-dr+8+3d.
+\]
+Since d is itself a nonzero witness, R_d(d)=0, so
+\[
+F(d):=(6-2d)d^{17}+4d^2+3d+8=0.
+\]
+Over F19 the exact factorization is
+\[
+F(d)=-2(d-1)h(d),\qquad
+h(X)=X^{17}-2(X^{16}+X^{15}+\cdots+X^2)-4X+4.
+\]
+The degree-17 factor h is irreducible over F19 (Rabin check in the script). Hence there are exactly two cases: d=1, or d has degree 17 over F19.
+
+The quadratic homogeneous part of the parent equation G=f(1)/19, computed in degree20-six-support-taylor-audit.py, is
+\[
+Q(a,b,c,d,e)=
+2a^2+13ab+7ac+3bc+17d^2+14ad+3bd+9cd+11e^2+16de.
+\]
+The linear part is exactly the centroid equation. At scale v(q)=1/15, a nonzero Q is decisive: its term has valuation 2/15, while the constant term has valuation 1 and terms of degree at least three have valuation at least 3/15.
+
+## Case d=1
+
+Here
+\[
+R_1(r)=4r^{17}+5r^2-r+11.
+\]
+Its squarefree part has degree 15 and splits over F_(19^6). The exact enumeration in degree20_caseC_both_nonzero_audit.py checks every triple
+\[
+(a,b,c)\in(\{0\}\cup\operatorname{Roots}(R_1))^3
+\]
+against 4a+17b+18c+18=0. There are exactly 16 centroid-compatible triples. Q vanishes on exactly one: (a,b,c)=(1,1,1). On the other 15, Q is nonzero.
+
+The root r=1 of R_1 is simple, since R_1'(1)=1 mod 19. Thus the all-one residue tuple a=b=c=d=e=1 has a unique Hensel lift: all five support-index witnesses take the same non-1 value. Together with the normalized index-19 witness, this is a two-value configuration. It is excluded by the mask-31 modular gcd certificate in size6_two_value.py. Therefore the d=1 case is impossible.
+
+## Case d has degree 17
+
+Let K_0=F_(19^17)=F19[d]/(h). The script verifies:
+- h is irreducible of degree 17;
+- R_d is squarefree;
+- gcd(R_d,X^q−X) has degree 4, so R_d has four roots in K_0;
+- the remaining degree-13 factor P_13 is irreducible over K_0, since it has no K_0-root and divides X^(q^13)−X, with 13 prime.
+
+Consequently all 17 roots of R_d lie in K=F_(q^13): four in K_0 and the 13 Frobenius conjugates of a root of P_13. The script constructs this tower field, enumerates all 18^3 choices for a,b,c (zero or one of the 17 roots), and checks the centroid equation. There is exactly one solution:
+\[
+(a,b,c)=(d,d,d).
+\]
+At this tuple,
+\[
+Q(d,d,d,d,1)=11d^2+16d+11\ne0,
+\]
+because d has minimal polynomial degree 17 and the displayed polynomial has degree 2. This contradicts G=0 at quadratic order.
+
+## Conclusion and scope
+
+Both d,e≠0 cases are excluded. Combined with:
+- degree20_caseC_d0e0_audit.md (d=e=0, including higher-valuation exceptional roots);
+- degree20_caseC_d0e1_audit.md (d=0,e≠0);
+- degree20_caseC_e0d1_audit.md (e=0,d≠0);
+
+all four case-C branches are now closed, subject to the common initial-form/valuation bridge. The other active six-support cases still require their own audit. This is not a degree-20 solution.
