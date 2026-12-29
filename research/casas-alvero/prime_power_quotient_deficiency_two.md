@@ -197,7 +197,44 @@ has deficiency two: zero has multiplicity \(m-2\), one has multiplicity two; \(F
 
 These are characteristic-\(p\) quotient models only. None is asserted to lift to a characteristic-zero Casas–Alvero polynomial.
 
-## 5. Scope and next obstacle
+
+
+## 5. Higher-deficiency hostile family
+
+The next quotient level also has exact nonmonomial Hasse–Casas–Alvero examples, so it is not legitimate to extrapolate the deficiency-one/two classification by assuming that all larger quotient deficiencies are impossible.
+
+Let \(1\le d\le m-2\), assume \(p\nmid d\), \(m-d\ge2\), and
+\[
+\binom md\equiv1\pmod p.
+\]
+Then
+\[
+F_d(X)=X^{m-d}(X^d+1)
+\tag{13}
+\]
+is a monic Hasse–Casas–Alvero polynomial of degree \(m\) and deficiency exactly \(d\). Its roots are zero with multiplicity \(m-d\), together with the \(d\) distinct roots of \(X^d+1\). The latter are simple because \(p\nmid d\), and \(m-d\ge2\) makes zero a maximum-multiplicity root.
+
+For \(1\le s<m-d\), both monomial terms in \(F_d^{[s]}\) have positive powers of \(X\), so zero witnesses the derivative. At the critical order \(s=m-d\),
+\[
+F_d^{[m-d]}(X)=\binom{m}{d}X^d+1=X^d+1
+\quad\text{in }\overline{\mathbb F}_p[X],
+\]
+so any root of \(X^d+1\) is a witness. For \(m-d<s<m\), the lower-degree term has disappeared from the Hasse derivative and
+\[
+F_d^{[s]}(X)=\binom ms X^{m-s},
+\]
+which is witnessed at zero (also when the displayed derivative is identically zero). This verifies every proper positive Hasse order.
+
+For example, with \(p=7,m=10,d=3\),
+\[
+\binom{10}{3}=120\equiv1\pmod7,\qquad
+F_3(X)=X^7(X^3+1).
+\]
+It is a degree-ten Hasse–Casas–Alvero polynomial in characteristic seven with root multiplicities \(7,1,1,1\), hence deficiency three. This is an exact obstruction to any proposed fourth-level argument that uses only the claim that a nonmonomial characteristic-\(p\) quotient of degree \(m\) cannot have deficiency three. It is not a characteristic-zero counterexample and says nothing by itself about liftability.
+
+The family (13) explains why the quotient method alone becomes progressively more arithmetic: at quotient deficiency \(d\), the single critical Hasse derivative can be satisfied by the binomial congruence \(\binom md=1\pmod p\), while all other derivative orders are automatically covered by the two root blocks. To get a characteristic-zero contradiction one must use the original integral lift and the other marked equations, not merely the existence of the first residue quotient.
+
+## 6. Scope and next obstacle
 
 The new result strengthens the quotient information from a deficiency-one classification to a deficiency-two classification. It gives a root-count-independent lower bound \(\delta\ge3q\) whenever an odd prime-power cofactor lies outside the explicit exceptional set \(E_p\).
 
