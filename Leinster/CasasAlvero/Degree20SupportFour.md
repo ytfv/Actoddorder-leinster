@@ -1,6 +1,6 @@
 # Degree 20: first support-four exclusions
 
-**Status:** exact hand reductions plus symbolic resultants fully exclude 29 support quadruples: {1,2,3,u} for u=4,...,18, and {1,2,4,u} for u=5,...,18. The singular Cramer branch and the coincident-witness branch are now excluded uniformly for all 680 supports. The generic branch away from \(z=0,1\) remains open for the other 651 supports.
+**Status:** the singular and coincident-witness branches are excluded uniformly for all 680 supports. A local, degree-preserving Sylvester-valuation sweep now also excludes the distinct-endpoint generic branch for all 680 supports, using independent-prime fallback for one bad-prime artefact. The four-term support stratum is locally closed, conditional only on the self-contained centroid-simple-root reduction below. The four-chunk GitHub Actions rerun requires exact lifts for every row and is pending; support sizes five and above remain open.
 
 ## 1. General setup
 
@@ -159,6 +159,44 @@ The case \(z=1\) is always singular and must not be discarded: the witnesses for
 P(1)=D^{[r]}P(1)=D^{[u]}P(1)=0
 \]
 typically leave one coefficient parameter. The two remaining active derivative orders then give two resultants in that parameter. Their gcd has now been checked uniformly for all 680 supports by the modular certificate above. This handles the \(z=1\) branch without assuming distinct witnesses.
+
+### Distinct-endpoint generic branch: exact lift for all 680 supports
+
+The generic branch has now been checked for every support
+\(\{1,s,t,u\}\), with \(2\le s<t<u\le18\). For each support the scanner
+constructs the Cramer-cleared polynomials \(P_0,H_{s,0},H_{t,0}\) and
+interpolates the two resultants over a finite field. The maximum-weight
+assignment in each Sylvester matrix gives an upper bound for the resultant
+degree; the modular resultant attains that bound, so the
+characteristic-zero degree is preserved.
+
+There is also an exact lower bound for the common factor. Factor
+\(z\Delta(z)\) over \(\mathbb Q[z]\). For each irreducible factor \(q\),
+give every nonzero Sylvester entry the weight
+\(\operatorname{ord}_q(\text{entry})\). Every determinant term chooses a
+perfect matching, so the minimum-weight perfect matching is a lower bound
+for the \(q\)-valuation of the resultant. The product of these forced
+factors, with the minimum exponent from the two resultants, is therefore an
+exact characteristic-zero common divisor \(H(z)\).
+
+For each support, the modular gcd equals \(H\bmod p\), and
+\(\deg H\) is preserved. If the primitive integer resultants had a
+larger common factor over \(\mathbb Q[z]\), Gauss' lemma and degree
+preservation would make its reduction a nonconstant common factor of the
+modular resultants, contradicting the computed gcd. Thus the exact gcd over
+\(\mathbb Q[z]\) is precisely \(H\), and all its roots lie on the singular
+locus \(z\Delta(z)=0\).
+
+The local sweep covers all 680 distinct supports. One support,
+\(\{1,2,7,14\}\), has an accidental extra degree-20 factor in the modular
+gcd at \(p=65521\); the independent prime \(p=65519\) gives the exact
+forced gcd. The scanner retries at independent primes and records the
+attempts rather than treating a bad-prime gcd as a mathematical obstruction.
+Its option --require-exact-lifts makes unresolved rows a hard failure.
+The four-chunk GitHub Actions workflow now uses that option and uploads the
+certificate CSVs; its rerun is pending. Until those artifacts are available,
+the full-sweep result is a locally completed certificate run, not a claimed
+successful CI run.
 
 ## 2. Exact exclusions
 
@@ -370,10 +408,10 @@ cases as separate matrix jobs.
 
 The first ten exclusions are reproducible with support_four_examples.py; the six additional {1,2,3,u} cases with support_four_123_family.py; and the 13 {1,2,4,u} cases with support_four_124_family.py. The scripts use exact SymPy arithmetic and degree-preserving modular certificates.
 
-The coincident-endpoint branch \\(z=1\\) and singular consistency branch
-are now excluded uniformly for all 680 supports. The remaining 651 supports
-require only the generic branch away from \\(z=0,1\\). The outstanding
-task is to certify that the two generic-branch resultants have no common root
-outside the singular locus.
+The singular, coincident-witness, and distinct-endpoint generic
+branches are now excluded locally for all 680 support-four sets. The
+remaining degree-20 support problem is not finished: support sizes five and
+above have no complete all-support exclusion in this repository, and the
+support-three computation still needs an independent second-CAS audit.
 
 No genericity argument is being used. A support is excluded only after every singular and nonsingular branch has been checked.
