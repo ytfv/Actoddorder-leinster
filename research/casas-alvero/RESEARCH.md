@@ -273,3 +273,21 @@ The nine H2-unit supports are separately eliminated by [size6_h2_unit_exclusion.
 with the first and third having independently checked finite-field Hensel arithmetic, the second having the two remaining case-C branches, and the fourth awaiting consolidated audit of its reported branch exclusions.
 
 The CI workflow has been extended to execute the new direct-p13, Taylor, Hensel, and case-C factor-field audit scripts. The unrestricted Casas–Alvero conjecture remains open; no degree-20 proof is claimed.
+
+
+## Latest handoff: independent D-branch arithmetic (29 December 2026)
+
+The six-support frontier remains the active degree-20 target. The 14 candidates have been reduced to four difficult supports: two H3-unit cases, case C with two exceptional-shift subbranches, and case D.
+
+New independent work:
+- [size6_two_value.py](size6_two_value.py) checks all 434 one-parameter assignments over 29 explicit primes, plus the all-witnesses-equal-1 cases. This forces at least three distinct non-1 witness values among the five support-index witnesses for every six-support candidate.
+- [degree20-six-support-h3unit-verifier.py](degree20-six-support-h3unit-verifier.py) is a second exact \\(\\mathbb F_{19^{10}}\\) construction for the two H3-unit cases. It independently reproduces the 49/289 first-order tuple counts, double-root branch counts, and zero second-order survivors.
+- [degree20-six-support-d-generic-audit.py](degree20-six-support-d-generic-audit.py) independently reproduces the generic case-D quotient-ring calculation: degree-327 elimination polynomial, degree-305 squarefree modulus, one split into degree-2 and degree-303 components, unit gcds after division by \\(X-c\\), the forced relation \\(c=d\\), and the final cubic gcd obstruction. It uses only the Python standard library and is included in the Casas–Alvero CI workflow.
+
+Current proof status:
+- The five-support exclusion is established in the research branch, with its (p=19) all-unit normalization now explicitly justified by the simple-root fibre argument.
+- The two H3-unit six-support exclusions have independent finite-field arithmetic checks; the valuation/Newton-polygon bridge still needs one consolidated proof.
+- Case C's (e=0,d\\ne0) and (d=0,e\\ne0) branches have exact factor-field audits. The (d=e=0) and (d,e\\ne0) branches still need independent closure.
+- Case D has exact checks recorded for its special branches and a new reproducible verifier for the generic (e\\ne0,c,d\\ne0,B\\ne0) branch. The remaining task is a consolidated hostile audit of the exceptional-shift reductions and their applicability to an actual degree-20 CA polynomial.
+
+The working six-support exclusion is not yet a fully formalized degree-20 theorem. The unrestricted Casas–Alvero conjecture remains open; no full solution is claimed.
