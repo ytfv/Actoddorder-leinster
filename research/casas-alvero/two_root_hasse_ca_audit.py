@@ -63,6 +63,7 @@ def audit_case(p: int, N: int, s: int) -> None:
     # As the only roots of G are 0 and 1, every proper Hasse derivative
     # has a common root with G iff at least one endpoint value is zero.
     is_ca = True
+    forced_overlap = False
     for k in range(1, N):
         degree = N - k
         value_zero = at_zero[degree] % p
@@ -86,15 +87,14 @@ def audit_case(p: int, N: int, s: int) -> None:
         # endpoint forces the common-root witness to be the other endpoint.
         force_one = comb(light, k) % p != 0
         force_zero = comb(heavy, k) % p != 0
-        assert not (force_one and force_zero), (
-            "overlapping forced sides", p, N, s, k
-        )
+        forced_overlap |= force_one and force_zero
         if force_one:
             assert value_zero != 0
         if force_zero:
             assert value_one != 0
 
     disjoint, digit_submask = digit_conditions(N, s, p)
+    assert is_ca == (not forced_overlap)
     assert is_ca == disjoint == digit_submask, (
         "classification mismatch", p, N, s, is_ca, disjoint, digit_submask
     )
