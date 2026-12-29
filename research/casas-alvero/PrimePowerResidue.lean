@@ -179,3 +179,105 @@ theorem witness_descends (e j : ℕ) (P : K[X]) (w : K)
 #print axioms expand_contract_of_support
 #print axioms witness_descends
 end CasasAlvero.PrimePowerResidue
+
+namespace CasasAlvero.PrimePowerResidue
+open scoped BigOperators
+open Polynomial
+
+variable {K : Type*} [Field K]
+
+/-- The complementary Hasse derivative, expressed in descending coefficient
+indices. -/
+theorem hasse_eval_descending (P : K[X]) (j : ℕ) (hj : j≤P.natDegree) (w : K) :
+    (hasseDeriv (P.natDegree-j) P).eval w =
+      ∑ i ∈ Finset.range (j+1), ((P.natDegree-i).choose (j-i):K) *
+        P.coeff (P.natDegree-i) * w^(j-i) := by
+  let n := P.natDegree
+  have hdeg : (hasseDeriv (n-j) P).natDegree<j+1 := by
+    have ht := natDegree_hasseDeriv_le P (n-j)
+    change (hasseDeriv (n-j) P).natDegree ≤ n-(n-j) at ht
+    have hnj : j≤n := hj
+    omega
+  change (hasseDeriv (n-j) P).eval w = _
+  rw [eval_eq_sum_range' hdeg]
+  rw [← Finset.sum_range_reflect (fun k => (hasseDeriv (n-j) P).coeff k * w^k) (j+1)]
+  apply Finset.sum_congr rfl
+  intro i hi
+  have hij : i≤j := by have := Finset.mem_range.mp hi; omega
+  have hnj : j≤n := hj
+  simp only [Nat.add_sub_cancel]
+  rw [hasseDeriv_coeff, show j-i+(n-j)=n-i by omega,
+      Nat.choose_symm_of_eq_add (show n-i=(n-j)+(j-i) by omega)]
+
+variable (p : ℕ) [Fact p.Prime] [CharP K p]
+
+/-- Positive-characteristic CA witness equations force the entire polynomial
+to have support at exponents divisible by the prime-power divisor of its
+degree. -/
+theorem CA_polynomial_support (P : K[X]) (e : ℕ) (hn : p^e ∣ P.natDegree)
+    (hCA : ∀ j : ℕ, 0<j → j<P.natDegree → ∃ w : K,
+      P.eval w=0 ∧ (hasseDeriv j P).eval w=0) :
+    ∀ k : ℕ, ¬ p^e ∣ k → P.coeff k=0 := by
+  let n := P.natDegree
+  have hwex (j : ℕ) : ∃ w : K, (0<j ∧ j<n) →
+      (hasseDeriv (n-j) P).eval w=0 := by
+    by_cases hj : 0<j ∧ j<n
+    · obtain ⟨w,_,hw⟩ := hCA (n-j) (by omega) (by omega)
+      exact ⟨w,fun _ => hw⟩
+    · exact ⟨0, fun h => (hj h).elim⟩
+  choose w hw using hwex
+  have htri : ∀ j : ℕ, 0<j → j≤n-1 →
+      ∑ i ∈ Finset.range (j+1), ((n-i).choose (j-i):K)*
+        P.coeff (n-i)*(w j)^(j-i)=0 := by
+    intro j hj hle
+    have hjn : j<n := by omega
+    have hh := hw j ⟨hj,hjn⟩
+    have he := hasse_eval_descending P j hjn.le (w j)
+    exact he.symm.trans hh
+  have hsup := triangular_frobenius_support p n e (n-1)
+    (fun i => P.coeff (n-i)) w hn htri
+  intro k hk
+  by_cases hkn : k≤n
+  · have hkp : 0<k := by
+      by_contra hh
+      have h0 : k=0 := by omega
+      exact hk (h0 ▸ dvd_zero _)
+    have hj : ¬p^e ∣ n-k := by
+      intro hd
+      apply hk
+      have he := Nat.dvd_sub hn hd
+      rwa [show n-(n-k)=k by omega] at he
+    have he := hsup (n-k) (by omega) hj
+    rw [show n-(n-k)=k by omega] at he
+    exact he
+  · exact coeff_eq_zero_of_natDegree_lt (Nat.lt_of_not_ge hkn)
+
+/-- Complete characteristic-p descent for genuine polynomial witnesses.
+The contracted polynomial has all of the same CA witness conditions in
+its lower degree. Mixed-characteristic normalization is a separate
+arithmetical step. -/
+theorem CA_contract_descent (P : K[X]) (e : ℕ) (hn : p^e ∣ P.natDegree)
+    (hCA : ∀ j : ℕ, 0<j → j<P.natDegree → ∃ w : K,
+      P.eval w=0 ∧ (hasseDeriv j P).eval w=0) :
+    (expand K (p^e) (contract (p^e) P)=P) ∧
+    (∀ j : ℕ, 0<j → j<(contract (p^e) P).natDegree →
+      ∃ w : K, (contract (p^e) P).eval w=0 ∧
+        (hasseDeriv j (contract (p^e) P)).eval w=0) := by
+  have hp : 0<p^e := pow_pos (Fact.out : p.Prime).pos _
+  have he := expand_contract_of_support (p^e) hp P (CA_polynomial_support p P e hn hCA)
+  refine ⟨he,?_⟩
+  intro j hj hlt
+  have hd : P.natDegree=(contract (p^e) P).natDegree*p^e := by
+    calc
+      _ = (expand K (p^e) (contract (p^e) P)).natDegree := congrArg natDegree he.symm
+      _ = _ := natDegree_expand _ _
+  have hjp : 0<p^e*j := Nat.mul_pos hp hj
+  have hjlt : p^e*j<P.natDegree := by rw [hd, mul_comm (p^e) j]; exact Nat.mul_lt_mul_of_pos_right hlt hp
+  obtain ⟨w,hw0,hwj⟩ := hCA (p^e*j) hjp hjlt
+  rw [← he, expand_eval] at hw0
+  rw [← he] at hwj
+  exact ⟨w^(p^e),hw0,witness_descends p e j _ w hwj⟩
+
+#print axioms CA_polynomial_support
+#print axioms CA_contract_descent
+end CasasAlvero.PrimePowerResidue
