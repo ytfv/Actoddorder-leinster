@@ -94,11 +94,7 @@ This is a valid witness word:
 
 The forms depend on the selected *root value*, not on which label represents that value. Thus the same root configuration remains a common zero for the new word.
 
-**The auxiliary-zero label must now be normalized explicitly.** The degree-\(n\) presentation \(R_{n-1}\) uses the convention that label \(n\) is the auxiliary root with coordinate zero. The duplicate \(u_0\) need not originally be \(n\). Choose a permutation \(\sigma\in S_n\) with
-\[
-\sigma(n)=u_0,\qquad \sigma(1)\ne j_1
-\]
-(or, more simply, choose any \(\sigma\) sending \(n\) to \(u_0\)); permute all root labels and the word simultaneously. Write
+**The auxiliary-zero label must now be normalized explicitly.** The degree-\(n\) presentation \(R_{n-1}\) uses the convention that label \(n\) is the auxiliary root with coordinate zero. The duplicate \(u_0\) need not originally be \(n\). Choose any permutation \(\sigma\in S_n\) with \(\sigma(n)=u_0\), and permute all root labels and the word simultaneously. Write
 \[
 \widehat\zeta_k=\zeta_{\sigma(k)},\qquad
 \widehat j_i=\sigma^{-1}(j'_i).
@@ -125,42 +121,32 @@ For clarity, this permutation-plus-translation is an isomorphism between the two
 
 ## 4. Isolatedness for the relabelled word from \(C(n+1,w)\)
 
-Lift \(\mathbf j'\) to a word of length \(n-1\) in the degree-\((n+1)\) ring \(R_n\) by the standard rule
+After the permutation in §3, the degree-\(n\) word \(\widehat{\mathbf j}\) has no occurrence of label \(n\), and label \(n\) is its unused auxiliary-zero index. Lift it to a word of length \(n-1\) in the degree-\((n+1)\) ring \(R_n\) by keeping each \(\widehat j_i\) unchanged (all lie in \([n-1]\)). Append
 \[
-\widetilde j_i=
-\begin{cases}
-j'_i,&j'_i\ne n,\\
-n+1,&j'_i=n.
-\end{cases}
-\]
-Append \(\widetilde j_n=\widetilde j_1\). The resulting length-\(n\) word has at most \(w\) distinct labels, by (5). Hence \(C(n+1,w)\) says that its full sequence in \(R_n\) is regular. Its prefix of length \(n-1\),
+\widetilde j_n=widehat j_1.
+]
+The resulting length-\(n\) word has at most \(w\) distinct labels, by (5). Hence \(C(n+1,w)\) says that its full sequence in \(R_n\) is regular. Its prefix of length \(n-1\),
 \[
 F_1,\ldots,F_{n-1},
 \]
 is therefore regular.
 
-The unused label also lifts correctly:
+Under Ghosh's lift, the old auxiliary label \(n\) becomes the unused label \(n+1\) in degree \(n+1\). Since \(n\notin W_{\widehat{\mathbf j}}\), we have
 \[
-\widetilde u_0=
-\begin{cases}
-u_0,&u_0\ne n,\\
-n+1,&u_0=n.
-\end{cases}
-\]
-Since \(u_0\notin W_{\mathbf j'}\), the lifted label \(\widetilde u_0\) is unused in the lifted word.
-
-Ghosh's Lemma 6.1 now applies to the prefix \(F_1,\ldots,F_{n-1}\): for this unused index, the origin is an isolated zero of the degree-\(n\) map
+n+1\notin W_{\widetilde{\mathbf j}}.
+]
+Ghosh's Lemma 6.1 applies with this unused index and shows that the origin is an isolated zero of the degree-\(n\) map
 \[
-Q^{\mathbf j',u_0}_{\mathbf 1}.
+Q^{\widehat{\mathbf j},n}_{\mathbf 1}.
 \tag{7}
 \]
 Notice that this is exactly the all-ones fibre belonging to the relabelled degree-\(n\) word and the freed duplicate-root index.
 
 ## 5. Contradiction from Hypothesis L
 
-By (7), the premise of Hypothesis L holds for \((n,\mathbf j',u_0)\). Hypothesis L therefore gives its uniform estimate near \(\mathscr G_n\). By Theorem 5.2 of Ghosh, or by the exact Möbius-arc equivalence, this implies
+By (7), the premise of Hypothesis L holds for the admissible degree-\(n\) pair \((\widehat{\mathbf j},u=n)\). Hypothesis L therefore gives its uniform estimate near \(\mathscr G_n\). By Theorem 5.2 of Ghosh, or by the exact Möbius-arc equivalence, this implies
 \[
-V(E_2^{\mathbf j',u_0},\ldots,E_{n-1}^{\mathbf j',u_0})=\{0\}.
+V(E_2^{\widehat{\mathbf j},n},\ldots,E_{n-1}^{\widehat{\mathbf j},n})=\{0\}.
 \]
 This contradicts the nonzero common zero (6). Thus \(C(n,w)\) holds, proving (1).
 
@@ -170,11 +156,12 @@ The points on which the argument depends are:
 
 1. **Repeated root:** \(f_1=0\) means the first witness root occurs at least twice among the \(n\) root labels.
 2. **Witness relabelling:** replacing a label by another label with the same coordinate value leaves every relevant elementary-symmetric form unchanged.
-3. **Unused label:** all occurrences of the second copy \(u_0\) are replaced by \(j_1\), so \(u_0\) is genuinely unused.
-4. **Word size:** the relabelling never increases the number of distinct labels.
-5. **Lift:** the unused label remains unused under the \(n\mapsto n+1\) auxiliary-zero relabelling.
-6. **Isolatedness:** the regular prefix supplied by \(C(n+1,w)\) is exactly the hypothesis of Ghosh's Lemma 6.1.
-7. **Analytic step:** Hypothesis L is invoked only after this isolatedness has been obtained for the *same relabelled word* and unused index that carry the base point.
+3. **Auxiliary-zero normalization:** a simultaneous permutation sends the freed duplicate label to the auxiliary slot \(n\), after which a common translation makes both \(j_1\) and \(n\) zero. The original auxiliary root ensures the transformed point remains nonzero.
+4. **Unused label:** all selected occurrences with the duplicate root value are replaced by \(j_1\), so label \(n\) is genuinely unused after permutation.
+5. **Word size:** the relabelling never increases the number of distinct labels.
+6. **Lift:** the unused label \(n\) becomes the unused label \(n+1\) in the degree-\((n+1)\) lift.
+7. **Isolatedness:** the regular prefix supplied by \(C(n+1,w)\) is exactly the hypothesis of Ghosh's Lemma 6.1.
+8. **Analytic step:** Hypothesis L is invoked only after this isolatedness has been obtained for the *same normalized word and unused index* that carry the base point.
 
 The argument does **not** prove Hypothesis L. It is a conditional strengthening of the way Hypothesis L can be used. If correct, it permits a simpler downward degree induction: for a fixed target \(n\), take \(w=n-1\), start at a power-of-two degree \(N>n\) where \(C(N,N-1)\) is known, and repeatedly apply (1) down to degree \(n\). No induction on the number of distinct labels is then required.
 
