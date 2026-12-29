@@ -300,7 +300,7 @@ support_four_examples.py continues to check the earlier ten cases.
 The earlier ten examples are reproducible with support_four_examples.py. The six additional cases are reproducible with support_four_123_family.py; both scripts use exact SymPy arithmetic, with a degree-preserving modular certificate for the new generic-branch cases.
 
 The coincident-endpoint branch \\(z=1\\) and singular consistency branch
-are now excluded uniformly for all 680 supports. The remaining 670 supports
+are now excluded uniformly for all 680 supports. The remaining 664 supports
 require only the generic branch away from \\(z=0,1\\). The outstanding
 task is to certify that the two generic-branch resultants have no common root
 outside the singular locus.
