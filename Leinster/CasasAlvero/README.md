@@ -63,7 +63,7 @@ These are starting points for verification, not endorsements of any claimed solu
 - Schaub and Spivakovsky, *A note on the Casas-Alvero Conjecture*, arXiv:2312.08742. Studies a resultant-ideal/height approach.
 - Ghosh, *A conditional proof of the Casas-Alvero conjecture*, arXiv:2501.09272 (revised 2026). The result is conditional; it is not an unconditional resolution.
 - Marashdeh, *A descent-set obstruction for the Casas-Alvero conjecture*, arXiv:2608.14726 (2026). Develops constraints using centred forms, supports, and descent-set determinants.
-- *Root multiplicities of hypothetical Casas-Alvero counterexamples: degree twenty and the degrees 8p^a*, arXiv:2612.04894 (2026). Records recent multiplicity restrictions.
+- V. Jandhyala, *Root multiplicities of hypothetical Casas–Alvero counterexamples: degree twenty and the degrees 8p^a*, Hexagon preprint 2612.04894v1 (20 December 2026), especially Lemmas 2.1–2.2. This is a computer-assisted preprint, not an arXiv paper or a Lean formalisation.
 
 ## Research log
 
@@ -129,13 +129,32 @@ These pure powers certify zero-dimensionality. Each resultant is weighted-homoge
 
 ### Degree-20 combined constraints
 
-The note [Degree20CombinedConstraints.md](Degree20CombinedConstraints.md) combines the support-size reduction, the lower bound of five distinct roots, the three-recycled-root obstruction, and the December 2026 root-multiplicity bound of six. It records a route for coupling root-witness assignments with exact support-stratum equations. This is a reduction programme, not a proof of degree 20.
+The note [Degree20CombinedConstraints.md](Degree20CombinedConstraints.md) combines the support-size reduction, the lower bound of five distinct roots, the degree-20 lower bound of four recycled roots, the p=19 centroid-simple-root reduction, the p=5 quartic classification, and the December 2026 multiplicity preprint. It records a route for coupling root-witness assignments with exact support-stratum equations. This is a reduction programme, not a proof of degree 20.
 
 ## Degree 20: current focused attack
 
-The support-size-three stratum has been reduced to univariate gcd tests and excluded for all 760 supports compatible with the older degree-20 root-multiplicity bound (M\le10). The calculation has a degree-preserving modular certificate modulo 65521; see [Degree20SupportThree.md](Degree20SupportThree.md) and the reproducible [certificate script](support_three_modular_certificate.py).
+The support-reduction equivalence is formalised in [SupportReduction.lean](SupportReduction.lean). The p=19 argument in [Degree20CentroidSimpleRoot.md](Degree20CentroidSimpleRoot.md), conditional on Jandhyala's external valuation-integrality lemma, proves that the centroid is a simple root. In centroid-centred normal form this gives \(a_1\ne0\).
 
-This is a computer-assisted partial result, not a proof of the full degree-20 case. Support sizes four and above remain open in this workspace, and the support-three computation still needs an independent second-CAS audit.
+### Support three
 
+The support-three triangular elimination covers all 760 supports allowed by the older degree-20 multiplicity bound \(M\le10\). The corrected script [support_three_modular_certificate.py](support_three_modular_certificate.py) checks exact integer resultants, both Sylvester input degrees, degree preservation modulo 65521, and modular gcd 1. An independent same-CAS SymPy rerun reproduced all 760 cases; an independent second-CAS audit remains outstanding. See [Degree20SupportThree.md](Degree20SupportThree.md).
 
-A first support-four elimination is also recorded in [Degree20SupportFour.md](Degree20SupportFour.md). It excludes the supports \(\{1,2,3,4\}\), \(\{1,2,3,5\}\), and \(\{1,2,4,5\}\) by treating both the nonsingular and coincident-witness branches exactly. This is exploratory progress on \(|S|=4\), not a classification of all 2,990 support-four cases allowed by \(M\le10\).
+### Support four
+
+The centroid-simple-root result reduces the support-four family to
+\[
+S=\{1,s,t,u\},\qquad 2\le s<t<u\le18,
+\]
+so there are 680 supports rather than 2,990. Ten supports have been excluded exactly: \(\{1,2,3,u\}\) for \(u=4,\ldots,12\), and \(\{1,2,4,5\}\). The script [support_four_examples.py](support_four_examples.py) checks their nonsingular and coincident-witness branches.
+
+More importantly, [support_four_singular_sweep.py](support_four_singular_sweep.py) proves by exact integer-polynomial gcd calculations that
+\[
+\gcd(\Delta,A_0,B_0,C_0)=z(z-1)^2
+\]
+for **all 680** supports. Thus the singular Cramer branch is uniformly reduced to the impossible \(z=0\) case or the coincident-witness case \(z=1\). The remaining 670 supports still require their generic and coincident-witness branches to be excluded. The workflow [cas-alvero-support-four.yml](../../.github/workflows/cas-alvero-support-four.yml) reruns the ten exact exclusions and uploads the 680-row singular-branch certificate.
+
+### Witness-assignment reductions
+
+[TwoWitness.lean](TwoWitness.lean) formalises an all-degree sign reduction for the assignment \((\theta_a,\theta_b,\theta_c)=(1,\lambda,\lambda)\), deriving the binomial identities directly from Nat.choose. It forces a positive rational power of \(\lambda\), but the first-witness equation remains to be eliminated. The three-block exclusion has compiled auxiliary lemmas, while its full characteristic-zero argument remains outside Lean.
+
+These are conditional and partial reductions, not a proof of degree 20. The unrestricted Casas–Alvero conjecture remains open.
