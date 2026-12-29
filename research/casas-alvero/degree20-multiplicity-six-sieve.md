@@ -2,25 +2,25 @@
 
 **Status:** exact necessary-condition computation; not an exclusion of any root-multiplicity profile and not a proof of degree 20.
 
-The existing `degree20_multiplicity_sieve.py` implements two filters for a selected root of multiplicity (m):
+The existing `degree20_multiplicity_sieve.py` implements two filters for a selected root of multiplicity $m$:
 
-1. The centroid condition modulo (19^2), with witness labels in ({0,1}).
-2. The complete label conditions from the reduction modulo (5) to (x^{10}(x-1)^5(x+1)^5), with labels in ({-1,0,1}).
+1. The centroid condition modulo $19^2$, with witness labels in $\{0,1\}$.
+2. The complete label conditions from the reduction modulo $5$ to (x^{10}(x-1)^5(x+1)^5), with labels in $\{-1,0,1\}$.
 
 The published control cases are:
 
-| (m) | Candidates modulo (19^2) | Labels modulo (5) | Compatible survivors |
+| $m$ | Candidates modulo $19^2$ | Labels modulo $5$ | Compatible survivors |
 |---:|---:|---:|---:|
 | 7 | 226 | 47,319 | 153 |
 | 8 | 119 | 15,471 | 72 |
 
-I independently reimplemented the recurrences and exhaustive finite enumerations. The independent implementation reproduces both control triples exactly. Applying the same sieve at (m=6) gives:
+I independently reimplemented the recurrences and exhaustive finite enumerations. The independent implementation reproduces both control triples exactly. Applying the same sieve at $m=6$ gives:
 
-| (m) | Candidates modulo (19^2) | Labels modulo (5) | Compatible survivors |
+| $m$ | Candidates modulo $19^2$ | Labels modulo $5$ | Compatible survivors |
 |---:|---:|---:|---:|
 | **6** | **494** | **137,522** | **347** |
 
-The (m=6) result is now a regression assertion in `test_degree20_multiplicity_sieve.py`. Reproduce it with:
+The $m=6$ result is now a regression assertion in `test_degree20_multiplicity_sieve.py`. Reproduce it with:
 
 ```sh
 python3 -m unittest discover -s research/casas-alvero -p "test_*.py" -v
@@ -37,4 +37,4 @@ e_s(\Delta_j)=0,qquad s=1,\ldots,14,
 ]
 for the actual multiplicity profile and all possible witness choices. Any exclusion must end in an exact, independently checkable certificate (for example, a unit-ideal certificate after saturation by root differences).
 
-The (m=6) extension is a new computational regression result, not a theorem. Its value is that the finite sieve can now be used as a reproducible front-end to the residual algebraic elimination, with the (m=7,8) published controls guarding against indexing or recurrence errors.
+The $m=6$ extension is a new computational regression result, not a theorem. Its value is that the finite sieve can now be used as a reproducible front-end to the residual algebraic elimination, with the $m=7,8$ published controls guarding against indexing or recurrence errors.
