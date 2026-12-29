@@ -117,3 +117,42 @@ For \(\delta=q+2\), that conclusion is false even with:
 - algebraic roots and an exact root-diameter normalization.
 
 A valid extension must control the *elementary symmetric coefficients of the whole extra-root multiset*, not infer a valuation for each extra root separately. It must then use the additional marked equations \(Y_{q+1},\ldots,Y_{q+s}\), while allowing their witnesses to move among distinct labels in the two clusters. The example is an exact countermodel to the rootwise inference, not to the Casas--Alvero conjecture.
+
+
+## Exact expansion for a general excess mass \(s<q\)
+
+The cancellation mechanism has an exact form. In the general two-block case, list the \(s\) extra root occurrences in \(A\setminus\{\alpha\}\) as a multiset
+\[
+\Gamma=(\gamma_1,\ldots,\gamma_s),
+\]
+so repeated entries encode multiplicity. Put \(e_j=e_j(\Gamma)\), with \(e_0=1\), and retain
+\[
+H_\beta(T)=\sum_{t=0}^{q-m_\beta}h_tT^t.
+\]
+Since \(M=qu-s\) and
+\[
+\prod_{\ell=1}^s(1+(\beta-\gamma_\ell)T)
+=\sum_{j=0}^s(-1)^j e_jT^j(1+\beta T)^{s-j},
+\]
+we obtain the exact identity
+\[
+G_\beta(T)
+=H_\beta(T)\sum_{j=0}^s(-1)^j e_jT^j(1+\beta T)^{qu-j}.
+\tag{1}
+\]
+Consequently, with binomial coefficients outside their usual range interpreted as zero,
+\[
+g_{k,\beta}
+=\sum_{t=0}^{q-m_\beta}h_t
+ \sum_{j=0}^s(-1)^j e_j
+ \binom{qu-j}{k-t-j}\beta^{k-t-j}.
+\tag{2}
+\]
+
+For the marked order \(k=q\), the \(t=0,j=0\) term has valuation \(b=v_p(u)\). For \(1\le j\le s<q\), Lucas's theorem gives
+\[
+\binom{qu-j}{q-j}\equiv1\pmod p,
+\]
+because the lowest \(a\) base-\(p\) digits of \(qu-j\) are exactly those of \(q-j\). Thus the \(t=0,j\ge1\) terms are unit multiples of the elementary symmetric coefficients \(e_j\); the \(t\ge1\) terms are the within-\(B\) corrections, with \(v(h_t)>0\).
+
+For \(s=1\), there is only one extra-root coefficient \(e_1=\gamma\), which is why the order-\(q\) marker pins its valuation exactly. For \(s=2\), the marker can involve both \(e_1\) and \(e_2\) at the same valuation, as the displayed degree-30 example shows. Formula (2) is the appropriate starting point for a higher-order argument: it preserves the whole excess-root polynomial and the within-block corrections, rather than replacing them by individual root valuations.
