@@ -126,7 +126,18 @@ h_{\rm diam}(\mathrm{Roots}(f))\geq
 \frac{\log p}{n-p^{a-1}}
 \max\left(0,\frac{n(p^a-1)}2-\sum_i {m_i\choose2}\right).
 \]
-Combining with (7) gives the same lower bound minus \(\log(6n)\) for the small witness skeleton. The existing argument still has no sufficiently strong upper bound for this height.
+Combining with (7) gives the same lower bound minus \(\log(6n)\) for the small witness skeleton. In fact, this particular lower bound is uniformly tiny: since
+\[
+\frac{n(q-1)}2-\sum_i{m_i\choose2}\leq
+\frac{n(n-1)}2-\sum_i{m_i\choose2}=B
+\]
+and \(n-p^{a-1}\geq n(1-1/p)\geq n/2\), its entire right-hand side is at most
+\[
+\frac{2}{n}\sum_{p\mid n}\log p
+=\frac{2\log\operatorname{rad}(n)}n
+\leq\frac{2\log n}{n}.
+\]
+So the known cluster lower bound by itself cannot overcome even a constant archimedean loss, much less \(\log(6n)\). A successful height argument needs substantially stronger local information, not just a better constant in (6). The existing argument also has no sufficiently strong upper bound for this height.
 
 ## 5. Hostile checks and scope
 
