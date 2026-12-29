@@ -1,6 +1,6 @@
 # Degree 20: projective exclusion of every support-three stratum
 
-**Status:** a complete finite-field Gröbner computation for the 816 support triples, conditional on the published four-recycled-root theorem. This is a computer-assisted exclusion of the support-three stratum, not a degree-20 proof and not a formal Lean certificate of the Gröbner computations.
+**Status:** a complete finite-field Gröbner computation for the 816 support triples. For each fixed support, the characteristic-zero exclusion below uses the Casas–Alvero witness equations and the projective finite-field certificates; it does not require the four-recycled-root theorem. To identify support size three as the first remaining stratum, combine this with the established coefficient-support lower bound. This is a computer-assisted exclusion of the support-three stratum, not a degree-20 proof and not a formal Lean certificate of the Gröbner computations.
 
 ## 1. Centred normal form and the support-three case
 
@@ -19,7 +19,7 @@ The first unresolved stratum is therefore \(|S|=3\). There are exactly
 \]
 such supports.
 
-We prove that none of these 816 strata contains a Casas–Alvero polynomial, using the four-recycled-root result in degree \(20\).
+We prove directly that none of these 816 strata contains a Casas–Alvero polynomial. The projective argument below does not use the four-recycled-root result. \(20\).
 
 ## 2. The three-witness reduction
 
@@ -31,13 +31,9 @@ D^{[k]}f(0)=a_k=0=f(0).
 \]
 In particular \(w_0=w_{19}=0\).
 
-The three supported witnesses \(w_{i_1},w_{i_2},w_{i_3}\) are nonzero and pairwise distinct. Indeed,
-\[
-R=\{0,w_{i_1},w_{i_2},w_{i_3}\}
-\]
-is a recycling set: the centroid \(0\) witnesses every unsupported order, and \(w_i\) witnesses supported order \(i\). The general lower bound and Massri's degree-20 exclusion of three-root recycling sets force every recycling set to contain at least four roots. Since \(|R|\le4\), equality holds.
+The supported witnesses are nonzero for a simpler reason that uses no recycling-set theorem. If a selected witness `w_i` were zero, then its Hasse derivative at zero would be `D^[i]f(0)=a_i≠0`, contradicting that `w_i` is a common root of `f` and `D^[i]f`. In particular, the witness vector `(w_{i_1},w_{i_2},w_{i_3})` is nonzero.
 
-For the algebraic exclusion below, we use only the weaker consequence that the witness vector is nonzero. Thus the finite-field systems we test are *larger* than the locus of valid Casas–Alvero witnesses: we do not impose pairwise distinctness or nonvanishing in the polynomial equations.
+No pairwise-distinctness assumption is needed. The finite-field systems are deliberately larger than the locus of valid Casas–Alvero witnesses: they include triples with coincident coordinates and even triples with zero coordinates. The projective certificate below rules out every nonzero common zero, so it is strong enough to exclude the genuine witness vector without invoking the four-recycled-root theorem.
 
 ## 3. Eliminate the polynomial coefficients exactly
 
@@ -81,7 +77,9 @@ w_{i_3}^{e_3},
 \]
 then the quotient by the initial ideal is finite-dimensional over \(\mathbb F_p\). Hence the homogeneous ideal is zero-dimensional. Its affine zero set contains the origin, and homogeneity means that any nonzero zero would generate an entire line of zeros. Therefore the origin is its **only** zero over \(\overline{\mathbb F}_p\).
 
-This finite-field exclusion implies characteristic-zero exclusion. If a nonzero complex solution existed, the Nullstellensatz would give a nonzero solution over a finite extension of \(\mathbb Q\). Choose a place of that number field above \(p\), scale the witness vector so that all coordinates are integral and at least one is a unit, and reduce. Since the equations are homogeneous with integer coefficients, the reduced vector is a nonzero common zero over \(\overline{\mathbb F}_p\), a contradiction.
+This finite-field exclusion implies characteristic-zero exclusion. Suppose a nonzero complex solution of the three homogeneous equations existed. The first supported witness is nonzero by the preceding paragraph. Adjoin an auxiliary variable `s` and the equation `s w_{i_1}-1=0`. The resulting affine scheme of finite type over `Q` has a complex point, so its defining ideal is proper. By the weak Nullstellensatz it has a point over the algebraic closure of `Q`; its coordinates lie in a number field `K`. Thus we may start the valuation argument with an algebraic nonzero solution, without assuming the original complex roots were algebraic.
+
+Choose a place of `K` above `p`. Among the nonzero witness coordinates choose one of minimum valuation and divide the whole witness vector by it. The three equations remain satisfied because they are homogeneous of degree `20`. Every normalized coordinate is integral and at least one is a unit, so reduction gives a nonzero common zero over the residue-field extension of `F_p`, hence over its algebraic closure. This contradicts the projective certificate.
 
 This is why the computation checks **projective emptiness** (only the origin in the affine cone), rather than merely checking for solutions in \(\mathbb F_p^3\). A modular calculation that fails only after an affine normalization would not be sufficient.
 
@@ -111,7 +109,7 @@ The script pins SymPy 1.14.0 and asserts the full support count and prime distri
 
 ## 6. Mathematical conclusion and remaining work
 
-Subject to the cited four-recycled-root theorem, the finite-field Gröbner calculation excludes every degree-20 polynomial whose centred coefficient support has exactly three elements. Combined with the support lower bound \(|S|\ge3\), this removes the entire first unresolved support stratum.
+The finite-field Gröbner calculation excludes every degree-20 polynomial whose centred coefficient support has exactly three elements; this fixed-support exclusion does not use a recycled-root theorem. Combined with the support lower bound \(|S|\ge3\), this removes the entire first unresolved support stratum.
 
 It does **not** settle degree \(20\): supports of size at least four remain. Nor does it solve the unrestricted Casas–Alvero conjecture.
 
@@ -119,6 +117,5 @@ The calculation is reproducible but is not yet a formal Lean proof of the 816 Gr
 
 ## References
 
-- C. Massri, [*The Casas-Alvero conjecture for three recycled roots in degree 20*](https://arxiv.org/abs/1806.09561), excluding degree-20 counterexamples with recycling number three.
 - M. F. Marashdeh, [*A descent-set obstruction for the Casas-Alvero conjecture*](https://arxiv.org/abs/2608.14726), for the support reduction and recycled-root lower bound.
 - V. Jandhyala, [*Root multiplicities of hypothetical Casas–Alvero counterexamples: degree twenty and the degrees \(8p^a\)*](https://hexagonmath.org/2612.04894v1), for independent degree-20 multiplicity and p-adic constraints used elsewhere in this repository.
