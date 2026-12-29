@@ -182,3 +182,21 @@ Added `degree20-six-support-d-generic-audit.py`, a standard-library-only impleme
 - the quadratic obstruction has the recorded degree-17 factor \\(F\\), forces \\(c=d\\), and the final cubic gcd with \\(F\\) is 1.
 
 The script is wired into `.github/workflows/casas-alvero-lean.yml`. This is an independent check of the finite-algebra portion of the generic branch, not a replacement for the p-adic initial-form derivation and not a verification of the other exceptional branches.
+
+
+## Independent audit of the degree-17 C residue branch
+
+Added `degree20_six_support_C_degree17_audit.py` and its accompanying note
+`degree20_six_support_C_degree17_audit.md`, and wired the script into the
+Casas–Alvero CI workflow. The dependency-free finite-field verifier checks
+the irreducibility of the degree-17 base polynomial, the squarefreeness and
+four explicit roots of (P_{\rm norm}), the irreducibility of the degree-13
+residual factor over (\mathbb F_{19^{17}}), the Frobenius-order argument
+excluding that factor from the sparse relation, the exact 125-triple
+enumeration (only ((r,r,r))), and the final quadratic nonvanishing.
+
+This is an independent reproduction of the degree-17 (r=d/e) residue
+branch only. It is conditional on the preceding p-adic initial-form
+reduction and does not audit the separate (r=1) repeated-root branch or
+all other C-branch exceptional cases. Do not treat it as a complete
+independent proof of the six-support exclusion.
