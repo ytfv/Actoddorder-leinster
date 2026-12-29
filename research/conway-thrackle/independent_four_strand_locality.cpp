@@ -59,7 +59,7 @@ static int genus(int n,const vector<vector<int>>& order,uint64_t signs) {
     }
     int V=C+2*n, E=n*n, chi=2-V+E-F;
     if(chi<0 || chi%2) abort();
-    return -chi/2+1; // genus = (2 - V + E - F)/2
+    return chi/2; // genus = (2 - V + E - F)/2
 }
 
 int main() {
