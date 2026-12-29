@@ -38,6 +38,7 @@ jobs:
           node research/casas-alvero/size6_filter.js
           python3 research/casas-alvero/size5_taylor.py
           python3 research/casas-alvero/degree20_p5_low_multiplicity.py
+          python3 research/casas-alvero/degree20_p2_low_multiplicity.py
           python3 research/casas-alvero/size5_residue_filter.py
           python3 research/casas-alvero/size6_filter.py
           python3 research/casas-alvero/size5_first_order_audit.py
