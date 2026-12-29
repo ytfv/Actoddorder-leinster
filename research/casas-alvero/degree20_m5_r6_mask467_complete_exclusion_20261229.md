@@ -24,7 +24,57 @@ and the first-order equation is
 ]
 There are two cases.
 
-**Nonzero-active case.** The checkpoint's exact phase classification gives, after common rescaling,
+**Nonzero-active case: an independent exact phase certificate.** Put
+[
+a=\alpha_8,qquad b=\alpha_{10},qquad c=\alpha_{18},qquad C=c_0.
+]
+The recorded linear equations are
+[
+2a+4b+13c=0,qquad C=16a+15b+c.
+]
+Over (mathbb F_{19}), these imply
+[
+c=13a+7b,qquad C=10a+3b.
+]
+At least two of (a,b,c) must be nonzero.
+
+If (a=0), then (b
+e0); normalize (b=1), giving (c=7,C=3). The required root equation for (c) fails:
+[
+H_3(7)=7+3-4\cdot7^{14}=4\ne0\pmod{19}.
+]
+So (a\ne0), and we may normalize (a=1). Then (c=13+7b, C=10+3b). If (b=0), the nonzero (c) must satisfy (H_C(c)=0), but this value is (Q(0)=6\ne0). If (c=0), then (b=9), and the required (H_C(b)=0) fails because (P(9)=8\ne0).
+
+It remains that (a,b,c\ne0). Both (b) and (c) must be roots of (H_C(z)=z+C-(1+C)z^{14}). Substitution gives
+[
+P(b)=4b+10-(11+3b)b^{14},qquad
+Q(b)=4+10b-(11+3b)(13+7b)^{14}.
+]
+In ascending coefficient order, these are
+[
+egin{aligned}
+P:&\ (10,4,0,0,0,0,0,0,0,0,0,0,0,0,8,16),\\
+Q:&\ (6,13,4,3,18,7,17,3,6,3,15,5,16,3,9,5).
+end{aligned}
+]
+The following exact identity holds in (mathbb F_{19}[b]):
+[
+U(b)P(b)+V(b)Q(b)=b-1,
+]
+where the ascending coefficient lists are
+[
+egin{aligned}
+U:&\ (1,3,16,6,12,0,11,0,18,10,10,6,9,13),\\
+V:&\ (14,18,18,10,18,0,2,16,16,0,5,10,4,4).
+end{aligned}
+]
+Thus (b=1), and then (c=1,C=13). The identity and boundary evaluations are independently verified by `degree20_m5_r6_mask467_phase_classifier_20261229.js`; since the Bezout identity is polynomial, it excludes other common roots in every extension of (mathbb F_{19}).
+
+The unique nonzero-active phase is therefore
+[
+(a,b,c)=(1,1,1),qquad c_0=13.
+]
+Then (H_0(z)=z-6+5z^{14}), with (H_0(1)=0), (H'_0(1)=14\ne0), and (H_0(0)=13\ne0). The three equal simple phases lift to one actual root (q); all other free zero phases must be exactly zero.
 [
 (\alpha_8,\alpha_{10},\alpha_{18})=(1,1,1),\quad c_0=13.
 ]
