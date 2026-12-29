@@ -38,3 +38,9 @@ Each researcher should write separate files in this directory, record source equ
 - Public research tools: https://github.com/MarcusBarnes/elliptic_rank_search, https://github.com/Layr-Labs/elliptic-rank-challenge-public, https://github.com/sectio-aurea-q/radix-rank.
 - Mathematical record data are public; no outside repository modifications are needed.
 - Immediate next stages: broaden the family census; exact point discovery via sections and descent, rational-point search and saturation; certify independent points via reduction/Kummer signatures or rigorously bounded canonical-height pairing. The top candidates have not yet been checked for previously known isomorphism classes.
+
+## Second pass and exact independence checker
+
+Added two more distinct rank-17 X1152 fibration models from ICARM #3900 and #848; both rank-31 published controls were checked to match the source model by exact equality of c4 and c6. Same height=750 sieve, 684,071 parameters per family. Best scores at 237/730 (71.755; #3900 family) and -708/395 (71.123; #848 family). Total 2,736,284 parameter-family pairs screened, 200 retained candidate equations. No new rank bound.
+
+`certify_points.py` checks exact rational square conditions for x-coordinates, obtains a torsion bound using good reduction at odd primes, and builds a GF(2) independence certificate using Kummer square-class characters at each rational 2-torsion root in the finite field. A full-rank matrix with trivial torsion proves the given points independent; no floating point. Tested on the 32-point record #4239: all 32 points exactly verified, torsion bound gcd(13,27)=1 at good primes 7 and 19, GF(2) rank 32. See `control_4239.json` and `control_4239_certificate.json`. This is a reproduction of a known result, not a new record. This verifier can check a future 33-point witness.
