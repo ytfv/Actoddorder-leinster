@@ -180,3 +180,39 @@ Added `degree20-six-support-d-generic-audit.py`, a standard-library-only impleme
 - the quadratic obstruction has the recorded degree-17 factor \\(F\\), forces \\(c=d\\), and the final cubic gcd with \\(F\\) is 1.
 
 The script is wired into `.github/workflows/casas-alvero-lean.yml`. This is an independent check of the finite-algebra portion of the generic branch, not a replacement for the p-adic initial-form derivation and not a verification of the other exceptional branches.
+
+
+## Independent exact audit of three degenerate D-chart branches
+
+Added \`degree20-six-support-d-degenerate-audit.py\`. In the \(c=1\) chart, write
+\[
+a=2b-1,\qquad
+P(z)=(-16-A-B)z^{17}+15z^3+z^2+Az+B,
+\]
+and
+\[
+Q(b)=15(10b+18b^2+11b^3)+(2+15b+14b^2)+6Ab+2B.
+\]
+The initial-form equations require \(P(a)=P(b)=0\) and
+\((b-1)^2Q(b)=0\). The new exact \(\mathbb F_{19}\) script checks the
+following three subcases with \(b\ne1\):
+
+- \(d=0,\ e\ne0\): \(A=0,\ B=2e^3+13e^2\). Eliminating \(e\) between
+  the degree-17 residual factor of \(P(e)=0\) and the equation \(B=B(b)\)
+  gives a degree-51 resultant coprime to the degree-17 common factor of
+  \(P(b)\) and \(P(2b-1)\). The cases \(e=1\), \(b=0\), and \(a=0\)
+  are checked separately.
+- \(e=0,\ d\ne0\): \(A=2d^2+15d,\ B=0\). A degree-19 resultant in \(A\),
+  after substituting the \(Q(b)=0\) expression \(A=A_{\rm num}(b)/b\),
+  gives a degree-57 polynomial coprime to the common factor of the two
+  witness-root equations. The \(b=0\) and \(a=0\) boundaries are checked.
+- \(d=e=0\): the gcd of \(P(b)\), \(P(2b-1)\), and \(Q(b)\) is 1;
+  the \(b=0\) and \(a=0\) boundary values are also checked.
+
+All computations are exact and reproducible with SymPy over
+\(\mathbb F_{19}\). This is conditional finite-field algebra, not yet a
+characteristic-zero exclusion: \(b=1\) remains open in this chart, the
+\(c=0\) chart is not covered, and the derivation of the p-adic initial-form
+equations must be audited independently. Together with the generic
+\(d,e\ne0\) audit, this narrows the D branch but does not close it or prove
+the degree-20 case.
