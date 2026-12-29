@@ -33,13 +33,6 @@ jobs:
           --min-degree 5
           --max-degree 24
 
-      - name: Scan two-witness support triples with modular certificates through degree 70
-        run: >-
-          python Leinster/CasasAlvero/scripts/scan_three_support_two_witness_modular.py
-          --min-degree 5
-          --max-degree 70
-          --verbose
-
       - name: Scan all degree-20 three-witness support triples
         run: >-
           python Leinster/CasasAlvero/scripts/scan_degree20_three_witness.py
@@ -63,3 +56,34 @@ jobs:
           name: degree20-three-witness-certificates
           path: degree20-three-witness-certificates.csv
           if-no-files-found: error
+
+  two-witness-modular-scans:
+    name: Two-witness modular scan ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - name: degrees-5-to-53
+            min_degree: 5
+            max_degree: 53
+          - name: degrees-54-to-62
+            min_degree: 54
+            max_degree: 62
+          - name: degrees-63-to-67
+            min_degree: 63
+            max_degree: 67
+          - name: degrees-68-to-70
+            min_degree: 68
+            max_degree: 70
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Run exact modular certificates
+        run: |
+          python Leinster/CasasAlvero/scripts/scan_three_support_two_witness_modular.py \
+            --min-degree ${{ matrix.min_degree }} \
+            --max-degree ${{ matrix.max_degree }} \
+            --verbose
