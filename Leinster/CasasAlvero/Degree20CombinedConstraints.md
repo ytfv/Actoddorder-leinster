@@ -106,3 +106,12 @@ Choose that simple centroid as the root moved to zero for the p=5 transfer. The 
 Using the external multiplicity cap \(6\), the five-distinct-roots theorem, and the simple-centroid condition, the pure-Python enumerator leaves \(1,225\), \(1,225\), and \(1,274\) unordered residue-cluster profile types for \(U_1,U_2,U_3\), respectively: \(3,724\) total. The exact counts and assumptions are documented in [degree20_p5_multiplicity_profiles.md](../../research/casas-alvero/degree20_p5_multiplicity_profiles.md) and tested in [degree20_p5_multiplicity_profiles.py](../../research/casas-alvero/degree20_p5_multiplicity_profiles.py).
 
 This is a stronger finite necessary-condition filter, not an exclusion. The witnesses for distinct derivative orders may reduce to the same residue without being the same characteristic-zero root. The remaining task is to retain the full witness-label incidence data and derive the local equations at 17 and 19 for the simple-centroid normalisation.
+
+
+## 7. Marked witness-incidence refinement
+
+The companion research note [degree20_witness_incidence.md](../../research/casas-alvero/degree20_witness_incidence.md) and its standard-library verifier [degree20_witness_incidence.py](../../research/casas-alvero/degree20_witness_incidence.py) now enumerate the partial witness assignments for derivative orders 5, 10, 15, and 19. The first three use the exact p=5 residue-witness classes; order 19 uses the simple centroid.
+
+Across the three quartic reductions, the program checks 3,724 admissible residue-cluster profiles and 690,438 ordered partial witness assignments. Of these, 19,530 use exactly two distinct marked roots, 223,020 use exactly three, and 447,888 use four. Since a degree-20 counterexample would require at least four distinct recycled witness roots, the other fifteen derivative orders must add at least two, one, or zero new witness roots in these three cases, respectively.
+
+The calculation retains characteristic-zero root identities within residue classes and permits repeated witnesses across derivative orders. It is only an incidence count: it neither encodes the other fifteen Hasse equations nor excludes a profile. In particular, it is not a proof of the degree-20 case. The script is checked by the research-branch Python workflow; the Lean library itself is unchanged by this combinatorial addition.
