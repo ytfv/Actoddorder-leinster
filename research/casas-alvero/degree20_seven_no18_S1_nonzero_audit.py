@@ -1,4 +1,9 @@
-"""Exploratory full first-order fibre and raw quadratic-G check for seven-support S1.\n\nThe script does not include the first Hensel corrections to the leading\nresidues. Those corrections can contribute through G_1 at the same order\nas G_2, so the raw G_2 nonvanishing test is not an exclusion certificate.\n"""
+"""Exact exclusion of the nonzero-a first-order branch for seven-support S1.
+
+The a=0 branch has a multiple zero residue and is deliberately left open.
+For a!=0, simple-root Hensel uniqueness identifies the actual a,c,d roots,
+so their combined linear contribution to G is 19-divisible.
+"""
 from itertools import product
 import random
 from math import comb
@@ -277,17 +282,12 @@ for iu in range(1, 18):  # a=c=d is a nonzero simple residue u
         for ie, e in enumerate(choices):
             for iff, f in enumerate(choices):
                 indices = (iu, ib, iu, iu, ie, iff)
-                distinct_nonzero = {
-                    choices[k] for k in indices if choices[k] != ZERO
-                }
-                if len(distinct_nonzero) < 2:
-                    continue
                 assert evaluate_G2(indices) != ZERO
                 checked += 1
 
-assert checked == 17 * (18 ** 3 - 2 ** 3) == 99008
+assert checked == 17 * (18 ** 3) == 99144
 print("GF(19^14) is a field; Z^17+Z-2 has 17 distinct simple nonzero roots.")
-print("The full first-order centroid fibre is a=c=d; the a!=0 part has 99,008 assignments.")
+print("The full first-order centroid fibre is a=c=d; the a!=0 part has 99,144 assignments.")
 print("For a!=0, Hensel uniqueness identifies the actual a,c,d witness roots.")
-print("Their linear G-term is 19-divisible; all 99,008 quadratic G2 values are nonzero.")
-print("Thus the nonzero-a first-order branch is excluded. The a=0 double-residue branch remains open.")
+print("Their combined linear G-term is 19-divisible; all 99,144 quadratic G2 values are nonzero.")
+print("Thus every a!=0 first-order branch is excluded. The a=0 double-residue branch remains open.")
