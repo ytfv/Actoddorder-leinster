@@ -75,15 +75,15 @@ theorem candidates_are_hasseCA :
       (quartic 1 0).resultant (hasseDeriv 3 (quartic 1 0)) = 0
     rw [hU1]
     refine ⟨?_, ?_, ?_⟩
-    · exact resultant_eq_zero_of_common_root
+    · exact resultant_eq_zero_of_common_root (x := 1)
         (Or.inl (by norm_num [U1]))
         (by norm_num [U1])
         (by norm_num [Polynomial.hasseDeriv_apply, U1])
-    · exact resultant_eq_zero_of_common_root
+    · exact resultant_eq_zero_of_common_root (x := 0)
         (Or.inl (by norm_num [U1]))
         (by norm_num [U1])
         (by norm_num [Polynomial.hasseDeriv_apply, U1])
-    · exact resultant_eq_zero_of_common_root
+    · exact resultant_eq_zero_of_common_root (x := 1)
         (Or.inl (by norm_num [U1]))
         (by norm_num [U1])
         (by norm_num [Polynomial.hasseDeriv_apply, U1])
@@ -94,15 +94,15 @@ theorem candidates_are_hasseCA :
       (quartic 3 0).resultant (hasseDeriv 3 (quartic 3 0)) = 0
     rw [hU2]
     refine ⟨?_, ?_, ?_⟩
-    · exact resultant_eq_zero_of_common_root
+    · exact resultant_eq_zero_of_common_root (x := 3)
         (Or.inl (by norm_num [U2]))
         (by norm_num [U2])
         (by norm_num [Polynomial.hasseDeriv_apply, U2])
-    · exact resultant_eq_zero_of_common_root
+    · exact resultant_eq_zero_of_common_root (x := 0)
         (Or.inl (by norm_num [U2]))
         (by norm_num [U2])
         (by norm_num [Polynomial.hasseDeriv_apply, U2])
-    · exact resultant_eq_zero_of_common_root
+    · exact resultant_eq_zero_of_common_root (x := 3)
         (Or.inl (by norm_num [U2]))
         (by norm_num [U2])
         (by norm_num [Polynomial.hasseDeriv_apply, U2])
@@ -112,15 +112,15 @@ theorem candidates_are_hasseCA :
       (quartic 0 4).resultant (hasseDeriv 3 (quartic 0 4)) = 0
     rw [hU3]
     refine ⟨?_, ?_, ?_⟩
-    · exact resultant_eq_zero_of_common_root
+    · exact resultant_eq_zero_of_common_root (x := 0)
         (Or.inl (by norm_num [U3]))
         (by norm_num [U3])
         (by norm_num [Polynomial.hasseDeriv_apply, U3])
-    · exact resultant_eq_zero_of_common_root
+    · exact resultant_eq_zero_of_common_root (x := 1)
         (Or.inl (by norm_num [U3]))
         (by norm_num [U3])
         (by norm_num [Polynomial.hasseDeriv_apply, U3])
-    · exact resultant_eq_zero_of_common_root
+    · exact resultant_eq_zero_of_common_root (x := 0)
         (Or.inl (by norm_num [U3]))
         (by norm_num [U3])
         (by norm_num [Polynomial.hasseDeriv_apply, U3])
