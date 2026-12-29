@@ -72,6 +72,7 @@ jobs:
           python3 research/casas-alvero/degree20_caseD_e0d1_audit.py
           python3 research/casas-alvero/degree20_caseD_ed0_cnonzero_audit.py
           python3 research/casas-alvero/degree20_m6_r7_mask_audit.py
+          python3 research/casas-alvero/degree20_three_support_rational_groebner.py
           python3 research/casas-alvero/degree20-six-support-d-generic-audit.py
       - name: Compile exact certificates
         run: |
