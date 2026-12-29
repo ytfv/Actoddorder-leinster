@@ -10,7 +10,7 @@ f(X)=X^{20}+\sum_{m\in S}a_mX^{20-m}
 ]
 is (|S|), the number of nonzero nonleading coefficients. A root multiplicity (M) is the multiplicity of one particular root of (f). These parameters are not interchangeable.
 
-The existing exact support work excludes (|S|\le5), so any degree-20 counterexample would have at least six nonleading nonzero coefficients. This does **not** imply that a root has multiplicity at least six, or that a root-multiplicity case has been eliminated.
+The committed support evidence is much narrower: the published support reduction excludes |S| <= 2; the degree-20 triangular computation excludes all 760 support-three strata allowed by M <= 10; and the exact support-four work excludes 20 of the 2,990 support-four strata. The other 2,970 support-four strata and all support sizes >= 5 remain open in this workspace. No committed result here excludes every support with |S| <= 5.
 
 ## 2. What the December 2026 multiplicity theorem gives
 
@@ -30,7 +30,7 @@ A degree-20 proof must cover both independent stratifications:
 
 | Stratification | Already established | Still required |
 |---|---|---|
-| Coefficient support (|S|) | (|S|\le5) excluded by the current research files | (|S|\ge6) |
+| Coefficient support (|S|) | |S| <= 2 by the published support reduction; all |S| = 3 by the 760-case exact elimination; 20 of 2,990 cases with |S| = 4 | 2,970 remaining support-four cases and every |S| >= 5 |
 | Maximum root multiplicity (M) | (M\ge7) excluded by Jandhyala; (M\le6) necessary | Exclude (M=2,3,4,5,6) |
 
 The rows overlap but neither subsumes the other. A successful proof may combine them, but it must show that every remaining intersection of strata is covered.
