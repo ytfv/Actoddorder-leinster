@@ -124,14 +124,14 @@ def sieve(m: int) -> dict:
     }
 
 
-# Published control cases from Jandhyala's m=7 and m=8 computations.
+# Source-reported (unaudited) control cases from Jandhyala's m=7 and m=8 computations.
 CONTROL = {
     7: (226, 47319, 153),
     8: (119, 15471, 72),
 }
 
 # New m=6 regression count from the same exact sieve. Independently
-# reimplemented and checked by matching both published control cases.
+# reimplemented and checked by matching both source-reported control counts.
 M6_REGRESSION = (494, 137522, 347)
 
 
@@ -151,7 +151,7 @@ def main() -> None:
     print(json.dumps({k: v for k, v in result.items() if k != "kept_sets"}, indent=2))
     if args.m in CONTROL:
         assert triple == CONTROL[args.m], (triple, CONTROL[args.m])
-        print("published-control counts: PASS")
+        print("source-reported control counts: PASS")
     if args.check_control:
         for m, expected in CONTROL.items():
             got = sieve(m)
