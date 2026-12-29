@@ -90,3 +90,19 @@ A second exact full-block filter follows immediately from the Gram identity: wit
 \operatorname{rank}(L^2+L)\leq \operatorname{rank}U+\operatorname{rank}V\leq \frac{p(p-3)+q(q-3)}2.
 ]
 It is saved in `gram_commutant_lemma.md`. This can reject a fixed mixed crossing order before considering the self-crossing orders; a uniform lower bound showing it always rejects has not been proved.
+
+
+## Uniform connectedness pins the diagonal (29 December 2026)
+
+The proof and reproducible checker are saved in:
+- `diagonal_completion_unique.md`
+- `diagonal_completion_unique.js`
+
+For every legal even figure-eight crossing order, the full ordinary-crossing interlacement graph is connected. The mixed-crossing subgraph contains the strict product-order comparability graph on the p-by-q edge grid with the four root-adjacent corners removed; this graph is connected for p,q≥6. Every self-crossing attaches to a mixed crossing by choosing an internal edge between its two lobe edges. The proof gives explicit paths to the mixed-grid anchor and explicit interlacing neighbours for every self-crossing type.
+
+For B=A+D, the off-diagonal entries of B²=B prescribe
+`d_i+d_j = 1+(A²)_{ij}` on every interlacement edge, while nonedges require even common-neighbour parity. Connectedness means there are at most two idempotent diagonals, D and D+I. Since the mixed vector a is nonzero, at most one of these can also satisfy Ba=0. Thus the diagonal is uniquely determined, if it exists, by a fixed crossing order; it need not be searched over 2^c possibilities.
+
+The companion JavaScript performs parity propagation and direct matrix verification. Its self-test compares the propagation with brute-force diagonal enumeration on every connected symmetric zero-diagonal matrix through order five and every nonzero even root vector, and checks mixed-grid connectivity on representative even length pairs. An independent local implementation of the algebra audit passed 11,199 connected-matrix/root-vector comparisons; a separate BFS audit checked all even p,q from 6 through 40.
+
+This is only a diagonal-elimination improvement. It does not rule out every legal crossing order and does not prove Conway's conjecture. The remaining target is to show that the resulting order-only parity constraints are inconsistent for every legal crossing order, or to prove a length-reducing operation.
