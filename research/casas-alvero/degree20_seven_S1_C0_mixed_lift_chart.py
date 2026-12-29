@@ -89,6 +89,20 @@ def h2_over_19_taylor_degree_two():
     return total
 
 
+def verify_nonboundary_valuations():
+    # For 0 < s < 1, the centroid has a unique term beta*pi^(1+s)
+    # unless beta=0. In that case its order-pi^2 form is 8B^2+F^2;
+    # nonzero roots satisfy B^16=F^16=-1, so this form vanishes only
+    # when B=F=0 (the two-value chart).
+    assert pow(11, 8, P) == 7 != 1
+
+    # For s > 1, the residual-root and centroid equations at orders
+    # pi and pi^2 are 15B^2+7F^2=0 and 8B^2+F^2=0. Their determinant
+    # is 15-56=-41=16 mod 19, so B=F=0 (again two values).
+    assert (15 * 1 - 7 * 8) % P == 16
+    return True
+
+
 def exact_chart_census():
     h2 = h2_over_19_taylor_degree_two()
     assert h2.get(ZERO_EXP, 0) == 0
@@ -198,7 +212,9 @@ def exact_chart_census():
 
 
 def main():
+    assert verify_nonboundary_valuations()
     h2, charts = exact_chart_census()
+    print("PASS: valuations below/above 2 reduce to the two-value chart.")
     print("PASS: h_2/19 recurrence gives linear coefficients (10,0,17,9,18,0).")
     print("PASS: its b^2 and f^2 coefficients are 15 and 7; no b*f term.")
     print("PASS: all 16 high-root subsets and zero/nonzero B,F cases were classified.")
