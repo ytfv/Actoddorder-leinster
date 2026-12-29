@@ -126,4 +126,104 @@ theorem prime_plus_one_interior_coeff_zero (P : Polynomial K) (p k : ℕ)
 
 #print axioms prime_plus_one_interior_coeff_zero
 
+/-- Lucas descent: a missing trailing divisibility forces p | choose. -/
+theorem dvd_choose_of_not_dvd_pow (p a m k : ℕ) [Fact p.Prime]
+    (hk : ¬ p ^ a ∣ k) : p ∣ (p ^ a * m).choose k := by
+  induction a generalizing k with
+  | zero => simp at hk
+  | succ a ih =>
+    have hN : p ^ (a + 1) * m = p * (p ^ a * m) := by
+      rw [pow_succ]
+      ac_rfl
+    rw [hN]
+    by_cases hpk : p ∣ k
+    · rcases hpk with ⟨l, rfl⟩
+      have hk' : ¬ p ^ a ∣ l := by
+        intro hd
+        rcases hd with ⟨s, hs⟩
+        apply hk
+        refine ⟨s, ?_⟩
+        rw [hs, pow_succ]
+        ac_rfl
+      have hd := ih l hk'
+      have hmod := Choose.choose_mul_mul_modEq_choose_nat
+        (a := p ^ a * m) (b := l) (p := p)
+      exact Nat.modEq_zero_iff_dvd.mp
+        (hmod.trans (Nat.modEq_zero_iff_dvd.mpr hd))
+    · have hmod := Choose.choose_modEq_choose_mod_mul_choose_div_nat
+        (n := p * (p ^ a * m)) (k := k) (p := p)
+      have hmod0 : (p * (p ^ a * m)) % p = 0 := by simp
+      have hkmod : 0 < k % p := Nat.emod_pos_of_not_dvd hpk
+      have hchoose : (0 : ℕ).choose (k % p) = 0 :=
+        Nat.choose_eq_zero_iff.mpr hkmod
+      rw [hmod0, hchoose, zero_mul] at hmod
+      exact Nat.modEq_zero_iff_dvd.mp hmod
+
+theorem expand_contract_of_hasse_roots (P : Polynomial K) (n p a : ℕ)
+    [Fact p.Prime] [CharP K p]
+    (hn : P.natDegree ≤ n) (hdiv : p ^ a ∣ n)
+    (hroot : ∀ j : ℕ, 0 < j → j < n →
+      ∃ x : K, (Polynomial.hasseDeriv j P).eval x = 0) :
+    (Polynomial.expand K (p ^ a)) (Polynomial.contract (p ^ a) P) = P := by
+  have hq : 0 < p ^ a := pow_pos (Nat.Prime.pos (Fact.out : p.Prime)) _
+  ext k
+  rw [Polynomial.coeff_expand hq]
+  by_cases hk : p ^ a ∣ k
+  · rw [if_pos hk, Polynomial.coeff_contract (ne_of_gt hq), Nat.div_mul_cancel hk]
+  · rw [if_neg hk]
+    symm
+    by_cases hkn : k ≤ n
+    · apply coeff_zero_of_choose_zero P n hn hroot k hkn
+      rcases hdiv with ⟨m, hm⟩
+      rw [hm]
+      exact (CharP.cast_eq_zero_iff K p ((p ^ a * m).choose k)).2
+        (dvd_choose_of_not_dvd_pow p a m k hk)
+    · exact Polynomial.coeff_eq_zero_of_natDegree_lt (by omega)
+
+theorem prime_pow_dvd_rootMultiplicity (P : Polynomial K) (n p a : ℕ)
+    [Fact p.Prime] [CharP K p]
+    (hn : P.natDegree ≤ n) (hdiv : p ^ a ∣ n)
+    (hroot : ∀ j : ℕ, 0 < j → j < n →
+      ∃ x : K, (Polynomial.hasseDeriv j P).eval x = 0) (x : K) :
+    p ^ a ∣ Polynomial.rootMultiplicity x P := by
+  have hE := expand_contract_of_hasse_roots P n p a hn hdiv hroot
+  refine ⟨Polynomial.rootMultiplicity (x ^ p ^ a) (Polynomial.contract (p ^ a) P), ?_⟩
+  calc
+    Polynomial.rootMultiplicity x P = Polynomial.rootMultiplicity x
+        ((Polynomial.expand K (p ^ a)) (Polynomial.contract (p ^ a) P)) :=
+      congrArg (Polynomial.rootMultiplicity x) hE.symm
+    _ = _ := Polynomial.rootMultiplicity_expand_pow
+
+private theorem two_counts_le_card {α : Type*} [DecidableEq α]
+    (s : Multiset α) (x y : α) (hxy : x ≠ y) :
+    s.count x + s.count y ≤ s.card := by
+  induction s using Multiset.induction_on with
+  | empty => simp
+  | cons z s ih =>
+    simp only [Multiset.count_cons, Multiset.card_cons]
+    by_cases hx : x = z <;> by_cases hy : y = z
+    · exact (hxy (hx.trans hy.symm)).elim
+    all_goals simp [hx, hy] <;> omega
+
+theorem rootMultiplicity_le_sub_prime_pow (P : Polynomial K) (n p a : ℕ)
+    [Fact p.Prime] [CharP K p]
+    (hn : P.natDegree ≤ n) (hdiv : p ^ a ∣ n)
+    (hroot : ∀ j : ℕ, 0 < j → j < n →
+      ∃ x : K, (Polynomial.hasseDeriv j P).eval x = 0)
+    (x y : K) (hxy : x ≠ y) (hy : 0 < Polynomial.rootMultiplicity y P) :
+    Polynomial.rootMultiplicity x P ≤ n - p ^ a := by
+  classical
+  have hq : p ^ a ≤ Polynomial.rootMultiplicity y P :=
+    Nat.le_of_dvd hy (prime_pow_dvd_rootMultiplicity P n p a hn hdiv hroot y)
+  have hsum := two_counts_le_card P.roots x y hxy
+  rw [Polynomial.count_roots, Polynomial.count_roots] at hsum
+  have hcard := Polynomial.card_roots' P
+  omega
+
+#print axioms dvd_choose_of_not_dvd_pow
+#print axioms expand_contract_of_hasse_roots
+#print axioms prime_pow_dvd_rootMultiplicity
+#print axioms rootMultiplicity_le_sub_prime_pow
+
 end CasasAlvero
+
