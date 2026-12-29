@@ -1,3 +1,17 @@
+# S1 follow-up status — 29 December 2026, 05:27 UTC
+
+The earlier sentence below saying that the S1 corrections remain unresolved is superseded on this follow-up branch by the case-complete residual analysis in [degree20_seven_S1_root_cluster_bridge.md](degree20_seven_S1_root_cluster_bridge.md) and the executable [degree20_seven_S1_residual_exclusion.py](degree20_seven_S1_residual_exclusion.py). Draft PR [#158](https://github.com/ytfv/Actoddorder-leinster/pull/158) adds the final audit corrections:
+
+- the (C\ne0) case explicitly rules out zero residues at the (c,d) witnesses;
+- it verifies \(\gcd(Q,x^{17}-1)=x-1\), justifying the denominator in the nonzero-(e) elimination;
+- it separates the (e=0) and (e\ne0) cases before using the corresponding Bézout/gcd certificate;
+- the second-order obstruction covers zero and nonzero cases for the remaining (b,f) witnesses;
+- the (C=0) branch and final two-value exclusion remain separate executable checks.
+
+The S1-specific GitHub Actions run for the residual script is pending (run [#302](https://github.com/ytfv/Actoddorder-leinster/actions/runs/52456342164)); no passing result is claimed yet. Treat this as a support-specific, computer-assisted proof candidate pending CI and independent mathematical review. It does **not** eliminate the other seven-support masks, prove the degree-20 case, or solve the unrestricted Casas–Alvero conjecture. The older audit history below is retained for transparency.
+
+---
+
 # Latest independent re-audit — 04:20 UTC
 
 **The apparent counter-audit of the 43 H2-unit exclusions was itself caused by an out-of-bounds array read.** The corrected exclusion verifier is now restored, with explicit integer checks. In the enumeration, `vals` has exactly t entries, indexed 0,...,t−1; `vals[0]=0` corresponds to normalized group 1. The audit version multiplied slot i by `vals[i+1]`, including the undefined `vals[t]`, so JavaScript silently produced NaN in the aggregate index and left the residue-vector sum zero. The correct expression is `a[i]*vals[i]`. Two separate executions of the corrected code obtained 599 compatible group patterns, 85,760 actual assignments, and zero surviving first homogeneous terms. This restores the 43 H2-unit exclusions, subject to the stated witness-type and simple-root premises; it does not establish the H2-degenerate branches. The historical audit below is preserved for transparency but its H2-unit numerical conclusion is superseded. The S1 corrections remain unresolved pending audit of the specialist's newer branch-specific argument.
