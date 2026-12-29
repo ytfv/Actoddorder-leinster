@@ -37,3 +37,4 @@ import Leinster.SecondCandidateArithmetic
 -- Independent Casas-Alvero interface; no unproved conjecture is imported.
 import Leinster.CasasAlvero.Basic
 import Leinster.CasasAlvero.SupportReduction
+import Leinster.CasasAlvero.ThreeBlockAuxiliary
