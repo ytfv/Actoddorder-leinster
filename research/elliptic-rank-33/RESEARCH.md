@@ -76,3 +76,19 @@ All seven triage jobs succeeded; exact equations and raw discriminant factorizat
 Run 52600299793: all seven candidates now have independently proven complete raw discriminant prime supports (GP isprime and exact divisibility). Nevertheless rankbound says too few relations even at its largest sieve setting; conductors about 10^165 to 10^204. No checked rank bound, no exclusion, no rank-33 witness. Logs saved as factor_assisted_descent_20261229_2046.json. A large high-N score alone is a bad choice if the cubic field is computationally inaccessible. Do not repeat that identical descent. Remaining 26 factorable candidates should be ranked by conductor proxy as well as score, not just score excess.
 
 Added three distinct rank-16 K3 models: X1008 from ICARM #8762 (rank 31 control), and X2820 from #8838 and #8766 (rank 29 controls). Original coefficient data from ICARM commentary, independently reconstructed and exact j-invariant at each published control verified; stored new_k3_fibrations.json. Added conductor_sieve.py. It balances the same calibrated log(Np/p) score with an explicit discriminant-radical upper proxy: trial-divide Delta to 1000 then use product of distinct small factors times unfactored cofactor; this is NOT exact conductor, which may have higher local multiplicities; prioritize manageable number fields and new models. It retains distinct high-score and lower-proxy cohorts, refines prime cutoffs to 1999, 6007, 16001, and trial-divides finalists through 100000. Seven numerics jobs (four X1152 + these three new families) at heights 3000–30000, 2M raw pairs per job, in run [52610688662](https://github.com/ytfv/Actoddorder-leinster/actions/runs/52610688662), commit 20accfac6fc764965d67f368223542b6b2d305f1. Archive candidate rows and logs, prioritize good scores with proven bad primes and conductor under prior practical limits; no inference of rank from a score. Continue actual point recovery only for strong feasible models.
+
+## 21:47 UTC — seven-family conductor sieve complete
+
+All seven jobs in run 52610688662 finished successfully. 1255 finalist equations and factor metadata are archived as conductor_archive_<family>_20261229.json. 70 have trial-division-complete probable-prime support, and 220 beat the matched published control score; these are proxies only. Among the probable-complete shortlist, the strongest low-proxy choices include #4239 t=-25826/22775 (score 19.615, excess 0.474, log radical proxy 134.8) and #3900 t=-78/1255 (score 19.492, excess -0.097, proxy 120.0). Seven diverse selected models now screen by verified discriminant support and rankbound in run [52620780284](https://github.com/ytfv/Actoddorder-leinster/actions/runs/52620780284):
+
+|family|t|score|excess|log10 radical proxy|
+|---|---|---:|---:|---:|
+|4239|-25826/22775|19.615|0.474|134.8|
+|3900|-78/1255|19.492|-0.097|120.0|
+|848|-4631/5704|19.788|-0.881|131.3|
+|8762|5941/3138|19.470|-1.975|128.9|
+|3897|-6972/137|19.393|-2.111|127.7|
+|4239|5186/3637|18.698|-0.442|111.8|
+|4239|12972/10585|19.812|0.672|139.5|
+
+Unlike the prior failed batch, proxies range from 111.8 to 139.5, not exact conductors. No rank-33 lower bound, nor any new certified rank bound yet. Preserve and check witnesses and don't re-run excluded curves.
