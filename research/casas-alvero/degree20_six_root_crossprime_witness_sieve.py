@@ -39,12 +39,22 @@ def witness_labels(p,blocks):
 P2=[(0,["D","E","F"]),(1,["C","A","B"])]
 P5=[(0,["C","A","B","F"]),(1,["D"]),(4,["E"])]
 P19=[(0,["A","B","D","E","F"]),(1,["C"])]
+# The raw centroid-linear partition census also has the two-block (11,9)
+# pattern below; it is excluded because H^[11] is nonzero at both roots.
+P3_REJECTED=[(0,["C","D","E"]),(1,["A","B","F"])]              # weights 11,9
 # The two centroid-compatible p=3 patterns left by the p=3 block sieve.
 P3_A=[(0,["C","A"]),(1,["B","D","E","F"])]                 # weights 2,18
 P3_B=[(0,["C","B","F"]),(1,["A"]),(2,["D","E"])]          # weights 9,1,10
+# A formal possibility with large block 18 is ruled out by the p=17
+# large-block lemma (and directly fails H^[18] at all three roots).
+P17_REJECTED=[(0,["C"]),(1,["A"]),(15,["B","D","E","F"])]   # weights 1,1,18
 # The two p=17 patterns possible for this profile.
 P17_A=[(0,["C","B"]),(1,["A","D","E","F"])]                # weights 3,17
 P17_B=[(0,["C","D","E","F"]),(1,["B"]),(15,["A"])]        # weights 17,2,1
+
+def missing_orders(p,blocks):
+    labels=witness_labels(p,blocks)
+    return [k for k,roots in labels.items() if not roots]
 
 def intersections(p3,p17,p5=P5):
     data=[witness_labels(p,blocks) for p,blocks in
@@ -52,6 +62,11 @@ def intersections(p3,p17,p5=P5):
     return {k:set.intersection(*(d[k] for d in data)) for k in range(1,20)}
 
 def main():
+    # The two centroid-linear p=3/p=17 configurations not carried into
+    # the cross-prime combinations are excluded explicitly, not silently.
+    assert missing_orders(3,P3_REJECTED)==[11]
+    assert missing_orders(17,P17_REJECTED)==[18,19]
+
     # Sanity check: each individual reduction is Hasse-CA.
     for p,blocks in ((2,P2),(5,P5),(19,P19),(3,P3_A),(3,P3_B),
                      (17,P17_A),(17,P17_B)):
