@@ -230,3 +230,12 @@ The two remaining ratio branches have now been independently encoded:
 - **Ratio \(r\) of degree 17:** [degree20_caseC_de_both_nonzero_audit.py](degree20_caseC_de_both_nonzero_audit.py) verifies the degree-17 field, the squarefree normalized root polynomial, the residual irreducible degree-13 factor, the sparse Frobenius relation obstruction, the unique triple \((r,r,r)\), and the final quadratic \(G\)-obstruction.
 
 Both scripts are standard-library exact arithmetic and are now included in CI. Together they independently reproduce the finite-field and second-order calculations for the \(d,e\ne0\) branch. The overall Case-C exclusion still depends on the earlier Newton-polygon/initial-form reduction and the simple-root Hensel uniqueness argument; those valuation bridges remain part of the proof audit, not consequences of the finite-field scripts alone.
+
+
+## Independent resolution of the H2-unit correction issue
+
+The nine supports with \(H_2(1)/19\ne0\) are now justified by the group-diagonal Hensel argument in [size6_group_diagonal_hensel_lemma.md](size6_group_diagonal_hensel_lemma.md), with exhaustive finite-field checks in [size6_h2_unit_exclusion.py](size6_h2_unit_exclusion.py).
+
+The key point is that the omitted corrections do not move the witness vector out of the residue-group subspace. The common root polynomial has reduction \(20Z^2(Z^{17}-1)\): its nonzero \(\mu_{17}\)-roots are simple, so equal leading residues have identical full Hensel lifts. The zero leading residue is an exact zero by valuation dominance from the unit \(H_2(1)/19\). Hence the restricted Taylor polynomial's first nonzero homogeneous component is the actual leading obstruction, including the two cases where that component is cubic.
+
+This restores the nine H2-unit exclusions, conditional on the p-adic transfer and the two-distinct-non-1-witness restriction. Together with the direct p=13 exclusion and the case-specific Hensel audits, the active size-six frontier is the four supports listed at the top of this checkpoint. The CI step has been restored and must pass before treating the finite arithmetic verifier as machine-checked.
