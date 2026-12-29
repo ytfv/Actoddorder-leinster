@@ -586,3 +586,18 @@ An independent exact regression for this all-degree third-band argument is now s
 ## Lucas support for quotient root multiplicities
 
 Added to unbounded_root_count_quotient_and_load_bounds.md and formalized the coefficient step in ModularSupport.lean as rootMultiplicity_choose_cast_ne_zero. Every root multiplicity \(\mu\) of a characteristic-\(p\) Hasse–Casas–Alvero polynomial of degree \(m\) satisfies \(\binom m\mu\not\equiv0\pmod p\). By Lucas, each base-\(p\) digit of \(\mu\) is at most the corresponding digit of \(m\). In particular the quotient deficiency \(d_F=m-M_F\) satisfies \(\binom m{d_F}\not\equiv0\pmod p\), so its subtraction from \(m\) is borrow-free in base \(p\). The new Lean lemma is a direct extension of the translated-root coefficient argument in ModularSupport.lean; workflow compilation is pending, not yet verified.
+
+
+## Rank-independent Archimedean determinant contraction
+
+Extended confluent_hermite_witness_matrix.md. Every nonzero term of the confluent Hermite determinant assigns at least \(MT+\sum_{i<h\in S'}m_im_h\ge2M+1\) units of Taylor order to rows from the maximum-multiplicity root and the actual distinct high-order witness roots, where \(T\) is their total multiplicity and \(S'\) is the nonmaximum witness-label set. Combining this matching exponent with the rank-independent derivative-variance estimate gives
+\[
+|\det\mathcal H|\le n!\rho^{2M+1}D^B,\qquad
+\rho^2=\frac{\delta}{n}\left(1-\frac{\delta}{2n}\right)
+\left(1+\frac{\delta^2}{n^2}\right)<1.
+\]
+This is a genuine all-\(r\) Archimedean determinant contraction. The product-formula combination with the current p-adic matching bounds still gives only a lower bound on root-diameter height; it does not close the global gap.
+
+## Prime-power gap in quotient deficiencies
+
+Extended unbounded_root_count_quotient_and_load_bounds.md. The new Lean theorem in ModularSupport.lean proves that every root multiplicity \(\mu\) of a characteristic-\(p\) Hasse–CA polynomial of degree \(m\) has \(\binom m\mu\ne0\pmod p\). Lucas then makes \(\mu\), and in particular the quotient deficiency \(d_F=m-M_F\), digitwise bounded by \(m\). If \(h=v_p(m-1)\ge1\), the quotient deficiency is therefore either exactly \(1\), or at least \(p^h\). Thus below \(\delta<qp^h\) the only surviving quotient is the exceptional two-root model \(X^{m-1}(X-c)\); its exact lift remains open. The Lean workflow for the new root-multiplicity lemma is pending and is not yet compiler-verified.
