@@ -37,7 +37,7 @@ jobs:
             lake env lean "$file"
           done
       - name: Install exact algebra dependency
-        run: python3 -m pip install sympy
+        run: python3 -m pip install "sympy==1.14.0"
       - name: Verify exact degree-20 support arithmetic
         run: |
           node research/casas-alvero/size5_filter.js
@@ -106,7 +106,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install SymPy
-        run: python -m pip install sympy
+        run: python -m pip install "sympy==1.14.0"
       - name: Verify constrained exact witness systems
         run: |
           python research/casas-alvero/degree20_six_root_crossprime_groebner.py --shard ${{ matrix.shard }} --shards 4
@@ -125,7 +125,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install SymPy
-        run: python -m pip install sympy
+        run: python -m pip install "sympy==1.14.0"
       - name: Verify exact witness systems
         run: |
           python research/casas-alvero/degree20_six_root_groebner_exclusion.py --shard ${{ matrix.shard }} --shards 4
