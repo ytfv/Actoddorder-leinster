@@ -65,6 +65,7 @@ jobs:
           python3 research/casas-alvero/degree20_caseC_d0e1_audit.py
           python3 research/casas-alvero/degree20_caseC_e0d1_audit.py
           python3 research/casas-alvero/degree20_caseC_de_both_nonzero_audit.py
+          python3 research/casas-alvero/degree20_caseC_ratio_one_audit.py
           python3 research/casas-alvero/degree20_six_support_C_degree17_audit.py
           python3 research/casas-alvero/degree20_caseC_de_nonzero_audit.py
           python3 research/casas-alvero/degree20_caseC_r1_audit.py
