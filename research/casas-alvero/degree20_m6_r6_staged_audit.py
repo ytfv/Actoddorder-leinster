@@ -344,7 +344,7 @@ def run_audit():
 
                 additions = [
                     addition for addition in additions
-                    if compatible_assignment(label, addition)
+                    if compatible_assignment(label, {**assignment, **addition})
                 ]
                 if not additions:
                     summary["eliminated_patterns"] += 1
