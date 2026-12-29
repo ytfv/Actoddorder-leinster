@@ -28,6 +28,17 @@ theorem brunault_correction_sigma :
       (1 + 11 + 11^2) * (1 + 19 + 19^2) = 6131433 := by
   norm_num
 
+private theorem divisorSum_mul_of_coprime {m n : ℕ}
+    (h : Nat.Coprime m n) :
+    (Nat.divisors (m * n)).sum id =
+      (Nat.divisors m).sum id * (Nat.divisors n).sum id := by
+  rw [Nat.Coprime.divisors_mul h]
+  rw [Finset.sum_map]
+  change (∑ x ∈ (m.divisors ×ˢ n.divisors).attach,
+    (↑x).1 * (↑x).2) = _
+  rw [Finset.sum_attach]
+  simp [Finset.sum_product, Finset.mul_sum, Finset.sum_mul]
+
 theorem brunault_correction_divisor_sum :
     (Nat.divisors 3538161).sum id = 6131433 := by
   have hcop₁ : Nat.Coprime (3 ^ 4) (11 ^ 2 * 19 ^ 2) := by
@@ -35,10 +46,9 @@ theorem brunault_correction_divisor_sum :
   have hcop₂ : Nat.Coprime (11 ^ 2) (19 ^ 2) := by
     norm_num [Nat.Coprime]
   rw [show 3538161 = 3 ^ 4 * (11 ^ 2 * 19 ^ 2) by norm_num]
-  rw [Nat.Coprime.divisors_mul hcop₁, Nat.Coprime.divisors_mul hcop₂]
-  rw [Finset.sum_attach]
-  simp [Finset.sum_product,
-    Nat.sum_divisors_prime_pow (by norm_num : Nat.Prime 3),
+  rw [divisorSum_mul_of_coprime hcop₁]
+  rw [divisorSum_mul_of_coprime hcop₂]
+  simp [Nat.sum_divisors_prime_pow (by norm_num : Nat.Prime 3),
     Nat.sum_divisors_prime_pow (by norm_num : Nat.Prime 11),
     Nat.sum_divisors_prime_pow (by norm_num : Nat.Prime 19)]
 
