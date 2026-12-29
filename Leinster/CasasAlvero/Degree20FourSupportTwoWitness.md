@@ -134,7 +134,7 @@ Therefore, if a degree-20 counterexample has support size exactly four, at least
 - support size four with three or four distinct nonzero witnesses; and
 - support sizes five through eighteen, with all admissible witness patterns.
 
-This is a genuine reduction of the next support stratum, but it does not settle degree 20.
+This is a genuine reduction of the next support stratum, but it does not settle degree 20. For degree 20, this particular two-nonzero-witness stratum is also already ruled out by Massri's three-recycled-root theorem: the translated origin together with the two nonzero witness roots forms a recycling set of size at most three. The per-case modular certificates are therefore an independent exact verification of a literature-excluded subcase, not the new degree-20 frontier.
 
 ## 6. Research log
 
