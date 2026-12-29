@@ -487,46 +487,74 @@ it has valuation at least \(1+1/16\), while a nonzero \(G_2\) has valuation
 
 ### The case \(C=0\)
 
-Now \(\bar F(Z)=Z^{17}+Z=Z(Z^{16}+1)\). It is squarefree: its derivative
-is 1 at zero and \(-16\) at every nonzero root. All 16 nonzero roots have
-order 32, so they lie in \(\mathbb F_{19^8}\), since
-\(32\mid19^8-1\). The checker certifies the displayed degree-eight
-defining polynomial for this field by Rabin's irreducibility test and
-constructs all 17 roots (including zero).
+Here \(\bar F(Z)=Z^{17}+Z=Z(Z^{16}+1)\), which is squarefree. Its
+17 roots, including zero, lie in \(\mathbb F_{19^8}\); the exact checker
+certifies the degree-eight field by Rabin's criterion and constructs all
+17 roots.
 
-Exhausting the \(17^4=83,521\) possibilities for \((a,c,d,e)\) in this
-root set, subject to (20) and (22) with \(C=0\), leaves just
+Exhausting the \(17^4=83,521\) possibilities for the residue coordinates
+\((a,c,d,e)\), subject to (20) and (22) with \(C=0\), leaves only
 \[
 a=c=d=e=0.
 \tag{28}
 \]
-All four actual witness shifts \(U_3,U_{10},U_{12},U_{14}\) are therefore
-roots of the same integral polynomial \(F\) reducing to the simple root
-zero. Hensel uniqueness proves that these four actual shifts are exactly
-equal.
+The interpretation of (28) needs care. Each corresponding actual witness
+displacement is either exactly zero (the witness is exactly \(1\)), or is a
+nonzero root of the common integral factor \(F\) reducing to zero. There is
+at most one such nonzero root, since at least sixteen of the seventeen
+roots of \(g\) have valuation exactly \(1/16\). Denote the possible
+exceptional root by \(\Delta\). Thus
+\[
+U_3,U_{10},U_{12},U_{14}\in\{0,\Delta\},
+\]
+but they are not automatically all equal: Hensel uniqueness identifies
+the nonzero lifts with one another, not an exact zero displacement with
+a root of \(F\) whose constant term is merely divisible by the maximal
+ideal.
 
-Substituting \(a=c=d=e\) in (19), and then reducing using (28), leaves
+At the residue level, substituting (28) into the quadratic centroid form
+gives
 \[
 G_2=8b^2+f^2.
 \tag{29}
 \]
-The only pair of roots \(b,f\) of \(Z^{17}+Z\) satisfying (29) is
-\((0,0)\). To see this, if exactly one is zero the other must be zero; if
-both are nonzero, then \(b^{16}=f^{16}=-1\), so
-\((f/b)^{16}=1\). But (29) gives \((f/b)^2=-8=11\), whence
-\((f/b)^{16}=11^8=7\ne1\) in \(\mathbb F_{19}\), a contradiction.
-The exact checker also exhausts all \(17^2=289\) pairs.
+The finite-field check shows that among the roots of \(Z^{17}+Z\), the
+only pair satisfying (29) is \((b,f)=(0,0)\). Indeed, if exactly one is
+zero then the other is zero; if both are nonzero, then
+\(b^{16}=f^{16}=-1\), while (29) gives \((f/b)^2=11\), hence
+\((f/b)^{16}=11^8=7\ne1\). The executable audit also exhausts all
+\(17^2=289\) pairs.
 
-If \(G_2\ne0\), its valuation \(2/16\) is again strictly smaller than the
-linear contribution (at least \(1+1/16\)) and every term of degree at least
-three (at least \(3/16\)); this contradicts \(G=0\). Therefore \(b=f=0\)
-as well. All six witness residues are zero. Since zero is a simple root of
-\(\bar F\), Hensel uniqueness shows that all six actual witness shifts are
-the same exact root of \(F\). Thus the six support witnesses take at most
-two values together with the normalized order-one witness \(1\). The exact
-two-value audit degree20_seven_S1_two_value_audit.py excludes every
-nonempty \(\{1,x\}\) assignment (and separately the all-one assignment).
-This contradiction excludes \(C=0\).
+However, this does **not yet prove** that (29) must vanish. The previous
+version of this argument claimed that all four actual shifts in (28) are
+roots of \(F\) and hence exactly equal. That assertion is false when one
+of the corresponding witnesses is exactly \(1\): its displacement is
+zero, and zero need not be an actual root of \(F\). In a mixed
+zero/\(\Delta\) chart, the linear part \(G_1\) can therefore contribute
+before, or at the same valuation as, the quadratic term \(G_2\).
+
+For example, in the chart
+\[
+U_3=U_{12}=U_{14}=\Delta,\qquad U_{10}=0,
+\]
+the residue of the linear coefficient is \(14+12=7\ne0\). If
+\(v_\pi(\Delta)=2\), this linear contribution and the \(b,f\) quadratic
+terms both occur at order \(\pi^2\); the present residue-only calculation
+does not decide whether they can cancel. This is the exact-zero lifting
+chart that remains to be analysed. If instead \(b=f=0\) at the residue
+level, then all six support displacements lie in \(\{0,\Delta\}\), and
+the two-value certificate would exclude that subcase; the unresolved
+possibility is when at least one of \(b,f\) is a nonzero root of
+\(Z^{17}+Z\) and the higher-order centroid terms must be retained.
+
+Accordingly, the \(C=0\) branch is **not closed** by the current
+finite-field certificate. The next proof obligation is to expand the
+constant-root equation \(F(\Delta)=0\) and the centroid equation \(G=0\)
+one further \(\pi\)-adic order in each exact-zero pattern, beginning with
+the displayed mixed chart. The older nonzero-\(a\) second-order audit is
+conditional on the common-root lift hypothesis and cannot substitute for
+this chart analysis.
+
 
 We have therefore excluded the complete support mask
 \[
