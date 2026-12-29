@@ -62,3 +62,74 @@ theorem residue_nonzero_deficiency (n e δ : ℕ) (a w : ℕ → K)
 
 #print axioms residue_nonzero_deficiency
 end CasasAlvero.PrimePowerResidue
+
+namespace CasasAlvero.PrimePowerResidue
+open scoped BigOperators
+open Polynomial
+variable {K : Type*} [Field K] (p : ℕ) [Fact p.Prime] [CharP K p]
+
+/-- All nonmultiples of a prime-power divisor of n have vanishing
+binomial coefficient in the residue field, not just the small indices. -/
+theorem choose_cast_zero_of_not_dvd (n k e : ℕ) (hdiv : p^e ∣ n)
+    (hk : ¬ p^e ∣ k) : (n.choose k : K)=0 := by
+  obtain ⟨N,rfl⟩ := hdiv
+  have hp : 0<p := (Fact.out : p.Prime).pos
+  have hpoly : (X+1:K[X])^(p^e*N) =
+      Polynomial.expand K (p^e) ((X+1:K[X])^N) := by
+    rw [pow_mul, add_pow_char_pow, one_pow, map_pow, map_add, expand_X, map_one]
+  have h := congrArg (fun f : K[X] => f.coeff k) hpoly
+  change ((X+1:K[X])^(p^e*N)).coeff k =
+      (Polynomial.expand K (p^e) ((X+1:K[X])^N)).coeff k at h
+  rw [coeff_X_add_one_pow, coeff_expand (pow_pos hp _), if_neg hk] at h
+  exact h
+
+/-- Lucas contraction of divisible indices, directly from Frobenius. -/
+theorem choose_cast_mul (N j e : ℕ) :
+    ((p^e*N).choose (p^e*j) : K) = (N.choose j : K) := by
+  have hp : 0<p := (Fact.out : p.Prime).pos
+  have hpoly : (X+1:K[X])^(p^e*N) =
+      Polynomial.expand K (p^e) ((X+1:K[X])^N) := by
+    rw [pow_mul, add_pow_char_pow, one_pow, map_pow, map_add, expand_X, map_one]
+  have h := congrArg (fun f : K[X] => f.coeff (p^e*j)) hpoly
+  change ((X+1:K[X])^(p^e*N)).coeff (p^e*j) =
+      (Polynomial.expand K (p^e) ((X+1:K[X])^N)).coeff (p^e*j) at h
+  rw [coeff_X_add_one_pow, coeff_expand_mul' (pow_pos hp _), coeff_X_add_one_pow] at h
+  exact h
+
+/-- Full Frobenius support conclusion from the triangular witness identities.
+In a normalized residue root expansion, every coefficient whose index is
+not divisible by the full prime-power divisor of n must vanish. -/
+theorem triangular_frobenius_support (n e δ : ℕ) (a w : ℕ → K)
+    (hdiv : p^e ∣ n)
+    (hw : ∀ j : ℕ, 0<j → j≤δ →
+      ∑ i ∈ Finset.range (j+1), ((n-i).choose (j-i):K) * a i * (w j)^(j-i)=0) :
+    ∀ j : ℕ, j≤δ → ¬ p^e ∣ j → a j=0 := by
+  intro j
+  induction j using Nat.strong_induction_on with
+  | ind j ih =>
+    intro hle hnot
+    have hj : 0<j := by
+      by_contra hz
+      have h0 : j=0 := by omega
+      exact hnot (h0 ▸ dvd_zero _)
+    have he := hw j hj hle
+    rw [Finset.sum_range_succ] at he
+    simp only [Nat.sub_self, Nat.choose_zero_right, Nat.cast_one, one_mul, pow_zero, mul_one] at he
+    have hz : (∑ i ∈ Finset.range j, ((n-i).choose (j-i):K) * a i * (w j)^(j-i))=0 := by
+      apply Finset.sum_eq_zero
+      intro i hi
+      have hij := Finset.mem_range.mp hi
+      by_cases hd : p^e ∣ i
+      · have hni : p^e ∣ n-i := Nat.dvd_sub hdiv hd
+        have hji : ¬ p^e ∣ j-i := by
+          intro hh
+          exact hnot (by
+            rw [← Nat.sub_add_cancel hij.le]
+            exact dvd_add hh hd)
+        rw [choose_cast_zero_of_not_dvd p _ _ e hni hji, zero_mul, zero_mul]
+      · rw [ih i hij (hij.le.trans hle) hd, mul_zero, zero_mul]
+    rwa [hz,zero_add] at he
+
+#print axioms triangular_frobenius_support
+#print axioms choose_cast_mul
+end CasasAlvero.PrimePowerResidue
