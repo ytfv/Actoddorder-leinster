@@ -8,18 +8,34 @@ on:
     paths:
       - research/casas-alvero/degree20_p2_p3_p5_cross_prime_sieve.py
       - research/casas-alvero/degree20_p2_p3_p5_cross_prime_sieve.md
+      - research/casas-alvero/degree20_p2_p3_p5_projective_exclusion.py
+      - research/casas-alvero/degree20_p2_p3_p5_projective_exclusion.md
       - .github/workflows/casas-alvero-p2-p3-p5-cross-prime.yml
 
 jobs:
   exact-cross-prime-sieve:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install exact algebra dependency
+        run: python -m pip install --disable-pip-version-check "sympy==1.14.0"
       - name: Check Python syntax
-        run: python -m py_compile research/casas-alvero/degree20_p2_p3_p5_cross_prime_sieve.py
+        run: |
+          python -m py_compile research/casas-alvero/degree20_p2_p3_p5_cross_prime_sieve.py
+          python -m py_compile research/casas-alvero/degree20_p2_p3_p5_projective_exclusion.py
       - name: Recompute exact residue and witness compatibility
         run: python research/casas-alvero/degree20_p2_p3_p5_cross_prime_sieve.py
+      - name: Recompute all projective high-order exclusions
+        run: |
+          mkdir -p artifacts
+          python research/casas-alvero/degree20_p2_p3_p5_projective_exclusion.py --csv artifacts/degree20-high-order-projective-certificates.csv
+      - name: Upload per-pattern projective certificate index
+        uses: actions/upload-artifact@v4
+        with:
+          name: degree20-high-order-projective-certificates
+          path: artifacts/degree20-high-order-projective-certificates.csv
+          if-no-files-found: error
