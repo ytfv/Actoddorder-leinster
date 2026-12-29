@@ -1,6 +1,6 @@
-# Degree 20: a p=3 centroid-fibre refinement of the seven p=17 profiles
+# Degree 20: the p=3 centroid-fibre refinement of the seven p=17 profiles
 
-**Status:** exact necessary-condition sieve, conditional on the six-root p=2/p=5/p=19 census, the p=17 refinement, and the characteristic-zero-to-p-adic transfer. It reduces seven profiles to one; it does not prove that the last profile is realizable or impossible.
+**Status:** exact necessary-condition sieve, conditional on the six-root p=2/p=5/p=19 census, the p=17 refinement, and the characteristic-zero-to-p-adic transfer. It eliminates six of the seven profiles. The last profile admits two distinct Hasse-Casas--Alvero residue configurations over F_3; neither is a characteristic-zero counterexample.
 
 For a residue block of total root multiplicity \(w\), the coefficient-vanishing lemma gives
 \[
@@ -43,7 +43,28 @@ The remaining profile is
 \[
 (1,1,2,5,5,6).
 \]
-It admits a centroid block of weight 2 (the centroid simple root grouped with the other simple root) and a second block of weight 18. The corresponding reduction \(X^2(X-1)^{18}\) is Hasse-CA: the base-3 digit supports of 2 and 18 are disjoint, so the two-block criterion in [modular_root_profile_sieve.md](modular_root_profile_sieve.md) applies. This only shows that the p=3 sieve does not eliminate the last profile.
+It has three p=3-compatible block patterns, of which one is eliminated and two survive.
+
+- The pattern \((9,11)\), with the centroid in the 11-block, gives \(X^{11}(X-1)^9\) and is eliminated by the order-11 Hasse derivative, as above.
+- The pattern \((2,18)\), with the centroid in the 2-block, gives \(X^2(X-1)^{18}\). This is Hasse-CA: for every \(1\le k<20\), at least one of \(\binom2k,\binom{18}k\) vanishes modulo 3.
+- The pattern \((1,9,10)\), with the centroid in the 9-block and the other roots at opposite residues, gives
+  \[
+  F(X)=X^9(X-1)(X+1)^{10}\quad\text{over }\mathbb F_3.
+  \]
+  This polynomial is also Hasse-CA. A direct check of all orders gives the following common-root choices:
+  
+  | Hasse order \(k\) | A common root |
+  |---|---|
+  | 1, 2 | 0 |
+  | 3–8 | every root (the derivative is zero) |
+  | 9 | 1 |
+  | 10 | 0 |
+  | 11 | 1 |
+  | 12–17 | every root (the derivative is zero) |
+  | 18 | 1 |
+  | 19 | 0 |
+
+Thus the p=3 sieve eliminates the first six multiplicity profiles and the \((9,11)\) pattern in the seventh, but it leaves **two** distinct residue configurations for \((1,1,2,5,5,6)\). The new Lean theorem `p3_three_block_1_9_10_is_hasseCA` checks every proper positive Hasse derivative of the three-block polynomial over \(\mathbb F_3\). This is a modular survivor, not a characteristic-zero counterexample.
 
 Run:
 ```bash
