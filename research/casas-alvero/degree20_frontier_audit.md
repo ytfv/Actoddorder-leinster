@@ -94,3 +94,31 @@ Consequently every hypothetical degree-20 counterexample has at least **five dis
 (1,3,5,5,6),\ (1,4,4,5,6),\ (1,4,5,5,5).
 \]
 This is a necessary multiplicity list only; it does not settle the five-root case or degree 20. The four-root arithmetic implication is kernel-checked in [Degree20RootCount.lean](Degree20RootCount.lean); the p-adic obstruction and multiplicity theorem remain separate mathematical inputs.
+
+
+## 7. The (p=19) centroid singleton sharpens the joint-fibre bound
+
+The degree-one-above-a-prime argument in [degree20-linear-coefficient-obstruction.md](degree20-linear-coefficient-obstruction.md) gives more than a nonzero linear coefficient. After centering at the centroid and making the valuation normalization at (19), the reduction is
+[
+\bar f(X)=X^{20}+\bar a_{19}X
+          =X(X-1)^{19}
+]
+after scaling the nonzero residue root to (1). Here (\bar a_{19}\ne0): otherwise the reduction would be (X^{20}), contradicting the existence of a unit root. Hence exactly one root, the simple centroid root, lies in the (19)-adic zero fibre; the other nineteen roots lie in the (1)-fibre.
+
+In the joint (p=2,p=5) matrix, mark the cell containing this centroid root. It is distinct from the chosen root of multiplicity (M\ge2). If a cell has total multiplicity (q>0) and contains the centroid, it contributes at least
+[
+1+\left\lceil\frac{q-1}{M}\right\rceil
+]
+distinct roots; every other nonempty cell contributes at least (\lceil q/M\rceil). If the centroid lies in cell ((0,0)), that cell has size at least (M+1).
+
+The exhaustive refinement is [degree20_joint_three_prime_root_count.py](degree20_joint_three_prime_root_count.py). It checks every allowed (2\times3) matrix and every possible nonempty centroid cell. The resulting bounds are:
+
+| Maximum root multiplicity (M) | Minimum number of distinct roots |
+|---:|---:|
+| 2 | 11 |
+| 3 | 8 |
+| 4 | 7 |
+| 5 | 5 |
+| 6 | 5 |
+
+The (M=6) lower bound improves from five? The two-prime matrix alone only gave four; the (p=19) singleton raises it to five. Thus **every hypothetical degree-20 counterexample has at least five distinct roots**, and the (M\le4) cases have at least seven. The bounds are sharp for the three-prime marginal constraints alone, not asserted to be realized by CA polynomials. This is a stronger necessary condition, not a contradiction.
