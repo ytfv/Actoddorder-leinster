@@ -6,7 +6,7 @@ The proof for all positive M is the factorization/sign argument in the
 companion Markdown note; the integer loop below is only a regression.
 """
 
-from sympy import diff, expand, factor, resultant, symbols
+from sympy import Matrix, Poly, diff, expand, factor, resultant, symbols
 
 M, b, x = symbols("M b x", integer=True, positive=True)
 
