@@ -395,3 +395,20 @@ I then specialized the degree-20 preprint's p=5 label equation and p=19 \(E_0(J)
 - 40 compatible centroid-witness sets \(J\), of which 22 contain 17.
 
 Artifacts: degree20_six_root_crossprime_witness_sieve.py/.md and degree20_six_root_m6_p5_p19_label_census.py/.md. Both checkers are in the research workflow. The remaining 40-set frontier is not a proof of impossibility; the next target is the higher-order p=17 lift on these cases.
+
+## 2026-12-29: compact cross-prime Groebner exclusion closes the last six-root profile
+
+The 40-set p=5/p=19 label census above is now superseded as the active frontier. The cross-prime witness-label sieve forces the common-root labels at orders 18,17,16,15 to lie in \(\{C\},\{B,C\},\{A,B,C\},\{A,B,C,F\}\), respectively. I used only these 24 possible witness assignments in a separate exact characteristic-zero calculation.
+
+The new verifier degree20_six_root_crossprime_groebner_exclusion.py:
+- normalizes the centroid root to 0 and writes the two multiplicity-5 roots through their symmetric sum/product \((s,p)\);
+- eliminates the multiplicity-6 root by the centroid equation;
+- uses the forced order-18 witness at the centroid to eliminate \(p\);
+- computes the exact Hasse evaluations for the remaining orders 17,16,15;
+- checks all 24 witness assignments over \(\mathbb Q\).
+
+For every assignment, the equations are homogeneous in \((a,b,s)\), and the grevlex initial ideal contains \(a^3,b^5,s^{10}\). Thus each system is zero-dimensional and its only affine solution is the origin, which makes all six roots coincide. This contradicts the six-distinct-root profile. The compact verifier is added to the main research CI.
+
+**Conclusion:** the sole six-root profile \((1,1,2,5,5,6)\) is now excluded, conditional on the upstream profile classification, p-adic integral-model transfer, and multiplicity bound. The separate 776-orbit unrestricted witness-assignment Groebner job remains as an independent audit; do not report it as passed until its four shards complete.
+
+This does **not** solve the degree-20 Casas–Alvero case or the unrestricted conjecture. The broader support-size/valuation frontier and the applicability proofs recorded above remain open. The p=5/p=19 40-set census remains a reproducible intermediate checkpoint, not the current bottleneck for the six-root profile.
