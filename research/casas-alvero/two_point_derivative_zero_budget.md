@@ -115,6 +115,16 @@ Equation (1) therefore gives
 \]
 This is the pairwise Pascal sparsity inequality for full root-indexed zero loads recorded in the current research summary. Equation (4) is a tail refinement: for any \(s\geq\max(m_i,m_j)\), it also bounds the zeros at these two labels restricted to the common tail \(q\geq s\) by \(n-s\).
 
+**Weighted all-root consequence.** Write \(e_3(m)=\sum_{i<j<k}m_im_jm_k\). Multiplying (5) by \(m_im_j\) and summing over all unordered pairs gives
+\[
+\boxed{
+\sum_i m_i(n-m_i)Z_i
+=\sum_{i<j}m_im_j(Z_i+Z_j)
+\leq\sum_{i<j}m_im_j(n-m_i-m_j)
+=3e_3(m).}\tag{6}
+\]
+Unlike the weighted selected-witness inequality, (6) counts **every** common-root derivative incidence at every root, not just one chosen witness for each derivative. It is stronger because the selected load \(q_i\) is at most \(Z_i\). It is still weak in the near-squarefree profile \((2,1,\ldots,1)\): \(e_3(m)\) grows cubically with the degree, so (6) does not supply the required uniform obstruction as the number of roots grows.
+
 ## 4. Casas–Alvero consequence: unique high-order witness with two interior labels
 
 Let \(f\) be a nontrivial characteristic-zero Casas–Alvero polynomial of degree \(n\), let \(M\) be its maximum root multiplicity, and set \(\delta=n-M\). Suppose that exactly two distinct root labels \(a,b\) lie in the relative interior of the convex hull of the root labels.
