@@ -121,7 +121,7 @@ The companion script uses only Python's standard library. It:
 - checks that every predicted missing order has no witness at any root;
 - checks the exact missing-order list.
 
-It tests p = 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 73, 97, 193 and 257. In particular, p=17 and p=257 give positive-characteristic CA polynomials of degrees 16 and 256 with respectively 15 and 255 distinct roots. The negative examples p=13 and p=19 miss precisely the orders predicted by (4).
+It tests p = 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 73, 97, 193 and 257. In particular, p=17 and p=257 give positive-characteristic CA polynomials of degrees 16 and 256 with respectively 15 and 255 distinct roots. The negative examples p=13 and p=19 miss precisely the orders predicted by (4).
 
 ## Why this matters, and why it does not solve the conjecture
 
