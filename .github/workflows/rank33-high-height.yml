@@ -1,0 +1,59 @@
+name: Rank 33 seven-way high-height search
+on:
+  push:
+    branches: ["research/elliptic-rank-33"]
+    paths: [".github/workflows/rank33-high-height.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  specialize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        include:
+          - family: "4239"
+            height: 1000000
+            seed: 2101
+          - family: "3897"
+            height: 1000000
+            seed: 2102
+          - family: "3900"
+            height: 1000000
+            seed: 2103
+          - family: "848"
+            height: 1000000
+            seed: 2104
+          - family: "4239"
+            height: 5000000
+            seed: 2105
+          - family: "4239"
+            height: 10000000
+            seed: 2106
+          - family: "4239"
+            height: 200000
+            seed: 2107
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install numerical packages
+        run: python -m pip install numpy sympy
+      - name: Run calibrated high-height sieve
+        working-directory: research/elliptic-rank-33
+        env:
+          FAMILY: ${{ matrix.family }}
+          HEIGHT: ${{ matrix.height }}
+          SEED: ${{ matrix.seed }}
+        run: |
+          python high_height_sieve.py --family "$FAMILY" --height "$HEIGHT" --seed "$SEED" --sample 2000000 --out "sieve-$FAMILY-$SEED.json"
+      - name: Preserve candidate equations
+        uses: actions/upload-artifact@v4
+        with:
+          name: sieve-${{ matrix.family }}-${{ matrix.seed }}
+          path: research/elliptic-rank-33/sieve-*.json
+          retention-days: 2
+          if-no-files-found: error
