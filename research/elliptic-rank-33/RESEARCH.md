@@ -92,3 +92,9 @@ All seven jobs in run 52610688662 finished successfully. 1255 finalist equations
 |4239|12972/10585|19.812|0.672|139.5|
 
 Unlike the prior failed batch, proxies range from 111.8 to 139.5, not exact conductors. No rank-33 lower bound, nor any new certified rank bound yet. Preserve and check witnesses and don't re-run excluded curves.
+
+## 22:47 UTC — checked bounds and specialist sessions resumed
+
+Run 52620780284 completed. All seven raw discriminant prime supports proved. Two checked GRH-based upper bounds of 20: X1152 #3900 t=-78/1255 (2-Selmer + root number, artifact 18188530393), X1008 #8762 t=5941/3138 (2-Selmer, artifact 18187547481). Exclude these under the user's search assumption; both checked witness hashes and logs saved in conductor_descent_20261229_2247.json. Artifacts expire 2027-01-03. Of the five unresolved: #4239 t=-25826/22775 and 5186/3637 rejected supplied raw prime 23 because 23 does not divide minimal discriminant; #848 -4631/5704, #3897 -6972/137, #4239 12972/10585 stopped by the 0.5 core-hour limit. None is excluded or demonstrated high-rank. New workflow [52630592475](https://github.com/ytfv/Actoddorder-leinster/actions/runs/52630592475), commit 34c498a8e02176f86693c17b53c0aec42d24fd49, retries only these five with proved raw support filtered against PARI ellminimalmodel's discriminant, verifies complete residual product, and uses 2.5 core-hours with 110-minute wall cap. No duplicate covered curves.
+
+Usage reset confirmed. Six distinct previously queued research sessions were restarted and checked running at 22:47, covering literature, X1152, other K3 fibrations, alternative rank screening, explicit rank-18/19 sections and a separate fibration sieve. Each is directed to commit unique agent-prefixed work to this branch, not main, with no spending or duplication. Coordinator handles repaired descent retries. No confirmed rank 33 yet.
