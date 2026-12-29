@@ -10,7 +10,7 @@ Let a nontrivial monic characteristic-zero Casas–Alvero polynomial have degree
 \]
 For 1≤k≤δ, the normalized Hasse derivative f^{[n-k]} has degree k. Every common-root witness for it lies in the relative interior of the convex hull of the original root set.
 
-Indeed, the Gauss–Lucas convex-hull statement applies to every iterated derivative. A point on a supporting line of the original convex hull can be a root of a derivative only if it is an original root: for a point z on that supporting line but distinct from every original root, all numbers 1/(z-a_j), with roots repeated according to multiplicity, lie in one open half-plane, so their sum cannot vanish. At an original boundary root a_i, the multiplicity in f^{[n-k]} is max(m_i-(n-k),0). Since m_i≤n-δ≤n-k, this is zero. Thus no boundary root is a witness.
+Indeed, apply the strict boundary case of Gauss–Lucas successively to the iterated derivatives. If z lies on the boundary of the original convex hull and is a root of a derivative, then z is also on the boundary of the convex hull of the preceding derivative's roots (that hull is contained in the original one); the equality case forces z to be a root of the preceding derivative. Iterating shows that z was an original root. Its multiplicity in f^{[n-k]} is max(m_i-(n-k),0). Since m_i≤n-δ≤n-k, this is zero. Thus no boundary root is a witness.
 
 ## The one-interior-root theorem
 
@@ -59,7 +59,7 @@ For an exact obstruction, take q≥2 distinct q-th roots of unity x_0,...,x_{q�
 \prod_{j=0}^{q-1}(1-x_jT)^M=(1-T^q)^M
 =\sum_{h=0}^M(-1)^h\binom Mh T^{qh}.
 \]
-Among the first 2q coefficients, all indices except q and 2q vanish, so there are 2q−2 zero coefficients—at least q=s, the number of distinct x_j—without forcing all multiplicities to vanish. This is an exact generating-function example, not a CA counterexample. It shows that a pigeonhole argument based only on the number of scattered witness indices is invalid.
+Among the first 2q coefficients, only indices divisible by q can be nonzero, so at least 2q−2 coefficients vanish—at least q=s, the number of distinct x_j—without forcing all multiplicities to vanish. This is an exact generating-function example, not a CA counterexample. It shows that a pigeonhole argument based only on the number of scattered witness indices is invalid.
 
 ## Consequence and next obstacle
 
