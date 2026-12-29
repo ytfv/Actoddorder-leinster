@@ -95,7 +95,7 @@ The paper's Theorem 5.2 identifies the uniform estimate with
 \[
 V(E_2,\ldots,E_{n-1})=\{0\}.
 \]
-A nonzero common zero of these forms, with \(z_{j_1}=z_u=0\), is exactly a nontrivial degree-\(n\) Casas--Alvero configuration: for \(P(X)=\prod_k(X-z_k)\), the equations \(E_i=0\) say that the Hasse derivative \(P_i\) vanishes at \(z_{j_i}\), while the double root at zero supplies the witness for \(i=1\).
+A nonzero common zero of these forms, with \(z_{j_1}=z_u=0\), produces a nontrivial degree-\(n\) Casas--Alvero configuration: for \(P(X)=\prod_k(X-z_k)\), the equations \(E_i=0\) say that the Hasse derivative \(P_i\) vanishes at \(z_{j_i}\), while the double root at zero supplies the witness for \(i=1\).
 
 Accordingly, this audit does **not** close the required implication
 \[
