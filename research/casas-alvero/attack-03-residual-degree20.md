@@ -48,7 +48,7 @@ H_k f(\alpha_j)
 \]
 where the block for \(\ell=j\) is omitted and each other difference is repeated \(m_\ell\) times. This is just the coefficient formula for a product of linear factors; no approximation or reduction modulo a prime is involved.
 
-Since \(m_j\leq6\), every root is eligible as a witness for every order \(k=6,\ldots,19\). Thus the CA property forces, for each \(s=1,\ldots,14\), at least one index \(j\) such that
+Since \(m_j\leq6\), no root is an automatic witness for orders \(k=6,\ldots,19\): each condition must come from an actual vanishing of the displayed coefficient. For \(k=6\), a root of multiplicity exactly 6 cannot be the witness, because the coefficient is the nonzero product of all its root differences. Thus the CA property forces, for each \(s=1,\ldots,14\), at least one index \(j\) such that
 \[
 e_s(\Delta_j)=0,
 \qquad
