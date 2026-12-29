@@ -60,7 +60,9 @@ class DegreeTwentyMultiplicityProfileTests(unittest.TestCase):
     def test_cluster_partition_is_a_disjoint_subset_sum_condition(self):
         self.assertTrue(has_5_10_5_residue_partition((6, 5, 5, 3, 1)))
         self.assertFalse(has_5_10_5_residue_partition((6, 6, 6, 1, 1)))
-        self.assertFalse(has_5_10_5_residue_partition((5, 5, 5, 5)))
+        # This profile has the cluster partition, but is excluded by r >= 5.
+        self.assertTrue(has_5_10_5_residue_partition((5, 5, 5, 5)))
+        self.assertNotIn((5, 5, 5, 5), p5_residue_compatible_profiles())
         self.assertFalse(has_5_10_5_residue_partition((6, 5, 5, 3)))
 
     def test_invalid_parameters_are_rejected(self):
