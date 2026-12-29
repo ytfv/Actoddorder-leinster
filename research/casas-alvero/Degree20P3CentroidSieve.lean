@@ -3,10 +3,11 @@ import Mathlib
 /-!
 # Exact characteristic-three centroid-fibre sieve for the seven degree-20 profiles
 
-This file formalizes the finite partition calculation in
-degree20_six_root_p3_centroid_sieve.py.  It proves only the finite residue
-arithmetic, conditional on the p=17 survivor list and the p-adic transfer.
-It does not prove the degree-20 or unrestricted Casas-Alvero conjecture.
+This file formalizes a finite partition/residue calculation for a
+degree-20 characteristic-three reduction.  It proves only the finite
+arithmetic conditional on the seven supplied p=17 profiles and the p-adic
+transfer; it does not derive those profiles.  It does not prove the degree-20
+or unrestricted Casas-Alvero conjecture.
 -/
 
 set_option maxRecDepth 100000
@@ -147,16 +148,39 @@ theorem p3_two_block_11_9_fails :
     Nat.choose 9 9 % 3 ≠ 0 ∧ Nat.choose 11 9 % 3 ≠ 0 := by
   norm_num
 
-/-- For X^2 (X-1)^18, every proper Hasse derivative has a common root
-among 0 and 1.  This is a finite endpoint check using the two-block
-Hasse-derivative criterion. -/
+/-- For P = X^a (X - 1)^b, the coefficient of T^j in P(T)
+vanishes modulo 3 exactly when j < a or choose(b, j-a) is divisible by 3.
+This is the value of the j-th Hasse derivative at the root 0. -/
+def p3TwoBlockAtZeroHasseVanishing (a b j : Nat) : Bool :=
+  j < a || Nat.choose b (j - a) % 3 == 0
+
+/-- The coefficient of T^j in P(1 + T) = (1 + T)^a T^b
+vanishes modulo 3 exactly when j < b or choose(a, j-b) is divisible by 3.
+This is the value of the j-th Hasse derivative at the root 1. -/
+def p3TwoBlockAtOneHasseVanishing (a b j : Nat) : Bool :=
+  j < b || Nat.choose a (j - b) % 3 == 0
+
+/-- Every proper Hasse derivative of X^a (X - 1)^b has a common root
+among 0 and 1 exactly when one of the two endpoint coefficients vanishes
+for each derivative order 1,...,a+b-1. -/
 def p3TwoBlockEndpointOK (a b : Nat) : Bool :=
   (List.range (a + b - 1)).all (fun i =>
-    Nat.choose a (i + 1) % 3 == 0 ||
-      Nat.choose b (i + 1) % 3 == 0)
+    p3TwoBlockAtZeroHasseVanishing a b (i + 1) ||
+      p3TwoBlockAtOneHasseVanishing a b (i + 1))
 
+/-- For X^2 (X - 1)^18, all proper Hasse derivatives have a common root
+among 0 and 1, using the actual Taylor/Hasse coefficients at both roots. -/
 theorem p3_two_block_2_18_is_hasseCA_at_endpoints :
     p3TwoBlockEndpointOK 2 18 = true := by
+  decide +kernel
+
+/-- At orders 18 and 19, the Hasse derivative vanishes at 0 but not at 1.
+These boundary checks catch the index shifts in the endpoint formula. -/
+theorem p3_two_block_2_18_last_orders :
+    p3TwoBlockAtZeroHasseVanishing 2 18 18 = true ∧
+    p3TwoBlockAtOneHasseVanishing 2 18 18 = false ∧
+    p3TwoBlockAtZeroHasseVanishing 2 18 19 = true ∧
+    p3TwoBlockAtOneHasseVanishing 2 18 19 = false := by
   decide +kernel
 
 #print axioms p3_no_three_nonzero_coefficients
