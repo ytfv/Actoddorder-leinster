@@ -97,7 +97,7 @@ The forms depend on the selected *root value*, not on which label represents tha
 **The auxiliary-zero label must now be normalized explicitly.** The degree-\(n\) presentation \(R_{n-1}\) uses the convention that label \(n\) is the auxiliary root with coordinate zero. The duplicate \(u_0\) need not originally be \(n\). Choose any permutation \(\sigma\in S_n\) with \(\sigma(n)=u_0\), and permute all root labels and the word simultaneously. Write
 \[
 \widehat\zeta_k=\zeta_{\sigma(k)},\qquad
-\widehat j_i=\sigma^{-1}(j'_i).
+\widehat{j}_i=\sigma^{-1}(j'_i).
 \]
 Since \(u_0\notin W_{\mathbf j'}\), we have \(n\notin W_{\widehat{\mathbf j}}\). Also \(\widehat\zeta_n=\zeta_{u_0}=\zeta_{j_1}\). Now translate every root by \(-\zeta_{j_1}\):
 \[
@@ -105,11 +105,11 @@ z_k=\widehat\zeta_k-\zeta_{j_1}.
 \]
 Then
 \[
-z_n=z_{\widehat j_1}=0,
+z_n=z_{\widehat{j}_1}=0,
 \]
-and \(n\) is genuinely unused in the relabelled word. Translation preserves every difference \(z_k-z_{\widehat j_i}\), and simultaneous permutation merely reorders the elementary-symmetric entries. Hence the common-zero equations are unchanged.
+and \(n\) is genuinely unused in the relabelled word. Translation preserves every difference \(z_k-z_{\widehat{j}_i}\), and simultaneous permutation merely reorders the elementary-symmetric entries. Hence the common-zero equations are unchanged.
 
-The remaining \(n-2\) coordinates \(y=(z_k)_{k\notin\{\widehat j_1,n\}}\) are not all zero. Indeed, if they were all zero, every root would equal \(\zeta_{j_1}\); since the original auxiliary root \(\zeta_n\) was zero, all original roots would be zero, contradicting the nonzero common zero. Thus we have an admissible degree-\(n\) base point
+The remaining \(n-2\) coordinates \(y=(z_k)_{k\notin\{\widehat{j}_1,n\}}\) are not all zero. Indeed, if they were all zero, every root would equal \(\zeta_{j_1}\); since the original auxiliary root \(\zeta_n\) was zero, all original roots would be zero, contradicting the nonzero common zero. Thus we have an admissible degree-\(n\) base point
 \[
 y\ne0,\qquad E_i^{\widehat{\mathbf j},\,n}(y)=0
 \quad(2\leq i\leq n-1),
@@ -121,9 +121,9 @@ For clarity, this permutation-plus-translation is an isomorphism between the two
 
 ## 4. Isolatedness for the relabelled word from \(C(n+1,w)\)
 
-After the permutation in §3, the degree-\(n\) word \(\widehat{\mathbf j}\) has no occurrence of label \(n\), and label \(n\) is its unused auxiliary-zero index. Lift it to a word of length \(n-1\) in the degree-\((n+1)\) ring \(R_n\) by keeping each \(\widehat j_i\) unchanged (all lie in \([n-1]\)). Append
+After the permutation in §3, the degree-\(n\) word \(\widehat{\mathbf j}\) has no occurrence of label \(n\), and label \(n\) is its unused auxiliary-zero index. Lift it to a word of length \(n-1\) in the degree-\((n+1)\) ring \(R_n\) by keeping each \(\widehat{j}_i\) unchanged (all lie in \([n-1]\)). Append
 \[
-\widetilde j_n=\widehat j_1.
+\widetilde{j}_n=\widehat{j}_1.
 \]
 The resulting length-\(n\) word has at most \(w\) distinct labels, by (5). Hence \(C(n+1,w)\) says that its full sequence in \(R_n\) is regular. Its prefix of length \(n-1\),
 \[
