@@ -106,3 +106,27 @@ For B=A+D, the off-diagonal entries of B²=B prescribe
 The companion JavaScript performs parity propagation and direct matrix verification. Its self-test compares the propagation with brute-force diagonal enumeration on every connected symmetric zero-diagonal matrix through order five and every nonzero even root vector, and checks mixed-grid connectivity on representative even length pairs. An independent local implementation of the algebra audit passed 11,199 connected-matrix/root-vector comparisons; a separate BFS audit checked all even p,q from 6 through 40.
 
 This is only a diagonal-elimination improvement. It does not rule out every legal crossing order and does not prove Conway's conjecture. The remaining target is to show that the resulting order-only parity constraints are inconsistent for every legal crossing order, or to prove a length-reducing operation.
+
+
+## Independent C6 core-face audit and restriction (29 December 2026)
+
+The original `c6_core_face_cover_exact_census.cpp` did not certify its claimed zero count: its compressed face permutation incorrectly applied `rot` before reversing an endpoint dart, and it did not mark both face sides incident to each original vertex. The independent audit is saved in:
+- `cofacial_cover_independent_audit.md`
+- `c6_core_face_cover_two_sided_audit.cpp`
+
+The corrected checker uses the full dart face permutation and marks each original vertex in both incident face masks. C++17 run output:
+```
+planar=16 two_sided_core_face_vertex_covers=0
+```
+Thus the exact (C_6) crossing-core face-cover subproblem has no witness among all (6^6) edge crossing orders and (2^9) crossing rotations. This supports the restricted exclusion (C_6\vee C_q) when, on every (C_6)-edge, all mixed crossings lie in a single contiguous endpoint block separated from its self-crossings. It does not cover interleaved mixed/self crossings.
+
+## Hostile audit of the proposed general crossing-core face theorem
+
+The all-length claim in `crossing_core_face_cover_proof.md` is not yet independently established. The proof treats the branch-region subtree of the dual tree as connected and uses branch-node cases as if all other tree edges were leaves attached directly to the branch nodes. A tree may have degree-two region chains separating branch nodes, or subdividing arms from a single branch node. The stated deductions (“each branch node has a branch neighbor” and “single branch node implies all labels are cofacial”) do not follow from the tree property. The precise gap and a surviving local path-parity constraint are recorded in:
+- `core_face_cover_proof_audit_open_gap.md`
+
+This is a gap in the proof, not a counterexample to the theorem. Until the degree-two chains are classified, do not use the general core-face theorem or its endpoint-only consequence as a proved uniform reduction.
+
+## Uniform uniqueness of the diagonal
+
+The full interlacement graph of every legal even figure-eight crossing order is connected; hence the rooted constraints (B^2=B), (Ba=0) admit at most one diagonal (D). The mixed-grid connectivity proof and direct propagation checker are in `diagonal_completion_unique.md` and `diagonal_completion_unique.js`. This is an exact search-space reduction, not a uniform exclusion.
