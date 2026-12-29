@@ -1,6 +1,6 @@
 # Near-prime degree: Wronskian root-count dichotomy
 
-**Status:** Direct proof, independent review requested. Necessary condition for a characteristic-zero Casas–Alvero counterexample; not an unrestricted solution.
+**Status:** Direct proof, independently checked by two mathematical reviewers. Necessary condition for a characteristic-zero Casas–Alvero counterexample; not an unrestricted solution.
 
 Let \(p\) be prime, \(1\le u<p\), and \(F\) a nonmonomial degree \(p+u\) monic Hasse-CA polynomial over an algebraically closed field of characteristic \(p\). By the Lucas support lemma,
 \[
@@ -30,3 +30,21 @@ In particular, for a characteristic-zero CA polynomial of degree \(n=p+u\) with 
 Example: for \(n=20,p=17,u=3\), any profile with at most 16 labels forces a p-block. Degree-three CA in characteristic 17 is elementary (center at zero, write \(X^3+bX\); its first Hasse derivative is \(3X^2+b\); nonzero shared root would force \(2b=0\), while zero would force \(b=0\)). Hence the profile must admit a subset sum of exactly 3.
 
 **Sharpness caveat.** Nonproportional cases really do occur for \(u=3\). For example \(F=X^8+2X^2+2X\) in characteristic 5 is Hasse-CA and has no block of multiplicity 5 or greater: \(H_3F=X^5\) has only the root 0 and \(F\) is simple there. Low-order Hasse gcds can be checked directly; the remaining nonzero high Hasse derivatives are monomials with root 0. Thus unconditional p-block classification cannot simply extend the \(u=2\) result.
+
+
+## Independent audits and refinements
+
+Two separate mathematical reviewers confirmed the Wronskian argument, including support, coprime reduction, degree counting, and root multiplicity bounds.
+
+A shorter p+2 exclusion follows immediately. In a nonproportional \(u=2\) case \(d=v=1\); \(W\) is a nonzero constant, so \(G\) is squarefree. The common root of \(F\) and \(F'\) must be the sole root of the linear \(D\), and it must also be a root of \(G\). Translate this root to 0. Then \(D=X,\ A_0=X-\alpha,\ B_0=bX\), where \(\alpha,b\ne0\) by coprimality and nonproportionality. Hence
+\[
+F=X^{p+2}-\alpha X^{p+1}+bX^2,\qquad H_2F=X^p+b.
+\]
+At the unique Hasse-order-two witness \(\beta^p=-b\) we obtain \(F(\beta)=\alpha b\beta\ne0\), contradiction. This proves proportionality without an enumeration. The centroid witness of the proportional factorization yields the two normal forms in near_prime_degree_p_plus_2.md.
+
+For \(u=3\), translate the unique \(H_3\) witness to zero. Then \(F=X^pA+C\), \(\deg C\le2,\ C(0)=0\). If \(C\) is nonzero quadratic and \(d=1\), then \(A_0=X^2+aX+b,\ C_0=cX+e\) with \(c\ne0\). Its Wronskian is
+\[
+W=-cX^2-2eX+cb-ae
+\]
+with discriminant \(4c^2 A_0(-e/c)\ne0\) by coprimality. Thus \(G\) has at most two double roots and no triple root. A triple root of \(F\) could only occur from its overlap with the linear factor \(D\). If \(d=2\), then \(A_0\) is linear, \(C_0\) is a nonzero constant, and \(G\) is squarefree. This constrains the all-small residue profiles even at high distinct-root counts.
+
