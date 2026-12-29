@@ -40,6 +40,20 @@ class ResultantCrosscheckTests(unittest.TestCase):
         success, _, _ = resultant_obstruction(equations)
         self.assertFalse(success)
 
+    def test_degenerate_projection_does_not_hide_a_common_zero(self):
+        # All three polynomials vanish at (u,v)=(1,1).  In the u-projection,
+        # the first two are both independent of u, so the ordinary
+        # degree-zero resultant convention would return 1 and falsely certify
+        # emptiness unless their gcd in v is used instead.
+        p = 5
+        equations = (
+            sp.Poly(V - 1, U, V, modulus=p),
+            sp.Poly(2 * (V - 1), U, V, modulus=p),
+            sp.Poly(U - 1, U, V, modulus=p),
+        )
+        success, _, _ = resultant_obstruction(equations)
+        self.assertFalse(success)
+
     def test_empty_system_has_constant_pairwise_resultant(self):
         p = 5
         equations = (
