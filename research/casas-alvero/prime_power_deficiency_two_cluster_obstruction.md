@@ -194,3 +194,8 @@ q+1\le\delta<2q,\qquad p\mid(n/q-1),
 or \(\delta\ge2q\). In the first range the p-adic reduction of the order-\(q\) coefficient vanishes on \(B\), so the mod-\(p\) argument cannot decide whether one of those coefficients is exactly zero. This is a genuine lift-level issue, not a missing binomial congruence. The dyadic marked-lift file \`marked_dyadic_mod8_lift.md\` is an example of the additional precision needed in a special family; its own noted marker-induction obstruction remains.
 
 No rank-independent tensor compression, no upper bound \(\delta<q\), and no proof of the unrestricted conjecture is claimed.
+
+
+## Reproducibility
+
+The companion integer audit was executed with its default bounds. It checked 2,800 prime-power parameter tuples (p,q,u) with q=p^a≤256 and 1≤u≤40, and 294,720 tuples (p,q,u,s) for the lower-index valuation inequality. All assertions passed. These calculations audit the binomial identities only; the all-size proof is the valuation argument above, while the p-adic cluster theorem remains a separate dependency documented in padic_cluster_depths.md.
