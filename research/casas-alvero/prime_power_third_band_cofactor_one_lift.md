@@ -14,7 +14,7 @@ Then
 \[
 \boxed{\delta\ge3q.}\tag{1}
 \]
-The proof combines the prime-power Frobenius quotient, the deficiency-two quotient classification, and the exact root/derivative equations at the same two marked witnesses \(w_q,w_{2q}\).
+The proof combines the prime-power Frobenius quotient, the deficiency-two quotient classification, and the exact root/derivative equations at the same two marked witnesses \(w_q,w_{2q}\). The already recorded critical-witness coefficient-lift theorem, critical_witness_coefficient_lift.md, gives \(\delta\ge2q\) for every exact prime-power divisor, so only the interval \(2q\le\delta<3q\) remains to be excluded here.
 
 ## 1. The quotient forces the two-residue-root model
 
