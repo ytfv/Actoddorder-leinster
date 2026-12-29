@@ -60,6 +60,25 @@ class CasasAlveroGridReductionTests(unittest.TestCase):
                         factorial(q - nu + 1),
                     )
 
+    def test_aggregate_specialization_counts_through_degree_ten(self):
+        from math import factorial
+
+        expected = {
+            4: (5, 2, 10, 3),
+            5: (15, 2, 90, 27),
+            6: (52, 2, 1248, 296),
+            7: (203, 2, 24360, 4549),
+            8: (877, 2, 631440, 96785),
+            9: (4140, 2, 20865600, 2723316),
+            10: (21147, 2, 852647040, 97229499),
+        }
+        for n, target in expected.items():
+            words = list(restricted_growth_words(n))
+            empty = sum(not first_change_positions(n, word) for word in words)
+            full = len(words) * factorial(n - 2)
+            reduced = sum(predicted_centre_count(n, word) for word in words)
+            self.assertEqual((len(words), empty, full, reduced), target)
+
     def test_invalid_inputs(self):
         with self.assertRaises(ValueError):
             first_change_positions(5, (1, 2))
