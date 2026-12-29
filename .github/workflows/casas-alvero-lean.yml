@@ -36,7 +36,14 @@ jobs:
         run: |
           node research/casas-alvero/size5_filter.js
           node research/casas-alvero/size6_filter.js
+          # Independent support-three/four finite-field exclusion checkers.
+          node research/casas-alvero/sparse_three_support.js
+          node research/casas-alvero/sparse_four_support.js
           python3 research/casas-alvero/size5_taylor.py
+          # The leading-root partition and exceptional size-five case are
+          # separate proof obligations; keep them visible in CI.
+          python3 research/casas-alvero/size5_leading_residues.py
+          python3 research/casas-alvero/size5_exceptional_case.py
           python3 research/casas-alvero/degree20_p5_low_multiplicity.py
           python3 research/casas-alvero/degree20_four_root_multiplicity_exclusion.py
           python3 research/casas-alvero/degree20_p2_low_multiplicity.py
