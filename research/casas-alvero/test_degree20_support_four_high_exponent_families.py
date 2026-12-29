@@ -11,25 +11,27 @@ class Degree20HighExponentSupportFourTests(unittest.TestCase):
     def test_centred_support_conversion(self):
         self.assertEqual(centred_support((1, 2, 3, 4)), (16, 17, 18, 19))
         self.assertEqual(centred_support((1, 2, 4, 5)), (15, 16, 18, 19))
+        self.assertEqual(centred_support((1, 2, 6, 7)), (13, 14, 18, 19))
 
     def test_each_declared_family_enumerates_its_own_supports(self):
         expected = {
             "123": {(1, 2, 3, u) for u in range(4, 19)},
             "124": {(1, 2, 4, u) for u in range(5, 19)},
             "125": {(1, 2, 5, u) for u in range(6, 19)},
+            "126": {(1, 2, 6, u) for u in range(7, 19)},
         }
         observed = {
             family: set(support_cases(family))
             for family in expected
         }
         self.assertEqual(observed, expected)
-        self.assertEqual(sum(len(supports) for supports in observed.values()), 42)
+        self.assertEqual(sum(len(supports) for supports in observed.values()), 54)
 
-    def test_all_forty_two_supports_exactly_excluded(self):
+    def test_all_fifty_four_supports_exactly_excluded(self):
         result = run_audit()
-        self.assertEqual(result["supports_checked"], 42)
-        self.assertEqual(result["excluded"], 42)
-        self.assertEqual(len(set(map(tuple, result["centred_supports"]))), 42)
+        self.assertEqual(result["supports_checked"], 54)
+        self.assertEqual(result["excluded"], 54)
+        self.assertEqual(len(set(map(tuple, result["centred_supports"]))), 54)
         self.assertTrue(all(row["status"] == "excluded" for row in result["cases"]))
 
 
