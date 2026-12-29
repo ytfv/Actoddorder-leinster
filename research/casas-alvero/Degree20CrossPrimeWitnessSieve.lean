@@ -38,7 +38,7 @@ def degree20RootsP3Rejected : List Nat := [0, 1, 1, 0, 0, 1]
 def degree20RootsP17A : List Nat := [0, 1, 0, 1, 1, 1]
 def degree20RootsP17B : List Nat := [0, 15, 1, 0, 0, 0]
 
-/-- The raw large-block (1,1,18) pattern, excluded at orders 18 and 19. -/
+/-- The centroid-compatible p=17 (1,1,18) pattern retains C at order 19 but fails at order 18. -/
 def degree20RootsP17Rejected : List Nat := [0, 1, 16, 16, 16, 16]
 
 /-- Build the residue polynomial from its six labelled roots and multiplicities. -/
