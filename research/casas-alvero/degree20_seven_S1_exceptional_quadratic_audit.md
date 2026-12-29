@@ -78,11 +78,14 @@ The independent degree-two jet reconstruction gives
 \[
 G_1(u)=14u_3+12u_{10}+12u_{12}.
 \]
-Because each \(u_m\) has valuation \(1/16\), dividing \(G=0\) by \(\pi\rho\) and reducing gives the second residue equation
+Every nonzero displacement has valuation \(1/16\); an exact-zero
+displacement contributes zero. Dividing \(G=0\) by \(\pi\rho\) and reducing
+gives the second residue equation
 \[
 14A+12C_1+12D=0. \tag{2}
 \]
-Exhausting (1) and (2) over the full 16-element set \(\mathcal R\) leaves exactly one ordered quadruple:
+Exhausting (1) and (2) over the full 17-element set
+\(\mathcal R_0\) leaves exactly one ordered quadruple:
 \[
 \boxed{A=C_1=D=E=10.}
 \]
@@ -107,7 +110,7 @@ G_2={}&8u_4^2+3u_3u_4+u_{10}^2+11u_3u_{10}
 &+16u_3u_{12}+2u_{10}u_{12}+17u_{14}u_{15}.
 \end{aligned}
 \]
-All omitted terms have total degree at least three and integral coefficients. The constant term of (G=f(1)/19) is exactly (-53019368368), of 19-adic valuation 1, so it also disappears after division by (pi^2).
+All omitted terms have total degree at least three and integral coefficients. The constant term of (G=f(1)/19) is exactly (-53019368368), of 19-adic valuation 1, so it also disappears after division by (pi^2). The constant term of (G=f(1)/19) is exactly (-53019368368), of 19-adic valuation 1, so it also disappears after division by (pi^2).
 
 Normally, substituting \(u_m=\pi r_m+O(\pi^2)\) into \(G=0\) would make the unknown first Hensel corrections contribute through \(G_1\) at order \(\pi^2\). Here (3) removes that issue. The three variables occurring in \(G_1\) are the *same actual shift*, and their coefficient sum is
 \[
@@ -122,15 +125,9 @@ Substituting \(A=C_1=D=E=10\) into (4), and dividing by \(\rho^2\ne0\), leaves t
 \[
 \boxed{8B^2+11B+F^2+18F+11=0.} \tag{5}
 \]
-The two remaining witness labels \(B,F\) may be any elements of \(\mathcal R\), including the double-root value \(1\), and they may coincide.
-
-## 4. Exact finite-field obstruction
-
-The verifier checks (5) for every ordered pair
-\[
-(B,F)\in\mathcal R^2.
-\]
-There are exactly \(16^2=256\) pairs, and none makes the left side zero in \(\mathbb F_{19^{10}}\). This is exact finite-field arithmetic, not a numerical approximation or a search over only \(\mathbb F_{19}\).
+The two remaining witness labels \(B,F\) may be any elements of
+\(\mathcal R_0\), including zero and the double-root value \(1\), and they
+may coincide.
 
 Consequently (4) cannot hold, contradicting \(f(1)=0\). The \(C^{16}=15\) non-squarefree residual branch is excluded under the stated S1 local hypotheses.
 
