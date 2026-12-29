@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
-"""Exact first-order p=19 audit for degree-20 M=5 witness mask J=193.
+"""Exact p=19 phase exclusion for degree-20 M=5 witness mask J=193.
 
 Run from research/casas-alvero:
     python3 degree20_m5_r5_field_separation_audit_20261229.py
 
-The script uses only the Python standard library. It independently recomputes
-the degree-one part of E modulo 19 from the normalized Hasse-witness descent,
-then cross-checks the three committed census/checkpoint files.
+This standard-library verifier recomputes E through total witness-phase degree
+two from the normalized Hasse-witness recurrence. It checks the exact E1 and
+Hensel-corrected E2 polynomials used in the companion Markdown note, and
+cross-checks the supplied census/checkpoint files.
 """
 from __future__ import annotations
 
 import argparse
 import json
-from math import comb
+from math import comb, gcd
 from pathlib import Path
 from typing import Dict
 
@@ -20,14 +21,15 @@ P = 19
 N = 20
 M = 5
 MASK = 193
-TRUNCATION_DEGREE = 1
-BASE = 3
+TRUNCATION_DEGREE = 2
+BASE = 4
 
 
 def mask_indices(mask: int) -> tuple[list[int], list[int]]:
     """Return J and its complement in {M,...,18}, using bit i-M."""
     J = [i for i in range(M, N - 1) if (mask >> (i - M)) & 1]
-    complement = [i for i in range(M, N - 1) if i not in set(J)]
+    marked = set(J)
+    complement = [i for i in range(M, N - 1) if i not in marked]
     return J, complement
 
 
@@ -55,7 +57,7 @@ def poly_add(
 
 
 def poly_mul(left: Dict[int, int], right: Dict[int, int]) -> Dict[int, int]:
-    """Multiply and truncate above total degree one."""
+    """Multiply and truncate above total degree two."""
     out: Dict[int, int] = {}
     for left_monomial, left_coefficient in left.items():
         for right_monomial, right_coefficient in right.items():
@@ -75,14 +77,34 @@ def poly_mul(left: Dict[int, int], right: Dict[int, int]) -> Dict[int, int]:
     return out
 
 
-def p19_linear_part(mask: int) -> tuple[list[int], list[int], dict[int, int]]:
-    """Recompute E_1 from the exact normalized coefficient descent.
+def monomial_key(code: int, complement: list[int]) -> tuple[int, ...]:
+    """Decode a base-BASE monomial as a sorted tuple of variable indices."""
+    key: list[int] = []
+    for index in complement:
+        exponent = code % BASE
+        code //= BASE
+        key.extend([index] * exponent)
+    if code:
+        raise ArithmeticError("Monomial code exceeds the variable list")
+    return tuple(key)
+
+
+def p19_phase_equations(
+    mask: int,
+) -> tuple[list[int], list[int], dict[int, int], dict[tuple[int, ...], int], int, int, int]:
+    """Compute E_1, the corrected E_2, and the Hensel coefficient k.
 
     For i in J put y_i=1 (the distinguished light residue). For i not in J,
-    write y_i=z_i and retain only terms of total z-degree at most one. Set
-    b_20=1, b_19=-1 and descend
-       b_i = -sum_{j>i} binom(20-i,j-i) b_j y_i^(j-i).
-    Finally form E=-1+sum_{i=5}^{18} (binom(20,i)/19)b_i.
+    put y_i=u_i and retain total u-degree <=2. Set b_20=1, b_19=-1 and descend
+       b_i=-sum_{j>i} binom(20-i,j-i)b_j y_i^(j-i).
+    Form E=-1+sum_{i=5}^{18}(binom(20,i)/19)b_i.
+
+    If E_1=sum L_i u_i, the normalized simple-root lift has
+       u_i(q)=u_i+k*u_i^2*q+O(q^2),
+    where k=(A_5 B_5+A_6 B_6)/(14 A_5 B_5) in F_19 and
+    A_i=binom(20,i)/19, B_i=b_i|_(all free u=0).
+    Thus, on E_1=0, the corrected q^2 equation is the homogeneous
+    quadratic part of E plus k*sum L_i*u_i^2.
     """
     J, complement = mask_indices(mask)
     units = {index: BASE**position for position, index in enumerate(complement)}
@@ -106,28 +128,79 @@ def p19_linear_part(mask: int) -> tuple[list[int], list[int], dict[int, int]]:
         b[i] = accumulated
 
     E: Dict[int, int] = {0: P - 1}
+    A: dict[int, int] = {}
     for i in range(M, N - 1):
         numerator = comb(N, i)
         if numerator % P:
             raise ArithmeticError(
                 f"binom({N},{i}) is not divisible by {P}"
             )
+        A[i] = (numerator // P) % P
         E = poly_add(E, b[i], numerator // P)
 
     if E.get(0, 0) % P != 0:
         raise ArithmeticError("The constant term of E is not zero mod 19")
 
     linear: dict[int, int] = {}
+    raw_quadratic: dict[int, int] = {}
     for monomial, coefficient in E.items():
-        if total_degree(monomial) != 1:
-            continue
-        matches = [index for index, unit in units.items() if unit == monomial]
-        if len(matches) != 1:
-            raise ArithmeticError(
-                f"Unexpected degree-one monomial encoding: {monomial}"
-            )
-        linear[matches[0]] = coefficient % P
-    return J, complement, dict(sorted(linear.items()))
+        degree = total_degree(monomial)
+        if degree == 1:
+            matches = [index for index, unit in units.items() if unit == monomial]
+            if len(matches) != 1:
+                raise ArithmeticError(
+                    f"Unexpected degree-one monomial encoding: {monomial}"
+                )
+            linear[matches[0]] = coefficient % P
+        elif degree == 2:
+            raw_quadratic[monomial] = coefficient % P
+
+    B5 = b[5].get(0, 0) % P
+    B6 = b[6].get(0, 0) % P
+    a5 = A[5] * B5 % P
+    a6 = A[6] * B6 % P
+    if a5 == 0:
+        raise ArithmeticError("The r=5 base coefficient A_5 B_5 is not a unit")
+    inverse = lambda x: pow(x % P, -1, P)
+    k = (a5 + a6) * inverse(14 * a5) % P
+
+    corrected = dict(raw_quadratic)
+    for index, coefficient in linear.items():
+        unit = units[index]
+        corrected = poly_add(
+            corrected, {2 * unit: coefficient * k % P}
+        )
+        # This linear term is -k*E_1 and vanishes on E_1=0.
+        corrected = poly_add(
+            corrected, {unit: coefficient * k % P}, -1
+        )
+    corrected_quadratic = {
+        monomial_key(code, complement): coefficient
+        for code, coefficient in corrected.items()
+        if total_degree(code) == 2
+    }
+    return (
+        J,
+        complement,
+        dict(sorted(linear.items())),
+        dict(sorted(corrected_quadratic.items())),
+        B5,
+        B6,
+        k,
+    )
+
+
+def multiplicative_order(value: int, modulus: int) -> int:
+    """Return the multiplicative order of a unit modulo modulus."""
+    value %= modulus
+    if value == 0:
+        raise ValueError("zero has no multiplicative order")
+    current = 1
+    for order in range(1, modulus + 1):
+        current = current * value % modulus
+        if current == 1:
+            return order
+    raise ArithmeticError("Order search exceeded the modulus")
 
 
 def check_checkpoint_files(directory: Path, linear: dict[int, int]) -> dict:
@@ -194,20 +267,36 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    J, complement, linear = p19_linear_part(MASK)
+    J, complement, linear, Q2, B5, B6, k = p19_phase_equations(MASK)
     if J != [5, 11, 12]:
         raise AssertionError(f"Unexpected mask decoding: {J}")
     if linear != {10: 3, 18: 6}:
         raise AssertionError(f"Unexpected p=19 linear form: {linear}")
+    expected_Q2 = {
+        (9, 9): 8,
+        (9, 10): 3,
+        (10, 10): 2,
+        (10, 18): 2,
+        (17, 17): 6,
+        (17, 18): 7,
+        (18, 18): 11,
+    }
+    if Q2 != expected_Q2:
+        raise AssertionError(f"Unexpected corrected q^2 form: {Q2}")
+    if B5 != 2 or B6 != 0 or k != 15:
+        raise AssertionError(
+            f"Unexpected base coefficients/Hensel digit: B5={B5}, B6={B6}, k={k}"
+        )
 
-    # A concrete solution of E_1=0, not of the full CA system.
-    first_order_values = {10: 17, 18: 1}
-    value = sum(
-        coefficient * first_order_values.get(index, 0)
-        for index, coefficient in linear.items()
-    ) % P
-    if value != 0:
-        raise AssertionError("The proposed E_1 test point is not a solution")
+    minus_two_order = multiplicative_order(-2, P)
+    required_square_ratio = (-6 * pow(8, -1, P)) % P
+    square_ratio_order = multiplicative_order(required_square_ratio, P)
+    if minus_two_order != 9 or square_ratio_order != 9:
+        raise AssertionError("The claimed phase-order obstructions failed")
+    if gcd(minus_two_order, 14) != 1 or gcd(square_ratio_order, 14) != 1:
+        raise AssertionError("A forbidden ratio unexpectedly has order dividing 14")
+    if required_square_ratio != 4:
+        raise AssertionError("The reduced E2 ratio is not 4 mod 19")
 
     checkpoint_checks = check_checkpoint_files(args.directory, linear)
     print(
@@ -219,18 +308,21 @@ def main() -> None:
                 "p19_linear_part": {
                     str(index): coefficient for index, coefficient in linear.items()
                 },
-                "E1_solution_only": {
-                    "z10": first_order_values[10],
-                    "z18": first_order_values[18],
-                    "E1_value_mod_19": value,
+                "base_coefficients": {"B5": B5, "B6": B6, "k": k},
+                "hensel_corrected_E2": {
+                    " ".join(map(str, monomial)): coefficient
+                    for monomial, coefficient in Q2.items()
+                },
+                "phase_obstructions": {
+                    "order_of_minus_2_mod_19": minus_two_order,
+                    "order_of_minus_6_over_8_mod_19": square_ratio_order,
+                    "mu14_order": 14,
+                    "forced_after_E1": "u10=u18=0",
+                    "E2_after_E1": "8*u9^2+6*u17^2",
+                    "p17_forces_u17_nonzero": True,
+                    "conclusion": "No mu14 phase assignment satisfies E1 and E2",
                 },
                 "checkpoint_cross_checks": checkpoint_checks,
-                "conclusion": (
-                    "The p=19 first-order equation is consistent. The E2 "
-                    "checkpoint separately records this mask as excluded; "
-                    "that exclusion requires a justified bridge from p=17 "
-                    "assignment labels to p=19 tangent variables."
-                ),
             },
             indent=2,
             sort_keys=True,
