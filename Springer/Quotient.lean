@@ -448,7 +448,7 @@ def complexify (φ : G →* S) : G →* CM 2 where
   toFun g := Matrix.of (fun i j => (φ g i j : ℂ))
   map_one' := by
     ext i j
-    simp [Matrix.one_apply]
+    by_cases h : i = j <;> simp [Matrix.one_apply, h]
   map_mul' a b := by
     ext i j
     simp only [map_mul, coord, Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply,
@@ -478,10 +478,14 @@ lemma complexify_irred (φ : G →* S) (hs : Function.Surjective φ) :
   norm_num [U, L] at h₀ h₁ h₂ h₃
   have all_zero (i j : Fin 2) : b i * v j = 0 := by
     fin_cases i <;> fin_cases j
-    · linear_combination h₃ - h₁ - h₂ + h₀
-    · linear_combination h₁ - h₀
-    · linear_combination h₂ - h₀
-    · linear_combination h₁ + h₂ - h₃
+    · change b 0 * v 0 = 0
+      linear_combination h₃ - h₁ - h₂ + h₀
+    · change b 0 * v 1 = 0
+      linear_combination h₁ - h₀
+    · change b 1 * v 0 = 0
+      linear_combination h₂ - h₀
+    · change b 1 * v 1 = 0
+      linear_combination h₁ + h₂ - h₃
   obtain ⟨i, hi⟩ := Function.ne_iff.mp hb
   apply hv
   funext j
@@ -519,8 +523,8 @@ theorem unipotent_of_quotient (h : SpringerProperty G)
     rw [he, mul_one, hPQ] at hu'
     have hb := congrArg (fun a : CM 2 => a 0 1) hu'
     norm_num [hu, U] at hb
-  · norm_num [U, Matrix.trace, Matrix.diag, Fin.sum_univ_two] at ht
-    exact ht.symm
+  · rw [← ht]
+    norm_num [U, Matrix.trace, Matrix.diag, Fin.sum_univ_two]
 
 #print axioms quotient_iff_surjective_of_irred
 #print axioms unipotent_of_quotient
@@ -627,5 +631,108 @@ theorem adapted_basis (h : SpringerProperty G) {ρ : G →* CM 2}
     mul_assoc, Matrix.mul_nonsing_inv _ hp, mul_one, mul_one, Matrix.mul_nonsing_inv _ hp] at heq
   exact heq
 
+end
+end Springer
+
+namespace Springer
+open Matrix
+noncomputable section
+variable {G : Type*} [Group G]
+
+lemma entries_from_traces (τ : G →* CM 2)
+    (ht : ∀ g, ∃ q : ℚ, (q : ℂ) = (τ g).trace)
+    (u a : G) (hu₀ : τ u 0 0 = 1) (hu₁ : τ u 1 0 = 0)
+    (hu₂ : τ u 1 1 = 1) (hc : τ u 0 1 ≠ 0)
+    (ha₀ : τ a 0 0 = 0) (ha₁ : τ a 1 0 = 1) :
+    ∀ g i j, ∃ q : ℚ, (q : ℂ) = τ g i j := by
+  have diff (g : G) :
+      (τ (u * g)).trace - (τ g).trace = τ u 0 1 * τ g 1 0 := by
+    simp [Matrix.trace, Matrix.diag, Matrix.mul_apply, Fin.sum_univ_two, hu₀, hu₁, hu₂]
+    ring
+  obtain ⟨r, hr⟩ := ht (u * a)
+  obtain ⟨s, hs⟩ := ht a
+  have c : ((r - s : ℚ) : ℂ) = τ u 0 1 := by
+    rw [Rat.cast_sub, hr, hs, diff, ha₁, mul_one]
+  have left (g : G) : ∃ q : ℚ, (q : ℂ) = τ g 1 0 := by
+    obtain ⟨x, hx⟩ := ht (u * g)
+    obtain ⟨y, hy⟩ := ht g
+    refine ⟨(x - y) / (r - s), ?_⟩
+    rw [Rat.cast_div, c, Rat.cast_sub, hx, hy, diff, mul_div_cancel_left₀ _ hc]
+  have shift (g : G) (i : Fin 2) : τ (g * a) i 0 = τ g i 1 := by
+    simp [Matrix.mul_apply, Fin.sum_univ_two, ha₀, ha₁]
+  have right (g : G) : ∃ q : ℚ, (q : ℂ) = τ g 1 1 := by
+    rw [← shift]
+    exact left _
+  have first (g : G) : ∃ q : ℚ, (q : ℂ) = τ g 0 0 := by
+    obtain ⟨x, hx⟩ := ht g
+    obtain ⟨y, hy⟩ := right g
+    refine ⟨x - y, ?_⟩
+    rw [Rat.cast_sub, hx, hy]
+    simp [Matrix.trace, Matrix.diag, Fin.sum_univ_two]
+  intro g i j
+  fin_cases i <;> fin_cases j
+  · exact first g
+  · simpa only [shift] using first (g * a)
+  · exact left g
+  · exact right g
+
+lemma descend_entries (h : SpringerProperty G) (τ : G →* CM 2)
+    (hr : ∀ g i j, ∃ q : ℚ, (q : ℂ) = τ g i j) :
+    ∃ φ : G →* S, complexify φ = τ := by
+  choose x hx using hr
+  let X : G → M := fun g => Matrix.of (x g)
+  have he (g : G) (i j : Fin 2) : (X g i j : ℂ) = τ g i j := hx g i j
+  have hd (g : G) : (X g).det = 1 := by
+    have hc : ((X g).det : ℂ) = 1 := by
+      rw [← det_one h τ g]
+      simp only [Matrix.det_fin_two, Rat.cast_sub, Rat.cast_mul, he]
+    exact_mod_cast hc
+  let φ : G →* S :=
+    { toFun := fun g => ⟨X g, hd g⟩
+      map_one' := by
+        apply Subtype.ext
+        change X 1 = 1
+        ext i j
+        apply (Rat.cast_injective (K := ℂ))
+        rw [he, map_one]
+        by_cases hij : i = j <;> simp [Matrix.one_apply, hij]
+      map_mul' := by
+        intro a b
+        apply Subtype.ext
+        change X (a * b) = X a * X b
+        ext i j
+        apply (Rat.cast_injective (K := ℂ))
+        simp only [Matrix.mul_apply, Fin.sum_univ_two, Rat.cast_add, Rat.cast_mul, he, map_mul] }
+  refine ⟨φ, ?_⟩
+  apply MonoidHom.ext
+  intro g
+  ext i j
+  exact he g i j
+
+/-- Conditional on a single trace-two witness, descent uses no arithmetic
+    classification theorem. The two displayed entries will generate the
+    entire group if the upper root subgroup can be filled. -/
+theorem rational_form_of_unipotent (h : SpringerProperty G) {ρ : G →* CM 2}
+    (hi : Irred ρ) (u : G) (hne : ρ u ≠ 1) (ht : (ρ u).trace = 2) :
+    ∃ (φ : G →* S) (a : G) (c : ℚ), Equivalent ρ (complexify φ) ∧
+      c ≠ 0 ∧ φ u = U c ∧ φ a 1 0 = 1 := by
+  obtain ⟨τ, a, he, hu₀, hu₁, hu₂, hc, ha₀, ha₁⟩ := adapted_basis h hi u hne ht
+  have htr (g : G) : ∃ q : ℚ, (q : ℂ) = (τ g).trace := by
+    rw [he.trace_eq]
+    exact rational_trace h hi (by decide) g
+  obtain ⟨φ, rfl⟩ := descend_entries h τ
+    (entries_from_traces τ htr u a hu₀ hu₁ hu₂ hc ha₀ ha₁)
+  simp only [complexify_entry] at hu₀ hu₁ hu₂ hc ha₁
+  refine ⟨φ, a, φ u 0 1, he, ?_, ?_, ?_⟩
+  · exact_mod_cast hc
+  · have h₀ : φ u 0 0 = 1 := by exact_mod_cast hu₀
+    have h₁ : φ u 1 0 = 0 := by exact_mod_cast hu₁
+    have h₂ : φ u 1 1 = 1 := by exact_mod_cast hu₂
+    apply Subtype.ext
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [U, h₀, h₁, h₂]
+  · exact_mod_cast ha₁
+
+#print axioms rational_form_of_unipotent
 end
 end Springer
