@@ -28,9 +28,11 @@ Do not state that the full conjecture is solved. Do not repeat the inaccurate cl
 ## Current attack sequence
 
 - [Attack 01: finite grid obstruction](attack-01-grid-obstruction.md) identifies the local obstruction ideal and separates it from the global fibre obstruction.
-- [Attack 02: local grid fibres](attack-02-local-grid-fibres.md) reduces Hypothesis L to checking whether the origin is an isolated point in each relevant rational grid fibre. It also records why the naive lowest-homogeneous-terms criterion is circular, and the conditional distinguished-slice reduction from Theorem 5.5.
+- [Audit 01: homogeneous obstruction equivalence](attack-01-equivalence-audit.md) records Ghosh's Theorem 5.2: the uniform estimate is equivalent to the absence of a nonzero common zero of the lowest homogeneous forms.
+- [Attack 02: local grid fibres](attack-02-local-grid-fibres.md) gives an exact local-algebra formulation at rational grid points, but now explicitly records that this is not automatically an easier problem than the homogeneous obstruction.
+- [Exact finite-field checker](finite_field_ca.py) and its tests support separate reduction/descent investigations. Positive-characteristic CA polynomials are not characteristic-zero counterexamples.
 
-The next technical deliverable is a verified exact local-standard-basis workflow. A global affine dimension calculation is not sufficient.
+The immediate computational task is to determine whether exact local-fibre certificates reveal structure beyond the homogeneous system. If not, switch effort to a genuinely new invariant or a stronger structural reduction; do not mistake a reformulation for progress.
 
 The central opportunity is to turn Ghosh's analytic hypothesis into a finite algebraic membership problem at the explicitly defined grid points. The paper already gives an exact algebraic description of the maximal admissible coefficient open set. Our first task is to understand, compute and exploit its obstruction ideals, not to re-prove the generic estimate.
 
