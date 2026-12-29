@@ -1,0 +1,49 @@
+name: Casas-Alvero degree-20 six-root F19 profile exclusions
+
+on:
+  pull_request:
+    paths:
+      - 'research/casas-alvero/degree20_six_root_662222.py'
+      - 'research/casas-alvero/test_degree20_six_root_662222.py'
+      - 'research/casas-alvero/attack-11-six-root-662222.md'
+      - 'research/casas-alvero/degree20_six_root_444422.py'
+      - 'research/casas-alvero/test_degree20_six_root_444422.py'
+      - 'research/casas-alvero/attack-12-six-root-444422.md'
+      - '.github/workflows/casas-alvero-sixroot-p19-profiles.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-six-root-f19:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned exact algebra dependency
+        run: python -m pip install --disable-pip-version-check sympy==1.14.0
+      - name: Compile both profile auditors
+        run: |
+          python -m py_compile research/casas-alvero/degree20_six_root_662222.py
+          python -m py_compile research/casas-alvero/degree20_six_root_444422.py
+      - name: Verify the (6,6,2,2,2,2) chart and Hasse identities
+        run: python -m unittest discover -s research/casas-alvero -p 'test_degree20_six_root_662222.py' -v
+      - name: Verify the (4,4,4,4,2,2) chart and Hasse identities
+        run: python -m unittest discover -s research/casas-alvero -p 'test_degree20_six_root_444422.py' -v
+      - name: Run both exact Groebner algorithms on the first profile
+        run: python research/casas-alvero/degree20_six_root_662222.py --method both --csv /tmp/degree20-six-root-662222.csv
+      - name: Run both exact Groebner algorithms on the second profile
+        run: python research/casas-alvero/degree20_six_root_444422.py --method both --csv /tmp/degree20-six-root-444422.csv
+      - name: Preserve finite-field audit tables
+        uses: actions/upload-artifact@v4
+        with:
+          name: casas-alvero-degree20-sixroot-f19-audits
+          path: |
+            /tmp/degree20-six-root-662222-f5b.csv
+            /tmp/degree20-six-root-662222-buchberger.csv
+            /tmp/degree20-six-root-444422-f5b.csv
+            /tmp/degree20-six-root-444422-buchberger.csv
