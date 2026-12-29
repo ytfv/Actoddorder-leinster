@@ -88,6 +88,11 @@ def pair_chart_has_solution(a, b, p, chart):
     return residual.is_zero or residual.degree() > 0
 
 
+
+def single_support_possible(m, p):
+    return int(sp.binomial(20, m)) % p == 1
+
+
 class FourSupportFiniteFieldChartTests(unittest.TestCase):
     def test_all_three_normalizations_for_residual_triples_mod_13(self):
         for support in RESIDUAL_TRIPLES:
@@ -117,6 +122,22 @@ class FourSupportFiniteFieldChartTests(unittest.TestCase):
                 for chart in ("a", "b")
             )
             self.assertEqual(actual, chart_results, msg=f"support={support}")
+
+    def test_all_proper_subsets_of_residual_triples_mod_13(self):
+        for support in RESIDUAL_TRIPLES:
+            for m in support:
+                self.assertFalse(single_support_possible(m, 13), msg=f"singleton={m}")
+            for a, b in __import__('itertools').combinations(support, 2):
+                for chart in ("a", "b"):
+                    self.assertFalse(
+                        pair_chart_has_solution(a, b, 13, chart),
+                        msg=f"pair={(a, b)}, chart={chart}",
+                    )
+
+    def test_single_index_residue_cases_mod_17(self):
+        expected = {2: False, 3: True, 17: True, 18: False, 19: False}
+        for m, possible in expected.items():
+            self.assertEqual(single_support_possible(m, 17), possible)
 
 
 if __name__ == "__main__":
