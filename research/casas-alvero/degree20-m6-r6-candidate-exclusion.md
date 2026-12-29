@@ -127,13 +127,13 @@ E(0)/19=\frac{1}{19^2}
 \]
 which is nonzero modulo 19. Once the substituted polynomial vanishes identically modulo 19, its constant term has valuation exactly one, while every nonconstant term has strictly larger valuation.
 
-The 61 exceptional nonzero assignments arising from zero-labelled first supports leave 60 branches eliminated at the quadratic stage and one branch at the cubic stage. In that last branch the next equation is
+Among the 8,890 label/case pairs whose first-form support labels are all zero, 61 distinct nonzero first-assignment branches occur in addition to the all-zero assignment. Sixty are eliminated at the quadratic stage and one survives to the cubic stage. In that last branch the next equation is
 \[
 x_{13}(14+8x_{13}^2)=0.
 \]
 All compatible labels have \(s_{13}\ne0\), so \(x_{13}\ne0\) and \(x_{13}^2=3\). But \(3\notin\mu_{13}\): the only 13th root of unity in \(\mathbb F_{19}\) is 1.
 
-The 459 nonzero-support first assignments give 53 quadratic-stage label patterns: 47 are eliminated and six survive. The next form leaves 26 patterns, all in one witness case, with \(x_{13}=0\). The following form is \(8x_9^4\), which is nonzero because \(x_9\) is a nonzero scaled root. This eliminates that branch.
+The 459 nonzero-support label/case pairs (each with 13 first assignments related by global root-of-unity scaling) give 53 quadratic-stage label patterns: 47 are eliminated and six survive. The next form leaves 26 patterns, all in one witness case, with \(x_{13}=0\). The following form is \(8x_9^4\), which is nonzero because \(x_9\) is a nonzero scaled root. This eliminates that branch.
 
 ## 6. Current conclusion and audit boundary
 
