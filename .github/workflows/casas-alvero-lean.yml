@@ -14,10 +14,10 @@ on:
 permissions:
   contents: read
 concurrency:
-  # The newest branch state is the one that must compile; avoid a backlog of
-  # duplicate certificate runs while the research branch is being updated.
-  group: casas-alvero-lean
-  cancel-in-progress: true
+  # Let one full snapshot check finish; coalesce intermediate pushes into a
+  # single pending run for the newest branch head.
+  group: casas-alvero-lean-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   lean:
     runs-on: ubuntu-latest
