@@ -115,6 +115,54 @@ theorem unit_digit_coeff_zero (P : Polynomial K) (n p k : ℕ)
 
 #print axioms unit_digit_coeff_zero
 
+/-- Translation commutes with Hasse derivatives in every characteristic. -/
+theorem hasseDeriv_taylor_comm (P : Polynomial K) (x : K) (j : ℕ) :
+    Polynomial.hasseDeriv j (Polynomial.taylor x P) =
+      Polynomial.taylor x (Polynomial.hasseDeriv j P) := by
+  ext k
+  rw [Polynomial.hasseDeriv_coeff, Polynomial.taylor_coeff, Polynomial.taylor_coeff]
+  have h := LinearMap.congr_fun (Polynomial.hasseDeriv_comp (R := K) k j) P
+  simp only [LinearMap.comp_apply, LinearMap.smul_apply] at h
+  rw [h, Nat.choose_symm_of_eq_add (rfl : k+j=k+j)]
+  simp
+
+/-- Applying the lowest-digit coefficient restriction after translating to
+an arbitrary root gives the lowest-digit restriction on its multiplicity. -/
+theorem rootMultiplicity_unit_digit_le (P : Polynomial K) (n p : ℕ)
+    [Fact p.Prime] [CharP K p]
+    (hn : P.natDegree ≤ n) (hP : P ≠ 0)
+    (hroot : ∀ j : ℕ, 0 < j → j < n →
+      ∃ x : K, (Polynomial.hasseDeriv j P).eval x = 0) (a : K) :
+    P.rootMultiplicity a % p ≤ n % p := by
+  let m := P.rootMultiplicity a
+  have hm : m ≤ n := by
+    classical
+    change P.rootMultiplicity a ≤ n
+    rw [← Polynomial.count_roots]
+    exact (Multiset.count_le_card a P.roots).trans ((Polynomial.card_roots' P).trans hn)
+  have hroot' : ∀ j : ℕ, 0 < j → j < n →
+      ∃ x : K, (Polynomial.hasseDeriv j (Polynomial.taylor a P)).eval x = 0 := by
+    intro j hj hjn
+    obtain ⟨x,hx⟩ := hroot j hj hjn
+    refine ⟨x-a, ?_⟩
+    rw [hasseDeriv_taylor_comm, Polynomial.taylor_apply, Polynomial.eval_comp]
+    simpa using hx
+  by_contra! hbad
+  have hzero := unit_digit_coeff_zero (Polynomial.taylor a P) n p m
+    (by simpa using hn) hroot' hm hbad
+  have hfac := P.pow_mul_divByMonic_rootMultiplicity_eq a
+  have hfac' : X^m * Polynomial.taylor a (P /ₘ (X-C a)^m) = Polynomial.taylor a P := by
+    have h := congrArg (Polynomial.taylor a) hfac
+    simpa [m, Polynomial.taylor_pow] using h
+  have hcoeff : (X^m * Polynomial.taylor a (P /ₘ (X-C a)^m)).coeff m =
+      (Polynomial.taylor a (P /ₘ (X-C a)^m)).coeff 0 := by
+    simpa only [Nat.zero_add] using Polynomial.coeff_X_pow_mul (Polynomial.taylor a (P /ₘ (X-C a)^m)) m 0
+  rw [← hfac', hcoeff, Polynomial.taylor_coeff_zero] at hzero
+  exact Polynomial.eval_divByMonic_pow_rootMultiplicity_ne_zero a hP hzero
+
+#print axioms hasseDeriv_taylor_comm
+#print axioms rootMultiplicity_unit_digit_le
+
 /-- Lucas's theorem forces the coefficient gap in degree p+u.
 For a prime characteristic p and 0 ≤ u < p, every coefficient whose
 index k lies strictly between u and p vanishes in a Hasse-CA polynomial
