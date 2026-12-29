@@ -138,11 +138,20 @@ It treats the first remaining support size, \(|S|=3\), with exactly two distinct
 nonzero witness roots (the (t=2) case in Marashdeh's notation). The coefficient
 recurrence reduces each witness assignment to two univariate equations; an exact
 SymPy gcd scan through degree 24 found no common complex witness ratio in 26,565
-cases. The reproducible script is
-[`scripts/scan_three_support_two_witness.py`](scripts/scan_three_support_two_witness.py).
-This is bounded evidence only: the t=2 exclusion has been computed through degree 24;
-the t=3 case in degree 20 has a separate exhaustive finite-field certificate (see
-below); other degrees and larger supports remain open.
+cases. The reproducible SymPy script
+[`scripts/scan_three_support_two_witness.py`](scripts/scan_three_support_two_witness.py)
+checks degrees 5–24 by exact gcds over \(\mathbb Q[\lambda]\). A second,
+independent recurrence-based scanner
+[`scripts/scan_three_support_two_witness_modular.py`](scripts/scan_three_support_two_witness_modular.py)
+checks degrees 5–50 using exact modular coprimality certificates: 635,628
+support/assignment cases, with no uncertified case. The modular certificate
+argument is recorded in ATTACK-001.md and is run by
+[`cas-alvero-two-witness.yml`](../../.github/workflows/cas-alvero-two-witness.yml).
+
+This is bounded evidence only: the t=2 exclusion has been computed through
+degree 50, not proved uniformly in the degree; the t=3 case in degree 20 has
+a separate exhaustive finite-field certificate (see below); other degrees
+and larger supports remain open.
 
 
 ## Degree-20 support-size-three result
