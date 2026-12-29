@@ -1,4 +1,5 @@
 import Leinster.CasasAlvero.Basic
+import Leinster.CasasAlvero.ThreeBlockAuxiliary
 import Leinster.CorrectionReduction
 import Leinster.Basic
 import Leinster.Standard
