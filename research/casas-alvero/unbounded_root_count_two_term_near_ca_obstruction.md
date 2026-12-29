@@ -202,7 +202,18 @@ Write \(n=qm\), \(q=p^e\). Lucas's theorem says:
 - if \(q\nmid i\), then \(\binom ni\equiv0\pmod p\), so (10) places no restriction on \(\bar b_i\);
 - if \(i=qj\), then \(\binom n{qj}\equiv\binom mj\pmod p\), so \(\bar b_{qj}=0\) is forced only when \(\binom mj\not\equiv0\pmod p\).
 
-Thus the coefficients \(b_i\) in the binomial kernel may have nonzero residues at many indices \(i<D\). Those residues enter
+For the special parameters \(m=p^{b+1}+p^b+1\), this freedom is almost maximal in the entire interval below \(D\). Among \(1\le j<d=p^b+1\), Lucas gives
+\[
+\binom mj\not\equiv0\pmod p
+\quad\Longleftrightarrow\quad j\in\{1,p^b\}.
+\]
+Hence, among \(1\le i<D=qd\), coefficient comparison forces \(\bar b_i=0\) at only the two indices
+\[
+i=q,\qquad i=qp^b=D-q.
+\]
+For every other \(i<D\), either \(q\nmid i\) or \(i=qj\) with \(\binom mj\equiv0\); in either case \(\binom ni\equiv0\pmod p\), so (10) imposes no condition on \(\bar b_i\). There are exactly \(D-3\) such unconstrained coordinates at the level of polynomial reduction alone.
+
+The coefficients \(b_i\) in the binomial kernel may therefore have nonzero residues at many indices \(i<D\). Those residues enter
 \[
 \bar P_k(X)=\sum_{i=0}^k\binom ki\bar b_iX^{k-i},
 \]
