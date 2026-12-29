@@ -180,7 +180,7 @@ The missing step is an all-\(\delta\), all-\(M\) proof that the two reduced mome
 
 ## 8. Unbounded-M resultant exclusion for deficiency at most five
 
-A supplementary symbolic resultant certificate now proves the endpoint-integral coprimality statement for every positive integer maximum multiplicity M, provided the deficiency satisfies 1 <= delta <= 6. This is an infinite family of total degrees n=M+delta, not a finite-degree sweep.
+A supplementary symbolic resultant certificate now proves the endpoint-integral coprimality statement for every positive integer maximum multiplicity M, provided the deficiency satisfies 1 <= delta <= 7. This is an infinite family of total degrees n=M+delta, not a finite-degree sweep.
 
 For each nonzero endpoint word with final entry zero, form
 
@@ -197,16 +197,25 @@ The complete word census is:
 | 4 | 7 | 171 | 12 |
 | 5 | 15 | 1,982 | 20 |
 | 6 | 31 | 58,570 | 30 |
-| **Total** | **57** | **60,738** | **30** |
+| 7 | 63 | 865,566 | 42 |
+| **Total** | **120** | **926,304** | **42** |
 
-The script `two_point_low_deficiency_resultants.py` recomputes the resultants over exact rational function fields, primitive integer numerators, every positive divisor, and SHA-256 digests of the complete coefficient vectors. The digest records make the finite symbolic output auditable without storing a large table of coefficients in the note. The all-zero word is coprime directly as explained in Section 5. No floating-point calculation is used.
+The script `two_point_low_deficiency_resultants.py` clears a common denominator first and computes the scaled resultant fraction-free in the exact ring Z[M]. Since the common denominator is strictly positive for M>=1, this scaled resultant has the same positive-integer zero set as the desired resultant. Factors M+j (j=0,...,delta), whose roots are nonpositive, are stripped before applying the rational-root theorem. The script enumerates every positive divisor and emits SHA-256 digests of the complete primitive coefficient vectors. The all-zero word is coprime directly as explained in Section 5. No floating-point calculation is used.
 
-**Consequence:** the exactly-two-interior-root reduction is fully excluded when delta<=6, for arbitrarily large n. This is stronger than the earlier M<=15 gcd sweep, but it is still only a bounded-deficiency result.
+**Consequence:** the exactly-two-interior-root reduction is fully excluded when delta<=7, for arbitrarily large n. This is stronger than the earlier M<=15 gcd sweep, but it is still only a bounded-deficiency result.
 
 ## 9. Updated precise remaining obstacle
 
-For the exactly-two-interior-root branch, the endpoint-integral coprimality statement is now proved for delta<=6 and every M>=1. The unresolved cases begin at delta>=7, where the number of endpoint words grows as 2^(delta-1) and the symbolic resultant numerators become larger. The all-degree claim for arbitrary delta remains unproved. More importantly, configurations with three or more distinct interior root labels are still not covered by this two-endpoint reduction. The unrestricted Casas--Alvero conjecture therefore remains open; no full proof or counterexample is claimed.
+For the exactly-two-interior-root branch, the endpoint-integral coprimality statement is now proved for delta<=7 and every M>=1. The unresolved cases begin at delta>=8, where the number of endpoint words grows as 2^(delta-1) and the symbolic resultant numerators become larger. The all-degree claim for arbitrary delta remains unproved. More importantly, configurations with three or more distinct interior root labels are still not covered by this two-endpoint reduction. The unrestricted Casas--Alvero conjecture therefore remains open; no full proof or counterexample is claimed.
 
 ## 10. Deficiency-seven obstruction to the resultant method
 
-The next symbolic sweep was attempted for all 63 nonzero words at delta=7. SymPy's exact rational-function resultant calculation exceeded the available single-call compute window before completion. No partial outputs from that interrupted run are used. This is a computational limitation of the current resultant representation, not evidence for or against the coprimality conjecture. A better fraction-free resultant, subresultant, or modular reconstruction is needed to advance beyond delta=6.
+The first direct rational-function resultant implementation timed out on delta=7. Rewriting it as a denominator-cleared fraction-free resultant in Z[M] made the entire delta=7 census tractable: all 63 words were computed and certified. A subsequent symbolic-field attempt at delta=8 was interrupted by the execution time limit; no partial output from that run is used. The next step is to use the fraction-free method for delta=8 and beyond.
+
+## 11. Fraction-free resultant formulation
+
+Let D_delta(M)=product_{j=0}^delta (M+j). Both D_delta*Abar and D_delta*Bbar lie in Z[M][X], and
+
+    Res_X(D_delta*Abar, D_delta*Bbar) = D_delta(M)^(2*delta) Res_X(Abar,Bbar).
+
+For positive M, D_delta(M) is nonzero. Thus the scaled polynomial resultant has exactly the same positive-integer zeros as the desired rational-function resultant. Its factors M+j for j=0,...,delta have only nonpositive roots, and the verifier strips all such factors before normalizing the remaining polynomial to a primitive member of Z[M]. This produces a nonzero constant term and makes the rational-root divisor test directly applicable. This avoids the large intermediate rational functions that caused the initial delta-seven timeout.
