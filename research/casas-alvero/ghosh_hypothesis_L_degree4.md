@@ -1,78 +1,84 @@
 # Ghosh Hypothesis L: unconditional degree-four case
 
-Status: proved. This note establishes Hypothesis L for \(n=4\), for every word and unused index, with exponent \(B=2\). It does not address \(n\geq5\).
+**Status: proved.** This note establishes Hypothesis L for \(n=4\), for every word and unused index, with exponent \(B=2\). It does not address \(n\geq5\).
 
-## Setup
+## Setup and exact expansions
 
-By relabelling, take \(j_1=1\) and \(u=4\), and write
+By relabelling, take \(j_1=1\), \(u=4\), and write
 \[
-(z_1,z_2,z_3,z_4)=(0,0,x,y).
+(z_1,z_2,z_3,z_4)=(0,x,y,0).
 \]
-The remaining selected indices \(j_2,j_3\) belong to \(\{1,2,3\}\). The lowest-degree homogeneous parts of \(Q_2\) and \(Q_3\) are
+The remaining selected indices \(j_2,j_3\) belong to \(\{1,2,3\}\). Directly from the definitions,
 \[
-E_2=e_2((z_k-z_{j_2})_{k=1}^4),\qquad
-E_3=e_1((z_k-z_{j_3})_{k=1}^4).
+E_2=e_2(z_k-z_{j_2}),\qquad E_3=e_1(z_k-z_{j_3}).
 \]
-Direct expansion gives
+The correct expansions are
 \[
-E_2=
-\begin{cases}
-xy,&j_2\in\{1,2\},\\
-3x^2-2xy,&j_2=3,
-\end{cases}
+\begin{array}{c|c}
+j_2 & E_2\\ \hline
+1&xy\\
+2&3x^2-2xy=x(3x-2y)\\
+3&3y^2-2xy=y(3y-2x)
+\end{array}
 \qquad
-E_3=
-\begin{cases}
-x+y,&j_3\in\{1,2\},\\
-y-3x,&j_3=3.
-\end{cases}
+\begin{array}{c|c}
+j_3&E_3\\ \hline
+1&x+y\\
+2&y-3x\\
+3&x-3y .
+\end{array}
 \]
+In particular, the cases \(j_2=2\) and \(j_3=2\) are not the same as the cases \(j_2=1\); the distinction matters.
 
-## No common projective zero
+## No common nonzero zero
 
-There are four cases.
-
-1. If \(j_2\in\{1,2\}\) and \(j_3\in\{1,2\}\), then \(xy=x+y=0\) implies \(x=y=0\).
-2. If \(j_2\in\{1,2\}\) and \(j_3=3\), then \(xy=y-3x=0\) implies \(x=y=0\).
-3. If \(j_2=3\) and \(j_3\in\{1,2\}\), then \(y=-x\) and \(3x^2-2xy=5x^2=0\), so \(x=y=0\).
-4. If \(j_2=j_3=3\), then \(y=3x\) and \(3x^2-2xy=-3x^2=0\), so \(x=y=0\).
-
-Thus \(E_2,E_3\) have no common zero on the unit sphere. By compactness there is \(\delta>0\) such that
+For each pair \((j_2,j_3)\), substitute the linear equation \(E_3=0\) into \(E_2\). The resulting values are:
 \[
-\max(|E_2(v)|,|E_3(v)|)\geq\delta
+\begin{array}{c|ccc}
+ & j_3=1\ (y=-x)&j_3=2\ (y=3x)&j_3=3\ (x=3y)\\ \hline
+j_2=1&-x^2&3x^2&3y^2\\
+j_2=2&5x^2&-3x^2&\frac73x^2\\
+j_2=3&5x^2&21x^2&-3y^2
+\end{array}
 \]
-for every \(v\in\mathbb C^2\) with \(\|v\|=1\).
+Every entry is a nonzero scalar multiple of the square of the remaining free coordinate. Therefore \(E_2=E_3=0\) forces \(x=y=0\) in all nine cases. This proves that the homogeneous leading forms have no common nonzero zero.
 
 ## Uniform estimate
 
-Write \(\Gamma_i=F_i-z_{j_i}E_i\), so \(Q_{i,\mathbf c}=E_i+c_i\Gamma_i\). Since \(\Gamma_i\) is homogeneous of degree one more than \(E_i\), for \(r>0\) and \(\|v\|=1\),
+Let
 \[
-Q_{2,\mathbf c}(rv)=r^2\big(E_2(v)+r c_2\Gamma_2(v)\big),
+m_0=\min_{\|(v_1,v_2)\|=1}
+\|(E_2(v),E_3(v))\|>0.
 \]
+For any compact coefficient set \(K\subset\mathbb C^2\), let \(M_K\) bound
+\(\|(c_2\Gamma_2(v),c_3\Gamma_3(v))\|\) on the unit sphere, where
+\(\Gamma_i=F_i-z_{j_i}E_i\). The degrees are
 \[
-Q_{3,\mathbf c}(rv)=r\big(E_3(v)+r c_3\Gamma_3(v)\big).
+\deg E_2=2,\quad\deg\Gamma_2=3,\qquad
+\deg E_3=1,\quad\deg\Gamma_3=2.
 \]
-For any fixed compact coefficient set \(K\), put
+For \(y=rv\), \(0<r\leq1\),
 \[
-M_i=\max_{\mathbf c\in K,\ \|v\|=1}|c_i\Gamma_i(v)|<\infty.
+Q_{i,\mathbf c}(rv)=r^{d_i}
+  \big(E_i(v)+r c_i\Gamma_i(v)\big),\qquad d_i=4-i.
 \]
-Choose \(r_0\leq1\) so small that \(r_0M_2\leq\delta/4\) and \(r_0M_3\leq\delta/2\) (a condition with \(M_i=0\) is automatic).
+Consequently, if \(rM_K\leq m_0/2\),
+\[
+\|Q_{\mathbf c}(rv)\|
+\geq r^2(m_0-rM_K)
+\geq \frac{m_0}{2}r^2.
+\]
+Thus for suitable \(A_K,R_K>0\),
+\[
+\|Q_{\mathbf c}(y)\|\geq A_K\|y\|^2
+\qquad(\|y\|<R_K,\ \mathbf c\in K).
+\]
+A compact neighbourhood of the finite grid \(\mathscr G_4\) gives Hypothesis L with \(B=2\).
 
-If \(|E_2(v)|\geq\delta/2\), then for \(0<r<r_0\),
-\[
-|Q_{2,\mathbf c}(rv)|\geq r^2(\delta/2-rM_2)\geq(\delta/4)r^2.
-\]
-Otherwise \(|E_2(v)|<\delta/2\), so the sphere bound gives \(|E_3(v)|\geq\delta\). Hence
-\[
-|Q_{3,\mathbf c}(rv)|\geq r(\delta-rM_3)\geq(\delta/2)r
-\geq(\delta/2)r^2.
-\]
-In either case, using that the Euclidean norm of the vector \(Q\) dominates the modulus of each component,
-\[
-\boxed{\|Q_{\mathbf c}(y)\|\geq(\delta/4)\|y\|^2}
-\]
-for all sufficiently small \(y\), uniformly for \(\mathbf c\in K\). Taking \(K\) to be a compact neighborhood of the finite grid \(\mathscr G_4\) proves Hypothesis L for \(n=4\), with \(B=2\).
+## Audit correction
 
-## Scope and limitation
+An earlier version of this note incorrectly grouped \(j_2=1,2\) and \(j_3=1,2\) together. The correct expansions and all-nine-pairs table above replace that case split. The conclusion is unchanged, but the earlier displayed calculations were not valid.
 
-This proof uses the special degree-four fact that \(E_2,E_3\) have no common nonzero zero. It is not an all-degree proof and makes no assertion that the leading homogeneous \(E_i\) have only the origin as a common zero for \(n\geq5\). No counterexample to Hypothesis L is produced here.
+## Scope
+
+This is a complete special case in degree four only. It does not establish the implication from isolatedness of \(Q_{\mathbf1}\) to absence of a common nonzero zero of the \(E_i\) for arbitrary \(n\geq5\), and it gives no counterexample.
