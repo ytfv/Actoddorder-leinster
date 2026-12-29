@@ -1,11 +1,12 @@
 """Exact multiplicity partitions for the degree-20 Casas--Alvero case.
 
 A profile is a nonincreasing tuple of positive root multiplicities summing
-to 20.  Jandhyala's December 2026 preprint proves that every root of a
+to 20. Jandhyala's December 2026 preprint proves that every root of a
 hypothetical degree-20 counterexample has multiplicity at most 6.
 
-This module only enumerates the resulting integer partitions.  It does not
-encode derivative-witness assignments and is not a Casas--Alvero proof.
+In characteristic zero, the order-one common-root condition forces at least
+one repeated root. This module enumerates the resulting integer partitions.
+It does not encode derivative-witness assignments and is not a proof.
 """
 
 from __future__ import annotations
@@ -17,7 +18,7 @@ from typing import Iterator
 def multiplicity_profiles(
     degree: int = 20, max_multiplicity: int = 6, min_roots: int = 4
 ) -> Iterator[tuple[int, ...]]:
-    """Yield nonincreasing root-multiplicity profiles with the given bounds."""
+    """Yield nonincreasing profiles with a repeated root and given bounds."""
     if degree < 1:
         raise ValueError("degree must be positive")
     if max_multiplicity < 1:
@@ -29,7 +30,9 @@ def multiplicity_profiles(
         remaining: int, largest: int, prefix: tuple[int, ...]
     ) -> Iterator[tuple[int, ...]]:
         if remaining == 0:
-            if len(prefix) >= min_roots:
+            # A CA polynomial in characteristic zero has gcd(f, f') != 1,
+            # so at least one root multiplicity must be >= 2.
+            if len(prefix) >= min_roots and prefix[0] >= 2:
                 yield prefix
             return
         for part in range(min(largest, max_multiplicity, remaining), 0, -1):
