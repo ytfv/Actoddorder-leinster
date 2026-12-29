@@ -15,11 +15,22 @@ from support_four_generic_sweep import (
 class ModularArithmeticTests(unittest.TestCase):
     def test_linear_resultant_orientation(self):
         # Res(2X+3, 5X+7) = 2*7 - 3*5 = -1.
-        self.assertEqual(poly_resultant([3, 2], [7, 5], DEFAULT_PRIME), DEFAULT_PRIME - 1)
+        self.assertEqual(
+            poly_resultant([3, 2], [7, 5], DEFAULT_PRIME),
+            DEFAULT_PRIME - 1,
+        )
 
     def test_quadratic_linear_resultant(self):
         # Res(X^2+1, X+1) = (-1)^2 + 1 = 2.
         self.assertEqual(poly_resultant([1, 0, 1], [1, 1], DEFAULT_PRIME), 2)
+
+    def test_degree_swap_uses_resultant_sign(self):
+        # Res(X+1, X^3+2)=1, and swapping arguments changes the sign.
+        p = DEFAULT_PRIME
+        linear = [1, 1]
+        cubic = [2, 0, 0, 1]
+        self.assertEqual(poly_resultant(linear, cubic, p), 1)
+        self.assertEqual(poly_resultant(cubic, linear, p), p - 1)
 
     def test_resultant_symmetry_for_odd_degree_product(self):
         p = DEFAULT_PRIME
@@ -42,7 +53,7 @@ class ModularArithmeticTests(unittest.TestCase):
         p = DEFAULT_PRIME
         # (Z-1)^2 * (Z+2) and (Z-1) * (Z+2)^2.
         a = [2, -3, 0, 1]
-        b = [-2, -3, 3, 1]
+        b = [-4, 0, 3, 1]
         self.assertEqual(poly_gcd(a, b, p), [p - 2, 1, 1])
 
 
