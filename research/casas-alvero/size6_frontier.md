@@ -1,6 +1,6 @@
 # Degree-20 support-size-six frontier
 
-**Status:** Exact necessary-condition census. It is not an exclusion of the 14 supports and not a degree-20 solution.
+**Status:** Exact necessary-condition census plus a group-diagonal Hensel exclusion of the nine H2-unit supports. Five H2-degenerate supports remain before the separate characteristic-13 and case-specific reductions; this is not a degree-20 solution.
 
 After the size-five candidate proof in [sparse_five_support.md](sparse_five_support.md), support size six is the next case. There are
 \[
@@ -39,10 +39,16 @@ The script [size6_two_value.py](size6_two_value.py) checks all \(14\cdot31=434\)
 Therefore the five remaining support-index witnesses cannot all lie in \(\{1,x\}\) for any single value \(x\). Equivalently, at least **two distinct values other than 1** must occur among those five witnesses. The argument does not prove three distinct non-1 values; that stronger statement would be an overcount. This is a stronger local restriction, but it does not yet eliminate the 14 supports.
 
 
-## Exploratory H2-unit raw Taylor calculation — no exclusion established
+## H2-unit support exclusion via group-diagonal Hensel invariance
 
-The file [size6_h2_unit_exclusion.py](size6_h2_unit_exclusion.py) explores the nine supports with \(H_2(1)/19\ne0\). It enumerates the leading \(\mu_{17}\)-residue patterns and evaluates raw quadratic/cubic homogeneous pieces of \(G=f(1)/19\).
+The nine supports with \(H_2(1)/19\ne0\) are excluded by [size6_h2_unit_exclusion.py](size6_h2_unit_exclusion.py), using the group-diagonal Hensel lemma recorded in [size6_group_diagonal_hensel_lemma.md](size6_group_diagonal_hensel_lemma.md).
 
-**This is not an exclusion certificate.** The calculation does not include the first Hensel corrections to the leading witness residues. Since \(G\) has a nonzero linear part, those corrections contribute at the same order as the displayed quadratic term and may cancel it. The script is retained for exploratory residue data but is deliberately excluded from proof CI.
+After centering at the derivative-one witness and scaling a minimum-valuation nonzero witness shift to \(\pi\), the common root equation has reduced polynomial
+\[
+20Z^2(Z^{17}-1).
+\]
+Its nonzero roots are simple. Hence two witness shifts with the same nonzero \(\mu_{17}\) residue have the same full Hensel lift. A zero leading residue is an exact zero: if a nonzero shift had higher valuation, the \(19A_2(U)U^2\) term would have uniquely minimal valuation. Thus every actual witness vector lies in the group-diagonal subspace determined by its leading residue pattern.
 
-Accordingly, the certified support-size-six frontier remains the 14 supports listed above, subject only to the separately documented direct characteristic-13 and case-specific Hensel exclusions. No reduction to five supports follows from the raw Taylor script. A valid H2-unit exclusion must derive the next root-polynomial coefficient and include its uniquely determined simple-root corrections in the next \(G\)-equation, as done in the separate Case-C audits.
+The script enumerates all active leading-residue patterns and checks the first nonzero homogeneous component of \(G=f(1)/19\) restricted to each corresponding subspace. Where the quadratic restriction vanishes identically (the two cubic subcases), it checks the cubic restriction instead. Since all higher corrections remain in the same subspace, they cannot restore a lower-degree term or cancel the first nonzero restricted component. The exhaustive finite-field checks are over \(\mathbb F_{19^8}\).
+
+The exclusion uses the separate [size6_two_value.py](size6_two_value.py) result that at least two distinct non-1 witness values occur among the five non-19 witnesses. It is conditional on the documented p-adic algebraic-realization/normalization bridge. The five supports with \(H_2(1)/19=0\) are not covered.
