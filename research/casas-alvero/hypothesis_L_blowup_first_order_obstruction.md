@@ -233,7 +233,10 @@ Assume the projective base point is smooth and isolated, equivalently the
 J_T=\left(\frac{\partial E_i(w(x))}{\partial x_a}(x_0)\right)
 \]
 has rank (q-1). Let (\lambda\ne0) span the left kernel of (J_T).
-The full (q\times q) Jacobian of (\Psi) in variables ((t,x)) has
+Since the (E_i) are homogeneous and vanish at (p), Euler's identity gives
+(J(p)p=0). Thus, under the rank assumption, the image of the full
+(y)-Jacobian (J(p)) equals the image of the chart-direction matrix
+(J_T); the same (\lambda) annihilates both. The full (q\times q) Jacobian of (\Psi) in variables ((t,x)) has
 columns
 \[
 [\,\Gamma(p)\mid J_T\,].
