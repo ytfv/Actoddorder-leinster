@@ -1,0 +1,37 @@
+name: Casas-Alvero degree-20 support-three sweep
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Leinster/CasasAlvero/SupportThreeWitnessSweep.md'
+      - 'Leinster/CasasAlvero/support_three_witness_sweep.py'
+      - 'Leinster/CasasAlvero/support_three_witness_prime_table.csv'
+      - '.github/workflows/casas-alvero-support3.yml'
+  pull_request:
+    paths:
+      - 'Leinster/CasasAlvero/SupportThreeWitnessSweep.md'
+      - 'Leinster/CasasAlvero/support_three_witness_sweep.py'
+      - 'Leinster/CasasAlvero/support_three_witness_prime_table.csv'
+      - '.github/workflows/casas-alvero-support3.yml'
+  workflow_dispatch:
+
+jobs:
+  exact-finite-field-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned computer algebra dependency
+        run: python -m pip install --disable-pip-version-check sympy==1.14.0
+      - name: Check Python syntax
+        run: python -m py_compile Leinster/CasasAlvero/support_three_witness_sweep.py
+      - name: Recompute all 816 supports and six assignments per support
+        run: |
+          python Leinster/CasasAlvero/support_three_witness_sweep.py \
+            --method both --csv /tmp/support-three-primes.csv
+      - name: Compare the generated prime table with committed data
+        run: cmp Leinster/CasasAlvero/support_three_witness_prime_table.csv /tmp/support-three-primes.csv
