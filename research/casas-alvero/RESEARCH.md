@@ -489,3 +489,25 @@ h_{\rm diam}(\mathrm{Roots}(f))\ge-\log\varepsilon_{n,\delta}.
 \]
 
 This is a new uniform Archimedean upper-concentration constraint on the same marked witness labels, complementary to the previous \\(6n\\) lower comparison. Together they give a two-sided diameter ratio. It does not close the unrestricted gap: it is a lower bound on root-diameter height, while neither the p-adic cluster theory nor the Hasse recurrence currently supplies a contradictory upper bound. No proof of \(\delta<q_{\max}\), and no solution of the unrestricted conjecture, is claimed.
+
+
+## 2026-12-29 — unbounded prime-to-p quotient deficiencies and the exact lift obstruction
+
+Added [higher_frobenius_deficiency_lift_obstruction.md](higher_frobenius_deficiency_lift_obstruction.md).
+
+For every prime \(p\), \(b\ge1\), and \(s=p^b\), the degree-\(m=1+(p+1)s\) polynomial
+\[
+H(X)=X^{m-s}(X-1)^s=X^m-X^{m-s}
+\quad\text{over }\overline{\mathbb F}_p
+\]
+is a nontrivial Hasse--Casas--Alvero polynomial of deficiency exactly \(s\), although \(p\nmid m\). Thus the deficiency of the characteristic-\(p\) Frobenius quotient cannot be bounded by a fixed constant.
+
+For every \(q=p^a\), the integer polynomial
+\[
+F_0(X)=X^{qm}-\binom{qm}{qs}X^{q(m-s)}
+\]
+reduces to \(H^q\) and its complete normalized Appell sequence has a residue root at every index \(1,\ldots,qs\). In characteristic zero it satisfies every CA common-root condition except the single one at complementary index \(qs\). The failure is the exact scalar mismatch \(1-\binom{qm}{qs}\ne0\), which vanishes modulo \(p\).
+
+This is an exact family of hostile quotient/residue models and near-CA lifts, not a CA counterexample. It rules out both a bounded-quotient-deficiency shortcut and a contradiction using only the first residue plus the all-index Appell root-cover. A continuation must use simultaneous exact lift equations at multiple indices and retain the individual witness labels inside the clusters.
+
+No unrestricted proof or upper bound \(\delta<q_{\max}\) is claimed.
