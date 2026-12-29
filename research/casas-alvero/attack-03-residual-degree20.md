@@ -1,10 +1,10 @@
-# Attack 03 — residual degree-20 witness equations after the multiplicity-six bound
+# Attack 03 — residual degree-20 witness equations conditional on the claimed multiplicity-six bound
 
 **Status:** exact reduction of the remaining degree-20 problem; no exclusion theorem claimed.
 
 ## 1. The new input
 
-Jandhyala, *Root multiplicities of hypothetical Casas–Alvero counterexamples: degree twenty and the degrees 8p^a*, arXiv:2612.04894v1 (20 December 2026), **claims** that every root of a hypothetical degree-20 counterexample has multiplicity at most 6 (Theorem B). The source page explicitly labels the text primarily AI-generated and says that no part has been checked and understood by a human. The degree-20 argument is computer-assisted and combines reductions at 2, 5, 17 and 19 with 26 finite checks, but the claim must be treated as **unverified** until the hand arguments and every finite check are independently audited.
+Jandhyala, *Root multiplicities of hypothetical Casas–Alvero counterexamples: degree twenty and the degrees 8p^a*, Hexagon v1 (20 December 2026), **claims** that every root of a hypothetical degree-20 counterexample has multiplicity at most 6 (Theorem B). The source page explicitly labels the text primarily AI-generated and says that no part has been checked and understood by a human. The degree-20 argument is computer-assisted and combines reductions at 2, 5, 17 and 19 with 26 finite checks, but the claim must be treated as **unverified** until the hand arguments and every finite check are independently audited.
 
 All reductions below that assume (m_j\leq6) are conditional on this unverified input. They do **not** settle degree 20.
 
