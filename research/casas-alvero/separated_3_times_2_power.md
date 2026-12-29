@@ -1,3 +1,5 @@
+**Critical audit correction:** The contracted characteristic-2 cubic need NOT be centered at the original centroid; the two nonmonomial forms with roots 0,1 are X³+X (0 simple,1 double) and X³+X² (0 double,1 simple). The mod4 argument below excludes ONLY the X³+X orientation; in the second orientation q belongs to B and 2q does not, and the centroid block has weight 2q. The claimed unconditional odd-m family must be withdrawn until this second branch is addressed. The two-class bound and odd-m unit case remain valid. The historical derivation below retained to document the first orientation, with the corrected scope controlling.
+
 # Separated witness refinements for n=3·2^e
 
 **Status:** Specialist derivations, independent audit pending; not full Casas–Alvero.
