@@ -1,12 +1,12 @@
-# Attack 05 — exclude five distinct roots in degree 20
+# Attack 05B — exclude five distinct roots in degree 20
 
-**Status:** exact rational Gröbner-basis exclusion, conditional on the multiplicity bound M ≤ 6 from Jandhyala's December 2026 preprint. This is not a proof of the degree-20 case or of the unrestricted conjecture.
+**Status:** exact rational Gröbner-basis exclusion, conditional on the multiplicity bound M ≤ 6 claimed in Jandhyala's December 2026 preprint. The source page labels the submission primarily AI-generated and says no part has been checked and understood by a human. Treat the multiplicity bound as unverified until independently audited. This is not a proof of the degree-20 case or of the unrestricted conjecture.
 
 ## Proposition
 
 Assume a monic degree-20 Casas–Alvero polynomial has every root multiplicity at most 6. Then it cannot have exactly five distinct roots.
 
-Together with Attack 04, this implies that a degree-20 counterexample, if one exists, has at least six distinct roots.
+Since the unconditional at-least-five-distinct-roots theorem is already known, this conditional exclusion would imply at least six distinct roots in degree 20 if the M ≤ 6 input is independently established.
 
 ## Root-difference equations
 
@@ -59,6 +59,6 @@ The repository's Casas–Alvero CI discovers this test automatically and pins Sy
 
 ## Consequence and remaining gap
 
-Assuming Jandhyala's bound M ≤ 6, the four-root and five-root exclusions together imply that a degree-20 counterexample must have at least six distinct roots. There are 32 six-part multiplicity profiles under the same bound.
+Assuming the unverified Jandhyala bound M ≤ 6, the five-root exclusion together with the already-known at-least-five-roots theorem would imply that a degree-20 counterexample must have at least six distinct roots. There are 32 six-part multiplicity profiles under the same bound.
 
 This is a conditional, computer-assisted exclusion, not a Lean proof. The next target is the six-distinct-root case (and then larger root counts); the current computation uses only orders 16, 17 and 18 and does not control those cases.
