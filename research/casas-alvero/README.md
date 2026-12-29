@@ -54,3 +54,19 @@ The central opportunity is to turn Ghosh's analytic hypothesis into a finite alg
 - V. Jandhyala, [Root multiplicities of hypothetical Casas-Alvero counterexamples: degree twenty and the degrees 8p^a](https://arxiv.org/abs/2612.04894).
 - D. Niedbala Giraudin, [Recycled Roots Under Reduction and Descent in the Casas-Alvero Problem](https://arxiv.org/abs/2611.00040).
 - [Formal Conjectures: CasasAlvero](https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/Paper/CasasAlvero/).
+
+
+## Exact local-fibre computation
+
+The first executable research harness is [local_fibre.sage](local_fibre.sage). It constructs the specialised Ghosh equations over \(\mathbb Q\), computes a primary decomposition using SageMath/Singular, and reports the maximum dimension of a component containing the origin. This is the local dimension at the origin, not the dimension of the whole affine fibre.
+
+Example:
+
+```sh
+sage research/casas-alvero/local_fibre.sage \
+  --degree 5 --word 1,1,1,1 --grid-index 0,0,0
+```
+
+The word is normalised by \(j_1=1\), with unused label \(u=n\). Grid indices are zero-based in the factor order \(i=2,\ldots,n-1\). The helper `restricted_growth_words(n)` enumerates canonical set-partition patterns modulo relabelling of selected labels.
+
+**Execution status:** the harness has been committed, but SageMath/Singular is not installed in the current execution environment, so no primary-decomposition output is being reported as computed. The degree-four defining-polynomial formulas were independently cross-checked by exact symbolic expansion. Before treating any higher-degree result as evidence, run the harness under SageMath and independently verify its primary-decomposition certificates.
