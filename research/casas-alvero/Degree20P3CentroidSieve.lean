@@ -15,6 +15,8 @@ set_option maxHeartbeats 0
 
 namespace CasasAlvero
 
+open Polynomial
+
 /-- All set partitions of a list, with blocks ordered by their least element. -/
 def insertIntoOneBlock (x : Nat) : List (List Nat) → List (List (List Nat))
   | [] => []
@@ -182,6 +184,58 @@ theorem p3_two_block_2_18_last_orders :
     p3TwoBlockAtZeroHasseVanishing 2 18 19 = true ∧
     p3TwoBlockAtOneHasseVanishing 2 18 19 = false := by
   decide +kernel
+
+
+/-- Direct order-11 check for the two endpoints of X^11(X-1)^9. -/
+theorem p3_two_block_11_9_order_11_no_endpoint :
+    p3TwoBlockAtZeroHasseVanishing 11 9 11 = false ∧
+    p3TwoBlockAtOneHasseVanishing 11 9 11 = false := by
+  decide +kernel
+
+/-- The exact coefficient of T^j in T^a(T-1)^b, reduced modulo 3. -/
+def p3TwoBlockAtZeroHasseValue (a b j : Nat) : Nat :=
+  if j < a then 0 else
+    ((if (b - (j - a)) % 2 = 0 then 1 else 2) *
+      Nat.choose b (j - a)) % 3
+
+/-- The exact coefficient of T^j in (1+T)^a T^b, reduced modulo 3. -/
+def p3TwoBlockAtOneHasseValue (a b j : Nat) : Nat :=
+  if j < b then 0 else Nat.choose a (j - b) % 3
+
+theorem p3_two_block_11_9_order_11_values :
+    p3TwoBlockAtZeroHasseValue 11 9 11 = 2 ∧
+    p3TwoBlockAtOneHasseValue 11 9 11 = 1 := by
+  norm_num [p3TwoBlockAtZeroHasseValue, p3TwoBlockAtOneHasseValue]
+
+/-- The three-block residue survivor with centroid multiplicity 9. -/
+def p3ThreeBlockPolynomial : Polynomial (ZMod 3) :=
+  X ^ 9 * (X - C 1) * (X - C 2) ^ 10
+
+theorem p3_three_block_roots :
+    eval 0 p3ThreeBlockPolynomial = 0 ∧
+    eval 1 p3ThreeBlockPolynomial = 0 ∧
+    eval 2 p3ThreeBlockPolynomial = 0 := by
+  norm_num [p3ThreeBlockPolynomial]
+
+/-- Every proper Hasse derivative of X^9(X-1)(X-2)^10 vanishes
+at at least one of its three roots over F_3. -/
+theorem p3_three_block_endpoint_hasseCA :
+    ∀ k ∈ Finset.range 19,
+      eval 0 (hasseDeriv (k + 1) p3ThreeBlockPolynomial) = 0 ∨
+      eval 1 (hasseDeriv (k + 1) p3ThreeBlockPolynomial) = 0 ∨
+      eval 2 (hasseDeriv (k + 1) p3ThreeBlockPolynomial) = 0 := by
+  decide +kernel
+
+theorem p3_three_block_is_hasseCA :
+    ∀ k ∈ Finset.range 19,
+      ∃ r : ZMod 3,
+        eval r p3ThreeBlockPolynomial = 0 ∧
+        eval r (hasseDeriv (k + 1) p3ThreeBlockPolynomial) = 0 := by
+  intro k hk
+  rcases p3_three_block_endpoint_hasseCA k hk with h0 | h1 | h2
+  · exact ⟨0, p3_three_block_roots.1, h0⟩
+  · exact ⟨1, p3_three_block_roots.2.1, h1⟩
+  · exact ⟨2, p3_three_block_roots.2.2, h2⟩
 
 #print axioms p3_no_three_nonzero_coefficients
 #print axioms p3_patterns_are_classified
