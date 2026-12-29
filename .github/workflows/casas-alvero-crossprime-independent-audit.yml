@@ -7,6 +7,7 @@ on:
     paths:
       - "research/casas-alvero/degree20_six_root_crossprime_direct_exact_audit.py"
       - "research/casas-alvero/degree20_p17_partition_audit.py"
+      - "research/casas-alvero/degree20_six_root_prime_partition_audit.py"
       - "research/casas-alvero/Degree20CrossPrimeWitnessSieve.lean"
       - "research/casas-alvero/degree20_six_root_crossprime_witness_sieve.py"
       - "research/casas-alvero/degree20_six_root_crossprime_witness_sieve_independent.py"
@@ -16,6 +17,7 @@ on:
     paths:
       - "research/casas-alvero/degree20_six_root_crossprime_direct_exact_audit.py"
       - "research/casas-alvero/degree20_p17_partition_audit.py"
+      - "research/casas-alvero/degree20_six_root_prime_partition_audit.py"
       - "research/casas-alvero/Degree20CrossPrimeWitnessSieve.lean"
       - "research/casas-alvero/degree20_six_root_crossprime_witness_sieve.py"
       - "research/casas-alvero/degree20_six_root_crossprime_witness_sieve_independent.py"
@@ -38,6 +40,8 @@ jobs:
           python-version: "3.12"
       - name: Exhaustively classify p=17 labelled residue partitions
         run: python research/casas-alvero/degree20_p17_partition_audit.py
+      - name: Exhaustively classify all five-prime six-root residue partitions
+        run: python research/casas-alvero/degree20_six_root_prime_partition_audit.py
       - name: Run independent Taylor-shift cross-prime residue audit
         run: |
           cd research/casas-alvero
