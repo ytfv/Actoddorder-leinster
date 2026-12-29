@@ -227,3 +227,7 @@ All four r8 exceptional masks 6301,7285,6957,3094 reportedly excluded. Thus all4
 r9 outer-y6 initial reduction (q=y6, x=y7/q,y=y8/q):
 \(P/B9=-9x²z+6x²-xyz+7xy-7yz²+6y+5z³-2,\quad H=P-P(1)z^{13}.\)
 Necessary xH(x)=yH(y)=0 gives zero-dimensional GF19 grevlex basis length5 max degree27. Exact resultant in y degree229, y and y−1 multiplicity16 each; other simple factor degrees 1 (−8,6,4,3,2), 2×3,3×2,5,6×2,8,9,146. Degree146 component dominates; use sparse group constraints or irreducible-field methods. Inner-y6 and lower pivot cases also unresolved. 
+
+
+## 3094 full independent audit with corrected carry
+A missing b10 constant contributes to the alternate inner root: correct \(S=13T+(4a+8)T^3\), not \(13T+4aT^3\). Recomputed k3 R q9 residues 13,12,15 and k5 final normalized E q15 residues unchanged [18,7,15],[10,2,10],[3,3,6]. Independent pre-sieve k5 enumerated all108 assignments, exactly81 fail q10, 27 input to final carry all fail q15. Independent k3/k4 generic series over each of 54 assignments: k3 51 fail q6, remaining3 fail corrected q9; k4 45 fail q8, remaining9 fail q11=9 using p/q11=4. k2 separately checked exact q3–q5, all fail. Outer τ=δ branch verified via independent Buchberger and finite-field gcds. All four r8 exceptional δ≥1/11 bridges verified by exhaustive nonempty E/b6 linear subset sums and μ13 independence. Thus 3094 is fully independently audited after the correction; 46/49 r8 exclusions audited. 6301,6957,7285 remain specialist exclusions pending audit. Overall 36 provisional m6 masks remain.
