@@ -56,10 +56,10 @@ class Degree20SixRoot102ProfileTests(unittest.TestCase):
                     coefficient = shifted_product.coeff_monomial(
                         t ** (20 - symmetric_order)
                     )
-                    difference = sp.Poly(
-                        coefficient - E[j, symmetric_order],
-                        X, Y, Z, modulus=P,
+                    direct_mod = sp.Poly(
+                        coefficient, X, Y, Z, modulus=P
                     )
+                    difference = direct_mod - E[j, symmetric_order]
                     self.assertEqual(
                         difference,
                         sp.Poly(0, X, Y, Z, modulus=P),
