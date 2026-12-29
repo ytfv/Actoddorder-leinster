@@ -6,7 +6,7 @@ The argument is stated for every prime \(p\) in degree \(d=p+1\), with \(p=19\),
 
 ## Theorem (prime-plus-one centroid collapse)
 
-Let \(p\) be prime and let \(f\) be a monic Casas–Alvero polynomial of degree \(d=p+1\) over a characteristic-zero field. Suppose that \(f\) has \(n\ge2\) distinct roots. Let \(c\) be the weighted centroid, so
+Let \(p\) be prime and let \(f\) be a monic Casas–Alvero polynomial of degree \(d=p+1\) over an algebraically closed field of characteristic zero. Suppose that \(f\) has \(n\ge2\) distinct roots. Let \(c\) be the weighted centroid, so
 \[
 c=\frac{1}{d}\sum_{i=0}^{n-1}m_i r_i,
 \qquad
