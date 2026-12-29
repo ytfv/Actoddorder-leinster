@@ -6,7 +6,7 @@
 
 The five-distinct-root attack in this research track leaves exactly six distinct roots as the next degree-20 stratum. This note does not use the proposed global multiplicity-six bound. If a degree-20 polynomial has exactly six distinct roots with positive multiplicities summing to 20, every multiplicity is at most 15.
 
-Let the six distinct roots be alpha_0,...,alpha_5, with multiplicities m_0,...,m_5. The nineteenth Hasse derivative of a monic degree-20 polynomial is linear. Its unique root is the weighted centroid, and the order-19 Casas-Alvero condition makes that centroid a root. Translate it to zero. Among the five non-centroid roots, choose one of maximal multiplicity and scale it to one. Write the roots as
+Let the six distinct roots be alpha_0,...,alpha_5, with multiplicities m_0,...,m_5. The nineteenth Hasse derivative of a monic degree-20 polynomial is linear. Its unique root is the weighted centroid, and the order-19 Casas-Alvero condition makes that centroid a root. Translate it to zero and choose a non-centroid root to scale to one. The choice of this root depends on the elimination route: for direct characteristic-zero calculations it may be chosen to have maximal multiplicity; for the p-adic transfer it must have minimal valuation. Write the roots as
 
     (alpha_0,...,alpha_5) = (0,1,x,y,z,w).
 
@@ -81,32 +81,49 @@ The implementation now contains two equation builders: a repeated-factor element
 
 ## 4. Exhaustive index counts
 
-The script degree20_six_root_setup.py enumerates:
+The script degree20_six_root_setup.py keeps two different chart families, because the best normalization for a characteristic-zero computation is not necessarily the one needed for reduction modulo a prime.
+
+**Direct characteristic-zero charts.** Over Q, choose the centroid-root multiplicity and normalize a root of maximal multiplicity among the other five to one. Then sort the remaining four multiplicities. This gives:
 
 - 90 nonincreasing six-part multiplicity profiles of 20;
-- 324 canonical coordinate charts: choose the centroid-root multiplicity, choose a root of maximal multiplicity among the other five as the root scaled to one, then sort the remaining four multiplicities;
-- 419,904 raw witness systems in those charts, before symmetry reduction;
-- 186,759 inequivalent witness systems after quotienting by permutations of the four remaining roots that preserve their multiplicities.
+- 324 maximal-multiplicity charts;
+- 419,904 raw witness systems in those charts;
+- 186,759 inequivalent systems after quotienting by permutations of the four remaining roots that preserve their multiplicities.
 
-The chart reduction is exhaustive: every six-root polynomial has a centroid root, and at least one of its other five roots has maximal multiplicity, so that root can be scaled to one. Repeated occurrences of the centroid multiplicity produce the same chart and are counted only once.
+Every complex six-root configuration is represented in this family: after choosing its centroid root, at least one of the other five roots has maximal multiplicity and is nonzero, so it can be scaled to one.
 
-For a fixed chart, a permutation of roots 2,...,5 preserving their multiplicities merely relabels the remaining roots. It induces an invertible affine change of the three free coordinates after the centroid equation eliminates w; invertibility follows because every multiplicity is nonzero modulo p for p>15. The equations for a witness assignment are carried to those for its relabelled assignment. The implementation retains the lexicographically least assignment in each orbit and tests that all 6^4 raw assignments are covered.
+**Valuation-normalized charts.** For the simple p-adic transfer argument below, the normalized root must instead be chosen to have minimal p-adic valuation among the five nonzero root differences from the centroid. Its multiplicity need not be maximal. Therefore all choices of centroid-root and normalized-root multiplicities must be retained:
+
+- 90 multiplicity profiles;
+- 1,038 valuation-normalized charts;
+- 1,345,248 raw witness systems;
+- 745,578 inequivalent systems after the same equal-multiplicity symmetry quotient.
+
+For either chart family, a permutation of roots 2,...,5 preserving their multiplicities merely relabels the remaining roots. It induces an invertible affine change of the three free coordinates after the centroid equation eliminates w: the four coordinates lie in the affine hyperplane
+[
+m_2x+m_3y+m_4z+m_5w=-m_1,
+]
+and projection omitting any one coordinate is an isomorphism because every m_j is nonzero in characteristic p>15 (and over Q). The witness equations are carried to those for the relabelled assignment. The implementation retains the lexicographically least assignment in each orbit and tests coverage of all 6^4 raw assignments in a representative orbit.
+
+The 324-chart family is sufficient for direct Gröbner calculations over Q. It must **not** be substituted for the 1,038-chart family in the valuation-transfer route: the root of minimal p-adic valuation need not be the root of maximal multiplicity.
 
 ## 5. Characteristic-zero transfer route
 
-A possible exact strategy is to show, for every one of the 186,759 inequivalent systems, that its four equations generate the unit ideal over the algebraic closure of some prime field of characteristic p > 15. Such a certificate would exclude the corresponding characteristic-zero system as well:
+A possible exact modular strategy is to show, for every one of the 745,578 inequivalent systems in the valuation-normalized charts, that its four equations generate the unit ideal over the algebraic closure of some prime field of characteristic p>15. Such a certificate would exclude the corresponding characteristic-zero system:
 
 1. A nonempty fixed witness stratum is a locally closed set defined over Q. If it has a complex point, it has an algebraic point by the existence of closed points on nonempty finite-type Q-schemes.
 2. Extend a p-adic valuation to the number field generated by the normalized root coordinates.
-3. Among the five nonzero differences from the centroid, choose one of minimal valuation and scale it to one. All other normalized root differences are then integral.
-4. Since p > 15, all multiplicities remain invertible in the residue field, so the centroid equation still eliminates w after reduction.
+3. Among the five nonzero differences from the centroid, choose one of minimal valuation and scale it to one. All other normalized root differences are then integral. This is why the full 1,038-chart family, not just the maximal-multiplicity charts, is needed.
+4. Since p>15, all multiplicities remain invertible in the residue field, so the centroid equation still eliminates w after reduction.
 5. A common zero in characteristic zero would reduce to a common zero of the four equations over the algebraic closure of the residue field, contradicting a unit-ideal certificate.
 
-This is a proof strategy, not a completed certificate. The unresolved technical task is to find an efficient exact three-variable elimination method and run it exhaustively. A finite-field point search is not enough: the certificate must exclude solutions over the algebraic closure, for example by a verified Gröbner basis equal to {1} or another exact elimination identity.
+Alternatively, one could avoid chart selection by proving the corresponding projective homogeneous ideal has empty projective zero locus via saturation by the irrelevant ideal. That would require its own exact certificate.
+
+This is a proof strategy, not a completed certificate. The unresolved task is to find an efficient exact three-variable elimination method and run it exhaustively. A finite-field point search is not enough: the certificate must exclude solutions over the algebraic closure, for example by a verified Gröbner basis equal to {1} or another exact elimination identity.
 
 ## 6. Reproducibility and scope
 
-The module constructs each Hasse equation using the elementary-symmetric recurrence. The regression test independently computes the relevant coefficient in the shifted polynomial product and checks agreement for all six possible witness roots and all four derivative orders in a sample multiplicity configuration. It also checks the centroid identity the exhaustive chart and witness-orbit counts, and the symmetry-orbit coverage.
+The module constructs each Hasse equation using the elementary-symmetric recurrence. The regression test independently computes the relevant coefficient in the shifted polynomial product and checks agreement for all six possible witness roots and all four derivative orders in a sample multiplicity configuration. It also checks the centroid identity, both chart counts, and the symmetry-orbit coverage.
 
 Run:
 
