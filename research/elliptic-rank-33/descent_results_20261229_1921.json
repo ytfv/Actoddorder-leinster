@@ -1,0 +1,155 @@
+{
+  "status": "Rankbound output; upper bounds conditional on GRH. A timed-out result lacking checked witness is preliminary. All 11 workflow jobs completed; no rank-33 witness.",
+  "runs": [
+    52585274478,
+    52589261146
+  ],
+  "jobs": [
+    {
+      "id": 162712417107,
+      "name": "bound (9112, 1,-1,1,-9295515266287378781770808187789780925667929306407141977,10982233001302042558...",
+      "lines": [
+        "2026-12-29T18:26:31.2314926Z 18:26:31 Conductor ≈ 1e137, 11 bad primes, root number -1, no rational 2-torsion.",
+        "2026-12-29T18:35:29.5767221Z 18:35:29 Interrupted. Run the same command again to resume.",
+        "2026-12-29T18:35:35.7752840Z 18:35:35 Rank at most 31. Verification method: 2-Selmer group (assuming the GRH).",
+        "2026-12-29T18:44:30.0396178Z 18:44:30 The Cassels-Tate pairing did not finish in 530 seconds, so the bound stays at rank at most 31.",
+        "2026-12-29T18:46:05.7645897Z 18:46:05 Rank at most 31, assuming the GRH. Witness: rankbound_work/50b47d06f647/50b47d06f647.witness.json.gz (checked)",
+        "2026-12-29T18:46:06.2503517Z ##[group]Run find rankbound_work -name '*.witness.json.gz' -print -exec sha256sum {} \\; 2>/dev/null || true",
+        "2026-12-29T18:46:06.2504110Z \u001b[36;1mfind rankbound_work -name '*.witness.json.gz' -print -exec sha256sum {} \\; 2>/dev/null || true\u001b[0m",
+        "2026-12-29T18:46:06.2589289Z rankbound_work/50b47d06f647/50b47d06f647.witness.json.gz",
+        "2026-12-29T18:46:06.2644297Z 76f5b0bd7cb821144c2c90d4de34377586eafe42518d60a23c86e68cf5232435  rankbound_work/50b47d06f647/50b47d06f647.witness.json.gz"
+      ]
+    },
+    {
+      "id": 162712417254,
+      "name": "bound (9111, 1,-1,1,-592103020267364508740628603871611745655055544863634354131632,193151653971703...",
+      "lines": [
+        "2026-12-29T18:28:45.1462651Z 18:28:45 Conductor ≈ 1e147, 15 bad primes, root number -1, no rational 2-torsion.",
+        "2026-12-29T18:39:39.5552047Z 18:39:39 Rank at most 31. Verification method: 2-Selmer group (assuming the GRH).",
+        "2026-12-29T18:52:00.7586620Z 18:52:00 The Cassels-Tate pairing did not finish in 613 seconds, so the bound stays at rank at most 31.",
+        "2026-12-29T18:57:50.5295486Z 18:57:50 Rank at most 31, assuming the GRH. Witness: rankbound_work/99a920b17cb7/99a920b17cb7.witness.json.gz (checked)",
+        "2026-12-29T18:57:53.7073150Z ##[group]Run find rankbound_work -name '*.witness.json.gz' -print -exec sha256sum {} \\; 2>/dev/null || true",
+        "2026-12-29T18:57:53.7073746Z \u001b[36;1mfind rankbound_work -name '*.witness.json.gz' -print -exec sha256sum {} \\; 2>/dev/null || true\u001b[0m",
+        "2026-12-29T18:57:53.7178467Z rankbound_work/99a920b17cb7/99a920b17cb7.witness.json.gz",
+        "2026-12-29T18:57:53.7282897Z a8287b7af94b59035c0d85ace3082156260a6bd1d37a32b5c063e0e9654c2ed8  rankbound_work/99a920b17cb7/99a920b17cb7.witness.json.gz"
+      ]
+    },
+    {
+      "id": 162712417323,
+      "name": "bound (9018, 1,0,1,-33098475340620903850714094711866586333534207841068266853,74273929858001614946...",
+      "lines": [
+        "2026-12-29T18:26:09.6692351Z 18:26:09 Conductor ≈ 1e142, 12 bad primes, root number -1, no rational 2-torsion.",
+        "2026-12-29T18:44:27.9294357Z 18:44:27 Rank at most 31. Verification method: 2-Selmer group (assuming the GRH).",
+        "2026-12-29T18:56:09.5347145Z 18:56:09 Interrupted. Run the same command again to resume.",
+        "2026-12-29T18:56:12.1527229Z ##[error]Process completed with exit code 124.",
+        "2026-12-29T18:56:12.1572571Z ##[group]Run find rankbound_work -name '*.witness.json.gz' -print -exec sha256sum {} \\; 2>/dev/null || true",
+        "2026-12-29T18:56:12.1573162Z \u001b[36;1mfind rankbound_work -name '*.witness.json.gz' -print -exec sha256sum {} \\; 2>/dev/null || true\u001b[0m"
+      ]
+    },
+    {
+      "id": 162726162715,
+      "name": "bound (848, -234/17, 960710215,387538211407843122216,1223499032633949399078447385560,225026362106...",
+      "lines": [
+        "2026-12-29T18:49:15.4141071Z 18:49:15 Conductor ≈ 1e109, six bad primes, root number +1, no rational 2-torsion.",
+        "2026-12-29T18:52:51.2517598Z 18:52:51 Rank at most 20. Verification method: 2-Selmer group and the root number (assuming the GRH).",
+        "2026-12-29T18:56:18.2231573Z 18:56:18 The Cassels-Tate pairing did not finish in 200 seconds, so the bound stays at rank at most 20.",
+        "2026-12-29T18:57:17.9064605Z 18:57:17 Rank at most 20, assuming the GRH. Witness: rankbound_work/2eebf651ca72/2eebf651ca72.witness.json.gz (checked)",
+        "2026-12-29T18:57:18.7348855Z ##[group]Run find rankbound_work -name '*.witness.json.gz' -print -exec sha256sum {} \\; 2>/dev/null || true",
+        "2026-12-29T18:57:18.7349637Z \u001b[36;1mfind rankbound_work -name '*.witness.json.gz' -print -exec sha256sum {} \\; 2>/dev/null || true\u001b[0m",
+        "2026-12-29T18:57:18.7455446Z rankbound_work/2eebf651ca72/2eebf651ca72.witness.json.gz",
+        "2026-12-29T18:57:18.7510671Z 9c9f24261b4a82ec19c773b96eb1672801036491f6de0cfd664b6d5a762f0683  rankbound_work/2eebf651ca72/2eebf651ca72.witness.json.gz"
+      ]
+    },
+    {
+      "id": 162726163208,
+      "name": "bound (848, -708/395, 5099137315,28748075312949257416272,912745393765018653780616157125440,144814...",
+      "lines": [
+        "2026-12-29T18:48:22.2342271Z 18:48:22 Conductor ≈ 1e116, eight bad primes, root number -1, no rational 2-torsion.",
+        "2026-12-29T18:49:30.6474057Z 18:49:30 Rank at most 21. Verification method: 2-Selmer group (assuming the GRH).",
+        "2026-12-29T18:50:33.1396209Z 18:50:33 The Cassels-Tate pairing did not finish in 62 seconds, so the bound stays at rank at most 21.",
+        "2026-12-29T18:51:03.9538893Z 18:51:03 Rank at most 21, assuming the GRH. Witness: rankbound_work/4a603a037de2/4a603a037de2.witness.json.gz (checked)",
+        "2026-12-29T18:51:04.2114723Z ##[group]Run find rankbound_work -name '*.witness.json.gz' -print -exec sha256sum {} \\; 2>/dev/null || true",
+        "2026-12-29T18:51:04.2115148Z \u001b[36;1mfind rankbound_work -name '*.witness.json.gz' -print -exec sha256sum {} \\; 2>/dev/null || true\u001b[0m",
+        "2026-12-29T18:51:04.2204627Z rankbound_work/4a603a037de2/4a603a037de2.witness.json.gz",
+        "2026-12-29T18:51:04.2241940Z 0443693a2c923db41a190a4d4d97f6826142b8b2a43c6c7535236f6babc8e769  rankbound_work/4a603a037de2/4a603a037de2.witness.json.gz"
+      ]
+    },
+    {
+      "id": 162726163249,
+      "name": "bound (3900, -5/12, 22740704,177192705821231,1750263913495970471012,7752970931222722289505168684,0)",
+      "lines": [
+        "2026-12-29T18:47:30.2026635Z 18:47:30 Conductor ≈ 1e74, eight bad primes, root number +1, no rational 2-torsion.",
+        "2026-12-29T18:47:33.3800043Z 18:47:33 Rank at most 22. Verification method: 2-Selmer group (assuming the GRH).",
+        "2026-12-29T18:48:33.3966051Z 18:48:33 The Cassels-Tate pairing did not finish in 60 seconds, so the bound stays at rank at most 22.",
+        "2026-12-29T18:48:37.6704603Z 18:48:37 Rank at most 22, assuming the GRH. Witness: rankbound_work/93857adb385b/93857adb385b.witness.json.gz (checked)",
+        "2026-12-29T18:48:37.7340194Z ##[group]Run find rankbound_work -name '*.witness.json.gz' -print -exec sha256sum {} \\; 2>/dev/null || true",
+        "2026-12-29T18:48:37.7340789Z \u001b[36;1mfind rankbound_work -name '*.witness.json.gz' -print -exec sha256sum {} \\; 2>/dev/null || true\u001b[0m",
+        "2026-12-29T18:48:37.7439122Z rankbound_work/93857adb385b/93857adb385b.witness.json.gz",
+        "2026-12-29T18:48:37.7462734Z e3034e7098a0419bfbf88ca0bc9ebdfde89e5ed6904a778356ef810d5a257e6d  rankbound_work/93857adb385b/93857adb385b.witness.json.gz"
+      ]
+    },
+    {
+      "id": 162726163266,
+      "name": "bound (4239, 35/169, -3400655714,-13174587658282247172,39186937489876893222228675648,326678905450...",
+      "lines": [
+        "2026-12-29T18:47:40.8870012Z 18:47:40 Conductor ≈ 1e101, eight bad primes, root number -1, no rational 2-torsion.",
+        "2026-12-29T18:48:01.8498028Z 18:48:01 Rank at most 19. Verification method: 2-Selmer group (assuming the GRH).",
+        "2026-12-29T18:49:08.5439791Z 18:49:08 The Cassels-Tate pairing did not finish in 60 seconds, so the bound stays at rank at most 19.",
+        "2026-12-29T18:49:25.8092501Z 18:49:25 Rank at most 19, assuming the GRH. Witness: rankbound_work/143dee060204/143dee060204.witness.json.gz (checked)",
+        "2026-12-29T18:49:26.3191688Z ##[group]Run find rankbound_work -name '*.witness.json.gz' -print -exec sha256sum {} \\; 2>/dev/null || true",
+        "2026-12-29T18:49:26.3192269Z \u001b[36;1mfind rankbound_work -name '*.witness.json.gz' -print -exec sha256sum {} \\; 2>/dev/null || true\u001b[0m",
+        "2026-12-29T18:49:26.3291593Z rankbound_work/143dee060204/143dee060204.witness.json.gz",
+        "2026-12-29T18:49:26.3320853Z 132871757d1cabf7ce4f842a1713a6273b761c4469be2d94be6f0da518daae0d  rankbound_work/143dee060204/143dee060204.witness.json.gz"
+      ]
+    },
+    {
+      "id": 162726163319,
+      "name": "bound (3897, 310/209, 16019477752,850085031617033263380,9234355561153850577349624027500,175675507...",
+      "lines": [
+        "2026-12-29T18:48:09.9178156Z 18:48:09 Conductor ≈ 1e111, eight bad primes, root number -1, no rational 2-torsion.",
+        "2026-12-29T18:50:03.7737329Z 18:50:03 Rank at most 23. Verification method: 2-Selmer group (assuming the GRH).",
+        "2026-12-29T18:51:46.0768180Z 18:51:46 The Cassels-Tate pairing did not finish in 102 seconds, so the bound stays at rank at most 23.",
+        "2026-12-29T18:52:34.6731750Z 18:52:34 Rank at most 23, assuming the GRH. Witness: rankbound_work/db1a62b6e2dd/db1a62b6e2dd.witness.json.gz (checked)",
+        "2026-12-29T18:52:34.9168358Z ##[group]Run find rankbound_work -name '*.witness.json.gz' -print -exec sha256sum {} \\; 2>/dev/null || true",
+        "2026-12-29T18:52:34.9168940Z \u001b[36;1mfind rankbound_work -name '*.witness.json.gz' -print -exec sha256sum {} \\; 2>/dev/null || true\u001b[0m",
+        "2026-12-29T18:52:34.9256049Z rankbound_work/db1a62b6e2dd/db1a62b6e2dd.witness.json.gz",
+        "2026-12-29T18:52:34.9316390Z e4e7b041d2e58933fab07142a305922de6b5b8cf988e8055a4d0478daa54dbc2  rankbound_work/db1a62b6e2dd/db1a62b6e2dd.witness.json.gz"
+      ]
+    },
+    {
+      "id": 162726163358,
+      "name": "bound (3897, 603/17, 97547342245,-863152179445010235186,-4264563347938564741831944193632,47783107...",
+      "lines": [
+        "2026-12-29T18:47:41.5260168Z 18:47:41 Conductor ≈ 1e116, 11 bad primes, root number +1, no rational 2-torsion.",
+        "2026-12-29T18:59:21.4706022Z 18:59:21 Rank at most 20. Verification method: 2-Selmer group (assuming the GRH).",
+        "2026-12-29T19:02:41.7956519Z 19:02:41 Interrupted. Run the same command again to resume.",
+        "2026-12-29T19:02:42.9273181Z ##[error]Process completed with exit code 124.",
+        "2026-12-29T19:02:42.9320369Z ##[group]Run find rankbound_work -name '*.witness.json.gz' -print -exec sha256sum {} \\; 2>/dev/null || true",
+        "2026-12-29T19:02:42.9320955Z \u001b[36;1mfind rankbound_work -name '*.witness.json.gz' -print -exec sha256sum {} \\; 2>/dev/null || true\u001b[0m"
+      ]
+    },
+    {
+      "id": 162726163379,
+      "name": "bound (4239, 462/685, -147265778108,19000876087295518017312,-447768669243524742193384564752384,23...",
+      "lines": [
+        "2026-12-29T18:50:50.9634446Z ##[error]Process completed with exit code 1.",
+        "2026-12-29T18:50:50.9693169Z ##[group]Run find rankbound_work -name '*.witness.json.gz' -print -exec sha256sum {} \\; 2>/dev/null || true",
+        "2026-12-29T18:50:50.9693930Z \u001b[36;1mfind rankbound_work -name '*.witness.json.gz' -print -exec sha256sum {} \\; 2>/dev/null || true\u001b[0m"
+      ]
+    },
+    {
+      "id": 162726163552,
+      "name": "bound (3900, 237/730, 60441106996,-991406826396476918763,-9912061350784275577954192010784,1900485...",
+      "lines": [
+        "2026-12-29T18:47:41.0030365Z 18:47:40 Conductor ≈ 1e107, seven bad primes, root number -1, no rational 2-torsion.",
+        "2026-12-29T18:54:18.6126005Z 18:54:18 Rank at most 25. Verification method: 2-Selmer group (assuming the GRH).",
+        "2026-12-29T19:00:31.4676914Z 19:00:31 The Cassels-Tate pairing did not finish in 373 seconds, so the bound stays at rank at most 25.",
+        "2026-12-29T19:00:54.3214401Z 19:00:54 Rank at most 25, assuming the GRH. Witness: rankbound_work/61847c2920b3/61847c2920b3.witness.json.gz (checked)",
+        "2026-12-29T19:00:55.0943581Z ##[group]Run find rankbound_work -name '*.witness.json.gz' -print -exec sha256sum {} \\; 2>/dev/null || true",
+        "2026-12-29T19:00:55.0944176Z \u001b[36;1mfind rankbound_work -name '*.witness.json.gz' -print -exec sha256sum {} \\; 2>/dev/null || true\u001b[0m",
+        "2026-12-29T19:00:55.1044123Z rankbound_work/61847c2920b3/61847c2920b3.witness.json.gz",
+        "2026-12-29T19:00:55.1077130Z dd4c441e060e065ec49fe75aab7bc8725984c84095995bc77b8cf995b295afb9  rankbound_work/61847c2920b3/61847c2920b3.witness.json.gz"
+      ]
+    }
+  ]
+}
