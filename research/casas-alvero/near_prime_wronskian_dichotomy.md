@@ -1,0 +1,32 @@
+# Near-prime degree: Wronskian root-count dichotomy
+
+**Status:** Direct proof, independent review requested. Necessary condition for a characteristic-zero Casas–Alvero counterexample; not an unrestricted solution.
+
+Let \(p\) be prime, \(1\le u<p\), and \(F\) a nonmonomial degree \(p+u\) monic Hasse-CA polynomial over an algebraically closed field of characteristic \(p\). By the Lucas support lemma,
+\[
+F=X^p A+B,\qquad \deg A=u,\quad\deg B\le u.
+\]
+The polynomial \(A\) is monic. If \(B=cA\), then \(F=(X-\alpha)^p A\), where \(\alpha^p=-c\), and there is a block of multiplicity at least \(p\).
+
+Otherwise let \(D=\gcd(A,B)\) be monic, of degree \(d\). Since \(H_pF=A\) shares a root with \(F\), it also shares a root with \(B\), so \(1\le d\le u-1\). Write \(A=DA_0,B=DB_0\) and \(F=DG\), where \(G=X^pA_0+B_0\). Put \(v=u-d\) and
+\[
+W=A_0G'-A_0'G=A_0B_0'-A_0'B_0.
+\]
+Both reduced polynomials have degree at most \(v<p\), \(A_0\) has degree \(v\ge1\), and they are coprime. The Wronskian is nonzero: if it were zero, coprimality would imply \(A_0\mid A_0'\), so \(A_0'=0\), impossible for a monic polynomial of degree \(1\le v<p\). The leading terms cancel if \(\deg B_0=v\), hence \(\deg W\le2v-2\) in every case.
+
+At each root \(\beta\) of \(G\) of multiplicity \(m\), both terms defining \(W\) are divisible by \((X-\beta)^{m-1}\). Thus, if \(G\) has \(s\) distinct roots,
+\[
+p+v-s\le\deg W\le2v-2,\quad
+s\ge p-v+2=p-u+d+2.
+\]
+All these roots are roots of \(F\). If \(r\) is the number of distinct roots of \(F\), the nonproportional alternative therefore forces
+\[
+\boxed{r\ge p-u+d+2\ge p-u+3.}
+\]
+This is stronger than merely forcing a large block if \(ru<p+u\).
+
+In particular, for a characteristic-zero CA polynomial of degree \(n=p+u\) with original distinct-root count \(R<p-u+3\), every integral-model nonmonomial normalized reduction at \(p\) has a block of weight at least \(p\). If degree \(u\) CA holds in characteristic \(p\), the block must have exactly weight \(p\): if its multiplicity exceeded \(p\), the shared-root identities for Hasse orders \(p\) through \(p+u-1\) would make the residual degree-\(u\) factor a nonmonomial Hasse-CA polynomial. Consequently a subset of the original multiplicities sums to \(u\).
+
+Example: for \(n=20,p=17,u=3\), any profile with at most 16 labels forces a p-block. Degree-three CA in characteristic 17 is elementary (center at zero, write \(X^3+bX\); its first Hasse derivative is \(3X^2+b\); nonzero shared root would force \(2b=0\), while zero would force \(b=0\)). Hence the profile must admit a subset sum of exactly 3.
+
+**Sharpness caveat.** Nonproportional cases really do occur for \(u=3\). For example \(F=X^8+2X^2+2X\) in characteristic 5 is Hasse-CA and has no block of multiplicity 5 or greater: \(H_3F=X^5\) has only the root 0 and \(F\) is simple there. Low-order Hasse gcds can be checked directly; the remaining nonzero high Hasse derivatives are monomials with root 0. Thus unconditional p-block classification cannot simply extend the \(u=2\) result.
