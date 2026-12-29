@@ -100,3 +100,43 @@ Thus 329 of the 340 sets remain after this additional filter. Their first-unit-i
 This does **not** exclude multiplicity six. The 258 sets not containing both \(17\) and \(18\) are untouched by the companion-equation filter, and 71 sets containing both survive it.
 
 The next task is to attack the remaining patterns using the local root-lifting equations at \(17\) and \(19\), and to derive analogous restrictions for sets not containing both \(17\) and \(18\). The finite-field sieve is only the front end of the valuation argument; it is not a substitute for the higher-digit contradictions.
+
+
+## 4. Extending the p=17 analysis to every set containing 17
+
+The companion equation is available whenever \(17\in J\), not only when \(18\in J\). We can therefore classify the possible \(p=17\) residue branches for all 168 candidate sets containing 17.
+
+First, \(y_{17}=c\) gives \(N_{17}(c)=0\). The centroid \(c\) must be a 17-adic unit. Indeed, if \(c\equiv0\), then \(b_{17}\equiv b_{19}\equiv0\) and
+\[
+\bar f(X)=X^{18}(X^2+3b_{18}),\qquad
+\bar N_{18}(X)=X^2+b_{18}.
+\]
+These have no common root unless \(b_{18}=0\), in which case \(\bar f=X^{20}\), contradicting the unit root obtained by scaling a nonzero root of minimum valuation to 1. Thus normalize \(c=1\).
+
+Now \(b_{19}=-1\) and \(N_{17}(1)=0\) gives
+\[
+b_{17}=2-3b_{18}\pmod {17},\qquad
+\bar f(X)=X^{17}(X-1)(X^2-2X+3b_{18}-2).
+\]
+The order-18 witness must be a common root of this polynomial and
+\[
+\bar N_{18}(X)=X^2-2X+b_{18}.
+\]
+A direct subtraction shows that the only possibilities are:
+
+- \(b_{18}=1\), \(y_{18}\equiv1\), with root set \(\{0,1\}\);
+- \(b_{18}=0\), \(y_{18}\equiv0\), with root set \(\{0,1,1+\sqrt3,1-\sqrt3\}\) in \(\mathbb F_{17^2}\).
+
+For \(b_{18}=1\), the binary enumeration already recorded above gives 129 passing assignments and 129 masks. For \(b_{18}=0\), the C implementation p17_m6_b18zero.c enumerates all \(4^{11}\) assignments for \(y_6,\ldots,y_{16}\) over \(\mathbb F_{17^2}=\mathbb F_{17}[s]/(s^2-3)\), with \(y_{17}=1,y_{18}=0\), and imposes the same exact companion equation modulo 17. It finds 14,776 passing assignments and 1,041 distinct masks.
+
+The combined compatibility check is in check_p17_m6_extension.py. Its output is:
+
+| Class of candidate \(J\) containing 17 | Count |
+|---|---:|
+| Compatible with both \(b_{18}=0\) and \(b_{18}=1\) branches | 71 |
+| Compatible only with \(b_{18}=0\) | 15 |
+| Compatible only with \(b_{18}=1\) | 71 |
+| Incompatible with both branches | 11 |
+
+The 71 sets compatible only with \(b_{18}=1\) are exactly the surviving sets containing both 17 and 18. All 86 sets containing 17 but not 18 survive at this first p-adic level (71 in both branches and 15 only in the \(b_{18}=0\) branch). Thus the full p=17 analysis still leaves 329 of the 340 sets; it introduces no further exclusions beyond the original 11, but it closes the residue-branch classification for all sets containing 17.
+
