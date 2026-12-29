@@ -19,7 +19,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: casas-alvero-support-four-generic-\${{ github.ref }}
+  group: casas-alvero-support-four-generic-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
