@@ -35,7 +35,7 @@ The order-\(p=d-1\) Hasse derivative is
 \[
 H^{[p]}f(X)=dX-\sum_i m_i r_i.
 \]
-Its unique root is \(c\). The Casas–Alvero condition makes \(c\) a root of \(f\). Translate \(c\) to zero and relabel that root as \(r_0=0\), with multiplicity \(m_0\). Thus
+Its unique root is \(c\). The Casas–Alvero condition makes \(c\) a root of \(f\). Translate \(c\) to zero and relabel that root as \(r_0=0\), with multiplicity \(m_0\). If \(n=2\), the centroid equation would be \(m_1r_1=0\) with \(r_1\ne0\), impossible in characteristic zero. Thus any hypothetical polynomial has \(n\ge3\), and
 \[
 \sum_{i=0}^{n-1}m_i r_i=0.
 \]
@@ -158,7 +158,7 @@ Write the non-centroid roots as
 \alpha_i=1+\delta\beta_i,\qquad i=1,\ldots,n-1,
 \]
 where \(\delta\) has minimum valuation among the nonzero differences
-\(\alpha_i-1\). Then every \(\beta_i\) is integral and at least one is a unit. Put
+\(\alpha_i-1\) for \(i\ge2\). Such a difference exists because \(n\ge3\); the fixed root \(\alpha_1=1\) has difference zero. Then every \(\beta_i\) is integral and at least one is a unit. Put
 \[
 S=\sum_{i>0}m_i\beta_i,\qquad
 T=\sum_{i>0}m_i\beta_i^2.
