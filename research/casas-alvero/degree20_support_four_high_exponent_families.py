@@ -234,7 +234,7 @@ def support_cases(family="all", u=None):
         for last in FAMILIES[name]["supports"]:
             if u is not None and last != u:
                 continue
-            prefix = {"123": (1, 2, 3), "124": (1, 2, 4), "125": (1, 2, 5)}[name] if name == "124" else (1, 2, 5)
+            prefix = {"123": (1, 2, 3), "124": (1, 2, 4), "125": (1, 2, 5)}[name]
             out.append((*prefix, last))
     return out
 
