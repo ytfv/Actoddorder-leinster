@@ -1,0 +1,71 @@
+name: Rank 33 triple-bisection novelty and descent
+on:
+  push:
+    branches: ["research/elliptic-rank-33"]
+    paths: [".github/workflows/rank33-triple-check.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  triple:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compare exact j with ICARM records and certify lower bound
+        id: novelty
+        run: |
+          curl -fsSL --max-time 90 https://elliptic-rank.icarm.cloud/database.json -o /tmp/icarm.json
+          python -m pip install sympy
+          cd research/elliptic-rank-33
+          python - <<'PY'
+          import json,os
+          from fractions import Fraction
+          from certify_points import certificate
+          row=json.load(open('agent_alternative_triple.json'))
+          a=list(map(int,row['a_invariants']))
+          def j_inv(a):
+              a1,a2,a3,a4,a6=map(int,a)
+              b2=a1*a1+4*a2; b4=a1*a3+2*a4; b6=a3*a3+4*a6
+              c4=b2*b2-24*b4; c6=-b2**3+36*b2*b4-216*b6
+              return Fraction(1728*c4**3,c4**3-c6*c6)
+          curves=json.load(open('/tmp/icarm.json'))['curves']
+          match=[{'id':c['id'],'rank_lower_bound':c.get('rank_lower_bound')} for c in curves if c.get('ainvs') and j_inv(c['ainvs'])==j_inv(a)]
+          print('ICARM_RECORDS=',len(curves),'J_MATCHES=',json.dumps(match))
+          out=certificate(a,[Fraction(p[0]) for p in row['certificate']['points']])
+          assert out['rank_lower_bound']>=20
+          print('VERIFIED_RANK_LOWER_BOUND=',out['rank_lower_bound'])
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              f.write('novel='+('false' if match else 'true')+'\n')
+              f.write('curve='+','.join(map(str,a))+'\n')
+          PY
+      - name: Install pinned arithmetic tool if new j
+        if: steps.novelty.outputs.novel == 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends pari-gp libgmp-dev gmp-ecm
+          python -m venv /tmp/rankbound-env
+          /tmp/rankbound-env/bin/pip install 'git+https://github.com/rjain2470/rankbound@529546a4d003b8c81e3c2318f3a112cc3afb1db6'
+      - name: Factor minimal discriminant and attempt checked bound
+        if: steps.novelty.outputs.novel == 'true'
+        env:
+          CURVE: ${{ steps.novelty.outputs.curve }}
+        run: |
+          set -euo pipefail
+          min=$(printf 'E=ellminimalmodel(ellinit([%s]));D=abs(E.disc);F=factor(D);if(factorback(F)!=D,error("bad factorization"));if(prod(i=1,matsize(F)[1],isprime(F[i,1]))!=1,error("not prime"));print(Vec(F[,1]))\n' "$CURVE" | timeout 300s gp -q)
+          bad=$(printf '%s' "$min" | tr -d '[] ')
+          test -n "$bad"
+          echo "PROVED_MINIMAL_BAD_PRIMES=$bad"
+          timeout 60m /tmp/rankbound-env/bin/rankbound bound "$CURVE" --bad-primes "$bad" --max-hours 1.5
+      - name: Preserve witness hash and file
+        if: always()
+        run: find rankbound_work -name '*.witness.json.gz' -print -exec sha256sum {} \; 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: triple-45-7-bound
+          path: rankbound_work/**/*.witness.json.gz
+          if-no-files-found: ignore
+          retention-days: 5
