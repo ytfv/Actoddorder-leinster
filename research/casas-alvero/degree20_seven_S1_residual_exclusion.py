@@ -388,8 +388,10 @@ def zero_C_residue_certificate():
             quadruples.append((a, c, d, e))
     assert quadruples == [(FZERO, FZERO, FZERO, FZERO)]
 
-    # After a=c=d=e exactly by simple-root Hensel uniqueness, the
-    # quadratic residual reduces to 8*b^2+f^2. Exhaust all root pairs.
+    # The residue census gives a=c=d=e=0, so the quadratic residue
+    # expression is 8*b^2+f^2. This is only a residue-level statement:
+    # exact-zero witnesses need not be roots of the auxiliary factor F,
+    # so one must not infer that all four actual lifts are equal here.
     pairs = []
     for b, f in product(roots, repeat=2):
         residual = fadd(fscale(fmul(b, b), 8), fmul(f, f))
