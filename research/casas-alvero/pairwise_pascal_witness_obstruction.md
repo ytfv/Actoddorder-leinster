@@ -21,6 +21,19 @@ Choose one witness for each k and partition {1,…,δ} into sets K_i indexed by 
 
 In particular, if there are exactly two interior labels, their multiplicities satisfy u+v≤M. Thus a maximum-multiplicity root cannot be interior when there are exactly two interior labels.
 
+## Witness-set union strengthening
+
+For each interior label c_i, let
+\[
+W_i=\{k\in\{1,\ldots,\delta\}:f^{(n-k)}(c_i)=0\}
+\]
+be its full set of high-derivative witness indices, not just a chosen allocation. For any distinct i,j, assign every index in W_i∪W_j to one of these two labels, and assign each remaining index to any interior witness (which exists by the boundary-witness lemma). Applying (1) to this chosen allocation gives the stronger, allocation-free condition
+\[
+\boxed{m_i+m_j+|W_i\cup W_j|\le n.}
+\tag{1'}
+\]
+Equivalently, if m_i+m_j>M, then at least m_i+m_j−M high derivative orders must have witnesses outside the pair. This does not force a contradiction when all interior roots are simple and M=2: then m_i+m_j=M and (1′) is automatic.
+
 ## Pascal-minor lemma
 
 For strictly increasing nonnegative integer sequences r_1<⋯<r_s and c_1<⋯<c_s satisfying r_i≤c_i for every i,
