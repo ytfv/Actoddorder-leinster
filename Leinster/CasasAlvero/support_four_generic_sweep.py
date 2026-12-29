@@ -155,8 +155,9 @@ def poly_resultant(left: list[int], right: list[int], prime: int) -> int:
     if m == 0:
         return pow(a[0], n, prime)
     if m < n:
-        # The recursive call applies the orientation sign exactly once.
-        return poly_resultant(b, a, prime)
+        # Res(a,b) = (-1)^(m*n) Res(b,a) when the arguments are swapped.
+        sign = -1 if (m * n) % 2 else 1
+        return (sign * poly_resultant(b, a, prime)) % prime
     _, remainder = poly_divrem(a, b, prime)
     if remainder == [0]:
         return 0
