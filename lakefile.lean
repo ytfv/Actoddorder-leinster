@@ -16,3 +16,7 @@ lean_lib Ultracategories where
 /- Separate finite-group centralizer classification project. -/
 lean_lib OrderThreeCentralizers where
   roots := #[`OrderThreeCentralizers]
+
+/- Casas–Alvero formal statement, isolated from the Leinster development. -/
+lean_lib CasasAlvero where
+  roots := #[`CasasAlvero.Basic]
