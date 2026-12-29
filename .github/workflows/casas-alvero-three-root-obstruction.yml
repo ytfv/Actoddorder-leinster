@@ -1,0 +1,30 @@
+name: Casas-Alvero three-root obstruction
+on:
+  push:
+    branches:
+      - assistant/casas-alvero-three-root-obstruction-20261229
+    paths:
+      - 'research/casas-alvero/ThreeRootObstruction.lean'
+      - '.github/workflows/casas-alvero-three-root-obstruction.yml'
+  pull_request:
+    branches:
+      - research/casas-alvero
+    paths:
+      - 'research/casas-alvero/ThreeRootObstruction.lean'
+      - '.github/workflows/casas-alvero-three-root-obstruction.yml'
+permissions:
+  contents: read
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch Mathlib cache
+        run: lake exe cache get
+      - name: Compile the exact three-root certificate
+        run: lake env lean research/casas-alvero/ThreeRootObstruction.lean
