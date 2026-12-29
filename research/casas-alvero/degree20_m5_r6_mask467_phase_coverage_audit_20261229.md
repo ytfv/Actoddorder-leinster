@@ -1,6 +1,6 @@
 # Hostile audit: phase-coverage gap in the claimed complete exclusion of M=5 mask 467
 
-**Finding and subsequent resolution:** the original two restricted branch scripts did omit allowed leading phases. A later exact E2/resultant certificate, degree20_m5_r6_mask467_nonzero_phase_E2_resultant_20261229.md, now excludes the entire nonzero-active (c0=13) branch, including those mixed phases. The all-zero-active (c0=0) branch still has omitted nonzero phases and remains open. This is a proof-coverage audit, not a CA counterexample.
+**Finding:** the original two restricted branch scripts did omit allowed leading phases, as described below. Subsequent exact work resolves both omissions: the E2/resultant certificate excludes the entire nonzero-active (c0=13) branch, while the E2--E5 valuation lift followed by the exact 256-assignment deeper-root sieve excludes the all-zero-active (c0=0) branch. See [full mask exclusion](degree20_m5_r6_mask467_full_exclusion_E2_E5_20261229.md). This file remains a valid audit of the earlier scripts, not a CA counterexample.
 
 ## 1. Data from the special-mask checkpoint
 
@@ -110,9 +110,9 @@ Only after this full phase assignment is constrained by the actual \(p=17,p=5,p=
 
 The exact finite-field checks in the accompanying Python audit verify (5), (6), and (7). They certify the existence of omitted leading-phase solutions, not a characteristic-zero counterexample.
 
-**Updated status:** the c0=13 branch of J=467 is excluded by the E2/resultant certificate. The c0=0 branch remains open because nonzero thirteenth-root phases and possible deeper-root lifts are not yet exhausted. Thus J=467 as a whole and the other centroid-special masks remain open; no degree-20 conclusion is claimed.
+**Historical status at audit time:** c0=13 was excluded and c0=0 remained open. The later E2--E5 lift forces the c0=0 phases at indices 7, 16, 17, 15, and 14 to zero in succession; the remaining zero-phase witnesses are then exhausted by the 256-assignment deeper-root certificate. Therefore local mask 467 is now fully excluded. The other centroid-special masks and degree 20 as a whole remain open.
 
 
 ## Follow-up exact exclusion of the c0=13 mixed-phase branch
 
-The subsequent file degree20_m5_r6_mask467_nonzero_phase_E2_resultant_20261229.md resolves the omitted mixed phases in the nonzero-active branch. It derives the complete quadratic form from the integer recurrence and proves that its specialization \(S(a,c)=0\) is incompatible with \(a,c\in Z(zH_0(z))\), using a degree-30 resultant and an explicit F19 polynomial Bezout identity. The c0=0 branch is unaffected and remains the precise open branch.
+The subsequent E2/resultant file resolves the omitted mixed phases in the nonzero-active branch. The further [E2--E5 proof](degree20_m5_r6_mask467_full_exclusion_E2_E5_20261229.md) and [deeper-root verifier](degree20_m5_r6_mask467_deeper_branch_bezout_20261229.js) resolve the all-zero-active branch. This audit is retained to document the original coverage error and its exact resolution.
