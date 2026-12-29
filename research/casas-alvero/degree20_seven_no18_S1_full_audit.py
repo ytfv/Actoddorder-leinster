@@ -1,4 +1,4 @@
-"""Exact full first-order-fibre and quadratic-G exclusion for seven-support S1."""
+"""Exploratory full first-order fibre and raw quadratic-G check for seven-support S1.\n\nThe script does not include the first Hensel corrections to the leading\nresidues. Those corrections can contribute through G_1 at the same order\nas G_2, so the raw G_2 nonvanishing test is not an exclusion certificate.\n"""
 from itertools import product
 import random
 from math import comb
@@ -257,4 +257,4 @@ assert eligible == 104720
 print("GF(19^14) is a field; Z^17+Z-2 has 17 simple roots.")
 print("The centroid fibre 14a+12c+12d=0 is exactly a=c=d.")
 print("After the two-distinct-nonzero-shift obstruction, 104720 assignments remain.")
-print("The exact quadratic homogeneous part of G is nonzero on all 104720 assignments.")
+print("Raw G_2 is nonzero on all 104720 leading-residue assignments; this is not a Hensel-lift exclusion.")
