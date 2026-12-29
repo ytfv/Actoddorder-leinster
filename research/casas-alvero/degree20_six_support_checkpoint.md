@@ -6,10 +6,6 @@ Using the initial binomial, p=19, and direct p=13 filters, followed by the corre
 - [2,4,10,12,18,19] and [3,4,10,13,18,19] (H3-unit cases A and B).
 - [2,4,10,17,18,19] and [4,10,16,17,18,19] (higher-degeneracy cases C and D).
 
-Using the previously documented binomial pruning, mod19 first-order centroid witness equations and triple reductions at p13, the algebra track reported reducing size six to 13 support candidates. Nine with unit H2/19 were reportedly excluded via an exact linear/quadratic/cubic Hensel sieve; audit before citing this exclusion. Four harder support configurations remain:
-- [2,4,10,12,18,19] and [3,4,10,13,18,19] (H2 all-one constant exactly zero; H3/19 unit).
-- [2,4,10,17,18,19] and [4,10,16,17,18,19] (H2 and H3 all-one constants exactly zero).
-
 Throughout, normalize the derivative-one witness \(r_{19}=1\). All present nonzero witnesses reduce to 1 modulo 19. Write witness deviations \(X_m=r_m-1\), normalized coefficients \(c_m=a_m/\binom{20}{m}\), recurrence \(c_0=1,\ c_m=-\sum_{j<m}\binom mj c_j(1+X_m)^{m-j}\). Fix \(c_{19}\) using \(H_1(1)=0\). Put \(G=f(1)/19\) and \(A_k=H_k(f)(1)/19\) for \(2\le k\le18\). These are integral coefficient polynomials in the deviations; e.g.
 \[
 G=-1+\sum_{m<19,m\in S}\frac{\binom{20}m-20\binom{19}m}{19}c_m,\qquad
@@ -88,7 +84,7 @@ If d,e both nonzero, let r=d/e. Necessary R(r)=−2r^18+6r^17+4r²+3r+8=0. Facto
 - For r=1, P0=4Z^17+5Z²−Z+11, factors of squarefree part [10,1],[6,1],[18,1],[9,12,16,5,15,13,1],[8,3,16,1],[4,12,7,4], repeated roots 9,13. GF19^6 enumeration yielded 16 triples with 4a−2b−c=1; rational (1,1,1) violates witness-type; simple-root tuples reportedly all fail second order. Three repeated patterns (0,9,0),(9,13,9),(13,0,13). Here w17=w18 because residue1 is simple. Set h4=5,h5=4,h6=11, B4=(6,4,12)·r, B5=(16,13,3)·r, A=6−4Z+Z², B=20−10Z+Z³, C=45−20Z+Z⁴. Computed \(P_1=B_4(A-3Z^{17})+h_5(B-11Z^{17})-3h_4Z^{17}(Z-1)\), \(P_2=B_5(B-11Z^{17})+h_6(C-26Z^{17})+(-3B_4-11h_5+3h_4)Z^{17}(Z-1)\) at repeated roots. Corrections V solve \(P_0''(r)/2 V^2+P_1'(r)V+P_2(r)=0\). For (0,9,0), Q9=[6,13,4], Gquadratic=14; for (9,13,9), Q9=[15,13,4], Q13=[2,9,6], Gquadratic=3; for (13,0,13), Q13=[12,9,6], Gquadratic=2. Enumeration over GF19² reportedly gives no solution of \(4V_a-2V_b-V_c+G_\mathrm{quad}=0\).
 - For degree-17 r, K=GF19[r]. Pnorm=(6−2r)Z^17+5Z²−rZ+8+3r is squarefree, DDF gives four K roots and one degree13 irreducible factor. Degree13 roots cannot participate in a ≤3-term nontrivial K-linear relation: K-Frobenius σ has order13, and \(\Phi_{13}\) irreducible over K (ord_13(19^17)=12); apply σ−1 to a sparse relation among conjugates of the irreducible-factor root to obtain a degree≤12 polynomial divisible by Φ13, impossible unless zero. No nonempty subset of [4,−2,−1] sums to zero mod19. Thus enumerate K roots 1,r,u,v (plus zero), with u=[10,10,13,18,12,14,3,17,7,11,5,1,8,2,9,14,4], v=[7,13,13,0,12,5,5,0,4,14,5,13,13,9,10,7,16] in ascending powers of r. Only (r,r,r) satisfies 4a−2b−c=r. By simple residue uniqueness w2=w4=w10=w17, common shift W. Quadratic G becomes 11W²+16Wt+11t² mod19, t=w18−1; because W/t reduces to r of degree17, this cannot vanish.
 
-The specialist reports all C branches excluded. Continue independent proof audit, especially exceptional-root valuations, repeated-residue correction and sparse Frobenius argument, and reimplement finite-field factorizations and tuple checks. Case D remains genuinely unresolved; do not assert the six-support theorem yet.
+The later C-branch audits reproduce the finite-field arithmetic, but exceptional-root valuations, repeated-residue corrections, and the sparse Frobenius argument still need a consolidated proof audit. Case D now has independent arithmetic checks across its affine branches; its initial-form/valuation applicability remains a separate obligation.
 
 
 ### Reproducible degree-17 factor certificate and double-root precision
@@ -110,12 +106,12 @@ This independently checks the finite-field and Taylor arithmetic only. The Newto
 
 The two H3-unit cases A and B above have now been independently reproduced in [degree20-six-support-hensel-audit.py](degree20-six-support-hensel-audit.py). The script constructs the splitting field explicitly, verifies all 17 roots of the initial polynomial, reproduces the 49 and 289 compatible residue tuples, checks the double-root sign condition, and finds no second-order survivors. The exact Taylor coefficients used in these tests are independently checked in [degree20-six-support-taylor-audit.py](degree20-six-support-taylor-audit.py).
 
-This closes the finite-arithmetic reproduction gap for A and B, conditional on the stated Newton-polygon/Hensel expansions. It does not independently establish those expansions from the original characteristic-zero witness equations. Cases C and D remain the active mathematical frontier; their higher-degeneracy residue branches and lifting conditions are not yet independently verified.
+This closes the finite-arithmetic reproduction gap for A and B, conditional on the stated Newton-polygon/Hensel expansions. It does not independently establish those expansions from the original characteristic-zero witness equations. Cases C and D remain the active hard supports; later scripts recheck most of their residue-field branches, but their initial-form reductions and common characteristic-zero lifting bridge still need a hostile audit.
 
 
 ## Final D branch checkpoint (candidate size-six exclusion)
 
-Specialist reports all branches of D=[4,10,16,17,18,19] excluded. The coordinator independently reproduced the highest-degree generic ring calculation and its final gcd certificates. Other branch arithmetic and the full applicability proof still require a consolidated independent audit. Do not claim the whole degree-20 case.
+The finite-field arithmetic for the branches of D=[4,10,16,17,18,19] now has independent scripts for the deep-zero, affine, and generic quotient-ring cases. These checks remain conditional on the case-D initial-form and exceptional-shift reductions; the full applicability proof still requires a consolidated hostile audit. Do not claim the whole degree-20 case.
 
 Here first five scaled shifts are (a,b,c,d,e) at indices 4,10,16,17,18. G gradient=(18,2,18,0,0), quadratic
 \(8a^2+15b^2+7ab+13c^2+15ac+bc+2d^2+15cd\).
@@ -148,7 +144,7 @@ Coordinate computation using ordinary exact JS integer modular arithmetic verifi
 - In \(\mathbb F_{19}[d]/M\), construct c by extended Euclid for B. Synthetic divide P(X) and P(2X−c) by X−c (zero remainders). Apply Euclidean algorithm in X, checking gcd of each leading coefficient with M. For nonunit, split squarefree M and restart on each factor, reducing the original divided polynomials. Independently reproduced single split on factor [3,17,1] (ascending), with degree2 and degree303 children; terminal gcd degree0 in both (7 and 8 loop iterations). Thus gcd(P,P(2X−c)) has exactly the root c across M, and nonzero tests exclude a or b=0. Simplicity forces a=b=c to correspond to an actual common witness.
 - gcd(M, Gquadratic after identifying a=b=c = \(2c^2+15cd+2d^2\)) is the degree17 polynomial F=[7,2,17,8,1,4,0,18,13,7,15,17,8,1,4,0,18,1] ascending. Reducing c modulo F gives exactly [0,1], i.e. c=d. Since P'(c) unit, w17 also equals the same actual witness. Substituting first four shifts W and last t in G gives vanishing linear and quadratic modulo19 and cubic \(2W^3+13W^2t+6Wt^2+17t^3\). Exact gcd(F,17+6d+13d²+2d³)=1 verified independently. This excludes the latest generic branch, conditional on earlier root-lifting and coefficient identities (which must be audited).
 
-Specialist reports all six-index supports excluded, candidate bound ≥7 nonleading coefficients (≥8 total terms) in centered degree20. No general degree20 conclusion. The generic degree305 quotient-ring calculation was independently reproduced by the coordinator; full Lean certificate and earlier-branch reproduction outstanding.
+The branch-level arithmetic now supports excluding all six-index coefficient supports, conditional on the common Newton-polygon and exceptional-shift reductions. The characteristic-zero applicability bridge and a full Lean certificate remain outstanding. This is not a degree-20 conclusion.
 
 
 ## Independent D-branch audit
