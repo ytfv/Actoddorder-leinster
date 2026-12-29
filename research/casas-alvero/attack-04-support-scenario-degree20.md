@@ -1,4 +1,4 @@
-# Attack 04 — support/scenario elimination in degree 20
+# Attack 04B — support/scenario elimination in degree 20
 
 **Status:** exact finite-slice exclusion; not a proof of the degree-20 case or of the full conjecture.  
 **Status date:** 2026-12-29.  
