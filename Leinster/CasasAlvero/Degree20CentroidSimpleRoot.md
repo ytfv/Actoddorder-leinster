@@ -99,7 +99,7 @@ so there are exactly
 \]
 such supports, rather than the 2,990 supports obtained by allowing \(1\le\min S\le10\).
 
-Sixteen support-four configurations now have complete exclusions: \(\{1,2,3,u\}\) for \(u=4,\ldots,18\), and \(\{1,2,4,5\}\). The singular and coincident-witness branches have been reduced for all 680 supports; the distinct-endpoint generic branch remains open for 664 supports.
+Twenty-nine support-four configurations now have complete exclusions: \(\{1,2,3,u\}\) for \(u=4,\ldots,18\), and \(\{1,2,4,u\}\) for \(u=5,\ldots,18\). The singular and coincident-witness branches have been reduced for all 680 supports; the distinct-endpoint generic branch remains open for 651 supports.
 
 ## Formal interface
 
