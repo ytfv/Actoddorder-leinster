@@ -167,6 +167,21 @@ For the full-root case \(t=r\), the exact counts are:
 
 The complete 27-row census for all \(1\le t\le r\le7\) is saved in `selected_tensor_functional_digraph_rank_audit.csv`. The theorem, not this bounded enumeration, proves the all-\(t\) bound.
 
+### Exact specialization stress test
+
+The generic rank statement cannot be extended to all distinct-root configurations, even when the selected labels are exactly the interior labels of a root hull. Take five collinear distinct roots
+\[
+(a_1,a_2,a_3,a_4,a_5)=(0,1,2,3,4)
+\]
+with equal multiplicities, and select the three interior labels (I=\{2,3,4\}). The tensor dimension is (D=4^3=64), and there are 64 maps (phi). At this special configuration their eigenvalues have only the 18 distinct values
+\[
+\{-18,-12,-9,-8,-6,-4,-3,-2,-1,1,2,3,4,6,8,9,12,18\},
+\]
+with maximum eigenvalue multiplicity 8. Thus the specialized leading Krylov rank is 18, not the generic full rank 64 predicted for (t=3).
+
+This is an exact specialization calculation, not a Casas–Alvero polynomial: no common-root derivative conditions are asserted. It shows that the fact “all selected labels lie in the relative interior” alone does not protect generic observability rank. Any argument using (1) or (2) at an actual CA tuple must separately rule out these special algebraic collision loci using the CA equations.
+
+
 ## Relation to the unrestricted conjecture and remaining obstacle
 
 The result says that the leading tensor observation is generically close to full rank: its row-Krylov rank is at least \(D/2^{O(t)}\), and it is exactly \(D\) for \(t\le3\). Thus a proposed improvement to the finite-window tensor bound cannot get a substantially smaller observability rank merely by generic algebraic compression of the selected tensor.
