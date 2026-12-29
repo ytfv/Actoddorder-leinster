@@ -122,7 +122,7 @@ U_3(T)&=T^2(T-1)(T-4).
 \end{aligned}
 \]
 
-After substituting \(X^5\), their residue-cluster masses are respectively \((5,10,5)\), \((5,5,10)\), and \((10,5,5)\). Since the centroid label 0 has multiplicity one, neither U1 nor U2 can supply the required residue-zero cluster of mass 5. The only compatible quartic is U3, with labelled root-residue assignments
+After substituting \(X^5\), their residue-cluster masses are respectively \((5,10,5)\), \((5,5,10)\), and \((10,5,5)\). For U1 and U2 the residue-zero cluster would have mass 5. But no subset of the labelled multiplicities (1,1,2,5,5,6) that contains the centroid label 0 of weight 1 sums to 5: the remaining labels of weights 1 and 2 contribute at most 3 below 5, while adding any weight-5 or weight-6 label exceeds 5. Thus neither U1 nor U2 is compatible. For U3 the residue-zero cluster has mass 10, and the only subset containing label 0 with that mass is {0,1,2,5}. The compatible quartic is U3, with labelled root-residue assignments
 
 \[
 (0,0,0,1,4,0)
