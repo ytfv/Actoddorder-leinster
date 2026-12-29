@@ -1165,3 +1165,83 @@ theorem shear_bound {H : Subgroup S} (h : NoUnipotents H)
 #print axioms shear_bound
 end
 end Springer
+
+namespace Springer
+open Matrix
+noncomputable section
+variable {G : Type*} [Group G]
+
+lemma character_trivial (h : SpringerProperty G) (χ : G →* ℂ) (g : G) :
+    χ g = 1 := by
+  let δ : G →* CM 1 :=
+    { toFun := fun a => Matrix.of (fun _ _ => χ a)
+      map_one' := by
+        ext i j
+        fin_cases i
+        fin_cases j
+        simp
+      map_mul' := by
+        intro a b
+        ext i j
+        simp [Matrix.mul_apply] }
+  have e := ((h 1 (by decide)).2 1 δ (dim_one _) (dim_one _)).trace_eq g
+  simp [Matrix.trace, Matrix.diag] at e
+  exact e
+
+/-- The usual embedding of the rational circle in the real circle. -/
+def rationalCircle : AddCircle (1 : ℚ) →+ AddCircle (1 : ℝ) :=
+  QuotientAddGroup.lift (AddSubgroup.zmultiples (1 : ℚ))
+    ((QuotientAddGroup.mk' (AddSubgroup.zmultiples (1 : ℝ))).comp
+      (Rat.castHom ℝ).toAddMonoidHom) (by
+        intro x hx
+        obtain ⟨n, rfl⟩ := AddSubgroup.mem_zmultiples_iff.mp hx
+        change (((↑(n • (1 : ℚ)) : ℝ)) : AddCircle (1 : ℝ)) = 0
+        apply AddCircle.coe_eq_zero_iff.mpr
+        exact ⟨n, by simp⟩)
+
+lemma rationalCircle_kernel (x : AddCircle (1 : ℚ)) (hx : rationalCircle x = 0) :
+    x = 0 := by
+  induction x using QuotientAddGroup.induction_on with
+  | _ q =>
+    change ((q : ℝ) : AddCircle (1 : ℝ)) = 0 at hx
+    obtain ⟨n, hn⟩ := AddCircle.coe_eq_zero_iff.mp hx
+    change (q : AddCircle (1 : ℚ)) = 0
+    apply AddCircle.coe_eq_zero_iff.mpr
+    refine ⟨n, ?_⟩
+    simp only [zsmul_eq_mul, mul_one] at hn ⊢
+    exact_mod_cast hn
+
+/-- The representation hypothesis forces perfectness even for infinitely
+    generated groups. Use characters into ℚ/ℤ to separate the abelianization. -/
+theorem perfect (h : SpringerProperty G) : Group.IsPerfect G := by
+  apply (Group.subsingleton_abelianization_iff_isPerfect (G := G)).mp
+  have trivial (a : Abelianization G) : a = 1 := by
+    obtain ⟨g, rfl⟩ := Abelianization.surjective_of G a
+    change Additive.ofMul (Abelianization.of g) = (0 : Additive (Abelianization G))
+    apply CharacterModule.eq_zero_of_character_apply
+    intro c
+    let f (x : G) := rationalCircle (c (Additive.ofMul (Abelianization.of x)))
+    have fmul (x y : G) : f (x * y) = f x + f y := by
+      simp [f, map_mul, map_add]
+    have fone : f 1 = 0 := by simp [f]
+    let χ : G →* ℂ :=
+      { toFun := fun x => Circle.coeHom (AddCircle.toCircle (f x))
+        map_one' := by simp [fone]
+        map_mul' := fun x y => by rw [fmul, AddCircle.toCircle_add, map_mul] }
+    apply rationalCircle_kernel
+    apply AddCircle.injective_toCircle (one_ne_zero : (1 : ℝ) ≠ 0)
+    rw [AddCircle.toCircle_zero]
+    apply Subtype.ext
+    exact character_trivial h χ g
+  exact ⟨fun a b => (trivial a).trans (trivial b).symm⟩
+
+lemma whole_of_commutators [Group.IsPerfect G] (H : Subgroup G)
+    (h : ∀ x y : G, x * y * x⁻¹ * y⁻¹ ∈ H) (g : G) : g ∈ H := by
+  have hl : commutator G ≤ H := by
+    rw [commutator_def, Subgroup.commutator_le]
+    exact fun x _ y _ => h x y
+  exact hl (Group.IsPerfect.mem_commutator (g := g))
+
+#print axioms perfect
+end
+end Springer
