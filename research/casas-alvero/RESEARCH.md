@@ -136,3 +136,12 @@ The project is running sustained active research every 30 minutes, using availab
 - Added [tensor_observability_audit.md](tensor_observability_audit.md), independently re-deriving the root-indexed generating functions, companion recurrence, determinant threshold, observability row-span argument, and backward specialization. No gap was found in that central finite-dimensional argument during this pass.
 - The concrete quantitative bottleneck is now explicit: the bound uses only the ambient tensor dimension \(D=(r-1)^r\). The observability rows are decomposable tensors with all factors driven by the same shift and built from the same root-difference data. Seek a structural bound on their span dimension or a lower-degree nonzero minor.
 - The unrestricted obstruction remains unchanged: fixed-root-count families are controlled, but no mechanism converts an arbitrary single CA counterexample into an unbounded-degree family with bounded root count. Do not describe the tensor result as a proof of the conjecture.
+
+
+## Correction: degree-20 support size five, 29 December 2026
+
+The initial all-unit \(p=19\) specialization was too restrictive: the four witnesses indexed by \(S\setminus\{19\}\) need not all reduce to \(1\). The correct reduction has \(\bar f=X(X-1)^{19}\), forces \(r_{19}\equiv1\pmod{19}\), and allows each of the other four witnesses to reduce independently to \(0\) or \(1\). Enumerating all 16 patterns, together with the necessary first-order condition \(\sum_{m\in S\setminus\{19\}}m b_m\equiv1\pmod{19}\), leaves **28** five-element supports, not five.
+
+The corrected result is in [size5_filter.js](size5_filter.js), with an independent standard-library Python reproduction in [size5_residue_filter.py](size5_residue_filter.py) and the full audit in [size5_filter_audit.md](size5_filter_audit.md). CI now runs both exact residue enumerations. The earlier five-support list is superseded and must not be used as a necessary restriction. The 28 supports are only survivors of a necessary residue filter; none has been shown to occur, and the full degree-20 case remains open.
+
+The Taylor experiment in [size5_taylor.py](size5_taylor.py) is restricted and exploratory, not a proof of the remaining cases. The next step is to retain independent higher-order \(19\)-adic lifts for every unit-residue witness across all 28 supports and all admissible residue patterns.
