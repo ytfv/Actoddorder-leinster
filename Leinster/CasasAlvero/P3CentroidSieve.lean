@@ -13,6 +13,8 @@ set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 
 namespace Leinster.CasasAlvero.P3
+ 
+open Polynomial
 
 /-- All set partitions of a list, with blocks ordered by their least element. -/
 def insertIntoOneBlock (x : Nat) : List (List Nat) → List (List (List Nat))
