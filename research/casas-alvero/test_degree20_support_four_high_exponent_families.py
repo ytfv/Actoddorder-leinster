@@ -12,6 +12,19 @@ class Degree20HighExponentSupportFourTests(unittest.TestCase):
         self.assertEqual(centred_support((1, 2, 3, 4)), (16, 17, 18, 19))
         self.assertEqual(centred_support((1, 2, 4, 5)), (15, 16, 18, 19))
 
+    def test_each_declared_family_enumerates_its_own_supports(self):
+        expected = {
+            "123": {(1, 2, 3, u) for u in range(4, 19)},
+            "124": {(1, 2, 4, u) for u in range(5, 19)},
+            "125": {(1, 2, 5, u) for u in range(6, 19)},
+        }
+        observed = {
+            family: set(support_cases(family))
+            for family in expected
+        }
+        self.assertEqual(observed, expected)
+        self.assertEqual(sum(len(supports) for supports in observed.values()), 42)
+
     def test_all_forty_two_supports_exactly_excluded(self):
         result = run_audit()
         self.assertEqual(result["supports_checked"], 42)
