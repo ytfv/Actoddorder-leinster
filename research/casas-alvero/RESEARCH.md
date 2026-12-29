@@ -444,3 +444,13 @@ Added [unbounded_root_count_quotient_and_load_bounds.md](unbounded_root_count_qu
 - The existing ModularSupport.lean supplies Lucas/expand-contract foundations, but the full quotient theorem, deficiency-one classification, and all-label Pascal extension are not yet Lean-formalized. No unrestricted proof is claimed.
 
 The same note proves a useful low-deficiency sharpening: if \(\delta<2q\), the quotient has exactly two blocks of weights \((m-1,1)\), and its first Hasse equation forces \(m=n/q\equiv1\pmod p\). Thus \(n/q\not\equiv1\pmod p\) implies \(\delta\ge2q\). In the exceptional congruence class, the light block pulls back to an original labelled subset of total multiplicity \(q\) containing the index-\(q\) witness. This still does not eliminate the exceptional case.
+
+## 2026-12-29 — exact derivative run-length lemma and coarse p-adic obstruction
+
+Added [run_length_cluster_obstruction.md](run_length_cluster_obstruction.md).
+
+For the reversed Hasse derivatives \(P_k=f^{[n-k]}\), the exact chain identity is \(P_{k+1}'=(n-k)P_k\). If one fixed root label witnesses every index in an interval \(u,\ldots,v\), then \((X-a_i)^{v-u+1}\mid P_v\). In particular, an initial run of length \(s\) must be the centroid label and forces \(P_s=\binom ns(X-c)^s\), hence vanishing of the first \(s\) centered coefficients/power sums. This is an unconditional characteristic-zero lemma.
+
+The note also gives a sharp *coarse constraint model* with \(\delta=q=p^e\): an abstract two-block residue profile of masses \((n-q,q)\), three convex-hull boundary labels, all high-order witness labels interior, a witness set meeting both residue blocks (hence the coarse full-diameter condition), and an allocation satisfying every all-label Pascal budget, but with maximum consecutive witness-label run equal to one. The residue-block profile is stipulated abstractly; no algebraic realization of the combined complex geometry and p-adic partition is claimed. This is not a CA polynomial or a counterexample to the conjecture. It shows that the p-adic block mass, diameter, boundary, and Pascal-count constraints alone cannot force a long run at one original label. The proposed run/pigeonhole bridge must therefore be redesigned to use the exact lift-level equations \(P_k(a_{i_k})=0\) for changing labels inside a cluster, for example via a divided-difference/Hensel invariant.
+
+No unrestricted proof, degree-\(n\) exclusion, or characteristic-zero counterexample is claimed.
