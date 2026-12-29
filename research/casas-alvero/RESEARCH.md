@@ -743,3 +743,15 @@ For the nonzero-active phase \((\alpha_8,\alpha_{10},\alpha_{18})=(1,1,1)\), the
 In the all-zero-active branch, \(H_0(z)=z(1-z^{13})\), so thirteen nonzero root phases are also available. The deeper-branch script enumerates only assignments \(y_i\in\{0,t\}\) and does not include those phases. The current Bézout certificates are valid for their specialised assignments, but they do not exclude the omitted mixed-phase branches. See degree20_m5_r6_mask467_phase_coverage_audit_20261229.md and its exact F19 audit script.
 
 **Status correction:** keep \(J=467\) OPEN pending a complete mixed-phase enumeration with the \(p=17,p=5,p=2\) actual witness-root identities retained. The audit does not exhibit a characteristic-zero CA polynomial and is not a counterexample.
+
+
+## Degree 20 M=5, r=6, mask 1555: nonzero-active phase excluded (29 December 2026)
+
+The exact first and second homogeneous terms of the normalized \(E=f(1)/19\) recurrence have been recomputed for mask \(J=1555\). In the branch with a nonzero active outer phase, the first equation \(8\alpha_8+11\alpha_{18}=0\) forces \(\alpha_8=\alpha_{18}\ne0\); after taking \(q=y_8\), simple-root Hensel uniqueness gives \(y_8=y_{18}=q\). The outer phase polynomial is \(H_0(Z)=Z-6+5Z^{14}\), and the order-\(q^2\) coefficient of \(E\) reduces to
+\[
+Q(a,b,c)=9a^2+a+3b^2+13b+3c^2+13c+11,\qquad
+a,b,c\in\{0\}\cup\{H_0=0\}.
+\]
+An exact computation in \(\mathbb F_{19^{15}}\) checks the full 15-element phase set and all 3375 triples; the product of all \(Q\)-values is the nonzero scalar \(8\). Thus this branch of \(J=1555\) is excluded by the valuation comparison \(v_{19}(q)=1/13\). The standalone verifier is [degree20_m5_r6_mask1555_nonzero_phase_E2_20261229.py](degree20_m5_r6_mask1555_nonzero_phase_E2_20261229.py), and the proof is [degree20_m5_r6_mask1555_nonzero_phase_E2_20261229.md](degree20_m5_r6_mask1555_nonzero_phase_E2_20261229.md).
+
+**Precise gap:** the all-zero-active branch has \(H_0(Z)=Z(1-Z^{13})\), so zero outer phase may hide a deeper nonzero witness. This certificate does not cover that branch. The other four r=6 centroid-\(y_5\) masks, higher-\(r\) M=5 cases, M=4,3,2, and degree 20 as a whole remain open. No full-mask exclusion is claimed.
