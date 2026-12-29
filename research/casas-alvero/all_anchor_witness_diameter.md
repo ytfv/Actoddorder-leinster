@@ -120,7 +120,7 @@ triangle inequality gives
 \leq \frac{2n}{\log(3/2)}\operatorname{diam}_{\infty}(W).}
 \tag{6}
 \]
-For the small skeleton \(W_\alpha\) above, \(\alpha\in W_\alpha\), so (7) applies.
+For the small skeleton \(W_\alpha\) above, \(\alpha\in W_\alpha\), so (6) applies.
 
 This is a **lower** comparison for the witness skeleton. The independent branch theorem in archimedean_witness_variance.md supplies the complementary **upper** comparison
 \[
