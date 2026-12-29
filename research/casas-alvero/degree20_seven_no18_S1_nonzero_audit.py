@@ -286,8 +286,29 @@ for iu in range(1, 18):  # a=c=d is a nonzero simple residue u
                 checked += 1
 
 assert checked == 17 * (18 ** 3) == 99144
+
+# Conditional leading-term check for the a=0 branch.  If a zero residue
+# is shown by the exact double-root factor to be the normalized root itself,
+# the two-value certificate forces b,e,f to contain at least two distinct
+# nonzero residues.  Exhaust that remaining fibre separately; this is only
+# a raw G2 check until the zero-residue lifting lemma is established.
+zero_branch_checked = 0
+for ib, b in enumerate(choices):
+    for ie, e in enumerate(choices):
+        for iff, f in enumerate(choices):
+            distinct_nonzero = {
+                choices[k] for k in (ib, ie, iff) if choices[k] != ZERO
+            }
+            if len(distinct_nonzero) < 2:
+                continue
+            indices = (0, ib, 0, 0, ie, iff)
+            assert evaluate_G2(indices) != ZERO
+            zero_branch_checked += 1
+assert zero_branch_checked == 5712
+
 print("GF(19^14) is a field; Z^17+Z-2 has 17 distinct simple nonzero roots.")
 print("The full first-order centroid fibre is a=c=d; the a!=0 part has 99,144 assignments.")
 print("For a!=0, Hensel uniqueness identifies the actual a,c,d witness roots.")
 print("Their combined linear G-term is 19-divisible; all 99,144 quadratic G2 values are nonzero.")
-print("Thus every a!=0 first-order branch is excluded. The a=0 double-residue branch remains open.")
+print("Conditional a=0 G2 check: all 5,712 assignments with two distinct nonzero b,e,f have nonzero G2.")
+print("The zero-residue lifting lemma is still required before this conditional check excludes a=0.")
