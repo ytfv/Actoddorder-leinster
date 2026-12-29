@@ -14,6 +14,9 @@ on:
       - ".github/workflows/casas-alvero-six-root-common-prime.yml"
   pull_request:
     paths:
+      - "research/casas-alvero/degree20_six_root_assignmentwise_prime.py"
+      - "research/casas-alvero/test_degree20_six_root_assignmentwise_prime.py"
+      - "research/casas-alvero/attack-14-witness-case-dependent-primes.md"
       - "research/casas-alvero/degree20_six_root_balanced_333335.py"
       - "research/casas-alvero/test_degree20_six_root_balanced_333335.py"
       - "research/casas-alvero/degree20_six_root_common_prime.py"
@@ -51,6 +54,8 @@ jobs:
           python research/casas-alvero/degree20_six_root_common_prime.py
           --partition 3,3,3,3,3,5 --primes 19
           --output fixed_prime_5_3_profile.json
+      - name: Test complete witness-case orbit coverage and assignment-wise prime control
+        run: python -m unittest discover -s research/casas-alvero -p "test_degree20_six_root_assignmentwise_prime.py" -v
       - name: Upload the reproducible profile certificate summaries
         uses: actions/upload-artifact@v4
         with:
