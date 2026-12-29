@@ -127,6 +127,68 @@ def hasse_witness_equation(
     return e[q]
 
 
+def hasse_witness_equation_moments(
+    multiplicities: tuple[int, ...],
+    witness_root: int,
+    derivative_order: int,
+    prime: int,
+    variables=None,
+) -> sp.Poly:
+    """Build the same equation via weighted moments and Newton identities.
+
+    Let mu_r = sum_j m_j * alpha_j**r and let
+    p_r(t) = sum_l m_l * (t-alpha_l)**r. With the centroid condition
+    mu_1 = 0, the binomial theorem computes p_r from mu_0,...,mu_r.
+    Newton's identities then recover e_(20-k) of the root-difference
+    multiset. This avoids expanding a product with up to 20 repeated factors.
+    """
+    if len(multiplicities) != ROOT_COUNT or sum(multiplicities) != DEGREE:
+        raise ValueError("expected six positive multiplicities summing to 20")
+    if not 0 <= witness_root < ROOT_COUNT:
+        raise ValueError("witness_root must be in range(6)")
+    if derivative_order not in DERIVATIVE_ORDERS:
+        raise ValueError("derivative_order must be one of 15, 16, 17, 18")
+    if derivative_order < multiplicities[witness_root]:
+        raise ValueError("selected derivative order must be at least the root multiplicity")
+
+    roots = root_positions(multiplicities, prime, variables)
+    gens = roots[0].gens
+    zero = sp.Poly(0, *gens, modulus=prime)
+    one = sp.Poly(1, *gens, modulus=prime)
+    target = DEGREE - derivative_order
+    moments = [
+        sum(
+            (multiplicities[j] * roots[j] ** r for j in range(ROOT_COUNT)),
+            zero,
+        )
+        for r in range(target + 1)
+    ]
+    t = roots[witness_root]
+    power_sums: list[sp.Poly] = [zero]
+    for r in range(1, target + 1):
+        value = zero
+        for s in range(r + 1):
+            value += (
+                (-1) ** s
+                * sp.binomial(r, s)
+                * t ** (r - s)
+                * moments[s]
+            )
+        power_sums.append(value)
+
+    elementary: list[sp.Poly] = [one]
+    for degree in range(1, target + 1):
+        numerator = zero
+        for r in range(1, degree + 1):
+            numerator += (
+                (-1) ** (r - 1)
+                * elementary[degree - r]
+                * power_sums[r]
+            )
+        elementary.append(numerator.mul_ground(pow(degree, -1, prime)))
+    return elementary[target]
+
+
 def equations_for_assignment(
     multiplicities: tuple[int, ...],
     witnesses: tuple[int, int, int, int],
