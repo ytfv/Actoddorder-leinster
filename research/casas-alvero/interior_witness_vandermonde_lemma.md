@@ -28,25 +28,25 @@ Translate a to zero and write
 \[
 f(X)=X^{m_a}\prod_{j=1}^{r-1}(X-x_j)^{m_j},
 \]
-where the x_j are distinct and nonzero. The Taylor identity
+where the x_j are distinct and nonzero. Define
 \[
-f(X+Z)=\sum_{\ell=0}^n f^{[\ell]}(X)Z^\ell
+G(T)=\prod_{j=1}^{r-1}(1-x_jT)^{m_j}.
 \]
-shows that, after removing the factor Z^{m_a}, the coefficients of
+The exact reverse-polynomial identity is
 \[
-G(Z)=\prod_{j=1}^{r-1}(1-Z/x_j)^{m_j}
+f(X)=X^nG(1/X).
 \]
-in degrees 1,...,δ vanish. Equivalently, for the nonzero distinct numbers y_j=1/x_j, the elementary symmetric coefficients e_1,...,e_δ of the multiset containing y_j with multiplicity m_j are zero.
+Consequently, the coefficient of X^{n-k} in f, which is f^{[n-k]}(0), is exactly the coefficient g_k of T^k in G. Thus g_1=...=g_δ=0. Equivalently, the elementary symmetric coefficients e_1,...,e_δ of the multiset containing x_j with multiplicity m_j are zero.
 
-Put s=r−1 and let p_ℓ=Σ_j m_j y_j^ℓ. Newton's identities imply p_ℓ=0 for every 1≤ℓ≤min(δ,s), because e_1,...,e_ℓ all vanish. If δ≥s, then
+Put s=r−1 and let p_ℓ=Σ_j m_j x_j^ℓ. Newton's identities imply p_ℓ=0 for every 1≤ℓ≤min(δ,s), because e_1,...,e_ℓ all vanish. If δ≥s, then
 \[
-\sum_{j=1}^s m_j y_j^\ell=0\qquad(1\le\ell\le s).
+\sum_{j=1}^s m_j x_j^\ell=0\qquad(1\le\ell\le s).
 \]
-The coefficient matrix is (y_j^ℓ)_{1≤ℓ,j≤s}. Its determinant is
+The coefficient matrix is (x_j^ℓ)_{1≤ℓ,j≤s}. Its determinant is
 \[
-\left(\prod_{j=1}^s y_j\right)\prod_{1≤i<j≤s}(y_j-y_i),
+\left(\prod_{j=1}^s x_j\right)\prod_{1≤i<j≤s}(x_j-x_i),
 \]
-which is nonzero because the y_j are distinct and nonzero. Therefore every m_j=0, contradicting positivity of the root multiplicities. So δ<s=r−1, i.e. δ≤r−2. ∎
+which is nonzero because the x_j are distinct and nonzero. Therefore every m_j=0, contradicting positivity of the root multiplicities. So δ<s=r−1, i.e. δ≤r−2. ∎
 
 The conclusion is linear in the number of distinct roots and improves the generic tensor estimate in this stratum. In particular, if δ≥r−1, a hypothetical counterexample must have at least two distinct interior root labels.
 
@@ -54,12 +54,12 @@ The conclusion is linear in the number of distinct roots and improves the generi
 
 The preceding proof crucially uses consecutive vanishing e_1=...=e_s=0. It cannot be extended by simply counting how many coefficients g_{k,i} vanish for a given interior root i.
 
-For an exact obstruction, take q≥2 distinct q-th roots of unity y_0,...,y_{q−1}, each with multiplicity M≥1. Then
+For an exact obstruction, take q≥2 distinct q-th roots of unity x_0,...,x_{q−1}, each with multiplicity M≥1. Then
 \[
-\prod_{j=0}^{q-1}(1-y_j Z)^M=(1-Z^q)^M
-=\sum_{h=0}^M(-1)^h\binom Mh Z^{qh}.
+\prod_{j=0}^{q-1}(1-x_jT)^M=(1-T^q)^M
+=\sum_{h=0}^M(-1)^h\binom Mh T^{qh}.
 \]
-Among the first 2q coefficients, all indices except q and 2q vanish, so there are 2q−2 zero coefficients—at least q=s, the number of distinct y_j—without forcing all multiplicities to vanish. This is an exact generating-function example, not a CA counterexample. It shows that a pigeonhole argument based only on the number of scattered witness indices is invalid.
+Among the first 2q coefficients, all indices except q and 2q vanish, so there are 2q−2 zero coefficients—at least q=s, the number of distinct x_j—without forcing all multiplicities to vanish. This is an exact generating-function example, not a CA counterexample. It shows that a pigeonhole argument based only on the number of scattered witness indices is invalid.
 
 ## Consequence and next obstacle
 
