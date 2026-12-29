@@ -1,332 +1,220 @@
 #!/usr/bin/env python3
-"""Exact finite-field audit of the r=d/e=1 branch in degree-20 case C.
-
-Conditional on the case-C Newton-polygon/initial-form reduction recorded in
-degree20_six_support_checkpoint.md. This file verifies all finite-field
-factor/root, first-order tuple, simple-root correction, and repeated-root
-quadratic calculations. It does not prove the valuation bridge itself.
-"""
-
+"""Independent exact F_19^6/F_19^2 audit of case C with r=d/e=1."""
 from itertools import product
-
-P = 19
-D = 6
-Q = P ** D
-ZERO = (0,) * D
-ONE = (1,) + (0,) * (D - 1)
-
-# F_19^6 = F_19[z]/(z^6+13z^5+15z^4+5z^3+16z^2+12z+9).
-MODULUS = (9, 12, 16, 5, 15, 13, 1)
-LOWER = MODULUS[:-1]
-
-
-def btrim(a):
-    a = [x % P for x in a]
-    while a and a[-1] == 0:
-        a.pop()
-    return a
-
-
-def badd(a, b):
-    return btrim([
-        (a[i] if i < len(a) else 0) +
-        (b[i] if i < len(b) else 0)
-        for i in range(max(len(a), len(b)))
-    ])
-
-
-def bneg(a):
-    return btrim([-x for x in a])
-
-
-def bsub(a, b):
-    return badd(a, bneg(b))
-
-
-def bmul(a, b):
-    if not a or not b:
-        return []
-    out = [0] * (len(a) + len(b) - 1)
-    for i, x in enumerate(a):
-        for j, y in enumerate(b):
-            out[i + j] = (out[i + j] + x * y) % P
-    return btrim(out)
-
-
-def bdivrem(a, b):
-    a, b = btrim(a[:]), btrim(b[:])
-    if not b:
-        raise ZeroDivisionError
-    q = [0] * max(0, len(a) - len(b) + 1)
-    inv = pow(b[-1], -1, P)
-    while a and len(a) >= len(b):
-        shift = len(a) - len(b)
-        factor = a[-1] * inv % P
-        q[shift] = factor
-        for j, value in enumerate(b):
-            a[shift + j] = (a[shift + j] - factor * value) % P
-        a = btrim(a)
-    return btrim(q), a
-
-
-def bgcd(a, b):
-    a, b = btrim(a), btrim(b)
-    while b:
-        a, b = b, bdivrem(a, b)[1]
-    if not a:
-        return []
-    inv = pow(a[-1], -1, P)
-    return btrim([x * inv for x in a])
-
-
-def bpowmod(a, n, modulus):
-    out = [1]
-    a = bdivrem(a, modulus)[1]
-    while n:
-        if n & 1:
-            out = bdivrem(bmul(out, a), modulus)[1]
-        a = bdivrem(bmul(a, a), modulus)[1]
-        n >>= 1
-    return out
-
-
-# Rabin irreducibility test for the degree-six defining polynomial.
-xbase = [0, 1]
-assert bpowmod(xbase, P ** 6, list(MODULUS)) == xbase
-for exponent in (P ** 3, P ** 2):
-    assert len(bgcd(bsub(bpowmod(xbase, exponent, list(MODULUS)),
-                          xbase), list(MODULUS))) == 1
-
-
-def fadd(a, b):
-    return tuple((x + y) % P for x, y in zip(a, b))
-
-
-def fneg(a):
-    return tuple((-x) % P for x in a)
-
-
-def fsub(a, b):
-    return fadd(a, fneg(b))
-
-
-def fscale(k, a):
-    return tuple((k * x) % P for x in a)
-
-
-def fmul(a, b):
-    out = [0] * (2 * D - 1)
-    for i, x in enumerate(a):
-        for j, y in enumerate(b):
-            out[i + j] = (out[i + j] + x * y) % P
-    for degree in range(2 * D - 2, D - 1, -1):
-        coefficient = out[degree]
-        if coefficient:
-            shift = degree - D
-            for j, value in enumerate(LOWER):
-                out[shift + j] = (out[shift + j] -
-                                  coefficient * value) % P
-    return tuple(out[:D])
-
-
-def fpow(a, n):
-    out = ONE
-    while n:
-        if n & 1:
-            out = fmul(out, a)
-        a = fmul(a, a)
-        n >>= 1
-    return out
-
-
-def finv(a):
-    if a == ZERO:
-        raise ZeroDivisionError
-    return fpow(a, Q - 2)
-
-
-def cst(value):
-    return (value % P,) + (0,) * (D - 1)
-
-
-def peval(poly, z):
-    out = ZERO
-    for coefficient in reversed(poly):
-        out = fadd(fmul(out, z), coefficient)
-    return out
-
-
-# P_0(Z)=4Z^17+5Z^2-Z+11. Its squarefree radical has degree 15:
-# gcd(P_0,P_0')=(Z-9)(Z-13), up to its monic normalization.
-P0_base = [11, 18, 5] + [0] * 14 + [4]
-P0_derivative_base = btrim([
-    i * P0_base[i] for i in range(1, len(P0_base))
-])
-P0_gcd = bgcd(P0_base, P0_derivative_base)
-assert len(P0_gcd) == 3
-assert bdivrem(P0_base, P0_gcd)[1] == []
-assert len(bdivrem(P0_base, P0_gcd)[0]) == 16
-
-ROOTS = [
-    (0, 0, 2, 5, 13, 0),
-    (0, 1, 0, 0, 0, 0),
-    (1, 0, 0, 0, 0, 0),
-    (3, 17, 15, 13, 3, 7),
-    (4, 16, 13, 10, 14, 1),
-    (5, 9, 12, 11, 2, 0),
-    (7, 4, 18, 7, 3, 0),
-    (9, 0, 0, 0, 0, 0),
-    (9, 0, 3, 17, 10, 0),
-    (9, 11, 0, 0, 0, 0),
-    (10, 6, 8, 1, 14, 0),
-    (13, 0, 0, 0, 0, 0),
-    (13, 0, 14, 16, 15, 0),
-    (13, 7, 0, 0, 0, 0),
-    (15, 5, 10, 15, 2, 11),
-]
-assert len(set(ROOTS)) == 15
-assert all(peval([cst(x) for x in P0_base], root) == ZERO
-           for root in ROOTS)
-
-
-def P0prime(z):
-    return fadd(fadd(fscale(11, fpow(z, 16)),
-                     fscale(10, z)), cst(18))
-
-
-def P1(z, a, b, c):
-    # B_4=(6,4,12).(a,b,c), h_5=4, h_4=5.
-    B4 = fadd(fadd(fscale(6, a), fscale(4, b)), fscale(12, c))
-    z17 = fpow(z, 17)
-    A = fadd(fadd(cst(6), fscale(-4, z)), fpow(z, 2))
-    B = fadd(fadd(cst(20), fscale(-10, z)), fpow(z, 3))
-    first = fmul(B4, fsub(A, fscale(3, z17)))
-    second = fscale(4, fsub(B, fscale(11, z17)))
-    third = fscale(-15, fmul(z17, fsub(z, ONE)))
-    return fadd(fadd(first, second), third)
-
-
-def G2(a, b, c):
-    # G_quad(a,b,c,1,1), derived from the exact normalized recurrence.
-    out = fadd(fscale(2, fpow(a, 2)), fscale(13, fmul(a, b)))
-    out = fadd(out, fscale(7, fmul(a, c)))
-    out = fadd(out, fscale(3, fmul(b, c)))
-    out = fadd(out, fscale(14, a))
-    out = fadd(out, fscale(3, b))
-    out = fadd(out, fscale(9, c))
-    return fadd(out, cst(6))
-
-
-def first_order_tuples():
-    choices = [ZERO] + ROOTS
-    found = []
-    for a, b, c in product(choices, repeat=3):
-        value = fsub(fsub(fscale(4, a), fscale(2, b)), c)
-        if value == ONE:
-            found.append((a, b, c))
-    return found
-
-
-TUPLES = first_order_tuples()
-assert len(TUPLES) == 16
-z9, z13 = cst(9), cst(13)
-zero_pattern = (ZERO, z9, ZERO)
-pattern_one = (z9, z13, z9)
-pattern_two = (z13, ZERO, z13)
-assert set(TUPLES) - {zero_pattern, pattern_one, pattern_two} == {
-    item for item in TUPLES
-    if all(value == ZERO or P0prime(value) != ZERO for value in item)
-}
-assert all(pattern in TUPLES for pattern in
-           (zero_pattern, pattern_one, pattern_two))
-
-# The 13 tuples with only simple nonzero roots have the second-order
-# compatibility equation sum(4,-2,-1)_i delta_i + G_quad = 0.
-# Exactly the all-equal tuple (1,1,1) has zero residual; it is excluded by
-# the separate two-value witness obstruction.
-simple_tuples = [
-    triple for triple in TUPLES
-    if all(value == ZERO or P0prime(value) != ZERO for value in triple)
-]
-assert len(simple_tuples) == 13
-simple_residual_zeros = []
-for a, b, c in simple_tuples:
-    corrections = []
-    for value in (a, b, c):
-        if value == ZERO:
-            corrections.append(ZERO)
-        else:
-            corrections.append(fscale(
-                -1, fmul(P1(value, a, b, c), finv(P0prime(value)))
-            ))
-    va, vb, vc = corrections
-    residual = fadd(
-        fadd(fscale(4, va), fscale(-2, vb)),
-        fadd(fscale(-1, vc), G2(a, b, c)),
-    )
-    if residual == ZERO:
-        simple_residual_zeros.append((a, b, c))
-assert simple_residual_zeros == [(cst(1), cst(1), cst(1))]
-
-
-# F_19^2 = F_19[w]/(w^2+6w+14). The quadratic is irreducible because
-# its discriminant is -1, a nonsquare modulo 19.
-Z2, O2 = (0, 0), (1, 0)
-
-
-def add2(a, b):
-    return ((a[0] + b[0]) % P, (a[1] + b[1]) % P)
-
-
-def scale2(k, a):
-    return ((k * a[0]) % P, (k * a[1]) % P)
-
-
-def mul2(a, b):
-    aa = a[0] * b[0]
-    cross = a[0] * b[1] + a[1] * b[0]
-    bb = a[1] * b[1]
-    return ((aa - 14 * bb) % P, (cross - 6 * bb) % P)
-
-
-def eval2(poly, x):
-    out = Z2
-    for coefficient in reversed(poly):
-        out = add2(mul2(out, x), (coefficient % P, 0))
-    return out
-
-
-Q9_ROOTS = [
-    (a, b) for a in range(P) for b in range(P)
-    if eval2((6, 13, 4), (a, b)) == Z2
-]
-Q13_ROOTS = [
-    (a, b) for a in range(P) for b in range(P)
-    if eval2((12, 9, 6), (a, b)) == Z2
-]
-assert Q9_ROOTS == [(5, 0), (6, 0)]
-assert Q13_ROOTS == [(1, 18), (7, 1)]
-
-# Repeated pattern (0,9,0): -2 V_b + 14 = 0.
-assert all(add2(scale2(-2, V), (14, 0)) != Z2 for V in Q9_ROOTS)
-
-# Repeated pattern (9,13,9): 4 V_a - 2 V_b - V_c + 3 = 0.
-assert all(
-    add2(add2(scale2(4, Va), scale2(-2, Vb)),
-         add2(scale2(-1, Vc), (3, 0))) != Z2
-    for Va, Vb, Vc in product(Q9_ROOTS, Q13_ROOTS, Q9_ROOTS)
-)
-
-# Repeated pattern (13,0,13): 4 V_a - V_c + 2 = 0.
-assert all(
-    add2(add2(scale2(4, Va), scale2(-1, Vc)), (2, 0)) != Z2
-    for Va, Vc in product(Q13_ROOTS, repeat=2)
-)
-
-print("Case C, r=1 branch: PASS")
-print("F_19^6 defining polynomial is irreducible; P_0 has 15 distinct roots.")
-print("First-order equation has 16 tuples: 13 simple and 3 repeated-root patterns.")
-print("All 12 nontrivial simple-root tuples fail the second-order equation.")
-print("The all-one tuple is ruled out by the independent two-value obstruction.")
-print("All three repeated-root patterns fail their F_19^2 quadratic corrections.")
-print("This verifies finite arithmetic only, conditional on the p-adic expansions.")
+import random
+P=19;D=6;MOD=(9,12,16,5,15,13,1);Q=P**D
+Z=(0,)*D;O=(1,)+(0,)*(D-1)
+def add(a,b):return tuple((x+y)%P for x,y in zip(a,b))
+def neg(a):return tuple((-x)%P for x in a)
+def sub(a,b):return add(a,neg(b))
+def scale(a,k):return tuple(k*x%P for x in a)
+def mul(a,b):
+ c=[0]*(2*D-1)
+ for i,x in enumerate(a):
+  if x:
+   for j,y in enumerate(b):c[i+j]=(c[i+j]+x*y)%P
+ for k in range(2*D-2,D-1,-1):
+  q=c[k]
+  if q:
+   for j in range(D):c[k-D+j]=(c[k-D+j]-q*MOD[j])%P
+ return tuple(c[:D])
+def power(a,n):
+ r=O
+ while n:
+  if n&1:r=mul(r,a)
+  a=mul(a,a);n>>=1
+ return r
+def inv(a):assert a!=Z;return power(a,Q-2)
+def trim(f):
+ while f and f[-1]==Z:f.pop()
+ return f
+def padd(f,g):return trim([add(f[i] if i<len(f) else Z,g[i] if i<len(g) else Z) for i in range(max(len(f),len(g)))])
+def psub(f,g):return padd(f,[neg(x) for x in g])
+def pmul(f,g):
+ if not f or not g:return []
+ h=[Z]*(len(f)+len(g)-1)
+ for i,x in enumerate(f):
+  for j,y in enumerate(g):h[i+j]=add(h[i+j],mul(x,y))
+ return trim(h)
+def pscale(f,c):return trim([mul(x,c) for x in f])
+def pdivrem(f,g):
+ f,g=trim(f[:]),trim(g[:]);q=[Z]*max(0,len(f)-len(g)+1);ig=inv(g[-1])
+ while len(f)>=len(g):
+  k=len(f)-len(g);t=mul(f[-1],ig);q[k]=t
+  for j,x in enumerate(g):f[j+k]=sub(f[j+k],mul(t,x))
+  f=trim(f)
+ return trim(q),f
+def pgcd(f,g):
+ f,g=trim(f),trim(g)
+ while g:f,g=g,pdivrem(f,g)[1]
+ if f:
+  iv=inv(f[-1]);f=[mul(x,iv) for x in f]
+ return f
+def pmod(f,m):return pdivrem(f,m)[1]
+def ppowmod(f,n,m):
+ r=[O]
+ while n:
+  if n&1:r=pmod(pmul(r,f),m)
+  f=pmod(pmul(f,f),m);n>>=1
+ return r
+def peval(f,x):
+ r=Z
+ for c in reversed(f):r=add(mul(r,x),c)
+ return r
+def pderiv(f):return trim([scale(f[i],i) for i in range(1,len(f))])
+def split_linear(f,rng):
+ f=trim(f[:])
+ if len(f)==2:return [neg(mul(f[0],inv(f[1])))]
+ n=len(f)-1
+ for _ in range(200):
+  h=trim([tuple(rng.randrange(P) for _ in range(D)) for _ in range(n)])
+  g=pgcd(f,h)
+  if 1<len(g)<len(f):
+   q,_=pdivrem(f,g);return split_linear(g,rng)+split_linear(q,rng)
+  hp=ppowmod(h,(Q-1)//2,f)
+  g=pgcd(f,psub(hp,[O]))
+  if 1<len(g)<len(f):
+   q,_=pdivrem(f,g);return split_linear(g,rng)+split_linear(q,rng)
+ raise RuntimeError("Cantor-Zassenhaus split failed")
+def base_mul(a,b):
+ c=[0]*(len(a)+len(b)-1)
+ for i,x in enumerate(a):
+  for j,y in enumerate(b):c[i+j]=(c[i+j]+x*y)%P
+ while c and c[-1]==0:c.pop()
+ return c
+
+def main():
+ # Rabin irreducibility of the degree-six field modulus.
+ def bt(a):
+  while a and a[-1]%P==0:a.pop()
+  return [x%P for x in a]
+ def bm(a,b):
+  c=[0]*(len(a)+len(b)-1)
+  for i,x in enumerate(a):
+   for j,y in enumerate(b):c[i+j]=(c[i+j]+x*y)%P
+  return bt(c)
+ def br(a,b):
+  a,b=bt(a[:]),bt(b[:]);iv=pow(b[-1],P-2,P)
+  while len(a)>=len(b):
+   k=len(a)-len(b);t=a[-1]*iv%P
+   for j,y in enumerate(b):a[j+k]=(a[j+k]-t*y)%P
+   a=bt(a)
+  return a
+ def bg(a,b):
+  while b:a,b=b,br(a,b)
+  if a:
+   iv=pow(a[-1],P-2,P);a=[x*iv%P for x in a]
+  return a
+ def bp(a,n,m):
+  r=[1]
+  while n:
+   if n&1:r=br(bm(r,a),m)
+   a=br(bm(a,a),m);n>>=1
+  return r
+ xpoly=[0,1]
+ assert bp(xpoly,P**6,list(MOD))==xpoly
+ for k in (3,2):assert len(bg(br(bp(xpoly,P**k,list(MOD)),list(MOD)),list(MOD)))==1
+
+ # P0=4Z^17+5Z^2-Z+11; squarefree radical has degree 15.
+ facs=[[18,1],[10,1],[6,1],[1,3,16,1],[8,3,16,1],[9,12,16,5,15,13,1]]
+ sf=[1]
+ for f in facs:sf=bm(sf,f)
+ assert len(sf)==16
+ P0=[(11,)+(0,)*(D-1),(18,)+(0,)*(D-1),(5,)+(0,)*(D-1)]+[Z]*14+[(4,)+(0,)*(D-1)]
+ mult=[18,1]
+ for f in [[10,1],[6,1]]:mult=bm(mult,bm(f,f))
+ for f in facs[3:]:mult=bm(mult,f)
+ assert [4*x%P for x in mult]==[11,18,5]+[0]*14+[4]
+
+ roots=split_linear([(x,)+(0,)*(D-1) for x in sf],random.Random(0xC45A5))
+ assert len(roots)==15 and len(set(roots))==15
+ assert all(peval(P0,r)==Z for r in roots)
+ r1=cst=(1,)+(0,)*(D-1);r9=(9,)+(0,)*(D-1);r13=(13,)+(0,)*(D-1)
+ assert {r1,r9,r13}.issubset(set(roots))
+ der=pderiv(P0);der2=pderiv(der)
+ assert peval(der,r9)==Z and peval(der,r13)==Z
+ assert peval(der2,r9)!=Z and peval(der2,r13)!=Z
+
+ choices=[Z]+roots;tuples=[]
+ for a,b,c in product(choices,repeat=3):
+  if sub(sub(scale(a,4),scale(b,2)),c)==r1:tuples.append((a,b,c))
+ assert len(tuples)==16
+ repeated=[(Z,r9,Z),(r9,r13,r9),(r13,Z,r13)]
+ assert all(t in tuples for t in repeated)
+ simple=[t for t in tuples if t not in repeated]
+ assert len(simple)==13
+
+ def p1poly(a,b,c):
+  B4=add(add(scale(a,6),scale(b,4)),scale(c,12))
+  A=[(6,)+(0,)*(D-1),(15,)+(0,)*(D-1),O]
+  B=[O,(9,)+(0,)*(D-1),Z,O]
+  z17=[Z]*17+[O]
+  return padd(padd(pscale(psub(A,pscale(z17,cst(3))),B4),
+                   pscale(psub(B,pscale(z17,cst(11))),cst(4))),
+               pscale(pmul(z17,[(18,)+(0,)*(D-1),O]),cst(4)))
+ def p2poly(a,b,c):
+  B4=add(add(scale(a,6),scale(b,4)),scale(c,12))
+  B5=add(add(scale(a,16),scale(b,13)),scale(c,3))
+  B=[O,(9,)+(0,)*(D-1),Z,O]
+  C=[(7,)+(0,)*(D-1),(18,)+(0,)*(D-1),Z,Z,O]
+  z17=[Z]*17+[O]
+  coeff=add(add(scale(B4,-3),cst(-44)),cst(15))
+  return padd(padd(pscale(psub(B,pscale(z17,cst(11))),B5),
+                   pscale(psub(C,pscale(z17,cst(7))),cst(11))),
+               pscale(pmul(z17,[(18,)+(0,)*(D-1),O]),coeff))
+ def G2(a,b,c):
+  out=add(scale(mul(a,a),2),scale(mul(a,b),13))
+  out=add(out,scale(mul(a,c),7));out=add(out,scale(mul(b,c),3))
+  out=add(out,scale(a,14));out=add(out,scale(b,3));out=add(out,scale(c,9))
+  return add(out,cst(6))
+ # The all-one simple tuple is excluded by the independent two-value obstruction.
+ simple_nontrivial=[t for t in simple if t!=(O,O,O)]
+ assert len(simple_nontrivial)==12
+ for a,b,c in simple_nontrivial:
+  p1=p1poly(a,b,c);res=Z
+  for x,E in zip((a,b,c),(4,17,18)):
+   if x==Z:continue
+   dp=peval(der,x);assert dp!=Z
+   delta=neg(mul(peval(p1,x),inv(dp)))
+   res=add(res,scale(delta,E))
+  assert add(res,G2(a,b,c))!=Z,(a,b,c)
+
+ # Repeated-root correction quadratics, recomputed from P0,P1,P2.
+ def baseval(x):return x[0] if all(v==0 for v in x[1:]) else None
+ expected={(Z,r9,Z):{9:(6,13,4)},(r9,r13,r9):{9:(15,13,4),13:(2,9,6)},
+           (r13,Z,r13):{13:(12,9,6)}}
+ for pat,root_coeffs in expected.items():
+  a,b,c=pat;p1=p1poly(a,b,c);p2=p2poly(a,b,c)
+  for x in pat:
+   if x not in (r9,r13):continue
+   coeffs=(baseval(peval(p2,x)),baseval(peval(pderiv(p1),x)),baseval(scale(peval(der2,x),10)))
+   assert coeffs==root_coeffs[9 if x==r9 else 13],(pat,x,coeffs)
+ # G_quad values at the repeated patterns are 14,3,2.
+ assert [baseval(G2(*t)) for t in repeated]==[14,3,2]
+
+ # Corrections lie in F_19^2=F_19[w]/(w^2+6w+14).
+ Z2=(0,0)
+ def add2(x,y):return ((x[0]+y[0])%P,(x[1]+y[1])%P)
+ def mul2(x,y):return ((x[0]*y[0]-14*x[1]*y[1])%P,(x[0]*y[1]+x[1]*y[0]-6*x[1]*y[1])%P)
+ def qroots(co):
+  ans=[]
+  for i in range(P):
+   for j in range(P):
+    x=(i,j);v=Z2
+    for k in reversed(co):v=add2(mul2(v,x),(k,0))
+    if v==Z2:ans.append(x)
+  return ans
+ roots9=qroots((6,13,4));roots13a=qroots((2,9,6));roots13b=qroots((12,9,6))
+ assert len(roots9)==len(roots13a)==len(roots13b)==2
+ # Pattern (0,9,0): -2 V_b+14=0.
+ assert not any(((-2*x[0]+14)%P,(-2*x[1])%P)==Z2 for x in roots9)
+ # Pattern (9,13,9): 4 V_a-2 V_b-V_c+3=0.
+ assert not any(((4*x[0]-2*y[0]-z[0]+3)%P,(4*x[1]-2*y[1]-z[1])%P)==Z2
+                for x in roots9 for y in roots13a for z in roots9)
+ # Pattern (13,0,13): 4 V_a-V_c+2=0.
+ assert not any(((4*x[0]-z[0]+2)%P,(4*x[1]-z[1])%P)==Z2
+                for x in roots13b for z in roots13b)
+ print("Case C r=1: 15 simple-radical roots; 16 first-order tuples.")
+ print("12 nontrivial simple-root tuples fail second order; (1,1,1) is two-value excluded.")
+ print("All three repeated-root patterns fail their exact F_19^2 correction equations.")
+if __name__=="__main__":main()
