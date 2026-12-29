@@ -6,7 +6,7 @@ concurrency:
 
 on:
   push:
-    branches: [main]
+    branches: [main, casas-alvero-lean-foundation-fix-20261229]
   pull_request:
   workflow_dispatch:
 
