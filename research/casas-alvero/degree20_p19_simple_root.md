@@ -148,3 +148,8 @@ The zero-residue cluster contains the centroid root \(\alpha_0=0\), so its mass 
 - This is a reduction theorem, not an exclusion: \(X(X-1)^p\) is itself a Casas–Alvero polynomial in characteristic \(p\). The characteristic-zero problem still requires controlling lifts of this exceptional reduction.
 - The number-field specialization and valuation extension are argued here but are not yet formalized in Lean. The exact Python regression check covers the Newton identity and the binomial divisibility used in the induction; it is not a substitute for the algebraic and valuation arguments.
 
+
+### Ramification warning for the next lift
+
+The conclusion \(\bar\alpha_i=1\) means only \(\alpha_i-1\in\mathfrak m_v\). It does **not** in general imply \(\alpha_i-1\in p\mathcal O_v\): if the prime above \(p\) is ramified, \(v(p)>v(\pi)\) for a uniformizer \(\pi\). Thus the tempting substitution \(\alpha_i=1+p x_i\) need not leave the \(x_i\) integral. With the correct scale \(\pi\), the centroid equation becomes \(\sum_i m_i x_i=-p/\pi\), whose residue may be zero. Consequently one cannot yet infer that the degree-\(p\) correction polynomial is Casas–Alvero and obtain a contradiction. Any higher-order lift must handle the ramification index and possible centroid witnesses explicitly.
+
