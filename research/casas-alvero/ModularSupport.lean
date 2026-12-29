@@ -400,6 +400,10 @@ end CasasAlvero
 
 
 
+namespace CasasAlvero
+open Polynomial
+variable {K : Type*} [Field K]
+
 /-- Every root multiplicity of a Hasse--Casas--Alvero polynomial has a
 nonzero degree-binomial coefficient in the base characteristic.  Equivalently,
 Lucas' theorem implies that the multiplicity is digitwise bounded by the
@@ -444,3 +448,6 @@ theorem rootMultiplicity_choose_cast_ne_zero (P : Polynomial K) (n p : ℕ)
   exact (Polynomial.eval_divByMonic_pow_rootMultiplicity_ne_zero a hP hzero)
 
 #print axioms rootMultiplicity_choose_cast_ne_zero
+
+end CasasAlvero
+
