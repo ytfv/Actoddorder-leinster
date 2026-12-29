@@ -8,6 +8,7 @@ def add(a,b):return tuple((x+y)%P for x,y in zip(a,b))
 def neg(a):return tuple((-x)%P for x in a)
 def sub(a,b):return add(a,neg(b))
 def scale(a,k):return tuple(k*x%P for x in a)
+def cst(value):return (value%P,)+(0,)*(D-1)
 def mul(a,b):
  c=[0]*(2*D-1)
  for i,x in enumerate(a):
@@ -129,7 +130,7 @@ def main():
  roots=split_linear([(x,)+(0,)*(D-1) for x in sf],random.Random(0xC45A5))
  assert len(roots)==15 and len(set(roots))==15
  assert all(peval(P0,r)==Z for r in roots)
- r1=cst=(1,)+(0,)*(D-1);r9=(9,)+(0,)*(D-1);r13=(13,)+(0,)*(D-1)
+ r1=(1,)+(0,)*(D-1);r9=(9,)+(0,)*(D-1);r13=(13,)+(0,)*(D-1)
  assert {r1,r9,r13}.issubset(set(roots))
  der=pderiv(P0);der2=pderiv(der)
  assert peval(der,r9)==Z and peval(der,r13)==Z
