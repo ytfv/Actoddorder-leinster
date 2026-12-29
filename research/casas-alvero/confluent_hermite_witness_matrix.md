@@ -135,6 +135,25 @@ A_i(z)=\sum_{k=0}^n Q_k(a_i)z^k,
 \]
 one has \(A_\ell(z)\equiv e^{(a_\ell-a_i)z}A_i(z)\pmod{z^{n+1}}\). Thus the support sets \(S_i\) are linked by binomial-free exponential convolution; they cannot be chosen independently. The zero-run budget and this convolution are two exact ways of retaining the algebraic dependence between root rows.
 
+There is also an all-degree **row-density constraint** from the reduced Euler–beta/Pascal-minor theorem in [reduced_euler_beta_witness_capacity.md](reduced_euler_beta_witness_capacity.md). Translate a maximum-multiplicity root \(a_0\) to \(0\), so \(m_0=M\). For every other root label \(a_i\ne0\), of multiplicity \(m_i\), that theorem says at least \(m_i\) of the values
+\[
+H_j(H_Mf)(a_i),\qquad 0\le j<\delta,
+\]
+are nonzero. Since
+\[
+H_j(H_Mf)=\binom{M+j}{M}H_{M+j}f
+\]
+and \(Q_{\delta-j}\) is a nonzero scalar multiple of \(H_{M+j}f\), this is exactly
+\[
+\boxed{\left|S_i\cap\{1,\ldots,\delta\}\right|\ge m_i,\qquad
+\left|\{1,\ldots,\delta\}\setminus S_i\right|\le\delta-m_i.}
+\tag{8e}
+\]
+Thus each non-maximum support row has at least its root multiplicity many nonzero entries in the high-derivative index interval. This is stronger than merely bounding the number of *chosen* witnesses assigned to that root: it constrains all its zero positions.
+
+Summing the density bounds gives at least
+\(\sum_{i\ne0}m_i=\delta\) nonzero incidences across the non-maximum rows. This does not itself contradict the zero-cover: different rows may have their nonzero positions at the same indices, while each index only needs one zero row. The unresolved cluster question is whether the Appell shift convolution forces enough separation between these row supports when their roots lie in one p-adic block.
+
 By (4), the support of row \((i,j)\) is exactly the translate \(j+S_i\).
 
 Since (5) is nonzero, the bipartite graph of nonzero entries has a perfect matching. Hall's theorem therefore gives the following necessary inequalities, for every choice of subsets \(J_i\subseteq\{0,\ldots,m_i-1\}\):
