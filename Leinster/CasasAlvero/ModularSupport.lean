@@ -311,9 +311,12 @@ theorem hasCasasAlveroRootProp_hasseRoots
     ∀ j : ℕ, 0 < j → j < n →
       ∃ x : K, (Polynomial.hasseDeriv j P).eval x = 0 := by
   intro j hj hjn
-  have hj' : j < P.natDegree := by omega
-  obtain ⟨x, _hP, hD⟩ :=
-    hCA j (Finset.mem_range.mpr hj')
+  have hj' : j ∈ Finset.Icc 1 (P.natDegree - 1) := by
+    rw [Finset.mem_Icc]
+    constructor
+    · exact hj
+    · omega
+  obtain ⟨x, _hP, hD⟩ := hCA j hj'
   exact ⟨x, hD⟩
 
 /-- The degree-20 characteristic-19 normal form, now stated directly
