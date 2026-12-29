@@ -6,7 +6,8 @@ import Mathlib
 Starting with the original hypothesis in matrix form, we reduce the quotient
 question to two trace equations on a single pair of group elements in
 `quotient_iff_unit_pair`. Existence of that pair remains open. Alternative
-criteria are `quotient_iff_square_powers` and `quotient_iff_power_test`. We also prove an overlap estimate for cosets of
+criteria include `quotient_iff_all_roots` in the image and the finite
+height bounds in `quotient_iff_small_power`. We also prove an overlap estimate for cosets of
 subgroups without nonidentity unipotents and derive perfectness and an
 infinite family of distinct traces using a 2-adic argument.
 -/
@@ -2616,5 +2617,190 @@ theorem quotient_iff_power_test (h : SpringerProperty G) {ρ : G →* CM 2} (hi 
     exact ⟨g^(3*2^(k+2)),a,by rw [← he, RootTest.deep_root_trace h hi g k q he hd hv, Rat.cast_ofNat],ha⟩
 
 #print axioms quotient_iff_power_test
+end
+end Springer
+
+namespace Springer
+open Matrix
+noncomputable section
+namespace RootTest
+
+/-- A square removes the possible sign of a root of a nontrivial shear. -/
+lemma square_shear {y : S} {c : ℚ} (hc : c ≠ 0) (hy : y * U c = U c * y) :
+    ∃ d : ℚ, y^2 = U d := by
+  have h₀ := congrArg (fun a : S => a 0 0) hy
+  have h₁ := congrArg (fun a : S => a 0 1) hy
+  simp only [coord] at h₀ h₁
+  have hz : y 1 0 = 0 := by
+    change y 0 0 * 1 + y 0 1 * 0 = 1 * y 0 0 + c * y 1 0 at h₀
+    exact (mul_eq_zero.mp (show c * y 1 0 = 0 by linear_combination -h₀)).resolve_left hc
+  have he : y 0 0 = y 1 1 := by
+    apply mul_right_cancel₀ hc
+    change y 0 0 * c + y 0 1 * 1 = 1 * y 0 1 + c * y 1 1 at h₁
+    linear_combination h₁
+  have hd : y 1 1 * y 1 1 = 1 := by simpa [he,hz] using determinant y
+  refine ⟨(y^2) 0 1,Subtype.ext ?_⟩
+  ext i j
+  rw [pow_two]
+  simp only [coord]
+  fin_cases i <;> fin_cases j <;> simp [U,hz,he,hd,coord]
+
+/-- A numerator no bigger than n can be absorbed by an n!-th root. -/
+lemma multiplier (s : ℚ) (n : ℕ) (hp : 0 < s.num.natAbs) (hs : s.num.natAbs ≤ n) :
+    ∃ j : ℤ, (j : ℚ) * s = (n.factorial : ℚ) := by
+  obtain ⟨b,hb⟩ := Nat.dvd_factorial hp hs
+  have h : ∃ a : ℤ, (n.factorial : ℤ) = s.num * a := by
+    by_cases h₀ : 0 ≤ s.num
+    · refine ⟨b, ?_⟩
+      rw [hb, Nat.cast_mul, Int.natCast_natAbs, abs_of_nonneg h₀]
+    · refine ⟨-(b : ℤ), ?_⟩
+      rw [hb, Nat.cast_mul, Int.natCast_natAbs, abs_of_neg (lt_of_not_ge h₀)]
+      ring
+  obtain ⟨a,ha⟩ := h
+  have he : (n.factorial : ℚ) = (s.num : ℚ) * (a : ℚ) := by exact_mod_cast ha
+  have hd : (s.den : ℚ) ≠ 0 := by exact_mod_cast s.den_ne_zero
+  refine ⟨a * (s.den : ℤ), ?_⟩
+  push_cast
+  conv_lhs =>
+    rhs
+    rw [← Rat.num_div_den s]
+  rw [he]
+  field_simp
+
+variable {G : Type*} [Group G]
+
+lemma difference {ρ : G →* CM 2} {φ : G →* S} (e : Equivalent ρ (complexify φ))
+    (u a : G) {c : ℚ} (hu : φ u = U c) :
+    (ρ (u*a)).trace - (ρ a).trace = ((c * φ a 1 0 : ℚ) : ℂ) := by
+  rw [← e.trace_eq,← e.trace_eq a,complexify_trace,complexify_trace,map_mul,hu]
+  rw [show (U c * φ a).val = (U c).val * (φ a).val from rfl]
+  simp [U, Matrix.trace, Matrix.diag, Matrix.mul_apply, Fin.sum_univ_two]
+  <;> ring
+
+/-- Extract a unit pair from a trace-two element with one sufficiently
+    divisible root. The root is only required in the image. -/
+theorem pair_of_root (h : SpringerProperty G) {ρ : G →* CM 2} (hi : Irred ρ)
+    (u a z : G) (n : ℕ) (s : ℚ) (ht : (ρ u).trace = 2)
+    (hz : ρ (z^(2*n.factorial)) = ρ u)
+    (hs : (s : ℂ) = (ρ (u*a)).trace - (ρ a).trace)
+    (hp : 0 < s.num.natAbs) (hb : s.num.natAbs ≤ n) :
+    UnitPair ρ := by
+  have hn : ρ u ≠ 1 := by
+    intro he
+    rw [map_mul,he,one_mul,sub_self] at hs
+    have he' : s = 0 := by exact_mod_cast hs
+    simp [he'] at hp
+  obtain ⟨φ,_,c,e,hc,hu,_⟩ := rational_form_of_unipotent h hi u hn ht
+  have hh := (eq_in_form e _ _).mp hz
+  rw [hu,map_pow] at hh
+  have hcom : φ z * U c = U c * φ z := by
+    rw [← hh, ← pow_succ', ← pow_succ]
+  obtain ⟨d,hd⟩ := square_shear hc hcom
+  rw [pow_mul,hd,U_nat] at hh
+  have hc' : (n.factorial : ℚ) * d = c := congrArg (fun y : S => y 0 1) hh
+  rw [difference e u a hu] at hs
+  have hs' : s = c * φ a 1 0 := Rat.cast_injective (α := ℂ) hs
+  obtain ⟨j,hj⟩ := multiplier s n hp hb
+  have hm : U d ∈ φ.range := ⟨z^2, by rw [map_pow,hd]⟩
+  obtain ⟨v,hv⟩ := U_int_mem hm j
+  refine ⟨v,a,?_,?_⟩
+  · rw [← e.trace_eq,complexify_trace,hv]
+    norm_num [U,Matrix.trace,Matrix.diag,Fin.sum_univ_two]
+  · have eq : (j : ℚ) * d * φ a 1 0 = 1 := by
+      apply mul_left_cancel₀ (show (n.factorial : ℚ) ≠ 0 by positivity)
+      rw [mul_one]
+      calc
+        _ = (j : ℚ) * ((n.factorial * d) * φ a 1 0) := by ring
+        _ = n.factorial := by rw [hc',← hs',hj]
+    rw [difference e v a hv,eq,Rat.cast_one]
+
+/-- Nonidentity in the image and divisibility there, without a preferred
+    basis, prescribed eigenvalues or a hypothesis on the conjugators. -/
+def HasAllRoots (ρ : G →* CM 2) : Prop :=
+  ∃ u : G, ρ u ≠ 1 ∧ ∀ m : ℕ, 0 < m → ∃ z : G, ρ (z^m) = ρ u
+
+/-- Only two size bounds on a trace and a bound on the absolute numerator
+    of a nonzero difference. No prescribed trace values. -/
+def SmallPower (ρ : G →* CM 2) : Prop :=
+  ∃ (g a : G) (n : ℕ) (q s : ℚ),
+    let u := (g^(2*n.factorial))^(3*2^(n+2))
+    (q : ℂ) = (ρ u).trace ∧ (s : ℂ) = (ρ (u*a)).trace - (ρ a).trace ∧
+    q.den ≤ 2^(n+2) ∧ q ≤ (n : ℚ) + 3 ∧ 0 < s.num.natAbs ∧ s.num.natAbs ≤ n
+
+theorem pair_of_small_power (h : SpringerProperty G) {ρ : G →* CM 2} (hi : Irred ρ)
+    (hw : SmallPower ρ) : UnitPair ρ := by
+  obtain ⟨g,a,n,q,s,he,hs,hd,hv,hp,hb⟩ := hw
+  have ht := deep_root_trace h hi (g^(2*n.factorial)) n q he hd hv
+  refine pair_of_root h hi _ a (g^(3*2^(n+2))) n s ?_ ?_ hs hp hb
+  · rw [← he,ht,Rat.cast_ofNat]
+  · rw [← pow_mul g (3*2^(n+2)), ← pow_mul g (2*n.factorial), mul_comm (3*2^(n+2))]
+
+theorem small_power_of_roots (h : SpringerProperty G) {ρ : G →* CM 2} (hi : Irred ρ)
+    (hw : HasAllRoots ρ) : SmallPower ρ := by
+  obtain ⟨u,hn,hr⟩ := hw
+  obtain ⟨q,hq⟩ := rational_trace h hi (by decide) u
+  obtain ⟨k,hk⟩ := exists_nat_gt q
+  let l := max k q.den
+  have hd : q.den ≤ 2^(l+2) := by
+    have hle : q.den ≤ l := le_max_right _ _
+    exact le_trans (by omega : q.den ≤ l+2) (Nat.lt_two_pow_self.le)
+  have hv : q ≤ (l : ℚ) + 3 := by
+    have hle : (k : ℚ) ≤ l := by exact_mod_cast (show k ≤ l from le_max_left _ _)
+    linarith
+  obtain ⟨x,hx⟩ := hr (3*2^(l+2)) (by positivity)
+  have ht : (ρ u).trace = 2 := by
+    have hq' := deep_root_trace h hi x l q (by rw [hx,hq]) hd hv
+    rw [← hq,hq',Rat.cast_ofNat]
+  obtain ⟨φ,a,c,e,hc,hu,ha⟩ := rational_form_of_unipotent h hi u hn ht
+  let n := c.num.natAbs
+  have hp : 0 < n := by
+    by_contra! hle
+    have hz : c.num = 0 := by
+      dsimp [n] at hle
+      omega
+    exact hc (by simpa [hz] using (Rat.num_div_den c).symm)
+  obtain ⟨g,hg⟩ := hr (2*n.factorial * (3*2^(n+2))) (by positivity)
+  rw [pow_mul g (2*n.factorial)] at hg
+  refine ⟨g,a,n,2,c,?_,?_,?_,?_,hp,le_rfl⟩
+  · rw [hg,ht,Rat.cast_ofNat]
+  · rw [map_mul,hg,← map_mul,difference e u a hu,ha,mul_one]
+  · change 1 ≤ 2^(n+2)
+    positivity
+  · linarith [Nat.cast_nonneg (α := ℚ) n]
+
+theorem roots_of_quotient (h : SpringerProperty G) {ρ : G →* CM 2} (hi : Irred ρ)
+    (hq : ∃ N : Subgroup G, ∃ _ : N.Normal, Nonempty (G ⧸ N ≃* S)) :
+    HasAllRoots ρ := by
+  obtain ⟨φ,e,hs⟩ := surjective_form_of_powers h hi (powers_of_quotient h hi hq)
+  obtain ⟨u,hu⟩ := hs (U 1)
+  refine ⟨u,?_,?_⟩
+  · intro he
+    have h1 := (eq_in_form e u 1).mp (by rw [map_one,he])
+    rw [hu,map_one] at h1
+    have hh := congrArg (fun y : S => y 0 1) h1
+    norm_num [U] at hh
+  · intro m hm
+    obtain ⟨z,hz⟩ := hs (U (1/m))
+    refine ⟨z, (eq_in_form e _ _).mpr ?_⟩
+    have hn : (m : ℚ) ≠ 0 := by exact_mod_cast hm.ne'
+    rw [map_pow,hz,hu,U_nat,mul_one_div,div_self hn]
+
+end RootTest
+open RootTest
+
+variable {G : Type*} [Group G]
+
+theorem quotient_iff_all_roots (h : SpringerProperty G) {ρ : G →* CM 2} (hi : Irred ρ) :
+    (∃ N : Subgroup G, ∃ _ : N.Normal, Nonempty (G ⧸ N ≃* S)) ↔ HasAllRoots ρ :=
+  ⟨roots_of_quotient h hi,fun hw => (quotient_iff_unit_pair h hi).mpr
+    (pair_of_small_power h hi (small_power_of_roots h hi hw))⟩
+
+theorem quotient_iff_small_power (h : SpringerProperty G) {ρ : G →* CM 2} (hi : Irred ρ) :
+    (∃ N : Subgroup G, ∃ _ : N.Normal, Nonempty (G ⧸ N ≃* S)) ↔ SmallPower ρ :=
+  ⟨fun hq => small_power_of_roots h hi (roots_of_quotient h hi hq),
+   fun hw => (quotient_iff_unit_pair h hi).mpr (pair_of_small_power h hi hw)⟩
+
+#print axioms quotient_iff_all_roots
+#print axioms quotient_iff_small_power
 end
 end Springer
