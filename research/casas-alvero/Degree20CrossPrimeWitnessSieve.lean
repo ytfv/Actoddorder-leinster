@@ -229,4 +229,35 @@ theorem degree20_crossprime_witness_assignment_count :
 #print axioms degree20_crossprime_all_orders
 #print axioms degree20_crossprime_witness_assignment_count
 
+
+/-- Hasse derivatives commute with an affine change of variable, after
+    evaluating at the corresponding point.  This is the exact identity
+    needed when a labelled witness is transported through a p-adic
+    translation and scaling; it is valid in every commutative semiring. -/
+theorem hasseDeriv_comp_affine_eval
+    {R : Type*} [CommSemiring R] (f : R[X]) (a b x : R) (k : ℕ) :
+    (Polynomial.hasseDeriv k (f.comp (C a * X + C b))).eval x =
+      a ^ k * (Polynomial.hasseDeriv k f).eval (a * x + b) := by
+  have hAffine :
+      (C a * X + C b).comp (X + C x) =
+        (X + C (a * x + b)).comp (C a * X) := by
+    simp only [add_comp, mul_comp, X_comp, C_comp]
+    ring
+  have hTaylor :
+      Polynomial.taylor x (f.comp (C a * X + C b)) =
+        (Polynomial.taylor (a * x + b) f).comp (C a * X) := by
+    calc
+      Polynomial.taylor x (f.comp (C a * X + C b)) =
+          (f.comp (C a * X + C b)).comp (X + C x) := rfl
+      _ = f.comp ((C a * X + C b).comp (X + C x)) :=
+        comp_assoc f (C a * X + C b) (X + C x)
+      _ = f.comp ((X + C (a * x + b)).comp (C a * X)) :=
+        congrArg (fun q : R[X] => f.comp q) hAffine
+      _ = (f.comp (X + C (a * x + b))).comp (C a * X) :=
+        (comp_assoc f (X + C (a * x + b)) (C a * X)).symm
+      _ = (Polynomial.taylor (a * x + b) f).comp (C a * X) := rfl
+  rw [← Polynomial.taylor_coeff x (f.comp (C a * X + C b)) k,
+    hTaylor, comp_C_mul_X_coeff, Polynomial.taylor_coeff]
+  ring
+
 end CasasAlvero
