@@ -31,14 +31,26 @@ candidates = [
     T*(T - 1)*(T - 3)**2,
     T**2*(T - 1)*(T + 1),
 ]
-for candidate in candidates:
-    for j in (1, 2, 3):
-        H = sp.Poly(
+expected_gcds = [
+    [T - 1, T * (T - 2), T - 1],
+    [T + 2, T * (T - 1), T + 2],
+    [T, T**2 - 1, T],
+]
+for candidate, expected_row in zip(candidates, expected_gcds, strict=True):
+    polynomial = sp.Poly(candidate, T, modulus=5)
+    for j, expected_gcd in zip((1, 2, 3), expected_row, strict=True):
+        hasse = sp.Poly(
             sp.diff(candidate, T, j) / sp.factorial(j), T, modulus=5
         )
-        assert sp.gcd(sp.Poly(candidate, T, modulus=5), H).degree() > 0
+        actual_gcd = sp.gcd(polynomial, hasse).monic()
+        expected = sp.Poly(expected_gcd, T, modulus=5).monic()
+        assert actual_gcd == expected, (
+            f"wrong gcd for {polynomial.as_expr()} and H_{j}: "
+            f"{actual_gcd.as_expr()} != {expected.as_expr()}"
+        )
 
-print("F_5 degree-four Hasse-CA reductions:")
-for candidate in candidates:
-    print(sp.Poly(candidate, T, modulus=5).as_expr())
-print("Groebner basis and all three Hasse-CA gcd checks verified.")
+print("F_5 degree-four Hasse-CA reductions and exact witness gcds:")
+for candidate, row in zip(candidates, expected_gcds, strict=True):
+    print(sp.Poly(candidate, T, modulus=5).as_expr(), "->",
+          [sp.Poly(g, T, modulus=5).as_expr() for g in row])
+print("Groebner basis and all exact Hasse-CA witness gcds verified.")
