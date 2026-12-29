@@ -34,15 +34,34 @@ def multiplicity_profiles(
 
 
 def canonical_configurations() -> list[tuple[int, ...]]:
-    """Choose a centroid root and normalize a maximum-multiplicity root to 1.
+    """Enumerate every choice of centroid-root and normalized-root multiplicity.
 
-    Given any six-root configuration, the order-19 witness identifies a
-    centroid root 0. Among the remaining five roots, choose one whose
-    multiplicity is maximal and scale that root to 1. The remaining four
-    roots can be relabelled so their multiplicities are nonincreasing.
-    Repeated occurrences of the same centroid multiplicity give the same
-    tuple, so only distinct choices for the centroid multiplicity are used.
-    This covers every polynomial while avoiding redundant affine charts.
+    The six entries represent roots (0, 1, x, y, z, w). Root 0 is the
+    centroid. Root 1 may be any of the other five roots scaled to one; the
+    remaining four multiplicities are sorted. This chart family is required
+    for the p-adic transfer route, where the normalized root must have
+    minimal valuation and need not have maximal multiplicity.
+    """
+    out: set[tuple[int, ...]] = set()
+    for profile in multiplicity_profiles():
+        for i, centroid_mult in enumerate(profile):
+            remaining = list(profile)
+            remaining.pop(i)
+            for j, unit_mult in enumerate(remaining):
+                other = remaining.copy()
+                other.pop(j)
+                out.add((centroid_mult, unit_mult, *sorted(other, reverse=True)))
+    return sorted(out)
+
+
+def max_multiplicity_configurations() -> list[tuple[int, ...]]:
+    """A smaller chart cover for direct characteristic-zero elimination.
+
+    In characteristic zero, no valuation chart is needed. Among the five
+    non-centroid roots choose one of maximal multiplicity and scale it to 1.
+    This covers every complex configuration, but it must not replace
+    canonical_configurations() in the simple p-adic reduction argument:
+    the root of minimal p-adic valuation need not have maximal multiplicity.
     """
     out: set[tuple[int, ...]] = set()
     for profile in multiplicity_profiles():
@@ -233,22 +252,40 @@ def equations_for_assignment(
     )
 
 
-def enumeration_counts() -> tuple[int, int, int, int]:
-    """Return profiles, charts, raw witness systems, and symmetry orbits."""
+def enumeration_counts() -> tuple[int, int, int, int, int, int, int]:
+    """Return exhaustive residue charts and smaller characteristic-zero charts."""
     profiles = multiplicity_profiles()
-    configurations = canonical_configurations()
-    raw_systems = len(configurations) * ROOT_COUNT**4
-    symmetry_orbits = sum(
+    valuation_charts = canonical_configurations()
+    valuation_raw = len(valuation_charts) * ROOT_COUNT**4
+    valuation_orbits = sum(
         len(canonical_witness_assignments(configuration))
-        for configuration in configurations
+        for configuration in valuation_charts
     )
-    return len(profiles), len(configurations), raw_systems, symmetry_orbits
+    max_charts = max_multiplicity_configurations()
+    max_raw = len(max_charts) * ROOT_COUNT**4
+    max_orbits = sum(
+        len(canonical_witness_assignments(configuration))
+        for configuration in max_charts
+    )
+    return (
+        len(profiles),
+        len(valuation_charts),
+        valuation_raw,
+        valuation_orbits,
+        len(max_charts),
+        max_raw,
+        max_orbits,
+    )
 
 
 if __name__ == "__main__":
-    profiles_count, config_count, raw_count, orbit_count = enumeration_counts()
+    (profiles_count, valuation_chart_count, valuation_raw,
+     valuation_orbits, max_chart_count, max_raw, max_orbits) = enumeration_counts()
     print(f"six-part multiplicity profiles: {profiles_count}")
-    print(f"canonical multiplicity configurations: {config_count}")
-    print(f"raw witness systems in canonical charts: {raw_count}")
-    print(f"inequivalent witness systems after equal-root symmetry: {orbit_count}")
+    print(f"all root-normalization charts (needed for valuation transfer): {valuation_chart_count}")
+    print(f"raw witness systems in valuation charts: {valuation_raw}")
+    print(f"inequivalent witness systems in valuation charts: {valuation_orbits}")
+    print(f"max-multiplicity charts (enough for exact QQ elimination): {max_chart_count}")
+    print(f"raw witness systems in max-multiplicity charts: {max_raw}")
+    print(f"inequivalent witness systems in max-multiplicity charts: {max_orbits}")
     print("No elimination or exclusion is performed by this setup.")
