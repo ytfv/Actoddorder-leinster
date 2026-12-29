@@ -38,7 +38,7 @@ Since \(H^{[20-q]}f(t)=e_q(t)\), the four necessary conditions can be represente
 &\quad-1360\mu_3t^2-120\mu_4t-6\mu_5+465120t^5.
 \end{aligned}
 \]
-The scalar factors are nonzero in characteristic zero, so replacing the direct Hasse generators by these moment generators does not change any ideal over \(\mathbb Q\).
+The scalar factors are nonzero in characteristic zero, so replacing the direct Hasse generators by these moment generators does not change any ideal over \(\mathbb Q\). The exact scan is implemented in `degree20_six_root_groebner_moment.py`; its generators are these lower-degree moment polynomials rather than the expanded direct Hasse evaluations. The independent audit script proves their generator-by-generator equivalence.
 
 The script degree20_six_root_moment_audit.py constructs the direct Hasse evaluations from the expanded polynomial and independently constructs the moment equations from Newton identities. It checks all \(6\times4=24\) polynomial identities exactly over \(\mathbb Q[u,v,w]\). It also verifies the variable-swap symmetry of the two roots of multiplicity \(5\).
 
@@ -55,7 +55,7 @@ The exact Gröbner script degree20_six_root_groebner_exclusion.py checks one rep
 Run:
 ~~~sh
 python research/casas-alvero/degree20_six_root_moment_audit.py
-python research/casas-alvero/degree20_six_root_groebner_exclusion.py --shard 0 --shards 4
+python research/casas-alvero/degree20_six_root_groebner_moment.py --shard 0 --shards 4
 ~~~
 The first command is a fast equation-generation audit. The second is one quarter of the exact rational Gröbner scan; the dedicated workflow runs all four shards.
 
