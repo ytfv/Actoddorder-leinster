@@ -680,3 +680,12 @@ These do not close the root-count gap. In the p-adic route, exceptional residue 
 The isolated workflow [casas-alvero-all-anchor-lean.yml](../../.github/workflows/casas-alvero-all-anchor-lean.yml) now compiles only the AllAnchorWitnessDiameter.lean file, avoiding the unrelated large degree-20 matrix of jobs. Its GitHub Actions run **52464414575** is queued, not complete. The full Lean-certificate run **52464148022** is pending, the formalization suite **52464147968** is queued, and the independent exact-audit run **52463614985** is queued. Earlier branch runs were cancelled before the compiler/audit jobs completed. Therefore no successful CI result is claimed yet.
 
 A source scan of AllAnchorWitnessDiameter.lean finds no sorry, admit, or declared axiom; it includes #print axioms commands for the four proved abstract lemmas. This is only a source inspection, not a compilation result. The file's abstract hypotheses and the remaining mathematical-to-Lean bridge are described above.
+
+
+## Appell-level frontier for the exceptional quotient
+
+Extended [critical_witness_lift_independent_audit.md](critical_witness_lift_independent_audit.md), §7. In the exceptional deficiency-one quotient \(S=X^{N-1}(X-1)\), write \(N=1+p^s u\), \(p\nmid u\). The integral normalized Appell polynomials \(P_k=\sum_{j\le k}\binom kjb_jX^{k-j}\) retain information even when \(\binom nk\) vanishes modulo \(p\). For every \(2\le\ell<p^s\), \(\binom N\ell=0\pmod p\), so \(b_{q\ell}\) is invisible in the first residue polynomial. The sequence \(\bar b_{qh}=(-1)^h\) makes the same light residue \(1\) a root of every \(P_{q\ell}\) in this entire lower range. Thus the apparent second-marker localization is not valid.
+
+At the first index \(\ell=p^s\), Lucas instead gives \(\binom N{p^s}=u\ne0\), forcing \(\bar b_{qp^s}=0\). Also \(P_{qp^s}(1)=1\) and \(P_{qp^s}(0)=0\) in the residue field, so the witness must reduce to the heavy class \(0\). The same argument yields the full family \(q r p^s\) for \(\binom ur\ne0\), as detailed in §6. The actual witnesses can still be different original labels; a cluster-level interpolation inequality is needed to combine them.
+
+This precisely explains the frontier between the already-proved \(\delta\ge2q\) and the unresolved higher range. It is a residue/Appell constraint, not a contradiction or a proof of the unrestricted conjecture.
