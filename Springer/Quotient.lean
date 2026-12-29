@@ -16,7 +16,7 @@ def U (x : ℚ) : S := ⟨!![1, x; 0, 1], by simp [Matrix.det_fin_two]⟩
 
 lemma determinant (g : S) :
     g 0 0 * g 1 1 - g 0 1 * g 1 0 = 1 := by
-  simpa [Matrix.det_fin_two] using g.property
+  simpa only [Matrix.det_fin_two] using g.property
 
 lemma same_three (g h : S)
     (ha : g 0 0 = h 0 0) (hc : g 1 0 = h 1 0) (hd : g 1 1 = h 1 1)
@@ -34,17 +34,23 @@ lemma same_three (g h : S)
   · exact hc
   · exact hd
 
+lemma coord (a b : S) (i j : Fin 2) :
+    (a * b) i j = a i 0 * b 0 j + a i 1 * b 1 j := by
+  change ((a.val * b.val) i j) = _
+  simp only [Matrix.mul_apply, Fin.sum_univ_two]
+
 lemma sandwich (g : S) (s t : ℚ) :
     (U s * g * U t) 0 0 = g 0 0 + s * g 1 0 ∧
     (U s * g * U t) 1 0 = g 1 0 ∧
     (U s * g * U t) 1 1 = g 1 1 + g 1 0 * t := by
-  simp [U, Matrix.SpecialLinearGroup.coe_mul, Matrix.mul_apply,
-    Fin.sum_univ_two, add_comm]
+  simp only [coord]
+  simp [U, add_comm]
 
 lemma bridge (g : S) (t : ℚ) :
     (g * U t * g) 1 0 =
       g 1 0 * g 0 0 + (g 1 0 * t + g 1 1) * g 1 0 := by
-  simp [U, Matrix.SpecialLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two]
+  simp only [coord]
+  simp [U]
 
 /-- A nonzero lower-left entry can be prescribed with just two copies of g.
     Left and right translations then prescribe both diagonal entries. -/
@@ -59,7 +65,7 @@ theorem open_cell (H : Subgroup S) (hU : ∀ x : ℚ, U x ∈ H)
     rw [bridge]
     dsimp only [t]
     field_simp
-    <;> ring
+    ring
   let s := (x 0 0 - b 0 0) / x 1 0
   let r := (x 1 1 - b 1 1) / x 1 0
   obtain ⟨ha, hc', hd⟩ := sandwich b s r
@@ -68,12 +74,12 @@ theorem open_cell (H : Subgroup S) (hU : ∀ x : ℚ, U x ∈ H)
     · rw [ha, he]
       dsimp only [s]
       field_simp
-      <;> ring
+      ring
     · exact hc'.trans he
     · rw [hd, he]
       dsimp only [r]
       field_simp
-      <;> ring
+      ring
   rw [← h]
   exact H.mul_mem (H.mul_mem (hU s) hb) (hU r)
 
