@@ -21,6 +21,8 @@ import sys
 import sympy as sp
 from sympy.polys.domains import GF, ZZ
 
+w, v = sp.symbols("w v")
+
 
 def certificate(r: int, s: int, t: int, p: int) -> tuple[int, int, int]:
     """Return exact deg(F), exact deg(Res), and modular gcd degree."""
@@ -119,4 +121,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    x, v = sp.symbols("x v")
+    main()
