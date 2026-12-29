@@ -87,6 +87,21 @@ EXPECTED_TOTAL_P19_CENTROID_COUNTS = {
     2: 7280,
 }
 
+# Order 1 must be witnessed at a multiple root. The centroid is simple,
+# so its witness must be a non-centroid root (multiplicity at least two).
+EXPECTED_ORDER1_PROFILE_COUNTS = {"U1": 1224, "U2": 1224, "U3": 1273}
+EXPECTED_ORDER1_WITNESS_CHOICES = {"U1": 5600, "U2": 5600, "U3": 5656}
+EXPECTED_ORDER1_PARTIAL_ASSIGNMENTS = {
+    "U1": 885354,
+    "U2": 885354,
+    "U3": 1002000,
+}
+EXPECTED_ORDER1_MULTIPLICITY_HISTOGRAMS = {
+    "U1": {2: 507261, 3: 202811, 4: 113402, 5: 48083, 6: 13797},
+    "U2": {2: 507261, 3: 202811, 4: 113402, 5: 48083, 6: 13797},
+    "U3": {2: 546080, 3: 249800, 4: 114960, 5: 77160, 6: 14000},
+}
+
 Profile = tuple[tuple[int, ...], tuple[int, ...], tuple[int, ...]]
 RootToken = tuple[int, int]
 
@@ -191,6 +206,56 @@ def analyse_reduction(
     return profile_count, assignment_count, histogram, p19_centroid_histogram
 
 
+def analyse_order1_availability(
+    reduction: Reduction,
+) -> tuple[int, int, int, Counter[int]]:
+    """Count profiles and marked choices compatible with the order-1 witness.
+
+    Since the centroid is simple, an order-1 witness must be a non-centroid
+    root of multiplicity at least two. For every such choice, independently
+    choose the order-5 and order-15 witnesses from the forced p=5 class and
+    the order-10 witness from either allowed class. Order 19 remains fixed
+    at the centroid.
+    """
+    profile_count = 0
+    eligible_profile_count = 0
+    order1_witness_choices = 0
+    partial_assignments = 0
+    multiplicity_histogram: Counter[int] = Counter()
+
+    for profile in compatible_profiles(reduction):
+        profile_count += 1
+        order1_multiplicities = [
+            multiplicity
+            for parts in profile
+            for multiplicity in parts
+            if multiplicity >= 2
+        ]
+        if not order1_multiplicities:
+            continue
+
+        eligible_profile_count += 1
+        forced_count = len(profile[reduction.forced_class])
+        order10_count = sum(
+            len(profile[class_id]) for class_id in reduction.order10_classes
+        )
+        completions_per_order1_witness = forced_count * forced_count * order10_count
+        order1_witness_choices += len(order1_multiplicities)
+        partial_assignments += (
+            len(order1_multiplicities) * completions_per_order1_witness
+        )
+        for multiplicity in order1_multiplicities:
+            multiplicity_histogram[multiplicity] += completions_per_order1_witness
+
+    return (
+        profile_count,
+        eligible_profile_count,
+        order1_witness_choices,
+        partial_assignments,
+        multiplicity_histogram,
+    )
+
+
 def validate() -> tuple[int, int, Counter[tuple[int, int]], Counter[int]]:
     """Check all profile and marked-incidence counts against exact fixtures."""
     total_profiles = 0
@@ -277,6 +342,52 @@ def main() -> None:
 
     print("")
     print(f"Total: {total_profiles:,} profiles, {total_assignments:,} assignments")
+    total_order1_profiles = 0
+    total_order1_choices = 0
+    total_order1_assignments = 0
+    total_order1_histogram: Counter[int] = Counter()
+    for reduction in REDUCTIONS:
+        (
+            profiles,
+            eligible_profiles,
+            witness_choices,
+            partial_assignments,
+            multiplicity_histogram,
+        ) = analyse_order1_availability(reduction)
+        assert profiles == EXPECTED_PROFILE_COUNTS[reduction.name]
+        assert eligible_profiles == EXPECTED_ORDER1_PROFILE_COUNTS[reduction.name]
+        assert witness_choices == EXPECTED_ORDER1_WITNESS_CHOICES[reduction.name]
+        assert partial_assignments == EXPECTED_ORDER1_PARTIAL_ASSIGNMENTS[reduction.name]
+        assert multiplicity_histogram == Counter(
+            EXPECTED_ORDER1_MULTIPLICITY_HISTOGRAMS[reduction.name]
+        )
+        total_order1_profiles += eligible_profiles
+        total_order1_choices += witness_choices
+        total_order1_assignments += partial_assignments
+        total_order1_histogram.update(multiplicity_histogram)
+        print(
+            f"  {reduction.name}: {eligible_profiles:,} profiles admit an "
+            f"order-1 multiple-root witness; {witness_choices:,} such roots; "
+            f"{partial_assignments:,} five-order partial assignments"
+        )
+    assert total_order1_profiles == 3721
+    assert total_order1_choices == 16856
+    assert total_order1_assignments == 2772708
+    assert total_order1_histogram == Counter(
+        {2: 1560602, 3: 655422, 4: 341764, 5: 173326, 6: 41594}
+    )
+    print(
+        f"After the order-1 multiple-root condition: {total_order1_profiles:,} "
+        f"profiles, {total_order1_choices:,} possible order-1 roots, "
+        f"{total_order1_assignments:,} partial assignments for orders "
+        "1, 5, 10, 15, 19."
+    )
+    print("  order-1 witness multiplicity histogram (partial assignments): "
+        + ", ".join(
+            f"m={multiplicity}: {count:,}"
+            for multiplicity, count in sorted(total_order1_histogram.items())
+        )
+    )
     print(
         "Across all reductions, marked orders 5, 10, 15 using the centroid "
         "(p=19 residue 0): "
