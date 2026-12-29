@@ -232,3 +232,27 @@ Thus the top quotient index has a witness in a labelled tail of exactly \(q\delt
 For a degree with exactly two distinct prime divisors, the least common multiple of their exact prime powers is \(n\), so no common positive index in (12) is available below \(\delta<n\). This recovers the obstruction already noted in `cross_prime_marked_witness_sieve.md\). With three or more prime divisors, proper pairwise least common multiples can occur; when one is at most \(\delta\), (12) gives an actual same-label intersection condition rather than two unrelated residue-profile tests.
 
 This is an all-degree, all-prime necessary condition. It is not yet contradictory in general: the sets \(\mathcal W_{q,\ell}\) can contain many original labels because a single quotient block may contain many roots. The outstanding step is to bound or characterize these intersections using the exact higher-lift equations, not merely count quotient blocks.
+
+
+## Red-team obstruction to a naïve higher-index lift
+
+After the deficiency-one quotient \(F(X)=X^{m-1}(X-1)\) is forced, it is tempting to argue that every original witness at an index \(q\ell\), \(\ell\ge2\), must reduce to the heavy residue block, because the derivative order \(m-\ell\) is below the heavy multiplicity \(m-1\). This inference is false: the light root can also witness these quotient derivatives.
+
+For \(1\le\ell<m\), the quotient Hasse derivative is
+\[
+F^{[m-\ell]}(X)=\binom m\ell X^\ell-
+                 \binom{m-1}{\ell-1}X^{\ell-1}.
+\]
+At the light root \(X=1\), Pascal's identity gives
+\[
+F^{[m-\ell]}(1)
+=\binom m\ell-\binom{m-1}{\ell-1}
+=\binom{m-1}{\ell}.
+\tag{18}
+\]
+If \(h=v_p(m-1)\) and \(1\le\ell<p^h\), then
+\(\binom{m-1}{\ell}\equiv0\pmod p\): the lower \(h\) base-\(p\) digits of \(m-1\) are zero, whereas \(\ell\) is nonzero in those positions. Thus the light root \(1\) witnesses every such quotient index. The heavy root \(0\) also witnesses them automatically because \(m-\ell<m-1\).
+
+In particular, at quotient index \(2\) (when \(p^h>2\)), **both** residue blocks are possible for the original marked witness at index \(2q\). The quotient cannot tell us that this exact witness is in the heavy block, so the proposed valuation argument that would make its normalized root \(w_{2q}\) nonunit is invalid. An exact lift-level argument must distinguish these two possible marker branches using more than the first residue quotient.
+
+This is an explicit counterexample to the *localization step*, not a characteristic-zero Casas–Alvero counterexample. It is the reason the deficiency spectrum dichotomy (17) cannot by itself be upgraded to \(\delta\ge q p^h\).
