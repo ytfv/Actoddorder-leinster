@@ -22,7 +22,7 @@ concurrency:
 jobs:
   coincident-witness-certificates:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -34,9 +34,19 @@ jobs:
         run: python -m py_compile Leinster/CasasAlvero/support_four_coincident_sweep.py
       - name: Certify every support-four coincident-witness branch
         run: |
-          mkdir -p artifacts
-          python Leinster/CasasAlvero/support_four_coincident_sweep.py \
-            --prime 65521 > artifacts/support-four-coincident.csv
+          mkdir -p artifacts/chunks
+          for start in 0 100 200 300 400 500 600; do
+            stop=$((start + 100))
+            if [ "$stop" -gt 680 ]; then stop=680; fi
+            python Leinster/CasasAlvero/support_four_coincident_sweep.py \
+              --start "$start" --stop "$stop" \
+              > "artifacts/chunks/coincident-${start}.csv"
+          done
+          head -n 1 artifacts/chunks/coincident-0.csv > artifacts/support-four-coincident.csv
+          for start in 100 200 300 400 500 600; do
+            tail -n +2 "artifacts/chunks/coincident-${start}.csv" >> artifacts/support-four-coincident.csv
+          done
+          test "$(($(wc -l < artifacts/support-four-coincident.csv) - 1))" -eq 680
       - name: Upload coincident-witness certificate
         uses: actions/upload-artifact@v4
         with:
