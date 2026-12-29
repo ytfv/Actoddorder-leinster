@@ -56,3 +56,8 @@ So the exact reduction is the dichotomy h(0)=0 (where the empty-T case is exclud
 In the h(0)=0 branch, the nonempty-T formula is compatible with f(w)=0 because the multiplicity of w in f may be less than M. In the h(w)=0 branch, the coefficient recurrence permits T containing δ and the descent-set count vanishes. The unresolved task is to combine the M-fold integration constraints, the boundary multiplicity at A, and f(0)=f(w)=0 to exclude both branches or exhibit a genuine CA configuration.
 
 This is a focused route to exclude the two-interior-label case with a boundary maximum. It is not yet a theorem excluding that case, and no claim is made for three or more interior labels.
+
+
+## Exact exploratory audit
+
+The companion script two_interior_boundary_hermite_audit.py enumerates both branches above for 2≤M≤5 and 2≤δ≤5. It constructs h by the exact integer recurrence, integrates M times, imposes an M-fold root at a symbolic nonzero boundary point A, and computes the exact gcd of the resulting condition f(A)=0 with f(1)=0. It checks 120 branch/parameter cases and finds no common complex A in any case. This is reproducible evidence for a possible all-degree exclusion of the two-interior-label case, not a proof of that exclusion; the determinant/gcd identity for arbitrary M,δ is still missing.
