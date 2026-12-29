@@ -117,7 +117,7 @@ def check_table(table_path: Path, progress_every: int = 50) -> int:
 
     checked = 0
     projection_counts = {"eliminate-u": 0, "eliminate-v": 0}
-    for row in rows:
+    for row_number, row in enumerate(rows, start=1):
         support = (int(row["m1"]), int(row["m2"]), int(row["m3"]))
         prime = int(row["prime"])
         if not sp.isprime(prime):
@@ -132,10 +132,8 @@ def check_table(table_path: Path, progress_every: int = 50) -> int:
                 )
             projection_counts[projection] += 1
             checked += 1
-        if len(rows) and int(support == expected_supports[-1]) == 0:
+        if progress_every and row_number % progress_every == 0:
             # Emit bounded progress without depending on a terminal/UI.
-            row_number = expected_supports.index(support) + 1
-            if progress_every and row_number % progress_every == 0:
                 print(f"checked {checked}/{len(rows) * len(ASSIGNMENTS)} systems")
 
     print(f"PASS: resultant/gcd cross-check excluded all {checked} systems.")
