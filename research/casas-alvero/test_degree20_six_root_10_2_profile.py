@@ -32,26 +32,39 @@ class Degree20SixRoot102ProfileTests(unittest.TestCase):
                 self.assertIn(min(orbit), representatives)
 
     def test_hasse_root_difference_identity_by_direct_expansion(self):
-        multiplicities = CONFIGURATIONS[0][0]
-        roots, E = equations(multiplicities)
         t = sp.symbols("t")
-        shifted_product = sp.prod(
-            (roots[0] - roots[ell] + t) ** multiplicities[ell]
-            for ell in range(1, 6)
-        )
-        shifted_product = sp.Poly(
-            sp.expand(shifted_product),
-            t,
-            domain=sp.QQ.frac_field(X, Y, Z),
-        )
-        for order in range(2, 6):
-            coefficient = shifted_product.coeff_monomial(
-                t ** (20 - multiplicities[0] - order)
-            )
-            self.assertEqual(
-                sp.Poly(coefficient - E[0, order], X, Y, Z, modulus=P),
-                0,
-            )
+        coefficient_field = sp.QQ.frac_field(X, Y, Z)
+        for multiplicities, _stabilizer in CONFIGURATIONS:
+            roots, E = equations(multiplicities)
+            for j, multiplicity in enumerate(multiplicities):
+                # Full local expansion:
+                # f(alpha_j+t) = t^m_j * product_{ell != j}
+                # (t + alpha_j - alpha_ell)^m_ell.
+                shifted_product = sp.Poly(
+                    t**multiplicity, t, domain=coefficient_field
+                )
+                for ell, other_mult in enumerate(multiplicities):
+                    if ell != j:
+                        factor = sp.Poly(
+                            t + roots[j] - roots[ell],
+                            t,
+                            domain=coefficient_field,
+                        )
+                        shifted_product *= factor**other_mult
+
+                for symmetric_order in range(2, 6):
+                    coefficient = shifted_product.coeff_monomial(
+                        t ** (20 - symmetric_order)
+                    )
+                    difference = sp.Poly(
+                        coefficient - E[j, symmetric_order],
+                        X, Y, Z, modulus=P,
+                    )
+                    self.assertEqual(
+                        difference,
+                        sp.Poly(0, X, Y, Z, modulus=P),
+                        (multiplicities, j, symmetric_order),
+                    )
 
     def test_all_673_finite_field_unit_ideals(self):
         results = check_all()
