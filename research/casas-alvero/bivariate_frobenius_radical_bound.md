@@ -66,3 +66,12 @@ More generally, in the full-factor case \(F=A(X)Q(X^p)\), \(\deg A=u<p\), Hasse 
 
 For \(u=1\) there is a stronger dichotomy: if degree-\(m\) CA holds and \(m\le p+1\), either \(m_0=0\) with exactly one simple residue root at the centroid, or \(m_0\ge1\) and at least \(p+2-m\) simple residue roots. Thus an original profile with fewer than \(p+2-m\) simple labels forces the centroid itself to be simple, and after maximal-radius normalization all other roots lie at unit distance from it.
 
+
+
+## Exact interpretation of the Y-only factor
+
+There is also an elementary supplementary bound independent of the resultant argument. Since \(u<p\), express \(H=\sum_{i=0}^u X^if_i(Y)\). If \((X-\alpha)^p=X^p-\alpha^p\) divides \(F\), reducing modulo it gives the polynomial \(\sum_i X^i f_i(\alpha^p)\) of degree \(<p\), so every coefficient vanishes. Hence \(Y-\alpha^p\) divides each \(f_i\), and iteratively its exponent in the common \(Y\)-gcd is precisely the floor of the residue-root multiplicity divided by \(p\). After removing the whole \(Y\)-factor, the residual \(H_0(X,X^p)\) has root multiplicities \(b\bmod p\), each at most \(u\), since translation preserves the lowest-digit support restriction. Its degree is \(pm_0+u\), so
+\[
+r_F\ge\left\lceil pm_0/u\right\rceil+1
+\]
+for all \(1\le u<p\), even when \(p<2u-2\). In particular \(m_0\le u(r_F-1)/p\), and \(r_F<1+p/u\) forces full Frobenius factorization. The exact identity \(\sum_{\text{residue blocks}}(b\bmod p)=pm_0+u\) makes the residual degree directly observable from a profile. Combine with the sharper resultant bound when \(p\) is large relative to \(u\).
