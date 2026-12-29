@@ -1,6 +1,6 @@
 # Degree 20: first support-four exclusions
 
-**Status:** exact hand reductions plus symbolic resultants fully exclude ten supports. The singular Cramer branch and the coincident-witness branch are now excluded uniformly for all 680 supports. The generic branch away from \(z=0,1\) remains open for the other 670 supports.
+**Status:** exact hand reductions plus symbolic resultants fully exclude 16 support quadruples: {1,2,3,u} for u=4,...,18, and {1,2,4,5}. The singular Cramer branch and the coincident-witness branch are now excluded uniformly for all 680 supports. The generic branch away from \(z=0,1\) remains open for the other 664 supports.
 
 ## 1. General setup
 
@@ -13,7 +13,7 @@ with \(ABCD\ne0\). In the notation below put \(r=1\). Thus there are only
 \[
 \binom{17}{3}=680
 \]
-support quadruples to consider, rather than the 2,990 obtained from the older multiplicity-only restriction \(r\le10\). The ten checked examples below are all in this reduced family.
+support quadruples to consider, rather than the 2,990 obtained from the older multiplicity-only restriction \(r\le10\). The 16 fully excluded support quadruples below are all in this reduced family.
 
 Only the four derivative orders \(r,s,t,u\) need nonzero witnesses. Normalize the witness for order \(r\) to \(1\), and call the witness for order \(u\) \(z\ne0\). The Hasse-derivative equation at order \(u\), multiplied by \(z^u\), gives
 \[
@@ -220,44 +220,84 @@ D=-15504,\qquad A=2c-46494,\qquad B=61997-3c.
 \]
 The resultants for derivative orders 2 and 4 have gcd 1 in \(\mathbb Q[c]\). Thus this support is also excluded.
 
-### The family \(S=\{1,2,3,u\}\), \(4\le u\le12\)
+### Family \(\{1,2,3,u\}\), \(4\le u\le18\)
 
-The exact calculation was extended to every \(u=6,\ldots,12\). Together with the existing \(u=4,5\) computations, all nine supports in this family are excluded. For each of them:
-\[
-\Delta(z)=z(z-1)^2,\qquad
-\gcd(\Delta,A_0,B_0,C_0)=z(z-1)^2,
-\]
-the two generic-branch resultants have degrees \(471\) and \(451\), and
-\[
-\gcd(R_2,R_3)=z^{37}(z-1)^{74}.
-\]
-Thus no nonsingular solution with \(z\ne0,1\) exists, and the only consistent singular value other than the impossible \(z=0\) is \(z=1\). The coincident-witness branch \(z=1\) was checked separately for every \(u\); its two remaining resultants, as polynomials in the free coefficient \(c=C\), have gcd \(1\).
+The existing support_four_examples.py script excludes every member with
+\(u=4,\ldots,12\), as well as the separate support \(\{1,2,4,5\}\). For
+these nine family members, the generic resultants have degrees \(471\) and
+\(451\), their gcd is \(z^{37}(z-1)^{74}\), and the coincident-witness
+resultants in \(c\) have gcd \(1\).
 
-An independent direct-formula SymPy rerun on 29 December 2026 reproduced all ten coincident-branch gcds. For \(S=\{1,2,3,u\}\), the equations give
+The new support_four_123_family.py script extends this family to
+\(u=13,\ldots,18\). For each case it checks exactly that
+\[
+\Delta(z)=\gcd(\Delta,A_0,B_0,C_0)=z(z-1)^2.
+\]
+After dividing the Cramer numerators by \(\Delta\), it forms the polynomial
+\(P(X,z)\) and the Hasse derivatives \(D^{[2]}P,D^{[3]}P\). In the
+nonsingular branch, a solution would force both
+\[
+R_2(z)=\operatorname{Res}_X(P,D^{[2]}P)=0,\qquad
+R_3(z)=\operatorname{Res}_X(P,D^{[3]}P)=0.
+\]
+
+The script certifies their exact degrees and coprimality modulo
+\(p=65521\). The Sylvester entry-degree matrix gives an upper bound for the
+degree of each resultant. A maximum-weight assignment and its Hungarian
+dual identify the tight entries; the determinant of their leading-coefficient
+matrix is the coefficient at that upper degree. Its nonzero residue proves
+that the degree is attained and preserved modulo \(p\). The two modular
+resultants have gcd \(1\), so their resultant in \(z\) is nonzero modulo
+\(p\). Consequently the exact integer resultant is nonzero, and the two
+generic-branch resultants are coprime over \(\mathbb Q[z]\).
+
+| \(u\) | \(\deg R_2\) | Leading coefficient mod \(65521\) | \(\deg R_3\) | Leading coefficient mod \(65521\) |
+|---:|---:|---:|---:|---:|
+| 13 | 357 | 64736 | 340 | 9398 |
+| 14 | 357 | 64832 | 340 | 11544 |
+| 15 | 357 | 36861 | 340 | 59135 |
+| 16 | 357 | 54931 | 340 | 41919 |
+| 17 | 357 | 25899 | 340 | 29593 |
+| 18 | 357 | 38084 | 340 | 52205 |
+
+For the coincident endpoint branch \(z=1\), the equations at \(x=1\)
+give, with \(c=C\),
 \[
 D=-\binom{20}{u},\quad
 A=c+18-(u-2)\binom{20}{u},\quad
 B=-19+(u-1)\binom{20}{u}-2c.
 \]
-For every \(u=4,\ldots,12\), the two resultants have degrees \(21\) and \(20\), with gcd \(1\). For \(S=\{1,2,4,5\}\), the resultants have degrees \(22\) and \(20\), again with gcd \(1\).
+The two remaining resultants, for derivative orders 2 and 3, have degrees
+\(21\) and \(20\) and gcd \(1\) in \(\mathbb Q[c]\) for each of these six
+values:
 
-The exact parameter solutions in the \(z=1\) branch for the newly checked cases are:
-
-| \(u\) | \(A(c)\) | \(B(c)\) | \(D\) | gcd of the two \(z=1\) resultants |
+| \(u\) | \(A(c)\) | \(B(c)\) | \(D\) | gcd degree |
 |---:|---|---|---:|---:|
-| 6 | \(c-155022\) | \(193781-2c\) | \(-38760\) | \(1\) |
-| 7 | \(c-387582\) | \(465101-2c\) | \(-77520\) | \(1\) |
-| 8 | \(c-755802\) | \(881771-2c\) | \(-125970\) | \(1\) |
-| 9 | \(c-1175702\) | \(1343661-2c\) | \(-167960\) | \(1\) |
-| 10 | \(c-1478030\) | \(1662785-2c\) | \(-184756\) | \(1\) |
-| 11 | \(c-1511622\) | \(1679581-2c\) | \(-167960\) | \(1\) |
-| 12 | \(c-1259682\) | \(1385651-2c\) | \(-125970\) | \(1\) |
+| 13 | \(c-852702\) | \(930221-2c\) | \(-77520\) | 0 |
+| 14 | \(c-465102\) | \(503861-2c\) | \(-38760\) | 0 |
+| 15 | \(c-201534\) | \(217037-2c\) | \(-15504\) | 0 |
+| 16 | \(c-67812\) | \(72656-2c\) | \(-4845\) | 0 |
+| 17 | \(c-17082\) | \(18221-2c\) | \(-1140\) | 0 |
+| 18 | \(c-3022\) | \(3211-2c\) | \(-190\) | 0 |
 
-The support_four_examples.py script now checks both branches for all nine values \(u=4,\ldots,12\), as well as the separate support \(\{1,2,4,5\}\). No claim is made about \(u\ge13\) or about supports with \(s>2\).
+Thus all six new support quadruples are excluded in both the nonsingular
+and coincident-witness branches. Together with the earlier ten exclusions,
+this gives 16 fully excluded support-four cases. The other 664 supports
+still require their nonsingular generic branches to be excluded; the
+singular and coincident branches are already covered by the uniform sweeps.
+
+Run an individual new certificate with:
+
+~~~sh
+python support_four_123_family.py --case 13
+~~~
+
+Replace 13 by any integer from 13 through 18. The existing
+support_four_examples.py continues to check the earlier ten cases.
 
 ## 3. Reproduction and remaining work
 
-The ten examples are reproducible with support_four_examples.py, which checks the Cramer determinants, both generic-branch resultants, the singular-consistency gcd, and the coincident-witness gcd using exact SymPy arithmetic.
+The earlier ten examples are reproducible with support_four_examples.py. The six additional cases are reproducible with support_four_123_family.py; both scripts use exact SymPy arithmetic, with a degree-preserving modular certificate for the new generic-branch cases.
 
 The coincident-endpoint branch \\(z=1\\) and singular consistency branch
 are now excluded uniformly for all 680 supports. The remaining 670 supports
