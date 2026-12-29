@@ -1912,7 +1912,8 @@ lemma down (hu : U 1 ∈ H) (hj : J ∈ H) (p : ℕ) (hp : 0 < p)
     apply Subtype.ext
     ext i j
     simp only [b, coord]
-    fin_cases i <;> fin_cases j <;> simp [U,J,ht] <;> field_simp <;> ring_nf <;> simp
+    fin_cases i <;> fin_cases j <;> simp [U,J,ht]
+    field_simp
   have hm' := H.mul_mem (H.mul_mem hb hx) (H.inv_mem hb)
   rw [e, mul_inv_cancel_right] at hm'
   have h := U_int_mem hm' (p : ℤ)
@@ -2068,7 +2069,8 @@ theorem pair_of_quotient (h : SpringerProperty G) {ρ : G →* CM 2} (hi : Irred
   · rw [← e.trace_eq, complexify_trace, hu]
     norm_num [U,Matrix.trace,Matrix.diag,Fin.sum_univ_two]
   · rw [← e.trace_eq, ← e.trace_eq a, complexify_trace, complexify_trace, map_mul, hu, ha]
-    norm_num [U,J,Matrix.trace,Matrix.diag,Matrix.SpecialLinearGroup.coe_mul,Matrix.mul_apply,Fin.sum_univ_two]
+    rw [show (U 1 * J).val = (U 1).val * J.val from rfl]
+    norm_num [U,J,Matrix.trace,Matrix.diag,Matrix.mul_apply,Fin.sum_univ_two]
 
 #print axioms integral_form
 #print axioms pair_of_quotient
@@ -2095,7 +2097,7 @@ lemma vanish {n : ℕ} (b : I n → ℂ) (h : ∀ m : ℕ, ∑ i, b i * (m : ℂ
   refine Matrix.eq_zero_of_forall_index_sum_mul_pow_eq_zero
     (f := fun j : I n => (j.val : ℂ)) ?_ (fun j => h j.val)
   intro i j hij
-  exact Fin.ext (by exact_mod_cast hij)
+  exact Fin.ext (by dsimp only at hij; exact_mod_cast hij)
 
 lemma test {n : ℕ} {b d : I n → ℂ}
     (h : ∀ x y, ∑ i, b i * V n x y i = ∑ i, d i * V n x y i) : b = d := by
@@ -2131,7 +2133,7 @@ lemma expand (n : ℕ) (i : I n) (a b c d : ℂ) :
   rw [Finset.sum_comm, Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro l _
-  simp only [ite_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+  simp only [ite_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
   have ee : n - (k.val+l.val) = i.val - k.val + (n-i.val-l.val) := by omega
   simp only [V, idx, ee, pow_add]
   ring
@@ -2177,7 +2179,7 @@ lemma weights (n : ℕ) :
     refine Matrix.eq_zero_of_forall_pow_sum_mul_pow_eq_zero
       (f := fun j : I n => (j.val : ℂ)) ?_ (fun i => congrFun hv i)
     intro i j hij
-    exact Fin.ext (by exact_mod_cast hij)
+    exact Fin.ext (by dsimp only at hij; exact_mod_cast hij)
   obtain ⟨w,hw⟩ := LinearMap.surjective_of_injective inj
     (fun i : I n => if i.val = n then (1 : ℂ) else 0)
   exact ⟨w, fun i => congrFun hw i⟩
@@ -2305,7 +2307,7 @@ lemma extract (hu : U 1 ∈ φ.range) (n : ℕ) :
   change (∑ j, w j • (A (t j) *ᵥ v)) = _
   rw [← e,eq]
   funext i
-  simp [Matrix.mulVec, dotProduct, ite_mul, mul_comm]
+  simp [Matrix.mulVec, dotProduct, mul_comm]
 
 theorem irred (hu : U 1 ∈ φ.range) (hj : J ∈ φ.range) (n : ℕ) :
     Irred (sym n (complexify φ)) := by
@@ -2333,3 +2335,283 @@ theorem irred (hu : U 1 ∈ φ.range) (hj : J ∈ φ.range) (n : ℕ) :
 #print axioms irred
 end
 end Springer.Powers
+
+namespace Springer
+open Matrix hiding J
+open IntegralShears
+noncomputable section
+variable {G : Type*} [Group G]
+
+/-- Triviality in dimension one and the infinite orbit in each higher
+    dimension exclude finite images of nontrivial irreducibles. -/
+lemma finite_irred_trivial (h : SpringerProperty G) {φ : G →* S}
+    (hu : U 1 ∈ φ.range) (hj : J ∈ φ.range)
+    {n : ℕ} (hn : 0 < n) (σ : G →* CM n) (hi : Irred σ)
+    {M : Type*} [Monoid M] [Finite M] (f : G →* M)
+    (hf : ∀ x y, f x = f y → σ x = σ y) (g : G) : σ g = 1 := by
+  cases n with
+  | zero => omega
+  | succ n =>
+    by_cases e : n = 0
+    · subst n
+      have d := det_one h σ g
+      rw [Matrix.det_fin_one] at d
+      ext i j
+      fin_cases i
+      fin_cases j
+      simpa using d
+    let A := Powers.sym n (complexify φ)
+    obtain ⟨P,Q,_,_,eq⟩ := (h (n+1) hn).2 σ A hi (Powers.irred hu hj n)
+    choose t ht using Powers.move_top hu hj n
+    have hinj : Function.Injective (fun m : ℕ => f (t m)) := by
+      intro k l he
+      have ha : A (t k) = A (t l) := by rw [eq, eq, hf _ _ he]
+      have heq : Powers.V n k 1 = Powers.V n l 1 := by
+        rw [← ht k, ← ht l]
+        exact congrArg (fun X : CM (n+1) => X *ᵥ Powers.V n 1 0) ha
+      have ee := congrFun heq (⟨1,by omega⟩ : Powers.I n)
+      simpa [Powers.V] using ee
+    exact False.elim (not_finite ℕ (Finite.of_injective _ hinj))
+
+namespace FiniteAction
+variable {R : Type*} [Monoid R] [Finite R]
+
+/-- Right translation on functions modulo constants. Choose representatives
+    vanishing at the identity. -/
+def D (f : G →* R) (g : G) : (R → ℂ) →ₗ[ℂ] (R → ℂ) where
+  toFun v x := v (x * f g) - v (f g)
+  map_add' := by intro a b; funext x; simp; ring
+  map_smul' := by intro c a; funext x; simp [mul_sub]
+
+lemma D_mul (f : G →* R) (x y : G) (v : R → ℂ) :
+    D f (x*y) v = D f x (D f y v) := by
+  funext z
+  simp [D, mul_assoc]
+
+def Good (f : G →* R) (W : Submodule ℂ (R → ℂ)) : Prop :=
+  (∃ v ∈ W, v ≠ (0 : R → ℂ)) ∧ (∀ v ∈ W, v 1 = 0) ∧
+  ∀ g v, v ∈ W → D f g v ∈ W
+
+lemma least (f : G →* R) (r : R) (hr : r ≠ 1) :
+    ∃ W, Good f W ∧ ∀ K, Good f K → K ≤ W → K = W := by
+  classical
+  let _ := Fintype.ofFinite R
+  let L : Submodule ℂ (R → ℂ) :=
+    { carrier := {v | v 1 = 0}
+      zero_mem' := rfl
+      add_mem' := by intro a b ha hb; exact (congrArg₂ (· + ·) ha hb).trans (zero_add _)
+      smul_mem' := by intro a b hb; exact (congrArg (a • ·) hb).trans (smul_zero _) }
+  have gl : Good f L := by
+    refine ⟨⟨fun x => if x = r then 1 else 0, ?_, ?_⟩, fun _ h => h, ?_⟩
+    · exact if_neg (Ne.symm hr)
+    · intro h
+      simpa using congrFun h r
+    · intro g v _
+      change v (1 * f g) - v (f g) = 0
+      simp
+  let p := fun n : ℕ => ∃ W, Good f W ∧ Module.finrank ℂ W = n
+  have ex : ∃ n, p n := ⟨_,L,gl,rfl⟩
+  obtain ⟨W,hw,hd⟩ := Nat.find_spec ex
+  refine ⟨W,hw,fun K hk le => Submodule.eq_of_le_of_finrank_le le ?_⟩
+  rw [hd]
+  exact Nat.find_min' ex ⟨K,hk,rfl⟩
+
+lemma fixed_zero [Group.IsPerfect G] (f : G →* R) (hs : Function.Surjective f)
+    (v : R → ℂ) (hz : v 1 = 0) (hv : ∀ g, D f g v = v) : v = 0 := by
+  have add (x y : G) : v (f (x*y)) = v (f x) + v (f y) := by
+    rw [map_mul]
+    exact sub_eq_iff_eq_add.mp (congrFun (hv y) (f x))
+  have neg (x : G) : v (f x⁻¹) = -v (f x) := by
+    have e := add x⁻¹ x
+    rw [inv_mul_cancel, map_one, hz] at e
+    linear_combination -e
+  let K : Subgroup G :=
+    { carrier := {g | v (f g) = 0}
+      one_mem' := by change v (f 1) = 0; rw [map_one,hz]
+      mul_mem' := by intro x y hx hy; exact (add x y).trans ((congrArg₂ (· + ·) hx hy).trans (zero_add _))
+      inv_mem' := by intro x hx; exact (neg x).trans ((congrArg Neg.neg hx).trans neg_zero) }
+  have hall : ∀ g, g ∈ K := by
+    apply whole_of_commutators
+    intro x y
+    change v (f _) = 0
+    rw [add,add,add,neg,neg]
+    ring
+  funext x
+  obtain ⟨g,rfl⟩ := hs x
+  exact hall g
+
+end FiniteAction
+end
+end Springer
+
+namespace Springer.FiniteAction
+open Matrix hiding J
+open IntegralShears
+noncomputable section
+variable {G : Type*} [Group G] {R : Type*} [Monoid R] [Finite R]
+
+/-- Turn the action on a minimal nonzero subspace into a matrix
+    representation in the sense of the original uniqueness hypothesis. -/
+lemma no_surjection (h : SpringerProperty G) {φ : G →* S}
+    (hu : U 1 ∈ φ.range) (hj : J ∈ φ.range)
+    (f : G →* R) (hs : Function.Surjective f) (r : R) : r = 1 := by
+  classical
+  let _ := perfect h
+  let _ := Fintype.ofFinite R
+  by_contra hr
+  obtain ⟨W,⟨⟨v,hv,hne⟩, hz, stable⟩, minimal⟩ := least f r hr
+  let n := Module.finrank ℂ W
+  have hn : 0 < n := Module.finrank_pos_iff_exists_ne_zero.mpr
+    ⟨⟨v,hv⟩, fun e => hne (congrArg Subtype.val e)⟩
+  let e : W ≃ₗ[ℂ] (Fin n → ℂ) := (Module.finBasis ℂ W).equivFun
+  let T (g : G) : W →ₗ[ℂ] W := (D f g).restrict (fun w hw => stable g w hw)
+  let M (g : G) := LinearMap.toMatrix'
+    (e.toLinearMap.comp ((T g).comp e.symm.toLinearMap))
+  have act (g : G) (w : W) : M g *ᵥ e w = e (T g w) := by
+    simp [M]
+  have me (A B : CM n) (ha : ∀ w : W, A *ᵥ e w = B *ᵥ e w) : A = B := by
+    apply Matrix.mulVecLin_injective
+    apply LinearMap.ext
+    intro x
+    obtain ⟨w,rfl⟩ := e.surjective x
+    exact ha w
+  have tm (x y : G) (w : W) : T (x*y) w = T x (T y w) :=
+    Subtype.ext (D_mul f x y w.val)
+  let σ : G →* CM n :=
+    { toFun := M
+      map_one' := by
+        apply me
+        intro w
+        rw [act, Matrix.one_mulVec]
+        apply congrArg e
+        apply Subtype.ext
+        change D f 1 w.val = w.val
+        funext a
+        simp [D,hz w.val w.property]
+      map_mul' := by
+        intro x y
+        apply me
+        intro w
+        rw [act, ← Matrix.mulVec_mulVec, act, act, tm] }
+  have hi : Irred σ := by
+    intro z b hnz hnb
+    by_contra! bad
+    let K : Submodule ℂ (R → ℂ) :=
+      { carrier := {w | ∃ u : W, u.val = w ∧ ∀ g, b ⬝ᵥ e (T g u) = 0}
+        zero_mem' := ⟨0,rfl,by simp⟩
+        add_mem' := by
+          rintro _ _ ⟨a,rfl,ha⟩ ⟨c,rfl,hc⟩
+          exact ⟨a+c,rfl,fun g => by rw [map_add,map_add,dotProduct_add,ha,hc,zero_add]⟩
+        smul_mem' := by
+          rintro d _ ⟨a,rfl,ha⟩
+          exact ⟨d • a,rfl,fun g => by rw [map_smul,map_smul,dotProduct_smul,ha,smul_zero]⟩ }
+    have le : K ≤ W := by
+      rintro _ ⟨a,rfl,_⟩
+      exact a.property
+    have eq : K = W := by
+      apply minimal K _ le
+      refine ⟨⟨(e.symm z).val, ⟨e.symm z, rfl, ?_⟩, ?_⟩, fun w hw => hz w (le hw), ?_⟩
+      · intro g
+        rw [← act, e.apply_symm_apply]
+        exact bad g
+      · intro he
+        have eq : e.symm z = 0 := Subtype.ext he
+        exact hnz (e.symm.injective (eq.trans (map_zero _).symm))
+      · rintro a _ ⟨u,rfl,ha⟩
+        exact ⟨T a u, rfl, fun g => by rw [← tm]; exact ha (g*a)⟩
+    have all (u : W) : b ⬝ᵥ e u = 0 := by
+      have mem : u.val ∈ K := by rw [eq]; exact u.property
+      obtain ⟨a,ha,he⟩ := mem
+      have h₁ := he 1
+      rw [← act, show M 1 = 1 from map_one σ, Matrix.one_mulVec,
+        show a = u from Subtype.ext ha] at h₁
+      exact h₁
+    apply hnb
+    funext i
+    have he := all (e.symm (Pi.single i 1))
+    simpa [dotProduct, Pi.single_apply] using he
+  have fac (x y : G) (eq : f x = f y) : σ x = σ y := by
+    apply me
+    intro u
+    change M x *ᵥ e u = M y *ᵥ e u
+    rw [act,act]
+    apply congrArg e
+    apply Subtype.ext
+    change D f x u.val = D f y u.val
+    simp [D,eq]
+  apply hne
+  apply fixed_zero f hs v (hz v hv)
+  intro g
+  let u : W := ⟨v,hv⟩
+  have ht : T g u = u := by
+    apply e.injective
+    rw [← act, show M g = 1 from finite_irred_trivial h hu hj hn σ hi f fac g,
+      Matrix.one_mulVec]
+  exact congrArg Subtype.val ht
+
+theorem no_finite_images (h : SpringerProperty G) {φ : G →* S}
+    (hu : U 1 ∈ φ.range) (hj : J ∈ φ.range)
+    (f : G →* R) (g : G) : f g = 1 := by
+  have hs : Function.Surjective f.rangeRestrict := by
+    rintro ⟨_,a,rfl⟩
+    exact ⟨a,rfl⟩
+  exact congrArg Subtype.val (no_surjection h hu hj f.rangeRestrict hs (f.rangeRestrict g))
+
+#print axioms no_finite_images
+end
+end Springer.FiniteAction
+
+namespace Springer
+open IntegralShears
+noncomputable section
+variable {G : Type*} [Group G]
+
+/-- The finite trace test. No assumption on a rational form, a finite
+    quotient, a commensurator or the growth exponent is needed here. -/
+theorem quotient_iff_unit_pair (h : SpringerProperty G)
+    {ρ : G →* CM 2} (hi : Irred ρ) :
+    (∃ N : Subgroup G, ∃ _ : N.Normal, Nonempty (G ⧸ N ≃* S)) ↔ UnitPair ρ := by
+  refine ⟨pair_of_quotient h hi,fun hp => ?_⟩
+  obtain ⟨φ,hu,hj⟩ := integral_form h hi hp
+  have hs : Function.Surjective φ := full_of_no_reduction φ hu hj
+    (fun _ _ f g => FiniteAction.no_finite_images h hu hj f g)
+  exact ⟨φ.ker, inferInstance, ⟨QuotientGroup.quotientKerEquivOfSurjective φ hs⟩⟩
+
+#print axioms quotient_iff_unit_pair
+end
+end Springer
+
+namespace Springer
+open Matrix hiding J
+open IntegralShears
+noncomputable section
+variable {G : Type*} [Group G]
+
+/-- Even a single bounded-height power with unit trace difference suffices.
+    This replaces the prescribed trace equality by two explicit inequalities. -/
+theorem quotient_iff_power_test (h : SpringerProperty G) {ρ : G →* CM 2} (hi : Irred ρ) :
+    (∃ N : Subgroup G, ∃ _ : N.Normal, Nonempty (G ⧸ N ≃* S)) ↔
+    ∃ (g a : G) (k : ℕ) (q : ℚ), (q : ℂ) = (ρ (g^(3*2^(k+2)))).trace ∧
+      q.den ≤ 2^(k+2) ∧ q ≤ (k : ℚ) + 3 ∧
+      (ρ (g^(3*2^(k+2)) * a)).trace - (ρ a).trace = 1 := by
+  constructor
+  · intro hq
+    obtain ⟨φ,e,hs⟩ := surjective_form_of_powers h hi (powers_of_quotient h hi hq)
+    obtain ⟨g,hg⟩ := hs (U (1/12))
+    obtain ⟨a,ha⟩ := hs J
+    have hh : φ (g^(3*2^(0+2))) = U 1 := by
+      rw [map_pow,hg,U_nat]
+      norm_num
+    refine ⟨g,a,0,2,?_,by decide,by norm_num,?_⟩
+    · rw [← e.trace_eq,complexify_trace,hh]
+      norm_num [U,Matrix.trace,Matrix.diag,Fin.sum_univ_two]
+    · rw [← e.trace_eq,← e.trace_eq a,complexify_trace,complexify_trace,map_mul,hh,ha]
+      rw [show (U 1 * J).val = (U 1).val * J.val from rfl]
+      norm_num [U,J,Matrix.trace,Matrix.diag,Matrix.mul_apply,Fin.sum_univ_two]
+  · rintro ⟨g,a,k,q,he,hd,hv,ha⟩
+    apply (quotient_iff_unit_pair h hi).mpr
+    exact ⟨g^(3*2^(k+2)),a,by rw [← he, RootTest.deep_root_trace h hi g k q he hd hv, Rat.cast_ofNat],ha⟩
+
+#print axioms quotient_iff_power_test
+end
+end Springer
