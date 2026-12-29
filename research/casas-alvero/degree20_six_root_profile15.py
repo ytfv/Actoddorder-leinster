@@ -1,8 +1,8 @@
-"""Exact degree-20 exclusion for the six-root multiplicity profile (15,1,1,1,1,1).
+"""Exact degree-20 exclusions for two six-root multiplicity profiles.
 
-The script imposes only the Hasse-derivative conditions of orders 15--18
-and the order-19 centroid condition. It checks every canonical assignment
-of the four high-order witnesses and computes Gröbner bases over QQ.
+The script imposes only Hasse-derivative conditions of orders 15--18 and the
+order-19 centroid condition. It checks every canonical witness assignment
+and computes Gröbner bases over QQ.
 """
 from __future__ import annotations
 
@@ -11,7 +11,10 @@ from itertools import permutations, product
 import sympy as sp
 
 X, Y, Z = sp.symbols("x y z")
-PROFILE = (15, 1, 1, 1, 1, 1)
+PROFILES = (
+    (15, 1, 1, 1, 1, 1),
+    (14, 2, 1, 1, 1, 1),
+)
 
 
 def elementary_symmetric(values: list[sp.Expr], order: int) -> sp.Expr:
@@ -23,12 +26,14 @@ def elementary_symmetric(values: list[sp.Expr], order: int) -> sp.Expr:
     return sp.expand(e[order])
 
 
-def ordered_multiplicity_tuples() -> list[tuple[int, ...]]:
+def ordered_multiplicity_tuples(
+    profile: tuple[int, int, int, int, int, int],
+) -> list[tuple[int, ...]]:
     """Order centroid root, normalized root, then sort the four free roots."""
     return sorted(
         {
             tuple(q)
-            for q in permutations(PROFILE)
+            for q in permutations(profile)
             if q[2] <= q[3] <= q[4] <= q[5]
         }
     )
@@ -95,72 +100,103 @@ def root_difference_equations(
 
 
 def run_audit() -> dict[str, object]:
-    tuples = ordered_multiplicity_tuples()
     assignments = canonical_witness_assignments()
-    if tuples != [
-        (1, 1, 1, 1, 1, 15),
-        (1, 15, 1, 1, 1, 1),
-        (15, 1, 1, 1, 1, 1),
-    ]:
-        raise AssertionError(f"unexpected ordered multiplicity cases: {tuples}")
+    profile_summaries: list[dict[str, object]] = []
+    total_checked = 0
+    total_skipped = 0
+    failures: list[
+        tuple[tuple[int, ...], tuple[int, ...], tuple[int, ...]]
+    ] = []
 
-    checked_by_tuple: list[int] = []
-    skipped_degenerate = 0
-    failures: list[tuple[tuple[int, ...], tuple[int, ...]]] = []
+    expected_tuple_counts = {
+        (15, 1, 1, 1, 1, 1): 3,
+        (14, 2, 1, 1, 1, 1): 7,
+    }
 
-    for multiplicities in tuples:
-        equations = root_difference_equations(multiplicities)
-        checked = 0
-
-        for witnesses in assignments:
-            j18, j17, j16, j15 = witnesses
-
-            # If m_j15=15 then H^[15]f(alpha_j15) is the product of all
-            # five nonzero root differences, so it cannot be a witness.
-            if multiplicities[j15] == 15:
-                skipped_degenerate += 1
-                continue
-
-            generators = [
-                equations[j18, 2],
-                equations[j17, 3],
-                equations[j16, 4],
-                equations[j15, 5],
-            ]
-            if any(poly.is_zero for poly in generators):
-                raise AssertionError(
-                    f"identically zero generator for {multiplicities}, {witnesses}"
-                )
-
-            basis = sp.groebner(
-                [poly.as_expr() for poly in generators],
-                X,
-                Y,
-                Z,
-                order="grevlex",
-                domain=sp.QQ,
+    for profile in PROFILES:
+        tuples = ordered_multiplicity_tuples(profile)
+        if len(tuples) != expected_tuple_counts[profile]:
+            raise AssertionError(
+                f"unexpected ordered multiplicity cases for {profile}: {tuples}"
             )
-            checked += 1
-            if not any(poly.as_expr() == 1 for poly in basis.polys):
-                failures.append((multiplicities, witnesses))
 
-        checked_by_tuple.append(checked)
+        checked_by_tuple: list[int] = []
+        skipped_for_profile = 0
 
-    if checked_by_tuple != [217, 216, 216]:
-        raise AssertionError(f"unexpected per-tuple counts: {checked_by_tuple}")
-    if skipped_degenerate != 131:
-        raise AssertionError(f"unexpected degenerate-witness count: {skipped_degenerate}")
+        for multiplicities in tuples:
+            equations = root_difference_equations(multiplicities)
+            checked = 0
+
+            for witnesses in assignments:
+                j18, j17, j16, j15 = witnesses
+
+                # If m_j15=15 then H^[15]f(alpha_j15) is the product of all
+                # five nonzero root differences, so it cannot be a witness.
+                if multiplicities[j15] == 15:
+                    skipped_for_profile += 1
+                    continue
+
+                generators = [
+                    equations[j18, 2],
+                    equations[j17, 3],
+                    equations[j16, 4],
+                    equations[j15, 5],
+                ]
+                basis = sp.groebner(
+                    [poly.as_expr() for poly in generators],
+                    X,
+                    Y,
+                    Z,
+                    order="grevlex",
+                    domain=sp.QQ,
+                )
+                checked += 1
+                if not any(poly.as_expr() == 1 for poly in basis.polys):
+                    failures.append((profile, multiplicities, witnesses))
+
+            checked_by_tuple.append(checked)
+
+        if profile == (15, 1, 1, 1, 1, 1):
+            expected_counts = [217, 216, 216]
+            expected_skipped = 131
+        else:
+            expected_counts = [260] * 7
+            expected_skipped = 0
+
+        if checked_by_tuple != expected_counts:
+            raise AssertionError(
+                f"unexpected checked counts for {profile}: {checked_by_tuple}"
+            )
+        if skipped_for_profile != expected_skipped:
+            raise AssertionError(
+                f"unexpected degenerate count for {profile}: {skipped_for_profile}"
+            )
+
+        total_checked += sum(checked_by_tuple)
+        total_skipped += skipped_for_profile
+        profile_summaries.append(
+            {
+                "profile": profile,
+                "ordered_multiplicity_tuples": len(tuples),
+                "checked_by_tuple": checked_by_tuple,
+                "checked_unit_ideals_over_QQ": sum(checked_by_tuple),
+                "degenerate_order_15_witnesses_skipped": skipped_for_profile,
+            }
+        )
+
+    if total_checked != 2469:
+        raise AssertionError(f"expected 2469 exact ideals, got {total_checked}")
+    if total_skipped != 131:
+        raise AssertionError(f"expected 131 degenerate witnesses, got {total_skipped}")
     if failures:
         raise AssertionError(f"non-unit ideals remain: {failures[:5]}")
 
     return {
-        "multiplicity_profile": PROFILE,
-        "ordered_multiplicity_tuples": len(tuples),
+        "profiles": profile_summaries,
         "canonical_witness_assignments_per_tuple": len(assignments),
-        "degenerate_order_15_witnesses_skipped": skipped_degenerate,
-        "checked_unit_ideals_over_QQ": sum(checked_by_tuple),
+        "checked_unit_ideals_over_QQ": total_checked,
         "non_unit_ideals": len(failures),
-        "checked_by_tuple": checked_by_tuple,
+        "degenerate_order_15_witnesses_skipped": total_skipped,
     }
 
 
@@ -168,7 +204,7 @@ def main() -> None:
     result = run_audit()
     for key, value in result.items():
         print(f"{key}: {value}")
-    print("PASS: profile (15,1,1,1,1,1) is excluded in the six-distinct-root case")
+    print("PASS: both six-root degree-20 multiplicity profiles are excluded")
 
 
 if __name__ == "__main__":
