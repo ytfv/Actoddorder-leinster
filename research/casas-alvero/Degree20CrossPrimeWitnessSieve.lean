@@ -326,12 +326,18 @@ def degree20SetPartitions : List Nat → List (List (List Nat))
 def degree20SixRootBlockMass (block : List Nat) : Nat :=
   block.foldl (fun total i => total + sixRootMultiplicities.getD i 0) 0
 
-/-- Lucas-allowed block weights for degree 20 in characteristic 17. -/
+/-- A positive block mass is coefficient-allowed at p=17 exactly
+    when the relevant degree-20 binomial coefficient is nonzero. -/
 def degree20P17AllowedMass (mass : Nat) : Bool :=
-  [1, 2, 3, 17, 18, 19, 20].contains mass
+  (mass > 0) && (Nat.choose 20 mass % 17 != 0)
+
+/-- The complete list of positive degree-20 block masses allowed by the
+    p=17 binomial coefficient condition. -/
+def degree20P17AllowedMasses : List Nat :=
+  ((List.range 20).map (fun i => i + 1)).filter degree20P17AllowedMass
 
 /-- A nontrivial labelled partition all of whose blocks satisfy the
-    necessary Lucas coefficient condition. -/
+    necessary binomial coefficient condition at p=17. -/
 def degree20P17AdmissiblePartition (part : List (List Nat)) : Bool :=
   (part.length > 1) &&
     part.all (fun block => degree20P17AllowedMass (degree20SixRootBlockMass block))
@@ -358,6 +364,12 @@ def degree20P17InactiveCount (part : List (List Nat)) : Nat :=
 /-- The restricted-growth enumeration has the Bell number B_6 = 203 terms. -/
 theorem degree20_six_root_set_partition_count :
     (degree20SetPartitions [0, 1, 2, 3, 4, 5]).length = 203 := by
+  decide +kernel
+
+/-- The finite binomial calculation gives precisely the Lucas-allowed
+    masses {1,2,3,17,18,19,20}. -/
+theorem degree20_p17_allowed_mass_census :
+    degree20P17AllowedMasses = [1, 2, 3, 17, 18, 19, 20] := by
   decide +kernel
 
 /-- Exactly nine nontrivial labelled partitions pass the Lucas mass filter. -/
