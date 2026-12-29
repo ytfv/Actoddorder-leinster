@@ -107,19 +107,33 @@ def coincident_branch(r, s, t, u):
 
 
 def main():
-    cases = [
-        ((1, 2, 3, 4), "z*(z - 1)**2",
-         "z*(z - 1)**2", "z**37*(z - 1)**74"),
-        ((1, 2, 3, 5), "z*(z - 1)**2",
-         "z*(z - 1)**2", "z**37*(z - 1)**74"),
-        ((1, 2, 4, 5), "z*(z - 1)**2*(z + 2)",
-         "z*(z - 1)**2", "z**36*(z - 1)**72*(z + 2)**16"),
-    ]
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--u", type=int, choices=range(4, 19),
+        help="run only the support {1,2,3,u} family member for this u",
+    )
+    args = parser.parse_args()
+
+    family = [((1, 2, 3, u), "z*(z - 1)**2",
+               "z*(z - 1)**2", "z**37*(z - 1)**74")
+              for u in range(4, 19)]
+    extra = [((1, 2, 4, 5), "z*(z - 1)**2*(z + 2)",
+              "z*(z - 1)**2", "z**36*(z - 1)**72*(z + 2)**16")]
+    cases = [case for case in family if args.u is None or case[0][3] == args.u]
+    if args.u is None:
+        cases += extra
+
     for support, delta_expected, singular_expected, gcd_expected in cases:
         delta, singular, Rs, Rt, common = generic_branch(*support)
         assert sp.factor(delta.as_expr()) == sp.sympify(delta_expected)
         assert sp.factor(singular.as_expr()) == sp.sympify(singular_expected)
         assert sp.factor(common.as_expr()) == sp.sympify(gcd_expected)
+        if support[:3] == (1, 2, 3):
+            assert (Rs.degree(), Rt.degree()) == (471, 451)
+        else:
+            assert (Rs.degree(), Rt.degree()) == (504, 464)
         solution, coincident_gcd = coincident_branch(*support)
         assert coincident_gcd.degree() == 0
         print(
@@ -130,6 +144,7 @@ def main():
             "singular_gcd=", sp.factor(singular.as_expr()),
             "z=1_solution=", solution,
             "z=1_gcd=1",
+            flush=True,
         )
 
 
