@@ -11,6 +11,18 @@ on:
   workflow_dispatch:
 
 jobs:
+  casas-alvero-s1-arithmetic:
+    name: Casas-Alvero S1 exact residue arithmetic
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify the degree-20 S1 finite-field calculation
+        run: python3 research/casas-alvero/degree20_seven_no18_S1_nonzero_audit.py
+
   check:
     name: ${{ matrix.name }}
     runs-on: ubuntu-latest
