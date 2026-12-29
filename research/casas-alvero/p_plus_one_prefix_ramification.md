@@ -1,0 +1,44 @@
+# Degree p+1: support holes, prefix balances and ramification
+
+**Status:** Specialist derivations mathematically audited for the basic hole identity; additional prefix/ramification constraints awaiting exhaustive independent formalization. The established two-hole lower bound itself is known (Castryck–Laterveer–Ounaïes, Theorem 2, arXiv:1208.5404); this is an alternative derivation and stronger structured filters, not a claim to prove the full conjecture.
+
+For odd prime \(p\), \(n=p+1\), center at the centroid root and normalize the first-derivative common root to 1 after maximal-diameter p-adic normalization. Write \(f=\sum_{j=0}^n\binom nj c_j X^{n-j}\), \(c_0=1,c_1=c_n=0\). Hasse witness recurrence gives integral \(c_j\). Reduction is \(X(X^p-1)\), so centroid is singleton and every other root is integral congruent to 1. If \(c_m\ne0\), its degree-\(m\) derivative witness is nonzero and reduces to 1, giving
+\[
+c_m\equiv-\sum_{j<m}\binom mj c_j\pmod p.
+\]
+Eliminate \(c_p\) from its normalized Hasse equation evaluated at 1 and \(f(1)=0\) to get
+\[
+G=-1+\sum_{m=2}^{p-1}(-1)^m c_m/(m-1)=0 \quad\text{in }\mathbb F_p.
+\]
+Let \(H\subset\{2,\dots,p-1\}\) be exact holes (\(c_h=0\)). Binomial inversion gives
+\[
+c_m=(-1)^m(1-m+\sum_{h\in H,h\le m}\binom mh d_h),
+\quad d_h=h-1-\sum_{j<h,j\in H}\binom hj d_j.
+\]
+From \(\sum_{m=h}^{p-1}\binom mh/(m-1)=(-1)^{h-1}/[h(h-1)]\),
+\[
+G=1+\sum_{h\in H}(-1)^{h-1}d_h/[h(h-1)].
+\]
+Zero holes gives \(G=1\); one hole h gives \(1+(-1)^{h-1}/h\ne0\) (the only possible residues h=1 or p−1 have wrong range or parity). For exactly two holes h<k:
+\[
+G=1+(-1)^{h-1}/h+(-1)^{k-1}/k-(-1)^{k-1}\binom{k-2}{h-2}/h.
+\]
+For h=2, this cannot be zero: \(G=(1-\epsilon_k)/2+\epsilon_k/k\), \(\epsilon_k=(-1)^{k-1}\). For h=3,k even, G=0 only k=p−3; for k odd, G=0 requires \(k^2-6k-3=0\), hence 3 a square modulo p (except degenerate p=3). Many other pairs survive first mod-p balance, e.g. p19 [3,16],[4,15],[8,10],[9,10].
+
+If present coefficients form exactly one interval [s,t] within [2,p−1], recurrence gives \(c_m=(-1)^{m+s-1}\binom{m-1}{s-1}\) inside it and \(G=-1+(-1)^{s-1}\binom{t-1}{s-1}/(s-1)\). Neither initial interval s=2 nor terminal interval t=p−1 can pass. Middle intervals need deeper conditions.
+
+## Prefix moments
+Write nonzero roots as \(\beta_i=1+\epsilon_i\), including repetitions (p labels counted with multiplicity), \(S_j=\sum\beta_i^j,\ T_j=\sum\epsilon_i^j\). For \(1\le j<p\), \(v(S_j)\ge1,\ v(T_j)\ge1\) by Newton identities; for j≥2,
+\(S_j/p\equiv-(-1)^j c_j/(j-1)\), and \(S_1=0\). Therefore for \(1\le k<p\)
+\[
+T_k/p\equiv(-1)^kL_k,\quad
+L_k=1-\sum_{j=2}^k\binom kj c_j/(j-1)
+=k\left[1+\sum_{h\in H,h\le k}(-1)^{h-1}d_h/[h(h-1)]\right].
+\]
+The last equality uses \(\sum_{j=h}^k(-1)^j\binom kj\binom jh/(j-1)=(-1)^h k/[h(h-1)]\). Denote bracket by \(G_{\rm prefix}(k)\). The elementary coefficients \(E_k=e_k(\epsilon)\) all have valuation≥1 for k≤p−1; \(v(E_k)=1\) exactly when this prefix is nonzero by Newton and division by k. Let \(L\) be the largest such index.
+
+Let \(\delta=\min_{\epsilon_i\ne0}v(\epsilon_i)\). A nonzero moment \(T_L\) of valuation1 gives \(\delta\le1/L\). Among the roots attaining δ, scale by a root of that depth. For each k with \(k\delta<1\), \(k\le p-1\), their normalized residue power sum vanishes; Vandermonde and nonzero multiplicities mod p force at least \(\lceil1/\delta\rceil\) distinct directions (all multiplicities total <p since the first-derivative witness1 is repeated). Hence if \(M_1\) is multiplicity at 1 and \(r\) total distinct root labels,
+\[
+L\le p-M_1,\quad r\ge L+2,\quad e_p\ge L,
+\]
+where \(e_p\) is the ramification index of a splitting field. Every k>p−M1 has zero prefix; holes \(h>p-M_1+1\) must therefore have \(d_h=0\) (no effective jump). If \(L=p-M_1\), the shifted cluster polynomial after removing its zero roots has a single Newton slope 1/L and leading residual binomial of degree L<p; all the remaining p−M1 roots are simple, and their leading normalized directions are a scaled full set of L-th roots of unity. This produces a concrete higher-lift target even for nearly squarefree original profiles.
