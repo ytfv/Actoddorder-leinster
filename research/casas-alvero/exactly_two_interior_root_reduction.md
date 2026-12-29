@@ -183,6 +183,43 @@ Set \(n=M+4\) and \(t=M-2\), with \(M\ge2\).
 
 The script exactly_two_interior_root_reduction.py now reproduces this symbolic calculation using the same formulas (7)–(8), exact resultants over \(\mathbb Q(M)\), coefficient-sign checks and an exact Sturm chain. This is an all-degree exclusion for the \(\delta=4\) specialization of the candidate lemma, not merely a finite search. It is not Lean-formalized; the arithmetic is reproducible exact SymPy algebra.
 
-The concurrent shared-branch note already supplies arbitrary-\(M\) exclusions for \(\delta=2,3\), and its \(\delta=4\) computation is independently consistent with this check. Consequently, within the exactly-two-interior-label/boundary-maximum stratum, the first unresolved deficiency is now \(\delta\ge5\). The universal coprimality lemma (10) remains unproved, so no conclusion for those deficiencies is claimed.
+The shared research branch independently excludes \(\delta=2,3\), and its symbolic \(\delta=4,5,6\) calculations are consistent with the resultants computed here. More strongly, the present \(A,B\) computation directly verifies the candidate coprimality condition for **all** witness masks at each \(\delta=4,5,6\), not only the masks remaining after the two-endpoint restriction. The first unresolved deficiency in this exactly-two-interior-label stratum is now \(\delta\ge7\). The universal coprimality lemma (10) remains unproved in general.
 
-**Unrestricted status:** OPEN. This branch contains a new general reduction and reproducible finite evidence only; it contains no unconditional exclusion of the two-interior case and no full Casas–Alvero proof or counterexample.
+
+
+## 8. Independent symbolic all-degree checks for deficiencies five and six
+
+I extended the same resultant computation in (7)–(8), independently of the shared branch's antiderivative-based \(P_M,Q_M\) presentation.
+
+For each \(\delta\in\{5,6\}\), set \(n=M+\delta\), \(t=M-2\), and enumerate **every** \(T\subseteq\{2,\ldots,\delta\}\). Thus the audit includes masks which the two-endpoint restriction would already discard. For each mask, compute
+\[
+\operatorname{Res}_Z(A_{M+\delta,\delta,T}(Z),
+                    B_{M+\delta,\delta,T}(Z))
+\]
+exactly in \(\mathbb Q(M)\), clear its constant rational denominator, and substitute \(M=t+2\).
+
+For \(\delta=5\), all 16 masks are covered. Fifteen shifted resultant numerators have coefficients strictly all positive or strictly all negative. The sole mixed-sign mask is the binary mask 10, i.e. \(T=\{3,5\}\). Its exact Sturm variations at \(t=0,1,2,3,4,+\infty\) are
+\[
+(8,7,7,7,7,7).
+\]
+The root counts in \((0,1),(1,2),(2,3),(3,4),(4,+\infty)\) are respectively
+\[
+(1,0,0,0,0).
+\]
+So its only nonnegative real zero lies strictly between 0 and 1 and cannot equal \(t=M-2\).
+
+For \(\delta=6\), all 32 masks are covered. Thirty-one shifted numerators have coefficients strictly all of one sign. The sole mixed-sign mask is 20, i.e. \(T=\{4,6\}\). Its exact Sturm variations at \(t=0,1,2,3,4,+\infty\) are
+\[
+(12,11,11,10,10,10).
+\]
+The root counts in the same five intervals are
+\[
+(1,0,1,0,0).
+\]
+Thus its only nonnegative real zeros lie strictly in \((0,1)\) and \((2,3)\), neither of which contains an integer. In both exceptional cases the endpoint evaluations at \(t=0,1,2,3,4\) are nonzero.
+
+Together with the \(\delta=4\) audit, this gives an all-\(M\) exact resultant exclusion for every witness set at \(\delta=4,5,6\). The script computes the resultants in the \(A,B\) normalization itself, so this is a direct cross-check of the reduction rather than a transcription of the other agent's resultant polynomials. The calculations use SymPy's exact rational-function and Sturm algorithms, with no floating-point root estimates.
+
+This remains a **finite list of deficiency values**, not a proof of the candidate lemma for arbitrary \(\delta\). The exactly-two-interior-label case with \(\delta\ge7\), and all cases with three or more interior labels, remain open.
+
+**Unrestricted status:** OPEN. This branch contains a new general reduction and exact all-(M) resultant exclusions through deficiency six; it does not exclude the two-interior case for all deficiencies and does not give a full Casas–Alvero proof or counterexample.
