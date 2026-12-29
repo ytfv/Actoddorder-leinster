@@ -20,10 +20,15 @@ permissions:
   contents: read
 
 jobs:
-  support-three:
-    name: Exclude all 816 support triples exactly
+  support-three-blocks:
+    name: Support minimum r=${{ matrix.r }}
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        r: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -31,10 +36,44 @@ jobs:
           python-version: '3.12'
       - name: Install exact polynomial arithmetic
         run: python -m pip install sympy==1.14.0
-      - name: Rebuild and independently verify all certificates
+      - name: Build this support block
         working-directory: Leinster/CasasAlvero
-        run: python run_support_three_certificate.py
-      - name: Upload the complete modular certificate
+        run: >-
+          python support_three_univariate.py
+          --r-min ${{ matrix.r }}
+          --r-max ${{ matrix.r }}
+          --output support_three_r${{ matrix.r }}.csv
+      - name: Upload this support block
+        uses: actions/upload-artifact@v4
+        with:
+          name: support-three-r-${{ matrix.r }}
+          path: Leinster/CasasAlvero/support_three_r${{ matrix.r }}.csv
+          if-no-files-found: error
+          retention-days: 90
+
+  assemble-and-verify:
+    name: Assemble and verify all 816 support triples
+    needs: support-three-blocks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download all 16 support blocks
+        uses: actions/download-artifact@v4
+        with:
+          pattern: support-three-r-*
+          path: Leinster/CasasAlvero/support-three-blocks
+          merge-multiple: true
+      - name: Assemble and independently verify the full certificate
+        working-directory: Leinster/CasasAlvero
+        run: >-
+          python run_support_three_certificate.py
+          --input-dir support-three-blocks
+          --output degree20_support_three_certificates.csv
+      - name: Upload the complete 816-row certificate
         uses: actions/upload-artifact@v4
         with:
           name: degree20-support-three-certificates
