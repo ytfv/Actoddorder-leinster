@@ -100,3 +100,32 @@ It reproduces the four reported residues exactly:
 - \((2,5,10,14,16,18)\), pattern \((1,1,9,9,0,0)\): \(3\).
 
 All four are nonzero modulo 19, so these four specific leading-residue tuples cannot lift. The verifier is now in CI. This independently checks the final four tuple calculations, but it does **not** independently reproduce the earlier specialist reductions of the other branches among the thirteen \(H_3\)-unit supports; those remain conditional on their separate proofs.
+
+
+## External-to-this-branch exact support-pattern checks — ported 29 December 2026
+
+The current-base audit branch adds three independently reproducible finite
+checks:
+
+1. \(S_1=(3,4,10,12,14,15,19)\), nonzero first residue: the centroid fibre
+   forces \(a=c=d=u\ne0\). Simple-root Hensel uniqueness identifies the
+   actual three witness roots; the complete \(b,e,f\) residue fibre has
+   99,144 nonzero quadratic centroid residuals in \(\mathbb F_{19^{14}}\).
+   This excludes only the \(a\ne0\) branch. The \(a=0\) branch remains
+   unresolved because its zero residue is multiple.
+2. For this S1 mask, the all-\(1\) assignment has exact obstruction
+   \(-53\,019\,368\,368\); all 63 other \(\{1,x\}\) assignments have
+   degree-preserving coprime reductions modulo 1009 or 1013.
+3. For all twelve listed \(H_2\)-degenerate masks, the all-\(1\) assignments
+   are excluded by their exact centroid constants, and all 756 nonempty
+   \(\{1,x\}\) assignments are excluded by degree-preserving coprime
+   modular gcd certificates.
+
+These checks restrict witness patterns, but they do not complete any
+whole seven-support case. They do not remove the three-or-more-value
+configurations, and they do not address the 43 \(H_2\)-unit masks. The
+earlier file \`degree20_seven_S1_full_independent_audit.md\` claims a
+complete S1 analysis; its zero-residue Newton/Hensel branch is still
+awaiting a reproducible independent derivation and is not adopted here
+as a theorem. The workflow on this branch runs all three new scripts after
+the base Taylor-data audit.
