@@ -1,11 +1,12 @@
 import Mathlib
 
 /-!
-# The last generation step in Kourovka 19.79
+# Kourovka 19.79 — rational characters, descent and the quotient criterion
 
-Given a rational two-dimensional representation, we give an exact criterion
-for surjectivity. No classification or analytic theorem is assumed here.
-The existence of the required translations is a separate question.
+Starting with the original hypothesis in matrix form, we prove the
+equivalence `quotient_iff_square_powers`. Existence of the indicated
+element remains open. The last section proves a separate overlap estimate
+for cosets of subgroups without nonidentity unipotents.
 -/
 
 namespace Springer
@@ -1136,7 +1137,6 @@ lemma shear_cosets_free {H : Subgroup S} (h : NoUnipotents H) (y : S ⧸ H) :
     norm_num [U, Matrix.trace, Matrix.diag, Fin.sum_univ_two]
   have hx := h _ hij (tr _)
   have eq := congrArg (fun z : S => g * z * g⁻¹) hx
-  dsimp only at eq
   rw [← mul_assoc, ← mul_assoc, mul_inv_cancel, one_mul, mul_inv_cancel_right,
     mul_one, mul_inv_cancel] at eq
   have hz := congrArg (fun z : S => z 0 1) eq
