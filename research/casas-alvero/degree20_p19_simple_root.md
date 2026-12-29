@@ -12,7 +12,7 @@ c=\frac{1}{d}\sum_{i=0}^{n-1}m_i r_i,
 \qquad
 \sum_i m_i=d.
 \]
-Then there is a number field \(K\), a place \(v\mid p\), and an affine normalization of the roots
+Then the fixed multiplicity-and-witness system of \(f\) has an algebraic realization over a number field \(K\) and a place \(v\mid p\) with an affine normalization of its roots
 \[
 \alpha_0=0,\qquad \alpha_1=1,\qquad \alpha_2,\ldots,\alpha_{n-1}
 \]
@@ -21,7 +21,7 @@ such that every \(\alpha_i\) is \(v\)-integral and
 \overline{\alpha_0}=0,\qquad
 \overline{\alpha_i}=1\quad (1\le i<n).
 \]
-In particular, the centroid \(c\) is a simple root of \(f\).
+In particular, the centroid root in the original polynomial \(f\) is simple: the number-field realization has the same fixed multiplicity tuple, and its centroid multiplicity is therefore the original one.
 
 For \(p=19\), this says that after centering at the order-\(19\) witness and normalizing a root of least \(19\)-adic valuation, the reduction is
 \[
@@ -40,7 +40,7 @@ Its unique root is \(c\). The Casas–Alvero condition makes \(c\) a root of \(f
 \sum_{i=0}^{n-1}m_i r_i=0.
 \]
 
-We may work with algebraic roots without assuming that the original polynomial has algebraic coefficients. Fix the multiplicity tuple \((m_i)\) and, for each derivative order used below, fix one root label witnessing its Casas–Alvero condition. The centroid equation and the finitely many Hasse-witness equations are polynomial equations over \(\mathbb Q\) in the root coordinates. Pairwise distinctness is a Zariski-open condition. The resulting finite-type locally closed \(\mathbb Q\)-scheme is nonempty because the hypothetical polynomial supplies a point. A nonempty finite-type scheme over \(\mathbb Q\) has a closed point with finite residue-field extension, so we may choose a solution with coordinates in a number field \(K\).
+We do not assume that the original polynomial has algebraic coefficients or algebraic roots. Fix its multiplicity tuple \((m_i)\) and, for each derivative order used below, fix one root label witnessing its Casas–Alvero condition. The centroid equation and the finitely many Hasse-witness equations are polynomial equations over \(\mathbb Q\) in the root coordinates. Pairwise distinctness is a Zariski-open condition. The resulting finite-type locally closed \(\mathbb Q\)-scheme is nonempty because the hypothetical polynomial supplies a point. A nonempty finite-type scheme over \(\mathbb Q\) has a closed point with finite residue-field extension, so we may choose a solution with coordinates in a number field \(K\). This algebraic solution need not be the original set of roots; it preserves the multiplicities and the chosen witness labels, which is all the reduction needs.
 
 Extend a \(p\)-adic valuation \(v\) to \(K\). Among the \(n-1\) nonzero differences \(r_i-r_0=r_i\), choose one, say \(r_1\), of minimum valuation. Divide every root difference by \(r_1\). The normalized coordinates satisfy
 \[
