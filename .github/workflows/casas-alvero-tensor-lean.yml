@@ -1,0 +1,27 @@
+name: Casas-Alvero tensor proof components
+on:
+  push:
+    branches: [research/casas-alvero]
+    paths:
+      - 'research/casas-alvero/TensorCertificate.lean'
+      - '.github/workflows/casas-alvero-tensor-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: casas-alvero-tensor-lean
+  cancel-in-progress: true
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch Mathlib cache
+        run: lake exe cache get
+      - name: Compile tensor proof components
+        run: lake env lean research/casas-alvero/TensorCertificate.lean
