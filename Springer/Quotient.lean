@@ -1196,7 +1196,7 @@ def rationalCircle : AddCircle (1 : ℚ) →+ AddCircle (1 : ℝ) :=
         intro x hx
         obtain ⟨n, rfl⟩ := AddSubgroup.mem_zmultiples_iff.mp hx
         change (((↑(n • (1 : ℚ)) : ℝ)) : AddCircle (1 : ℝ)) = 0
-        apply AddCircle.coe_eq_zero_iff.mpr
+        apply (AddCircle.coe_eq_zero_iff _).mpr
         exact ⟨n, by simp⟩)
 
 lemma rationalCircle_kernel (x : AddCircle (1 : ℚ)) (hx : rationalCircle x = 0) :
@@ -1204,9 +1204,9 @@ lemma rationalCircle_kernel (x : AddCircle (1 : ℚ)) (hx : rationalCircle x = 0
   induction x using QuotientAddGroup.induction_on with
   | _ q =>
     change ((q : ℝ) : AddCircle (1 : ℝ)) = 0 at hx
-    obtain ⟨n, hn⟩ := AddCircle.coe_eq_zero_iff.mp hx
+    obtain ⟨n, hn⟩ := (AddCircle.coe_eq_zero_iff _).mp hx
     change (q : AddCircle (1 : ℚ)) = 0
-    apply AddCircle.coe_eq_zero_iff.mpr
+    apply (AddCircle.coe_eq_zero_iff _).mpr
     refine ⟨n, ?_⟩
     simp only [zsmul_eq_mul, mul_one] at hn ⊢
     exact_mod_cast hn
@@ -1215,12 +1215,12 @@ lemma rationalCircle_kernel (x : AddCircle (1 : ℚ)) (hx : rationalCircle x = 0
     generated groups. Use characters into ℚ/ℤ to separate the abelianization. -/
 theorem perfect (h : SpringerProperty G) : Group.IsPerfect G := by
   apply (Group.subsingleton_abelianization_iff_isPerfect (G := G)).mp
-  have trivial (a : Abelianization G) : a = 1 := by
-    obtain ⟨g, rfl⟩ := Abelianization.surjective_of G a
-    change Additive.ofMul (Abelianization.of g) = (0 : Additive (Abelianization G))
+  have trivial (a : Group.Abelianization G) : a = 1 := by
+    obtain ⟨g, rfl⟩ := Group.Abelianization.surjective_of G a
+    change Additive.ofMul (Group.Abelianization.of g) = (0 : Additive (Group.Abelianization G))
     apply CharacterModule.eq_zero_of_character_apply
     intro c
-    let f (x : G) := rationalCircle (c (Additive.ofMul (Abelianization.of x)))
+    let f (x : G) := rationalCircle (c (Additive.ofMul (Group.Abelianization.of x)))
     have fmul (x y : G) : f (x * y) = f x + f y := by
       simp [f, map_mul, map_add]
     have fone : f 1 = 0 := by simp [f]
@@ -1245,3 +1245,183 @@ lemma whole_of_commutators [Group.IsPerfect G] (H : Subgroup G)
 #print axioms perfect
 end
 end Springer
+
+namespace Springer
+open Matrix
+noncomputable section
+variable {G : Type*} [Group G]
+
+/-- Trace identities used over the rationals, at 2, and in the residue field. -/
+structure TraceLaw {R : Type*} [CommRing R] (t : G → R) : Prop where
+  one : t 1 = 2
+  cyclic : ∀ x y, t (x * y) = t (y * x)
+  skein : ∀ x y, t (x * y) + t (x⁻¹ * y) = t x * t y
+
+namespace TraceLaw
+variable {R : Type*} [CommRing R] {t : G → R}
+
+lemma map {S' : Type*} [CommRing S'] (ht : TraceLaw t) (f : R →+* S') :
+    TraceLaw (fun x => f (t x)) := by
+  constructor
+  · simp [ht.one]
+  · intro x y
+    exact congrArg f (ht.cyclic x y)
+  · intro x y
+    simpa only [map_add, map_mul] using congrArg f (ht.skein x y)
+
+lemma inv (ht : TraceLaw t) (x : G) : t x⁻¹ = t x := by
+  have e := ht.skein x 1
+  rw [mul_one, mul_one, ht.one] at e
+  linear_combination e
+
+lemma conj (ht : TraceLaw t) (x y : G) : t (x * y * x⁻¹) = t y := by
+  rw [ht.cyclic, inv_mul_cancel_left]
+
+lemma fricke (ht : TraceLaw t) (x y : G) :
+    t (x * y * x⁻¹ * y⁻¹) =
+      t x ^ 2 + t y ^ 2 + t (x*y) ^ 2 - t x * t y * t (x*y) - 2 := by
+  have e := ht.skein (x*y) (y*x)
+  rw [ht.cyclic (x*y) (y*x), ← ht.inv ((x*y)⁻¹ * (y*x)),
+      mul_inv_rev, inv_inv, ht.cyclic ((y*x)⁻¹), mul_inv_rev, ← mul_assoc,
+      ht.cyclic y x] at e
+  have h₁ := ht.skein y (x*(x*y))
+  rw [← ht.cyclic (x*(x*y)) y⁻¹, mul_assoc x (x*y), mul_inv_cancel_right,
+      ← mul_assoc y x (x*y)] at h₁
+  have h₂ := ht.skein x (x*y)
+  rw [inv_mul_cancel_left] at h₂
+  have h₃ := ht.skein x x
+  rw [inv_mul_cancel, ht.one] at h₃
+  linear_combination e - h₁ + h₃ - t y * h₂
+
+end TraceLaw
+end
+end Springer
+
+namespace Springer.TraceLaw
+noncomputable section
+variable {G : Type*} [Group G] [Group.IsPerfect G] {t : G → ZMod 2}
+
+private lemma bit_flip (u v : ZMod 2) (h : u + v = 0) : u = v := by
+  revert h
+  fin_cases u <;> fin_cases v <;> decide
+
+private lemma bit_add (u v : ZMod 2) (h : u + v = 1) : v = u + 1 := by
+  revert h
+  fin_cases u <;> fin_cases v <;> decide
+
+private lemma bit_fricke (u v : ZMod 2) :
+    (1 : ZMod 2) ^ 2 + u ^ 2 + v ^ 2 - 1 * u * v - 2 = 1 ↔ u = 0 ∧ v = 0 := by
+  fin_cases u <;> fin_cases v <;> decide
+
+lemma reverses (ht : TraceLaw t) (a b : G) (ha : t a = 1)
+    (hb : t b = 0) (hab : t (a*b) = 0) (x : G) :
+    t (a * (b * x * b⁻¹)) = t (a*x) + t x := by
+  have e₁ := ht.skein b (a*b*x)
+  rw [hb, zero_mul] at e₁
+  have e₂ := ht.skein (b*a) (b*x)
+  rw [ht.cyclic b a, hab, zero_mul, mul_inv_rev, mul_assoc a⁻¹, inv_mul_cancel_left] at e₂
+  have e₃ := ht.skein a x
+  rw [ha, one_mul] at e₃
+  calc
+    _ = t (b⁻¹ * (a*b*x)) := by rw [← mul_assoc a (b*x), ← mul_assoc a b, ht.cyclic]
+    _ = t (b * (a*b*x)) := (bit_flip _ _ e₁).symm
+    _ = t (a⁻¹*x) := by rw [mul_assoc a b, ← mul_assoc b a]; exact bit_flip _ _ e₂
+    _ = _ := by rw [← e₃, ← add_assoc, show t (a*x) + t (a*x) = 0 from
+                         by rw [← two_mul, show (2 : ZMod 2) = 0 by decide, zero_mul], zero_add]
+
+private lemma commutator_bit (ht : TraceLaw t) (a : G) (ha : t a = 1) (x : G) :
+    t (a * (x * a⁻¹ * x⁻¹)) = 1 ↔ t x = 0 ∧ t (a*x) = 0 := by
+  rw [← mul_assoc a (x*a⁻¹), ← mul_assoc a x, ht.fricke, ha]
+  exact bit_fricke _ _
+
+lemma no_reversal (ht : TraceLaw t) (a b : G) (ha : t a = 1)
+    (hb : t b = 0) (hab : t (a*b) = 0) : False := by
+  let f (g : G) := t (a * (g * a⁻¹ * g⁻¹))
+  have flip (x : G) := ht.reverses a b ha hb hab x
+  have action (g x : G) : t (a * (g*x*g⁻¹)) = t (a*x) + f g * t x := by
+    by_cases e : f g = 1
+    · obtain ⟨h₁, h₂⟩ := (ht.commutator_bit a ha g).mp e
+      rw [e, one_mul, ht.reverses a g ha h₁ h₂]
+    · have ez : f g = 0 := by
+        revert e
+        generalize f g = i
+        fin_cases i <;> decide
+      have hbg : f (b*g) = 1 := by
+        change t (a * (b*g * a⁻¹ * (b*g)⁻¹)) = 1
+        rw [show b*g * a⁻¹ * (b*g)⁻¹ = b * (g * a⁻¹ * g⁻¹) * b⁻¹ by group,
+          flip, ht.conj, ht.inv, ha]
+        change f g + 1 = _
+        rw [ez, zero_add]
+      obtain ⟨h₁, h₂⟩ := (ht.commutator_bit a ha (b*g)).mp hbg
+      have eq := ht.reverses a (b*g) ha h₁ h₂ x
+      rw [show b*g * x * (b*g)⁻¹ = b * (g * x * g⁻¹) * b⁻¹ by group,
+          flip, ht.conj] at eq
+      rw [ez, zero_mul, add_zero]
+      exact add_right_cancel eq
+  let C : Subgroup G :=
+    { carrier := {g | ∀ x : G, t (a * (g*x*g⁻¹)) = t (a*x)}
+      one_mem' := by simp
+      mul_mem' := by
+        intro g h hg hh x
+        rw [show g*h*x*(g*h)⁻¹ = g*(h*x*h⁻¹)*g⁻¹ by group, hg, hh]
+      inv_mem' := by
+        intro g hg x
+        simpa [mul_assoc] using (hg (g⁻¹*x*(g⁻¹)⁻¹)).symm }
+  have hall : ∀ g : G, g ∈ C := by
+    refine whole_of_commutators C ?_
+    intro g h x
+    let y := (h*g)⁻¹*x*(h*g)
+    have eq (u v : G) : t (a * (u*v*y*(u*v)⁻¹)) =
+        t (a*y) + f v * t y + f u * t y := by
+      rw [show u*v*y*(u*v)⁻¹ = u*(v*y*v⁻¹)*u⁻¹ by group, action, ht.conj, action]
+    rw [show g*h*g⁻¹*h⁻¹*x*(g*h*g⁻¹*h⁻¹)⁻¹ = g*h*y*(g*h)⁻¹ by dsimp [y]; group,
+      eq, add_right_comm, ← eq h g, show h*g*y*(h*g)⁻¹ = x by dsimp [y]; group]
+  have he := hall b a
+  rw [flip, ha] at he
+  revert he
+  generalize t (a*a) = z
+  fin_cases z <;> decide
+
+end
+end Springer.TraceLaw
+
+namespace Springer.TraceLaw
+noncomputable section
+variable {G : Type*} [Group G] [Group.IsPerfect G]
+
+private lemma bit_zero (u v w : ZMod 2)
+    (h₁ : u = 0 → v = 0 → w = 0)
+    (h₂ : u = 0 → w = 0 → v = 0)
+    (h₃ : v = 0 → w = 0 → u = 0) :
+    u ^ 2 + v ^ 2 + w ^ 2 - u * v * w - 2 = 0 := by
+  revert h₁ h₂ h₃
+  fin_cases u <;> fin_cases v <;> fin_cases w <;> decide
+
+/-- A determinant-one two-dimensional trace on a perfect group vanishes
+    over the prime field of two elements. -/
+theorem mod_two {t : G → ZMod 2} (ht : TraceLaw t) (g : G) : t g = 0 := by
+  have mul {x y : G} (hx : t x = 0) (hy : t y = 0) : t (x*y) = 0 := by
+    by_contra he
+    have ha : t (x*y) = 1 := by
+      revert he
+      generalize t (x*y) = i
+      fin_cases i <;> decide
+    exact ht.no_reversal (x*y) y⁻¹ ha (by rw [ht.inv, hy]) (by rw [mul_inv_cancel_right, hx])
+  let C : Subgroup G :=
+    { carrier := {x | t x = 0}
+      one_mem' := ht.one.trans (by decide)
+      mul_mem' := fun hx hy => mul hx hy
+      inv_mem' := fun {x} hx => (ht.inv x).trans hx }
+  refine whole_of_commutators C ?_ g
+  intro x y
+  change t _ = 0
+  rw [ht.fricke]
+  refine bit_zero _ _ _ (fun hx hy => mul hx hy) ?_ ?_
+  · intro hx hz
+    simpa using mul ((ht.inv x).trans hx) hz
+  · intro hy hz
+    simpa using mul hz ((ht.inv y).trans hy)
+
+#print axioms mod_two
+end
+end Springer.TraceLaw
