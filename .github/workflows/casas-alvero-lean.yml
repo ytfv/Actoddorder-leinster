@@ -43,8 +43,8 @@ jobs:
           node research/casas-alvero/size5_filter.js
           node research/casas-alvero/size6_filter.js
           # Regression-check the corrected size-seven H2-unit diagnostic.
-          # It verifies the census and records that first-order Taylor data
-          # do not exclude these supports; it is not an exclusion theorem.
+          # It verifies that first-order Taylor data do not exclude these
+          # supports; this is not an exclusion theorem.
           node research/casas-alvero/size7_h2_unit_independent.js
           python3 research/casas-alvero/size5_taylor.py
           python3 research/casas-alvero/degree20_p5_low_multiplicity.py
@@ -56,7 +56,10 @@ jobs:
           python3 research/casas-alvero/degree20_six_root_profiles.py
           python3 research/casas-alvero/degree20_six_root_p17_centroid_sieve.py
           python3 research/casas-alvero/degree20_six_root_p3_centroid_sieve.py
+          python3 research/casas-alvero/degree20_six_root_crossprime_witness_sieve.py
+          python3 research/casas-alvero/degree20_six_root_m6_p5_p19_label_census.py
           python3 research/casas-alvero/degree20_seven_no18_initial_audit.py
+          python3 research/casas-alvero/degree20_seven_h3unit_third_order_audit.py
           python3 research/casas-alvero/degree20_five_root_multiplicity_patterns.py
           python3 research/casas-alvero/degree20_five_root_CA_exclusion.py
           python3 research/casas-alvero/degree20_five_root_high_derivative_audit.py
