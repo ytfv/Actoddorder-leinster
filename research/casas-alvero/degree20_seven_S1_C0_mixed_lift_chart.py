@@ -201,6 +201,7 @@ def main():
     print("PASS: h_2/19 recurrence gives linear coefficients (10,0,17,9,18,0).")
     print("PASS: its b^2 and f^2 coefficients are 15 and 7; no b*f term.")
     print("PASS: all 16 high-root subsets and zero/nonzero B,F cases were classified.")
+    print("PASS: beta=0 cases force B=F=0 (or are impossible), leaving only the two-value chart.")
     print("The four remaining leading charts are:")
     for mask, eps, ratio, eta, labels in charts:
         print(
