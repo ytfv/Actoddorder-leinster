@@ -1,6 +1,6 @@
 # Degree 20: exact support-four high-exponent families
 
-**Status:** exact characteristic-zero elimination of 35 four-element coefficient supports. No global root-multiplicity bound, p-adic hypothesis, or finite-field specialization is used. This is a finite family exclusion, not a theorem for all 3,060 support-four cases and not a proof of degree 20.
+**Status:** exact characteristic-zero elimination of 42 four-element coefficient supports. No global root-multiplicity bound, p-adic hypothesis, or finite-field specialization is used. This is a finite family exclusion, not a theorem for all 3,060 support-four cases and not a proof of degree 20.
 
 ## 1. Coordinate convention and support list
 
@@ -23,15 +23,15 @@ The exact calculation covers three families:
 
 - {r,s,t,u} = {1,2,3,u}, for u=4,...,18: 15 supports;
 - {r,s,t,u} = {1,2,4,u}, for u=5,...,18: 14 supports;
-- {r,s,t,u} = {1,2,5,u}, for u=6,...,11: 6 supports.
+- {r,s,t,u} = {1,2,5,u}, for u=6,...,18: 13 supports.
 
 In centred-support notation these are respectively:
 
 - S = {20-u,17,18,19}, with 20-u in {2,...,16};
 - S = {20-u,16,18,19}, with 20-u in {2,...,15};
-- S = {20-u,15,18,19}, with 20-u in {9,...,14}.
+- S = {20-u,15,18,19}, with 20-u in {2,...,14}.
 
-They are 35 of the binomial(18,4)=3,060 possible support-four sets.
+They are 42 of the binomial(18,4)=3,060 possible support-four sets.
 
 ## 2. Why the elimination covers every witness pattern
 
@@ -125,7 +125,7 @@ For each u=6,...,11, the remaining order-2 and order-5 resultants in QQ[c] have 
 
 ## 6. Reproduction and scope
 
-Run the full 35-support scan from the repository root:
+Run the full 42-support scan from the repository root:
 
 ```sh
 python research/casas-alvero/degree20_support_four_high_exponent_families.py
@@ -144,6 +144,6 @@ Write the per-support certificate index:
 python research/casas-alvero/degree20_support_four_high_exponent_families.py --json degree20_support_four_high_exponent_families.json
 ```
 
-The implementation uses exact SymPy polynomial resultants and gcds over ZZ and QQ, and checks the Cramer identities and coincident-branch equations symbolically. The full 35-case calculation was separately rerun with direct rational resultants and gcds. A second computer-algebra system audit remains desirable.
+The implementation uses exact SymPy polynomial resultants and gcds over ZZ and QQ, and checks the Cramer identities and coincident-branch equations symbolically. The full 42-case calculation was separately rerun with direct rational resultants and gcds. A second computer-algebra system audit remains desirable.
 
-This excludes all witness patterns for these 35 support sets, including the three- and four-distinct-nonzero-witness cases. It is not conditional on Jandhyala's claimed multiplicity bound M<=6, and it does not rely on the finite-field specialization step in Attack 07. The other 3,025 support-four sets, all support sizes five and above, and the unrestricted Casas-Alvero conjecture remain open.
+This excludes all witness patterns for these 42 support sets, including the three- and four-distinct-nonzero-witness cases. It is not conditional on Jandhyala's claimed multiplicity bound M<=6, and it does not rely on the finite-field specialization step in Attack 07. The other 3,018 support-four sets, all support sizes five and above, and the unrestricted Casas-Alvero conjecture remain open.
