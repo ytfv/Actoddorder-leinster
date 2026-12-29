@@ -1,0 +1,153 @@
+# Exactly two interior root labels: a new algebraic reduction
+
+**Status: proved reduction; proposed universal coprimality lemma remains open.** This is an independent arbitrary-degree attack on the unrestricted characteristic-zero problem. It is not a proof that the exactly-two-interior case is impossible, and it is not a proof of the Casas–Alvero conjecture.
+
+## 1. Geometric starting point
+
+Use the current branch theorem that every nontrivial characteristic-zero Casas–Alvero polynomial has at least two distinct root labels in the relative interior of the convex hull of its root labels. Suppose, for this section, that it has **exactly** two such labels.
+
+Translate the centroid to zero and write
+\[
+ f(X)=\sum_{j=0}^{n}\binom nj b_jX^{n-j},\qquad b_0=1,\quad b_1=0.
+\]
+The derivative of order \(n-1\) has the unique root zero, and the Casas–Alvero condition makes zero a root of \(f\); hence \(b_n=0\). The normalized derivative of order \(n-m\) is
+\[
+ F_m(X)=\sum_{j=0}^{m}\binom mj b_jX^{m-j}.
+ \tag{1}
+\]
+Let \(M\) be the maximum root multiplicity and put \(\delta=n-M\). For every \(1\le m\le\delta\), the derivative order \(n-m\) is at least \(M\). The convex-hull witness lemma already proved in the branch says that a boundary root cannot witness such a derivative. Thus the witness for (1) must be one of the two interior labels, say \(0\) and \(z\), with \(z\ne0\).
+
+We first eliminate the possibility that a maximum-multiplicity root is one of these two interior labels. If zero has multiplicity \(M\), then it witnesses every order \(n-m<M\), so \(b_m=F_m(0)=0\) for \(m>\delta\). For \(m\le\delta\), every nonzero \(b_m\) forces the witness to be \(z\), since \(F_m(0)=b_m\ne0\). If instead \(z\) has multiplicity \(M\), then \(z\) witnesses every order \(n-m<M\), and for \(m\le\delta\), again every nonzero \(b_m\) forces the witness to be \(z\). In either case all nonzero coefficient indices have the same nonzero witness. The exact descent-set obstruction in RESEARCH.md rules this out: evaluation at that witness gives, up to sign, the positive number of permutations with the specified descent set.
+
+Consequently, a maximum-multiplicity root is a third, boundary label \(c\ne0,z\). Scale by \(c\), so that the three distinguished labels are \(0,z,1\). In particular \(z\ne0,1\). Also \(\delta\ge2\): if \(\delta=1\), the multiplicities are \(n-1\) and \(1\) at only two labels, whose weighted centroid is not either label, contradicting the already-established fact that the centroid is a root.
+
+## 2. The triangular witness data
+
+Let
+\[
+ T=\{m\in\{2,\ldots,\delta\}:b_m\ne0\}.
+\]
+Define integers \(u_0,\ldots,u_\delta\) by
+\[
+ u_0=1,\qquad u_1=0,\qquad
+ u_m=\begin{cases}
+ -\displaystyle\sum_{j=0}^{m-1}\binom mj u_j,&m\in T,\\[1ex]
+ 0,&m\notin T.
+ \end{cases}
+ \tag{2}
+\]
+For \(m\in T\), zero cannot witness (1), so \(z\) does. Substituting \(F_m(z)=0\) and dividing by \(z^m\) gives exactly (2) with \(u_j=b_j/z^j\). For \(m\notin T\), \(b_m=0\). Therefore
+\[
+ b_j=u_jz^j\qquad(0\le j\le\delta).
+ \tag{3}
+\]
+
+For \(m>\delta\), the derivative order \(n-m\) is less than \(M\), so the root \(1\), of multiplicity \(M\), is automatically a witness. Thus
+\[
+ F_m(1)=\sum_{j=0}^{m}\binom mjb_j=0
+ \qquad(\delta<m\le n).
+ \tag{4}
+\]
+For \(0\le m\le\delta\), put
+\[
+ s_m(z)=\sum_{j=0}^{m}\binom mj u_jz^j.
+ \tag{5}
+\]
+The Taylor expansion at \(1\), with the derivative orders indexed as in (1), is
+\[
+ f(1+Y)=\sum_{m=0}^{n}\binom nm F_m(1)Y^{n-m}.
+ \tag{6}
+\]
+Equations (3)–(5) show that only the terms \(m\le\delta\) remain in (6).
+
+## 3. Two explicit integer polynomials
+
+Evaluating (6) at \(Y=-1\), using \(f(0)=0\), and interchanging the finite sums gives
+\[
+0=\sum_{m=0}^{\delta}(-1)^{n-m}\binom nm s_m(z)
+ =(-1)^{n+\delta}
+   \sum_{j=0}^{\delta}\binom nj\binom{n-j-1}{\delta-j}u_jz^j.
+\]
+Here the last equality is the elementary partial-binomial identity
+\[
+\sum_{m=j}^{\delta}(-1)^{n-m}\binom nm\binom mj
+=(-1)^{n+\delta}\binom nj\binom{n-j-1}{\delta-j}.
+\]
+Define
+\[
+\boxed{
+ A_{n,\delta,T}(Z)=
+ \sum_{j=0}^{\delta}
+ \binom nj\binom{n-j-1}{\delta-j}u_jZ^j.
+}
+ \tag{7}
+\]
+Then \(A_{n,\delta,T}(z)=0\).
+
+Next evaluate (6) at \(Y=z-1\), using \(f(z)=0\). Substitute (5), write \(m=j+\ell\), and factor the nonzero scalar \((z-1)^{n-\delta}\). This gives
+\[
+0=(z-1)^{n-\delta}B_{n,\delta,T}(z),
+\]
+where
+\[
+\boxed{
+ B_{n,\delta,T}(Z)=
+ \sum_{j=0}^{\delta}\binom nj u_jZ^j
+ \sum_{\ell=0}^{\delta-j}
+ \binom{n-j}{\ell}(Z-1)^{\delta-j-\ell}.
+}
+ \tag{8}
+\]
+Since \(z\ne1\), we obtain
+\[
+\boxed{A_{n,\delta,T}(z)=B_{n,\delta,T}(z)=0.}
+ \tag{9}
+\]
+This is an exact necessary condition for the exactly-two-interior-label case. All coefficients in (7) and (8) are integers, and
+\[
+ A_{n,\delta,T}(0)=B_{n,\delta,T}(0)=\binom{n-1}{\delta}\ne0,
+\]
+so their common root, if it exists, is algebraic and nonzero.
+
+## 4. The precise missing lemma
+
+The following would finish the exactly-two-interior-label case:
+
+> **Candidate coprimality lemma.** For every \(n\ge3\), every \(2\le\delta\le n-1\), and every \(T\subseteq\{2,\ldots,\delta\}\), form the integers \(u_j\) by (2). Then
+> \[
+> \gcd_{\mathbb Q[Z]}(A_{n,\delta,T},B_{n,\delta,T})=1.
+> \tag{10}
+> \]
+
+If (10) holds, (9) is impossible, so every nontrivial characteristic-zero Casas–Alvero polynomial has at least three distinct interior root labels. This still would not settle the unrestricted conjecture: it would only remove the exactly-two-interior-label stratum, leaving configurations with three or more interior labels and a moving witness assignment.
+
+No proof of (10) is currently known. It is recorded as a target, not used as an established lemma.
+
+## 5. Exact hostile tests
+
+The accompanying script performs exact arithmetic over \(\mathbb Q\), not floating-point root approximations.
+
+- It checks all \(T\) for every \(3\le n\le15\) and \(2\le\delta<n\): **32,738** exact gcd computations, all of degree zero.
+- Independently of the closed formulas (7)–(8), it reconstructs every coefficient \(b_m(Z)\) from the original triangular recurrence and verifies both polynomial identities \(f(0)=(-1)^{n+\delta}A(Z)\) and \(f(Z)=(Z-1)^{n-\delta}B(Z)\) for all **494** cases with \(3\le n\le9\).
+- It also checks **1,488** deterministic additional masks for \(16\le n\le50\). These are supplementary samples, not an exhaustive search in those degrees.
+
+All gcds are computed exactly in the rational polynomial ring. The finite data support (10) but do not prove it.
+
+Run:
+\[
+\texttt{python3 research/casas-alvero/exactly\_two\_interior\_root\_reduction.py}
+\]
+with SymPy 1.14.0.
+
+## 6. What would be needed next
+
+The key remaining mathematics is to prove (10), or find an exact triple \((n,\delta,T)\) for which the gcd is nonconstant. A useful first target is a structural description of the integer sequence \(u_j\): for \(m\in T\), its recurrence is the vanishing of the binomial transform \(\sum_j\binom mj u_j\). The leading coefficient of \(B\) is
+\[
+\sum_{j=0}^{\delta}\binom nj u_j
+=(-1)^{|T|}\beta_n(T)\ne0,
+\]
+where \(\beta_n(T)\) is the descent-set count already derived in RESEARCH.md. This certifies that \(B\) really has degree \(\delta\), but it does not establish coprimality with \(A\).
+
+The Lean files currently in the repository formalize other algebraic and tensor reductions. I have not added an uncompiled Lean theorem or hidden the missing coprimality step behind an axiom: the finite gcd calculations are exact computer algebra, not a kernel proof of (10).
+
+**Unrestricted status:** OPEN. This branch contains a new general reduction and reproducible finite evidence only; it contains no unconditional exclusion of the two-interior case and no full Casas–Alvero proof or counterexample.
