@@ -1,6 +1,10 @@
 # Degree-20 support-size-six continuation checkpoint
 
-**Status:** Specialist-reported partial calculation, not yet independently reconstructed end to end. No support-size-six or degree-20 resolution claimed. All support sizes at most five were independently checked in the earlier proof.
+**Status:** The nine H2-unit support exclusions are now independently reconstructed in [degree20_six_support_h2unit_hensel_audit.py](degree20_six_support_h2unit_hensel_audit.py), including the missing simple-root corrections and the two cubic leftovers. No support-size-six or degree-20 resolution is claimed; the remaining four hard configurations and their common valuation/applicability bridge still require a hostile proof audit. All support sizes at most five were independently checked in the earlier proof.
+
+Using the initial binomial, p=19, and direct p=13 filters, followed by the corrected H2-unit Hensel exclusion, the fourteen-support frontier is reduced to four hard configurations:
+- [2,4,10,12,18,19] and [3,4,10,13,18,19] (H3-unit cases A and B).
+- [2,4,10,17,18,19] and [4,10,16,17,18,19] (higher-degeneracy cases C and D).
 
 Using the previously documented binomial pruning, mod19 first-order centroid witness equations and triple reductions at p13, the algebra track reported reducing size six to 13 support candidates. Nine with unit H2/19 were reportedly excluded via an exact linear/quadratic/cubic Hensel sieve; audit before citing this exclusion. Four harder support configurations remain:
 - [2,4,10,12,18,19] and [3,4,10,13,18,19] (H2 all-one constant exactly zero; H3/19 unit).
