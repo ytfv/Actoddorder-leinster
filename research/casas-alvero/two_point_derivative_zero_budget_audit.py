@@ -18,7 +18,7 @@ from __future__ import annotations
 import argparse
 from fractions import Fraction
 from itertools import combinations, product
-from math import comb
+from math import comb, factorial
 
 
 def determinant_bareiss(matrix: list[list[int]]) -> int:
