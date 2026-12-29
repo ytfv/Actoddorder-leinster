@@ -65,3 +65,31 @@ A naive downward characteristic-p shortcut is false. For any prime (p\ge5), set 
 - Marashdeh, [recent support/witness elimination approach](https://arxiv.org/abs/2608.14726).
 
 Next: independently audit the local multiplicity reformulation, pursue genuinely stronger constraints on multiple nonzero witnesses, reproduce exact modular census results, and test score-based witness selection without mistaking partial arithmetic obstructions for the complete theorem. All claims should be documented with proofs or exact reproducible certificates.
+
+
+## Degree 20: coefficient support exclusion
+
+This is a proved mathematical reduction coupled with a finite certificate; the full conjecture remains open.
+
+Let a nontrivial centered characteristic-zero Casas–Alvero polynomial have degree 20. After centering, both its degree-19 coefficient and constant coefficient vanish, because the derivative of order 19 has unique root at the centroid, which is also a root of the polynomial. Write
+\[
+ f(X)=X^{20}+\sum_{m\in S} a_m X^{20-m},\quad S\subseteq\{2,\ldots,19\}.
+\]
+Each \(a_m\ne0\) for \(m\in S\). If \(w_m\) is a common root of \(f\) and its derivative of order \(20-m\), its Hasse derivative gives
+\[
+ a_m=-\sum_{i\in\{0\}\cup S,\ i<m}\binom{20-i}{m-i}a_i w_m^{m-i},\qquad a_0=1.
+\]
+
+For any prime \(p\), one can choose an algebraic-number realization of the complex witness system: include the roots and their derivative-witness identities, impose nonzero specified coefficients using auxiliary inverse variables, and use the weak Nullstellensatz over \(\overline{\mathbb Q}\). Embed its field into \(\overline{\mathbb Q}_p\) and scale all roots by a root of minimum valuation. All roots, coefficients and witnesses are then integral and at least one root is a unit. The reduction is not \(X^{20}\) (a unit root would contradict that), so at least one nonleading coefficient is a unit. Centering and the support are preserved by scaling.
+
+Starting with \(a_0=1\), scan \(S\) in increasing order and mark an index \(m\) possible if there is an earlier possible index \(i\), or \(i=0\), with \(\binom{20-i}{m-i}\not\equiv0\pmod p\). Induction in the displayed recurrence shows that all unmarked coefficients vanish in the residue field. If no index is marked, the reduction is impossible. If the marked set is a singleton \(m\), the reduced polynomial has form \(X^{20}+\bar a_m X^{20-m}\) with \(\bar a_m\ne0\). Its common witness for the derivative of order \(20-m\) cannot be zero, since the derivative has nonzero constant term. At that witness, the polynomial implies \(\bar w_m^m=-\bar a_m\), while the derivative implies \(\binom{20}{m}\bar w_m^m+\bar a_m=0\). Thus \(\binom{20}{m}\equiv1\pmod p\) is necessary.
+
+For supports of size at most three, the above filter gives exactly:
+- after \(p=19\): 154 supports;
+- after \(p=2\): 33;
+- after \(p=5\): two, namely \(\{4,10,19\}\) and \(\{10,16,19\}\);
+- after \(p=17\): none.
+
+The finite enumeration is independently evaluated with exact integer arithmetic and encoded in [SupportSieve.lean](SupportSieve.lean). The GitHub compiler workflow was launched; compilation status is separate from the mathematical argument. It checks the finite filter, not yet the reduction from arbitrary complex polynomials.
+
+Consequently every nontrivial centered degree-20 CA polynomial must have at least four nonleading nonzero coefficients. This is a limited but unconditional necessary condition, and publication novelty is not certified. Work next on extending the sieve to arbitrary support sizes and formalizing the field/reduction bridge. No proof of degree 20 or of the unrestricted conjecture is claimed.
