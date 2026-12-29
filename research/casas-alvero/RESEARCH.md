@@ -308,3 +308,20 @@ Consequently, subject to the cited multiplicity and residue-fibre inputs, a degr
 Added `degree20_m6_r7_mask_audit.py` and included it in `.github/workflows/casas-alvero-lean.yml`. The independent standard-library reconstruction reproduces 135,254 p=5 labels, 494 p=19 first-order masks, and 340 p=5-compatible masks. The first-unit-index histogram is 6:175, 7:80, 8:49, 9:16, 10:11, 11:4, 12:3, 13:1, 14:1. The 80 first-unit-index-7 masks split into four with 6 in J and 76 with 6 outside J. It also verifies that H(z)=6z^13+z-7 factors as 6(z-1)(z-9)(z-14)h_10(z), with h_10 irreducible over F_19.
 
 This independently confirms only the r=7 mask front end and residual-field factorization. The q^2 root correction and the reported 31/43/76-mask exclusions remain unverified by this audit. The corresponding GitHub Actions run was cancelled before any job steps began; this is not a passing CI result.
+
+## Superseding six-support status update — 29 December 2026
+
+The earlier handoff paragraph saying case-C branches remained open is now superseded. Every case-C valuation branch has an independent exact arithmetic checker:
+- (d=0,e\ne0): degree20_caseC_d0e1_audit.py;
+- (e=0,d\ne0): degree20_caseC_e0d1_audit.py;
+- (d=e=0): degree20_caseC_d0e0_audit.py;
+- (d,e\ne0,r=1): degree20_caseC_r1_audit.py;
+- (d,e\ne0), degree-17 parameter factor: degree20_caseC_degree17_audit.py.
+
+Together with the independent Hensel arithmetic for the two H3-unit supports A/B, the direct characteristic-13 exclusion, and the nine H2-unit exclusions, this leaves only support D
+\[
+(4,10,16,17,18,19)
+\]
+as the remaining six-support audit bottleneck. The specialist checkpoint reports all D valuation branches excluded; the generic quotient-ring branch now has an independent verifier (degree20-six-support-d-generic-audit.py), and the small-degree reductions have an exact checker (degree20_six_support_small_degree_audit.py). The other D branch calculations and, crucially, the full applicability/valuation bridge still need one consolidated hostile proof audit.
+
+Do not claim the degree-20 case solved yet. The next task is to finish the independent D branch audit, then formalize the shared Newton-polygon, exceptional-shift, integrality, and Hensel-expansion lemmas so the finite-field scripts are actually connected to every characteristic-zero hypothetical CA polynomial. The unrestricted Casas–Alvero conjecture remains open.
