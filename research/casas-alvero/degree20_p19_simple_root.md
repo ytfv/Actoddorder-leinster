@@ -149,6 +149,55 @@ The zero-residue cluster contains the centroid root \(\alpha_0=0\), so its mass 
 - The number-field specialization and valuation extension are argued here but are not yet formalized in Lean. The exact Python regression check covers the Newton identity and the binomial divisibility used in the induction; it is not a substitute for the algebraic and valuation arguments.
 
 
+### A second-order ramification obstruction
+
+The first moment/Vandermonde argument has a further consequence. Every prime above an odd \(p\) in the number field realizing the fixed witness system must be ramified.
+
+Write the non-centroid roots as
+\[
+\alpha_i=1+\delta\beta_i,\qquad i=1,\ldots,n-1,
+\]
+where \(\delta\) has minimum valuation among the nonzero differences
+\(\alpha_i-1\). Then every \(\beta_i\) is integral and at least one is a unit. Put
+\[
+S=\sum_{i>0}m_i\beta_i,\qquad
+T=\sum_{i>0}m_i\beta_i^2.
+\]
+Since the non-centroid multiplicities sum to \(p\), the exact centroid equation gives
+\[
+p+\delta S=0. \tag{3}
+\]
+Let \(t=v(\delta)\ge1\) and \(e=v(p)\), the ramification index for the integer-normalized discrete valuation.
+
+The order-\((p-1)\) Hasse derivative has a common root, say \(u\). Its root-difference equation is \(e_2(\Delta_u)=0\).
+
+* If \(u=0\), the centroid, then
+  \[
+  e_2(\Delta_0)=-\frac12\sum_{i>0}m_i\alpha_i^2
+  =\frac12(p-\delta^2T).
+  \]
+  Thus \(\delta^2T=p\). Since \(T\) is integral, \(2t\le e\).
+
+* If \(u=\alpha_j\ne0\), then \(\Delta_u\) consists of one copy of \(\alpha_j\) and the differences \(\delta(\beta_j-\beta_i)\), repeated \(m_i\) times. Using \(\sum_i m_i\alpha_i=0\),
+  \[
+  2e_2(\Delta_{\alpha_j})
+  =p(p+2)\alpha_j^2
+   -\delta^2\sum_{i>0}m_i(\beta_j-\beta_i)^2.
+  \]
+  Since \(p\) is odd, \(p+2\) is a unit; \(\alpha_j\) is also a unit. The vanishing of \(e_2\) therefore implies
+  \[
+  v(p)=2t+
+  v\!\left(\sum_{i>0}m_i(\beta_j-\beta_i)^2\right)\ge2t.
+  \]
+
+In either case,
+\[
+e=v(p)\ge2t\ge2.
+\]
+For \(p=19\), **the algebraic witness system has no unramified place above \(19\)**. This is a genuine extra restriction on a hypothetical degree-20 counterexample and explains why the simple substitution \(\alpha_i=1+19x_i\) cannot be assumed: any algebraic realization must already lie in a ramified extension, and the correction scale \(\delta\) may have valuation strictly below \(v(19)\).
+
+The argument does not yet contradict the existence of a ramified lift. It identifies the next precise target: exploit the order-\((p-1)\) equation together with the higher Hasse equations in the \(\delta\)-adic filtration.
+
 ### Ramification warning for the next lift
 
 The conclusion \(\bar\alpha_i=1\) means only \(\alpha_i-1\in\mathfrak m_v\). It does **not** in general imply \(\alpha_i-1\in p\mathcal O_v\): if the prime above \(p\) is ramified, \(v(p)>v(\pi)\) for a uniformizer \(\pi\). Thus the tempting substitution \(\alpha_i=1+p x_i\) need not leave the \(x_i\) integral. With the correct scale \(\pi\), the centroid equation becomes \(\sum_i m_i x_i=-p/\pi\), whose residue may be zero. Consequently one cannot yet infer that the degree-\(p\) correction polynomial is Casas–Alvero and obtain a contradiction. Any higher-order lift must handle the ramification index and possible centroid witnesses explicitly.
