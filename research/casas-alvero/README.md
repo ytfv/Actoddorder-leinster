@@ -141,3 +141,20 @@ Primary source and provenance: V. Jandhyala, [Root multiplicities of hypothetica
 
 
 **Literature correction:** Castryck–Laterveer–Ounaïes, Theorem 13, already establish at least five distinct roots for every complex CA polynomial. See [arXiv:1208.5404](https://arxiv.org/abs/1208.5404). The four-root calculation above is a reproducibility check only. Jandhyala's [degree-20 multiplicity preprint](https://hexagonmath.org/2612.04894v1) is not peer reviewed. Its author's current page reports two independent implementations, mutation testing and internal review, but our independent audit is incomplete; the M ≤ 6 claim therefore remains conditional in this research track.
+
+## Degree 20: six-root profile (6,6,2,2,2,2)
+
+The separate [Attack 11 note](attack-11-six-root-662222.md) treats the exact six-root multiplicity profile \((6,6,2,2,2,2)\), without assuming the global M <= 6 preprint claim. It enumerates the four possible placements of the centroid root and a valuation-minimal non-centroid root, then all 1,349 symmetry-reduced witness assignments for Hasse orders 18,17,16,15. The local exact run returned unit ideals over F_19 in every case under both SymPy 1.14.0 algorithms, f5b and buchberger. The test suite independently compares all 96 root-difference equations with direct Taylor-shift coefficients. This is a profile-specific computer-assisted result candidate; the characteristic-zero valuation descent still needs specialist review and the PR CI run must pass before treating the computation as reproducibly accepted.
+
+A second unconditional profile-specific candidate is recorded in [Attack 12](attack-12-six-root-444422.md): multiplicities \((4,4,4,4,2,2)\). It has the same four-chart structure and 1,349 symmetry-reduced witness systems. Local runs with both f5b and buchberger found all ideals unit over F_19; all 96 root/order identities also agree with direct Taylor-shift expansion. It uses no global M <= 6 hypothesis. The dedicated six-root profile workflow is configured to rerun both profile scans and retain their CSV audit tables as an Actions artifact; CI is pending.
+
+A third profile-specific candidate is [Attack 13](attack-13-six-root-443333.md): multiplicities \((4,4,3,3,3,3)\). Its four valuation-normalized charts again give 1,349 symmetry-reduced witness systems; local exact runs with f5b and buchberger found every ideal unit over F_19, and all 96 direct Taylor/Hasse checks agree. It uses no global M <= 6 assumption. The dedicated CI workflow now reruns all three profiles under both algorithms and uploads six CSV audit tables; the run is pending.
+
+
+### Independent finite-field certificate audit (PR #125)
+
+The three six-root profile computations above now have a second, SymPy-free sparse Buchberger path in `degree20_six_root_profiles_independent_buchberger.py`. It tracks representations through the reductions and emits explicit identities
+\[
+1=Q_{18}F_{18}+Q_{17}F_{17}+Q_{16}F_{16}+Q_{15}F_{15}
+\]
+for all 4,047 chart/witness systems over \(\mathbb F_{19}\). The separate standard-library script `verify_degree20_six_root_profiles_bezout.py` does not import the generator: it reconstructs each Hasse equation as a direct Taylor coefficient and checks every identity coefficient-by-coefficient, while checking complete chart/orbit coverage and rejecting duplicates or omissions. The dedicated workflow uploads the JSONL certificate table as an Actions artifact. The latest run is queued/pending; until it completes successfully, this is a committed verification path, not a claimed CI pass. The p-adic/Nullstellensatz transfer and the three profile-specific exclusions still require specialist mathematical review, and none of this proves the full conjecture.
