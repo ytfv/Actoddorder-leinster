@@ -1834,7 +1834,7 @@ lemma first_col_aux (hu : U 1 ∈ H) (hj : J ∈ H) (d : ℚ)
     have hf := H.mul_mem hj (H.mul_mem (int_mem hu (-z)) hg)
     have f₀ : f 0 0 = (-b : ℤ) / d := by
       simp only [f, coord]
-      simp [J, U, h₁]
+      simp [J, U, h₁, neg_div]
     have f₁ : f 1 0 = ((a % b : ℤ) : ℚ) / d := by
       simp only [f, coord]
       rw [Int.emod_def]
@@ -1847,7 +1847,7 @@ lemma first_col_aux (hu : U 1 ∈ H) (hj : J ∈ H) (d : ℚ)
     obtain ⟨hx,hy⟩ := ih _ lt (-b) (a%b) rfl f hf f₀ f₁
     rw [f₀] at hx
     rw [f₁] at hy
-    have hby : U (g 1 0) ∈ H := by simpa [h₁] using U_int_mem hx (-1)
+    have hby : U (g 1 0) ∈ H := by simpa [h₁, neg_div] using U_int_mem hx (-1)
     refine ⟨?_, hby⟩
     have eq : g 0 0 = ((a%b : ℤ) : ℚ) / d + (z : ℚ) * g 1 0 := by
       rw [h₀, h₁, Int.emod_def]
@@ -1903,7 +1903,7 @@ lemma down (hu : U 1 ∈ H) (hj : J ∈ H) (p : ℕ) (hp : 0 < p)
     (hr : U (1 / (p : ℚ)) ∈ H) (x : ℚ) (hx : U x ∈ H) :
     U (x / p) ∈ H := by
   let t : ℚ := p
-  have ht : t ≠ 0 := by exact_mod_cast hp.ne'
+  have ht : t ≠ 0 := by dsimp [t]; exact_mod_cast hp.ne'
   have hm : U t ∈ H := by simpa [t] using int_mem hu p
   let b := U (1/t) * J * U t * J * U (1/t) * J
   have hb : b ∈ H := H.mul_mem (H.mul_mem
@@ -1912,7 +1912,7 @@ lemma down (hu : U 1 ∈ H) (hj : J ∈ H) (p : ℕ) (hp : 0 < p)
     apply Subtype.ext
     ext i j
     simp only [b, coord]
-    fin_cases i <;> fin_cases j <;> simp [U,J] <;> field_simp <;> ring
+    fin_cases i <;> fin_cases j <;> simp [U,J,ht] <;> field_simp <;> ring_nf <;> simp
   have hm' := H.mul_mem (H.mul_mem hb hx) (H.inv_mem hb)
   rw [e, mul_inv_cancel_right] at hm'
   have h := U_int_mem hm' (p : ℤ)
@@ -1935,7 +1935,7 @@ lemma all_shears (hu : U 1 ∈ H) (hj : J ∈ H)
       have lt : m < p * m := by simpa using Nat.mul_lt_mul_of_pos_right hp.one_lt hm
       have h := down hu hj p hp.pos (hr p hp) _ (ih m lt hm)
       have he : 1 / ((p * m : ℕ) : ℚ) = 1 / (m : ℚ) / (p : ℚ) := by
-        simp only [Nat.cast_mul, div_eq_mul_inv, mul_inv_rev]; ring
+        simp only [Nat.cast_mul, div_eq_mul_inv, _root_.mul_inv_rev]; ring
       rw [he]
       exact h
   intro x
@@ -1952,7 +1952,7 @@ theorem full_of_no_reduction (φ : G →* S) (hu : U 1 ∈ φ.range) (hj : J ∈
   apply generate φ.range _ J hj (show (1 : ℚ) ≠ 0 from one_ne_zero)
   apply all_shears hu hj
   intro p hp
-  letI : Fact (Nat.Prime p) := ⟨hp⟩
+  let _ : Fact (Nat.Prime p) := ⟨hp⟩
   by_contra hn
   have integral (g : G) (i j : Fin 2) : ‖((φ g i j : ℚ) : ℚ_[p])‖ ≤ 1 := by
     apply Padic.norm_rat_le_one
@@ -1975,13 +1975,11 @@ theorem full_of_no_reduction (φ : G →* S) (hu : U 1 ∈ φ.range) (hj : J ∈
     { toFun := A
       map_one' := by
         ext i j
-        apply PadicInt.coe_inj.mp
         rw [coeA, map_one]
         by_cases e : i = j <;> simp [Matrix.one_apply, e]
       map_mul' := by
         intro a b
         ext i j
-        apply PadicInt.coe_inj.mp
         rw [coeA, map_mul, coord, Matrix.mul_apply, Fin.sum_univ_two]
         simp only [PadicInt.coe_add, PadicInt.coe_mul, coeA, Rat.cast_add, Rat.cast_mul] }
   let f : G →* Matrix (Fin 2) (Fin 2) (ZMod p) :=
@@ -2001,7 +1999,8 @@ end
 end Springer.IntegralShears
 
 namespace Springer
-open Matrix IntegralShears
+open Matrix hiding J
+open IntegralShears
 noncomputable section
 variable {G : Type*} [Group G]
 
@@ -2069,9 +2068,268 @@ theorem pair_of_quotient (h : SpringerProperty G) {ρ : G →* CM 2} (hi : Irred
   · rw [← e.trace_eq, complexify_trace, hu]
     norm_num [U,Matrix.trace,Matrix.diag,Fin.sum_univ_two]
   · rw [← e.trace_eq, ← e.trace_eq a, complexify_trace, complexify_trace, map_mul, hu, ha]
-    norm_num [U,J,Matrix.trace,Matrix.diag,Matrix.mul_apply,Fin.sum_univ_two]
+    norm_num [U,J,Matrix.trace,Matrix.diag,Matrix.SpecialLinearGroup.coe_mul,Matrix.mul_apply,Fin.sum_univ_two]
 
 #print axioms integral_form
 #print axioms pair_of_quotient
 end
 end Springer
+
+namespace Springer.Powers
+open Matrix hiding J
+open IntegralShears
+noncomputable section
+variable {G : Type*} [Group G]
+
+/-! ## Symmetric powers in the case of an integral pair
+
+The two integral generators let us perform interpolation on the vectors
+(x^i y^(n-i))_i using only nonnegative integer parameters. -/
+
+abbrev I (n : ℕ) := Fin (n+1)
+
+def V (n : ℕ) (x y : ℂ) (i : I n) := x^i.val * y^(n-i.val)
+
+lemma vanish {n : ℕ} (b : I n → ℂ) (h : ∀ m : ℕ, ∑ i, b i * (m : ℂ)^i.val = 0) :
+    b = 0 := by
+  refine Matrix.eq_zero_of_forall_index_sum_mul_pow_eq_zero
+    (f := fun j : I n => (j.val : ℂ)) ?_ (fun j => h j.val)
+  intro i j hij
+  exact Fin.ext (by exact_mod_cast hij)
+
+lemma test {n : ℕ} {b d : I n → ℂ}
+    (h : ∀ x y, ∑ i, b i * V n x y i = ∑ i, d i * V n x y i) : b = d := by
+  apply sub_eq_zero.mp
+  apply vanish
+  intro m
+  simpa [V,sub_mul,Finset.sum_sub_distrib,sub_eq_zero] using h m 1
+
+def term (r : ℕ) (a b : ℂ) (i : I r) :=
+  a ^ i.val * b ^ (r-i.val) * (r.choose i.val : ℂ)
+
+lemma bin (a b x y : ℂ) (r : ℕ) : (a*x + b*y)^r =
+    ∑ i : I r, term r a b i * V r x y i := by
+  rw [add_pow, ← Fin.sum_univ_eq_sum_range]
+  apply Finset.sum_congr rfl
+  intro i _
+  simp only [V, term, mul_pow]
+  ring
+
+lemma expand (n : ℕ) (i : I n) (a b c d : ℂ) :
+    ∃ w : I n → ℂ, ∀ x y : ℂ, ∑ j, w j * V n x y j =
+      V n (a*x+b*y) (c*x+d*y) i := by
+  let idx (k : I i.val) (l : I (n-i.val)) : I n := ⟨k.val+l.val, by omega⟩
+  refine ⟨fun j => ∑ k, ∑ l, if idx k l = j then
+    term i.val a b k * term (n-i.val) c d l else 0, ?_⟩
+  intro x y
+  change _ = (a*x+b*y)^i.val * (c*x+d*y)^(n-i.val)
+  rw [bin, bin]
+  simp only [Finset.sum_mul]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro k _
+  rw [Finset.sum_comm, Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro l _
+  simp only [ite_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+  have ee : n - (k.val+l.val) = i.val - k.val + (n-i.val-l.val) := by omega
+  simp only [V, idx, ee, pow_add]
+  ring
+
+def mat (n : ℕ) (A : CM 2) : CM (n+1) :=
+  Matrix.of (fun i => Classical.choose (expand n i (A 0 0) (A 0 1) (A 1 0) (A 1 1)))
+
+lemma act (n : ℕ) (A : CM 2) (x y : ℂ) :
+    mat n A *ᵥ V n x y = V n (A 0 0*x + A 0 1*y) (A 1 0*x + A 1 1*y) := by
+  funext i
+  exact Classical.choose_spec (expand n i (A 0 0) (A 0 1) (A 1 0) (A 1 1)) x y
+
+lemma check_mat {n : ℕ} {A B : CM (n+1)}
+    (h : ∀ x y, A *ᵥ V n x y = B *ᵥ V n x y) : A = B := by
+  ext i j
+  exact congrFun (test (b := A i) (d := B i) (fun x y => congrFun (h x y) i)) j
+
+def sym (n : ℕ) (ρ : G →* CM 2) : G →* CM (n+1) where
+  toFun g := mat n (ρ g)
+  map_one' := by
+    apply check_mat
+    intro x y
+    rw [act, map_one, Matrix.one_mulVec]
+    simp
+  map_mul' := by
+    intro a b
+    apply check_mat
+    intro x y
+    rw [← Matrix.mulVec_mulVec, act, act, act, map_mul]
+    simp only [Matrix.mul_apply, Fin.sum_univ_two]
+    congr 1 <;> ring
+
+lemma weights (n : ℕ) :
+    ∃ w : I n → ℂ, ∀ i : I n, ∑ j, w j * (j.val : ℂ)^i.val =
+      if i.val = n then 1 else 0 := by
+  let W : (I n → ℂ) →ₗ[ℂ] (I n → ℂ) :=
+    { toFun := fun w i => ∑ j, w j * (j.val : ℂ)^i.val
+      map_add' := by intro a b; funext i; simp [add_mul, Finset.sum_add_distrib]
+      map_smul' := by intro a b; funext i; simp [Finset.mul_sum,mul_assoc] }
+  have inj : Function.Injective W := by
+    apply (injective_iff_map_eq_zero W).mpr
+    intro v hv
+    refine Matrix.eq_zero_of_forall_pow_sum_mul_pow_eq_zero
+      (f := fun j : I n => (j.val : ℂ)) ?_ (fun i => congrFun hv i)
+    intro i j hij
+    exact Fin.ext (by exact_mod_cast hij)
+  obtain ⟨w,hw⟩ := LinearMap.surjective_of_injective inj
+    (fun i : I n => if i.val = n then (1 : ℂ) else 0)
+  exact ⟨w, fun i => congrFun hw i⟩
+
+lemma moment (n : ℕ) (w : I n → ℂ)
+    (hw : ∀ i : I n, ∑ j, w j * (j.val : ℂ)^i.val = if i.val = n then 1 else 0)
+    (i : I n) (x y : ℂ) :
+    ∑ j, w j * V n (x+(j.val : ℂ)*y) y i = V n 1 0 i * V n x y 0 := by
+  have eq (j : I n) : V n (x+(j.val : ℂ)*y) y i =
+      (∑ k : I i.val, term i.val y x k * (j.val : ℂ)^k.val) * y^(n-i.val) := by
+    simp only [V]
+    have e := bin y x (j.val : ℂ) 1 i.val
+    simp only [V, one_pow, mul_one] at e
+    rw [mul_comm (j.val : ℂ), add_comm, e]
+  simp only [eq, Finset.sum_mul, Finset.mul_sum]
+  rw [Finset.sum_comm]
+  have aux (k : I i.val) :
+      ∑ j, w j * (term i.val y x k * (j.val : ℂ)^k.val * y^(n-i.val)) =
+      term i.val y x k * y^(n-i.val) * (if k.val = n then 1 else 0) := by
+    let l : I n := ⟨k.val, by omega⟩
+    rw [← show (∑ j, w j * (j.val : ℂ)^k.val) =
+      (if k.val = n then 1 else 0) from hw l, Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro j _
+    ring
+  simp only [aux]
+  by_cases e : i.val = n
+  · let z : I i.val := ⟨n,by omega⟩
+    rw [Finset.sum_eq_single z]
+    · simp [term,V,z,e]
+    · intro b _ hb
+      simp [show b.val ≠ n from fun he => hb (Fin.ext he)]
+    · simp
+  · have ez (k : I i.val) : k.val ≠ n := by omega
+    simp [ez,V,zero_pow (show n-i.val ≠ 0 by omega)]
+
+end
+end Springer.Powers
+
+namespace Springer.Powers
+open Matrix hiding J
+open IntegralShears
+noncomputable section
+variable {G : Type*} [Group G] {φ : G →* S}
+
+lemma params (hu : U 1 ∈ φ.range) (m : ℕ) : U m ∈ φ.range := by
+  simpa using int_mem hu m
+
+lemma move_top (hu : U 1 ∈ φ.range) (hj : J ∈ φ.range) (n m : ℕ) :
+    ∃ g : G, sym n (complexify φ) g *ᵥ V n 1 0 = V n m 1 := by
+  obtain ⟨g,hg⟩ := φ.range.mul_mem (params hu m) hj
+  refine ⟨g, ?_⟩
+  change mat n (complexify φ g) *ᵥ _ = _
+  rw [act]
+  simp only [complexify_entry, hg, coord]
+  simp [U,J]
+
+lemma bottom (hu : U 1 ∈ φ.range) (hj : J ∈ φ.range) (n : ℕ)
+    (v : I n → ℂ) (hv : v ≠ 0) :
+    ∃ a : G, (sym n (complexify φ) a *ᵥ v) 0 ≠ 0 := by
+  by_contra! he
+  let b (i : I n) := (n.choose i.val : ℂ) * v i
+  have hb : b = 0 := by
+    apply vanish
+    intro m
+    obtain ⟨a,ha⟩ := φ.range.mul_mem (φ.range.mul_mem hj (int_mem hu (-(m : ℤ))))
+      (φ.range.inv_mem hj)
+    have h := congrArg (fun u : S => u * J) ha
+    change φ a * J = J * U ((-(m : ℤ)) : ℚ) * J⁻¹ * J at h
+    rw [inv_mul_cancel_right] at h
+    have h₁ := congrArg (fun u : S => u 1 1) h
+    have h₀ := congrArg (fun u : S => u 1 0) h
+    simp only [coord] at h₁ h₀
+    simp [U,J] at h₁ h₀
+    have aa : φ a 1 0 = (m : ℚ) := by linarith
+    have ab : φ a 1 1 = 1 := by linarith
+    have row : (sym n (complexify φ) a) 0 = term n m 1 := by
+      apply test
+      intro x y
+      have hx := congrFun (act n (complexify φ a) x y) 0
+      rw [← bin]
+      change (mat n (complexify φ a) *ᵥ V n x y) 0 = _
+      rw [hx]
+      simp [V, aa, ab]
+    have eq := he a
+    change ∑ j, sym n (complexify φ) a 0 j * v j = 0 at eq
+    rw [row] at eq
+    rw [← eq]
+    apply Finset.sum_congr rfl
+    intro j _
+    simp only [term, b, one_pow]
+    ring
+  apply hv
+  funext i
+  have hpos : (n.choose i.val : ℂ) ≠ 0 := by
+    exact_mod_cast (Nat.choose_pos (show i.val ≤ n by omega)).ne'
+  exact (mul_eq_zero.mp (congrFun hb i : (n.choose i.val : ℂ) * v i = 0)).resolve_left hpos
+
+lemma extract (hu : U 1 ∈ φ.range) (n : ℕ) :
+    ∃ (w : I n → ℂ) (t : I n → G), ∀ v : I n → ℂ,
+      ∑ j, w j • (sym n (complexify φ) (t j) *ᵥ v) = v 0 • V n 1 0 := by
+  choose t ht using fun j : I n => params hu j.val
+  obtain ⟨w,hw⟩ := weights n
+  let A := sym n (complexify φ)
+  let B : CM (n+1) := Matrix.of fun i l => ∑ j, w j * A (t j) i l
+  have e (v : I n → ℂ) :
+      B *ᵥ v = ∑ j, w j • (A (t j) *ᵥ v) := by
+    funext i
+    simp only [B, Matrix.of_apply, Matrix.mulVec, dotProduct, Finset.sum_mul,
+      Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Finset.mul_sum, mul_assoc]
+    rw [Finset.sum_comm]
+  have eq : B = Matrix.of (fun i l => if l = (0 : I n) then V n 1 0 i else 0) := by
+    apply check_mat
+    intro x y
+    rw [e]
+    have hA (j : I n) : A (t j) *ᵥ V n x y = V n (x + (j.val : ℂ)*y) y := by
+      change mat n (complexify φ (t j)) *ᵥ _ = _
+      rw [act]
+      simp [ht, U]
+    funext i
+    simp only [hA, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+    rw [moment n w hw i x y]
+    simp [Matrix.mulVec, dotProduct, ite_mul]
+  refine ⟨w,t, fun v => ?_⟩
+  change (∑ j, w j • (A (t j) *ᵥ v)) = _
+  rw [← e,eq]
+  funext i
+  simp [Matrix.mulVec, dotProduct, ite_mul, mul_comm]
+
+theorem irred (hu : U 1 ∈ φ.range) (hj : J ∈ φ.range) (n : ℕ) :
+    Irred (sym n (complexify φ)) := by
+  let A := sym n (complexify φ)
+  intro v b hv hb
+  by_contra! hn
+  obtain ⟨a,ha⟩ := bottom hu hj n v hv
+  obtain ⟨w,t,ht⟩ := extract hu n
+  have hz (g : G) : b ⬝ᵥ (A g *ᵥ v) = 0 := hn g
+  apply hb
+  apply vanish
+  intro m
+  obtain ⟨g,hg⟩ := move_top hu hj n m
+  have f : b ⬝ᵥ (A g *ᵥ ((A a *ᵥ v) 0 • V n 1 0)) = 0 := by
+    rw [← ht (A a *ᵥ v), Matrix.mulVec_sum, dotProduct_sum]
+    apply Finset.sum_eq_zero
+    intro j _
+    change b ⬝ᵥ (A g *ᵥ (w j • (A (t j) *ᵥ A a *ᵥ v))) = 0
+    rw [Matrix.mulVec_smul, dotProduct_smul, Matrix.mulVec_mulVec, Matrix.mulVec_mulVec,
+      ← map_mul, ← map_mul, hz, smul_zero]
+  change A g *ᵥ V n 1 0 = _ at hg
+  rw [Matrix.mulVec_smul, dotProduct_smul, hg, smul_eq_mul] at f
+  simpa [dotProduct,V] using (mul_eq_zero.mp f).resolve_left ha
+
+#print axioms irred
+end
+end Springer.Powers
