@@ -229,3 +229,12 @@ The 14 size-six survivors also pass a further exact local exclusion: all 434 ass
 - The (p=19) centered reduction has a unique simple root, the centroid, in its zero residue fibre; all other nineteen roots reduce to the other residue class. Pair this distinguished root with the joint (p=2,p=5) residue matrix.
 - [degree20_joint_three_prime_root_count.py](degree20_joint_three_prime_root_count.py) exhaustively checks every allowed (2\times3) matrix and every possible cell containing the centroid. The refined lower bounds are (M=2\Rightarrow r\ge11), (M=3\Rightarrow r\ge8), (M=4\Rightarrow r\ge7), (M=5\Rightarrow r\ge5), and (M=6\Rightarrow r\ge5). In particular every hypothetical degree-20 counterexample has at least five distinct roots, and the (M\le4) strata have at least seven.
 - This uses the prime-plus-one reduction as well as the two residue classifications. It is a sharp bound for the three-prime marginal constraints only, not a realization or a contradiction.
+
+
+Further \(19\)-adic Taylor analysis eliminates all nine of the 14 size-six supports for which \(H_2(1)/19\ne0\). The exact \( \mathbb F_{19^8}\) root-of-unity and quadratic checks are in [size6_h2_unit_exclusion.py](size6_h2_unit_exclusion.py). Only five \(H_2\)-degenerate size-six supports remain:
+\[
+(2,4,10,12,18,19),\ (2,4,10,17,18,19),\
+(3,4,9,10,12,19),\ (3,4,10,13,18,19),\
+(4,10,16,17,18,19).
+\]
+The degree-20 case is still open; these five require higher-order lifting.
