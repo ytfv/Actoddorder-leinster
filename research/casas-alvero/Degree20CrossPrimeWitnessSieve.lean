@@ -198,6 +198,54 @@ centroid label C (index 0) has been placed at residue zero.  The final
 partition codes record the exact labelled blocks, not just their masses.
 -/
 
+/-- In any field, the two-coefficient centroid equation
+\(a x+b y=0\) has distinct nonzero solutions exactly when \(a+b\ne0\).
+The constructive direction takes \(x=1\), \(y=-a/b\), so if \(a,b\)
+come from the prime field then the forced ratio does too. -/
+theorem degree20_two_mass_centroid_iff
+    {K : Type*} [Field K] (a b : K)
+    (ha : a ≠ 0) (hb : b ≠ 0) :
+    (∃ x y : K, x ≠ 0 ∧ y ≠ 0 ∧ x ≠ y ∧ a * x + b * y = 0) ↔
+      a + b ≠ 0 := by
+  constructor
+  · rintro ⟨x, y, hx, hy, hxy, hEq⟩ hsum
+    have hbEq : b = -a := by
+      calc
+        b = (a + b) - a := by ring
+        _ = 0 - a := by rw [hsum]
+        _ = -a := by simp
+    have hprod : a * (x - y) = 0 := by
+      calc
+        a * (x - y) = a * x + b * y := by rw [hbEq]; ring
+        _ = 0 := hEq
+    have hdiff : x - y = 0 := (mul_eq_zero.mp hprod).resolve_left ha
+    exact hxy (sub_eq_zero.mp hdiff)
+  · intro hab
+    refine ⟨1, -(a / b), one_ne_zero, ?_, ?_, ?_⟩
+    · exact neg_ne_zero.mpr (div_ne_zero ha hb)
+    · intro hxy
+      have hbEq : b = -a := by
+        calc
+          b = (1 : K) * b := by simp
+          _ = (-(a / b)) * b := by rw [hxy]
+          _ = -a := by field_simp [hb]
+      apply hab
+      calc
+        a + b = a + (-a) := by rw [hbEq]
+        _ = 0 := by ring
+    · field_simp [hb]
+      <;> ring
+
+/-!
+## Exhaustive p=17 centroid census for the labelled six-root profile
+
+The mass condition is the Lucas-allowed list for degree 20 in
+characteristic 17.  The centroid equation is imposed only after the
+centroid label C (index 0) has been placed at residue zero.  The final
+partition codes record the exact labelled blocks, not just their masses.
+-/
+
+/-- Insert a new label into each existing block of a partition. -/
 /-- Insert a new label into each existing block of a partition. -/
 def p17InsertIntoOneBlock (x : Nat) : List (List Nat) → List (List (List Nat))
   | [] => []
@@ -334,6 +382,7 @@ theorem degree20_p17_feasible_partition_codes_exact :
     p17ContainsAllExpectedCodes p17FeasiblePartitionCodes = true := by
   decide +kernel
 
+#print axioms degree20_two_mass_centroid_iff
 #print axioms degree20_p17_partition_count
 #print axioms degree20_p17_partitions_nodup
 #print axioms degree20_p17_mass_admissible_partition_count
