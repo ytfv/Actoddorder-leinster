@@ -2,7 +2,7 @@
 
 **Status (29 December 2026):** verified necessary lemma; not a closing argument. This note derives a further constraint from the *full* block idempotence equations. It does not use the parity-only relaxation and does not claim that the conjecture is settled.
 
-Work over \\(\mathbb F_2\\). For a proposed rooted figure-eight crossing order, write the symmetric matrix
+Work over $\mathbb F_2$. For a proposed rooted figure-eight crossing order, write the symmetric matrix
 \[
 B=\begin{pmatrix}
 X&0&U\\
@@ -19,7 +19,7 @@ XU+UL&=U,&YV+VL&=V,\\
 U^TU+V^TV+L^2&=L.
 \end{aligned}
 \]
-Here (X,Y,L) are symmetric. These equations are exactly the blocks of (B^2=B), not a weaker truncation.
+Here $X,Y,L$ are symmetric. These equations are exactly the blocks of $B^2=B$, not a weaker truncation.
 
 ## Lemma (mixed Gram commutant)
 
@@ -42,21 +42,21 @@ U^TXU+V^TYV=L^3+L.
 
 ### Proof
 
-The A-cross equation gives (XU=U(I+L)). Hence
+The A-cross equation gives $XU=U(I+L)$. Hence
 \[
 U^TXU=U^TU(I+L)=G(I+L).
 \]
-The left-hand side is symmetric because (X=X^T). Since (G) and (L) are symmetric, transposing the right-hand side gives ((I+L)G). Therefore (G(I+L)=(I+L)G), which is (GL=LG). The same argument applied to (YV+VL=V) gives (HL=LH).
+The left-hand side is symmetric because $X=X^T$. Since $G$ and $L$ are symmetric, transposing the right-hand side gives $(I+L)G$. Therefore $G(I+L)=(I+L)G$, which is $GL=LG$. The same argument applied to $YV+VL=V$ gives $HL=LH$.
 
 Next,
 \[
 GH=U^TU V^TV=U^T(UV^T)V=0
 \]
-by the cross-block equation (UV^T=0). The mixed diagonal block equation says (G+H=L^2+L=F). Thus
+by the cross-block equation $UV^T=0$. The mixed diagonal block equation says $G+H=L^2+L=F$. Thus
 \[
-G^2=G(G+H)=G^2+GH
+GF=G(G+H)=G^2+GH=G^2,
 \]
-is an identity; more usefully, (GF=G(G+H)=G^2), and similarly (HF=H^2). Finally,
+and similarly $HF=H^2$. Finally,
 \[
 \begin{aligned}
 U^TXU+V^TYV
@@ -65,15 +65,15 @@ U^TXU+V^TYV
 &=(L^2+L)(I+L)=L^3+L.
 \end{aligned}
 \]
-All identities are over \\(\mathbb F_2\\). \(\square\)
+All identities are over $\mathbb F_2$. $\square$
 
 ## Fitting split: what the lemma actually says
 
-Because (G,H) commute with (L), they commute with (F=L(L+I)). On the stable invertible part
+Because $G,H$ commute with $L$, they commute with $F=L(L+I)$. On the stable invertible part
 \[
 M_{\mathrm{inv}}=\operatorname{im}(F^N)
 \]
-for any sufficiently large (N), the restriction of (F) is invertible. There
+for any sufficiently large $N$, the restriction of $F$ is invertible. There
 \[
 P=F^{-1}G
 \]
@@ -81,26 +81,26 @@ is an idempotent:
 \[
 P^2=F^{-2}G^2=F^{-2}GF=F^{-1}G=P.
 \]
-Moreover (F^{-1}H=I+P), since (G+H=F). Thus the A- and B-Gram contributions split the stable invertible part into complementary (L)-invariant summands. This is a genuine extra structural restriction on a putative full solution.
+Moreover $F^{-1}H=I+P$, since $G+H=F$. Thus the A- and B-Gram contributions split the stable invertible part into complementary $L$-invariant summands. This is a genuine extra structural restriction on a putative full solution.
 
-On the complementary F-nilpotent part, (G) and (H) are themselves nilpotent (from (G^2=GF), (H^2=HF)); they need not vanish. For example, over \\(\mathbb F_2\\), the nonzero symmetric matrix
+On the complementary $F$-nilpotent part, $G$ and $H$ are themselves nilpotent (from $G^2=GF$, $H^2=HF$); they need not vanish. For example, over $\mathbb F_2$, the nonzero symmetric matrix
 \[
 \begin{pmatrix}1&1\\1&1\end{pmatrix}
 \]
-has square zero and is a Gram matrix \\( [1\;1]^T[1\;1] \\). So it would be invalid to infer (G=H=0) merely from nilpotence.
+has square zero and is a Gram matrix $[1\;1]^T[1\;1]$. So it would be invalid to infer $G=H=0$ merely from nilpotence.
 
 ## Independent finite algebra audit
 
 Run:
 
-\`\`\`sh
+~~~sh
 python3 gram_commutant_block_audit.py
-\`\`\`
+~~~
 
 The dependency-free script enumerates every symmetric idempotent matrix through size 5, every contiguous three-block partition, retains partitions whose A–B block is zero, reconstructs all six block equations, and checks the commutant, orthogonality, sum, and cubic identities exactly over GF(2). Expected counts are:
-- size 3: 10 partition instances, 8 with zero A–B block;
-- size 4: 114 partition instances, 66 with zero A–B block;
-- size 5: 1,164 partition instances, 518 with zero A–B block.
+- size 3: 10 symmetric idempotents, 10 partition instances, 8 with zero A–B block;
+- size 4: 38 symmetric idempotents, 114 partition instances, 66 with zero A–B block;
+- size 5: 194 symmetric idempotents, 1,164 partition instances, 518 with zero A–B block.
 
 This audit checks the block algebra and the proof's matrix identities; it is not a search over figure-eight crossing orders and not evidence of a uniform exclusion.
 
@@ -108,10 +108,10 @@ This audit checks the block algebra and the proof's matrix identities; it is not
 
 The interval-order information has not yet been used to show that this commutant split is impossible. The next precise target is to combine:
 
-1. (U,V) are interval-incidence matrices in their respective mixed-crossing orders;
+1. $U,V$ are interval-incidence matrices in their respective mixed-crossing orders;
 2. their rows are the intervals between the two visits of the same-lobe crossing symbols;
-3. (UV^T=0);
-4. (G,H) separately centralize the mixed interlacement matrix (L);
-5. (G+H=L^2+L).
+3. $UV^T=0$;
+4. $G,H$ separately centralize the mixed interlacement matrix $L$;
+5. $G+H=L^2+L$.
 
 Neither the commutant lemma nor the Fitting split alone proves that no such matrices exist. No counterexample or plane realization is produced here.
