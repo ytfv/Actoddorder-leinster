@@ -147,3 +147,26 @@ The next mathematically viable target is to preserve the **higher \(p\)-adic lif
 ## 4. Formalisation boundary
 
 The existing ModularSupport.lean formalizes Lucas-driven coefficient vanishing, the \(p^a\)-Frobenius expand/contract identity, and divisibility of root multiplicities in characteristic \(p\). TaylorCoeff.lean formalizes the zero-cover/Hasse-CA equivalence. Those are the formal foundations used here. The complete quotient theorem above, Lemma 2, and the all-label Pascal extension have not yet been added to Lean; no formal verification is claimed for those new paper arguments.
+
+
+## Root multiplicities in the quotient obey Lucas digit support
+
+The quotient Hasse–Casas–Alvero polynomial \(F\) has an additional restriction beyond its deficiency bound. More generally, let \(P\in K[X]\) be any Hasse–Casas–Alvero polynomial of degree \(m\) over a field of characteristic \(p\), and let \(\mu\) be the multiplicity of any root \(b\). Then
+\[
+\boxed{\binom m\mu\not\equiv0\pmod p.}
+\tag{14}
+\]
+Indeed, translate \(b\) to zero. The coefficient of \(X^\mu\) in \(P(b+X)\) is nonzero by the definition of root multiplicity. If \(\binom m\mu=0\) in the field, the coefficient-vanishing theorem ModularSupport.lean::coeff_zero_of_choose_zero, applied to this translated Hasse–CA polynomial, forces that coefficient to vanish, a contradiction. Translation preserves the Hasse–CA conditions because Hasse differentiation commutes with Taylor translation.
+
+By Lucas' theorem, (14) is equivalent to the digitwise inequalities
+\[
+\mu_j\le m_j\quad\text{for every base-\(p\) digit position }j,
+\]
+where \(\mu=\sum_j\mu_jp^j\) and \(m=\sum_jm_jp^j\). In particular, if \(M_F\) is the maximum root multiplicity of the quotient and \(d_F=m-M_F\) its deficiency, then
+\[
+\boxed{\binom m{d_F}\not\equiv0\pmod p,}
+\tag{15}
+\]
+so \(d_F\) is also digitwise bounded by \(m\); the subtraction \(m-d_F=M_F\) has no borrowing in base \(p\).
+
+This is an all-degree arithmetic filter on the quotient multiplicity profile. It rules out any proposed quotient deficiency whose base-\(p\) digits exceed those of \(m\), even when the quotient deficiency is too large for the deficiency-one/two classification. The branch's exact hostile family with \(m=1+(p+1)p^b\) and \(d_F=p^b\) passes the test, since its nonzero digits are supported at positions already present in \(m\). Thus (15) is a genuine necessary condition, not a contradiction by itself.
