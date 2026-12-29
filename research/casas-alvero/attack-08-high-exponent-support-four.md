@@ -170,6 +170,6 @@ Write the per-support certificate index:
 python research/casas-alvero/degree20_support_four_high_exponent_families.py --json degree20_support_four_high_exponent_families.json
 ```
 
-The implementation uses exact SymPy polynomial resultants and gcds over ZZ and QQ, and checks the Cramer identities and coincident-branch equations symbolically. The full 42-case calculation was separately rerun with direct rational resultants and gcds. A second computer-algebra system audit remains desirable.
+The implementation uses exact SymPy polynomial resultants and gcds over ZZ and QQ, and checks the Cramer identities and coincident-branch equations symbolically. The original 42-case calculation was separately rerun with direct rational resultants and gcds. The added 12-case family is now included in the same exhaustive symbolic regression and CI run; a second computer-algebra system audit of this new family remains desirable.
 
 This excludes all witness patterns for these 54 support sets, including the three- and four-distinct-nonzero-witness cases. It is not conditional on Jandhyala's claimed multiplicity bound M<=6, and it does not rely on the finite-field specialization step in Attack 07. The other 3,006 support-four sets, all support sizes five and above, and the unrestricted Casas-Alvero conjecture remain open.
