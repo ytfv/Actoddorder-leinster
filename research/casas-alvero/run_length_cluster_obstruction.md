@@ -45,7 +45,7 @@ The lemma applies to every run, not just the initial one. It says what a long ru
 
 ## 3. A sharp coarse model with no long run
 
-Fix a prime \(p\), an exponent \(e\ge1\) with \(q=p^e\ge5\), and an integer \(\ell\ge2\) with \(p\nmid\ell\). Let \(n=\ell q\), so \(q\) is the exact \(p\)-power dividing \(n\), and put
+Fix a prime \(p\), an exponent \(e\ge1\) with \(q=p^e\ge5\), and an integer \(\ell\ge2\) with \(p\nmid\ell\). Let \(n=\ell q\), so \(q\) is the exact \(p\)-power dividing \(n\), and assume also that \(q\) is the largest prime-power divisor of \(n\). This last condition is compatible with the setup: take \(\ell=2\) for odd \(p\), or \(\ell=3\) for \(p=2\) (then \(q\ge8\)). Put
 \[
 M=(\ell-1)q,\qquad \delta=q.
 \]
