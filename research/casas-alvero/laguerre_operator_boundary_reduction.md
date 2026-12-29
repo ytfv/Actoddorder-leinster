@@ -129,9 +129,9 @@ where \((x)_{\underline m}=x(x-1)\cdots(x-m+1)\). For a nonzero witness node c_i
 (\ell)_{\underline s}b_\ell c_s^\ell=0.
 \tag{6}
 \]
-The second equation is imposed once for every s=0,…,d−1. Thus the global obstruction is a rectangular generalized confluent-Vandermonde system with one root-value row for every distinct root of g and d marked derivative rows.
+The second equation is imposed once for every s=0,…,d−1. Keeping just the root-value rows for the interior roots of g gives a rectangular generalized confluent-Vandermonde system with one value row for each interior root and d marked derivative rows. These nodes all lie in the open right half-plane. Boundary roots of g give additional value rows, which can only strengthen the system and need not be used in the candidate lemma.
 
-A natural candidate is that this full consecutive system has trivial kernel when the nodes lie in a common open half-plane. This is **only a conjectural interpolation lemma** at present: it is not used as a theorem in this repository. The exact example in §3 shows that omitting even one middle derivative row can leave a nonzero kernel. A proof must exploit all d rows and the half-plane geometry, not merely the number of rows.
+A natural candidate is that this full consecutive system has trivial kernel for distinct nodes in a common open half-plane. This is **only a conjectural interpolation lemma** at present: it is not used as a theorem in this repository. The exact example in §3 shows that omitting even one middle derivative row can leave a nonzero kernel. A proof must exploit all d rows and the half-plane geometry, not merely the number of rows.
 
 ## 6. Centroid-reflection constraint on every marked witness
 
