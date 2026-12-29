@@ -55,7 +55,7 @@ L_{\rm cl}\le
 \end{cases}
 \tag{5}
 \]
-For even \(n\ge4\), the first line is at most \(\log n+\frac13\log2\). Since \(\frac13\log2<\log4<\log(4/\log2)\), this is strictly below \(\log(2n/\log(3/2))\). For odd \(n\ge5\), the second line is less than \(\log n<\log(2n/\log(3/2))\); the remaining case \(n=3\) is immediate. Consequently
+For even \(n\ge4\), the first line is at most \(\log n+\frac13\log2\). Since \(\frac13\log2<\log4<\log(2/\log(3/2))\), this is strictly below \(\log(2n/\log(3/2))\). For odd \(n\ge5\), the second line is less than \(\log n<\log(2n/\log(3/2))\); the remaining case \(n=3\) is immediate. Consequently
 \[
 \boxed{L_{\rm cl}<\log(2n/\log(3/2))\qquad(n\ge3).}
 \tag{6}
