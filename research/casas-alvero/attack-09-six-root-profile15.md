@@ -1,6 +1,6 @@
 # Attack 09 — six-root degree-20 frontier: the partition 15+1+1+1+1+1
 
-**Status:** exact root-difference reduction and reproducible modular certificate search implemented. The full 522-system scan is part of the test suite; until that run passes, this note makes no exclusion claim.
+**Status:** exact modular exclusion of the degree-20 six-root multiplicity partition \(15+1+1+1+1+1\), conditional only on the stated exact Gröbner computations. All 522 normalized witness systems have unit ideal over the same field \(\mathbb F_{103}\); the full scan is rerun by the test suite. This remains a computer-assisted finite stratum exclusion, not a degree-20 proof.
 
 ## 1. Why this is the next multiplicity stratum
 
@@ -61,7 +61,7 @@ Suppose a complex six-root solution existed in this multiplicity stratum. The fo
 
 Therefore each genuine characteristic-zero solution would give a common zero of one of the normalized systems over \(\overline{\mathbb F}_p\). If the four equations generate the unit ideal over \(\mathbb F_p\), that assignment is impossible in characteristic zero. A separate good prime may be used for each assignment.
 
-The implementation clears rational denominators, takes primitive integer equations, and computes Gröbner bases over \(\mathbb F_p\) using exact arithmetic. It tries a fixed list of primes greater than 20 and records the first unit-ideal certificate for every canonical assignment. The direct expansion test independently checks the identity between Hasse derivative values and the elementary symmetric root-difference equations.
+The implementation clears rational denominators, takes primitive integer equations, and computes Gröbner bases over the *same fixed field* \(\mathbb F_{103}\) for all 522 canonical assignments. A common prime is essential: allowing a different prime for each assignment would not control which valuation-minimal root chart a hypothetical solution selects. The direct expansion test independently checks the identity between Hasse derivative values and the elementary symmetric root-difference equations.
 
 ## 5. Reproduction and limits
 
@@ -71,6 +71,6 @@ python -m unittest -v research/casas-alvero/test_degree20_six_root_profile15.py
 python research/casas-alvero/degree20_six_root_profile15.py --output six_root_profile15_certificates.json
 \`\`\`
 
-The test suite checks the profile and assignment counts, verifies the root-difference identity by direct expansion, and checks representative modular certificates. The full audit computes all 522 systems and fails if any remains unresolved.
+The test suite checks the profile and assignment counts, verifies the root-difference identity by direct expansion, checks representative modular certificates, and reruns all 522 systems over the common prime 103. The full audit fails if even one assignment is not certified.
 
-**No general degree-20 conclusion follows from this partition alone.** Even a successful exclusion would leave the other 89 unordered six-part multiplicity profiles, as well as all cases with seven or more distinct roots. The global multiplicity-six claim from the December 2026 preprint is not used in this attack.
+**No general degree-20 conclusion follows from this partition alone.** This excludes only the single unordered six-part multiplicity profile \(15+1^5\). The other 89 six-part profiles and all cases with seven or more distinct roots remain. The global multiplicity-six claim from the December 2026 preprint is not used in this attack.
