@@ -1,9 +1,17 @@
-# Attack 09 — exclude two six-root multiplicity profiles in degree 20
+# Attack 09 — exclude five six-root multiplicity profiles in degree 20
 
-**Status:** exact rational Gröbner-basis exclusion of the two six-distinct-root
-multiplicity profiles \((15,1,1,1,1,1)\) and \((14,2,1,1,1,1)\). The
-computation checks all non-degenerate assignments of the witnesses for
-derivative orders \(18,17,16,15\). These are two strata, not a degree-20 proof.
+**Status:** exact rational Gröbner-basis exclusion of five six-distinct-root
+multiplicity profiles:
+\[
+(15,1,1,1,1,1),\quad
+(14,2,1,1,1,1),\quad
+(13,3,1,1,1,1),\quad
+(13,2,2,1,1,1),\quad
+(12,4,1,1,1,1).
+\]
+The computation checks all non-degenerate assignments of the witnesses for
+derivative orders \(18,17,16,15\). These are five strata, not a degree-20
+proof.
 
 ## 1. Why four high-order equations suffice
 
@@ -42,7 +50,7 @@ H^{[k]}f(\alpha_j)=e_{20-k}(\Delta_j).
 Here \(H^{[k]}\) denotes the \(k\)-th Hasse derivative and \(e_s\) the
 elementary symmetric polynomial of degree \(s\).
 
-Both profiles considered below have maximum multiplicity at most 15.
+Every profile considered below has maximum multiplicity at most 15.
 Therefore the Casas–Alvero conditions at orders \(18,17,16,15\) give four
 necessary equations, with witnesses \(j_{18},j_{17},j_{16},j_{15}\):
 \[
@@ -57,7 +65,7 @@ For the profile \((15,1,1,1,1,1)\), if \(m_{j_{15}}=15\), the final
 equation is the product of the five nonzero differences from that root to
 the other five roots. It cannot vanish when the roots are distinct. Those
 assignments are discarded before Gröbner computation. This degeneracy
-does not occur for \((14,2,1,1,1,1)\).
+does not occur for the other four profiles.
 
 ## 2. Complete witness and multiplicity normalization
 
@@ -70,25 +78,20 @@ root 1. This reduces the \(6^4=1296\) raw assignments to 260 canonical
 assignments.
 
 The other four non-centroid roots are interchangeable. After sorting their
-multiplicities, there are three ordered tuples for the first profile,
+multiplicities, the five profiles yield \(3,7,7,8,7\) ordered tuples,
+respectively. Thus the computation has \(32\cdot260=8,320\) canonical
+systems before removing the 131 impossible order-15 witnesses. It checks
+exactly
 \[
-(1,1,1,1,1,15),\quad
-(1,15,1,1,1,1),\quad
-(15,1,1,1,1,1),
+649+1820+1820+2080+1820=8,189
 \]
-and seven ordered tuples for the second profile. Hence there are
-\(3\cdot260+7\cdot260=2600\) canonical systems before removing the 131
-impossible order-15 witnesses. This leaves exactly
-\[
-649+1820=2469
-\]
-non-degenerate polynomial systems.
+non-degenerate systems.
 
 ## 3. Exact computation
 
 The script [degree20_six_root_profile15.py](degree20_six_root_profile15.py)
 constructs all four equations in \(\mathbb Q[x,y,z]\) by exact elementary
-symmetric recurrences. For every one of the 2,469 cases it computes a
+symmetric recurrences. For every one of the 8,189 cases it computes a
 reduced Gröbner basis in graded reverse lexicographic order over
 \(\mathbb Q\). Every basis is \(\{1\}\), so each corresponding ideal is the
 unit ideal. Consequently no point over \(\mathbb C\) can satisfy all four
@@ -106,15 +109,19 @@ arithmetic, not numerical roots or a reduction modulo a prime.
 
 ## 4. Scope and next gap
 
-This excludes two of the 90 unordered multiplicity profiles possible for
+This excludes five of the 90 unordered multiplicity profiles possible for
 six distinct roots of a degree-20 polynomial:
 \[
-(15,1,1,1,1,1),\qquad (14,2,1,1,1,1).
+\begin{aligned}
+&(15,1,1,1,1,1),\quad(14,2,1,1,1,1),\\
+&(13,3,1,1,1,1),\quad(13,2,2,1,1,1),\\
+&(12,4,1,1,1,1).
+\end{aligned}
 \]
-The other 88 six-root profiles and all cases with seven or more distinct
-roots remain. Neither profile exclusion uses the unverified global
+The other 85 six-root profiles and all cases with seven or more distinct
+roots remain. None of these exclusions uses the unverified global
 multiplicity-six claim or any other imported root-multiplicity bound.
 
-This is a computer-assisted exact proof of two finite strata, not a Lean
+This is a computer-assisted exact proof of five finite strata, not a Lean
 formalisation, not a proof of degree 20, and not a solution of the
 unrestricted Casas–Alvero conjecture.
