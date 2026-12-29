@@ -179,6 +179,9 @@ theorem p3_two_block_2_18_is_hasseCA_at_endpoints :
     p3TwoBlockEndpointOK 2 18 = true := by
   decide +kernel
 
+#print axioms p3_six_partition_count
+#print axioms p3_six_partitions_nodup
+#print axioms p3_six_partitions_valid
 #print axioms p3_no_three_nonzero_coefficients
 #print axioms p3_patterns_are_classified
 #print axioms p3_first_six_force_9_11
