@@ -20,8 +20,8 @@ X, Y, Z = sp.symbols("x y z")
 VARIABLES = (X, Y, Z)
 ORDERS = (18, 17, 16, 15)
 SYMMETRIC_ORDERS = tuple(20 - k for k in ORDERS)
-PRIMES = (101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151,
-          157, 163, 167, 173, 179, 181, 191, 193, 197, 199)
+CERTIFICATE_PRIME = 103
+PRIMES = (CERTIFICATE_PRIME,)
 
 # Each tuple is (multiplicity of centroid 0, multiplicity of normalized 1,
 # sorted multiplicities attached to the remaining four roots).
@@ -227,6 +227,9 @@ def run_audit() -> dict[str, Any]:
     if len(records) != 522:
         raise AssertionError(f"expected 522 valid witness systems, got {len(records)}")
     unresolved = [record for record in records if record["prime"] is None]
+    wrong_prime = [record for record in records if record["prime"] != CERTIFICATE_PRIME]
+    if wrong_prime:
+        raise AssertionError("all 522 systems must use the same prime 103")
     if unresolved:
         raise AssertionError(f"unresolved modular systems remain: {unresolved[:5]}")
     counts = {
@@ -242,11 +245,7 @@ def run_audit() -> dict[str, Any]:
         "valid_systems_certified": len(records),
         "unresolved_systems": len(unresolved),
         "counts_by_chart": counts,
-        "prime_counts": {
-            str(prime): sum(record["prime"] == prime for record in records)
-            for prime in PRIMES
-            if any(record["prime"] == prime for record in records)
-        },
+        "prime_counts": {str(CERTIFICATE_PRIME): len(records)},
         "certificates": records,
     }
 
