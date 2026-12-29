@@ -1,0 +1,45 @@
+name: Casas-Alvero support-three Bezout certificates
+
+on:
+  push:
+    branches:
+      - assistant/casas-alvero-support3-bezout-certificates-20261229
+    paths:
+      - "Leinster/CasasAlvero/support_three_witness_bezout_certificates.py"
+      - "Leinster/CasasAlvero/verify_support_three_witness_bezout_certificates.py"
+      - "Leinster/CasasAlvero/support_three_witness_prime_table.csv"
+      - ".github/workflows/casas-alvero-support-three-bezout.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "Leinster/CasasAlvero/support_three_witness_bezout_certificates.py"
+      - "Leinster/CasasAlvero/verify_support_three_witness_bezout_certificates.py"
+      - "Leinster/CasasAlvero/support_three_witness_prime_table.csv"
+      - ".github/workflows/casas-alvero-support-three-bezout.yml"
+
+jobs:
+  support-three-bezout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate explicit identities for all 4,896 systems
+        run: |
+          mkdir -p artifacts
+          python Leinster/CasasAlvero/support_three_witness_bezout_certificates.py \
+            --prime-table Leinster/CasasAlvero/support_three_witness_prime_table.csv \
+            --output artifacts/support-three-witness-bezout.jsonl
+      - name: Verify identities without Groebner computations
+        run: |
+          python Leinster/CasasAlvero/verify_support_three_witness_bezout_certificates.py \
+            --prime-table Leinster/CasasAlvero/support_three_witness_prime_table.csv \
+            --input artifacts/support-three-witness-bezout.jsonl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: casas-alvero-support-three-bezout-certificates
+          path: artifacts/support-three-witness-bezout.jsonl
+          if-no-files-found: error
