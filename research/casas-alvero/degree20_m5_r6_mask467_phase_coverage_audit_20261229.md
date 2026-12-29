@@ -1,6 +1,6 @@
 # Hostile audit: phase-coverage gap in the claimed complete exclusion of M=5 mask 467
 
-**Finding:** the two branch certificates currently labelled as a complete exclusion of \(J=467\) do not cover all leading-phase assignments allowed by their own residual polynomial. This is a proof-coverage gap, not a counterexample to Casas–Alvero. The \(J=467\) mask must remain open until the omitted mixed phases are handled.
+**Finding and subsequent resolution:** the original two restricted branch scripts did omit allowed leading phases. A later exact E2/resultant certificate, degree20_m5_r6_mask467_nonzero_phase_E2_resultant_20261229.md, now excludes the entire nonzero-active (c0=13) branch, including those mixed phases. The all-zero-active (c0=0) branch still has omitted nonzero phases and remains open. This is a proof-coverage audit, not a CA counterexample.
 
 ## 1. Data from the special-mask checkpoint
 
@@ -76,7 +76,7 @@ and for every free index \(i\in F\), it satisfies (4):
 - \(\alpha_7=\rho\) is a root of \(H_0\);
 - the remaining phases are zero, so \(\alpha_iH_0(\alpha_i)=0\).
 
-This is not asserted to lift to a characteristic-zero CA polynomial. It is an exact solution of the leading-phase equations that the current certificates have to cover. In particular, the equations \(L=0\), \(c_0=13\), and \(\alpha_iH_0(\alpha_i)=0\) do not justify setting \(\alpha_7=0\).
+This is not asserted to lift to a characteristic-zero CA polynomial. It is an exact solution of the leading-phase equations that the initial specialised certificates omitted. The later E2/resultant certificate covers this and every other mixed phase in the c0=13 branch; the example remains a useful check that the earlier all-zero specialisation was insufficient.
 
 The same issue applies to any of the five inactive indices in (2).
 
@@ -100,7 +100,7 @@ where \(t\) is the possible deeper nonzero root. These are the zero-outer-phase/
 - The file degree20_m5_r6_mask467_nonzero_phase_bezout_20261229.js specialises the three active variables to \(q\) and all five inactive variables to exact zero. Its univariate \(\gcd(E,F)=1\) certificate is valid for that specialised witness assignment. It does not include (6), or the other assignments in which one or more inactive witnesses have a nonzero root phase of (3).
 - The file degree20_m5_r6_mask467_deeper_branch_bezout_20261229.js exhausts the \(2^8\) assignments \(F\to\{0,t\}\). This is an exact exhaustive check of that restricted branch, but (7) has thirteen further nonzero phases.
 
-Consequently the phrase “both branches of the reduction are now covered” in degree20_m5_r6_mask467_complete_exclusion_20261229.md is too strong. The branch split must also account for nonzero phases of the inactive free witnesses. A Bézout identity after specialising the omitted variables to zero cannot exclude those assignments.
+The old restricted certificates do not cover those phases. The nonzero-active omissions are now closed by the separate E2/resultant note. The all-zero-active c0=0 branch remains incomplete: its 13 nonzero thirteenth-root phases, as well as deeper-root lifts, are not covered by the 0/t subset script.
 
 ## 5. Precise next step
 
@@ -110,4 +110,9 @@ Only after this full phase assignment is constrained by the actual \(p=17,p=5,p=
 
 The exact finite-field checks in the accompanying Python audit verify (5), (6), and (7). They certify the existence of omitted leading-phase solutions, not a characteristic-zero counterexample.
 
-**Status after this audit:** \(J=467\) is not excluded by the two cited branch certificates. The remaining obstruction is the unenumerated mixed-phase lift, including the five inactive free witnesses. No conclusion is claimed for the other four centroid-special masks or for degree 20 as a whole.
+**Updated status:** the c0=13 branch of J=467 is excluded by the E2/resultant certificate. The c0=0 branch remains open because nonzero thirteenth-root phases and possible deeper-root lifts are not yet exhausted. Thus J=467 as a whole and the other centroid-special masks remain open; no degree-20 conclusion is claimed.
+
+
+## Follow-up exact exclusion of the c0=13 mixed-phase branch
+
+The subsequent file degree20_m5_r6_mask467_nonzero_phase_E2_resultant_20261229.md resolves the omitted mixed phases in the nonzero-active branch. It derives the complete quadratic form from the integer recurrence and proves that its specialization \(S(a,c)=0\) is incompatible with \(a,c\in Z(zH_0(z))\), using a degree-30 resultant and an explicit F19 polynomial Bezout identity. The c0=0 branch is unaffected and remains the precise open branch.
