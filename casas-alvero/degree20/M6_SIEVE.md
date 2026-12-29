@@ -168,7 +168,7 @@ Let \(g(J)\) be the maximum number of pairwise disjoint nonempty zero-sum subset
 \[
 2+g(J)+e(J).
 \]
-The degree-20 type bound \(\operatorname{type}(f)\ge3\) requires every recycling set to contain at least four roots. Hence \(g(J)+e(J)\ge2\) is necessary.
+Hence \(g(J)+e(J)\ge2\) is necessary.
 
 Exactly nine of the 166 \(r=6\) patterns violate this condition. Their linear forms and counts are:
 
