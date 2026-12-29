@@ -8,7 +8,7 @@ Take a hypothetical characteristic-zero degree-20 CA polynomial, translate a cho
 [
 \bar f(X)=U(X^5),
 ]
-where (U\in\overline{\mathbb F}_5[T]) is monic of degree four, is Hasse-CA, and has the distinct roots (0) and (1).
+where (U\in\mathbb F_5[T]) is monic of degree four, is Hasse-CA, and has the distinct roots (0) and (1).
 
 Since (U(0)=U(1)=0), write
 [
