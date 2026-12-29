@@ -35,3 +35,21 @@ node research/casas-alvero/degree20_p13_three_support_exclusion.js
 ```
 
 **Consequence:** this particular six-support candidate is excluded by a direct \(\mathbb F_{13}\) calculation. This is not an application of a characteristic-zero theorem to a small-characteristic polynomial; it is a separate finite-characteristic verification of the reduced CA system. The other thirteen first-order survivors are not affected by this calculation.
+
+
+## Projective-chart completion
+
+The sentence above that normalizes the derivative-one witness to 1 is too strong: after reduction modulo 13, the valuation argument initially guarantees only that at least one of the three surviving witnesses is nonzero. The proof must therefore cover all three charts.
+
+Let \(b_3,b_4,b_{19}\) be the surviving coefficients in the binomial basis, and let \(r_3,r_4,r_{19}\) be witnesses for the Hasse derivatives of orders 17, 16, and 1, respectively. Since the reduced polynomial is not \(X^{20}\), at least one of \(b_3,b_4,b_{19}\) is nonzero. For any such index \(m\),
+\[
+ f^{[20-m]}(0)=\binom{20}{m}b_m\ne0
+\]
+in \(\mathbb F_{13}\), so the associated witness \(r_m\) cannot be zero. Scaling by this nonzero residue normalizes that witness to 1. It is therefore necessary to check the three charts \(r_3=1\), \(r_4=1\), and \(r_{19}=1\), not just the last one.
+
+The independent exact verifier [degree20_p13_three_support_all_charts.py](degree20_p13_three_support_all_charts.py) builds the triangular witness recurrence
+\[
+ b_3=-r_3^3,\qquad b_4=-r_4^4-4b_3r_4,\qquad
+ b_{19}=-r_{19}^{19}-7b_3r_{19}^{16}-2b_4r_{19}^{15},
+\]
+forms \(f(X)=X^{20}+9b_3X^{17}+9b_4X^{16}+7b_{19}X\), and computes the Groebner basis of \((f(r_3),f(r_4),f(r_{19}))\) in each chart. Each basis is exactly \([1]\), so each chart has no point over the algebraic closure. The earlier JavaScript verifier remains an independent check of the \(r_{19}=1\) chart. CI runs both scripts.
