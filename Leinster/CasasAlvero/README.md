@@ -145,13 +145,13 @@ The centroid-simple-root result reduces the support-four family to
 \[
 S=\{1,s,t,u\},\qquad 2\le s<t<u\le18,
 \]
-so there are 680 supports rather than 2,990. Twenty-nine supports have been fully excluded: \(\{1,2,3,u\}\) for \(u=4,\ldots,18\), and \(\{1,2,4,u\}\) for \(u=5,\ldots,18\). The first ten are checked by [support_four_examples.py](support_four_examples.py), the next six by [support_four_123_family.py](support_four_123_family.py), and the additional 13 by [support_four_124_family.py](support_four_124_family.py).
+so there are 680 supports rather than 2,990. All 680 support-four cases now have local exact characteristic-zero exclusions in the singular, coincident-witness, and distinct-endpoint generic branches. The generic gcd proof combines Sylvester degree upper bounds with exact minimum-valuation matching lower bounds at the irreducible factors of \(z\Delta(z)\), then lifts the full modular gcd by degree preservation and Gauss' lemma. See [support_four_generic_modular_scan.py](support_four_generic_modular_scan.py).
 
 More importantly, [support_four_singular_sweep.py](support_four_singular_sweep.py) proves by exact integer-polynomial gcd calculations that
 \[
 \gcd(\Delta,A_0,B_0,C_0)=z(z-1)^2
 \]
-for **all 680** supports. Thus the singular Cramer branch is uniformly reduced to the impossible \(z=0\) case or the coincident-witness case \(z=1\). The coincident-witness branch at z=1 is now excluded for all 680 supports by the modular resultant certificate in [support_four_coincident_sweep.py](support_four_coincident_sweep.py). The singular branch is also excluded uniformly. The remaining 651 supports require only the nonsingular generic branch (Delta(z) != 0, z != 0,1) to be excluded. The workflow [cas-alvero-support-four.yml](../../.github/workflows/cas-alvero-support-four.yml) reruns the 29 fully excluded support-four cases and uploads the 680-row singular-branch certificate; the separate coincident-witness workflow still checks all 680 supports.
+for **all 680** supports. Thus the singular Cramer branch is uniformly reduced to the impossible \(z=0\) case or the coincident-witness case \(z=1\). The coincident-witness branch at z=1 is excluded for all 680 supports by [support_four_coincident_sweep.py](support_four_coincident_sweep.py). The distinct-endpoint generic branch is now locally excluded for all 680 as well by [support_four_generic_modular_scan.py](support_four_generic_modular_scan.py), which uses independent-prime fallback and exact characteristic-zero lift checks. The four-chunk GitHub Actions rerun requires every row to have an exact lift; its certificate artifacts are pending. Support sizes five and above remain open.
 
 ### Witness-assignment reductions
 
