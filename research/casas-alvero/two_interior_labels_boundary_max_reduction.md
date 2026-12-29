@@ -7,6 +7,7 @@ Assume, for contradiction or classification, that a nontrivial CA polynomial f o
 m_a+m_b\le M.
 \tag{1}
 \]
+Since both interior multiplicities are positive, neither can equal M. Thus a maximum-multiplicity root A necessarily lies on the convex-hull boundary; the boundary-maximum assumption is automatic in the exactly-two-interior-label case.
 The centroid c of f is the unique root of f^(n−1). Boundary roots cannot witness this high derivative, so c is one of a,b. Relabel so c=a and translate a to 0; write b=w≠0.
 
 ## The M-th derivative
