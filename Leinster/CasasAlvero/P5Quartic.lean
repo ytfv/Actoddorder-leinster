@@ -48,6 +48,6 @@ theorem quartic_classification (A B : ZMod 5) (h : hasseCA A B) :
 conditions. -/
 theorem candidates_are_hasseCA :
     hasseCA 1 0 ∧ hasseCA 3 0 ∧ hasseCA 0 4 := by
-  norm_num [hasseCA, quartic, Polynomial.resultant]
+  norm_num [hasseCA, quartic, Polynomial.resultant] <;> native_decide
 
 end Leinster.CasasAlvero.P5
