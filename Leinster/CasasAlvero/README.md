@@ -145,13 +145,13 @@ The centroid-simple-root result reduces the support-four family to
 \[
 S=\{1,s,t,u\},\qquad 2\le s<t<u\le18,
 \]
-so there are 680 supports rather than 2,990. Ten supports have been excluded exactly: \(\{1,2,3,u\}\) for \(u=4,\ldots,12\), and \(\{1,2,4,5\}\). The script [support_four_examples.py](support_four_examples.py) checks their nonsingular and coincident-witness branches.
+so there are 680 supports rather than 2,990. Sixteen supports have been fully excluded: \(\{1,2,3,u\}\) for \(u=4,\ldots,18\), and \(\{1,2,4,5\}\). The script [support_four_examples.py](support_four_examples.py) checks the first ten, and [support_four_123_family.py](support_four_123_family.py) checks the six additional cases.
 
 More importantly, [support_four_singular_sweep.py](support_four_singular_sweep.py) proves by exact integer-polynomial gcd calculations that
 \[
 \gcd(\Delta,A_0,B_0,C_0)=z(z-1)^2
 \]
-for **all 680** supports. Thus the singular Cramer branch is uniformly reduced to the impossible \(z=0\) case or the coincident-witness case \(z=1\). The coincident-witness branch at z=1 is now excluded for all 680 supports by the modular resultant certificate in [support_four_coincident_sweep.py](support_four_coincident_sweep.py). The singular branch is also excluded uniformly. The remaining 670 supports require only the nonsingular generic branch (Delta(z) != 0, z != 0,1) to be excluded. The workflow [cas-alvero-support-four.yml](../../.github/workflows/cas-alvero-support-four.yml) reruns the ten exact exclusions and uploads the 680-row singular-branch certificate.
+for **all 680** supports. Thus the singular Cramer branch is uniformly reduced to the impossible \(z=0\) case or the coincident-witness case \(z=1\). The coincident-witness branch at z=1 is now excluded for all 680 supports by the modular resultant certificate in [support_four_coincident_sweep.py](support_four_coincident_sweep.py). The singular branch is also excluded uniformly. The remaining 664 supports require only the nonsingular generic branch (Delta(z) != 0, z != 0,1) to be excluded. The workflow [cas-alvero-support-four.yml](../../.github/workflows/cas-alvero-support-four.yml) reruns the 16 fully excluded support-four cases and uploads the 680-row singular-branch certificate; the separate coincident-witness workflow still checks all 680 supports.
 
 ### Witness-assignment reductions
 
