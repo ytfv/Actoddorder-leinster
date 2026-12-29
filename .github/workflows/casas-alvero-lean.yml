@@ -1,0 +1,51 @@
+name: Casas-Alvero Lean compilation
+
+concurrency:
+  group: casas-alvero-lean-\${{ github.ref }}
+  cancel-in-progress: false
+
+on:
+  push:
+    branches: [main, casas-alvero-active-20261229]
+    paths:
+      - 'Leinster/CasasAlvero/**'
+      - 'Leinster.lean'
+      - 'lakefile.lean'
+      - 'lean-toolchain'
+      - '.github/workflows/casas-alvero-lean.yml'
+  pull_request:
+    paths:
+      - 'Leinster/CasasAlvero/**'
+      - 'Leinster.lean'
+      - 'lakefile.lean'
+      - 'lean-toolchain'
+      - '.github/workflows/casas-alvero-lean.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  casas-alvero-modules:
+    name: Build all Casas-Alvero Lean modules
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+      - name: Compile the formalised reductions
+        run: lake build Leinster.CasasAlvero.Basic Leinster.CasasAlvero.SupportReduction Leinster.CasasAlvero.ThreeBlockAuxiliary
+
+  umbrella-regression:
+    name: Compile the umbrella Leinster library
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+      - name: Compile the full Leinster library
+        run: lake build Leinster
