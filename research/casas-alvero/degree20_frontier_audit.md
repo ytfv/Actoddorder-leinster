@@ -35,6 +35,15 @@ Thus the residual degree-20 problem includes all possible maximum-multiplicity c
 
 The checkpoint is not a continuation of Jandhyala's proof of (M\le6): it is an attempt to eliminate the remaining equality case (M=6).
 
+
+### Independent status of the multiplicity-six lift census
+
+The finite-field *front end* is independently reproducible: `degree20_m6_r7_mask_audit.py` reconstructs the 135,254 characteristic-five labels, the 340 p=5/p=19-compatible masks, the first-unit-index histogram, and the 80 r=7 masks (76 with index 6 outside the marked set, four with index 6 inside). This validates the mask census and the factorisation/irreducibility data for the initial r=7 residue polynomial. It does **not** validate the subsequent Hensel eliminations.
+
+The downstream r=6/r=7/r=8 lifting counts in `degree20_m6_lifting_checkpoint.md` remain specialist-reported rather than independently reproduced. The checkpoint itself records a concrete normalization gap: one proposed r=7 correction formula would force (B_8/B_7=6), but only three of the 76 masks have that ratio. It therefore requires a derivation of (B_7,B_8,L_i,Q), the scaling of the local parameter, and the residue-field embedding directly from the coefficient/witness recurrence before the claimed lifts can be certified. The later r=8 addendum reports 45 of 49 masks excluded and 40 unresolved overall, whereas an earlier tally in the same checkpoint reports 85 remaining before the r=8 pass; the per-mask ledger must reconcile these successive counts.
+
+Until that reconstruction is complete, the safe status is: **340 masks in the exact front-end census; downstream lift exclusions provisional; no complete (M=6) exclusion.** A finite-field residue survivor is only a necessary condition, and a reported Hensel failure is useful only after the local parameterization, all degeneracies, and every coefficient in the lifting equations have been derived and checked.
+
 ## 4. Required coverage matrix
 
 A degree-20 proof must cover both independent stratifications:
