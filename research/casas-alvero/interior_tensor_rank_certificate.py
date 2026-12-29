@@ -285,7 +285,7 @@ def main() -> None:
             sum(sp.binomial(k, j) * test_b[j] * x ** (k - j)
                 for j in range(k + 1))
         )
-        assert test_p == (x - test_c) ** k
+        assert sp.expand(test_p - (x - test_c) ** k) == 0
     assert test_phi.subs(x, test_c) == -4
     assert test_f == x ** 2 * (x ** 3 - 5 * x ** 2 + 10 * x - 10)
 
