@@ -50,3 +50,19 @@ This independently confirms the coefficient expansions quoted in [degree20_six_s
 - the higher-degeneracy case analysis beyond these initial forms.
 
 Those remain separate proof obligations. The next audit should reconstruct the residue-field enumeration and the Hensel correction equations for (S_A,S_B), then the higher-order branches for (S_C,S_D), without treating specialist-reported counts as certificates.
+
+
+## Independent residue-field and second-order audit
+
+The finite-field/Hensel arithmetic for the two (A_3)-unit cases has now been independently re-executed by [degree20_six_support_residue_audit.py](degree20_six_support_residue_audit.py), using only the Python standard library.
+
+The checker constructs (mathbb F_{19^{10}}) from an explicitly tested irreducible degree-ten modulus (Rabin criterion), splits the squarefree degree-16 residue polynomial completely, and verifies all 16 distinct roots. It then exhausts every four-coordinate assignment from ({0}) together with those roots, with the fifth coordinate fixed to (1), subject to the exact linear condition (E\cdot r=0).
+
+| Case | First-order tuples | Tuples using double residue 2 | Signed double-root branches | Simple second-order tests | Survivors |
+|---|---:|---:|---:|---:|---:|
+| A: (2,4,10,12,18,19) | 49 | 6 | 0 | 43 | 0 |
+| B: (3,4,10,13,18,19) | 289 | 49 | 15 | 240 | 0 |
+
+Crucially, the script now checks that (P_1(2)\ne0) for **every** first-order tuple. This is the hypothesis needed for the double residue to split into its two half-order Hensel branches. In case B, all 15 signed branches use the double residue only in the second coordinate, whose (G)-gradient coefficient is zero; their remaining second-order centroid condition is nonzero. The simple-root second-order test was also run on the all-\(\{0,1\}\) residue patterns, even though those are already excluded by the separate two-value lemma, so this part of the computation does not rely on that exclusion.
+
+This verifies the stated finite-field enumeration and the recorded second-order compatibility calculation for cases A and B. It does **not** prove the Newton-polygon reductions that produce the initial polynomials and Taylor forms, and it does not address the two higher-degeneracy cases (S_C,S_D). The degree-20 problem therefore remains open in this research track.
