@@ -8,6 +8,7 @@ The aggregate module is Leinster.CasasAlvero:
 - Basic.lean defines the root-witness property and conjecture statement.
 - P5Quartic.lean treats the degree-20 p=5 quartic reduction by exact polynomial resultants.
 - ModularSupport.lean proves Lucas-based coefficient-vanishing results and the centred degree-20 characteristic-19 shape.
+- Degree20P3CentroidSieve.lean checks exact characteristic-three residue-block patterns for the seven degree-20 multiplicity profiles surviving the p=17 sieve; its conclusions are conditional on that external p=17 survivor list.
 - ThreeBlockAuxiliary.lean proves real-analytic helper inequalities for one restricted three-consecutive-witness-block argument. It does not formalise the full polynomial argument or arbitrary witness assignments.
 
 ## Degree 20: current reductions
@@ -16,6 +17,7 @@ The aggregate module is Leinster.CasasAlvero:
 - degree20_p5_multiplicity_profiles.md describes the three p=5 residue quartics and the resulting finite profile filter.
 - degree20_p5_multiplicity_profiles.py enumerates the compatible p=5 multiplicity profiles using only the Python standard library.
 - degree20_p5_low_multiplicity.md records the finite-field quartic calculation.
+- Degree20CombinedConstraints.md now derives that, in a support-three stratum, the three supported derivative orders must be witnessed by three distinct non-centroid roots, using the four-recycled-root bound.
 
 The p=5 enumerator leaves 3,724 necessary residue-cluster profiles after imposing the simple-centroid condition, the per-root multiplicity cap six, and at least five distinct roots. Those profiles are not known to lift to characteristic zero, but they are not excluded by the present filter either.
 
