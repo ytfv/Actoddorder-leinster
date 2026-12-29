@@ -176,3 +176,8 @@ f_{j,k}(X)=X^{20}+X+BX^j+CX^k.
 For each support, the three necessary resultant equations at orders \(1,j,k\), after dividing by their forced coefficient factors, generate the unit ideal in \(\mathbb Q[B,C]\). The exact verifier is [degree20_support_three_groebner.py](../../research/casas-alvero/degree20_support_three_groebner.py); it uses SymPy over \(\mathbb Q\), grevlex order, and F5B. The branch CI reruns all 17 calculations.
 
 Consequently, conditional on the cited support and p=5 structural reductions, a degree-20 counterexample must have at least four nonzero lower coefficients. This is a genuine finite exclusion of the whole support-three case, but it does not address support sizes \(4,\ldots,18\), and the Gröbner computation is not yet formalized in Lean or accompanied by compact Bézout multipliers.
+
+
+## 11. Current literature status
+
+The checked literature status is summarized in [literature-status.md](../../research/casas-alvero/literature-status.md). In particular, the current text of Ghosh's arXiv paper is conditional on Hypothesis L; the initial arXiv title/abstract has not been synchronized with the revised paper text. The unrestricted conjecture remains catalogued as a research-open problem. The Jandhyala degree-20 multiplicity theorem is a computer-assisted partial result, not a degree-20 resolution.
