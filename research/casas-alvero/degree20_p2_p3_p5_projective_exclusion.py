@@ -192,6 +192,14 @@ def run_exclusion() -> dict[tuple[int, int, int, int], int]:
 
 
 def main() -> None:
+    import argparse
+    import csv
+    from pathlib import Path
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--csv", help="write one row per projective certificate")
+    args = parser.parse_args()
+
     certificates = run_exclusion()
     histogram = dict(sorted(Counter(certificates.values()).items()))
     print("Degree-20 six-root high-order projective exclusion")
@@ -204,6 +212,18 @@ def main() -> None:
     print("Witness patterns checked:", len(certificates))
     print("For each pattern, all four projective charts have Groebner basis {1}.")
     print("Certificate-prime histogram:", histogram)
+    print("Per-pattern certificates:")
+    for pattern, prime in sorted(certificates.items()):
+        print(f"  {pattern}: p={prime}")
+    if args.csv:
+        output = Path(args.csv)
+        output.parent.mkdir(parents=True, exist_ok=True)
+        with output.open("w", newline="", encoding="utf-8") as handle:
+            writer = csv.writer(handle)
+            writer.writerow(("j18", "j17", "j16", "j15", "prime", "unit_charts"))
+            for pattern, prime in sorted(certificates.items()):
+                writer.writerow((*pattern, prime, "0;1;2;3"))
+        print("Wrote certificate index:", output)
     print("PASS: all 144 high-order witness systems are projectively empty")
     print("under the stated residue and p-adic hypotheses.")
 
