@@ -44,7 +44,7 @@ Hence every self-crossing symbol has a neighbour in the connected mixed subgraph
 
 Let A be the symmetric zero-diagonal interlacement matrix, D=diag(d₁,…,d꜀), and B=A+D, all over GF(2).
 
-The diagonal entries of B²=B give (A²)ᵢᵢ=dᵢ+dᵢ=0, so every row sum of A is even.
+The diagonal entries of B²=B give (A²)ᵢᵢ=0. Since A is symmetric with zero diagonal, (A²)ᵢᵢ is exactly the row sum of A at i, so every row sum of A is even.
 
 For i≠j, expansion gives
 
