@@ -15,6 +15,22 @@ def coeffs(t,s=1,family="3897"):
         E=-47423161625*t**4+118525002574*t**3*s-104259187849*t*t*s*s+76235905664*t*s**3-24372268764*s**4
         B=P*E+Q*D+P*Q*(L-P-Q)
         return L,D+E,B,D*E,0
+    if family=="3900":
+        L=631664*t*t-1912*t*s+47461*s*s
+        P=-5236*t*t-37728*t*s+619*s*s
+        Q=14707*t*t-401915*t*s+183282*s*s
+        D=88722915204*t**4-16183215452*t**3*s-2854972233*t*t*s*s-3294650017*t*s**3+23980968*s**4
+        E=249473139503*t**4-85402248749*t**3*s-39176258924*t*t*s*s+6475194416*t*s**3-398483712*s**4
+        B=P*E+Q*D+P*Q*(L-P-Q)
+        return L,D+E,B,D*E,0
+    if family=="848":
+        L=13930*t*t-58222*t*s-116429*s*s
+        P=22484*t*t+15779*t*s-2958*s*s
+        Q=664169*t*t-1950111*t*s+11356*s*s
+        D=4*(5453310324*t**4-7247452517*t**3*s-9449920314*t*t*s*s+298734782*t*s**3-241579860*s**4)
+        E=104761558671*t**4-17002430008*t**3*s-87813120009*t*t*s*s-9024681002*t*s**3+117178968*s**4
+        B=P*E+Q*D+P*Q*(L-P-Q)
+        return L,D+E,B,D*E,0
     if family!="3897": raise ValueError(family)
     L=266209*t*t+82936*t*s-341948*s*s
     P=207259*t*t+5429*t*s-17528*s*s
@@ -63,7 +79,7 @@ def score(nums,dens,primes,family):
 
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument('--family',choices=['3897','4239'],default='3897')
+    parser.add_argument('--family',choices=['3897','4239','3900','848'],default='3897')
     parser.add_argument('--height',type=int,default=350)
     parser.add_argument('--first',type=int,default=300)
     parser.add_argument('--second',type=int,default=1400)
@@ -86,7 +102,7 @@ def main():
     sn,sd=nums[idx],dens[idx]
     refined=sc[idx]+score(sn,sd,p2,args.family)
     order=np.argsort(-refined)
-    known=[(208,29933)] if args.family=="3897" else [(-2868768,362209)]
+    known={"3897":[(208,29933)],"4239":[(-2868768,362209)],"3900":[(35013,50879)],"848":[(1156,90195)]}[args.family]
     controls=[{'t':f'{a}/{b}','score':float(score(np.array([a]),np.array([b]),p1+p2,args.family)[0])} for a,b in known]
     result={'status':'heuristic only; no rank lower bounds inferred','family':args.family,'height':h,'number_screened':len(nums),'p1_max':args.first,'p2_max':args.second,'shortlist_count':k,'control_scores':controls,'candidates':[{'t':f'{int(sn[i])}/{int(sd[i])}','score':float(refined[i]),'a_invariants':list(map(str,coeffs(int(sn[i]),int(sd[i]),args.family)))} for i in order[:50]]}
     with open(args.out,'w') as f: json.dump(result,f,indent=2)
