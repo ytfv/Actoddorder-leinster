@@ -112,6 +112,8 @@ def run():
         P1 = first_linear_form(set(J))
         if not P1:
             raise AssertionError(f"r=6 pattern has zero linear form: {J}")
+        if len(P1) > 6:
+            raise AssertionError(f"linear support exceeds six terms: {J}")
 
         free_indices = set(range(6, 19)) - set(J)
         support = set(P1)
