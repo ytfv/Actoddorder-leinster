@@ -1,6 +1,6 @@
 # Degree 20: first support-four exclusions
 
-**Status:** exact hand reductions plus symbolic resultants fully exclude 16 support quadruples: {1,2,3,u} for u=4,...,18, and {1,2,4,5}. The singular Cramer branch and the coincident-witness branch are now excluded uniformly for all 680 supports. The generic branch away from \(z=0,1\) remains open for the other 664 supports.
+**Status:** exact hand reductions plus symbolic resultants fully exclude 29 support quadruples: {1,2,3,u} for u=4,...,18, and {1,2,4,u} for u=5,...,18. The singular Cramer branch and the coincident-witness branch are now excluded uniformly for all 680 supports. The generic branch away from \(z=0,1\) remains open for the other 664 supports.
 
 ## 1. General setup
 
@@ -13,7 +13,7 @@ with \(ABCD\ne0\). In the notation below put \(r=1\). Thus there are only
 \[
 \binom{17}{3}=680
 \]
-support quadruples to consider, rather than the 2,990 obtained from the older multiplicity-only restriction \(r\le10\). The 16 fully excluded support quadruples below are all in this reduced family.
+support quadruples to consider, rather than the 2,990 obtained from the older multiplicity-only restriction \(r\le10\). The 29 fully excluded support quadruples below are all in this reduced family.
 
 Only the four derivative orders \(r,s,t,u\) need nonzero witnesses. Normalize the witness for order \(r\) to \(1\), and call the witness for order \(u\) \(z\ne0\). The Hasse-derivative equation at order \(u\), multiplied by \(z^u\), gives
 \[
@@ -282,9 +282,8 @@ values:
 
 Thus all six new support quadruples are excluded in both the nonsingular
 and coincident-witness branches. Together with the earlier ten exclusions,
-this gives 16 fully excluded support-four cases. The other 664 supports
-still require their nonsingular generic branches to be excluded; the
-singular and coincident branches are already covered by the uniform sweeps.
+this completes the 16 exclusions in the first family. The second family
+below adds 13 more support-four exclusions.
 
 Run an individual new certificate with:
 
@@ -295,12 +294,84 @@ python support_four_123_family.py --case 13
 Replace 13 by any integer from 13 through 18. The existing
 support_four_examples.py continues to check the earlier ten cases.
 
+
+### Family \(\{1,2,4,u\}\), \(6\le u\le18\)
+
+The support \(\{1,2,4,5\}\) was already excluded by
+support_four_examples.py. The new script support_four_124_family.py excludes
+the remaining 13 supports in this family. Here
+\[
+\Delta(z)=z(z-1)^2(z+2),\qquad
+\gcd(\Delta,A_0,B_0,C_0)=G(z)=z(z-1)^2.
+\]
+Thus \(z=-2\) is a singular Cramer value but is inconsistent, while
+\(z=0\) is impossible and \(z=1\) is handled by the uniform
+coincident-witness sweep.
+
+Divide the Cramer-cleared polynomial and its Hasse derivatives by \(G\).
+For \(z\ne0,1\), this preserves their common roots. The resulting polynomials
+have \(X\)-degrees \(20,18,16\), and any generic solution forces both
+\[
+R_2(z)=\operatorname{Res}_X(P_1,D^{[2]}P_1)=0,\qquad
+R_4(z)=\operatorname{Res}_X(P_1,D^{[4]}P_1)=0.
+\]
+Their exact degrees in \(z\) are \(390\) and \(356\). The Sylvester
+entry-degree maximum assignment gives these upper bounds; the determinant
+of the tight leading-coefficient matrix is nonzero modulo \(65521\), so
+both degrees are attained and preserved under reduction.
+
+A second assignment certificate uses the valuations of the Sylvester entries
+at \(z=-2\). It proves that each resultant has order exactly \(16\) at
+\(z=-2\); the corresponding initial-coefficient determinants are nonzero
+modulo \(65521\). Hence \((z+2)^{16}\) divides both exact resultants. After
+dividing this factor, the residual modular resultants have degrees \(374\)
+and \(340\), and gcd \(1\). Their resultant is therefore nonzero modulo
+\(65521\), which certifies that the exact residual polynomials are coprime
+over \(\mathbb Q[z]\). Consequently
+\[
+\gcd_{\mathbb Q[z]}(R_2,R_4)=(z+2)^{16}.
+\]
+The only common root is \(z=-2\), which is not a consistent singular
+Cramer value. This excludes the generic branch for all 13 supports.
+
+| \(u\) | Leading determinant for \(\deg R_2\) mod \(65521\) | Leading determinant for \(\deg R_4\) mod \(65521\) | Valuation determinant for \(R_2\) mod \(65521\) | Valuation determinant for \(R_4\) mod \(65521\) |
+|---:|---:|---:|---:|---:|
+| 6 | 29874 | 44759 | 12187 | 1192 |
+| 7 | 52335 | 49957 | 1082 | 22397 |
+| 8 | 53205 | 51803 | 13987 | 36688 |
+| 9 | 57408 | 29749 | 16422 | 64073 |
+| 10 | 40500 | 19938 | 5117 | 28722 |
+| 11 | 50880 | 4834 | 32682 | 44161 |
+| 12 | 38307 | 51042 | 45971 | 53501 |
+| 13 | 9008 | 58549 | 49036 | 9420 |
+| 14 | 31916 | 356 | 14426 | 19133 |
+| 15 | 14640 | 44523 | 16621 | 58876 |
+| 16 | 35698 | 46705 | 61471 | 50429 |
+| 17 | 1834 | 52754 | 49440 | 60513 |
+| 18 | 16007 | 41867 | 29547 | 45315 |
+
+The two exact-degree certificates and the two exact-order certificates
+are independently checked for each \(u\), then the quotient gcd is computed
+over \(\mathbb F_{65521}[z]\). The singular Cramer gcd above rules out
+\(z=-2\); the global singular and coincident-witness sweeps cover the other
+singular values.
+
+Run an individual certificate with:
+
+~~~sh
+python support_four_124_family.py --case 6
+~~~
+
+Replace 6 by any integer from 6 through 18. The workflow runs these 13
+cases as separate matrix jobs.
+
+
 ## 3. Reproduction and remaining work
 
-The earlier ten examples are reproducible with support_four_examples.py. The six additional cases are reproducible with support_four_123_family.py; both scripts use exact SymPy arithmetic, with a degree-preserving modular certificate for the new generic-branch cases.
+The first ten exclusions are reproducible with support_four_examples.py; the six additional {1,2,3,u} cases with support_four_123_family.py; and the 13 {1,2,4,u} cases with support_four_124_family.py. The scripts use exact SymPy arithmetic and degree-preserving modular certificates.
 
 The coincident-endpoint branch \\(z=1\\) and singular consistency branch
-are now excluded uniformly for all 680 supports. The remaining 664 supports
+are now excluded uniformly for all 680 supports. The remaining 651 supports
 require only the generic branch away from \\(z=0,1\\). The outstanding
 task is to certify that the two generic-branch resultants have no common root
 outside the singular locus.
