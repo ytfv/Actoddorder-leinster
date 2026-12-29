@@ -1,30 +1,9 @@
 import Leinster.CorrectionReduction
 import Leinster.Basic
 import Leinster.Standard
-import Leinster.Arithmetic
-import Leinster.Candidate
-import Leinster.Scalars
-import Leinster.GoursatArithmetic
+import Leinster.DivisibilityObstruction
 import Leinster.KernelTower
-import Leinster.ZMArithmetic
-import Leinster.PrimeKernelTower
-import Leinster.GoursatKernel
-import Leinster.OddModule
-import Leinster.Infinitude
-import Leinster.BrunaultArithmetic
-import Leinster.CyclicP4Blocks
-import Leinster.OddFrobeniusCorrection
-import Leinster.CubeCoreArithmetic
-import Leinster.CoprimeProduct
-import Leinster.CorrectionNoGo
-import Leinster.CyclicSquareTarget
-import Leinster.CyclicSquareInfinitude
-
-import Leinster.SemidirectCenter
-import Leinster.CyclicSquarePell
-import Leinster.CyclicNormalSum
-import Leinster.CyclicSquareCorrectionPrime
-
+import Leinster.KernelCorrectionSearch
 import Leinster.CorrectionSearch
 import Leinster.PellPrimeScreen
 import Leinster.CyclicSquarePrimeSquareObstruction
@@ -57,3 +36,4 @@ import Leinster.SecondCandidateArithmetic
 
 -- Independent Casas-Alvero interface; no unproved conjecture is imported.
 import Leinster.CasasAlvero.Basic
+import Leinster.CasasAlvero.SupportReduction
