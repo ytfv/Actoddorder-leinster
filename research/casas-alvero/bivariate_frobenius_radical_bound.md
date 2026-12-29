@@ -60,3 +60,9 @@ For \(u=1\), remove the full \(Y\)-gcd \(D\). The squarefree residual \(G=XA_0(X
 s\ge(p+1)m_0+1-m.
 \]
 If \(s=0\) and \(m\le p+1\), this forces \(m_0=0\). Centering the highest linear Hasse derivative gives \(F=XQ(X^p)\) with \(Q(0)=0\), otherwise zero would be simple. Lucas gives \(H_{kp+1}F=H_kQ(X^p)\) for \(1\le k<m\), and all \(F\)-roots are \(Q(X^p)\)-roots because \(Q(0)=0\); hence \(Q\) is Hasse-CA of degree \(m\). If degree \(m\) CA holds in characteristic \(p\), \(Q\) is monomial (its root is zero), contradiction to nonmonomial \(F\). Thus in these conditions the normalized reduction, and therefore the original characteristic-zero candidate, must possess a simple root. For example \(m=3,\ p\ge3\); more generally fixed \(m\) with degree-\(m\) CA known and sufficiently large \(p\) outside its finite set of bad primes.
+
+
+More generally, in the full-factor case \(F=A(X)Q(X^p)\), \(\deg A=u<p\), Hasse product and Lucas give \(H_{kp+u}F=H_k Q(X^p)\) for \(1\le k<m\). If every root of \(A\) belongs to \(Q(X^p)\), all these witnesses come from \(Q\); then \(Q\) is degree-\(m\) Hasse-CA in characteristic \(p\). If degree-\(m\) CA holds, \(Q\) is monomial and every \(A\)-root coincides with its one root, forcing monomial \(F\), contradiction. Thus at least one root of \(F\) lies solely in \(A\), of multiplicity at most \(u\). By the sharpened radical bound, for \(p\ge2u-2\) and original distinct-root count \(R<p-u+2\), whenever degree-\(m\) CA holds in characteristic \(p\) the original CA profile has a multiplicity at most \(u\).
+
+For \(u=1\) there is a stronger dichotomy: if degree-\(m\) CA holds and \(m\le p+1\), either \(m_0=0\) with exactly one simple residue root at the centroid, or \(m_0\ge1\) and at least \(p+2-m\) simple residue roots. Thus an original profile with fewer than \(p+2-m\) simple labels forces the centroid itself to be simple, and after maximal-radius normalization all other roots lie at unit distance from it.
+
