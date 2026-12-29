@@ -35,6 +35,11 @@ J5 = (6, 7, 10, 12, 13, 16)
 J6 = (6, 7, 10, 13, 16)
 
 
+def newly_supported_variables(support, assignment):
+    """Return support variables not already fixed to zero or a root class."""
+    return tuple(k for k in support if k not in assignment)
+
+
 def lowest_form(E):
     if not E:
         return None, {}
@@ -315,7 +320,7 @@ def run_audit():
             # Every key in assignment is already fixed: None means exact zero,
             # and an integer means a fixed nonzero 13th-root exponent. Do not
             # reintroduce assigned-zero variables as fresh coordinates.
-            new_variables = tuple(k for k in support if k not in assignment)
+            new_variables = newly_supported_variables(support, assignment)
             key_variables = sorted(set(assignment) | set(support))
             patterns = defaultdict(list)
 
