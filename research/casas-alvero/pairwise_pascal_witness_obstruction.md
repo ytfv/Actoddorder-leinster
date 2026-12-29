@@ -1,0 +1,74 @@
+# Pairwise interior-witness obstruction via Pascal minors
+
+**Status.** An unconditional all-degree necessary condition for any pair of interior root labels, conditional only on the convex-hull boundary-witness lemma proved in the general research reductions below. This is not a proof of the unrestricted conjecture.
+
+## Theorem
+
+Let f be a nontrivial monic complex Casas–Alvero polynomial of degree n. Let M be its maximum root multiplicity and let δ=n−M. The derivative orders n−k, 1≤k≤δ, are all at least M. A root on the boundary of the convex hull cannot witness any of these derivatives: by the boundary form of Gauss–Lucas, if a derivative has a root at a supporting-line point, the preceding polynomial has a root there too; iterating would force the original root multiplicity to exceed the derivative order. Hence each such derivative has an interior root witness.
+
+Choose one witness for each k and partition {1,…,δ} into sets K_i indexed by the distinct interior roots c_i, where k∈K_i means c_i witnesses f^(n−k). Then for any two distinct interior labels a,b, with multiplicities u,v,
+
+\[
+\boxed{u+v+|K_a|+|K_b|\le n.}
+\tag{1}
+\]
+
+In particular, if there are exactly two interior labels, their multiplicities satisfy u+v≤M. Thus a maximum-multiplicity root cannot be interior when there are exactly two interior labels.
+
+## Pascal-minor lemma
+
+For strictly increasing nonnegative integer sequences r_1<⋯<r_s and c_1<⋯<c_s satisfying r_i≤c_i for every i,
+
+\[
+\det\!\left[\binom{c_j}{r_i}\right]_{i,j=1}^s>0.
+\tag{2}
+\]
+
+Proof by the Lindström–Gessel–Viennot path determinant. In the directed lattice graph with edges (x,y)→(x+1,y) and (x,y)→(x+1,y−1) (for y≥1), the number of paths from S_r=(0,r) to T_c=(c,0) is binom(c,r): a path has c steps, of which r are down-right. The graph is planar, so a vertex-disjoint path family can only pair sources and sinks in their order. For each i, take the path that first takes c_i−r_i horizontal steps and then r_i down-right steps. These paths are pairwise vertex-disjoint: for i<j, r_i<r_j and c_i<c_j; the horizontal levels differ, the diagonal segments lie on distinct lines x+y=c_i, and neither horizontal segment reaches the diagonal of the other path. Thus the determinant counts at least this one order-preserving disjoint family and is strictly positive. ∎
+
+## Proof of (1)
+
+Translate and scale so a=0 and b=1. Write
+
+\[
+f(X)=\sum_{j=u}^{n} A_jX^j,\qquad A_n\ne0,
+\]
+
+using the multiplicity u at 0. For each k∈K_a, f^(n−k)(0)=0, so A_{n−k}=0. Put
+
+\[
+Q_b=\{n-k:k\in K_b\},\quad
+Q_R=\{n-k:k\in K_R\},\quad
+K_R=\bigcup_{c_i\ne a,b}K_i,
+\]
+
+and s=|K_R|, d=M−u. The only possibly nonzero coefficients therefore have exponents in
+
+\[
+C=\{u,u+1,\ldots,M-1\}\ \cup\ Q_b\ \cup\ Q_R\ \cup\{n\}.
+\]
+
+At X=1, the multiplicity v gives f^(q)(1)=0 for q=0,…,v−1, and the assigned high witnesses give f^(q)(1)=0 for q∈Q_b.
+
+Suppose, contrary to (1), that u+v+|K_a|+|K_b|≥n+1. Since |K_a|+|K_b|+s=δ=n−M, this is equivalent to
+
+\[
+v\ge M-u+s+1=d+s+1.
+\]
+
+Consequently the following rows are all available among the vanishing derivatives at 1:
+
+\[
+R=\{0,1,\ldots,d+s\}\cup Q_b.
+\]
+
+The row and column sets R and C have equal size. In the coefficient equations f^(q)(1)=0, divide row q by q!; the matrix entry in column j becomes binom(j,q). In increasing order, R_i≤C_i: the first d rows 0,…,d−1 are below the d columns u,…,M−1; the next s+1 rows d,…,d+s are below the first s+1 columns from Q_b∪Q_R∪{n}; and the remaining Q_b rows are componentwise below the remaining columns because Q_b is obtained from Q_b∪Q_R by deleting s entries and n is appended. The Pascal-minor lemma makes this square matrix invertible. Hence all coefficients A_j for j∈C vanish, contradicting A_n≠0. This proves (1). ∎
+
+## What this adds, and what it does not
+
+- The inequality couples multiplicities and the same chosen derivative-witness allocation. It is not obtained by applying the sparse-root multiplicity lemma independently at each root.
+- With exactly two interior labels, K_R is empty and (1) gives u+v≤M. This excludes every two-interior-label configuration in which one of the two roots has maximum multiplicity.
+- With three or more interior labels, the term |K_R| remains. The result does not bound the number of interior labels and does not yet contradict the all-boundary-maximum case.
+- No assumption is made that the roots or coefficients are real.
+
+The Pascal minor argument is exact and characteristic zero is used in the derivative/Taylor setup. The finite checker in pairwise_pascal_witness_certificate.py verifies the relevant minor shapes for all n≤10; it is a reproducibility check, not the proof of (2).
