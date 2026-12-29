@@ -320,7 +320,7 @@ lemma dim_one (ρ : G →* CM 1) : Irred ρ := by
 theorem det_one (h : SpringerProperty G) (ρ : G →* CM n) (g : G) :
     (ρ g).det = 1 := by
   let δ : G →* CM 1 :=
-    { toFun := fun a _ _ => (ρ a).det
+    { toFun := fun a => Matrix.of (fun _ _ => (ρ a).det)
       map_one' := by
         ext i j
         fin_cases i
@@ -331,16 +331,20 @@ theorem det_one (h : SpringerProperty G) (ρ : G →* CM n) (g : G) :
         ext i j
         simp [Matrix.mul_apply, Matrix.det_mul] }
   have e := ((h 1 (by decide)).2 1 δ (dim_one _) (dim_one _)).trace_eq g
-  simpa [δ, Matrix.trace, Matrix.diag] using e
+  simp [Matrix.trace, Matrix.diag] at e
+  exact e
 
 def twist (ρ : G →* CM n) (e : ℂ ≃+* ℂ) : G →* CM n where
-  toFun g i j := e (ρ g i j)
+  toFun g := Matrix.of (fun i j => e (ρ g i j))
   map_one' := by
     ext i j
     simp [Matrix.one_apply]
   map_mul' a b := by
     ext i j
     simp [Matrix.mul_apply, map_sum]
+
+@[simp] lemma twist_entry (ρ : G →* CM n) (e : ℂ ≃+* ℂ) (g : G) (i j : Fin n) :
+    twist ρ e g i j = e (ρ g i j) := rfl
 
 lemma Irred.twist_irred {ρ : G →* CM n} (h : Irred ρ) (e : ℂ ≃+* ℂ) :
     Irred (twist ρ e) := by
@@ -353,13 +357,13 @@ lemma Irred.twist_irred {ρ : G →* CM n} (h : Irred ρ) (e : ℂ ≃+* ℂ) :
   obtain ⟨g, hg⟩ := h _ _ (nz v hv) (nz b hb)
   refine ⟨g, ?_⟩
   have hne := e.injective.ne hg
-  simpa [twist, map_sum] using hne
+  simpa [map_sum] using hne
 
 theorem trace_fixed (h : SpringerProperty G) {ρ : G →* CM n}
     (hi : Irred ρ) (hn : 0 < n) (g : G) (e : ℂ ≃+* ℂ) :
     e (ρ g).trace = (ρ g).trace := by
   have eq := ((h n hn).2 ρ _ hi (hi.twist_irred e)).trace_eq g
-  simpa [twist, Matrix.trace, Matrix.diag, map_sum] using eq
+  simpa [Matrix.trace, Matrix.diag, map_sum] using eq
 
 section FixedField
 open MvPolynomial
@@ -371,7 +375,7 @@ lemma fixed_eval {F : Type} [Field F] [Algebra F ℂ]
     (hp : ∀ e : ℂ ≃+* ℂ, e (aeval v p) = aeval v p)
     (f : MvPolynomial ι F ≃+* MvPolynomial ι F) :
     aeval v (f p) = aeval v p := by
-  letI := IsAlgClosed.isAlgClosure_of_transcendence_basis v hv
+  let := IsAlgClosed.isAlgClosure_of_transcendence_basis v hv
   let a := hv.1.aevalEquiv.toRingEquiv
   let b := a.symm.trans (f.trans a)
   have ht := IsAlgClosure.equivOfEquiv_algebraMap ℂ ℂ b (a p)
@@ -430,6 +434,198 @@ theorem rational_trace (h : SpringerProperty G) {ρ : G →* CM n}
 
 #print axioms rational_trace
 #print axioms det_one
+
+end
+end Springer
+
+namespace Springer
+open Matrix
+noncomputable section
+variable {G : Type*} [Group G]
+
+/-- Extend scalars on a rational two-dimensional representation. -/
+def complexify (φ : G →* S) : G →* CM 2 where
+  toFun g := Matrix.of (fun i j => (φ g i j : ℂ))
+  map_one' := by
+    ext i j
+    simp [Matrix.one_apply]
+  map_mul' a b := by
+    ext i j
+    simp only [map_mul, coord, Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply,
+      Rat.cast_add, Rat.cast_mul]
+
+@[simp] lemma complexify_entry (φ : G →* S) (g : G) (i j : Fin 2) :
+    complexify φ g i j = (φ g i j : ℂ) := rfl
+
+lemma complexify_trace (φ : G →* S) (g : G) :
+    (complexify φ g).trace = ((φ g).val.trace : ℂ) := by
+  simp [Matrix.trace, Matrix.diag, Fin.sum_univ_two]
+
+lemma complexify_irred (φ : G →* S) (hs : Function.Surjective φ) :
+    Irred (complexify φ) := by
+  intro v b hv hb
+  by_contra! h
+  have he (x : S) :
+      b 0 * ((x 0 0 : ℂ) * v 0 + (x 0 1 : ℂ) * v 1) +
+      b 1 * ((x 1 0 : ℂ) * v 0 + (x 1 1 : ℂ) * v 1) = 0 := by
+    obtain ⟨g, rfl⟩ := hs x
+    simpa [Fin.sum_univ_two] using h g
+  have h₀ := he 1
+  have h₁ := he (U 1)
+  have h₂ := he L
+  have h₃ := he (U 1 * L)
+  simp only [coord] at h₃
+  norm_num [U, L] at h₀ h₁ h₂ h₃
+  have all_zero (i j : Fin 2) : b i * v j = 0 := by
+    fin_cases i <;> fin_cases j
+    · linear_combination h₃ - h₁ - h₂ + h₀
+    · linear_combination h₁ - h₀
+    · linear_combination h₂ - h₀
+    · linear_combination h₁ + h₂ - h₃
+  obtain ⟨i, hi⟩ := Function.ne_iff.mp hb
+  apply hv
+  funext j
+  exact (mul_eq_zero.mp (all_zero i j)).resolve_left hi
+
+/-- Uniqueness gives the quotient test directly, without assuming a
+    separate character rigidity condition. -/
+theorem quotient_iff_surjective_of_irred (h : SpringerProperty G)
+    (ρ : G →* S) (hi : Irred (complexify ρ)) :
+    (∃ N : Subgroup G, ∃ _ : N.Normal, Nonempty (G ⧸ N ≃* S)) ↔
+      Function.Surjective ρ := by
+  apply quotient_iff_surjective
+  intro φ hs g
+  have he := ((h 2 (by decide)).2 _ _ (complexify_irred φ hs) hi).trace_eq g
+  rw [complexify_trace, complexify_trace] at he
+  exact_mod_cast he
+
+/-- Necessity in the original complex representation, before any descent. -/
+theorem unipotent_of_quotient (h : SpringerProperty G)
+    {ρ : G →* CM 2} (hi : Irred ρ)
+    (hq : ∃ N : Subgroup G, ∃ _ : N.Normal, Nonempty (G ⧸ N ≃* S)) :
+    ∃ u : G, ρ u ≠ 1 ∧ (ρ u).trace = 2 := by
+  obtain ⟨N, hN, ⟨e⟩⟩ := hq
+  let φ := e.toMonoidHom.comp (QuotientGroup.mk' N)
+  have hs : Function.Surjective φ :=
+    e.surjective.comp (QuotientGroup.mk'_surjective N)
+  obtain ⟨u, hu⟩ := hs (U 1)
+  have hc := (h 2 (by decide)).2 _ _ hi (complexify_irred φ hs)
+  have ht := hc.trace_eq u
+  rw [complexify_trace, hu] at ht
+  refine ⟨u, ?_, ?_⟩
+  · intro he
+    obtain ⟨P, Q, hPQ, _, hc'⟩ := hc
+    have hu' := hc' u
+    rw [he, mul_one, hPQ] at hu'
+    have hb := congrArg (fun a : CM 2 => a 0 1) hu'
+    norm_num [hu, U] at hb
+  · norm_num [U, Matrix.trace, Matrix.diag, Fin.sum_univ_two] at ht
+    exact ht.symm
+
+#print axioms quotient_iff_surjective_of_irred
+#print axioms unipotent_of_quotient
+end
+end Springer
+
+namespace Springer
+open Matrix
+noncomputable section
+variable {G : Type*} [Group G]
+
+/-! ## Descent in the presence of one nontrivial unipotent
+
+Take a nonzero column v of ρ(u) − I. The trace and determinant force it
+to be fixed by ρ(u). Irreducibility supplies a second basis vector ρ(a)v.
+Trace differences in this basis recover all four coefficients over ℚ.
+-/
+
+lemma fixed_column (X : CM 2) (hd : X.det = 1)
+    (ht : X.trace = 2) (hne : X ≠ 1) :
+    ∃ v : Fin 2 → ℂ, v ≠ 0 ∧ ∀ i, X i 0 * v 0 + X i 1 * v 1 = v i := by
+  have h : X * (X - 1) = X - 1 := by
+    simp [Matrix.det_fin_two, Matrix.trace, Matrix.diag, Fin.sum_univ_two] at hd ht
+    ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp [Matrix.mul_apply, Fin.sum_univ_two] <;>
+      first | linear_combination X 0 0 * ht - hd
+            | linear_combination X 0 1 * ht
+            | linear_combination X 1 0 * ht
+            | linear_combination X 1 1 * ht - hd
+  have hn : ∃ j, (fun i => (X - 1) i j) ≠ 0 := by
+    by_contra! e
+    apply hne
+    apply sub_eq_zero.mp
+    ext i j
+    exact congrFun (e j) i
+  obtain ⟨j, hj⟩ := hn
+  refine ⟨_, hj, fun i => ?_⟩
+  simpa only [Matrix.mul_apply, Fin.sum_univ_two] using congrArg (fun A : CM 2 => A i j) h
+
+def conjugated (ρ : G →* CM 2) (P : CM 2) (hp : IsUnit P.det) : G →* CM 2 where
+  toFun g := P⁻¹ * ρ g * P
+  map_one' := by rw [map_one, mul_one, Matrix.nonsing_inv_mul _ hp]
+  map_mul' a b := by
+    rw [map_mul]
+    have e (x : CM 2) : P * (P⁻¹ * x) = x := by
+      rw [← mul_assoc, Matrix.mul_nonsing_inv P hp, one_mul]
+    simp only [mul_assoc, e]
+
+theorem adapted_basis (h : SpringerProperty G) {ρ : G →* CM 2}
+    (hi : Irred ρ) (u : G) (hne : ρ u ≠ 1) (ht : (ρ u).trace = 2) :
+    ∃ (τ : G →* CM 2) (a : G), Equivalent ρ τ ∧
+      τ u 0 0 = 1 ∧ τ u 1 0 = 0 ∧ τ u 1 1 = 1 ∧ τ u 0 1 ≠ 0 ∧
+      τ a 0 0 = 0 ∧ τ a 1 0 = 1 := by
+  obtain ⟨v, hv, hfix⟩ := fixed_column _ (det_one h ρ u) ht hne
+  have hb : (![-v 1, v 0] : Fin 2 → ℂ) ≠ 0 := by
+    intro he
+    have e₀ := congrFun he 0
+    have e₁ := congrFun he 1
+    simp at e₀ e₁
+    apply hv
+    funext i
+    fin_cases i <;> simp [e₀, e₁]
+  obtain ⟨a, ha⟩ := hi v _ hv hb
+  let w := fun i => ρ a i 0 * v 0 + ρ a i 1 * v 1
+  let P : CM 2 := !![v 0, w 0; v 1, w 1]
+  have hp : IsUnit P.det := by
+    apply isUnit_iff_ne_zero.mpr
+    simp [Fin.sum_univ_two] at ha
+    simp [P, w, Matrix.det_fin_two]
+    intro he
+    apply ha
+    linear_combination he
+  let τ := conjugated ρ P hp
+  have he : Equivalent ρ τ :=
+    ⟨P⁻¹, P, Matrix.nonsing_inv_mul _ hp, Matrix.mul_nonsing_inv _ hp, fun _ => rfl⟩
+  have col (g : G) (j : Fin 2) (heq : ∀ i, (ρ g * P) i 0 = P i j) (i : Fin 2) :
+      τ g i 0 = (1 : CM 2) i j := by
+    change (P⁻¹ * ρ g * P) i 0 = _
+    rw [mul_assoc, ← Matrix.nonsing_inv_mul P hp]
+    change (∑ k, P⁻¹ i k * (ρ g * P) k 0) = ∑ k, P⁻¹ i k * P k j
+    simp only [heq]
+  have cu := col u 0 (by
+    intro i
+    fin_cases i <;> simp [Matrix.mul_apply, Fin.sum_univ_two, P, hfix])
+  have ca := col a 1 (by
+    intro i
+    fin_cases i <;> simp [Matrix.mul_apply, Fin.sum_univ_two, P, w])
+  have hu₀ : τ u 0 0 = 1 := by simpa using cu 0
+  have hu₁ : τ u 1 0 = 0 := by simpa using cu 1
+  have hu₂ : τ u 1 1 = 1 := by
+    have hs := (he.trace_eq u).trans ht
+    simp [Matrix.trace, Matrix.diag, Fin.sum_univ_two, hu₀] at hs
+    linear_combination hs
+  refine ⟨τ, a, he, hu₀, hu₁, hu₂, ?_, by simpa using ca 0, by simpa using ca 1⟩
+  intro hz
+  have hu : τ u = 1 := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [hu₀, hu₁, hu₂, hz]
+  apply hne
+  have heq := congrArg (fun X : CM 2 => P * X * P⁻¹) hu
+  change P * (P⁻¹ * ρ u * P) * P⁻¹ = P * 1 * P⁻¹ at heq
+  rw [← mul_assoc, ← mul_assoc, Matrix.mul_nonsing_inv _ hp, one_mul,
+    mul_assoc, Matrix.mul_nonsing_inv _ hp, mul_one, mul_one, Matrix.mul_nonsing_inv _ hp] at heq
+  exact heq
 
 end
 end Springer
