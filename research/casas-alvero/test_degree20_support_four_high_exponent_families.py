@@ -11,11 +11,11 @@ class Degree20HighExponentSupportFourTests(unittest.TestCase):
         self.assertEqual(centred_support((1, 2, 3, 4)), (16, 17, 18, 19))
         self.assertEqual(centred_support((1, 2, 4, 5)), (15, 16, 18, 19))
 
-    def test_all_thirty_five_supports_exactly_excluded(self):
+    def test_all_forty_two_supports_exactly_excluded(self):
         result = run_audit()
-        self.assertEqual(result["supports_checked"], 35)
-        self.assertEqual(result["excluded"], 35)
-        self.assertEqual(len(set(map(tuple, result["centred_supports"]))), 35)
+        self.assertEqual(result["supports_checked"], 42)
+        self.assertEqual(result["excluded"], 42)
+        self.assertEqual(len(set(map(tuple, result["centred_supports"]))), 42)
         self.assertTrue(all(row["status"] == "excluded" for row in result["cases"]))
 
 
