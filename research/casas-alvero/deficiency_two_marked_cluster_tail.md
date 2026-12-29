@@ -38,8 +38,8 @@ F=Y^{N-2}(Y^2+B),\quad R_1=NY,\quad R_2=Y^2+B.
 \]
 Therefore
 \[
-\boxed{\bar w_q^{\,q}=0,\qquad
-\bar w_{2q}^{\,q}\in Z(Y^2+B)\setminus\{0\}.}
+\boxed{\bar w_q=0,\qquad
+\bar w_{2q}\in Z(Y^2+B)\setminus\{0\}.}
 \tag{4}
 \]
 In odd characteristic the two light roots are distinct and simple; in characteristic two there is one light root of multiplicity two.
@@ -64,7 +64,7 @@ R_2=\binom N2Y^2-N(N-1)Y+(N-1).
 \]
 If \(N\equiv2\), then \(t=1\), \(F=Y^{N-2}(Y-1)^2\), and \(R_2=(Y-1)^2\). Thus both witnesses reduce to the same light class:
 \[
-\boxed{\bar w_q^{\,q}=\bar w_{2q}^{\,q}=1
+\boxed{\bar w_q=\bar w_{2q}=1
 \quad(N\equiv2,\ A\ne0).}
 \tag{7}
 \]
@@ -74,8 +74,8 @@ R_2(1)=\frac{(N-1)(2-N)}2\ne0.
 \]
 Since \(R_2(0)=N-1\ne0\) and the Hasse–CA quotient condition requires a common root, the only possible common root is \(t\). Hence
 \[
-\boxed{\bar w_q^{\,q}=1,\qquad
-\bar w_{2q}^{\,q}=N-1
+\boxed{\bar w_q=1,\qquad
+\bar w_{2q}=N-1
 \quad(N^2-2N-1=0).}
 \tag{8}
 \]
