@@ -99,6 +99,26 @@ The implementation is degree20_profiles.py;
 test_degree20_profiles.py checks the exact counts and the subset-sum
 criterion.
 
+Counting root-level cluster assignments (equal multiplicity parts at
+different positions are treated as distinct roots, while the two mass-5
+clusters are unordered) gives **19,050,219** unmarked 5/10/5 partitions
+across the 236 profiles. Exactly ten profiles have a unique such partition:
+
+- (6, 5, 5, 3, 1)
+- (6, 5, 5, 2, 2)
+- (6, 5, 5, 2, 1, 1)
+- (6, 5, 5, 1, 1, 1, 1)
+- (6, 5, 4, 3, 2)
+- (5, 5, 4, 4, 2)
+- (5, 5, 4, 3, 3)
+- (5, 5, 4, 2, 2, 2)
+- (5, 5, 3, 3, 3, 1)
+- (5, 5, 2, 2, 2, 2, 2)
+
+This is a count of residue-cluster partitions, not of derivative-witness
+assignments or of CA polynomials. It is a concrete finite input for the
+marked-incidence search described below.
+
 ## 4. The next, sharper constraint
 
 The p=5 Hasse-derivative gcds also mark the residue class of the witnesses
