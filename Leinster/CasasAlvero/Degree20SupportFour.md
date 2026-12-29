@@ -1,6 +1,6 @@
 # Degree 20: first support-four exclusions
 
-**Status:** exact hand reductions plus symbolic resultant calculations exclude ten supports. In addition, an exact sweep settles the singular Cramer branch uniformly for all 680 supports. The generic and coincident-witness branches remain open for the other 670 supports.
+**Status:** exact hand reductions plus symbolic resultants fully exclude ten supports. The singular Cramer branch and the coincident-witness branch are now excluded uniformly for all 680 supports. The generic branch away from \(z=0,1\) remains open for the other 670 supports.
 
 ## 1. General setup
 
