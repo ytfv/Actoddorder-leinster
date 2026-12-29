@@ -149,6 +149,63 @@ The zero-residue cluster contains the centroid root \(\alpha_0=0\), so its mass 
 - The number-field specialization and valuation extension are argued here but are not yet formalized in Lean. The exact Python regression check covers the Newton identity and the binomial divisibility used in the induction; it is not a substitute for the algebraic and valuation arguments.
 
 
+### The ramified cluster polynomial and the witness dichotomy
+
+The next step can be expressed without expanding all twenty coefficients. With the notation above, define the monic degree-\(p\) cluster polynomial
+\[
+G(Y)=\prod_{i=1}^{n-1}(Y-\beta_i)^{m_i}.
+\]
+The exact change of variables is
+\[
+f(1+\delta Y)=\delta^p(1+\delta Y)G(Y). \tag{4}
+\]
+At least two distinct roots of \(G\) remain in the residue algebraic closure: \(\bar\beta_1=0\), and the minimal choice of \(\delta\) ensures that at least one \(\bar\beta_i\ne0\).
+
+For \(q=2,\ldots,n-1\), put \(k=p+1-q\). Choose the already fixed witness for the original Hasse derivative of order \(k\).
+
+- **Non-centroid witness.** If it is \(u=\alpha_j=1+\delta\beta_j\), the Hasse scaling identity applied to (4) gives
+  \[
+  0=D_X^{[k]}f(1+\delta\beta_j)
+   =\delta^{p-k}\left(
+     \alpha_jD_Y^{[k]}G(\beta_j)
+      +\delta D_Y^{[k-1]}G(\beta_j)\right).
+  \]
+  Dividing by \(\delta^{p-k}\) and reducing, since \(\bar\alpha_j=1\), yields
+  \[
+  D_Y^{[k]}\bar G(\bar\beta_j)=0.
+  \]
+  Thus the corresponding Hasse derivative of the cluster polynomial has a root among its roots.
+
+- **Centroid witness.** If the witness is \(u=0\), then
+  \[
+  0=D_X^{[k]}f(0)=[X^k]f.
+  \]
+  In the centered expansion \(f(X)=X^{p+1}+\sum_{j=1}^{p-1}a_jX^j\), this says \(a_k=0\).
+
+Consequently, for every \(k\in\{p+2-n,\ldots,p-1\}\), there is a dichotomy:
+\[
+\boxed{\quad a_k=0
+\quad\text{or}\quad
+D^{[k]}\bar G\text{ has a root among the roots of }\bar G.\quad} \tag{5}
+\]
+This is a labelled statement: the root in the second alternative is the reduction of the original witness label, so witness consistency across derivative orders is retained.
+
+There is a sharp endpoint when \(n=p+1\), i.e. all \(p+1\) characteristic-zero roots are distinct. Then (5) covers every \(k=1,\ldots,p-1\). If **all** these witnesses are non-centroid, every proper Hasse derivative of \(\bar G\) has a root. Write
+\[
+\bar G(Y)=Y^p+\sum_{j=0}^{p-1}b_jY^j.
+\]
+In characteristic \(p\), \(D^{[p-1]}\bar G=b_{p-1}\), so the existence of a root forces \(b_{p-1}=0\). Descending on \(k\), once \(b_j=0\) for \(j>k\), the derivative \(D^{[k]}\bar G\) is the constant \(b_k\), because \(\binom pk=0\); hence \(b_k=0\). It follows that
+\[
+\bar G(Y)=Y^p+b_0=(Y-\gamma)^p
+\]
+over the algebraic closure. But \(\bar G\) has at least two distinct roots, since \(\bar\beta_1=0\) and some other \(\bar\beta_i\ne0\). Contradiction.
+
+Therefore in the all-simple-root case \(n=20\), at least one of the derivative orders \(1,\ldots,18\) must be witnessed at the centroid. Equivalently, at least one coefficient \(a_k\) with \(1\le k\le18\) vanishes. More generally, the descending argument shows that, in the full-distinct-root case, every coefficient \(b_k\) of \(\bar G\) at an order whose witness is non-centroid must vanish. Thus the possible nonzero coefficients of \(\bar G-Y^p\) are confined to the set of derivative orders witnessed at the centroid.
+
+For \(n< p+1\), only the upper range \(p+2-n\le k\le p-1\) is controlled. The same descending argument eliminates \(b_k\) at non-centroid-witness orders in that range, but it does not by itself constrain lower coefficients. The dichotomy (5), rather than a false claim that \(\bar G\) is a full Casas–Alvero polynomial, is the safe reusable conclusion.
+
+This gives the precise next computational target: enumerate the centroid/non-centroid witness pattern and combine the forced zeros \(a_k=0\) with the cluster-coefficient zeros \(b_k=0\), while retaining the actual witness labels. It may reduce the 38 support-five patterns and the remaining multiplicity profiles, but it has not yet excluded them.
+
 ### A second-order ramification obstruction
 
 The first moment/Vandermonde argument has a further consequence. Every prime above an odd \(p\) in the number field realizing the fixed witness system must be ramified.
