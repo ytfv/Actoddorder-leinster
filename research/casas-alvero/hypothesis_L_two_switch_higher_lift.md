@@ -40,3 +40,13 @@ Specialist exact modular tests: 624 tuples k<p verify A,B expansions; 2324 tuple
 
 ## Consequence
 With D=d+k and s=deg H<=D-2, the prior lacunary root separation, noncyclotomic house and norm estimates apply for m>=20D² because k,d<=D. They give n<=21D² log n<=84k³ log k using n|lcm(1,...,k). Stronger quadratic bound under audit. This extends the earlier k<d result to the complementary regime d<=k<Q with d<p. Still not arbitrary two-switch words (d may be >=p and k may be >=Q), and not full Hypothesis L.
+
+
+## Stronger bound m<1000 D s (audited 06:58 UTC)
+With D=d+k, s<=D-2, the previous strengthened norm/derivative proof extends to k>=d. Suppose m>=1000 D s and put u=m/D>=1000, q0=k/(m-k+1)<1/999. The coefficient ratio |a_(j-1)/a_j|<=q0 holds; |a_k|/[binom(m,k)B0]=(m+1)/(m+d-k)<1.002, B0=binom(n,d-1). This gives L_A<=2^(k+2) binom(m,k) B0 and L_B<=2B0, and all roots of A have |alpha|<1+sqrt2 by dominant term a_k(v-v^k) when |v|>=sqrt2. The minimal coefficient ratio for B is R_B>u, so A and B have no common root. Height estimates log B0<=D(log u+1.5) and log(L_A/B0)<=D(log u+2) follow directly from binomial estimates, k,d<=D, D>=6.
+
+If R=house(alpha)>R_B/3, the nonzero integer norm of B(alpha) yields R^(m+1)<=L_A L_B^(s-1)R^[k+(d-1)(s-1)]. Since log R>log u-log3, the logarithmic height contribution is at most 2Ds(log u+1.75)/(log u-log3)<3Ds, and the exponent k+(d-1)(s-1)-1<Ds, contradiction to m>=1000Ds. If sqrt2<=R<=R_B/3, geometric tail |B(alpha)|>=B0/2 yields m+1-k<=(2k/log2)[log(m/k)+2.75], impossible for m/k>=1000.
+
+For R<sqrt2, the earlier repeated-root log-derivative relation applies: alpha A'/A=m+1+alpha B'/B. If |v|>=1 and (k-1)log|v|>=100q0, then |A|>=47q0 |a_k||v|^k, |A'|<2k|a_k||v|^(k-1); |alpha A'/A|<m/10 while |alpha B'/B|<=1.5, contradiction. Thus house(v)<=exp(210/m). Dimitrov's house bound (https://annals.math.princeton.edu/articles/22975) implies m<=1212s when v is noncyclotomic, again impossible. If v is cyclotomic, any order other than1,6 has a conjugate with |1-v|>=sqrt2, contrary to R<sqrt2. Order1 is the excluded endpoint. Order6 gives alpha primitive sixth; if k is not1 mod6 the leading a_k(v-v^k) dominates, and otherwise use the next a_(k-1) term (k>=7), which has |v-v^(k-1)|=1. The geometric coefficient tail gives |A|>.88|a_j|>=.44 binom(m,j)B0>dB0>=|B|, contrary to the root equation since |alpha|=1.
+
+Therefore m<1000 D s, hence **n<1001(d+k)^2<=4004k²** in the stated family. The proof uses only the actual repeated-factor degree bound s<=D-2, so may apply to further higher-lift ranges once those are independently verified.
