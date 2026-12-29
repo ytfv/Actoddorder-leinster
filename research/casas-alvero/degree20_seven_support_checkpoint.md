@@ -32,3 +32,14 @@ At μ16 roots \(P_2=C_1(X-1)+h_5(X^2-1)+(g-B-h)(X-1)\); unknown second variation
 All five remaining repeated-root e≠0 patterns were reportedly eliminated by half-order G. They have nonzero residues only 1 (simple actual t) and 2 (double). Roots at residue2 split at relative order \(t^{1/2}\), since P1(2) unit. Total E sum over entries with residue2 is zero; signed leading cancellation forces each actual root group's E sum zero. Gquadratic at initial residues zero; order \(t^{5/2}\) then gives \(u\sum_{j:r_j=2}\mathrm{sign}_j\partial_j G_2(r)\). Enumerate balanced signs (fix first plus), and all five are reportedly nonzero: [2,4,6,10,15,18,19]/[1,1,2,1,2,1], [2,3,8,10,16,18,19]/[1,2,1,1,1,1], [3,10,11,15,16,18,19] with patterns [2,1,0,2,2,1], [0,1,2,0,0,1], [2,1,2,2,2,1].
 
 Thus the thirteen H3-unit m18-present supports have reportedly all been excluded; twelve size-seven support masks remain, pending independent audit of this entire wave. Do not assert the size-seven theorem.
+
+
+### Current twelve unresolved size-seven support candidates
+Specialist list, subject to full independent sieve reproduction:
+- [3,4,10,12,14,15,19], [3,5,6,10,13,16,19], [2,8,9,10,16,17,19] (no index18);
+- [3,4,7,10,15,18,19] (A3 constant mod19 zero but not exactly zero);
+- [2,4,8,10,17,18,19], [4,5,10,11,17,18,19], [4,6,10,14,17,18,19], [4,5,8,15,17,18,19] (A4 unit);
+- [2,3,10,16,17,18,19], [6,9,10,16,17,18,19], [4,10,12,16,17,18,19] (A5 unit);
+- [7,10,15,16,17,18,19] (A6 unit).
+
+Use each Newton polygon class separately. In exceptional scales, preserve genuine Hasse-zero identities and avoid treating residue equality as actual equality unless the scaled root is simple. The support-size-seven theorem is unresolved.
