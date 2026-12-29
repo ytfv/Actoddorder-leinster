@@ -32,4 +32,44 @@ theorem zero_is_common_hasse_root (K : Type*) [Field K]
   · rw [← coeff_zero_eq_eval_zero, coeff_zero_hasseDeriv]
     exact hi
 
+
+/-- In centred normal form, only indices in the nonzero coefficient support
+can impose a nontrivial common-root condition. The converse direction uses
+the translated root 0 for every index outside the support. -/
+theorem hasCasasAlveroRootProp_iff_support
+    (K : Type*) [Field K] (P : Polynomial K) (n : ℕ)
+    (hcenter : IsCentredNormalForm P n) :
+    HasCasasAlveroRootProp P ↔
+      ∀ i : ℕ, i ∈ CoefficientSupport P n →
+        ∃ a : K, eval a P = 0 ∧ eval a (hasseDeriv i P) = 0 := by
+  constructor
+  · intro h i hi
+    change i ∈ Finset.Icc 1 (n - 2) ∧ P.coeff i ≠ 0 at hi
+    have hi_le : i ≤ n - 2 := (Finset.mem_Icc.mp hi.1).2
+    have hi_lt : i < P.natDegree := by
+      rw [hcenter.2.1]
+      omega
+    exact h i (Finset.mem_range.mpr hi_lt)
+  · intro h i hi
+    by_cases hcoeff : P.coeff i = 0
+    · exact zero_is_common_hasse_root K P i hcenter.2.2.1 hcoeff
+    · have hi_lt : i < P.natDegree := Finset.mem_range.mp hi
+      have hi_lt_n : i < n := by
+        rw [← hcenter.2.1]
+        exact hi_lt
+      have hi_pos : 1 ≤ i := by
+        by_contra hnot
+        have hi_zero : i = 0 := by omega
+        subst i
+        exact hcoeff hcenter.2.2.1
+      have hi_ne : i ≠ n - 1 := by
+        intro heq
+        subst i
+        exact hcoeff hcenter.2.2.2
+      have hi_le : i ≤ n - 2 := by omega
+      have hi_support : i ∈ CoefficientSupport P n := by
+        change i ∈ Finset.Icc 1 (n - 2) ∧ P.coeff i ≠ 0
+        exact ⟨Finset.mem_Icc.mpr ⟨hi_pos, hi_le⟩, hcoeff⟩
+      exact h i hi_support
+
 end Leinster.CasasAlvero
