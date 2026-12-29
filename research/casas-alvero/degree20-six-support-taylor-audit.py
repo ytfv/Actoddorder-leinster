@@ -101,32 +101,59 @@ def linear(poly,d):
     return tuple(poly.get(tuple(int(i==j) for i in range(d)),0)%P
                  for j in range(d))
 
-def assert_terms(actual, expected, label):
-    actual = mod_poly(actual)
-    for exponent, value in expected.items():
-        assert actual.get(exponent,0) == value, (
-            f"{label}: coefficient {exponent} is "
-            f"{actual.get(exponent,0)}, expected {value}"
-        )
+def assert_truncation(actual, expected, max_degree, label):
+    actual = {
+        e:v%P for e,v in actual.items()
+        if sum(e) <= max_degree and v%P
+    }
+    expected = {e:v%P for e,v in expected.items() if v%P}
+    assert actual == expected, (
+        f"{label}: exact truncation mismatch\\n"
+        f"actual={actual}\\nexpected={expected}"
+    )
 
 def main():
+    zero_exp = (0,0,0,0,0)
     for support, expected in CASES.items():
         indices,G,A = build(support)
         d=len(indices)
-        assert linear(G,d) == expected["G_linear"], (support,"G gradient")
-        for key in ("A2","A3","A4"):
-            if key in expected:
-                assert_terms(A[int(key[1])],expected[key],(support,key))
-        for key in ("A3_constant","A4_constant","A5_constant"):
-            if key in expected:
-                k=int(key[1])
-                assert mod_poly(A[k]).get((0,)*d,0) == expected[key], (
-                    support,key
-                )
-        if "A3_linear" in expected:
-            assert linear(A[3],d) == expected["A3_linear"], (
-                support,"A3 gradient"
-            )
+        expected_G = {zero_exp:0}
+        for i,value in enumerate(expected["G_linear"]):
+            if value:
+                e=tuple(int(j==i) for j in range(d))
+                expected_G[e]=value
+        assert_truncation(G,expected_G,1,(support,"G"))
+
+        if "A2" in expected:
+            cutoff=max(sum(e) for e in expected["A2"])
+            assert_truncation(A[2],expected["A2"],cutoff,(support,"A2"))
+
+        if "A3" in expected:
+            expected_A3=expected["A3"]
+            cutoff=max(sum(e) for e in expected_A3)
+        else:
+            expected_A3={}
+            if "A3_constant" in expected and expected["A3_constant"]:
+                expected_A3[zero_exp]=expected["A3_constant"]
+            if "A3_linear" in expected:
+                for i,value in enumerate(expected["A3_linear"]):
+                    if value:
+                        expected_A3[tuple(int(j==i) for j in range(d))]=value
+            cutoff=1
+        if expected_A3:
+            assert_truncation(A[3],expected_A3,cutoff,(support,"A3"))
+
+        if "A4" in expected:
+            expected_A4=expected["A4"]
+            cutoff=max(sum(e) for e in expected_A4)
+            assert_truncation(A[4],expected_A4,cutoff,(support,"A4"))
+        elif "A4_constant" in expected:
+            expected_A4={zero_exp:expected["A4_constant"]}
+            assert_truncation(A[4],expected_A4,0,(support,"A4"))
+
+        if "A5_constant" in expected:
+            assert_truncation(A[5],{zero_exp:expected["A5_constant"]},
+                              0,(support,"A5"))
         print(f"verified mod {P}: support {support}")
         print(f"  G linear = {expected['G_linear']}")
         for k in range(2,6):
