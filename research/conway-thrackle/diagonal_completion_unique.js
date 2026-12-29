@@ -146,6 +146,7 @@ function completeDiagonal(A, a) {
   const n = A.length;
   if (n === 0) return fail("empty crossing set");
   if (!a.some((x) => x === 1)) return fail("a must be nonzero");
+  if (parity(a) !== 0) return fail("root vector has odd weight; the sphere criterion requires a^T a=0");
   if (!isConnected(A)) {
     return fail("interlacement graph is disconnected; figure-eight uniqueness theorem does not apply");
   }
