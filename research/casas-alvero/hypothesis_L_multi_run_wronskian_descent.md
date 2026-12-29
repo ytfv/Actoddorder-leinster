@@ -34,3 +34,16 @@ If alpha is cyclotomic put z=1-alpha, |z|<=2. For m>=max(2k,3d), B length<=2B0, 
 ceil(max(2k,3d,(2H+3)d,(3d)^2,2D²,16k²/lambda²,4C0/lambda,4D²+4C1,C2 C3))
 ```
 bounds all m for every such lower-word pattern with squarefree P_k and repeated factor degree<=D. Very large but effective, no reliance on qualitative compactness. Still not uniform in d,k, and does not prove full Hypothesis L.
+
+
+## Major simplification: characteristic-zero exact Wronskian removes ALL prime restrictions (07:25)
+The earlier modular degree-bound hypotheses can be discarded for s<=d+k-2. This is not a modular argument. For any f(1-t)=F=A+t^(m+1)B with A(0)=0, A and B nonzero, deg A<=k<m, deg B<=d-1, repeated root alpha!=0 of F satisfies
+```
+E=t(B A'-B'A)-(m+1)A B = B t F' - (t B'+(m+1)B)F = 0 at alpha.
+```
+This identity requires no division by A or B, so holds even at common zeros. Write A=t A1. Then E=t J with
+```
+J=t(B A1'-B'A1)-m A1 B,
+deg J <= (k-1)+(d-1)=d+k-2.
+```
+J is NOT the zero polynomial: if it were, derivative of the rational function A1/(t^m B) would vanish, hence this function is constant in characteristic zero. But deg A1<m<=deg(t^m B), impossible for nonzero A1,B. Since alpha!=0, its monic irreducible minimal polynomial divides J, giving **s<=d+k-2 for EVERY such lacunary word, every prime regime or no prime chosen**. A nonzero verified degree follows even when the modular Wronskian cancels. Our lower-word construction has A!=0 (A(1)=-a0^(0)!=0) and B!=0 (its leading coefficient), so exact proof applies. Consequently the effective fixed d,k theorem above is unconditional for all n=m+d and arbitrary lower binary word whose limiting degree-k polynomial is squarefree; no p,d<p,k<Q assumption at all. The earlier modular result s<=d-2 in k<d specialized branches remains stronger, but complicated modular work is unnecessary for this general bound. For pure two-switch k>=d, earlier audited height/derivative argument similarly gives m<1000(d+k)s and n<1001(d+k)^2 without prime restrictions. Growing d,k and arbitrary words still open.
