@@ -186,3 +186,24 @@ Thus the resultant is nonzero for every integer M≥2 in every permitted pattern
 \boxed{2\le\delta\le6.}
 \]
 This is still not a uniform bound on δ, and it says nothing yet about three or more interior labels. The next exact target on this route is the general resultant nonvanishing statement for arbitrary δ, or at least δ=7.
+
+
+## Analytic elimination when δ=7
+
+The exact symbolic certificate [two_interior_delta_seven_resultant.py](two_interior_delta_seven_resultant.py) completes the same argument at δ=7. It generates all 62 permitted witness sets T and computes the cleared resultant in Q[M]. For 58 patterns, the resultant numerator already has coefficients of one strict sign after M=t+2. Four patterns require an additional integer shift before the coefficients have one strict sign:
+\[
+\begin{array}{c|c|c}
+T&K&\text{integers checked below }K\\
+\{5,7\}&1&t=0\\
+\{3,5,7\}&3&t=0,1,2\\
+\{2,3,4,6\}&5&t=0,1,2,3,4\\
+\{2,3,5,6\}&1&t=0.
+\end{array}
+\]
+For each exceptional pattern, the exact resultant numerator is nonzero at every listed integer t; after shifting by K its coefficients are all strictly of one sign, so it is nonzero for every t≥K. Therefore no permitted pattern has a common A for any integer M≥2.
+
+Combining the preceding sections, the exactly-two-interior-label case is now excluded in every degree whenever
+\[
+\boxed{2\le\delta\le7.}
+\]
+The remaining two-interior case has δ≥8. The much harder case of three or more interior labels is still open; no unrestricted proof is claimed.
