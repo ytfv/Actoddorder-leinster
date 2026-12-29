@@ -207,3 +207,29 @@ Combining the preceding sections, the exactly-two-interior-label case is now exc
 \boxed{2\le\delta\le7.}
 \]
 The remaining two-interior case has δ≥8. The much harder case of three or more interior labels is still open; no unrestricted proof is claimed.
+
+
+## Analytic elimination when δ=8
+
+The exact certificate [two_interior_delta_eight_resultant.py](two_interior_delta_eight_resultant.py) treats all 126 permitted witness sets T. For 116 patterns, the cleared resultant numerator already has coefficients of one strict sign after t=M−2. The ten exceptional patterns become coefficient-definite after the indicated additional shift K; the script checks the finitely many lower integer values exactly and verifies each is nonzero:
+\[
+\begin{array}{c|r}
+T&K\\
+\{6,8\}&4\\
+\{2,6,8\}&3\\
+\{3,6\}&1\\
+\{2,4,6,8\}&1\\
+\{2,4,5,6\}&1\\
+\{4,7\}&1\\
+\{2,3,5,7\}&4\\
+\{3,4,5,7\}&12\\
+\{2,3,4,5,7\}&1\\
+\{3,5,6,7\}&1.
+\end{array}
+\]
+Thus the exactly-two-interior-label case is excluded for δ=8 in every degree as well. The current all-degree result on this route is therefore
+\[
+\boxed{\text{exactly two interior root labels and }2\le\delta\le8
+\quad\text{are impossible}.}
+\]
+For δ≥9 the symbolic resultant family has not yet been controlled. Three or more interior labels remain the central unrestricted obstruction.
