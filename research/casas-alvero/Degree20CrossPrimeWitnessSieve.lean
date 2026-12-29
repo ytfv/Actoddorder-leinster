@@ -69,13 +69,62 @@ def degree20PrimeMissingOrders (p : Nat) (roots : List Nat) : List Nat :=
     else none)
 
 /-- A label must witness the same derivative in all five residue models. -/
-def degree20CommonWitnessLabels (p3 p17 : List Nat) (k : Nat) : List Nat :=
+def degree20CommonWitnessLabelsWithP5
+    (p3 p17 p5 : List Nat) (k : Nat) : List Nat :=
   (List.range 6).filter (fun i =>
     degree20PrimeWitness 2 degree20RootsP2 k i &&
-    degree20PrimeWitness 5 degree20RootsP5 k i &&
+    degree20PrimeWitness 5 p5 k i &&
     degree20PrimeWitness 19 degree20RootsP19 k i &&
     degree20PrimeWitness 3 p3 k i &&
     degree20PrimeWitness 17 p17 k i)
+
+/-- The alternative ordering of the two equal-multiplicity p=5 blocks. -/
+def degree20RootsP5Swapped : List Nat := [0, 0, 0, 4, 1, 0]
+
+/-- Default p=5 block ordering used by the main witness-label interface. -/
+def degree20CommonWitnessLabels (p3 p17 : List Nat) (k : Nat) : List Nat :=
+  degree20CommonWitnessLabelsWithP5 p3 p17 degree20RootsP5 k
+
+/-- Exact witness intersections are invariant under swapping the p=5
+    residue roots of the two original multiplicity-five labels D and E. -/
+theorem degree20_crossprime_p5_swap_invariant :
+    (List.range 19).map (fun j =>
+      degree20CommonWitnessLabelsWithP5
+        degree20RootsP3A degree20RootsP17A degree20RootsP5 (j + 1)) =
+    (List.range 19).map (fun j =>
+      degree20CommonWitnessLabelsWithP5
+        degree20RootsP3A degree20RootsP17A degree20RootsP5Swapped (j + 1)) := by
+  decide +kernel
+
+/-- Each of the seven listed residue models is Hasse-Casas--Alvero:
+every proper positive Hasse derivative has a root among its residue roots. -/
+theorem degree20_p2_model_hasse_compatible :
+    degree20PrimeMissingOrders 2 degree20RootsP2 = [] := by
+  decide +kernel
+
+theorem degree20_p5_model_hasse_compatible :
+    degree20PrimeMissingOrders 5 degree20RootsP5 = [] := by
+  decide +kernel
+
+theorem degree20_p19_model_hasse_compatible :
+    degree20PrimeMissingOrders 19 degree20RootsP19 = [] := by
+  decide +kernel
+
+theorem degree20_p3A_model_hasse_compatible :
+    degree20PrimeMissingOrders 3 degree20RootsP3A = [] := by
+  decide +kernel
+
+theorem degree20_p3B_model_hasse_compatible :
+    degree20PrimeMissingOrders 3 degree20RootsP3B = [] := by
+  decide +kernel
+
+theorem degree20_p17A_model_hasse_compatible :
+    degree20PrimeMissingOrders 17 degree20RootsP17A = [] := by
+  decide +kernel
+
+theorem degree20_p17B_model_hasse_compatible :
+    degree20PrimeMissingOrders 17 degree20RootsP17B = [] := by
+  decide +kernel
 
 /-- The discarded p=3 (11,9) pattern has no order-11 Hasse witness. -/
 theorem degree20_p3_rejected_pattern_missing_order :
@@ -134,6 +183,14 @@ theorem degree20_crossprime_witness_assignment_count :
     (degree20CommonWitnessLabels degree20RootsP3A degree20RootsP17A 15).length = 24 := by
   decide +kernel
 
+#print axioms degree20_crossprime_p5_swap_invariant
+#print axioms degree20_p2_model_hasse_compatible
+#print axioms degree20_p5_model_hasse_compatible
+#print axioms degree20_p19_model_hasse_compatible
+#print axioms degree20_p3A_model_hasse_compatible
+#print axioms degree20_p3B_model_hasse_compatible
+#print axioms degree20_p17A_model_hasse_compatible
+#print axioms degree20_p17B_model_hasse_compatible
 #print axioms degree20_p3_rejected_pattern_missing_order
 #print axioms degree20_p17_rejected_pattern_missing_orders
 #print axioms degree20_crossprime_order18
