@@ -337,10 +337,32 @@ condition.
 
 ### The case \(C\ne0\)
 
-Every one of the six scaled witness residues is a nonzero root of
-\(P_C(Z)=Z^{17}+Z+C\), because a witness equal to 1 would force the
-constant coefficient of \(F\) to vanish. In particular \(a,c,d,e\) are
-roots. From (20),
+Each scaled witness residue is either zero (the corresponding
+characteristic-zero witness is exactly $1$) or a root of
+$P_C(Z)=Z^{17}+Z+C$. If a witness is not exactly $1$, its
+displacement is a root of $g$, hence its scaled reduction is a root
+of $\\bar F$; conversely, a nonzero displacement cannot reduce to
+zero because $P_C(0)=C\\ne0$.
+
+We already know $a\\ne0$, so $a$ is a root. Equation (20) gives
+\\[
+c+d=2a.
+\\]
+Neither $c$ nor $d$ can be zero. If $c=0$, then $d=2a\\ne0$;
+comparing $P_C(d)=P_C(a)=0$ gives $a^{16}=2$. The constant equation
+then gives $e=12a$, and
+\\[
+P_C(e)/a=2\\cdot12^{17}+12-3=6\\ne0,
+\\]
+a contradiction. If $d=0$, the same comparison gives $c=2a$,
+$a^{16}=2$, and $e=9a$, but
+\\[
+P_C(e)/a=2\\cdot9^{17}+9-3=2\\ne0.
+\\]
+The case $c=d=0$ contradicts $c+d=2a$. These exact modular
+checks are asserted by c_d_zero_case_certificate in the residual
+script. Thus $a,c,d$ are all nonzero roots, and the equations below
+are justified. From (20),
 \[
 d=2a-c.
 \]
@@ -391,12 +413,27 @@ The derivative of \(P_C\) at \(a\) is nonzero. Indeed, if
 \[
 10\cdot9^{17}=18\ne2\pmod{19}.
 \]
-The equation \(P_C(e)=0\) with \(x=1\) gives
-\[
-e=a(t-1),\qquad t(t-1)^{17}=2.
-\tag{25}
-\]
-Since \(a,c,d\) are roots of the same integral polynomial \(F\), and their
+The constant equation gives $e=a(t-1)$ regardless of whether
+the index-14 witness is exactly $1$. Split this point carefully:
+
+- If $e\\ne0$, then $e$ is a root of $P_C$, so
+  $t(t-1)^{17}=2$. For this branch, the exact resultant checks
+  treat $b,f\\ne0$, then separately treat $b=0$ or $f=0$;
+  if both are zero the quadratic form is $6a^2\\ne0$.
+- If $e=0$, then $t=1$, and $P_C$ scales to $Z^{17}+Z-2$
+  after division by $a$. The index-4 and index-15 witness residues
+  $b/a,f/a$ are each either zero or roots of this polynomial. The
+  checker encodes these alternatives by the ideal
+  \\[
+  (x(x^{17}+x-2), y(y^{17}+y-2), 6+8x^2+3x+y^2)
+  \\]
+  and verifies that its Groebner basis over $\\mathbb F_{19}$ is
+  $\\{1\\}$.
+
+In both branches $P_C'(a)\\ne0$: for $e=0$, it is $18$;
+for $e\\ne0$, the equation $t(t-1)^{17}=2$ rules out $t=10$,
+the only repeated-root value. Thus the simple-root Hensel
+identification $U_3=U_{10}=U_{12}$ is valid in every case.Since \(a,c,d\) are roots of the same integral polynomial \(F\), and their
 common residue is a simple root of \(\bar F\), Hensel uniqueness now proves
 that their actual lifts coincide exactly. This is the step that allows the
 linear centroid term to be controlled: after setting the actual
