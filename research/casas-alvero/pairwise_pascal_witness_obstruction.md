@@ -75,6 +75,7 @@ The row and column sets R and C have equal size. In the coefficient equations f^
 - The inequality couples multiplicities and the same chosen derivative-witness allocation. It is not obtained by applying the sparse-root multiplicity lemma independently at each root.
 - With exactly two interior labels, K_R is empty and (1) gives u+v≤M. This excludes every two-interior-label configuration in which one of the two roots has maximum multiplicity.
 - With three or more interior labels, the term |K_R| remains. The result does not bound the number of interior labels and does not yet contradict the all-boundary-maximum case.
+- In the difficult near-squarefree multiplicity profile (M=2, all other roots simple), (1) becomes |K_a|+|K_b|≤n−2, which is automatic because the K_i partition the n−2 high derivative orders. Thus this pairwise obstruction does not by itself eliminate the profile highlighted by the cross-prime checkpoint.
 - No assumption is made that the roots or coefficients are real.
 
 The Pascal minor argument is exact and characteristic zero is used in the derivative/Taylor setup. The finite checker in pairwise_pascal_witness_certificate.py verifies the relevant minor shapes for all n≤10; it is a reproducibility check, not the proof of (2).
