@@ -668,8 +668,12 @@ The current conditional conclusion is now stronger:
   certificate. Other degree-20 support profiles and the unrestricted
   Casas--Alvero conjecture remain open.
 
-The Python verifier certifies the finite-field and resultant statements.
-It does not certify the missing \(C=0\) lift.
+The residual-exclusion verifier certifies the finite-field resultants,
+Groebner calculations, repeated-root census, and first-residue equations.
+The separate higher-lift audit resolves the zero-residue/exceptional-root
+ambiguity in the (C=0) valuation-two charts, including both possible lifts
+of the index-15 witness. Together these close both residual-constant
+branches under the root-cluster and valuation hypotheses stated above.
 
 ## Reproduction of the current residual audits
 
@@ -677,5 +681,7 @@ It does not certify the missing \(C=0\) lift.
 python3 research/casas-alvero/degree20_seven_S1_root_cluster_bridge.py
 python3 research/casas-alvero/degree20_seven_S1_repeated_root_census.py
 python3 research/casas-alvero/degree20_seven_S1_residual_exclusion.py
+python3 research/casas-alvero/degree20_seven_S1_C0_higher_lift_audit.py
+python3 -m unittest discover -s research/casas-alvero -p "test_degree20_seven_S1_C0_higher_lift_audit.py" -v
 python3 research/casas-alvero/degree20_seven_S1_two_value_audit.py
 \`\`\`

@@ -127,11 +127,55 @@ def centroid_taylor_data():
 # second-order centroid equation by two exact resultants.
 # ---------------------------------------------------------------------------
 
+def c_d_zero_case_certificate():
+    """Show c and d cannot be zero when C != 0 and a != 0.
+
+    The centroid equation gives c+d=2a. If c=0, then d=2a;
+    if d=0, then c=2a. Comparison with P_C(a)=0 forces a^16=2.
+    The constant equation then forces e/a=12 or 9, respectively;
+    P_C(e)=0 would evaluate to 6 or 2, a contradiction.
+    """
+    t = 2
+    assert (t * (pow(2, 17, P) - 1) + 1) % P == 0
+
+    # c=0, d=2a: e/a=t+10=12.
+    e_over_a_if_c_zero = (t + 10) % P
+    c_zero_residual = (
+        t * pow(e_over_a_if_c_zero, 17, P)
+        + e_over_a_if_c_zero
+        - (t + 1)
+    ) % P
+    assert e_over_a_if_c_zero == 12
+    assert c_zero_residual == 6
+
+    # d=0, c=2a: e/a=t+10+8*2=9.
+    e_over_a_if_d_zero = (t + 10 + 8 * 2) % P
+    d_zero_residual = (
+        t * pow(e_over_a_if_d_zero, 17, P)
+        + e_over_a_if_d_zero
+        - (t + 1)
+    ) % P
+    assert e_over_a_if_d_zero == 9
+    assert d_zero_residual == 2
+
+    # c=d=0 is incompatible with c+d=2a because a is nonzero.
+    return {
+        "forced_a_to_16": t,
+        "c_zero_e_over_a": e_over_a_if_c_zero,
+        "c_zero_Pe_residual": c_zero_residual,
+        "d_zero_e_over_a": e_over_a_if_d_zero,
+        "d_zero_Pe_residual": d_zero_residual,
+    }
+
 def nonzero_C_certificate():
+    cd_zero_cases = c_d_zero_case_certificate()
     x = sp.symbols("x")
     D = x**17 - 1
     En = sp.expand(1 - x + (10 + 8*x)*D)
     Qx = sp.Poly(sp.expand(x**17 + (2 - x)**17 - 2), x, modulus=P)
+    Dx = sp.Poly(D, x, modulus=P)
+    D_collision = sp.gcd(Qx, Dx)
+    assert D_collision == sp.Poly(x - 1, x, modulus=P)
     Nx = sp.Poly(
         sp.expand(
             (1 - x)*En**17
@@ -182,7 +226,9 @@ def nonzero_C_certificate():
     # repeatedness would give t=10, but 10*9^17 = 18 != 2 mod 19.
     assert (10 * pow(9, 17, P)) % P == 18
     return {
+        "c_d_zero_cases": cd_zero_cases,
         "Q_degree": Qx.degree(),
+        "D_collision_gcd_degree": D_collision.degree(),
         "N_degree": Nx.degree(),
         "collision_bezout": True,
         "A_degree": A.degree(),
@@ -388,10 +434,11 @@ def zero_C_residue_certificate():
             quadruples.append((a, c, d, e))
     assert quadruples == [(FZERO, FZERO, FZERO, FZERO)]
 
-    # The residue census gives a=c=d=e=0, so the quadratic residue
-    # expression is 8*b^2+f^2. This is only a residue-level statement:
-    # exact-zero witnesses need not be roots of the auxiliary factor F,
-    # so one must not infer that all four actual lifts are equal here.
+    # At the residue level the first four labels are a=c=d=e=0,
+    # so the quadratic residue is 8*b^2+f^2. This does NOT identify the
+    # actual shifts: a zero first residue may mean the exact centre or
+    # the unique higher-valuation root. The C=0 higher-lift audit handles
+    # those characteristic-zero possibilities separately.
     pairs = []
     for b, f in product(roots, repeat=2):
         residual = fadd(fscale(fmul(b, b), 8), fmul(f, f))
@@ -426,7 +473,7 @@ def main():
     print("S1 centroid Taylor terms rebuilt from the exact recurrence: PASS")
     print("C != 0, e != 0: collision Bezout and all four b/f zero-pattern resultant cases: PASS")
     print("C != 0, e = 0: first-order gcd and second-order unit ideal over F_19: PASS")
-    print("C = 0 branch: Rabin F_19^8, all 17 residue roots, exhaustive checks: PASS")
+    print("C = 0 first-residue census: Rabin F_19^8, all 17 roots checked; higher lifts are audited separately: PASS")
     print(result)
 
 
