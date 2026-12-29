@@ -9,8 +9,12 @@ bound alone (together with the order-one repeated-root condition). The
 independent five-distinct-roots theorem of Laterveer--Ounaies gives the
 stronger necessary bound min_roots=5, leaving 276 profiles.
 
-This module only enumerates integer partitions. It does not encode
-derivative-witness assignments and is not a Casas--Alvero proof.
+The exact p=5 reduction has three residue roots of multiplicities 5, 10, 5.
+The original multiplicity parts must therefore partition into bins of those
+three sums. This leaves 236 profiles.
+
+This module only enumerates integer partitions and residue-cluster sums. It
+does not encode derivative-witness assignments and is not a CA proof.
 """
 
 from __future__ import annotations
@@ -64,8 +68,52 @@ def profile_counts_by_maximum(
     )
 
 
+def has_5_10_5_residue_partition(profile: tuple[int, ...]) -> bool:
+    """Whether root multiplicities can be grouped into residue masses 5,10,5.
+
+    The two mass-5 residue classes are interchangeable. Dynamic programming
+    assigns each root multiplicity to the first mass-5 class, the second
+    mass-5 class, or the remaining mass-10 class.
+    """
+    if sum(profile) != 20:
+        return False
+    states = {(0, 0)}
+    for multiplicity in profile:
+        next_states = set(states)  # assign this root to the mass-10 class
+        for first, second in states:
+            if first + multiplicity <= 5:
+                next_states.add((first + multiplicity, second))
+            if second + multiplicity <= 5:
+                next_states.add((first, second + multiplicity))
+        states = next_states
+    return (5, 5) in states
+
+
+def p5_residue_compatible_profiles() -> tuple[tuple[int, ...], ...]:
+    """Degree-20 profiles satisfying both root bounds and the p=5 cluster rule."""
+    return tuple(
+        profile
+        for profile in multiplicity_profiles(min_roots=5)
+        if has_5_10_5_residue_partition(profile)
+    )
+
+
+def p5_profile_counts_by_maximum() -> dict[int, int]:
+    """Count p=5-compatible profiles, grouped by their largest part."""
+    return dict(
+        sorted(
+            Counter(
+                profile[0] for profile in p5_residue_compatible_profiles()
+            ).items()
+        )
+    )
+
+
 if __name__ == "__main__":
-    profiles = list(multiplicity_profiles())
-    print(f"profiles (four-root lower bound): {len(profiles)}")
-    print(f"profiles (five-root theorem): {len(list(multiplicity_profiles(min_roots=5)))}")
-    print(f"by maximum multiplicity: {profile_counts_by_maximum()}")
+    weak = list(multiplicity_profiles())
+    five_root = list(multiplicity_profiles(min_roots=5))
+    p5 = p5_residue_compatible_profiles()
+    print(f"profiles (four-root lower bound): {len(weak)}")
+    print(f"profiles (five-root theorem): {len(five_root)}")
+    print(f"profiles (p=5 residue clusters 5,10,5): {len(p5)}")
+    print(f"by maximum multiplicity: {p5_profile_counts_by_maximum()}")
