@@ -55,6 +55,15 @@ theorem automatic_common_root_for_missing_support_index (K : Type*) [Semiring K]
   common_root_at_zero_of_coeff_eq_zero K P i h0
     (coeff_eq_zero_of_not_mem_support K P n i hi h)
 
+/-- A nonzero linear coefficient puts index 1 in the centred coefficient support. -/
+theorem one_mem_coefficientSupport_of_coeff_one_ne_zero
+    (K : Type*) [Semiring K] (P : Polynomial K) (n : ℕ)
+    (hn : 3 ≤ n) (h1 : P.coeff 1 ≠ 0) :
+    1 ∈ CoefficientSupport P n := by
+  simp only [CoefficientSupport, Finset.mem_filter]
+  refine ⟨Finset.mem_Icc.mpr ?_, h1⟩
+  constructor <;> omega
+
 /-- In the centred normal form, the full Casas–Alvero witness condition is
 equivalent to imposing witnesses only at nonzero supported coefficients.
 The top derivative order is automatic from the centred coefficient
