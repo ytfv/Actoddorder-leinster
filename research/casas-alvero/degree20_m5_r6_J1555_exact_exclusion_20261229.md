@@ -94,27 +94,34 @@ Let q be the outer Newton scale, normalized by
 \[
  q^{13}=\frac{19A_6b_6^{(0)}}{20}.
 \]
-Since \(A_6b_6^{(0)}\) is a 19-adic unit, \(v_{19}(q)=1/13\). In the project normalization, the centroid-eliminated root equation can be written using \(R(t)=t-20\) as
+Since \(A_6b_6^{(0)}\) is a 19-adic unit, \(v_{19}(q)=1/13\). In this normalization,
 \[
- P(z)-P(1)z^{14}\frac{R(qz)}{R(q)}=0,\qquad
- P(z)=\sum_{i=5}^{18}
- \frac{A_i b_i q^{i-6}}{A_6b_6^{(0)}}z^{i-5}. \tag{9}
+ \frac{f(X)}{X^5}=19Q(X)+X^{14}R(X),\qquad
+ Q(X)=\sum_{i=5}^{18}A_i b_iX^{i-5},\quad R(X)=X-20.
 \]
-Here \(z_i\) denotes the leading q-phase of \(y_i\). The initial polynomial \(P\) is \(z+\mu\), so (9) gives the fourteen non-centroid outer-root phases as the roots of
+Set
 \[
- H_\mu(z)=\mu+z-(\mu+1)z^{14},\qquad
+ P(z)=\frac{Q(qz)}{A_6b_6^{(0)}q}
+ =\sum_{i=5}^{18}\frac{A_i b_i q^{i-6}}{A_6b_6^{(0)}}z^{i-5}.
+\]
+Because \(q^{13}=19A_6b_6^{(0)}/20\), the exact equation for a nonzero root \(X=qz\) is
+\[
+ P(z)+\frac{z^{14}}{20}R(qz)=0. \tag{9}
+\]
+Here \(z_i\) denotes the leading q-phase of \(y_i\). The initial form of \(P\) is \(z+\mu\), so the initial root polynomial is
+\[
+ H_\mu(z)=\mu+z-z^{14},\qquad
  \mu=\frac{A_5}{A_6b_6^{(0)}}(6z_8+7z_{18}). \tag{10}
 \]
 Equation E1, together with 8+11=19, gives
 \[
  z_8=z_{18}=\alpha,\qquad \mu=13\alpha. \tag{11}
-\]
 
 ### Case alpha nonzero
 
 Since z=alpha itself is a root phase, substituting it in (10) gives
 \[
- (13\alpha+1)\alpha^{13}=14.
+ \alpha^{13}=14.
 \]
 Putting z=alpha t in (10) therefore gives the normalized root polynomial
 \[
