@@ -200,3 +200,14 @@ branch only. It is conditional on the preceding p-adic initial-form
 reduction and does not audit the separate (r=1) repeated-root branch or
 all other C-branch exceptional cases. Do not treat it as a complete
 independent proof of the six-support exclusion.
+
+## Independent audit status update — case C closed at the finite-field level
+
+The case-C support \((2,4,10,17,18,19)\) now has independent exact arithmetic checks for every valuation branch:
+- (d=0,e\ne0): [degree20_caseC_d0e1_audit.py](degree20_caseC_d0e1_audit.py);
+- (e=0,d\ne0): [degree20_caseC_e0d1_audit.py](degree20_caseC_e0d1_audit.py);
+- (d=e=0): [degree20_caseC_d0e0_audit.py](degree20_caseC_d0e0_audit.py);
+- (d,e\ne0,r=1): [degree20_caseC_r1_audit.py](degree20_caseC_r1_audit.py);
+- (d,e\ne0,[\mathbb F_{19}(r):\mathbb F_{19}]=17): [degree20_caseC_degree17_audit.py](degree20_caseC_degree17_audit.py).
+
+The last two scripts independently reproduce the (r=1) simple/repeated-root second-order tests and the degree-17 quotient-field/Frobenius argument. Case C is therefore closed at the finite-field lifting stage, conditional on the valuation, exceptional-shift, and Taylor-expansion lemmas stated in the lifting checkpoint. Those lemmas still need a single consolidated formal proof.
