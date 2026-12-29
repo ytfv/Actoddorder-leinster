@@ -9,6 +9,10 @@ from degree20_multiplicity_profiles import four_root_profiles
 
 
 class DegreeTwentyFourRootExclusionTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.rows = certificate_rows()
+
     def test_all_four_root_profiles_are_covered(self):
         profiles = four_root_profiles()
         self.assertEqual(len(profiles), 5)
@@ -22,7 +26,7 @@ class DegreeTwentyFourRootExclusionTests(unittest.TestCase):
         )
 
     def test_modular_coprimality_certificates(self):
-        rows = certificate_rows()
+        rows = self.rows
         self.assertEqual(len(rows), 22)
         self.assertEqual(CERTIFICATE_PRIME, 19)
         self.assertTrue(all(row["gcd_degree_mod_19"] == 0 for row in rows))
@@ -31,7 +35,7 @@ class DegreeTwentyFourRootExclusionTests(unittest.TestCase):
         self.assertTrue(all(row["resultant_mod_19"] != 0 for row in rows))
 
     def test_degree_pairs(self):
-        rows = certificate_rows()
+        rows = self.rows
         pairs = {(row["degree_P2"], row["degree_P3"]) for row in rows}
         self.assertEqual(pairs, {(8, 10), (8, 12)})
 
