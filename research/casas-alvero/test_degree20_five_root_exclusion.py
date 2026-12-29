@@ -1,0 +1,58 @@
+import unittest
+
+import sympy as sp
+
+from degree20_five_root_exclusion import (
+    X,
+    Y,
+    audit_case,
+    five_root_profiles,
+    ordered_five_root_cases,
+    root_difference_equations,
+    run_audit,
+)
+
+
+class DegreeTwentyFiveRootExclusionTests(unittest.TestCase):
+    def test_all_eighteen_profiles_are_covered(self):
+        self.assertEqual(len(five_root_profiles()), 18)
+        cases = ordered_five_root_cases()
+        self.assertEqual(len(cases), 373)
+        self.assertEqual(
+            {tuple(sorted(case, reverse=True)) for case in cases},
+            set(five_root_profiles()),
+        )
+
+    def test_root_difference_formula_against_direct_expansion(self):
+        # Independent check of H_k f(alpha_j) = e_(20-k)(Delta_j).
+        multiplicities = (1, 2, 5, 6, 6)
+        _, m2, m3, m4, m5 = multiplicities
+        z = -sp.Rational(m2, m5) - sp.Rational(m3, m5) * X - sp.Rational(m4, m5) * Y
+        roots = [sp.Integer(0), sp.Integer(1), X, Y, z]
+        f = sp.prod((X - roots[j]) ** multiplicities[j] for j in range(5))
+        T = sp.symbols("T")
+        equations = root_difference_equations(multiplicities)
+        for j in range(5):
+            expansion = sp.Poly(sp.expand(f.subs(X, roots[j] + T)), T, domain=sp.QQ.frac_field(X, Y))
+            for s in (2, 3, 4):
+                self.assertEqual(
+                    sp.expand(expansion.coeff_monomial(T ** (20 - s))),
+                    equations[j, s].as_expr(),
+                )
+
+    def test_representative_profile_excludes_all_125_witness_assignments(self):
+        checked, failures = audit_case((1, 1, 6, 6, 6))
+        self.assertEqual(checked, 125)
+        self.assertEqual(failures, [])
+
+    def test_full_exact_groebner_audit(self):
+        result = run_audit()
+        self.assertEqual(result["unordered_multiplicity_profiles"], 18)
+        self.assertEqual(result["ordered_multiplicity_cases"], 373)
+        self.assertEqual(result["witness_assignments"], 46625)
+        self.assertEqual(result["unit_ideals"], 46625)
+        self.assertEqual(result["nonunit_or_degenerate_ideals"], 0)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
