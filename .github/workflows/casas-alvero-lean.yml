@@ -56,6 +56,7 @@ jobs:
           python3 research/casas-alvero/degree20-six-support-h3unit-verifier.py
           python3 research/casas-alvero/degree20_six_support_residue_audit.py
           python3 research/casas-alvero/degree20_caseC_d0e1_audit.py
+          python3 research/casas-alvero/degree20_six_support_small_degree_audit.py
       - name: Compile exact certificates
         run: |
           set -e
