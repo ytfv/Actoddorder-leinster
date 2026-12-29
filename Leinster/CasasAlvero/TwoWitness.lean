@@ -95,4 +95,139 @@ theorem equalWitnessRatio_power_positive
   rw [hEq]
   exact div_pos (neg_pos.mpr hL) hK
 
+
+/-- Interior binomial coefficients are at least their upper index:
+n.choose k ≥ n whenever 0 < k < n.
+
+The proof is the elementary Pascal-induction: the endpoint values are n,
+and an interior coefficient is the sum of two coefficients at the previous
+level. -/
+private theorem choose_ge_self_of_pos_lt (n k : ℕ)
+    (hk : 0 < k) (hkn : k < n) : n ≤ Nat.choose n k := by
+  induction n using Nat.strong_induction_on generalizing k with
+  | h n ih =>
+      cases n with
+      | zero => omega
+      | succ n =>
+          by_cases hk1 : k = 1
+          · subst k
+            simp
+          by_cases hkn' : k = n
+          · subst k
+            have hchoose : Nat.choose (n + 1) n = n + 1 := by
+              simpa using Nat.choose_succ_self_right n
+            omega
+          have hk2 : 1 < k := by omega
+          have hkn2 : k < n := by omega
+          have hleft : n ≤ Nat.choose n (k - 1) :=
+            ih n (by omega) (k - 1) (by omega) (by omega)
+          have hright : n ≤ Nat.choose n k :=
+            ih n (by omega) k (by omega) hkn2
+          have hrec : Nat.choose (n + 1) k =
+              Nat.choose n (k - 1) + Nat.choose n k := by
+            simpa using
+              (Nat.choose_eq_choose_pred_add (by omega : 0 < n + 1)
+                (by omega : 0 < k))
+          rw [hrec]
+          omega
+
+/-- The abstract equal-two-witness sign calculation applies to genuine
+binomial coefficients in every degree.  The four multiplicative identities
+are derived from Nat.choose_mul; the three size bounds follow from the
+elementary lower bound for interior binomial coefficients. -/
+theorem equalWitnessCoefficientSigns_binomial
+    (n i j k : ℕ)
+    (hi : 1 ≤ i) (hij : i < j) (hjk : j < k)
+    (hkn : k < n) (hk : 4 ≤ k) :
+    0 < 1 - (Nat.choose n j : ℚ) +
+        (Nat.choose n k : ℚ) * ((Nat.choose k j : ℚ) - 1) ∧
+      -(Nat.choose n i : ℚ) +
+        (Nat.choose n j : ℚ) * (Nat.choose j i : ℚ) +
+        (Nat.choose n k : ℚ) *
+          ((Nat.choose k i : ℚ) -
+            (Nat.choose k j : ℚ) * (Nat.choose j i : ℚ)) < 0 := by
+  let A : ℚ := Nat.choose n i
+  let B : ℚ := Nat.choose n j
+  let C : ℚ := Nat.choose n k
+  let p : ℚ := Nat.choose j i
+  let q : ℚ := Nat.choose k i
+  let r : ℚ := Nat.choose k j
+  let U : ℚ := Nat.choose (n - i) (j - i)
+  let V : ℚ := Nat.choose (n - i) (k - i)
+  let W : ℚ := Nat.choose (n - j) (k - j)
+  let S : ℚ := Nat.choose (k - i) (j - i)
+
+  have hA : 0 < A := by
+    dsimp [A]
+    exact_mod_cast (Nat.choose_pos (by omega : i ≤ n))
+  have hB : 0 < B := by
+    dsimp [B]
+    exact_mod_cast (Nat.choose_pos (by omega : j ≤ n))
+  have hU : 0 < U := by
+    dsimp [U]
+    exact_mod_cast (Nat.choose_pos (by omega : j - i ≤ n - i))
+
+  have hrNat : 4 ≤ Nat.choose k j := by
+    have hchoose := choose_ge_self_of_pos_lt k j (by omega) hjk
+    omega
+  have hr : (4 : ℚ) ≤ r := by
+    dsimp [r]
+    exact_mod_cast hrNat
+
+  have hWNat : 2 ≤ Nat.choose (n - j) (k - j) := by
+    have hchoose :=
+      choose_ge_self_of_pos_lt (n - j) (k - j) (by omega) (by omega)
+    omega
+  have hW : (2 : ℚ) ≤ W := by
+    dsimp [W]
+    exact_mod_cast hWNat
+
+  have hSNat : 2 ≤ Nat.choose (k - i) (j - i) := by
+    have hchoose :=
+      choose_ge_self_of_pos_lt (k - i) (j - i) (by omega) (by omega)
+    omega
+  have hS : (2 : ℚ) ≤ S := by
+    dsimp [S]
+    exact_mod_cast hSNat
+
+  have hBpNat :
+      Nat.choose n j * Nat.choose j i =
+        Nat.choose n i * Nat.choose (n - i) (j - i) :=
+    Nat.choose_mul (by omega)
+  have hCqNat :
+      Nat.choose n k * Nat.choose k i =
+        Nat.choose n i * Nat.choose (n - i) (k - i) :=
+    Nat.choose_mul (by omega)
+  have hCrNat :
+      Nat.choose n k * Nat.choose k j =
+        Nat.choose n j * Nat.choose (n - j) (k - j) :=
+    Nat.choose_mul (by omega)
+  have hVSNat :
+      Nat.choose (n - i) (k - i) * Nat.choose (k - i) (j - i) =
+        Nat.choose (n - i) (j - i) *
+          Nat.choose (n - j) (k - j) := by
+    have h := Nat.choose_mul (n := n - i) (k := k - i)
+      (s := j - i) (by omega)
+    have hleft : n - i - (j - i) = n - j := by omega
+    have hright : k - i - (j - i) = k - j := by omega
+    rw [hleft, hright] at h
+    exact h
+
+  have hBp : B * p = A * U := by
+    dsimp [A, B, p, U]
+    exact_mod_cast hBpNat
+  have hCq : C * q = A * V := by
+    dsimp [A, C, q, V]
+    exact_mod_cast hCqNat
+  have hCr : C * r = B * W := by
+    dsimp [B, C, r, W]
+    exact_mod_cast hCrNat
+  have hVS : V * S = U * W := by
+    dsimp [U, V, W, S]
+    exact_mod_cast hVSNat
+
+  simpa [A, B, C, p, q, r, U, V, W, S] using
+    equalWitnessCoefficientSigns A B C p q r U V W S
+      hA hB hU hW hr hS hBp hCq hCr hVS
+
 end Leinster.CasasAlvero
