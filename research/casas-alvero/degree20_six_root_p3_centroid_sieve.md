@@ -61,3 +61,12 @@ The finite partition step is also formalized in
 - check the order-11 endpoint values for (X^{11}(X-1)^9), and all proper endpoint Hasse checks for (X^2(X-1)^{18}).
 
 The theorem is a finite arithmetic certificate conditional on the p=17 profile list. The proof that the characteristic-zero counterexample transfers to the required characteristic-three residue model is not formalized in this file.
+
+
+The Lean certificate now also checks the generator itself: it returns exactly
+203 objects, has no duplicate block-list representations, and every output
+has nonempty blocks whose flattened labels sort to exactly
+`[0,1,2,3,4,5]`. Thus the finite computation covers the complete set of
+partitions of the six labelled multiplicities, rather than just validating
+the profiles that happened to be generated. The file prints the axioms for
+these three enumeration theorems as well as for the sieve results.
