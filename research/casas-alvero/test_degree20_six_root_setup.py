@@ -15,6 +15,7 @@ from degree20_six_root_setup import (
     root_positions,
     witness_assignments,
     witness_normalized_case_counts,
+    union_witness_equations,
 )
 
 
@@ -103,6 +104,22 @@ class SixRootSetupTests(unittest.TestCase):
             sp.Poly(380, x, y, z, modulus=p) - moment2,
         )
         self.assertEqual(at_centroid.mul_ground(2), -moment2)
+
+    def test_union_resultant_equations_encode_existential_witnesses(self):
+        x, y, z = sp.symbols("x y z")
+        p = 17
+        multiplicities = (1, 1, 6, 4, 4, 4)
+        products = union_witness_equations(multiplicities, p, (x, y, z))
+        self.assertEqual(len(products), 4)
+        for order, product_poly in zip(DERIVATIVE_ORDERS, products):
+            q = 20 - order
+            expected = sp.Poly(1, x, y, z, modulus=p)
+            for witness_root in range(6):
+                expected *= hasse_witness_equation(
+                    multiplicities, witness_root, order, p, (x, y, z)
+                )
+            self.assertEqual(product_poly, expected)
+            self.assertEqual(product_poly.total_degree(), 6 * q)
 
     def test_centroid_relation_is_exact_after_elimination(self):
         x, y, z = sp.symbols("x y z")
