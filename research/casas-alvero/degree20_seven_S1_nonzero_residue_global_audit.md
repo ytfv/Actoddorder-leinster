@@ -159,3 +159,27 @@ The verifier constructs \(K\) from the stated irreducible modulus, performs the 
 The calculation excludes every hypothetical S1 configuration with nonzero first residue \(a\), subject to the common integral root-factor construction and the exact recurrence data in the root-cluster bridge. It also independently shows that the four first-order residues obey \(c=d=a\) and \(e=a^{17}-a\).
 
 It does **not** close the zero first-residue chart \(a=0\). In that chart the residual polynomial has a simple zero, but a support witness with zero scaled residue may be either the exact center \(1\) or a nonzero exceptional displacement of higher valuation. Those possibilities need a separate higher-order argument; simple-root uniqueness cannot identify them without first establishing that both are roots of the common factor. No full S1, degree-20, or unrestricted Casas–Alvero proof is claimed.
+
+
+## Exact-centre witness cases
+
+The common residual polynomial only governs a support witness when its shift is a root of the degree-17 factor. A witness equal to the normalized centre \(1\) has shift zero and need not be a root of that factor. The verifier therefore covers these cases separately rather than treating every \(B,F\) as a root of \(P_q\).
+
+For the irreducible \(M(q)\) branch:
+- If \(f=0\) is exact-centre, the quadratic equation reduces to \(8B^2+3B+6=0\); the verifier checks \(\gcd(P_q,8X^2+3X+6)=1\).
+- If \(b=0\) is exact-centre, it checks \(\gcd(P_q,W)=1\).
+- If both are exact-centre, the quadratic obstruction is the nonzero constant \(6\).
+
+For \(q=2\), the companion exceptional-branch audit checks all \(16^2\) pairs of non-centre residual roots. Its old coordinate \(W=b/t\) is \(10B\), since \(t=2a\). Under this substitution its quadratic residual is
+\[
+8(10B)^2+11(10B)+(10F)^2+18(10F)+11
+=5\bigl(8B^2+3B+F^2+17F+6\bigr)
+\]
+in \(\mathbb F_{19}\). The present verifier adds the exact-centre cases by checking
+\[
+\gcd(2X^{17}+X-3,\,8X^2+3X+6)=
+\gcd(2X^{17}+X-3,\,X^2+17X+6)=1.
+\]
+If both are exact-centre, the residual is again \(6\ne0\).
+
+Thus the zero-shift alternatives for \(b\) and \(f\) are included in the nonzero-\(a\) exclusion. The separate \(a=0\) chart remains open.
