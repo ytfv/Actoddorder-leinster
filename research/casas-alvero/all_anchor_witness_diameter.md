@@ -76,19 +76,23 @@ Let \(A_0=1\) and \(A_k=\sum_{j<k}{k\choose j}A_j\). With
 \[
 |b_k|\leq A_kD_\alpha^k.
 \]
-A second induction gives \(A_k\leq 2^kk!\): indeed
+A sharper second induction gives \(A_k\leq (3/2)^kk!\). Indeed, assuming the bound for smaller indices,
 \[
-\frac{A_k}{k!}\leq
-2^k\sum_{h=1}^k\frac{1}{2^hh!}<2^k.
+\frac{A_k}{k!}\leq (3/2)^k\sum_{h=1}^k\frac{(2/3)^h}{h!}
+\leq (3/2)^k.
+\]
+For the last inequality, use \(h!\geq2^{h-1}\) to bound the sum by
+\[
+\frac23+2\sum_{h=2}^{\infty}3^{-h}=1.
 \]
 It follows that
 \[
 \left|{n\choose k}b_k\right|
-\leq {n\choose k}2^kk!D_\alpha^k
-\leq (2nD_\alpha)^k. \tag{5}
+\leq {n\choose k}(3/2)^kk!D_\alpha^k
+\leq ((3/2)nD_\alpha)^k. \tag{5}
 \]
 For a root \(z\ne0\), divide \(f(\alpha+z)=0\) by \(z^n\). If
-\(|z|>4nD_\alpha\), then \(q=2nD_\alpha/|z|<1/2\), and (5) yields
+\(|z|>3nD_\alpha\), then \(q=(3/2)nD_\alpha/|z|<1/2\), and (5) yields
 \[
 1\leq\sum_{k=1}^{n-1}q^k<\frac{q}{1-q}<1,
 \]
@@ -112,7 +116,7 @@ Here the local base field is \(\mathbb Q_p\) at a finite place and \(\mathbb R\)
 \boxed{0\leq h_{\rm diam}(\mathrm{Roots}(f))
 -h_{\rm diam}(W_\alpha)\leq\log(6n).} \tag{7}
 \]
-Thus the p-adic lower bounds in padic_cluster_depths.md transfer, up to an additive \(\log(8n)\), to the height of at most \(\delta+1\) explicitly selected derivative witnesses.
+Thus the p-adic lower bounds in padic_cluster_depths.md transfer, up to an additive \(\log(6n)\), to the height of at most \(\delta+1\) explicitly selected derivative witnesses.
 
 For example, if \(m_i\) are the distinct-root multiplicities and
 \(B=\sum_{i<j}m_im_j\), the checkpoint's cluster estimate gives
@@ -122,7 +126,7 @@ h_{\rm diam}(\mathrm{Roots}(f))\geq
 \frac{\log p}{n-p^{a-1}}
 \max\left(0,\frac{n(p^a-1)}2-\sum_i {m_i\choose2}\right).
 \]
-Combining with (7) gives the same lower bound minus \(\log(8n)\) for the small witness skeleton. The existing argument still has no sufficiently strong upper bound for this height.
+Combining with (7) gives the same lower bound minus \(\log(6n)\) for the small witness skeleton. The existing argument still has no sufficiently strong upper bound for this height.
 
 ## 5. Hostile checks and scope
 
@@ -133,7 +137,7 @@ Combining with (7) gives the same lower bound minus \(\log(8n)\) for the small w
 
 ## 6. Exact remaining obstacle
 
-The new theorem reduces all finite-place root-diameter information to at most \(\delta+1\) marked roots, where \(\delta=n-M\) is the deficiency of a maximum-multiplicity root, and controls the archimedean loss by \(\log(8n)\). It does **not** bound the projective height of those witnesses from above. Their algebraic heights can still grow, and the existing Hasse recurrence gives no contradiction with the p-adic lower bound.
+The new theorem reduces all finite-place root-diameter information to at most \(\delta+1\) marked roots, where \(\delta=n-M\) is the deficiency of a maximum-multiplicity root, and controls the archimedean loss by \(\log(6n)\). It does **not** bound the projective height of those witnesses from above. Their algebraic heights can still grow, and the existing Hasse recurrence gives no contradiction with the p-adic lower bound.
 
 A full proof by this route now needs a new global estimate on the witness skeleton—e.g. an upper bound for \(h_{\rm diam}(W_\alpha)\) in terms of \(n\) and the multiplicity profile that beats the p-adic lower bound, or an additional algebraic relation forcing the selected witnesses to collide at some place. Neither has been proved here. No full proof or counterexample is claimed.
 
