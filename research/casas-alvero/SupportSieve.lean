@@ -4,6 +4,9 @@ import Mathlib
 The proof of its applicability to Casas–Alvero is separate; this theorem
 certifies the finite combinatorial calculation, not the whole conjecture. -/
 
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+
 namespace CasasAlvero
 
 def supportIndices : List Nat := (List.range 18).map (fun i => i + 2)
@@ -32,11 +35,14 @@ def survivors : List (List Nat) :=
   filterPrime 20 17 (filterPrime 20 5 (filterPrime 20 2 (filterPrime 20 19 smallSupports)))
 
 theorem degree20_small_support_sieve : survivors = [] := by
-  native_decide
+  decide +kernel
 
 theorem intermediate_two_candidates :
     (filterPrime 20 5 (filterPrime 20 2 (filterPrime 20 19 smallSupports))) =
       [[4,10,19],[10,16,19]] := by
-  native_decide
+  decide +kernel
+
+#print axioms degree20_small_support_sieve
+#print axioms intermediate_two_candidates
 
 end CasasAlvero
