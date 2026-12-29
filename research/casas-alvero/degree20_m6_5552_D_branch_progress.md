@@ -26,3 +26,5 @@ Anchored mask5552 extra six rational tuples all first-digit impossible, simple u
 (3,0,18;18,3;18), [[15,5],[8,3],[9,3]],[8,2,14];
 (10,1,1;0,1;10), [[12],[18]],[18,0].
 All inconsistent. Trivial D branches verified; a0,D(b) independent N(b)=15 at b9,5 at b14, [4,13,4,0,17,0,...] at degree10 root, so only b1 survives. No full-mask claim.
+
+h51 extension field F19[a]/(a²+5a+17), (a,b,u;p,r;s)=(a,1,0;0,15a,7+7a), all used phases simple H0=1+a. Variables (a,7+7a,15a). J=[[6+16a,0,0],[14+14a,1+13a,0],[14+14a,0,8+15a],[0,18,3]], rhs=[13+8a,8+6a,5+18a,9+7a]. Exact row-reduction residual16+a nonzero. Excluded.
