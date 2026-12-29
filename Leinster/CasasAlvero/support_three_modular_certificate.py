@@ -37,10 +37,10 @@ def certificate(r: int, s: int, t: int, p: int) -> tuple[int, int, int]:
     middle = math.comb(20, s)
     cross = math.comb(t, s)
 
-    # d*C, d*B, d*A. Multiplying the two witness polynomials by d
+    # d*C, d*B, d*A. Multiplying both witness polynomials by d
     # changes their resultant only by a nonzero rational scalar.
     C = -d * top * w ** (20 - t)
-    B = d * (1 - beta) - (gamma - 1) * top * w ** (20 - t)
+    B = (1 - beta) - (gamma - 1) * top * w ** (20 - t)
     A = -d - B - C
 
     # d times the P(w)=0 equation after using H^[t]P(w)=0.
