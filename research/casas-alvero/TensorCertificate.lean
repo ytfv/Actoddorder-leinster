@@ -4,7 +4,7 @@ open scoped BigOperators
 namespace CasasAlvero.TensorCertificate
 
 section ProductState
-variable {ι α K : Type*} [Fintype ι] [Fintype α] [CommSemiring K]
+variable {ι α K : Type*} [Fintype ι] [Fintype α] [DecidableEq ι] [DecidableEq α] [CommSemiring K]
 
 noncomputable def tensorMatrix (M : ι → Matrix α α K) :
     Matrix (ι → α) (ι → α) K :=
