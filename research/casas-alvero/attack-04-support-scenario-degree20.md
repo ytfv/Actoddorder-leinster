@@ -1,4 +1,4 @@
-# Attack 04 — complete degree-20 support-triple exclusion
+# Attack 04B — complete degree-20 support-triple exclusion
 
 **Status:** exact finite-slice exclusion for every support of size three, in the three-distinct-nonzero-witness scenario. This is not a proof of the degree-20 case or of the full conjecture.  
 **Status date:** 2026-12-29.  
