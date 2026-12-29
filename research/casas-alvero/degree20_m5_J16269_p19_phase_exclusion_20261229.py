@@ -18,6 +18,9 @@ VARIABLE_INDEX = {i: j for j, i in enumerate(FREE_INDICES)}
 MAX_DEGREE = 3
 ZERO = (0, 0, 0, 0)
 
+assert sum(1 << (i - 5) for i in CENTROID_INDICES) == MASK
+assert set(range(5, 19)) - CENTROID_INDICES == set(FREE_INDICES)
+
 
 def add_poly(a: dict, b: dict, scale: int = 1) -> dict:
     out = dict(a)
