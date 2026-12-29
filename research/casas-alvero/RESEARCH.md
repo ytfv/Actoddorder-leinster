@@ -341,3 +341,8 @@ The remaining case-C review is therefore concentrated on the exceptional-shift v
 ### r=7 quadratic-lift audit status
 
 The p=5/p=19 mask census and residual polynomial are now independently reproduced (see `degree20_m6_r7_mask_audit.py`). The subsequent q^2 lift is not yet independently reproducible from the checkpoint as written: the normalization of `B_7,B_8,L_i,Q` relative to the mask recurrence, the q-scaling, and the exact DFS assignment predicates are not defined. A naive identification of `B_7,B_8` with the first-order mask coefficients is inconsistent with the stated `u(0)=0` relation for 73 of the 76 masks, so it is not the intended normalization. Do not treat the reported 31/43/76 exclusions as independently verified until those definitions and the exact verifier are recovered or derived.
+
+
+### Independent five-root high-order audit (29 Dec 2026)
+
+Added `degree20_five_root_high_derivative_audit.py` to the Casas–Alvero CI workflow. It reconstructs the five-root polynomial independently, computes Hasse derivatives from their coefficient formula, and checks orders 18, 17, and 16. All 375 witness assignments across the three surviving multiplicity profiles again have exact Gröbner basis ({1}). This independently cross-checks the existing orders-6/12/18 computation. The conclusion remains conditional on the degree-20 multiplicity and residue-fibre inputs; cases with six or more distinct roots remain open.
