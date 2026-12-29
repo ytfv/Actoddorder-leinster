@@ -1,6 +1,8 @@
-# Degree-20 seven-support S1 exclusion — complete independent reconstruction
+# Degree-20 seven-support S1 — specialist calculations pending independent proof audit
 
-Support \(S_1=(3,4,10,12,14,15,19)\). This audit concerns the specialist's newer exact-coincidence and exceptional-root analysis, not the earlier invalid raw quadratic scripts. Independent auditor reports both branches closed.
+Support \(S_1=(3,4,10,12,14,15,19)\). This document records a specialist's proposed exact-coincidence and exceptional-root argument. Its calculations are research leads, **not a complete independent reconstruction**. The closing claim in the earlier version that S1 was excluded (and that 57 of 68 masks were eliminated) is not accepted in the current proof ledger.
+
+The nonzero branch's terminal finite-field arithmetic has now been checked separately in degree20_seven_S1_corrected_resultant_audit.py, but only conditionally on the specialist's preceding reduction. That verifier does not establish that roots of the different Hasse derivatives lie in one common local polynomial. It also detects that the older \(Z^{17}+Z-2\) sweep is not the residual polynomial in the \(L=2\) chart: the latter is \(2Z^{17}+Z-3\), and the two share only \(Z-1\). The zero-residue branch, its eight-pattern enumeration, correction calculation, and prime-17 endpoint are still specialist-reported and lack a self-contained executable reproduction.
 
 ## Nonzero first residue a
 
@@ -23,4 +25,4 @@ is valid (the \(H_{19}\) term has valuation at least \(-1+34s>3s\)). At order \(
 
 For the first two exceptional patterns, \(w_3=w_{19}=1\) are an actual coincident witness. Now normalize at prime 17 by a maximal-norm root. Only indices 3 and 19 survive; common witness \(r\) gives normalized \(c_3=-r^3,c_{19}=-r^{19}\) (all \(\binom{19}{m}\) for \(m=3,4,10,12,14,15\) vanish mod17). Ordinary polynomial is \(x^{20}-r^3x^{17}-3r^{19}x\). If \(r=0\) there is no unit root; otherwise \(f(r)=-3r^{20}\ne0\), contradiction.
 
-Both cases excluded. Thus 57 of the 68 initially remaining size-seven support masks are now independently excluded; 11 remain. Degree 20 and the full conjecture remain unresolved.
+**Status: not yet independently established.** The specialist's derivation reports both branches excluded, but the zero-residue calculations and prime-17 endpoint have not been independently reconstructed. The nonzero branch's terminal resultant is checked only under the proposed \(c=d=e=a\), \(L=2\), and common-residual-root hypotheses; the derivation of those hypotheses and the Hensel bridge remain proof obligations. Accordingly, this note does not certify S1 as excluded and does not support the numerical claim that 57 of 68 masks have been eliminated. Degree 20 and the full conjecture remain unresolved.
