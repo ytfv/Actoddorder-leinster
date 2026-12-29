@@ -757,7 +757,7 @@ lemma pow_trace_two (X : CM 2) (hd : X.det = 1) :
     (X ^ 2).trace = X.trace ^ 2 - 2 := by
   simp [Matrix.trace, Matrix.diag, Matrix.det_fin_two, Matrix.mul_apply,
     Fin.sum_univ_two, pow_two] at hd ⊢
-  linear_combination 2 * hd
+  linear_combination -2 * hd
 
 lemma ch_two (X : CM 2) (hd : X.det = 1) :
     X ^ 2 + 1 = X.trace • X := by
@@ -774,9 +774,11 @@ lemma fifteenth_power (X : CM 2) (hd : X.det = 1) (ht : (X ^ 4).trace = X.trace)
   have h : (X.trace - 2) * ((X.trace + 1) * (X.trace ^ 2 + X.trace - 1)) = 0 := by
     linear_combination ht
   have hch := ch_two X hd
+  have combine (t : ℂ) (Y : CM 2) : t • Y + Y = (t + 1) • Y := by
+    rw [add_smul, one_smul]
   rcases mul_eq_zero.mp ((mul_eq_zero.mp h).resolve_left (sub_ne_zero.mpr hn)) with h₃ | h₅
   · have hc : X ^ 2 + X + 1 = 0 := by
-      rw [add_right_comm, hch, ← add_one_smul, h₃, zero_smul]
+      rw [add_right_comm, hch, combine, h₃, zero_smul]
     have h3 : X ^ 3 = 1 := by
       calc
         X ^ 3 = (X ^ 2 + X + 1) * (X - 1) + 1 := by noncomm_ring
@@ -787,7 +789,7 @@ lemma fifteenth_power (X : CM 2) (hd : X.det = 1) (ht : (X ^ 4).trace = X.trace)
         _ = ((X ^ 2) ^ 2 + 1) + (X ^ 2 + 1) * X + X ^ 2 := by noncomm_ring
         _ = (X.trace ^ 2 + X.trace - 1) • (X ^ 2) := by
           rw [ch_two _ hs, pow_trace_two _ hd, hch, smul_mul_assoc, ← pow_two,
-            ← add_smul, ← add_one_smul]
+            ← add_smul, combine]
           congr 1
           ring
         _ = 0 := by rw [h₅, zero_smul]
@@ -851,7 +853,11 @@ lemma U_int_mem {H : Subgroup S} {x : ℚ} (hx : U x ∈ H) (m : ℤ) :
     have he (y : ℚ) : U (-y) = (U y)⁻¹ := by
       apply eq_inv_of_mul_eq_one_left
       rw [← U_add, neg_add_cancel, U_zero]
-    simpa [neg_mul, he] using H.inv_mem (aux (n + 1))
+    have hn : (↑(Int.negSucc n) : ℚ) * x = -((↑(n + 1 : ℕ) : ℚ) * x) := by
+      simp
+      ring
+    rw [hn, he]
+    exact H.inv_mem (aux (n + 1))
 
 lemma rescale (b : S) (c k : ℚ) (hc : c ≠ 0) (hk : k ≠ 0) (hb : b * U c = U (k*c) * b) :
     b * U (c/k) = U c * b := by
@@ -870,7 +876,9 @@ lemma rescale (b : S) (c k : ℚ) (hc : c ≠ 0) (hk : k ≠ 0) (hb : b * U c = 
   apply Subtype.ext
   ext i j
   simp only [coord]
-  fin_cases i <;> fin_cases j <;> simp [U, hz, he] <;> field_simp <;> ring
+  fin_cases i <;> fin_cases j <;> simp [U, hz, he]
+  field_simp
+  ring
 
 lemma translations_of_square_powers (H : Subgroup S) (c : ℚ) (hc : c ≠ 0)
     (hu : U c ∈ H)
@@ -893,5 +901,104 @@ lemma translations_of_square_powers (H : Subgroup S) (c : ℚ) (hc : c ≠ 0)
   rw [heq] at hz
   exact hz
 
+end
+end Springer
+
+namespace Springer
+open Matrix
+noncomputable section
+variable {G : Type*} [Group G]
+
+lemma Equivalent.equal_images {ρ σ : G →* CM 2} (e : Equivalent ρ σ)
+    (x y : G) : ρ x = ρ y ↔ σ x = σ y := by
+  obtain ⟨P, Q, _, hqp, he⟩ := e
+  rw [he x, he y]
+  constructor
+  · intro h
+    rw [h]
+  · intro h
+    have cancel (X : CM 2) : Q * (P * X * Q) * P = X := by
+      rw [← mul_assoc, ← mul_assoc, hqp, one_mul, mul_assoc, hqp, mul_one]
+    exact (cancel _).symm.trans ((congrArg (fun Z => Q * Z * P) h).trans (cancel _))
+
+lemma lift_eq (φ : G →* S) (x y : G) :
+    complexify φ x = complexify φ y ↔ φ x = φ y := by
+  constructor
+  · intro e
+    apply Subtype.ext
+    ext i j
+    have he := congrArg (fun A : CM 2 => A i j) e
+    simp only [complexify_entry] at he
+    exact_mod_cast he
+  · intro e
+    ext i j
+    rw [complexify_entry, complexify_entry, e]
+
+lemma eq_in_form {ρ : G →* CM 2} {φ : G →* S}
+    (e : Equivalent ρ (complexify φ)) (x y : G) :
+    ρ x = ρ y ↔ φ x = φ y :=
+  (e.equal_images x y).trans (lift_eq φ x y)
+
+/-- Every positive integer square acts by conjugation on the upper shear. -/
+lemma scale_one (n : ℕ) (hn : 0 < n) :
+    ∃ b : S, b * U 1 = (U 1) ^ (n ^ 2) * b := by
+  have hn' : (n : ℚ) ≠ 0 := by exact_mod_cast hn.ne'
+  let b : S := ⟨!![(n : ℚ), 0; 0, (n : ℚ)⁻¹], by simp [Matrix.det_fin_two, hn']⟩
+  refine ⟨b, ?_⟩
+  rw [U_nat]
+  apply Subtype.ext
+  ext i j
+  simp only [coord]
+  fin_cases i <;> fin_cases j <;> simp [b, U] <;> field_simp
+
+theorem powers_of_quotient (h : SpringerProperty G)
+    {ρ : G →* CM 2} (hi : Irred ρ)
+    (hq : ∃ N : Subgroup G, ∃ _ : N.Normal, Nonempty (G ⧸ N ≃* S)) :
+    SquarePowers ρ := by
+  obtain ⟨N, hN, ⟨e⟩⟩ := hq
+  let φ := e.toMonoidHom.comp (QuotientGroup.mk' N)
+  have hs : Function.Surjective φ :=
+    e.surjective.comp (QuotientGroup.mk'_surjective N)
+  obtain ⟨u, hu⟩ := hs (U 1)
+  have he := (h 2 (by decide)).2 _ _ hi (complexify_irred φ hs)
+  refine ⟨u, ?_, fun n hn => ?_⟩
+  · intro h₀
+    have hf := (eq_in_form he u 1).mp (h₀.trans (map_one ρ).symm)
+    rw [map_one, hu] at hf
+    have hb := congrArg (fun a : S => a 0 1) hf
+    exact one_ne_zero (show (1 : ℚ) = 0 from hb)
+  · obtain ⟨b, hb⟩ := scale_one n hn
+    obtain ⟨x, hx⟩ := hs b
+    refine ⟨x, ?_⟩
+    rw [← map_pow, ← map_mul, ← map_mul, eq_in_form he, map_mul, map_mul, map_pow, hx, hu]
+    exact hb
+
+theorem surjective_form_of_powers (h : SpringerProperty G)
+    {ρ : G →* CM 2} (hi : Irred ρ) (hs : SquarePowers ρ) :
+    ∃ φ : G →* S, Equivalent ρ (complexify φ) ∧ Function.Surjective φ := by
+  obtain ⟨u, hne, hp⟩ := hs
+  have ht := unipotent_from_powers h u hne hp
+  obtain ⟨φ, a, c, e, hc, hu, ha⟩ := rational_form_of_unipotent h hi u hne ht
+  have hp' (n : ℕ) (hn : 0 < n) :
+      ∃ b ∈ φ.range, b * U c = (U c) ^ (n ^ 2) * b := by
+    obtain ⟨b, hb⟩ := hp n hn
+    refine ⟨φ b, ⟨b, rfl⟩, ?_⟩
+    rw [← map_pow, ← map_mul, ← map_mul, eq_in_form e, map_mul, map_mul, map_pow, hu] at hb
+    exact hb
+  have ht' := translations_of_square_powers φ.range c hc ⟨u, hu⟩ hp'
+  refine ⟨φ, e, MonoidHom.range_eq_top.mp ?_⟩
+  exact generate φ.range ht' (φ a) ⟨a, rfl⟩ (by rw [ha]; exact one_ne_zero)
+
+/-- The full quotient statement is equivalent to a single conjugacy condition
+    in the image of any irreducible representation of degree two. -/
+theorem quotient_iff_square_powers (h : SpringerProperty G)
+    {ρ : G →* CM 2} (hi : Irred ρ) :
+    (∃ N : Subgroup G, ∃ _ : N.Normal, Nonempty (G ⧸ N ≃* S)) ↔
+      SquarePowers ρ := by
+  refine ⟨powers_of_quotient h hi, fun hp => ?_⟩
+  obtain ⟨φ, _, hs⟩ := surjective_form_of_powers h hi hp
+  exact ⟨φ.ker, inferInstance, ⟨QuotientGroup.quotientKerEquivOfSurjective φ hs⟩⟩
+
+#print axioms quotient_iff_square_powers
 end
 end Springer
