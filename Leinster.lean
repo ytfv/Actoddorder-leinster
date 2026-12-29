@@ -1,4 +1,4 @@
-import Leinster.CasasAlvero.Basic
+import Leinster.CasasAlvero
 import Leinster.CorrectionReduction
 import Leinster.Basic
 import Leinster.Standard
@@ -25,7 +25,6 @@ import Leinster.SemidirectCenter
 import Leinster.CyclicSquarePell
 import Leinster.CyclicNormalSum
 import Leinster.CyclicSquareCorrectionPrime
-
 
 import Leinster.CorrectionSearch
 
