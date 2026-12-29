@@ -1,4 +1,4 @@
-# Attack 05 — exclude the equal five-root degree-20 profile
+# Attack 05A — exclude the equal five-root degree-20 profile
 
 **Status:** unconditional exact algebraic exclusion of the single degree-20
 multiplicity profile \((4,4,4,4,4)\). This argument does not use the claimed
