@@ -330,6 +330,7 @@ function selfTest() {
   const a = [1, 1, 0, 0, 0, 0, 0];
   const result = completeDiagonal(A, a);
   if (!result.ok) throw new Error("K7 self-test failed: " + result.reason);
+  if (result.rootParity !== 0) throw new Error("root-vector parity helper failed");
   if (result.diagonal.some((x) => x !== 1)) {
     throw new Error("K7 self-test returned the wrong diagonal");
   }
