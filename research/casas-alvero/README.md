@@ -136,6 +136,7 @@ Primary source and provenance: V. Jandhyala, [Root multiplicities of hypothetica
 - `degree20-m6-linear-obstruction.md` records the cyclotomic first-order test: 75 of 182 first-unit-index-six patterns are eliminated; 107 remain.
 - `support_scenario_degree20_all_triples.py` runs the exact resultant/gcd calculation for all 816 support triples and three distinct nonzero witnesses. Use `--min-first-exponent 3` to reproduce the 680-case extension.
 - `degree20_four_root_exclusion.py` is the independent four-root profile exclusion. Its exact modular resultant certificates are listed in Attack 04.
+- [Attack 08: exact high-exponent support-four families](attack-08-high-exponent-support-four.md) excludes 42 support-four sets in characteristic zero, for all witness patterns on those supports. See the [exact SymPy scan](degree20_support_four_high_exponent_families.py) and [regression tests](test_degree20_support_four_high_exponent_families.py).
 - The supplementary [four-term witness-scenario scan](supplement-four-term-witness-slice.md) independently excludes all six three-witness partitions for the 15 supports \((2,3,4,m_4)\), \(5\leq m_4\leq19\), by exact rational resultants. For \((2,3,4,5)\), all four projective charts of the all-distinct system are also unit ideals over \(\mathbb F_{1009}\), using the integral-chart reduction lemma. This is a cross-check of a small slice of the already completed support-size-four exclusion, not the next open support target.
 
 
