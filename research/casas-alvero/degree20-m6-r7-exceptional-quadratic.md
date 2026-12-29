@@ -1,87 +1,70 @@
-# Degree 20, multiplicity six: the exceptional first-unit-index-seven case
+# Degree 20, multiplicity six: audit of the exceptional first-unit-index-seven case
 
-**Status:** exact necessary-condition reduction for one of the 80 cases in the multiplicity-six two-prime sieve. It removes four of eight p=5 witness-label patterns. It does not exclude the case, the full multiplicity-six branch, degree 20, or the unrestricted conjecture.
+**Status:** exact coefficient and residue census, with one valid first-slope consequence. This does not eliminate any p=5 label pattern or exclude the case.
 
 ## 1. The exceptional case
 
-The exact (19^2, 5) sieve for a root of multiplicity six leaves 347 witness-pattern sets. There are 80 with first unit index \(r=7\). For 79, the lowest homogeneous part of the centroid equation is linear. There is exactly one exception:
+The exact (19^2, 5) sieve for a root of multiplicity six leaves 347 witness-pattern sets. There are 80 with first unit index \(r=7\). For 79, the lowest homogeneous part of the centroid equation is linear. The unique exception is
 \[
 J=(6,7,8,9,10,11,12,13,14).
 \]
-Its free witness variables are \(y_{15},y_{16},y_{17},y_{18}\), and the lowest homogeneous part has degree two.
+Its free witness variables are \(y_{15},y_{16},y_{17},y_{18}\), and its lowest homogeneous part has degree two.
 
-The script degree20_m6_r7_exceptional_quadratic.py reconstructs the 80-case census from the repository's exact sieve, builds the sparse centroid polynomial, and checks its expansion at deterministic points against direct witness recursion.
+The accompanying Python script reconstructs the 80-case census, builds the sparse centroid polynomial, and checks its expansion at deterministic points against direct witness recursion.
 
-## 2. First-slope root cluster
+## 2. The first-slope calculation
 
-For \(r=7\), the first Newton slope is \(1/(19-r)=1/12\). The nonzero first-scale witness residues lie in \(\mu_{12}\), the twelfth roots of unity in \(\overline{\mathbb F}_{19}\). A zero first-scale residue places the corresponding witness in the higher-valuation cluster.
+For \(r=7\), the first Newton slope is \(1/(19-r)=1/12\). The nonzero first-scale witness residues lie in \(\mu_{12}\), while a zero first-scale residue means the corresponding witness lies in the higher-valuation cluster. The Newton polygon puts the selected multiplicity-six root and at most one further root in that cluster.
 
-The Newton polygon has a zero-residue cluster of total multiplicity \(r=7\). The selected characteristic-zero root already has multiplicity six, so this cluster contains at most one further root counted with multiplicity. In particular, it has at most two distinct characteristic-zero roots. This is the cluster-count input used below; it is separate from the finite-field computation.
-
-## 3. Three successive initial forms
-
-Write the centroid equation as \(E(y_{15},y_{16},y_{17},y_{18})=0\), with coefficients reduced modulo 19. The exact first nonzero homogeneous part is
+The exact first nonzero homogeneous part of the centroid equation modulo 19 is
 \[
 Q_2=y_{17}^2+17y_{17}y_{18}
    =y_{17}(y_{17}+17y_{18}).
 \]
-If \(y_{17}\ne0\), then \(y_{18}\ne0\) and
+If the first-scale residue of \(y_{17}\) were nonzero, the equation would force the first-scale residue of \(y_{18}\) to be nonzero and
 \[
 y_{17}/y_{18}=-17=2\pmod {19}.
 \]
-But \(2^{12}=11\ne1\pmod {19}\), so \(2\notin\mu_{12}\). Hence \(y_{17}=0\).
-
-After setting \(y_{17}=0\), the next nonzero homogeneous part is
+But \(2^{12}=11\ne1\pmod {19}\), so \(2\notin\mu_{12}\). Therefore the valid conclusion is:
 \[
-Q_3=y_{16}^3+16y_{16}^2y_{18}
-   =y_{16}^2(y_{16}+16y_{18}).
+\boxed{\text{the order-17 witness has zero first-scale residue.}}
 \]
-A nonzero \(y_{16}\) would force \(y_{16}/y_{18}=-16=3\), while
-\(3^{12}=11\ne1\pmod {19}\). Thus \(y_{16}=0\).
 
-After also setting \(y_{16}=0\), the next nonzero homogeneous part is
+This does **not** say that its characteristic-zero witness is the selected root \(0\). It may be the additional inner root \(\omega\). A single witness in the inner cluster imposes no restriction on its p=5 label.
+
+## 3. Why the tempting next step is not yet valid
+
+If one formally sets \(y_{17}=0\) in the sparse polynomial, its next homogeneous part is
 \[
-Q_4=16y_{15}^4+12y_{15}^3y_{18}
-   =y_{15}^3(16y_{15}+12y_{18}).
+Q_3=y_{16}^3+16y_{16}^2y_{18}.
 \]
-A nonzero \(y_{15}\) would force
+After also formally setting \(y_{16}=0\), the next part is
 \[
-y_{15}/y_{18}=-12/16=4\pmod {19}.
+Q_4=16y_{15}^4+12y_{15}^3y_{18}.
 \]
-Since \(4^{12}=7\ne1\pmod {19}\), we obtain \(y_{15}=0\).
+The coefficients are exactly verified by the script. However, these are **formal specialisations**, not consequences for a hypothetical counterexample: a zero first-scale residue can be the nonzero inner root \(\omega\), and the terms involving \(\omega\) must be retained in a higher-scale lift. Simply substituting \(y_{17}=0\) and proceeding to \(Q_3\) would discard that branch.
 
-Therefore the first-scale reductions of the witnesses for orders \(15,16,17\) all lie in the zero-residue cluster. Since that cluster contains at most two distinct characteristic-zero roots, the three corresponding p=5 labels can take at most two distinct values. The order-18 witness is not included in this cluster conclusion: \(y_{18}\) is not forced to vanish.
+## 4. Exact p=5 label census
 
-## 4. Exact p=5 label filter
-
-The exact p=5 recursion and the condition \(s_k=c_0\) for \(k\in J\) leave these eight possibilities for \((s_{15},s_{16},s_{17},s_{18})\):
+The exact p=5 recursion and the condition \(s_k=c_0\) for \(k\in J\) leave eight possibilities for \((s_{15},s_{16},s_{17},s_{18})\):
 \[
 \begin{gathered}
 (0,0,0,0),\ (0,0,1,1),\ (0,1,0,-1),\ (0,1,-1,0),\\
 (0,1,-1,1),\ (0,1,-1,-1),\ (0,-1,0,0),\ (0,-1,1,1).
 \end{gathered}
 \]
-Four have three distinct labels among the first three coordinates and are impossible by the two-root cluster bound. The four remaining patterns are
-\[
-\boxed{
-(0,0,0,0),\quad
-(0,0,1,1),\quad
-(0,1,0,-1),\quad
-(0,-1,0,0).
-}
-\]
-This is a one-way filter: every actual witness assignment must survive it, but surviving label patterns are not asserted to lift.
+Since only the order-17 witness has been shown to lie in the inner cluster, none of these eight patterns is removed by the current calculation.
 
 ## 5. Reproduction
 
 From the repository root:
 \`\`\`sh
 python3 research/casas-alvero/degree20_m6_r7_exceptional_quadratic.py
-python3 -m unittest -v research/casas-alvero/test_degree20_m6_r7_exceptional_quadratic.py
+python -m unittest -v research/casas-alvero/test_degree20_m6_r7_exceptional_quadratic.py
 \`\`\`
 
-The script uses the existing exact p=19 polynomial builder and p=5 witness-label sieve. It verifies the three homogeneous forms and the complete eight-pattern p=5 census by assertions.
+The script checks the complete r=7 count, the unique nonlinear case, all three coefficient expressions (with the latter two marked as formal specialisations), and the eight p=5 labels.
 
-## 6. What remains open
+## 6. Remaining task
 
-This calculation only treats the unique nonlinear-initial-form case among the 80 \(r=7\) patterns. It leaves four p=5 label patterns for that case, all 79 linear \(r=7\) cases, every \(r=8,\ldots,14\) case, and every multiplicity-five-or-less case. The multiplicity cap \(M\le6\) itself is still conditional on the external, computer-assisted degree-20 preprint and its independent audit. No degree-20 conclusion is claimed.
+The next meaningful step is a genuine higher-scale analysis of the inner root \(\omega\), retaining its nonzero valuation rather than setting it to zero. This note leaves all eight p=5 label patterns alive. The other 79 r=7 cases, every r=8 through 14 case, multiplicity at most five, and the independent audit of the external degree-20 multiplicity bound also remain open. No degree-20 or general Casas–Alvero proof is claimed.
