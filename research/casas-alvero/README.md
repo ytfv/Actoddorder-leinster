@@ -125,6 +125,7 @@ Primary source and provenance: V. Jandhyala, [Root multiplicities of hypothetica
 - `degree20_multiplicity_sieve.py` implements the 5-adic/19-adic necessary-condition sieve for multiplicities 6, 7 and 8. It is a filter only; surviving sets are not counterexamples.
 - `degree20_four_root_exclusion.py` gives exact rational polynomials and independent mod-19 coprimality checks for all 22 normalized four-root assignments. Run `python3 degree20_four_root_exclusion.py` and `python3 -m unittest -v test_degree20_four_root_exclusion.py`.
 - `degree20_five_root_exclusion.py` checks all 46,625 five-root witness assignments by exact Gröbner bases over Q; `test_degree20_five_root_exclusion.py` also verifies the Hasse root-difference identity directly.
+- `degree20_five_root_modular_screen.py` and `degree20_five_root_modular_screen_sympy.py` provide an independent finite-field cross-check of 20,000 canonical witness systems over F_19, F_23 and F_17. The test compares the selected coprime-resultant certificate for every case; see `attack-05-five-root-modular-crosscheck.md`.
 
 
 ## Additional degree-20 computations
