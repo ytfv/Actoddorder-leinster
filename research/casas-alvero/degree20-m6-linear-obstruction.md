@@ -78,6 +78,6 @@ python3 research/casas-alvero/degree20_multiplicity_sieve.py --m 6
 python3 research/casas-alvero/degree20_m6_linear_test.py --json m6_linear_audit.json
 \`\`\`
 
-The first script reproduces the m=7 and m=8 published control counts. The second checks \(\operatorname{ord}_{13}(19)=12\), recomputes the 182 cases, asserts linearity and support size at most five, and writes every surviving case and its exact linear form when the --json option is supplied.
+The first script reproduces the m=7 and m=8 counts reported in Jandhyala's unaudited, primarily AI-generated Hexagon submission; matching these counts is a regression check, not independent validation of the source proof. The second checks \(\operatorname{ord}_{13}(19)=12\), recomputes the 182 cases, asserts linearity and support size at most five, and writes every surviving case and its exact linear form when the --json option is supplied.
 
 The sparse polynomial construction was cross-checked against direct symbolic expansion for representative cases. A full independent implementation and higher-order lifts are still required before this can be treated as a proof certificate.
