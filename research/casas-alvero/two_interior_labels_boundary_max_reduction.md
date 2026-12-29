@@ -1,4 +1,4 @@
-# Two interior labels with a boundary maximum: reduction to a one-dimensional descent-set obstruction
+# Two interior labels with a boundary maximum: partial descent-set reduction and its obstruction
 
 **Status.** A proved reduction and a precise remaining case, not a full exclusion. It uses the marked-witness/descent-set identity in RESEARCH.md and the boundary-witness lemma in pairwise_pascal_witness_obstruction.md.
 
@@ -16,9 +16,9 @@ Put h=f^(M). It has degree δ and the same centroid 0 as f. For every s=0,…,δ
 h^{(s)}(0)=0\quad\text{or}\quad h^{(s)}(w)=0.
 \tag{2}
 \]
-In particular, h(0)=0 or h(w)=0.
+The top derivative h^(δ−1) is a nonzero constant multiple of X, so its unique root is 0. Thus the witness for s=δ−1 is necessarily 0.
 
-The marked-witness recurrence from RESEARCH.md applies to h: normalize h to be monic and write
+Normalize h to be monic and write
 \[
 h(X)=\sum_{m=0}^{\delta}\binom{\delta}{m}b_mX^{\delta-m},
 \qquad b_0=1,\quad b_1=0.
@@ -33,37 +33,26 @@ Let T={m:r_m=w}. If r_m=0 then b_m=0; if r_m=w then b_m=z_mw^m, where
 z_m=-\sum_{j\in\{0\}\cup T,\ j<m}\binom mj z_j,
 \qquad z_0=1.
 \]
-The descent-set identity recorded in RESEARCH.md gives
-\[
-\sum_{m\in\{0\}\cup T}\binom\delta m z_m
-=(-1)^{|T|}\beta_\delta(T),
-\tag{4}
-\]
-where βδ(T) is the positive number of permutations of δ with descent set exactly T.
 
-If h(w)=0, then evaluating the displayed Taylor expansion at w and using (4) gives
-\[
-0=h(w)=w^\delta(-1)^{|T|}\beta_\delta(T),
-\]
-impossible. Therefore h(w)≠0 and (2) forces h(0)=0. The top derivative h^(δ−1) has its unique root at the centroid 0, so the witness for m=1 is 0; h(0)=0 makes the witness for m=δ also 0. Consequently
-\[
-T\subseteq\{2,3,\ldots,\delta-1\}.
-\tag{5}
-\]
-If T is empty, (3) gives h(X)=X^δ. Integrating M times shows
-\[
-f(X)=C X^n+\sum_{j=1}^{M-1}c_jX^j
-\]
-in centroid coordinates. The boundary root A is nonzero and has multiplicity M, but this polynomial has at most M monomials; the sparse-root multiplicity lemma bounds every nonzero root multiplicity by M−1. Contradiction.
+There are two genuinely different branches.
 
-Thus any hypothetical two-interior-label configuration in this case must have a **nonempty** set T⊆{2,…,δ−1}, and it necessarily satisfies
-\[
-h(w)=(-1)^{|T|}\beta_\delta(T)w^\delta\ne0.
-\tag{6}
-\]
+1. **If h(0)=0**, then r_δ=0, so δ∉T. Also r_1=0 from the top derivative, hence 1∉T. Therefore T⊆{2,…,δ−1}. The descent-set identity recorded in RESEARCH.md applies in this case and gives
+   \[
+   h(w)=w^\delta\sum_{m\in\{0\}\cup T}\binom\delta m z_m
+   =(-1)^{|T|}\beta_\delta(T)w^\delta.
+   \]
+   If T is nonempty this is nonzero, since βδ(T) counts permutations with descent set exactly T. If T is empty, h(X)=X^δ. Integrating M times then gives
+   \[
+   f(X)=C X^n+\sum_{j=1}^{M-1}c_jX^j
+   \]
+   in centroid coordinates. The boundary root A is nonzero and has multiplicity M, but this polynomial has at most M monomials; the sparse-root multiplicity lemma bounds every nonzero root multiplicity by M−1. This is impossible. Thus the branch h(0)=0 forces T nonempty and h(w)≠0.
+
+2. **If h(w)=0**, then r_δ=w and δ∈T. The descent-set identity does not give a contradiction: βδ(T)=0 whenever T contains δ, because a permutation of δ has no descent at position δ. This is a real obstruction to the tempting shortcut. For example, h(X)=X²−1 has centroid 0, h(1)=0, and h′(0)=0; it realizes the two-point derivative pattern for δ=2. It is not being claimed to arise from a CA polynomial f, but it proves that the descent-set argument alone cannot rule out this branch.
+
+So the exact reduction is the dichotomy h(0)=0 (where the empty-T case is excluded) or h(w)=0 (where the current descent-set positivity argument is silent). No conclusion that h(w)≠0 is valid without first excluding the second branch.
 
 ## Exact remaining obstacle
 
-The remaining case is not eliminated by (6). The second interior root b=w is a root of f but not of h=f^(M), and the boundary maximum root A has multiplicity M. In centroid coordinates, f is the M-fold antiderivative of h plus a polynomial of degree at most M−1. The boundary multiplicity imposes M Taylor conditions at A, while f(0)=f(w)=0 impose two more constraints. A proof now needs to show that these conditions are incompatible with the explicit nonempty-T coefficients in (3)–(6), or produce an exact exceptional configuration. The descent-set identity alone only proves h(w)≠0; that is compatible with f(w)=0 when the multiplicity of w in f is less than M.
+In the h(0)=0 branch, the nonempty-T formula is compatible with f(w)=0 because the multiplicity of w in f may be less than M. In the h(w)=0 branch, the coefficient recurrence permits T containing δ and the descent-set count vanishes. The unresolved task is to combine the M-fold integration constraints, the boundary multiplicity at A, and f(0)=f(w)=0 to exclude both branches or exhibit a genuine CA configuration.
 
 This is a focused route to exclude the two-interior-label case with a boundary maximum. It is not yet a theorem excluding that case, and no claim is made for three or more interior labels.
