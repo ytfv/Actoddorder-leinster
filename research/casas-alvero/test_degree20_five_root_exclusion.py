@@ -6,6 +6,7 @@ from degree20_five_root_exclusion import (
     X,
     Y,
     audit_case,
+    canonical_witness_assignments,
     five_root_profiles,
     ordered_five_root_cases,
     root_difference_equations,
@@ -40,17 +41,31 @@ class DegreeTwentyFiveRootExclusionTests(unittest.TestCase):
                     equations[j, s].as_expr(),
                 )
 
-    def test_representative_profile_excludes_all_125_witness_assignments(self):
+    def test_32_normalized_assignments_cover_all_125_original_assignments(self):
+        canonical = set(canonical_witness_assignments())
+        self.assertEqual(len(canonical), 32)
+        for assignment in __import__('itertools').product(range(5), repeat=3):
+            first = next((j for j in assignment if j != 0), None)
+            if first is None:
+                reduced = (0, 0, 0)
+            else:
+                remaining = [j for j in range(1, 5) if j != first]
+                relabel = {0: 0, first: 1}
+                relabel.update({old: new for new, old in enumerate(remaining, start=2)})
+                reduced = tuple(relabel[j] for j in assignment)
+            self.assertIn(reduced, canonical)
+
+    def test_representative_profile_excludes_all_32_normalized_assignments(self):
         checked, failures = audit_case((1, 1, 6, 6, 6))
-        self.assertEqual(checked, 125)
+        self.assertEqual(checked, 32)
         self.assertEqual(failures, [])
 
     def test_full_exact_groebner_audit(self):
         result = run_audit()
         self.assertEqual(result["unordered_multiplicity_profiles"], 84)
         self.assertEqual(result["ordered_multiplicity_cases"], 885)
-        self.assertEqual(result["witness_assignments"], 110625)
-        self.assertEqual(result["unit_ideals"], 110625)
+        self.assertEqual(result["witness_assignments"], 28320)
+        self.assertEqual(result["unit_ideals"], 28320)
         self.assertEqual(result["nonunit_or_degenerate_ideals"], 0)
 
 
