@@ -32,7 +32,7 @@ h(X)=X^{17}-2(X^{16}+X^{15}+\cdots+X^2)-4X+4.
 \]
 The degree-17 factor h is irreducible over F19 (Rabin check in the script). Hence there are exactly two cases: d=1, or d has degree 17 over F19.
 
-The quadratic homogeneous part of the parent equation G=f(1)/19, computed in degree20-six-support-taylor-audit.py, is
+The raw quadratic homogeneous part of the parent equation G=f(1)/19, computed in degree20-six-support-taylor-audit.py, is
 \[
 Q(a,b,c,d,e)=
 2a^2+13ab+7ac+3bc+17d^2+14ad+3bd+9cd+11e^2+16de.
@@ -49,9 +49,7 @@ Its squarefree part has degree 15 and splits over F_(19^6). The exact enumeratio
 \[
 (a,b,c)\in(\{0\}\cup\operatorname{Roots}(R_1))^3
 \]
-against 4a+17b+18c+18=0. There are exactly 16 centroid-compatible triples. Q vanishes on exactly one: (a,b,c)=(1,1,1). On the other 15, Q is nonzero.
-
-The root r=1 of R_1 is simple, since R_1'(1)=1 mod 19. Thus the all-one residue tuple a=b=c=d=e=1 has a unique Hensel lift: all five support-index witnesses take the same non-1 value. Together with the normalized index-19 witness, this is a two-value configuration. It is excluded by the mask-31 modular gcd certificate in size6_two_value.py. Therefore the d=1 case is impossible.
+against 4a+17b+18c+18=0. There are exactly 16 centroid-compatible triples. This is a raw quadratic diagnostic only: Q vanishes on exactly one, (a,b,c)=(1,1,1), but nonvanishing of Q alone is not the full second-order parent equation when the simple residue roots move. The complete d=1 exclusion is instead checked in [degree20_caseC_r1_audit.py](degree20_caseC_r1_audit.py), which computes the Hensel corrections for all nontrivial simple-root tuples and the correction equations for the three repeated-root patterns. The all-one tuple has a unique Hensel lift with all five support-index witnesses equal; together with the normalized index-19 witness this is a two-value configuration, excluded by the modular gcd certificate in size6_two_value.py.
 
 ## Case d has degree 17
 
