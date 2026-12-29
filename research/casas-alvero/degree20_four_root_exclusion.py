@@ -212,6 +212,55 @@ def _proportional_mod(
     return all((a[i] - scale * b[i]) % prime == 0 for i in range(len(a)))
 
 
+
+def _resultant_mod(
+    a: tuple[int, ...], b: tuple[int, ...], prime: int
+) -> int:
+    """Compute the Sylvester determinant directly in F_prime."""
+    a = _trim_mod(a, prime)
+    b = _trim_mod(b, prime)
+    if not a or not b:
+        return 0
+    degree_a = len(a) - 1
+    degree_b = len(b) - 1
+    a_desc = list(reversed(a))
+    b_desc = list(reversed(b))
+    matrix = []
+    for shift in range(degree_b):
+        matrix.append(
+            [0] * shift + a_desc + [0] * (degree_b - 1 - shift)
+        )
+    for shift in range(degree_a):
+        matrix.append(
+            [0] * shift + b_desc + [0] * (degree_a - 1 - shift)
+        )
+
+    determinant = 1
+    size = degree_a + degree_b
+    for column in range(size):
+        pivot = next(
+            (row for row in range(column, size)
+             if matrix[row][column] % prime),
+            None,
+        )
+        if pivot is None:
+            return 0
+        if pivot != column:
+            matrix[column], matrix[pivot] = matrix[pivot], matrix[column]
+            determinant = -determinant % prime
+        pivot_value = matrix[column][column] % prime
+        determinant = determinant * pivot_value % prime
+        inverse_pivot = pow(pivot_value, -1, prime)
+        for row in range(column + 1, size):
+            factor = matrix[row][column] * inverse_pivot % prime
+            if factor:
+                for j in range(column, size):
+                    matrix[row][j] = (
+                        matrix[row][j] - factor * matrix[column][j]
+                    ) % prime
+    return determinant % prime
+
+
 def certificate_rows() -> list[dict[str, int | tuple[int, ...]]]:
     """Return the 22 exact/modular certificates."""
     p = CERTIFICATE_PRIME
@@ -229,6 +278,8 @@ def certificate_rows() -> list[dict[str, int | tuple[int, ...]]]:
 
         gcd = _gcd_mod(p2_mod, p3_mod, p)
         assert len(gcd) == 1, (multiplicities, p2_mod, p3_mod, gcd)
+        resultant = _resultant_mod(p2_mod, p3_mod, p)
+        assert resultant != 0, (multiplicities, p2_mod, p3_mod)
         assert len(p2_mod) - 1 == p2.degree()
         assert len(p3_mod) - 1 == p3.degree()
 
@@ -240,6 +291,7 @@ def certificate_rows() -> list[dict[str, int | tuple[int, ...]]]:
                 "leading_P2_mod_19": p2_mod[-1],
                 "leading_P3_mod_19": p3_mod[-1],
                 "gcd_degree_mod_19": len(gcd) - 1,
+                "resultant_mod_19": resultant,
             }
         )
     return rows
@@ -263,6 +315,7 @@ def main() -> None:
                 row["leading_P3_mod_19"],
             ),
             "gcd degree=", row["gcd_degree_mod_19"],
+            "resultant mod 19=", row["resultant_mod_19"],
         )
     print("PASS")
 
