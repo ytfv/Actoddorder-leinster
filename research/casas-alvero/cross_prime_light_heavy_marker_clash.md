@@ -176,7 +176,63 @@ The relevant binomial coefficients are
 \binom{26}{2}=325\equiv1\pmod3.
 \]
 
-## 4. What this proves—and what it does not
+
+## 4. A smaller-deficiency family: deficiency nine
+
+The same marker clash occurs at the smaller deficiency \(\delta=9\). Let
+\[
+t\equiv25\pmod{36},\qquad t\ge1,
+\]
+and put
+\[
+n=6t,\qquad \delta=9,\qquad M=6t-9.
+\]
+Then \(2\parallel n\) and \(3\parallel n\), with quotient degrees \(m_2=3t\) and \(m_3=2t\). Consider
+\[
+G_2(X)=X^{3t-3}(X^3-1)\quad\text{over }\overline{\mathbb F}_2,
+\]
+\[
+G_3(X)=X^{2t-3}(X^3-1)\quad\text{over }\overline{\mathbb F}_3.
+\]
+The congruence \(t\equiv1\pmod4\) gives \(3t\equiv3\pmod4\), hence
+\[
+\binom{3t}{3}\equiv1\pmod2.
+\]
+Also \(t\equiv7\pmod9\), so \(2t\equiv5\pmod9\). Since \(5=(12)_3\), \(3=(10)_3\), and \(2=(02)_3\), Lucas gives
+\[
+\binom{2t}{3}\equiv\binom11\binom20=1\pmod3,\qquad
+\binom{2t}{2}\equiv\binom10\binom22=1\pmod3.
+\]
+Both \(G_2,G_3\) are therefore genuine nonmonomial Hasse–Casas–Alvero quotients by the two-term criterion.
+
+At the shared index \(k=6\):
+\[
+G_2^{[3t-3]}(X)=X^3-1
+\]
+has no zero at \(0\), while
+\[
+G_3^{[2t-2]}(X)=X^2
+\]
+has the unique root \(0\). Moreover, the \(3\)-adic zero-block mass is
+\[
+3(2t-3)=6t-9=M.
+\]
+The collision lemma therefore rules out this pair of quotient profiles for every \(t\equiv25\pmod{36}\).
+
+The first instance is \(t=25\):
+\[
+n=150,\quad M=141,\quad
+G_2=X^{72}(X^3-1),\quad G_3=X^{47}(X^3-1).
+\]
+Here
+\[
+\binom{75}{3}=67525\equiv1\pmod2,\quad
+\binom{50}{3}=19600\equiv1\pmod3,\quad
+\binom{50}{2}=1225\equiv1\pmod3.
+\]
+This is a second infinite family of *profile-pair* exclusions, now at deficiency \(9\); it is still conditional on those quotient profiles actually occurring.
+
+## 5. What this proves—and what it does not
 
 The result is genuinely root-count-independent: it does not assume a bound on the number of distinct roots and uses only one common marked derivative index. It also shows why cross-prime information should be applied to the same original witness label, rather than to independent quotient witnesses.
 
