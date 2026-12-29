@@ -162,10 +162,6 @@ class DegreeTwentyMultiplicitySieveTests(unittest.TestCase):
                 reference_labels = archived_second_impl_labels(m)
                 self.assertEqual(ours_labels, reference_labels)
 
-                ours_centroid = {
-                    (tuple(row["J"]), row["first_unit_index"])
-                    for row in result["kept_sets"]
-                }
                 reference_centroid = archived_second_impl_centroid_sets(m)
                 self.assertEqual(
                     {(tuple(J), r) for J, r in centroid_sets(m)},
