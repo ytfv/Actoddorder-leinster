@@ -8,6 +8,7 @@ on:
   pull_request:
     branches:
       - main
+      - "casas-alvero-*"
   workflow_dispatch:
 
 jobs:
