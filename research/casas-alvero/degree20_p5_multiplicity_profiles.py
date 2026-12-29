@@ -11,7 +11,9 @@ from dataclasses import dataclass
 
 ROOT_MULTIPLICITY_CAP = 6
 MIN_DISTINCT_ROOTS = 5
-CHOSEN_ROOT_CAP = 5
+# Choose a root of minimum multiplicity. Since the degree is 20 and there
+# are at least five distinct roots, this minimum is at most floor(20/5)=4.
+CHOSEN_ROOT_CAP = 4
 
 
 @dataclass(frozen=True)
@@ -70,13 +72,13 @@ def integer_partitions(
 def compatible_profiles(
     reduction: Reduction,
 ) -> tuple[tuple[int, tuple[int, ...], tuple[int, ...], tuple[int, ...]], ...]:
-    """Enumerate (M, C0, C1, C2), with M the chosen root's multiplicity.
+    """Enumerate (M, C0, C1, C2), with M the minimum-multiplicity root.
 
     C_r is the sorted multiset of multiplicities of characteristic-zero roots
     reducing to residue r. Each residue class has total multiplicity equal to
     five times the multiplicity of that root in U. The selected root reduces
-    to residue 0 and has multiplicity at most five in the low-multiplicity
-    branch.
+    to residue 0; it is chosen to have globally minimum multiplicity, hence
+    M <= floor(20 / 5) = 4.
     """
     if len(reduction.roots) != 3 or reduction.roots[0] != 0:
         raise ValueError("each recorded reduction must have three roots, beginning with 0")
@@ -95,13 +97,22 @@ def compatible_profiles(
         tuple[int, tuple[int, ...], tuple[int, ...], tuple[int, ...]]
     ] = set()
     for origin_split in clusters[0]:
-        # set() avoids counting the same marked multiplicity twice when a
-        # cluster contains two or more roots of equal multiplicity.
         for chosen_multiplicity in set(origin_split):
             if chosen_multiplicity > CHOSEN_ROOT_CAP:
                 continue
+            # The selected root is globally of minimum multiplicity.
+            if any(
+                m < chosen_multiplicity
+                for m in origin_split + second_split + third_split
+            ):
+                continue
             for second_split in clusters[1]:
                 for third_split in clusters[2]:
+                    if any(
+                        m < chosen_multiplicity
+                        for m in origin_split + second_split + third_split
+                    ):
+                        continue
                     distinct_roots = (
                         len(origin_split) + len(second_split) + len(third_split)
                     )
@@ -117,9 +128,9 @@ def validate() -> None:
     assert len(integer_partitions(5)) == 7
     assert len(integer_partitions(10)) == 35
     expected_counts = {
-        "U1": {1: 1225, 2: 735, 3: 490, 4: 245, 5: 243},
-        "U2": {1: 1225, 2: 735, 3: 490, 4: 245, 5: 243},
-        "U3": {1: 1274, 2: 980, 3: 686, 4: 538, 5: 342},
+        "U1": {1: 1225, 2: 735, 3: 490, 4: 245},
+        "U2": {1: 1225, 2: 735, 3: 490, 4: 245},
+        "U3": {1: 1274, 2: 980, 3: 686, 4: 538},
     }
     for reduction in REDUCTIONS:
         assert tuple(sorted(reduction.roots)) == reduction.roots
@@ -134,21 +145,21 @@ def validate() -> None:
         counts = Counter(profile[0] for profile in profiles)
         assert dict(sorted(counts.items())) == expected_counts[reduction.name]
         for chosen, c0, c1, c2 in profiles:
+            all_multiplicities = c0 + c1 + c2
             assert chosen in c0 and chosen <= CHOSEN_ROOT_CAP
+            assert chosen == min(all_multiplicities)
             assert sum(c0) == 5 * reduction.multiplicities[0]
             assert sum(c1) == 5 * reduction.multiplicities[1]
             assert sum(c2) == 5 * reduction.multiplicities[2]
-            assert all(
-                1 <= m <= ROOT_MULTIPLICITY_CAP for m in c0 + c1 + c2
-            )
-            assert len(c0) + len(c1) + len(c2) >= MIN_DISTINCT_ROOTS
+            assert all(1 <= m <= ROOT_MULTIPLICITY_CAP for m in all_multiplicities)
+            assert len(all_multiplicities) >= MIN_DISTINCT_ROOTS
 
 
 def main() -> None:
     validate()
-    print("Degree-20 p=5 multiplicity-profile filter")
+    print("Degree-20 p=5 minimum-root multiplicity-profile filter")
     print("Assumptions: root multiplicities <= 6; at least 5 distinct roots;")
-    print("chosen root reduces to residue 0 and has multiplicity <= 5.\n")
+    print("the selected residue-zero root has globally minimum multiplicity.\n")
     for reduction in REDUCTIONS:
         profiles = compatible_profiles(reduction)
         by_chosen_multiplicity = Counter(profile[0] for profile in profiles)
@@ -162,7 +173,7 @@ def main() -> None:
         )
         print(f"  compatible marked profiles = {len(profiles)}")
         print(
-            "  by chosen-root multiplicity = "
+            "  by minimum-root multiplicity = "
             f"{dict(sorted(by_chosen_multiplicity.items()))}"
         )
     print("\nAll generated profiles satisfy the stated necessary constraints.")
