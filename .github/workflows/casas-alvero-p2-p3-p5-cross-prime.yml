@@ -36,6 +36,20 @@ jobs:
           name: degree20-high-order-projective-certificates
           path: artifacts/degree20-high-order-projective-certificates.csv
           if-no-files-found: error
+      - name: Check five-prime residue and witness scripts
+        run: |
+          python -m py_compile research/casas-alvero/degree20_six_root_crossprime_witness_sieve.py
+          python -m py_compile research/casas-alvero/degree20_six_root_crossprime_witness_sieve_independent.py
+          python -m py_compile research/casas-alvero/degree20_six_root_crossprime_groebner_exclusion.py
+          python -m py_compile research/casas-alvero/degree20_six_root_crossprime_groebner_independent.py
+      - name: Recompute primary five-prime witness-label table
+        run: python research/casas-alvero/degree20_six_root_crossprime_witness_sieve.py
+      - name: Independently recompute all 19 witness-label rows by Taylor shifts
+        run: python research/casas-alvero/degree20_six_root_crossprime_witness_sieve_independent.py
+      - name: Check compact 24-system characteristic-zero Groebner exclusion
+        run: python research/casas-alvero/degree20_six_root_crossprime_groebner_exclusion.py
+      - name: Independently check 24 normalized characteristic-zero systems
+        run: python research/casas-alvero/degree20_six_root_crossprime_groebner_independent.py
 
   moment-equation-audit:
     runs-on: ubuntu-latest
