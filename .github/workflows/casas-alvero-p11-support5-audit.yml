@@ -1,0 +1,45 @@
+name: Casas-Alvero p11 remaining support-five four-term audit
+
+on:
+  push:
+    branches:
+      - "assistant/casas-alvero-p11-support5-3-7-16-19-20261229"
+    paths:
+      - "research/casas-alvero/degree20_char11_3_7_16_19.py"
+      - "research/casas-alvero/test_degree20_char11_3_7_16_19.py"
+      - "research/casas-alvero/degree20_char11_3_7_16_19.md"
+      - ".github/workflows/casas-alvero-p11-support5-audit.yml"
+  pull_request:
+    paths:
+      - "research/casas-alvero/degree20_char11_3_7_16_19.py"
+      - "research/casas-alvero/test_degree20_char11_3_7_16_19.py"
+      - "research/casas-alvero/degree20_char11_3_7_16_19.md"
+      - ".github/workflows/casas-alvero-p11-support5-audit.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  p11-algebraic-closure-ideal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install exact finite-field CAS
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y singular singular-ui singular-modules singular-data
+          command -v Singular || command -v singular
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned SymPy
+        run: python -m pip install "sympy==1.14.0"
+      - name: Recheck Hasse recurrence and run standard basis
+        run: python research/casas-alvero/degree20_char11_3_7_16_19.py
+      - name: Run regression tests
+        run: |
+          cd research/casas-alvero
+          python -m unittest -v test_degree20_char11_3_7_16_19.py
