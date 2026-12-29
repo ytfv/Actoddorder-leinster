@@ -130,7 +130,31 @@ Then \(\Phi_\ell(\beta_B)=\widetilde g_{\ell,B}\), and
 
 This yields a marked cross-prime constraint: for every prime-power divisor \(q\parallel n\), the original marked witness at index \(q\) must lie in the unique block singled out by the \(q\)-cluster quotient. The same original witness labels must satisfy these constraints for every such prime.
 
-## 5. Exact obstruction: prime-to-p quotient degree does not imply monomiality
+
+## 5. A low-deficiency congruence obstruction
+
+The quotient theorem gives a sharper consequence when \(\delta<2q\). By (6),
+\[
+1\le\delta'\le\left\lfloor\frac{\delta}{q}\right\rfloor=1,
+\]
+where the lower bound follows because the quotient has at least two distinct blocks. Thus \(\delta'=1\). A positive integer partition of \(m\) with maximum part \(m-1\) must be exactly \((m-1,1)\), so the quotient has exactly two blocks, of weights \(m-1\) and \(1\).
+
+Let their distinct roots be \(\beta_H,\beta_L\), respectively. Formula (8) gives
+\[
+\widetilde g_{1,H}=\beta_H-\beta_L\ne0,\qquad
+\widetilde g_{1,L}=(m-1)(\beta_L-\beta_H).
+\]
+The quotient zero-cover at index one therefore forces \(p\mid(m-1)\). We have proved the conditional strengthening
+\[
+\boxed{\quad n/q\not\equiv1\pmod p\quad\Longrightarrow\quad
+       \delta\ge2q.\quad}
+\tag{10}
+\]
+In the exceptional case \(m\equiv1\pmod p\), the pullback of the light quotient block has original total multiplicity exactly \(q\), is disjoint from every root label of maximum multiplicity, and contains every original marked witness for index \(q\). This is a labelled subset-sum condition on the original multiplicity profile, not merely a residue multiplicity condition.
+
+The \(\mathbb F_2\) degree-12 example in the next section has \(q=4\), \(m=3\equiv1\pmod2\), and \(\delta=q\). Its two blocks have original weights \(8\) and \(4\), with the index-4 witness in the light block. Thus the exceptional congruence in (10) is real and the first-residue argument cannot be strengthened to \(\delta\ge2q\) without using additional lift or cross-prime data.
+
+## 6. Exact obstruction: prime-to-p quotient degree does not imply monomiality
 
 It would be tempting to finish by asserting that a Hasse–Casas–Alvero configuration in characteristic \(p\), whose degree \(m\) is prime to \(p\), must be monomial. That assertion is false.
 

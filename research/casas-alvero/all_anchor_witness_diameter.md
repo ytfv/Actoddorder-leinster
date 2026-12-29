@@ -61,6 +61,12 @@ The preceding theorem applies to this complete witness list. Thus, at every fini
 
 This is a genuine root-count-independent reduction when the maximum multiplicity is large. It does **not** assert that the number of distinct roots is at most \(\delta+1\); the other roots can lie inside the same local disks.
 
+A useful assignment constraint also follows from sparse Taylor support. For any non-maximum root label \(b\) of multiplicity \(m_b\), let \(K_b\subseteq\{1,\ldots,\delta\}\) be the high derivative indices whose chosen witness is \(b\). Then
+\[
+m_b+|K_b|\leq\delta.
+\]
+Indeed, in the Taylor expansion at \(b\), the first \(m_b\) coefficients and the \(|K_b|\) distinct coefficients of degrees \(n-k\geq M\) vanish. If their number were at least \(\delta+1\), at most \(M\) monomials would remain, yet the distinct maximum-multiplicity root would still be a nonzero root of multiplicity \(M\), contradicting the sparse-root multiplicity lemma. This works whether or not the maximum root is on the hull boundary; see nonmax_root_witness_load_bound.md. It constrains each allocation bin, but summing over an unbounded number of labels does not close the problem.
+
 There is an independent geometric strengthening already established elsewhere on this branch. The centroid \(c\) is the unique witness for derivative order \(n-1\), and the centroid-plus-one-witness theorem rules out a complete witness set with only two labels. Consequently
 \[
 3\leq |W_\alpha|\leq\delta+1.
@@ -112,6 +118,8 @@ If \(\alpha\in W\), then \(D_\alpha\leq\operatorname{diam}(W)\), so the triangle
 For the small skeleton \(W_\alpha\) above, \(\alpha\in W_\alpha\), so (6) applies.
 
 ## 4. Product-formula consequence
+
+The number-field reduction is legitimate for a hypothetical complex counterexample. Fix its finite root-multiplicity list and one witness-root label for each derivative order. Write the roots as variables, define \(f(X)=\prod_i(X-a_i)^{m_i}\), impose the polynomial equations \(H_kf(a_{i(k)})=0\), and impose pairwise distinctness using inverse variables. This is a finite-type system over \(\mathbb Q\) with a complex point, hence its defining ideal is proper and has a point over \(\overline{\mathbb Q}\) by the weak Nullstellensatz. Thus a hypothetical counterexample yields an algebraic one with the same fixed incidence pattern.
 
 Let \(L\) be a number field containing the roots and witnesses. For a finite set \(S\subset L\) with at least two elements write \(D_S(v)=\operatorname{diam}_v(S)\), and define its homogeneous diameter height by
 \[
