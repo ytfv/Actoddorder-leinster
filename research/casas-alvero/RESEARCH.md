@@ -148,3 +148,45 @@ The first-order all-unit recurrence, independently checked by [size5_first_order
 \{4,10,12,17,19\},\ \{8,10,16,17,19\}.
 \]
 The earlier 28-case computation was an over-relaxation that allowed impossible residue-zero witnesses; it is superseded. These five supports remain only necessary-condition survivors. The subsequent Taylor and Hensel-lifting eliminations are still exploratory, and no degree-20 or unrestricted proof is claimed.
+
+
+## Audit correction: the five-support p=19 residue fibre (03:31 UTC)
+
+The preceding 03:29 correction over-enumerates witness residues. It is correct
+to distinguish the witnesses as independent algebraic roots, and their
+higher-order 19-adic lifts need not coincide. It is not correct to allow a
+support-index witness to reduce to 0 once the p=19 reduction has been
+established.
+
+Here is the missing root-fibre argument. In the valuation-normalized
+realization, all roots are integral, and the coefficient-vanishing lemma
+forces every coefficient of X^2,...,X^18 to vanish modulo 19. The degree-20
+prime-plus-one obstruction forces the coefficient a_19 of X to be a unit;
+otherwise the reduction would be X^20, contradicting the existence of a
+unit root. After scaling by a nonzero root, the reduction is
+\[
+\bar f(X)=X(X-1)^{19}.
+\]
+Write f=XQ. Then Q(0)=a_19 is a unit. If a nonzero root r of f reduced to
+0, then Q(r)=0 while Q(r) is congruent to Q(0), a unit, modulo the maximal
+ideal. This is impossible. Equivalently, the simple residue root 0 of f is
+already occupied by the exact root 0, so no other root can lie in that
+residue class. Thus every nonzero root of f reduces to 1. For each m in the
+support, the witness r_m is nonzero because
+D^[20-m]f(0)=a_m != 0. Therefore every support-index witness reduces to 1.
+
+This does **not** identify the witnesses with one another: it fixes only
+their residue, not their higher 19-adic digits. The all-unit first-order
+recurrence uses only this common residue and is therefore compatible with
+independent witnesses. The exact all-unit filter leaves the five supports
+listed in sparse_five_support.md. The 28-support count from enumerating all
+16 formal 0/1 patterns is a conservative superset containing patterns that
+cannot arise from actual nonzero roots; it must not replace the sharper
+five-support necessary filter.
+
+The updated size5_filter.js prints both counts (28 conservative patterns
+and 5 root-fibre-forced all-unit supports), and size5_residue_filter.py is an
+independent exact-arithmetic implementation of the five-support filter.
+The separate Taylor/Newton exclusion of those five supports remains a
+candidate proof requiring hostile audit; this residue correction alone does
+not settle the degree-20 case.
