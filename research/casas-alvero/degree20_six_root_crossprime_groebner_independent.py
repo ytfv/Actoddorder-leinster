@@ -21,9 +21,12 @@ import sympy as sp
 from degree20_six_root_crossprime_witness_sieve import (
     P3_A,
     P3_B,
+    P3_REJECTED,
     P17_A,
     P17_B,
+    P17_REJECTED,
     intersections,
+    missing_orders,
 )
 
 X, u, v, w = sp.symbols("X u v w")
@@ -44,6 +47,11 @@ EXPECTED_WITNESSES = {
 
 def check_cross_prime_pruning() -> dict[int, set[str]]:
     """Recompute and check the finite-field label restrictions."""
+    # First exclude the extra centroid-linear patterns in the single-prime
+    # p=3 and p=17 censuses before comparing the four remaining combinations.
+    assert missing_orders(3, P3_REJECTED) == [11]
+    assert missing_orders(17, P17_REJECTED) == [18, 19]
+
     # The other three p=3 / p=17 combinations have an empty witness set:
     # (2,18) with (17,2,1) at order 18, and (9,1,10) at
     # orders 10 and 18 with either p=17 configuration.
