@@ -35,4 +35,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: casas-alvero-degree20-m6-sieve
-          path: casas-alvero/degree20/m6_sieve_results.json
+          path: |
+            casas-alvero/degree20/m6_sieve_results.json
+            casas-alvero/degree20/p17_m6_b18zero_masks.txt
