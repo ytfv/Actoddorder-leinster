@@ -34,6 +34,9 @@ private theorem sig_mul_of_coprime {m n : ℕ}
     sig (m * n) = sig m * sig n := by
   unfold sig
   rw [Nat.Coprime.divisors_mul h]
+  rw [Finset.sum_map]
+  change (∑ x ∈ (m.divisors ×ˢ n.divisors).attach,
+    (↑x).1 * (↑x).2) = _
   rw [Finset.sum_attach]
   simp [Finset.sum_product, Finset.mul_sum, Finset.sum_mul]
 
@@ -53,7 +56,7 @@ theorem known_match : coreMatches 1729 3 833 := by
     rw [Nat.primeFactors_eq_to_filter_divisors_prime] at hp
     rcases Finset.mem_filter.mp hp with ⟨hmem, hprime⟩
     have hdiv : p ∣ 1729 := (Nat.mem_divisors.mp hmem).1
-    have hfac : 1729 = 7 * 13 * 19 := by norm_num
+    have hfac : 1729 = 7 * (13 * 19) := by norm_num
     rw [hfac] at hdiv
     rcases hprime.dvd_mul.mp hdiv with h7 | h1319
     · rcases (Nat.dvd_prime (by norm_num : Nat.Prime 7)).1 h7 with h1 | h7
@@ -82,7 +85,7 @@ theorem known_match : coreMatches 1729 3 833 := by
     have hsig833 : sig 833 = 1026 := by
       rw [show 833 = 7 ^ 2 * 17 by norm_num]
       rw [sig_mul_of_coprime (by norm_num [Nat.Coprime] : Nat.Coprime (7 ^ 2) 17)]
-      norm_num [sig,
+      simp [sig,
         Nat.sum_divisors_prime_pow (by norm_num : Nat.Prime 7),
         Nat.sum_divisors_prime_pow (by norm_num : Nat.Prime 17)]
     norm_num [hsig1729, hsig9, hsig833]

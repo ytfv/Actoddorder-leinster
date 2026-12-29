@@ -20,10 +20,11 @@ prove that infinitely many such cores exist.
 
 namespace Leinster
 
-noncomputable instance cyclicSquareZModFintype (r : ℕ) :
+noncomputable instance cyclicSquareZModFintype (r : ℕ) [NeZero (r ^ 2)] :
     Fintype (ZMod (r ^ 2)) := Fintype.ofFinite _
 
-noncomputable instance cyclicSquareMultiplicativeZModFintype (r : ℕ) :
+noncomputable instance cyclicSquareMultiplicativeZModFintype
+    (r : ℕ) [NeZero (r ^ 2)] :
     Fintype (Multiplicative (ZMod (r ^ 2))) := Fintype.ofFinite _
 
 noncomputable section
@@ -266,11 +267,13 @@ theorem cyclicSquare_product_hasOddOrderNonabelianLeinster
     HasOddOrderNonabelianLeinster
       (Fintype.card (G × Multiplicative (ZMod (r ^ 2)))) := by
   letI : NeZero (r ^ 2) := ⟨pow_ne_zero 2 hr.ne_zero⟩
-  apply hasOddOrderNonabelianLeinster_of_group
-  · exact cyclicSquare_product_with_cyclic_correction_isOddOrderLeinster
-      r hr hrOdd G hG hDG
-  · rcases hnonab with ⟨x, y, hxy⟩
-    exact ⟨(x, 1), (y, 1), by simpa using hxy⟩
+  exact hasOddOrderNonabelianLeinster_of_group
+    (G × Multiplicative (ZMod (r ^ 2)))
+    (cyclicSquare_product_with_cyclic_correction_isOddOrderLeinster
+      r hr hrOdd G hG hDG)
+    (by
+      rcases hnonab with ⟨x, y, hxy⟩
+      exact ⟨(x, 1), (y, 1), by simpa using hxy⟩)
 
 end
 

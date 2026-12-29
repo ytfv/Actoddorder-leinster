@@ -40,15 +40,13 @@ theorem moduleKernel_scalar_modulus_order_three :
 /-- An explicit inverse for the common scalar modulo 1729. -/
 theorem moduleKernel_scalar_inverse :
     (653 : ZMod 1729) * 1075 = 1 := by
-  rw [← Nat.cast_mul]
-  exact zmod_nat_eq (n := 1729) (a := 653 * 1075) (b := 1) (by norm_num)
+  norm_num
 
 /-- The scalar-minus-one inverse used in the commutator calculation. -/
 theorem moduleKernel_commutator_scalar_inverse :
     ((653 : ZMod 1729) - 1) * 358 = 1 := by
   have h : (652 : ZMod 1729) * 358 = 1 := by
-    rw [← Nat.cast_mul]
-    exact zmod_nat_eq (n := 1729) (a := 652 * 358) (b := 1) (by norm_num)
+    norm_num
   have hsub : (653 : ZMod 1729) - 1 = (652 : ZMod 1729) := by
     norm_num
   rw [hsub]
@@ -74,9 +72,10 @@ theorem moduleKernel_common_scalar_minus_one_units :
     (ZMod.isUnit_iff_coprime 2 13).2 (by norm_num [Nat.Coprime])
   have h19 : IsUnit (6 : ZMod 19) :=
     (ZMod.isUnit_iff_coprime 6 19).2 (by norm_num [Nat.Coprime])
-  exact ⟨by simpa [moduleKernel_common_scalar.1] using h7,
-    by simpa [moduleKernel_common_scalar.2.1] using h13,
-    by simpa [moduleKernel_common_scalar.2.2] using h19⟩
+  have h7eq : (653 : ZMod 7) - 1 = (1 : ZMod 7) := by norm_num
+  have h13eq : (653 : ZMod 13) - 1 = (2 : ZMod 13) := by norm_num
+  have h19eq : (653 : ZMod 19) - 1 = (6 : ZMod 19) := by norm_num
+  exact ⟨h7eq ▸ h7, h13eq ▸ h13, h19eq ▸ h19⟩
 
 /-- The common scalar has order three on every prime component. -/
 theorem moduleKernel_common_scalar_order_three :
@@ -142,6 +141,9 @@ theorem moduleKernel_scalar_minus_one_units :
     (ZMod.isUnit_iff_coprime 2 13).2 (by norm_num [Nat.Coprime])
   have h19 : IsUnit (6 : ZMod 19) :=
     (ZMod.isUnit_iff_coprime 6 19).2 (by norm_num [Nat.Coprime])
-  exact ⟨by simpa using h7, by simpa using h13, by simpa using h19⟩
+  have h7eq : (2 : ZMod 7) - 1 = (1 : ZMod 7) := by norm_num
+  have h13eq : (3 : ZMod 13) - 1 = (2 : ZMod 13) := by norm_num
+  have h19eq : (7 : ZMod 19) - 1 = (6 : ZMod 19) := by norm_num
+  exact ⟨h7eq ▸ h7, h13eq ▸ h13, h19eq ▸ h19⟩
 
 end Leinster

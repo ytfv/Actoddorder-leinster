@@ -22,7 +22,8 @@ namespace Leinster
 /-- Every element of the cyclic correction factor is killed by 69725. -/
 theorem secondCandidateCorrection_exp_69725 (a : SecondCandidateCorrection) :
     a ^ 69725 = 1 := by
-  have h := pow_card_eq_one a
+  have h : a ^ Fintype.card SecondCandidateCorrection = 1 := by
+    exact pow_card_eq_one
   simpa [SecondCandidateCorrection] using h
 
 /-- The normal-subgroup order sum factors across the secondCandidate product. -/
@@ -52,7 +53,6 @@ theorem secondCandidateGroup_isLeinster : IsLeinster SecondCandidateGroup := by
     secondCandidateCore_normalSubgroupOrderSum_value,
     secondCandidateCorrection_normalSubgroupOrderSum,
     secondCandidateGroup_card]
-  norm_num
 
 /-- The concrete secondCandidate is nonabelian. -/
 theorem secondCandidateGroup_nonabelian :
@@ -78,16 +78,16 @@ canonical-order predicate. -/
 theorem secondCandidate_has_odd_order_nonabelian_leinster :
     HasOddOrderNonabelianLeinster 164633066325 := by
   rcases secondCandidateGroup_isOddOrderNonabelianLeinster with ⟨h, hnonabelian⟩
-  have h' := hasOddOrderNonabelianLeinster_of_group
+  rw [← secondCandidateGroup_card]
+  exact hasOddOrderNonabelianLeinster_of_group
     SecondCandidateGroup h hnonabelian
-  simpa [secondCandidateGroup_card] using h'
 
 /-- The verified secondCandidate inhabits the canonical infinitude predicate. -/
 theorem secondCandidateGroup_hasOddOrderNonabelianLeinster :
     HasOddOrderNonabelianLeinster 164633066325 := by
-  have h := hasOddOrderNonabelianLeinster_of_group
+  rw [← secondCandidateGroup_card]
+  exact hasOddOrderNonabelianLeinster_of_group
     SecondCandidateGroup secondCandidateGroup_isOddOrderNonabelianLeinster.1
       secondCandidateGroup_isOddOrderNonabelianLeinster.2
-  simpa [secondCandidateGroup_card] using h
 
 end Leinster

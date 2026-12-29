@@ -126,6 +126,16 @@ These pure powers certify zero-dimensionality. Each resultant is weighted-homoge
 - The degree-4 hand proof and degree-5 computational result are new entries in this workspace, not a resolution of the general conjecture.
 
 
+
 ### Degree-20 combined constraints
 
-The note [Degree20CombinedConstraints.md](Degree20CombinedConstraints.md) combines the support-size reduction, the lower bound of five distinct roots, the three-recycled-root obstruction, and the December 2026 root-multiplicity bound of six. It records a concrete route for coupling the root-witness assignments with the exact support-stratum equations. This is a reduction programme, not a proof of degree 20.
+The note [Degree20CombinedConstraints.md](Degree20CombinedConstraints.md) combines the support-size reduction, the lower bound of five distinct roots, the three-recycled-root obstruction, and the December 2026 root-multiplicity bound of six. It records a route for coupling root-witness assignments with exact support-stratum equations. This is a reduction programme, not a proof of degree 20.
+
+## Degree 20: current focused attack
+
+The support-size-three stratum has been reduced to univariate gcd tests and excluded for all 760 supports compatible with the older degree-20 root-multiplicity bound (M\le10). The calculation has a degree-preserving modular certificate modulo 65521; see [Degree20SupportThree.md](Degree20SupportThree.md) and the reproducible [certificate script](support_three_modular_certificate.py).
+
+This is a computer-assisted partial result, not a proof of the full degree-20 case. Support sizes four and above remain open in this workspace, and the support-three computation still needs an independent second-CAS audit.
+
+
+A first support-four elimination is also recorded in [Degree20SupportFour.md](Degree20SupportFour.md). It excludes the supports \(\{1,2,3,4\}\), \(\{1,2,3,5\}\), and \(\{1,2,4,5\}\) by treating both the nonsingular and coincident-witness branches exactly. This is exploratory progress on \(|S|=4\), not a classification of all 2,990 support-four cases allowed by \(M\le10\).

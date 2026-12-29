@@ -38,8 +38,14 @@ theorem correctionSigma_833 : correctionSigma 833 = 1026 := by
 /-- The known correction is recovered by the integer equation. -/
 theorem correctionMatches_three : correctionMatches 3 833 := by
   have hs : correctionSigma 833 = 1026 := correctionSigma_833
-  norm_num [correctionMatches, hs, fixedCoreCorrectionNumerator,
-    fixedCoreCorrectionDenominator]
+  have hnum : fixedCoreCorrectionNumerator 3 = 93366 := by
+    norm_num [fixedCoreCorrectionNumerator]
+  have hden : fixedCoreCorrectionDenominator 3 = 75803 := by
+    norm_num [fixedCoreCorrectionDenominator]
+  unfold correctionMatches
+  refine ⟨by norm_num, by norm_num, by norm_num, ?_⟩
+  rw [hs, hden, hnum]
+  norm_num
 
 /-- The known correction occurs in the bounded search. -/
 theorem correctionCandidates_three_mem :
@@ -64,7 +70,8 @@ theorem reduced_denominator_dvd_of_sigma_equation
       g * (s * (b / g)) = s * (g * (b / g)) := by ac_rfl
       _ = s * b := by rw [← hbred]
       _ = a * n := h
-      _ = (g * (a / g)) * n := by rw [hared]
+      _ = (g * (a / g)) * n := by
+        exact congrArg (fun x => x * n) hared
       _ = g * (n * (a / g)) := by ac_rfl
   have hcop' : Nat.Coprime (a / g) (b / g) := by
     simpa [g] using
@@ -72,7 +79,7 @@ theorem reduced_denominator_dvd_of_sigma_equation
   have hcop : Nat.Coprime (b / g) (a / g) := hcop'.symm
   have hd : b / g ∣ n * (a / g) := by
     refine ⟨s, ?_⟩
-    simpa [Nat.mul_comm] using hcancel
+    simpa [Nat.mul_comm] using hcancel.symm
   exact hcop.dvd_of_dvd_mul_right hd
 
 /-- Every exact fixed-core correction has its reduced target denominator
@@ -100,8 +107,8 @@ theorem correctionMatches_three_dvd (n : ℕ)
   have hden : fixedCoreCorrectionDenominator 3 = 75803 := by
     norm_num [fixedCoreCorrectionDenominator]
   have hgcd : Nat.gcd 93366 75803 = 91 := by norm_num
-  have hd' : 833 ∣ n := by
-    simpa [hnum, hden, hgcd] using hd
-  exact hd'
+  rw [hnum, hden, hgcd] at hd
+  norm_num at hd
+  exact hd
 
 end Leinster

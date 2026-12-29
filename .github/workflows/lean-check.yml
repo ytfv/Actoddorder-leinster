@@ -21,9 +21,9 @@ jobs:
       matrix:
         include:
           - name: Core foundations
-            command: lake build Leinster.Basic Leinster.ArithmeticObstruction
+            command: lake build Leinster.Basic Leinster.ArithmeticObstruction Leinster.CasasAlvero.Basic Leinster.CasasAlvero.SupportReduction
           - name: Divisibility obstruction
-            command: lake env lean Leinster/DivisibilityObstruction.lean
+            command: lake build Leinster.DivisibilityObstruction
           - name: Kernel tower
             command: lake env lean Leinster/KernelTower.lean
           - name: Correction search
