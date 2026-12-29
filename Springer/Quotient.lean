@@ -1763,7 +1763,7 @@ lemma joint (hu : U 1 ∈ H) {a : S} (ha : a ∈ H)
     apply Subtype.ext
     ext i j
     simp only [coord]
-    fin_cases i <;> fin_cases j <;> simp [L,U,ha₀,ha₁,hb] <;> ring
+    fin_cases i <;> fin_cases j <;> simp [L,U,ha₀,ha₁,hb]
   have hl := H.mul_mem (H.mul_mem ha (neg_one_mem hu)) (H.inv_mem ha)
   rw [h, mul_inv_cancel_right] at hl
   have he : U (-1) * L * U (-1) = J := by
@@ -1812,8 +1812,8 @@ lemma upper (hu : U 1 ∈ H) (g : S) (hg : g ∈ H) (hc : g 1 0 = 0) :
     apply Subtype.ext
     ext i j
     simp only [coord]
-    fin_cases i <;> fin_cases j <;> simp [U, hc] <;>
-      first | ring1 | linear_combination -g 0 0 * hd
+    fin_cases i <;> fin_cases j <;> simp [U, hc]
+    linear_combination -g 0 0 * hd
   have hx := H.mul_mem (H.mul_mem hg hu) (H.inv_mem hg)
   rw [he, mul_inv_cancel_right] at hx
   exact root_mem hu _ hx
@@ -1825,7 +1825,7 @@ lemma first_col_aux (hu : U 1 ∈ H) (hj : J ∈ H) (d : ℚ)
     (h₀ : g 0 0 = a / d) (h₁ : g 1 0 = b / d) :
     U (g 0 0) ∈ H ∧ U (g 1 0) ∈ H := by
   induction n using Nat.strong_induction_on generalizing a b g with
-  | h n ih =>
+  | ind n ih =>
     by_cases e : b = 0
     · have hz : g 1 0 = 0 := by simp [h₁, e]
       exact ⟨upper hu g hg hz, by rw [hz, U_zero]; exact H.one_mem⟩
@@ -1885,9 +1885,193 @@ lemma entries (hu : U 1 ∈ H) (hj : J ∈ H) (g : S) (hg : g ∈ H)
     · exact (first_col hu hj a ha).2
   fin_cases j
   · exact fc g hg
-  · simpa [coord, J] using fc (g * J) (H.mul_mem hg hj)
+  · have h := fc (g * J) (H.mul_mem hg hj)
+    rw [coord] at h
+    simpa [J] using h
 
 #print axioms entries
 end IntegralShears
+end
+end Springer
+
+namespace Springer.IntegralShears
+open Matrix
+noncomputable section
+variable {G : Type*} [Group G] {H : Subgroup S}
+
+lemma down (hu : U 1 ∈ H) (hj : J ∈ H) (p : ℕ) (hp : 0 < p)
+    (hr : U (1 / (p : ℚ)) ∈ H) (x : ℚ) (hx : U x ∈ H) :
+    U (x / p) ∈ H := by
+  let t : ℚ := p
+  have ht : t ≠ 0 := by exact_mod_cast hp.ne'
+  have hm : U t ∈ H := by simpa [t] using int_mem hu p
+  let b := U (1/t) * J * U t * J * U (1/t) * J
+  have hb : b ∈ H := H.mul_mem (H.mul_mem
+    (H.mul_mem (H.mul_mem (H.mul_mem hr hj) hm) hj) hr) hj
+  have e : b * U x = U (x / t^2) * b := by
+    apply Subtype.ext
+    ext i j
+    simp only [b, coord]
+    fin_cases i <;> fin_cases j <;> simp [U,J] <;> field_simp <;> ring
+  have hm' := H.mul_mem (H.mul_mem hb hx) (H.inv_mem hb)
+  rw [e, mul_inv_cancel_right] at hm'
+  have h := U_int_mem hm' (p : ℤ)
+  rw [Int.cast_natCast, show (p : ℚ) * (x / t^2) = x / t by
+    change t * (x / t^2) = _
+    field_simp] at h
+  exact h
+
+lemma all_shears (hu : U 1 ∈ H) (hj : J ∈ H)
+    (hr : ∀ p : ℕ, Nat.Prime p → U (1 / (p : ℚ)) ∈ H) :
+    ∀ x : ℚ, U x ∈ H := by
+  have unit (n : ℕ) (hn : 0 < n) : U (1 / (n : ℚ)) ∈ H := by
+    induction n using Nat.strong_induction_on with
+    | ind n ih =>
+      by_cases e : n = 1
+      · simpa [e] using hu
+      obtain ⟨p, hp, hpn⟩ := Nat.exists_prime_and_dvd e
+      obtain ⟨m, rfl⟩ := hpn
+      have hm : 0 < m := by by_contra! hz; simp [show m = 0 by omega] at hn
+      have lt : m < p * m := by simpa using Nat.mul_lt_mul_of_pos_right hp.one_lt hm
+      have h := down hu hj p hp.pos (hr p hp) _ (ih m lt hm)
+      have he : 1 / ((p * m : ℕ) : ℚ) = 1 / (m : ℚ) / (p : ℚ) := by
+        simp only [Nat.cast_mul, div_eq_mul_inv, mul_inv_rev]; ring
+      rw [he]
+      exact h
+  intro x
+  have h := U_int_mem (unit x.den x.den_pos) x.num
+  rwa [← mul_div_assoc, mul_one, Rat.num_div_den] at h
+
+/-- A proper overgroup of the two integral generators gives a nontrivial
+    representation on a two-dimensional vector space over a finite field. -/
+theorem full_of_no_reduction (φ : G →* S) (hu : U 1 ∈ φ.range) (hj : J ∈ φ.range)
+    (hfinite : ∀ (p : ℕ) [Fact (Nat.Prime p)]
+      (f : G →* Matrix (Fin 2) (Fin 2) (ZMod p)) (g : G), f g = 1) :
+    Function.Surjective φ := by
+  apply MonoidHom.range_eq_top.mp
+  apply generate φ.range _ J hj (show (1 : ℚ) ≠ 0 from one_ne_zero)
+  apply all_shears hu hj
+  intro p hp
+  letI : Fact (Nat.Prime p) := ⟨hp⟩
+  by_contra hn
+  have integral (g : G) (i j : Fin 2) : ‖((φ g i j : ℚ) : ℚ_[p])‖ ≤ 1 := by
+    apply Padic.norm_rat_le_one
+    intro h
+    have ht := reciprocal_mem hu (entries hu hj (φ g) ⟨g,rfl⟩ i j)
+    obtain ⟨m,hm⟩ := h
+    have hm' : (m : ℚ) ≠ 0 := by
+      have hx := (φ g i j).den_ne_zero
+      rw [hm] at hx
+      exact_mod_cast (right_ne_zero_of_mul hx)
+    have hp' : (p : ℚ) ≠ 0 := by exact_mod_cast hp.ne_zero
+    have h' := U_int_mem ht (m : ℤ)
+    rw [Int.cast_natCast, hm, Nat.cast_mul, show (m : ℚ) * (1 / (p * (m : ℚ))) =
+      1 / (p : ℚ) by field_simp] at h'
+    exact hn h'
+  let A (g : G) : Matrix (Fin 2) (Fin 2) ℤ_[p] :=
+    Matrix.of (fun i j => ⟨(φ g i j : ℚ_[p]), integral g i j⟩)
+  have coeA (g : G) (i j : Fin 2) : (A g i j : ℚ_[p]) = (φ g i j : ℚ_[p]) := rfl
+  let ψ : G →* Matrix (Fin 2) (Fin 2) ℤ_[p] :=
+    { toFun := A
+      map_one' := by
+        ext i j
+        apply PadicInt.coe_inj.mp
+        rw [coeA, map_one]
+        by_cases e : i = j <;> simp [Matrix.one_apply, e]
+      map_mul' := by
+        intro a b
+        ext i j
+        apply PadicInt.coe_inj.mp
+        rw [coeA, map_mul, coord, Matrix.mul_apply, Fin.sum_univ_two]
+        simp only [PadicInt.coe_add, PadicInt.coe_mul, coeA, Rat.cast_add, Rat.cast_mul] }
+  let f : G →* Matrix (Fin 2) (Fin 2) (ZMod p) :=
+    (PadicInt.toZMod (p := p)).mapMatrix.toMonoidHom.comp ψ
+  obtain ⟨g,hg⟩ := hu
+  have eq : A g 0 1 = 1 := by
+    apply PadicInt.coe_inj.mp
+    rw [coeA,hg]
+    simp [U]
+  have he := congrArg (fun X : Matrix (Fin 2) (Fin 2) (ZMod p) => X 0 1)
+    (hfinite p f g)
+  change PadicInt.toZMod (A g 0 1) = (1 : Matrix (Fin 2) (Fin 2) (ZMod p)) 0 1 at he
+  simp [eq] at he
+
+#print axioms full_of_no_reduction
+end
+end Springer.IntegralShears
+
+namespace Springer
+open Matrix IntegralShears
+noncomputable section
+variable {G : Type*} [Group G]
+
+/-- The second equation certifies nontriviality, transversality and
+    the unit shear parameter in the basis (v, ρ(a)v) simultaneously. -/
+def UnitPair (ρ : G →* CM 2) : Prop :=
+  ∃ u a : G, (ρ u).trace = 2 ∧ (ρ (u*a)).trace - (ρ a).trace = 1
+
+lemma integral_form (h : SpringerProperty G) {ρ : G →* CM 2} (hi : Irred ρ)
+    (hp : UnitPair ρ) : ∃ φ : G →* S, U 1 ∈ φ.range ∧ J ∈ φ.range := by
+  obtain ⟨u,a,ht,hd⟩ := hp
+  have hn : ρ u ≠ 1 := by
+    intro e
+    rw [map_mul,e,one_mul,sub_self] at hd
+    exact zero_ne_one hd
+  obtain ⟨σ,_,he,h₀,h₁,h₂,hc,_,_⟩ := adapted_basis h hi u hn ht
+  have eq : σ u 0 1 * σ a 1 0 = 1 := by
+    rw [← he.trace_eq, ← he.trace_eq a, map_mul] at hd
+    simpa [Matrix.trace, Matrix.diag, Matrix.mul_apply, Fin.sum_univ_two,
+      h₀,h₁,h₂,add_assoc,add_comm,add_left_comm] using hd
+  let P : CM 2 := !![1, σ a 0 0; 0, σ a 1 0]
+  have hu : IsUnit P.det := by
+    simpa [P, Matrix.det_fin_two, isUnit_iff_ne_zero] using right_ne_zero_of_mul_eq_one eq
+  let τ := conjugated σ P hu
+  have he' : Equivalent σ τ :=
+    ⟨P⁻¹, P, Matrix.nonsing_inv_mul _ hu, Matrix.mul_nonsing_inv _ hu, fun _ => rfl⟩
+  have ht' (g : G) : ∃ q : ℚ, (q : ℂ) = (τ g).trace := by
+    rw [he'.trace_eq, he.trace_eq]
+    exact rational_trace h hi (by decide) g
+  have hP : σ u * P = P * !![1,1;0,1] := by
+    ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp [P, Matrix.mul_apply, Fin.sum_univ_two, h₀,h₁,h₂,eq,add_comm]
+  have eu : τ u = !![1,1;0,1] := by
+    change P⁻¹ * σ u * P = _
+    rw [mul_assoc, hP, ← mul_assoc, Matrix.nonsing_inv_mul _ hu, one_mul]
+  have ea (i : Fin 2) : τ a i 0 = (1 : CM 2) i 1 := by
+    have e (j : Fin 2) : (σ a * P) j 0 = P j 1 := by
+      fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, P]
+    change (P⁻¹ * σ a * P) i 0 = _
+    rw [mul_assoc, ← Matrix.nonsing_inv_mul P hu]
+    change (∑ j, P⁻¹ i j * (σ a * P) j 0) = ∑ j, P⁻¹ i j * P j 1
+    simp only [e]
+  have ea₀ : τ a 0 0 = 0 := by simpa using ea 0
+  have ea₁ : τ a 1 0 = 1 := by simpa using ea 1
+  obtain ⟨φ,hφ⟩ := descend_entries h τ
+    (entries_from_traces τ ht' u a (by simp [eu]) (by simp [eu]) (by simp [eu])
+      (by simp [eu]) ea₀ ea₁)
+  rw [← hφ] at eu ea₀ ea₁
+  simp only [complexify_entry] at ea₀ ea₁
+  have hum : U 1 ∈ φ.range := by
+    refine ⟨u, Subtype.ext ?_⟩
+    ext i j
+    have e := congrArg (fun X : CM 2 => X i j) eu
+    simp only [complexify_entry] at e
+    fin_cases i <;> fin_cases j <;> simp [U] at e ⊢ <;> exact_mod_cast e
+  exact ⟨φ, hum, joint hum (a := φ a) ⟨a,rfl⟩ (by exact_mod_cast ea₀) (by exact_mod_cast ea₁)⟩
+
+theorem pair_of_quotient (h : SpringerProperty G) {ρ : G →* CM 2} (hi : Irred ρ)
+    (hq : ∃ N : Subgroup G, ∃ _ : N.Normal, Nonempty (G ⧸ N ≃* S)) : UnitPair ρ := by
+  obtain ⟨φ,e,hs⟩ := surjective_form_of_powers h hi (powers_of_quotient h hi hq)
+  obtain ⟨u,hu⟩ := hs (U 1)
+  obtain ⟨a,ha⟩ := hs J
+  refine ⟨u,a,?_,?_⟩
+  · rw [← e.trace_eq, complexify_trace, hu]
+    norm_num [U,Matrix.trace,Matrix.diag,Fin.sum_univ_two]
+  · rw [← e.trace_eq, ← e.trace_eq a, complexify_trace, complexify_trace, map_mul, hu, ha]
+    norm_num [U,J,Matrix.trace,Matrix.diag,Matrix.mul_apply,Fin.sum_univ_two]
+
+#print axioms integral_form
+#print axioms pair_of_quotient
 end
 end Springer
