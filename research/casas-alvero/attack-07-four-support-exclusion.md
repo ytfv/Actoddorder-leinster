@@ -11,7 +11,7 @@ For every prime (p), the coefficient (a_m) of (X^{20-m}) vanishes modulo (p) whe
 \]
 The argument needs the normalized witness index to survive reduction. This is not automatic for the fixed primes and fixed chart used below; see Audit 07.
 
-For a support (S\subseteq\{2,\ldots,19\}) of size four, Lucas pruning at (p=2,5,17,19) gives the necessary conditions:
+For a support (S\\subseteq\\{2,\\ldots,19\\}) of size four, the verifier's fixed-chart Lucas sieve retains supports satisfying the following candidate filter (not yet proved necessary in characteristic zero):
 - (4\in S) or (16\in S);
 - (19\in S);
 - (S\cap\{2,3,17,18\}\ne\varnothing);
@@ -52,7 +52,7 @@ At (p=13), the index 10 vanishes in each of these four supports. The residual su
 \{4,17,19\},\quad
 \{16,17,19\}.
 \]
-The exact singleton and pair tests reject all proper subsets. Each full triple is rejected by the exact finite-field three-index certificate in the included JavaScript verifier. This is the same normalized Hasse-derivative system used in the degree-20 support-triple analysis; it is checked over the algebraic closure of \(\mathbb F_{13}\), with repeated factors removed before the quotient-algebra gcd test.
+The singleton and pair routines reject the listed proper subsets in the verifier's chosen chart. Each full triple is rejected in that chart by the finite-field three-index certificate. An independent exact Gröbner calculation over \\(\\mathbb F_{13}\\) also gives the unit ideal in all three normalized-witness charts for these four residual triples. The preceding reductions at primes 2, 5, 17 and 19 still need a chart-complete specialization proof.
 
 The self-contained verifier is [sparse_four_support.js](sparse_four_support.js). It uses integer and exact finite-field arithmetic only. It prints the eight initial supports, the four survivors after the (p=17) test, and four successful (p=13) exclusions.
 
