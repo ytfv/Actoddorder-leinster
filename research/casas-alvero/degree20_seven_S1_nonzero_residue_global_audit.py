@@ -305,16 +305,35 @@ def check_quadratic_gcd():
     Pq = [kneg(kadd(KQ, KONE)), KONE] + [KZERO] * 15 + [KQ]
     assert len(Pq) - 1 == 17 and len(R) - 1 == 34
     assert kpgcd(Pq, R) == [KONE]
+
+    # A witness may be the exact centre 1, giving scaled shift zero,
+    # rather than a root of the common factor.  Cover those two cases too:
+    # f=0 gives 8B^2+3B+6=0; b=0 gives W(F)=0.
+    Q_when_f_zero = [kc(6), kc(3), kc(8)]
+    assert kpgcd(Pq, Q_when_f_zero) == [KONE]
+    assert kpgcd(Pq, W) == [KONE]
     return len(Pq) - 1, len(R) - 1
+
+
+def check_q2_centre_choices():
+    # For q=2, P_2(X)=2X^17+X-3.  The prior exceptional-root
+    # verifier handles B,F both nonzero.  These two gcds cover the
+    # exact-centre cases B=0 or F=0; B=F=0 leaves the nonzero constant 6.
+    P2 = [P - 3, 1] + [0] * 15 + [2]
+    assert pgcd(P2, [6, 3, 8]) == [1]
+    assert pgcd(P2, [6, 17, 1]) == [1]
+    return 2
 
 
 def verify():
     first = check_centroid_gcd()
     parameter_degree = check_parameter_factor()
+    q2_centre_cases = check_q2_centre_choices()
     second = check_quadratic_gcd()
     return {
         "centroid_gcd_degrees": first,
         "parameter_factor_degree": parameter_degree,
+        "q2_centre_gcds": q2_centre_cases,
         "quadratic_gcd_degrees": second,
         "all_gcds_are_one": True,
     }
@@ -326,8 +345,10 @@ def main():
     print("The two first-order equations force c=a and d=a.")
     print("The H_2 relation then forces e=a^17-a.")
     print("q=a^16 satisfies q(q-1)^17=2=(q-2)M_17(q).")
-    print("q=2 is the previously excluded C^16=15 branch.")
-    print("For the irreducible degree-17 factor, the exact K[X] gcd is 1.")
+    print("q=2 is the C^16=15 branch: nonzero pairs are handled by the")
+    print("companion exceptional audit, and exact-centre cases by two F_19 gcds.")
+    print("For the irreducible degree-17 factor, the exact K[X] gcd is 1;")
+    print("two further gcds cover exact-centre choices for b or f.")
     print("Thus the nonzero-a branch has no solution.")
     print("Exact certificate degrees:", result)
 
