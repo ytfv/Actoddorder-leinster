@@ -1,6 +1,6 @@
 # Pairwise interior-witness obstruction via Pascal minors
 
-**Status.** An unconditional all-degree necessary condition for any pair of interior root labels, conditional only on the convex-hull boundary-witness lemma proved in the general research reductions below. This is not a proof of the unrestricted conjecture.
+**Status.** An unconditional all-degree necessary condition for any pair of interior root labels, with the convex-hull boundary-witness lemma proved explicitly below. This is not a proof of the unrestricted conjecture.
 
 ## Theorem
 
