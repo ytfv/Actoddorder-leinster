@@ -1,19 +1,15 @@
-# Attack 09 — exclude one six-root multiplicity profile in degree 20
+# Attack 09 — exclude two six-root multiplicity profiles in degree 20
 
-**Status:** exact rational Gröbner-basis exclusion of the six-distinct-root
-multiplicity profile \((15,1,1,1,1,1)\). The computation checks all
-non-degenerate assignments of the witnesses for derivative orders
-\(18,17,16,15\). It is one multiplicity profile, not a degree-20 proof.
+**Status:** exact rational Gröbner-basis exclusion of the two six-distinct-root
+multiplicity profiles \((15,1,1,1,1,1)\) and \((14,2,1,1,1,1)\). The
+computation checks all non-degenerate assignments of the witnesses for
+derivative orders \(18,17,16,15\). These are two strata, not a degree-20 proof.
 
-## 1. Why four high-order equations suffice for this profile
+## 1. Why four high-order equations suffice
 
 Assume a monic degree-20 Casas–Alvero polynomial has exactly six distinct
-roots \(\alpha_0,\ldots,\alpha_5\), with multiplicities
-\[
-(m_0,\ldots,m_5)=(15,1,1,1,1,1)
-\]
-up to permutation. The order-19 Hasse derivative is linear. Its root is
-the weighted centroid
+roots \(\alpha_0,\ldots,\alpha_5\), with multiplicities \(m_0,\ldots,m_5\).
+The order-19 Hasse derivative is linear. Its root is the weighted centroid
 \[
 c=\frac{1}{20}\sum_{j=0}^5m_j\alpha_j.
 \]
@@ -46,21 +42,22 @@ H^{[k]}f(\alpha_j)=e_{20-k}(\Delta_j).
 Here \(H^{[k]}\) denotes the \(k\)-th Hasse derivative and \(e_s\) the
 elementary symmetric polynomial of degree \(s\).
 
-Every multiplicity in this profile is at most 15. Therefore the
-Casas–Alvero conditions at orders \(18,17,16,15\) give four necessary
-equations, with witnesses \(j_{18},j_{17},j_{16},j_{15}\):
+Both profiles considered below have maximum multiplicity at most 15.
+Therefore the Casas–Alvero conditions at orders \(18,17,16,15\) give four
+necessary equations, with witnesses \(j_{18},j_{17},j_{16},j_{15}\):
 \[
 e_2(\Delta_{j_{18}})=
 e_3(\Delta_{j_{17}})=
 e_4(\Delta_{j_{16}})=
 e_5(\Delta_{j_{15}})=0.
 \]
-No lower-order Casas–Alvero condition is needed for this exclusion.
+No lower-order Casas–Alvero condition is needed for these exclusions.
 
-If \(m_{j_{15}}=15\), the final equation is the product of the five
-nonzero differences from that root to the other five roots. It cannot
-vanish when the roots are distinct. These assignments are therefore
-discarded before Gröbner computation.
+For the profile \((15,1,1,1,1,1)\), if \(m_{j_{15}}=15\), the final
+equation is the product of the five nonzero differences from that root to
+the other five roots. It cannot vanish when the roots are distinct. Those
+assignments are discarded before Gröbner computation. This degeneracy
+does not occur for \((14,2,1,1,1,1)\).
 
 ## 2. Complete witness and multiplicity normalization
 
@@ -73,20 +70,25 @@ root 1. This reduces the \(6^4=1296\) raw assignments to 260 canonical
 assignments.
 
 The other four non-centroid roots are interchangeable. After sorting their
-multiplicities, the only ordered multiplicity tuples are
+multiplicities, there are three ordered tuples for the first profile,
 \[
 (1,1,1,1,1,15),\quad
 (1,15,1,1,1,1),\quad
-(15,1,1,1,1,1).
+(15,1,1,1,1,1),
 \]
-There are 131 impossible order-15 witness assignments, leaving
-\(217+216+216=649\) non-degenerate systems.
+and seven ordered tuples for the second profile. Hence there are
+\(3\cdot260+7\cdot260=2600\) canonical systems before removing the 131
+impossible order-15 witnesses. This leaves exactly
+\[
+649+1820=2469
+\]
+non-degenerate polynomial systems.
 
 ## 3. Exact computation
 
 The script [degree20_six_root_profile15.py](degree20_six_root_profile15.py)
 constructs all four equations in \(\mathbb Q[x,y,z]\) by exact elementary
-symmetric recurrences. For every one of the 649 cases it computes a
+symmetric recurrences. For every one of the 2,469 cases it computes a
 reduced Gröbner basis in graded reverse lexicographic order over
 \(\mathbb Q\). Every basis is \(\{1\}\), so each corresponding ideal is the
 unit ideal. Consequently no point over \(\mathbb C\) can satisfy all four
@@ -104,14 +106,15 @@ arithmetic, not numerical roots or a reduction modulo a prime.
 
 ## 4. Scope and next gap
 
-This excludes only the six-root multiplicity profile \((15,1,1,1,1,1)\).
-It assumes neither the unverified global multiplicity-six claim nor any
-other external bound on root multiplicities. A degree-20 polynomial with
-six distinct roots can have other multiplicity profiles, and cases with
-seven or more distinct roots are untouched. The six-root case has 90
-unordered multiplicity profiles before further constraints; 89 profiles
-remain after this one-profile exclusion.
+This excludes two of the 90 unordered multiplicity profiles possible for
+six distinct roots of a degree-20 polynomial:
+\[
+(15,1,1,1,1,1),\qquad (14,2,1,1,1,1).
+\]
+The other 88 six-root profiles and all cases with seven or more distinct
+roots remain. Neither profile exclusion uses the unverified global
+multiplicity-six claim or any other imported root-multiplicity bound.
 
-This is a computer-assisted exact proof of a finite stratum, not a Lean
-formalisation, not a proof of degree 20, and not a resolution of the
+This is a computer-assisted exact proof of two finite strata, not a Lean
+formalisation, not a proof of degree 20, and not a solution of the
 unrestricted Casas–Alvero conjecture.
