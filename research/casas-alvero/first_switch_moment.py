@@ -120,6 +120,19 @@ def verify_unequal_multiplicity_cancellation() -> None:
     assert hasse_derivative(f, 3).eval(0) == 0
     assert hasse_derivative(f, 4).eval(0) == 0
 
+    # The Lagrange product identity holds for the weighted moment data:
+    # p_q = -N*P(0), with P the squarefree polynomial of distinct roots.
+    distinct_root_poly = sp.Poly((X - 1) * (X**2 + 2 * X + 3), X, domain=sp.QQ)
+    nonzero_root_count = 3
+    total_nonzero_multiplicity = 4
+    p3 = moments[2]
+    assert p3 == -total_nonzero_multiplicity * distinct_root_poly.eval(0)
+
+    # No root of this near-miss satisfies the required CA witness equation
+    # alpha^3 = p3/(3*binom(5,3)) = 2/5.
+    for root, _multiplicity in roots_with_multiplicity:
+        assert sp.simplify(root**3 - sp.Rational(2, 5)) != 0
+
 
 def main() -> None:
     q_count = verify_first_switch_near_misses()
