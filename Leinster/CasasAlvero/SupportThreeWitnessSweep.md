@@ -1,6 +1,6 @@
 # Degree 20: exclusion of the three-term centred support stratum
 
-**Status:** exact finite-field computation plus a characteristic-zero descent argument. This is a partial result candidate, not a solution of the Casas–Alvero conjecture. The computation is reproducible, but this package does not yet contain explicit Bézout identities or a Lean proof object, and it has not been independently refereed by a Casas–Alvero specialist.
+**Status:** exact finite-field computation plus a characteristic-zero descent argument. This is a partial result candidate, not a solution of the Casas–Alvero conjecture. The repository now contains a tracked Buchberger generator for explicit Bézout identities and a separate standard-library-only verifier. The dedicated Actions workflow is configured to generate and verify all 4,896 identities and upload the JSONL certificate file; the latest run is still queued. This is not yet a Lean proof or an independent specialist review.
 
 ## Target statement
 
@@ -75,7 +75,7 @@ Adjoining a variable \(z\) and the equation \(z\Delta-1=0\) gives a proper ideal
 
 Fix the prime selected for this support and choose a place above it. Among the three witnesses choose one of minimum valuation, divide all three by it, and relabel so that the minimum-valuation witness is \(\theta_1=1\). The other two ratios are in the valuation ring. This scaling preserves the equations: scaling witnesses by \(\lambda^{-1}\) scales \(a_m\) by \(\lambda^{-m}\) and replaces \(f(X)\) by \(\lambda^{-20}f(\lambda X)\). Relabelling only permutes the six assignments already checked.
 
-The recurrence and the three root equations have integer coefficients, so reducing the normalized solution gives a common zero of one of the six systems over a residue-field extension of \(\mathbb F_p\). This contradicts the unit-ideal Gröbner computation. The reduced witnesses may collide or become zero; the computation tests the entire affine plane, so no distinctness condition is needed after reduction.
+The recurrence and the three root equations have integer coefficients, so reducing the normalized solution gives a common zero of one of the six systems over a residue-field extension of \(\mathbb F_p\). This contradicts the unit-ideal computation. The reduced witnesses may collide or become zero; the computation tests the entire affine plane, so no distinctness condition is needed after reduction.
 
 **Conditional conclusion:** after independent certification of the computation and verification of the cited hypotheses, the degree-20 support-size-three stratum is empty. Together with the published exclusion of supports of size one and two, this would force any degree-20 counterexample to have at least four lower supported terms, i.e. at least five nonzero terms including the leading term.
 
@@ -87,7 +87,7 @@ From this directory:
     python support_three_witness_sweep.py --method both --csv /tmp/support-three-primes.csv
     cmp support_three_witness_prime_table.csv /tmp/support-three-primes.csv
 
-The CSV is an index of first successful primes, not a stand-alone Gröbner certificate. The next certification step is to export explicit Bézout identities (or compact Gröbner proof objects) and check them with a small independent verifier. The recurrence and finite certificate should then be formalised in Lean.
+The CSV is an index of first successful primes, not itself a certificate. The new `support_three_witness_bezout.py` tracks polynomial representations during Buchberger reduction and emits, for each system, multipliers \(q_1,q_2,q_3\) satisfying \(q_1F_1+q_2F_2+q_3F_3=1\) in the selected finite field. `verify_support_three_witness_bezout.py` independently reconstructs the equations using only the Python standard library and checks each identity coefficient-by-coefficient. Regression tests also corrupt a certificate deliberately and require the verifier to reject it. The workflow runs both the original 9,792 Groebner recomputations and the new certificate generation/verification, then retains the JSONL proof data as an Actions artifact. The current run is queued, so the complete result must not be called CI-verified until GitHub reports a pass. Further steps are to formalise the finite-field identities and the valuation/Nullstellensatz descent in Lean, and to obtain an independent mathematical audit of the cited recycling-set inputs.
 
 ## References
 
