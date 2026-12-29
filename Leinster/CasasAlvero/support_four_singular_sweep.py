@@ -45,6 +45,16 @@ def singular_row(s: int, t: int, u: int) -> tuple[int, ...]:
         ]
     )
 
+    # The first two columns have the explicit left-null vector below.
+    # Its product with the third column is Delta, so at Delta=0 the
+    # augmented system is consistent only if Phi = lambda^T rhs also vanishes.
+    left_null = sp.Matrix([z**s - s * z, z - z**s, s - 1])
+    left_product = left_null.T * matrix
+    delta_expr = sp.expand(matrix.det())
+    if [sp.expand(v) for v in left_product] != [0, 0, delta_expr]:
+        raise ArithmeticError(f"left-null identity failed for {(s, t, u)}")
+    phi = sp.Poly(sp.expand((left_null.T * rhs)[0]), z, domain=sp.ZZ)
+
     delta = sp.Poly(sp.expand(matrix.det()), z, domain=sp.ZZ)
     numerators: list[sp.Poly] = []
     for column in range(3):
@@ -65,7 +75,16 @@ def singular_row(s: int, t: int, u: int) -> tuple[int, ...]:
         primitive = -primitive
     if primitive != EXPECTED:
         raise ArithmeticError(
-            f"unexpected singular gcd for {(s, t, u)}: {primitive.as_expr()}"
+            f"unexpected Cramer singular gcd for {(s, t, u)}: {primitive.as_expr()}"
+        )
+
+    left_common = delta.gcd(phi)
+    left_primitive = left_common.primitive()[1]
+    if left_primitive.LC() < 0:
+        left_primitive = -left_primitive
+    if left_primitive != EXPECTED:
+        raise ArithmeticError(
+            f"unexpected left-null gcd for {(s, t, u)}: {left_primitive.as_expr()}"
         )
 
     # Independently check the claimed common factor divides each input.
@@ -83,7 +102,9 @@ def singular_row(s: int, t: int, u: int) -> tuple[int, ...]:
         numerators[0].degree(),
         numerators[1].degree(),
         numerators[2].degree(),
+        phi.degree(),
         primitive.degree(),
+        left_primitive.degree(),
     )
 
 
@@ -110,12 +131,14 @@ def main() -> None:
             "degree_A0",
             "degree_B0",
             "degree_C0",
-            "degree_common_gcd",
+            "degree_phi",
+            "degree_cramer_gcd",
+            "degree_left_null_gcd",
         ]
     )
     writer.writerows(rows)
     print(
-        "PASS: all 680 supports have exact singular gcd z*(z-1)^2",
+        "PASS: all 680 supports have exact Cramer and left-null gcd z*(z-1)^2",
         file=sys.stderr,
     )
 
