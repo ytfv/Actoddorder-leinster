@@ -57,7 +57,8 @@ def pair_chart_has_solution(a, b, p, chart):
             variable,
             modulus=p,
         )
-        return sp.gcd(first, second).degree() > 0
+        common = sp.gcd(first, second)
+        return common.is_zero or common.degree() > 0
 
     if chart == "a":
         A = (-ca) % p
@@ -68,7 +69,8 @@ def pair_chart_has_solution(a, b, p, chart):
         ).as_expr()
         first = sp.Poly(1 + A + B, x, modulus=p)
         second = sp.Poly(x**b + A * x ** (b - a) + B, x, modulus=p)
-        return sp.gcd(first, second).degree() > 0
+        common = sp.gcd(first, second)
+        return common.is_zero or common.degree() > 0
 
     denominator = (1 - cross) % p
     numerator = (cb - 1) % p
