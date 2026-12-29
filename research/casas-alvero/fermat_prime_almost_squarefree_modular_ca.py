@@ -212,6 +212,35 @@ def check_divisor_quotient_counterexample() -> None:
     assert all(hasse_eval(coeffs, k, x, p) != 0 for x in roots if x != 0)
 
 
+
+def verify_two_term_appell_profile(p: int) -> dict[int, tuple[bool, bool]]:
+    """Return (zero-block witness, nonzero-block witness) at each Appell index."""
+    assert is_prime(p) and p % 4 == 1 and p > 2
+    n = p - 1
+    d = n // 2
+    coeffs = [0] * (n + 1)
+    coeffs[d] = coeffs[n] = 1
+    roots = [x for x in range(p) if poly_eval(coeffs, x, p) == 0]
+    nonzero_roots = [x for x in roots if x != 0]
+    result: dict[int, tuple[bool, bool]] = {}
+
+    for k in range(1, n):
+        app = [0] * (k + 1)
+        app[k] = 1
+        if k >= d:
+            app[k - d] = comb(k, d) % p
+        has_zero = poly_eval(app, 0, p) == 0
+        has_nonzero = any(poly_eval(app, x, p) == 0 for x in nonzero_roots)
+        expected_zero = (k != d)
+        expected_nonzero = (
+            k == d or (k > d and comb(k, d) % p == 1)
+        )
+        assert (has_zero, has_nonzero) == (
+            expected_zero, expected_nonzero
+        ), (p, d, k, has_zero, has_nonzero)
+        result[k] = (has_zero, has_nonzero)
+    return result
+
 def run_extended_checks() -> None:
     print("two-term family: p, distinct_roots, CA")
     for p in [5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 73, 97, 193, 257]:
@@ -221,6 +250,8 @@ def run_extended_checks() -> None:
 
     for p, d in [(3, 1), (13, 4), (13, 6), (17, 4), (19, 3), (37, 6), (41, 10)]:
         verify_general_quotient_identity(p, d)
+    for p in [5, 13, 17, 29, 37, 41, 73, 97, 193, 257]:
+        verify_two_term_appell_profile(p)
     check_divisor_quotient_counterexample()
     print("general quotient identity and (p,d)=(13,4) obstruction: verified")
 
