@@ -1,6 +1,6 @@
 # Degree 20: exact support-four high-exponent families
 
-**Status:** exact characteristic-zero elimination of 29 four-element coefficient supports. No global root-multiplicity bound, p-adic hypothesis, or finite-field specialization is used. This is a finite family exclusion, not a theorem for all 3,060 support-four cases and not a proof of degree 20.
+**Status:** exact characteristic-zero elimination of 35 four-element coefficient supports. No global root-multiplicity bound, p-adic hypothesis, or finite-field specialization is used. This is a finite family exclusion, not a theorem for all 3,060 support-four cases and not a proof of degree 20.
 
 ## 1. Coordinate convention and support list
 
@@ -97,9 +97,33 @@ B = -3*c - 19 + (u-1)*T.
 
 For each u=5,...,18, the remaining order-2 and order-4 resultants in QQ[c] have gcd 1. Thus this branch is impossible too.
 
+## 5. Family {1,2,5,u}, 6 <= u <= 11
+
+For every one of these six supports, exact resultants over QQ[z] give:
+
+```
+Delta(z) = z*(z-1)^2*(z^2+2*z+3)
+gcd(Delta,A0,B0,C0) = z*(z-1)^2
+degree(R_2) = 535
+degree(R_5) = 475
+gcd(R_2,R_5) = z^35*(z-1)^70*(z^2+2*z+3)^15.
+```
+
+The quadratic factor in Delta is absent from the singular-consistency gcd, so its roots are inconsistent in the singular branch. The value z=0 is impossible; z=1 is handled separately.
+
+At z=1, with T=binomial(20,u) and c=C, the equations give
+
+```
+D = -T
+A = 3*c + 18 - (u-2)*T
+B = -4*c - 19 + (u-1)*T.
+```
+
+For each u=6,...,11, the remaining order-2 and order-5 resultants in QQ[c] have gcd 1. Thus the coincident-witness branch is impossible too.
+
 ## 5. Reproduction and scope
 
-Run the full 29-support scan from the repository root:
+Run the full 35-support scan from the repository root:
 
 ```sh
 python research/casas-alvero/degree20_support_four_high_exponent_families.py
@@ -118,6 +142,6 @@ Write the per-support certificate index:
 python research/casas-alvero/degree20_support_four_high_exponent_families.py --json degree20_support_four_high_exponent_families.json
 ```
 
-The implementation uses exact SymPy polynomial resultants and gcds over ZZ and QQ, and checks the Cramer identities and coincident-branch equations symbolically. The full 29-case calculation was separately rerun with direct rational resultants and gcds. A second computer-algebra system audit remains desirable.
+The implementation uses exact SymPy polynomial resultants and gcds over ZZ and QQ, and checks the Cramer identities and coincident-branch equations symbolically. The full 35-case calculation was separately rerun with direct rational resultants and gcds. A second computer-algebra system audit remains desirable.
 
-This excludes all witness patterns for these 29 support sets, including the three- and four-distinct-nonzero-witness cases. It is not conditional on Jandhyala's claimed multiplicity bound M<=6, and it does not rely on the finite-field specialization step in Attack 07. The other 3,031 support-four sets, all support sizes five and above, and the unrestricted Casas-Alvero conjecture remain open.
+This excludes all witness patterns for these 35 support sets, including the three- and four-distinct-nonzero-witness cases. It is not conditional on Jandhyala's claimed multiplicity bound M<=6, and it does not rely on the finite-field specialization step in Attack 07. The other 3,025 support-four sets, all support sizes five and above, and the unrestricted Casas-Alvero conjecture remain open.
