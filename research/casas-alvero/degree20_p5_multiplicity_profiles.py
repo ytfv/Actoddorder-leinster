@@ -9,6 +9,9 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 ROOT_MULTIPLICITY_CAP = 6
+# The centroid is simple and Jandhyala's degree-20 theorem gives M <= 6.
+# If there were <=4 distinct roots, the degree would be <= 1 + 3*6 = 19.
+# See degree20_p19_simple_root.md and its five-distinct-roots consequence.
 MIN_DISTINCT_ROOTS = 5
 CHOSEN_ROOT_MULTIPLICITY = 1
 
