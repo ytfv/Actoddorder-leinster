@@ -16,7 +16,9 @@ f(w_k)=f^{[n-k]}(w_k)=0.
 \]
 Here \(f^{[j]}\) is the Hasse derivative. The word “globally” matters: the same algebraic number \(w_k\) is used when the configuration is embedded at different primes.
 
-The algebraic reduction is legitimate for a hypothetical complex counterexample. Fix its root multiplicities and its witness-label assignment. The equations for the roots and the selected witnesses, together with inverse variables imposing pairwise distinctness of the distinct root labels, form a finite polynomial system over \(\mathbb Q\). A complex solution makes the ideal proper, so the weak Nullstellensatz gives a solution over \(\overline{\mathbb Q}\) with the same multiplicity and witness incidence data. We may therefore work with a number field containing all root labels and all \(w_k\).
+For the finite root/witness incidence problem, algebraization is legitimate: fix the multiplicities and witness-label assignment. The equations for the roots and selected witnesses, together with inverse variables imposing pairwise distinctness of the root labels, form a finite polynomial system over \(\mathbb Q\). A complex solution makes the ideal proper, so the weak Nullstellensatz gives an algebraic solution with the same multiplicity and witness incidence data. Thus, when studying an algebraic realization, we may work in a number field containing all root labels and all \(w_k\).
+
+**Caveat:** this step preserves the incidence data, not the p-adic valuations or residue profiles of a particular transcendental complex solution. The incompatibility result below is therefore stated for an algebraic characteristic-zero CA polynomial whose two p-adic contractions have the specified profiles; it does not assert that every complex counterexample can be replaced by an algebraic one retaining any separately prescribed local profiles.
 
 For an exact prime power \(q=p^{v_p(n)}\parallel n\), put \(m_p=n/q\). The marked Frobenius contraction theorem already established in this repository gives a monic nontrivial Hasse–Casas–Alvero quotient \(F_p\) of degree \(m_p\). After a \(p\)-adic normalization that sends a chosen maximum-multiplicity root \(\alpha\) to residue \(0\), the usual quotient theorem records
 \[
@@ -175,7 +177,7 @@ But the mass of that zero block is exactly
 \]
 It already contains the maximum-multiplicity root \(\alpha\), so it contains no other distinct root label. Therefore \(w_6=\alpha\), contradicting the characteristic-two requirement.
 
-**Conclusion:** for every \(u\equiv1\pmod{36}\), the pair of quotient profiles (8)–(9) cannot arise from one characteristic-zero Casas–Alvero polynomial of degree \(78u\) and deficiency \(12\), with the same global witness choices.
+**Conclusion:** for every \(u\equiv1\pmod{36}\), the pair of quotient profiles (8)–(9) cannot arise as the two marked p-adic contractions of one algebraic characteristic-zero Casas–Alvero polynomial of degree \(78u\) and deficiency \(12\), with the same global witness choices.
 
 At \(u=1\), this reads
 \[
@@ -253,7 +255,7 @@ r(m_r-e)=prt-re=n-\delta=M.
 \]
 The collision lemma applies.
 
-Thus **for every ordered pair of distinct primes \((p,r)\), there are infinitely many degrees \(n=prt\) and a fixed deficiency \(\delta=re\) for which the displayed two individually valid Hasse–Casas–Alvero quotient profiles cannot coexist as the marked contractions of one characteristic-zero CA polynomial.** The congruence construction is uniform in the prime pair; it does not classify all possible quotient profiles of a hypothetical polynomial.
+Thus **for every ordered pair of distinct primes \((p,r)\), there are infinitely many degrees \(n=prt\) and a fixed deficiency \(\delta=re\) for which the displayed two individually valid Hasse–Casas–Alvero quotient profiles cannot coexist as the marked contractions of one algebraic characteristic-zero CA polynomial.** The congruence construction is uniform in the prime pair; it does not classify all possible quotient profiles of a hypothetical polynomial.
 
 
 ## 5. A smaller-deficiency family: deficiency nine
@@ -313,10 +315,10 @@ This is a second infinite family of *profile-pair* exclusions, now at deficiency
 
 ## 6. What this proves—and what it does not
 
-The result is genuinely root-count-independent: it does not assume a bound on the number of distinct roots and uses only one common marked derivative index. It also shows why cross-prime information should be applied to the same original witness label, rather than to independent quotient witnesses.
+The collision criterion is genuinely root-count-independent: it does not assume a bound on the number of distinct roots and uses only one common globally selected derivative witness. The extension of marked Frobenius descent to every index \(q\ell\le\delta\) is what lets the two quotient derivative conditions refer to exactly the same \(w_k\), even when that index exceeds the contracted quotient's own deficiency.
 
-It does **not** exclude all characteristic-zero CA polynomials in the degree families \(78u\) or \(6t\) displayed above. A hypothetical polynomial could have other prime-to-\(p\) quotient profiles at \(2\) or \(3\), and the present argument does not prove that (8) or (9) is forced. The positive-characteristic quotient equations admit many other Hasse–CA possibilities; the displayed profile pairs are specific, verified branches of the quotient problem.
+The results do **not** exclude all characteristic-zero CA polynomials in the explicit degree families \(78u\) or \(6t\), or in the general \(n=prt\) families constructed for each ordered prime pair. A hypothetical algebraic polynomial could have other quotient profiles at the relevant primes, and the present argument does not force any of the displayed profiles. Moreover, the incidence-only algebraization above does not preserve an independently prescribed p-adic profile of a transcendental complex solution.
 
-The next global task is therefore precise: classify or constrain the simultaneous marked quotient profiles at two exact prime powers strongly enough that every possible profile pair either triggers the collision lemma or contradicts another exact lift equation. No such classification has been proved here. This note supplies a reusable criterion, a CRT construction for every ordered prime pair, and two explicit low-deficiency infinite families of profile-pair exclusions. It is not an unrestricted proof or counterexample.
+The next global task is precise: classify or constrain the simultaneous marked quotient profiles at two exact prime powers strongly enough that every possible profile pair either triggers the collision lemma or contradicts another exact lift equation. No such classification has been proved here. This note supplies a reusable criterion, a CRT construction for every ordered prime pair, and two explicit low-deficiency infinite families of profile-pair exclusions. It is not an unrestricted proof or counterexample.
 
 No Lean theorem is claimed. The reduction depends on the p-adic marked-contraction input already recorded in frobenius_contraction_marked_witnesses.md; the new collision argument and the binomial arithmetic are elementary once that input is available.
