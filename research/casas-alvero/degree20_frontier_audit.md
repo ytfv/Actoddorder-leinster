@@ -175,3 +175,13 @@ The exhaustive checker [degree20_five_root_profiles.py](degree20_five_root_profi
 \boxed{(1,4,5,5,5),\quad (1,3,5,5,6),\quad (1,4,4,5,6).}
 \]
 More precisely, there are seven compatible matrices for the first profile, one for the second, and three for the third. The script is included in the GitHub Actions exact-arithmetic step. These are the only five-root multiplicity profiles compatible with the three-prime marginal constraints; they are not shown to arise from a Casas--Alvero polynomial, and no five-root case is yet excluded.
+
+## 9. New exact exclusion of the six-distinct-root profile (29 December 2026)
+
+The p=17 and p=3 centroid-fibre sieves, followed by a cross-prime witness-label intersection and a 24-system exact Groebner calculation, now exclude the only surviving six-distinct-root multiplicity profile:
+\[
+(1,1,2,5,5,6).
+\]
+See degree20_six_root_crossprime_witness_sieve.md and degree20_six_root_crossprime_groebner_exclusion.md. This closes the **exactly-six-distinct-roots** case conditional on the degree-20 multiplicity bound and the characteristic-zero/p-adic transfer used in the residue-fibre arguments.
+
+It does not close the full maximum-multiplicity-six case: a hypothetical polynomial with maximum root multiplicity six may have seven or more distinct roots. The general m=6 lifting checkpoint still has unresolved witness masks, and the M≤5 branch with at least seven distinct roots remains open. In particular, this result must not be conflated with an exclusion of all polynomials having a root of multiplicity six.
