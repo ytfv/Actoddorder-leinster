@@ -87,7 +87,7 @@ def witness_system(support, max_degree):
 
 
 def parent_equation(c, witness, max_degree):
-    dimension = len(next(iter(witness.values())).keys().__iter__().__next__()) if False else len(next(iter(c.values())).keys().__iter__().__next__())
+    dimension = len(next(iter(next(iter(c.values())))))
     zero = (0,) * dimension
     value = {}
     for j, cj in c.items():
