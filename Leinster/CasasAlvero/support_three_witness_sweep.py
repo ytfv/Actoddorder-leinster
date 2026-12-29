@@ -118,7 +118,7 @@ def main() -> int:
 
     args.csv.parent.mkdir(parents=True, exist_ok=True)
     with args.csv.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.writer(handle)
+        writer = csv.writer(handle, lineterminator="\n")
         writer.writerow(("m1", "m2", "m3", "prime"))
         for support in supports:
             writer.writerow((*support, selected[support]))
