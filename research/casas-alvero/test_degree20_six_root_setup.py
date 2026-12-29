@@ -6,6 +6,7 @@ from degree20_six_root_setup import (
     DERIVATIVE_ORDERS,
     canonical_configurations,
     canonical_witness_assignments,
+    canonical_three_witness_assignments,
     max_multiplicity_configurations,
     enumeration_counts,
     hasse_witness_equation,
@@ -13,6 +14,7 @@ from degree20_six_root_setup import (
     multiplicity_profiles,
     root_positions,
     witness_assignments,
+    witness_normalized_case_counts,
 )
 
 
@@ -71,6 +73,36 @@ class SixRootSetupTests(unittest.TestCase):
                 min(tuple(action[j] for j in representative) for action in actions),
                 representative,
             )
+
+    def test_order18_witness_normalization_splits_exhaustively(self):
+        self.assertEqual(
+            witness_normalized_case_counts(),
+            (1038, 224_208, 134_814, 324, 69_984, 34_937, 294_192, 169_751),
+        )
+        multiplicities = (1, 6, 4, 4, 4, 1)
+        self.assertEqual(len(canonical_three_witness_assignments(multiplicities)), 77)
+
+    def test_order18_witness_equation_is_a_second_moment_constraint(self):
+        x, y, z = sp.symbols("x y z")
+        p = 17
+        multiplicities = (1, 6, 4, 4, 4, 1)
+        roots = root_positions(multiplicities, p, (x, y, z))
+        zero = sp.Poly(0, x, y, z, modulus=p)
+        moment2 = sum(
+            (m * root**2 for m, root in zip(multiplicities, roots)),
+            zero,
+        )
+        at_normalized_root = hasse_witness_equation(
+            multiplicities, 1, 18, p, (x, y, z)
+        )
+        at_centroid = hasse_witness_equation(
+            multiplicities, 0, 18, p, (x, y, z)
+        )
+        self.assertEqual(
+            at_normalized_root.mul_ground(2),
+            sp.Poly(380, x, y, z, modulus=p) - moment2,
+        )
+        self.assertEqual(at_centroid.mul_ground(2), -moment2)
 
     def test_centroid_relation_is_exact_after_elimination(self):
         x, y, z = sp.symbols("x y z")
