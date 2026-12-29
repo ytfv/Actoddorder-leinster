@@ -111,29 +111,39 @@ def main():
 
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "--u", type=int, choices=range(4, 19),
-        help="run only the support {1,2,3,u} family member for this u",
+        "--family", choices=("all", "123", "124"), default="all",
+        help="choose {1,2,3,u}, {1,2,4,u}, or both families",
     )
+    parser.add_argument("--u", type=int, help="run only a selected final support index")
     args = parser.parse_args()
 
-    family = [((1, 2, 3, u), "z*(z - 1)**2",
-               "z*(z - 1)**2", "z**37*(z - 1)**74")
-              for u in range(4, 19)]
-    extra = [((1, 2, 4, 5), "z*(z - 1)**2*(z + 2)",
-              "z*(z - 1)**2", "z**36*(z - 1)**72*(z + 2)**16")]
-    cases = [case for case in family if args.u is None or case[0][3] == args.u]
-    if args.u is None:
-        cases += extra
+    families = {
+        "123": [
+            ((1, 2, 3, u), "z*(z - 1)**2",
+             "z*(z - 1)**2", "z**37*(z - 1)**74")
+            for u in range(4, 19)
+        ],
+        "124": [
+            ((1, 2, 4, u), "z*(z - 1)**2*(z + 2)",
+             "z*(z - 1)**2", "z**36*(z - 1)**72*(z + 2)**16")
+            for u in range(5, 10)
+        ],
+    }
+    selected = ("123", "124") if args.family == "all" else (args.family,)
+    cases = [
+        (family, case)
+        for family in selected
+        for case in families[family]
+        if args.u is None or case[0][3] == args.u
+    ]
 
-    for support, delta_expected, singular_expected, gcd_expected in cases:
+    for family, (support, delta_expected, singular_expected, gcd_expected) in cases:
         delta, singular, Rs, Rt, common = generic_branch(*support)
         assert sp.factor(delta.as_expr()) == sp.sympify(delta_expected)
         assert sp.factor(singular.as_expr()) == sp.sympify(singular_expected)
         assert sp.factor(common.as_expr()) == sp.sympify(gcd_expected)
-        if support[:3] == (1, 2, 3):
-            assert (Rs.degree(), Rt.degree()) == (471, 451)
-        else:
-            assert (Rs.degree(), Rt.degree()) == (504, 464)
+        expected_degrees = (471, 451) if family == "123" else (504, 464)
+        assert (Rs.degree(), Rt.degree()) == expected_degrees
         solution, coincident_gcd = coincident_branch(*support)
         assert coincident_gcd.degree() == 0
         print(
