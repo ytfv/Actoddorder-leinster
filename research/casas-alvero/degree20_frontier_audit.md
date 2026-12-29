@@ -133,3 +133,29 @@ If there were at most four distinct roots, the total degree would therefore be a
 1+3\cdot6=19,
 \]
 which is impossible. Hence every hypothetical degree-20 CA polynomial has at least **five distinct roots**. This is stronger and simpler than the earlier four-root joint-fibre argument; the latter remains useful as a separate check on the simultaneous p=2 and p=5 residue partitions.
+
+
+## 8. Exact sieve for the five-distinct-root case
+
+If a hypothetical counterexample has exactly five distinct roots, the simple centroid root has multiplicity one and the other four multiplicities are positive, at most six, and sum to nineteen. The only sorted patterns are
+[
+(1,1,6,6,6),\
+(1,2,5,6,6),\
+(1,3,4,6,6),\
+(1,3,5,5,6),\
+(1,4,4,5,6),\
+(1,4,5,5,5).
+]
+The maximum multiplicity is therefore five or six.
+
+The joint (p=2,p=5) residue fibres and the (p=19) centroid singleton impose a further finite condition. Assign the root of multiplicity (M) to the ((0,0)) cell, the simple centroid to one of the six cells, and the remaining three roots to arbitrary cells. Their multiplicities must reproduce the allowed row and column sums. The exact enumeration is [degree20_five_root_multiplicity_patterns.py](degree20_five_root_multiplicity_patterns.py).
+
+It excludes the first three patterns:
+[
+(1,1,6,6,6),quad(1,2,5,6,6),quad(1,3,4,6,6),
+]
+and leaves only
+[
+oxed{(1,3,5,5,6),quad(1,4,4,5,6),quad(1,4,5,5,5).}
+]
+The script finds compatible residue-cell assignments for each surviving pattern, so this is only a necessary-condition sieve. It does not show that any of the three patterns is realizable by a CA polynomial, and it does not eliminate the five-root case.
