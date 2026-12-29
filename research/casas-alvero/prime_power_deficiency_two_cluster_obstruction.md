@@ -164,19 +164,21 @@ Thus \(g_{q,i}\ne0\) for every distinct-root label \(i\), so \(Y_q\ne0\). This c
 
 This proves \(\delta\ne q\).
 
-## Interaction with the audited marked-witness inequalities
+## Interaction with the marked-witness inequalities
 
-Let \(\omega_q\) be a selected root witness for \(H_{n-q}f\), and let \(\kappa_i\) be the witness counts in \`all_label_pascal_witness_budget.md\). In the two-block range, the coefficient calculation forces \(\omega_q\in B\). The boundary-witness lemma there also forces \(\omega_q\) to be an interior root label. For a maximum-root label \(\alpha\in A\), the all-label Pascal inequality gives
+Let \(\omega_q\) be a selected root witness for \(H_{n-q}f\), and let \(\kappa_i\) be the counts in a complete high-derivative witness assignment. In the two-block range, the coefficient calculation forces \(\omega_q\in B\), and the boundary-witness lemma forces \(\omega_q\) to be an interior root label.
+
+If the maximum-multiplicity label \(\alpha\in A\) is also interior, the established pairwise interior-witness inequality in pairwise_pascal_witness_obstruction.md gives
 \[
 M+m_{\omega_q}+\kappa_\alpha+\kappa_{\omega_q}\le n,
 \]
 hence
 \[
-\boxed{\kappa_\alpha+\kappa_{\omega_q}\le\delta-m_{\omega_q}.}
+\kappa_\alpha+\kappa_{\omega_q}\le\delta-m_{\omega_q}.
 \]
-Since \(q\in K_{\omega_q}\), \(\kappa_{\omega_q}\ge1\). This is a real load restriction on the marked order-\(q\) witness. It does not yet control the distribution of the other \(\delta-1\) witnesses in the range \(\delta>q\).
+Since \(q\in K_{\omega_q}\), \(\kappa_{\omega_q}\ge1\). This is a load restriction on the marked order-\(q\) witness. If \(\alpha\) is a boundary label, this particular pairwise inequality is not supplied by the interior-only theorem. An all-label extension with the same conclusion appears in draft PR #157; I do not treat that draft as a merged dependency.
 
-The all-anchor diameter theorem in \`all_anchor_witness_diameter.md\` says that the complete selected witness skeleton has the full root diameter at every finite place. In the two-block normalization it consequently meets both \(A\) and \(B\), consistently with the forced location of \(\omega_q\).
+The all-anchor diameter theorem in all_anchor_witness_diameter.md says that the complete selected witness skeleton has the full root diameter at every finite place. In the two-block normalization it consequently meets both \(A\) and \(B\), consistently with the forced location of \(\omega_q\).
 
 ## What this does and does not close
 
@@ -194,3 +196,8 @@ q+1\le\delta<2q,\qquad p\mid(n/q-1),
 or \(\delta\ge2q\). In the first range the p-adic reduction of the order-\(q\) coefficient vanishes on \(B\), so the mod-\(p\) argument cannot decide whether one of those coefficients is exactly zero. This is a genuine lift-level issue, not a missing binomial congruence. The dyadic marked-lift file \`marked_dyadic_mod8_lift.md\` is an example of the additional precision needed in a special family; its own noted marker-induction obstruction remains.
 
 No rank-independent tensor compression, no upper bound \(\delta<q\), and no proof of the unrestricted conjecture is claimed.
+
+
+## Reproducibility
+
+The companion integer audit was executed with its default bounds. It checked 2,800 prime-power parameter tuples (p,q,u) with q=p^a≤256 and 1≤u≤40, and 294,720 tuples (p,q,u,s) for the lower-index valuation inequality. All assertions passed. These calculations audit the binomial identities only; the all-size proof is the valuation argument above, while the p-adic cluster theorem remains a separate dependency documented in padic_cluster_depths.md.

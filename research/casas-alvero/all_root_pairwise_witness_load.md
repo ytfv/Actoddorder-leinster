@@ -131,6 +131,25 @@ m_j+q_j\le\delta.
 \]
 Summing this over the \(t\) interior labels recovers \(\sum_{j\in I}m_j\le(t-1)\delta\), the sparse-Taylor support inequality already in sparse_taylor_support_interior_root_exclusion.md. The additional content of (1) is that it also constrains a pair consisting of an interior maximum-multiplicity label and a non-maximal boundary label, a case not covered by that boundary-maximum argument.
 
+## A symmetric weighted-load consequence
+
+Multiplying (1) by \(m_im_j\) and summing over all unordered pairs gives a second useful form:
+\[
+\sum_i m_i(n-m_i)q_i
+=\sum_{i<j}m_im_j(q_i+q_j)
+\le\sum_{i<j}m_im_j(n-m_i-m_j)
+=3\sum_{i<j<k}m_im_jm_k.
+\]
+Thus, with \(e_3(m)=\sum_{i<j<k}m_im_jm_k\),
+\[
+\boxed{\sum_i m_i(n-m_i)q_i\le3e_3(m).}\tag{10}
+\]
+In particular,
+\[
+q_i\le\frac{3e_3(m)}{m_i(n-m_i)}
+\]
+for every label. This is a symmetric multiplicity-profile bound on the witness allocation. It is useful when the third elementary symmetric sum is small, but is weak for \((2,1,\ldots,1)\): there the right side is of order \(n^3\), while the left side is only of order \(n^2\). Consequently it does not supply the missing uniform control as \(r\) grows.
+
 ## Why this does not close the unbounded-\(r\) gap
 
 The obstruction is visible already in the profile

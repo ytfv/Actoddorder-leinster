@@ -39,12 +39,12 @@ so \(p\nmid N\). Then the following statements hold.
    \boxed{\delta\ge q\delta_p.}\tag{1}
    \]
 
-4. This is a marked-witness descent, not just a statement about root multiplicities. For every \(1\le\ell\le\lfloor\delta/q\rfloor\), every original root label \(a_i\) which witnesses \(f^{[n-q\ell]}\) reduces to a root of
+4. This is a marked-witness descent, not just a statement about root multiplicities. For every \(1\le\ell\le N-1\), every original root label \(a_i\) which witnesses \(f^{[n-q\ell]}\) reduces to a root of
    \[
    S_p^{[N-\ell]}.
    \tag{2}
    \]
-   In particular, all possible original witnesses for derivative order \(n-q\) lie in the single residue class of the centroid of \(S_p\).
+   Such an original witness always exists: it comes from the zero-cover if \(q\ell\le\delta\), and is automatic at a maximum-multiplicity root if \(q\ell>\delta\). In particular, all possible original witnesses for derivative order \(n-q\) lie in the single residue class of the centroid of \(S_p\).
 
 The first consequence of (1) is the familiar lower bound \(\delta\ge q\), since \(S_p\) has at least two roots. The additional content is the induced characteristic-\(p\) Casas–Alvero system and the location of every marked witness at every divisible index.
 
@@ -105,7 +105,7 @@ Its distinct root set has at least two elements by the maximal-diameter normaliz
 
 ### Transfer of the derivative witnesses
 
-For \(1\le\ell\le\lfloor\delta/q\rfloor\), the original zero-cover supplies a root \(w_{q\ell}\) of both \(f\) and \(f^{[n-q\ell]}\). Its normalized residue \(\bar w_{q\ell}\) is a root of \(S_p\), since
+For every \(1\le\ell\le N-1\), choose a root witness \(w_{q\ell}\) of both \(f\) and \(f^{[n-q\ell]}\). Such a witness exists from the zero-cover when \(q\ell\le\delta\); when \(q\ell>\delta\), the derivative order \(n-q\ell\) is below \(M\), so a maximum-multiplicity root is an automatic witness. Its normalized residue \(\bar w_{q\ell}\) is a root of \(S_p\), since
 \[
 0=\overline{\widetilde f(\widetilde w_{q\ell})}
   =S_p(\bar w_{q\ell})^q.
@@ -119,14 +119,17 @@ Here we used the exact Frobenius identity
 \[
 (S^q)^{[qj]}=(S^{[j]})^q,
 \]
-which follows by taking the coefficient of \(T^{qj}\) in
-\(S(X+T)^q=S(X+T)^q\) and applying Frobenius to the coefficients of the Taylor expansion. Thus every possible original witness for this order reduces to a common root of \(S_p\) and \(S_p^{[N-\ell]}\).
+which follows by writing \(S(X+T)=\sum_j S^{[j]}(X)T^j\) and using
+\[
+S(X+T)^q=\sum_j (S^{[j]}(X))^qT^{qj}
+\]
+in characteristic \(p\). Thus every possible original witness for this order reduces to a common root of \(S_p\) and \(S_p^{[N-\ell]}\). This proves that \(S_p\) is a Hasse–Casas–Alvero polynomial for every proper derivative order.
 
-For \(1\le\ell\le\delta_p=N-M_p\), the index \(q\ell\) is available because
+For \(1\le\ell\le\delta_p=N-M_p\), the index \(q\ell\) is also in the high-order range because
 \[
 q\delta_p=n-qM_p\le n-M=\delta;
 \]
-the inequality \(qM_p\ge M\) holds because the residue class containing a maximum-multiplicity original root has total weight at least \(M\). We have therefore obtained a common root for every Hasse order \(N-\ell\) from \(M_p\) through \(N-1\). The lower Hasse orders are automatically witnessed at a root of multiplicity \(M_p\). Hence \(S_p\) is a nontrivial Hasse–Casas–Alvero polynomial, and (1) follows.
+the inequality \(qM_p\ge M\) holds because the residue class containing a maximum-multiplicity original root has total weight at least \(M\). This gives (1).
 
 Finally, \(p\nmid N\), so \(S_p^{[N-1]}\) is a nonzero linear polynomial. Its unique root is the weighted centroid of the roots of \(S_p\). The \(\ell=1\) case of the witness transfer shows that every original witness for \(f^{[n-q]}\) reduces to this one quotient root. This proves the marked statement.
 
@@ -178,7 +181,7 @@ This exact example defeats the tempting but false step “every nontrivial chara
 
 The quotient descent can be run separately for every prime power \(q_p=p^{v_p(n)}\parallel n\), using one fixed algebraic root/witness realization and then choosing a place above each prime.
 
-For each \(p\), let \(\mathcal P_p\) be the partition of the original root labels by their residues, let \(S_p\) be the quotient polynomial above, and for \(1\le\ell\le\lfloor\delta/q_p\rfloor\) let
+For each \(p\), let \(\mathcal P_p\) be the partition of the original root labels by their residues, let \(S_p\) be the quotient polynomial above, and for \(1\le\ell\le N_p-1\) let
 \[
 \mathcal A_{p,\ell}
 =\{i:\ S_p^{[N_p-\ell]}(\bar a_i)=0\},
@@ -190,10 +193,13 @@ where \(\bar a_i\) means the residue of label \(i\) in its \(p\)-adic normalizat
 \]
 satisfies
 \[
-\mathcal W_{q_p\ell}\subseteq\mathcal A_{p,\ell}.
+\mathcal W_{q_p\ell}\subseteq\mathcal A_{p,\ell}
+\qquad(1\le\ell\le N_p-1).
 \tag{5}
 \]
-If \(k\le\delta\) is divisible by two distinct prime powers \(q_p,q_s\), then
+The set \(\mathcal W_k\) is nonempty for every \(1\le k\le n-1\): use the zero-cover for \(k\le\delta\), and the maximum-multiplicity root for \(k>\delta\).
+
+If \(1\le k\le n-1\) is divisible by two distinct prime powers \(q_p,q_s\), then
 \[
 \varnothing\ne\mathcal W_k
  \subseteq
@@ -202,7 +208,7 @@ If \(k\le\delta\) is divisible by two distinct prime powers \(q_p,q_s\), then
 \]
 In particular, the quotient-centroid residue classes for two primes must intersect the same actual witness set whenever the corresponding indices coincide. This is a genuine cross-prime restriction on marked labels, rather than an unmarked multiplicity-profile test.
 
-The condition is not automatically contradictory: if \(q_pq_s>\delta\), there is no common divisible index, and even when there is one, the quotient derivative root sets may intersect. A complete proof would need to show that the intersections in (6), across enough common indices, are incompatible with the characteristic-zero witness equations.
+The condition is not automatically contradictory: if \(q_pq_s>n-1\), there is no common divisible index, and even when there is one, the quotient derivative root sets may intersect. The most useful portion for the original zero-cover gap is the subrange \(k\le\delta\). A complete proof would need to show that the intersections in (6), across enough common indices, are incompatible with the characteristic-zero witness equations.
 
 ## 5. How this interacts with the existing tensor and Pascal bounds
 
