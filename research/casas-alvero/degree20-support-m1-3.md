@@ -1,6 +1,6 @@
 # Degree 20: support triples with minimum exponent 3
 
-**Status:** exact computational exclusion of one complete support/scenario slice. It is independent of the unverified multiplicity bound (M\leq6). No claim is made for support size at least four or for scenarios with four or more distinct nonzero witnesses.
+**Status:** exact computational exclusion of the complete support/scenario slice with support \(S=\{3,m_2,m_3\}\). It is independent of the unverified multiplicity bound \(M\leq6\). The three-distinct-nonzero-witness scenario is forced by the degree-20 exclusion of recycling sets of size three; support size at least four remains outside this note.
 
 ## The precise slice
 
@@ -52,7 +52,7 @@ The full case table can be exported with `--json`; the script fails if any case 
 
 ## Logical scope
 
-This does **not** exclude all degree-20 counterexamples. It excludes only support triples with smallest exponent 3 in the scenario where the three active conditions have three distinct nonzero witnesses. A hypothetical counterexample in this support stratum would have to realize the active conditions differently, with fewer or more than three distinct nonzero witnesses. The fewer-than-three case is ruled out by the degree-20 no-three-recycled-roots result of Massri, but the larger-witness scenario is not covered here. <https://arxiv.org/abs/1806.09561>
+This does **not** exclude all degree-20 counterexamples. It excludes support triples with smallest exponent 3. In this support stratum, the three-distinct-nonzero-witness scenario is in fact forced: the origin witnesses every inactive derivative order, while each of the three active orders has a nonzero witness. Choosing one witness for each active order gives a recycling set with at most four roots including 0. Massri excludes recycling sets of size three in degree 20, so the three chosen nonzero witnesses must be pairwise distinct. There cannot be a larger minimal witness set, because this choice uses at most three nonzero roots. Thus the calculation covers the only possible minimal recycling-set scenario for this support stratum. <https://arxiv.org/abs/1806.09561>
 
 For clarity, the existing (m_1=2) script covers the analogous 136 supports with minimum exponent 2, but the (m_1=3) run is a separate exact computation. The next support-size-three slices have (m_1=4,5,\ldots); after all such slices, supports of size at least four remain.
 
