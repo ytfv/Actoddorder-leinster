@@ -52,16 +52,7 @@ theorem candidateCorrection_normalSubgroupOrderSum :
     rw [Nat.card_eq_fintype_card]
     norm_num [CandidateCorrection]
   have hdivsum : (Nat.divisors 833).sum id = 1026 := by
-    rw [show 833 = 7 ^ 2 * 17 by norm_num]
-    rw [Nat.Coprime.divisors_mul
-      (by norm_num [Nat.Coprime] : Nat.Coprime (7 ^ 2) 17)]
-    rw [Finset.sum_map]
-    change (∑ x ∈ ((7 ^ 2).divisors ×ˢ Nat.divisors 17).attach,
-      (↑x).1 * (↑x).2) = _
-    rw [Finset.sum_attach]
-    simp [Finset.sum_product,
-      Nat.sum_divisors_prime_pow (by norm_num : Nat.Prime 7),
-      Nat.sum_divisors_prime_pow (by norm_num : Nat.Prime 17)]
+    decide
   rw [hcard, hdivsum]
 
 /-- The 38,886,939-order candidate is a Leinster group. -/
