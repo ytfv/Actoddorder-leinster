@@ -100,6 +100,21 @@ Apply (1) to \(F^{(s)}\), whose degree is \(d-s\). For every \(0\leq s<d\),
 \]
 This controls any consecutive tail of derivative orders, not only the full list starting at order zero.
 
+**Root-indexed sparsity corollary.** Let \(a_i,a_j\) be distinct roots of a degree-\(n\) polynomial \(f\), with multiplicities \(m_i,m_j\). Define
+\[
+Z_i=\#\{m_i\leq q<n:f^{(q)}(a_i)=0\},\qquad
+Z_j=\#\{m_j\leq q<n:f^{(q)}(a_j)=0\}.
+\]
+The first \(m_i\) and \(m_j\) derivative orders at the respective roots vanish automatically, so
+\[
+\nu_{a_i}(f)=m_i+Z_i,\qquad \nu_{a_j}(f)=m_j+Z_j.
+\]
+Equation (1) therefore gives
+\[
+\boxed{Z_i+Z_j\leq n-m_i-m_j.}\tag{5}
+\]
+This is the pairwise Pascal sparsity inequality for full root-indexed zero loads recorded in the current research summary. Equation (4) is a tail refinement: for any \(s\geq\max(m_i,m_j)\), it also bounds the zeros at these two labels restricted to the common tail \(q\geq s\) by \(n-s\).
+
 ## 4. Casas–Alvero consequence: unique high-order witness with two interior labels
 
 Let \(f\) be a nontrivial characteristic-zero Casas–Alvero polynomial of degree \(n\), let \(M\) be its maximum root multiplicity, and set \(\delta=n-M\). Suppose that exactly two distinct root labels \(a,b\) lie in the relative interior of the convex hull of the root labels.
