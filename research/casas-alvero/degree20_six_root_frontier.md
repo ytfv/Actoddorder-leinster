@@ -46,6 +46,23 @@ a hypothetical six-root CA polynomial must satisfy
 
 after substituting the centroid equation for w. Thus every fixed multiplicity/witness pattern gives four explicit polynomials in F_p[x,y,z] for any prime p > 15.
 
+
+### Resultant encoding of the existential witnesses
+
+There is also a witness-free way to write these four conditions. Let
+\[
+S(T)=\prod_{j=0}^5(T-\alpha_j)
+\]
+be the monic polynomial of the six distinct roots. For every k,
+\[
+\operatorname{Res}_T\bigl(S(T),D^{[k]}f(T)\bigr)
+ =\prod_{j=0}^5D^{[k]}f(\alpha_j)
+ =\prod_{j=0}^5e_{20-k}(\Delta_j).
+\]
+The first equality is the product formula for the resultant with a monic split polynomial. Consequently the resultant vanishes exactly when at least one of the six roots is a witness for that derivative order. The four resultant equations, one for each k=15,16,17,18, are therefore equivalent to the four existential Casas--Alvero witness conditions; they encode all \(6^4\) witness assignments without listing them separately.
+
+The function union_witness_equations constructs these product polynomials directly from the six root-specific equations, and the regression test checks that identity. This is a compact algebraic formulation, not yet a computational shortcut: on a sample profile the expanded product ideal was substantially harder for SymPy to Gröbner-eliminate than the individual fixed-witness ideals.
+
 ## 3. Normalize the order-18 witness
 
 The order-18 Hasse derivative is quadratic. The moment identity below gives, at any root t,
