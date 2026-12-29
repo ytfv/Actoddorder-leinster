@@ -37,6 +37,20 @@ def U2 : Polynomial (ZMod 5) :=
 def U3 : Polynomial (ZMod 5) :=
   X ^ 2 * (X - C 1) * (X + C 1)
 
+/-- A common root of two nonzero polynomials makes them non-coprime, so
+their resultant vanishes. This avoids asking the code generator to evaluate
+the noncomputable natDegree used in the general resultant definition. -/
+lemma resultant_eq_zero_of_common_root {K : Type*} [Field K]
+    {f g : Polynomial K} {x : K}
+    (hfg : f ≠ 0 ∨ g ≠ 0)
+    (hf : f.eval x = 0) (hg : g.eval x = 0) :
+    f.resultant g = 0 := by
+  rw [Polynomial.resultant_eq_zero_iff]
+  refine ⟨hfg, ?_⟩
+  rintro ⟨a, b, hab⟩
+  have hEval := congrArg (fun q : Polynomial K => q.eval x) hab
+  simp [hf, hg] at hEval
+
 /-- The coefficient parametrisation gives exactly the three candidate
 quartics found by the p=5 resultant computation. -/
 theorem quartic_classification (A B : ZMod 5) (h : hasseCA A B) :
@@ -48,6 +62,67 @@ theorem quartic_classification (A B : ZMod 5) (h : hasseCA A B) :
 conditions. -/
 theorem candidates_are_hasseCA :
     hasseCA 1 0 ∧ hasseCA 3 0 ∧ hasseCA 0 4 := by
-  norm_num [hasseCA, quartic, Polynomial.resultant] <;> native_decide
+  have hU1 : quartic 1 0 = U1 := by
+    norm_num [quartic, U1] <;> ring
+  have hU2 : quartic 3 0 = U2 := by
+    norm_num [quartic, U2] <;> ring
+  have hU3 : quartic 0 4 = U3 := by
+    norm_num [quartic, U3] <;> ring
+  constructor
+  · change
+      (quartic 1 0).resultant (hasseDeriv 1 (quartic 1 0)) = 0 ∧
+      (quartic 1 0).resultant (hasseDeriv 2 (quartic 1 0)) = 0 ∧
+      (quartic 1 0).resultant (hasseDeriv 3 (quartic 1 0)) = 0
+    rw [hU1]
+    refine ⟨?_, ?_, ?_⟩
+    · exact resultant_eq_zero_of_common_root (x := 1)
+        (Or.inl (by norm_num [U1]))
+        (by norm_num [U1])
+        (by norm_num [Polynomial.hasseDeriv_apply, U1])
+    · exact resultant_eq_zero_of_common_root (x := 0)
+        (Or.inl (by norm_num [U1]))
+        (by norm_num [U1])
+        (by norm_num [Polynomial.hasseDeriv_apply, U1])
+    · exact resultant_eq_zero_of_common_root (x := 1)
+        (Or.inl (by norm_num [U1]))
+        (by norm_num [U1])
+        (by norm_num [Polynomial.hasseDeriv_apply, U1])
+  constructor
+  · change
+      (quartic 3 0).resultant (hasseDeriv 1 (quartic 3 0)) = 0 ∧
+      (quartic 3 0).resultant (hasseDeriv 2 (quartic 3 0)) = 0 ∧
+      (quartic 3 0).resultant (hasseDeriv 3 (quartic 3 0)) = 0
+    rw [hU2]
+    refine ⟨?_, ?_, ?_⟩
+    · exact resultant_eq_zero_of_common_root (x := 3)
+        (Or.inl (by norm_num [U2]))
+        (by norm_num [U2])
+        (by norm_num [Polynomial.hasseDeriv_apply, U2])
+    · exact resultant_eq_zero_of_common_root (x := 0)
+        (Or.inl (by norm_num [U2]))
+        (by norm_num [U2])
+        (by norm_num [Polynomial.hasseDeriv_apply, U2])
+    · exact resultant_eq_zero_of_common_root (x := 3)
+        (Or.inl (by norm_num [U2]))
+        (by norm_num [U2])
+        (by norm_num [Polynomial.hasseDeriv_apply, U2])
+  · change
+      (quartic 0 4).resultant (hasseDeriv 1 (quartic 0 4)) = 0 ∧
+      (quartic 0 4).resultant (hasseDeriv 2 (quartic 0 4)) = 0 ∧
+      (quartic 0 4).resultant (hasseDeriv 3 (quartic 0 4)) = 0
+    rw [hU3]
+    refine ⟨?_, ?_, ?_⟩
+    · exact resultant_eq_zero_of_common_root (x := 0)
+        (Or.inl (by norm_num [U3]))
+        (by norm_num [U3])
+        (by norm_num [Polynomial.hasseDeriv_apply, U3])
+    · exact resultant_eq_zero_of_common_root (x := 1)
+        (Or.inl (by norm_num [U3]))
+        (by norm_num [U3])
+        (by norm_num [Polynomial.hasseDeriv_apply, U3])
+    · exact resultant_eq_zero_of_common_root (x := 0)
+        (Or.inl (by norm_num [U3]))
+        (by norm_num [U3])
+        (by norm_num [Polynomial.hasseDeriv_apply, U3])
 
 end Leinster.CasasAlvero.P5
