@@ -24,54 +24,31 @@ const primes=[2,3,5,11,13,17,19];
 const first=all.filter(S=>primes.every(p=>anySupport(S,p)));
 const mod19=x=>((x%19)+19)%19;
 
-// At p=19, the first-stage reduction has the form X^20 + a_19 X,
-// with a_19 a unit. After scaling its unique nonzero root to 1, this is
-// X(X-1)^19. Thus every witness r_m reduces to 0 or 1; the witness r_19
-// for f' must reduce to 1. Enumerate all 2^4 residue patterns for the
-// other four witnesses instead of assuming that all of them reduce to 1.
-// Write a_m=19*b_m for m<19. If r_m -> 0 then b_m -> 0; if r_m -> 1,
-// the divided recurrence gives b_m=-C(20,m)/19-sum_{j<m}C(20-j,m-j)b_j.
-// Finally f'(r_19)-f(r_19)/r_19=0 gives sum m*b_m=1 (mod 19).
-const second=[];
-for(const S of first){
- if(!S.includes(19))continue;
- const others=S.filter(m=>m!==19),patterns=[];
- for(let mask=0;mask<(1<<others.length);mask++){
-  const unit=new Set(others.filter((m,i)=>(mask>>i)&1)),b=new Map();
-  for(const m of others){
-   if(!unit.has(m)){b.set(m,0);continue;}
-   let v=choose(20,m)/19;
-   for(const j of others)if(j<m)v+=choose(20-j,m-j)*b.get(j);
-   b.set(m,mod19(-v));
-  }
-  if(mod19(others.reduce((sum,m)=>sum+m*b.get(m),0))===1)
-   patterns.push(others.filter(m=>unit.has(m)));
+// Hensel at the simple residue root 0 forces every support-index witness
+// to reduce to 1: if one reduced to 0, it would equal the exact root 0,
+// and its derivative equation would force its support coefficient to vanish.
+function allUnitObstruction(U){
+ const c=new Map([[0,1]]);
+ for(const m of U){
+  let value=0;
+  for(const [j,cj] of c)if(j<m)value+=choose(m,j)*cj;
+  c.set(m,mod19(-value));
  }
- if(patterns.length)second.push({support:S,unit_witness_indices:patterns});
-}
-// The root-fibre argument in sparse_five_support.md proves that every
-// actual nonzero witness is a unit: modulo 19, P=X(X-1)^19, and the
-// factor Q=P/X has Q(0) a unit. A nonzero root reducing to 0 would make
-// Q(root) a unit, impossible. Hence every nonzero root, and every witness
-// (the witness cannot be 0 because its derivative has nonzero constant
-// term a_m), reduces to 1. The all-unit pattern is therefore the relevant
-// sharp filter; keep the 16-pattern census above as a conservative audit.
-const allUnit=[];
-for(const S of first){
- if(!S.includes(19))continue;
- const others=S.filter(m=>m!==19),b=new Map();
- for(const m of others){
-  let v=choose(20,m)/19;
-  for(const j of others)if(j<m)v+=choose(20-j,m-j)*b.get(j);
-  b.set(m,mod19(-v));
+ let total=19-1;
+ for(const m of U){
+  const W=(choose(20,m)-20*choose(19,m))/19;
+  total=mod19(total+W*c.get(m));
  }
- if(mod19(others.reduce((sum,m)=>sum+m*b.get(m),0))===1)allUnit.push(S);
+ return total===0;
 }
-console.log(JSON.stringify({
- total:all.length,
- first_stage_survivors:first.length,
- conservative_zero_or_unit_residue_supports:second.length,
- conservative_patterns:second,
- hensel_forced_all_unit_supports:allUnit
-},null,2));
-if(first.length!==54||second.length!==28||allUnit.length!==5)process.exitCode=1;
+const second=first.filter(S=>S.includes(19)&&allUnitObstruction(S.filter(m=>m!==19)));
+const expected=[
+ [3,4,10,18,19],
+ [3,10,16,17,19],
+ [4,5,10,17,19],
+ [4,10,12,17,19],
+ [8,10,16,17,19]
+];
+if(JSON.stringify(second)!==JSON.stringify(expected))process.exitCode=1;
+console.log(JSON.stringify({total:all.length,first_stage_survivors:first.length,second_stage_survivors:second.length,second},null,2));
+if(first.length!==54||second.length!==5)process.exitCode=1;
