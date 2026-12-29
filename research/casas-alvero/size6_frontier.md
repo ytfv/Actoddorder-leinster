@@ -39,35 +39,10 @@ The script [size6_two_value.py](size6_two_value.py) checks all \(14\cdot31=434\)
 Therefore the five remaining support-index witnesses cannot all lie in \(\{1,x\}\) for any single value \(x\). Equivalently, at least **two distinct values other than 1** must occur among those five witnesses. The argument does not prove three distinct non-1 values; that stronger statement would be an overcount. This is a stronger local restriction, but it does not yet eliminate the 14 supports.
 
 
-## Further reduction: five supports remain
+## Exploratory H2-unit raw Taylor calculation — no exclusion established
 
-For each of the 14 supports, compute the constant \(H_2(1)/19\) and the linear gradient of \(G=f(1)/19\) in the five independent witness shifts. Nine supports have \(H_2(1)/19\ne0\). Their Newton polygon gives 17 shifted roots of valuation \(1/17\), whose leading residues are a common scalar times \(\mu_{17}\subset\mathbb F_{19^8}\).
+The file [size6_h2_unit_exclusion.py](size6_h2_unit_exclusion.py) explores the nine supports with \(H_2(1)/19\ne0\). It enumerates the leading \(\mu_{17}\)-residue patterns and evaluates raw quadratic/cubic homogeneous pieces of \(G=f(1)/19\).
 
-The exact linear equation from \(G=0\), together with the certified fact that at least **two distinct non-1 witness values** occur, restricts the possible active-coordinate patterns. The quadratic Taylor terms eliminate seven cases; two exceptional patterns require cubic terms, which also give contradictions. The full exact-arithmetic verification is in [size6_h2_unit_exclusion.py](size6_h2_unit_exclusion.py). It verifies the irreducible degree-eight field model, the root-of-unity enumeration, the Taylor gradients, and the quadratic/cubic evaluations. The calculation does not assume three distinct non-1 witnesses.
+**This is not an exclusion certificate.** The calculation does not include the first Hensel corrections to the leading witness residues. Since \(G\) has a nonzero linear part, those corrections contribute at the same order as the displayed quadratic term and may cancel it. The script is retained for exploratory residue data but is deliberately excluded from proof CI.
 
-Thus all nine \(H_2\)-unit supports are excluded. The remaining five supports have \(H_2(1)/19=0\):
-\[
-\begin{aligned}
-&(2,4,10,12,18,19),\quad (2,4,10,17,18,19),\\
-&(3,4,9,10,12,19),\quad (3,4,10,13,18,19),\\
-&(4,10,16,17,18,19).
-\end{aligned}
-\]
-These five require higher-order Newton/Taylor analysis; no degree-20 conclusion follows yet.
-
-
-## Case-C support removed (29 December 2026)
-
-The support (2,4,10,17,18,19) has now been excluded in all four case-C branches:
-- d=e=0, including higher-valuation exceptional shifts: degree20_caseC_d0e0_audit.md;
-- d,e both nonzero: degree20_caseC_both_nonzero_audit.md;
-- d=0,e≠0 and e=0,d≠0: degree20_caseC_d0e1_audit.md and degree20_caseC_e0d1_audit.md.
-
-The five-support residual list above is therefore reduced to these four supports:
-\[
-(2,4,10,12,18,19),\quad
-(3,4,9,10,12,19),\quad
-(3,4,10,13,18,19),\quad
-(4,10,16,17,18,19).
-\]
-This reduction is conditional on the common case-C initial-form/valuation bridge and the cited exact two-value certificate. It is not a degree-20 solution.
+Accordingly, the certified support-size-six frontier remains the 14 supports listed above, subject only to the separately documented direct characteristic-13 and case-specific Hensel exclusions. No reduction to five supports follows from the raw Taylor script. A valid H2-unit exclusion must derive the next root-polynomial coefficient and include its uniquely determined simple-root corrections in the next \(G\)-equation, as done in the separate Case-C audits.
