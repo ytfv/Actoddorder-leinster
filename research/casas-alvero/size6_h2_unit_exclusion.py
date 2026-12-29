@@ -241,7 +241,6 @@ def linear_assignments(g):
     return count, free
 
 
-eliminated_linear = []
 summary = {}
 for support in SUPPORTS:
     H20, gradient = taylor_data(support[:-1])
@@ -251,16 +250,20 @@ for support in SUPPORTS:
                       for i in range(5)]
     assert tuple(G.get(e, 0) for e in unit_exponents) == gradient
     if H20:
-        count, free = linear_assignments(gradient)
-        summary[support] = (count, free)
-        if count == 0:
-            eliminated_linear.append(support)
+        summary[support] = linear_assignments(gradient)
 
-assert eliminated_linear == [
-    (3, 4, 5, 10, 13, 19),
-    (3, 4, 10, 12, 15, 19),
-    (3, 6, 10, 16, 17, 19),
-]
+expected_summary = {
+    (2, 3, 4, 10, 12, 19): (18, 2),
+    (3, 4, 5, 10, 13, 19): (1, 2),
+    (3, 4, 10, 12, 15, 19): (17, 1),
+    (3, 6, 10, 16, 17, 19): (17, 1),
+    (3, 7, 9, 10, 16, 19): (None, 3),
+    (6, 10, 15, 16, 17, 19): (None, 3),
+    (7, 8, 10, 16, 17, 19): (None, 3),
+    (9, 10, 15, 16, 17, 19): (None, 3),
+    (10, 12, 13, 16, 17, 19): (18, 2),
+}
+assert summary == expected_summary
 
 
 def active_solutions(g):
@@ -278,34 +281,6 @@ def active_solutions(g):
     return active, found
 
 
-# The two q=2 cases have exactly 17 nonzero active solutions, each forcing
-# the indicated opposite-coefficient pair to the same root and the third
-# active witness to 1 (zero shift).
-active, solutions = active_solutions(EXPECTED[(2, 3, 4, 10, 12, 19)][1])
-solutions = [choice for choice in solutions if any(choice)]
-assert len(solutions) == 17
-assert all(choice[0] == choice[2] != 0 and choice[1] == 0
-           for choice in solutions)
-active, solutions = active_solutions(EXPECTED[(10, 12, 13, 16, 17, 19)][1])
-solutions = [choice for choice in solutions if any(choice)]
-assert len(solutions) == 17
-assert all(choice[1] == choice[2] != 0 and choice[0] == 0
-           for choice in solutions)
-
-# In the four q=3 cases the two active coefficients do not sum to zero.
-# Since mu_17 intersects F_19^* only in 1, their only zero-sum assignment
-# is that both active shifts vanish.
-assert [r for r in roots if r[1:] == (0,) * 7] == [ONE]
-for support, coeffs in [
-    ((3, 7, 9, 10, 16, 19), (16, 1)),
-    ((6, 10, 15, 16, 17, 19), (11, 6)),
-    ((7, 8, 10, 16, 17, 19), (2, 1)),
-    ((9, 10, 15, 16, 17, 19), (7, 6)),
-]:
-    assert sum(coeffs) % P != 0
-    _, active_solutions_here = active_solutions(EXPECTED[support][1])
-    assert active_solutions_here == [(0,) * len(coeffs)]
-
 def evaluate_quadratic(G, values):
     out = ZERO
     for exponent, coeff in G.items():
@@ -318,46 +293,194 @@ def evaluate_quadratic(G, values):
     return out
 
 
-# S1: x_0=x_4=u, x_3=0; x_1,x_2 are distinct roots different from u.
+def taylor_G_degree(U, degree):
+    """Compute G=f(1)/19 modulo 19 through the requested total degree."""
+    d = len(U)
+    zero_exp = (0,) * d
+
+    def const(v):
+        return {zero_exp: v % P} if v % P else {}
+
+    def addp(a, b, scale=1):
+        out = a.copy()
+        for e, v in b.items():
+            out[e] = out.get(e, 0) + scale * v
+        return {e: v % P for e, v in out.items() if v % P}
+
+    def mulp(a, b):
+        out = {}
+        for e, v in a.items():
+            for f, w in b.items():
+                exp = tuple(x + y for x, y in zip(e, f))
+                if sum(exp) <= degree:
+                    out[exp] = (out.get(exp, 0) + v * w) % P
+        return {e: v for e, v in out.items() if v}
+
+    def powp(a, n):
+        out = const(1)
+        for _ in range(n):
+            out = mulp(out, a)
+        return out
+
+    c = {0: const(1)}
+    G = const(-1)
+    for i, m in enumerate(U):
+        r = const(1)
+        r[tuple(1 if j == i else 0 for j in range(d))] = 1
+        cm = {}
+        for j, v in c.items():
+            cm = addp(cm, mulp(v, powp(r, m - j)), -comb(m, j))
+        c[m] = cm
+        W = (comb(20, m) - 20 * comb(19, m)) // 19
+        G = addp(G, cm, W)
+    return G
+
+
+# The local modular-gcd certificate proves that the five non-19 witnesses
+# include at least two distinct non-1 roots. We now use that exact minimum.
+# S1 and S14 each have an all-zero active pattern and a 17-element pair
+# pattern; S4 has only the all-zero active pattern.
+_, sols1 = active_solutions(EXPECTED[(2, 3, 4, 10, 12, 19)][1])
+assert len(sols1) == 18 and sols1.count((0, 0, 0)) == 1
+assert all(x[0] == x[2] != 0 and x[1] == 0
+           for x in sols1 if any(x))
+_, sols14 = active_solutions(EXPECTED[(10, 12, 13, 16, 17, 19)][1])
+assert len(sols14) == 18 and sols14.count((0, 0, 0)) == 1
+assert all(x[1] == x[2] != 0 and x[0] == 0
+           for x in sols14 if any(x))
+_, sols4 = active_solutions(EXPECTED[(3, 4, 5, 10, 13, 19)][1])
+assert sols4 == [(0, 0, 0)]
+
+# S6 and S8 each have an all-zero active pattern and a 17-element
+# three-equal pattern. The all-zero pattern cannot supply two distinct roots
+# with only one zero-gradient witness.
+_, sols6 = active_solutions(EXPECTED[(3, 4, 10, 12, 15, 19)][1])
+assert len(sols6) == 18 and sols6.count((0, 0, 0, 0)) == 1
+assert all(x[0] == x[1] == x[2] != 0 and x[3] == 0
+           for x in sols6 if any(x))
+_, sols8 = active_solutions(EXPECTED[(3, 6, 10, 16, 17, 19)][1])
+assert len(sols8) == 18 and sols8.count((0, 0, 0, 0)) == 1
+assert all(x[0] == x[1] == x[3] != 0 and x[2] == 0
+           for x in sols8 if any(x))
+
+# In S9, S11, S12 and S13 the two active coefficients have nonzero sum.
+# Since mu_17 intersects F_19^* only in 1, both active shifts must vanish.
+assert [r for r in roots if r[1:] == (0,) * 7] == [ONE]
+for support in [
+    (3, 7, 9, 10, 16, 19),
+    (6, 10, 15, 16, 17, 19),
+    (7, 8, 10, 16, 17, 19),
+    (9, 10, 15, 16, 17, 19),
+]:
+    _, active = active_solutions(EXPECTED[support][1])
+    assert active == [(0, 0)]
+
+
+# S1: the nonzero active pair gives quadratic term 17*u^2. If all active
+# shifts vanish, the first nonzero restricted term is
+# x_2^3 + 16*x_1^2*x_2. Two distinct nonzero roots would force z^2=3 for
+# z=x_2/x_1 in mu_17, impossible because mu_17 cap F_19^*={1}.
 G1 = taylor_G_quadratic((2, 3, 4, 10, 12))
-for i in range(1, 17):
-    for j in range(1, 17):
-        if i == j:
-            continue
-        assert evaluate_quadratic(
-            G1, [ONE, roots[i], roots[j], ZERO, ONE]
-        ) != ZERO
+assert evaluate_quadratic(G1, [ONE, ZERO, ZERO, ZERO, ONE]) != ZERO
+G1_3 = taylor_G_degree((2, 3, 4, 10, 12), 3)
+restricted1 = {
+    e: v for e, v in G1_3.items()
+    if e[0] == e[3] == e[4] == 0 and sum(e) == 3
+}
+assert restricted1 == {(0, 0, 3, 0, 0): 1, (0, 2, 1, 0, 0): 16}
+assert (-16) % P == 3 and 3 != 1
+# In the all-zero active case, if x_2=0 there is at most one non-1 root;
+# otherwise x_2 is nonzero and the displayed cubic is nonzero.
 
-# S14: x_1=x_3=u, x_0=0; x_2,x_4 are distinct roots different from u.
-G14 = taylor_G_quadratic((10, 12, 13, 16, 17))
-for i in range(1, 17):
-    for j in range(1, 17):
-        if i == j:
-            continue
-        assert evaluate_quadratic(
-            G14, [ZERO, ONE, roots[i], ONE, roots[j]]
-        ) != ZERO
 
-# The remaining four cases have three zero-gradient coordinates. Their
-# active coordinates are zero, and the three free coordinates must be
-# pairwise distinct nonzero 17th roots.
+# S4: active shifts vanish; the two free nonzero roots are distinct and the
+# quadratic restriction is x_1^2.
+G4 = taylor_G_quadratic((3, 4, 5, 10, 13))
+for i in range(17):
+    for j in range(17):
+        if i != j:
+            assert evaluate_quadratic(
+                G4, [ZERO, roots[i], roots[j], ZERO, ZERO]
+            ) != ZERO
+
+
+# S6: x_0=x_2=x_3=u, x_4=0; the free x_1=v must be a different nonzero root.
+# The quadratic restriction is 6*u^2+3*u*v+8*v^2, with no root v/u in
+# mu_17 other than the forbidden value 1.
+G6 = taylor_G_quadratic((3, 4, 10, 12, 15))
+for i in range(1, 17):
+    assert evaluate_quadratic(
+        G6, [ONE, roots[i], ONE, ONE, ZERO]
+    ) != ZERO
+
+
+# S8: x_0=x_1=x_3=u, x_2=0; the free x_4=v must differ from u.
+# The quadratic restriction is 12*(u-v)^2.
+G8 = taylor_G_quadratic((3, 6, 10, 16, 17))
+for i in range(1, 17):
+    assert evaluate_quadratic(
+        G8, [ONE, ONE, ZERO, ONE, roots[i]]
+    ) != ZERO
+
+
+# S9, S12 and S13: the three zero-gradient witnesses must include at least
+# two distinct nonzero roots. The quadratic restrictions have no zeros.
 free_cases = [
     ((3, 7, 9, 10, 16), (ZERO, None, ZERO, None, None)),
-    ((6, 10, 15, 16, 17), (ZERO, ZERO, None, None, None)),
     ((7, 8, 10, 16, 17), (None, None, ZERO, ZERO, None)),
     ((9, 10, 15, 16, 17), (ZERO, None, ZERO, None, None)),
 ]
 for U, pattern in free_cases:
     G = taylor_G_quadratic(U)
     free_indices = [i for i, value in enumerate(pattern) if value is None]
-    for exponents in product(range(17), repeat=3):
-        if len(set(exponents)) != 3:
+    for exponents in product(range(18), repeat=3):
+        values = [ZERO if e == 0 else roots[e - 1] for e in exponents]
+        if len(set(v for v in values if v != ZERO)) < 2:
             continue
-        values = list(pattern)
-        for index, exponent in zip(free_indices, exponents):
-            values[index] = roots[exponent]
-        assert evaluate_quadratic(G, values) != ZERO
+        full = list(pattern)
+        for index, value in zip(free_indices, values):
+            full[index] = value
+        assert evaluate_quadratic(G, full) != ZERO
 
-print("Eliminated all nine H_2-unit size-six supports by exact F_19^8 linear/quadratic residue checks.")
+
+# S11: if x_2 != 0 the quadratic restriction 13*x_2^2 is nonzero. If
+# x_2=0, at least two distinct nonzero roots among x_3,x_4 force x_3 !=0,
+# and the cubic term 14*x_3^3 is then nonzero.
+G11 = taylor_G_quadratic((6, 10, 15, 16, 17))
+assert {
+    e: v for e, v in G11.items()
+    if e[0] == e[1] == 0 and sum(e) == 2
+} == {(0, 0, 2, 0, 0): 13}
+G11_3 = taylor_G_degree((6, 10, 15, 16, 17), 3)
+restricted11 = {
+    e: v for e, v in G11_3.items()
+    if e[0] == e[1] == e[2] == 0 and sum(e) == 3
+}
+assert restricted11 == {(0, 0, 0, 3, 0): 14}
+
+
+# S14: the all-zero active pattern has Q=4*x_2^2+3*x_4^2, which has no
+# zero for distinct nonzero roots. In the pair pattern, Q is
+# 3+11*z+4*z^2+13*w+3*w^2. It has no zero if at least one free witness
+# is a root distinct from the active root 1.
+G14 = taylor_G_quadratic((10, 12, 13, 16, 17))
+for i in range(17):
+    for j in range(17):
+        if i != j:
+            assert evaluate_quadratic(
+                G14, [ZERO, ZERO, roots[i], ZERO, roots[j]]
+            ) != ZERO
+vals = [ZERO] + roots
+for i, z in enumerate(vals):
+    for j, w in enumerate(vals):
+        # vals[0]=0, vals[1]=1; exponents 2..17 are other roots.
+        if i not in range(2, 18) and j not in range(2, 18):
+            continue
+        assert evaluate_quadratic(
+            G14, [ZERO, ONE, z, ONE, w]
+        ) != ZERO
+
+
+print("All nine H_2-unit size-six supports are excluded using at least two distinct non-1 witnesses.")
 print("Five H_2-constant-zero supports remain for higher-order Newton analysis:",
       [s for s in SUPPORTS if EXPECTED[s][0] == 0])
