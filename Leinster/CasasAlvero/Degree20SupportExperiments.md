@@ -49,3 +49,28 @@ The total is now six individually tested supports. The support \(\{8,12,18\}\) c
 Vamshi Jandhyala's December 2026 preprint, [Root multiplicities of hypothetical Casas-Alvero counterexamples: degree twenty and the degrees \(8p^a\)](https://hexagonmath.org/2612.04894v1), proves that in degree 20 every root of a hypothetical counterexample has multiplicity at most 6. Thus any degree-20 counterexample would have at least four distinct roots, since three roots of multiplicity at most six account for at most 18 degrees. The degree-20 argument in that preprint is computer-assisted and uses reductions at several primes; it is a literature constraint, not a result of this repository.
 
 This multiplicity bound and the support-stratum elimination are different constraints. A future combined attack should encode both the derivative-witness assignment and the root-multiplicity partition, rather than treating the 816 support patterns as the only combinatorial state space.
+
+
+## Subsequent complete support-size-three elimination
+
+The earlier Gröbner examples above were exploratory samples. A later
+witness-variable elimination now covers every support of size three, not
+merely those six samples:
+
+- The one-nonzero-witness scenario is excluded by the published descent-set
+  obstruction.
+- The two-nonzero-witness scenario is excluded in degree 20 by the exact
+  rational-polynomial gcd scan in [ATTACK-001.md](ATTACK-001.md).
+- The three-nonzero-witness scenario is excluded for all 816 supports by the
+  finite-field quotient-algebra certificates in
+  [Degree20ThreeWitnessScan.md](Degree20ThreeWitnessScan.md).
+
+For the third item, 812 supports are certified at (p=1009), and the remaining
+four at (p=1013). The script
+[scripts/scan_degree20_three_witness.py](scripts/scan_degree20_three_witness.py)
+reconstructs the certificate table.
+
+Thus the complete degree-20 support-size-three stratum is eliminated. The
+remaining degree-20 problem starts at support size four. Neither the old
+sample Gröbner calculations nor the new support-size-three elimination should
+be represented as a proof of the full degree-20 case.
