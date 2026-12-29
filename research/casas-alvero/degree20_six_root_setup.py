@@ -7,6 +7,7 @@ three-variable elimination and makes no exclusion claim.
 """
 from __future__ import annotations
 
+from functools import lru_cache
 from itertools import permutations, product
 from typing import Iterable
 
@@ -79,21 +80,16 @@ def witness_assignments() -> Iterable[tuple[int, int, int, int]]:
     return product(range(ROOT_COUNT), repeat=len(DERIVATIVE_ORDERS))
 
 
-def canonical_witness_assignments(
+@lru_cache(maxsize=None)
+def canonical_witness_tuples(
     multiplicities: tuple[int, ...],
-) -> list[tuple[int, int, int, int]]:
-    """Represent witness assignments modulo equal-multiplicity root symmetry.
-
-    Roots 0 and 1 (the centroid and normalized root) stay fixed. A
-    permutation of roots 2,...,5 is allowed precisely when it preserves
-    their multiplicities. Such a permutation only relabels the four
-    remaining roots, so the four witness equations are carried to the same
-    system after the induced invertible affine change of the three free
-    centroid coordinates. Taking the lexicographically least assignment in
-    each orbit therefore omits no distinct algebraic system.
-    """
+    number_of_witnesses: int,
+) -> tuple[tuple[int, ...], ...]:
+    """Represent witness tuples modulo equal-multiplicity root symmetry."""
     if len(multiplicities) != ROOT_COUNT:
         raise ValueError("expected six multiplicities")
+    if not 0 <= number_of_witnesses <= 4:
+        raise ValueError("number_of_witnesses must lie between 0 and 4")
     stabilizer = []
     for perm in permutations(range(2, ROOT_COUNT)):
         if all(multiplicities[i] == multiplicities[perm[i - 2]]
@@ -101,9 +97,23 @@ def canonical_witness_assignments(
             stabilizer.append((0, 1, *perm))
     representatives = {
         min(tuple(action[j] for j in assignment) for action in stabilizer)
-        for assignment in witness_assignments()
+        for assignment in product(range(ROOT_COUNT), repeat=number_of_witnesses)
     }
-    return sorted(representatives)
+    return tuple(sorted(representatives))
+
+
+def canonical_witness_assignments(
+    multiplicities: tuple[int, ...],
+) -> tuple[tuple[int, int, int, int], ...]:
+    """Witness orbits for Hasse orders 18, 17, 16, and 15."""
+    return canonical_witness_tuples(multiplicities, len(DERIVATIVE_ORDERS))
+
+
+def canonical_three_witness_assignments(
+    multiplicities: tuple[int, ...],
+) -> tuple[tuple[int, int, int], ...]:
+    """Witness orbits for the remaining orders 17, 16, and 15."""
+    return canonical_witness_tuples(multiplicities, len(DERIVATIVE_ORDERS) - 1)
 
 
 def root_positions(
@@ -252,6 +262,39 @@ def equations_for_assignment(
     )
 
 
+def witness_normalized_case_counts() -> tuple[int, int, int, int, int, int, int, int]:
+    """Count the order-18 witness-normalized systems in the two exhaustive cases.
+
+    If the order-18 witness is not the centroid, scale it to root 1; there
+    are three remaining witness labels. If it is the centroid root 0, choose
+    a maximal-multiplicity non-centroid root for normalization. Return raw
+    and symmetry-reduced counts in each case, followed by their totals.
+    """
+    noncentroid_charts = canonical_configurations()
+    noncentroid_raw = len(noncentroid_charts) * ROOT_COUNT**3
+    noncentroid_orbits = sum(
+        len(canonical_three_witness_assignments(configuration))
+        for configuration in noncentroid_charts
+    )
+
+    centroid_charts = max_multiplicity_configurations()
+    centroid_raw = len(centroid_charts) * ROOT_COUNT**3
+    centroid_orbits = sum(
+        len(canonical_three_witness_assignments(configuration))
+        for configuration in centroid_charts
+    )
+    return (
+        len(noncentroid_charts),
+        noncentroid_raw,
+        noncentroid_orbits,
+        len(centroid_charts),
+        centroid_raw,
+        centroid_orbits,
+        noncentroid_raw + centroid_raw,
+        noncentroid_orbits + centroid_orbits,
+    )
+
+
 def enumeration_counts() -> tuple[int, int, int, int, int, int, int]:
     """Return exhaustive residue charts and smaller characteristic-zero charts."""
     profiles = multiplicity_profiles()
@@ -288,4 +331,6 @@ if __name__ == "__main__":
     print(f"max-multiplicity charts (enough for exact QQ elimination): {max_chart_count}")
     print(f"raw witness systems in max-multiplicity charts: {max_raw}")
     print(f"inequivalent witness systems in max-multiplicity charts: {max_orbits}")
+    print("order-18 witness-normalized cases (charts, raw, orbits; non-centroid then centroid):")
+    print(witness_normalized_case_counts())
     print("No elimination or exclusion is performed by this setup.")
