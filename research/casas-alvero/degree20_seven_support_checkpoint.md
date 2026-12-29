@@ -109,3 +109,21 @@ initial root polynomial has a double zero residue, so the simple-root
 Hensel uniqueness argument does not apply and first corrections may
 contribute to \(G\) at the same order. Do not remove S1 from the unresolved
 support list.
+
+
+## Additional exact S1 two-value exclusion
+
+The six support witnesses for \(S_1=(3,4,10,12,14,15,19)\) cannot take
+only two distinct values. This is now checked independently in
+\`degree20_seven_S1_two_value_audit.py\): the all-\(1\) assignment has
+exact centroid obstruction \(-53\,019\,368\,368\), and all 63 nonempty
+\(\{1,x\}\)-assignments have degree-preserving coprime reductions, 62
+modulo \(1009\) and one modulo \(1013\). The polynomial gcd argument is
+over characteristic zero, since each modular certificate preserves both
+degrees.
+
+This supplies an exact S1-specific version of the “at least two distinct
+non-1 witness values” premise. It does not close the \(a=0\) lifting
+problem: the current residue calculation for that branch still needs an
+exact proof that a zero first-order residue is the exact normalized root,
+rather than a different root with a higher-order displacement.
