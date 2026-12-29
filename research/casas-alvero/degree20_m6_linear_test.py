@@ -80,6 +80,51 @@ def lowest_linear_form(variables: list[int], E: dict[tuple[int, ...], int]) -> d
     return form
 
 
+def evaluate_sparse(
+    polynomial: dict[tuple[int, ...], int], values: dict[int, int], variables: list[int]
+) -> int:
+    total = 0
+    for monomial, coefficient in polynomial.items():
+        term = coefficient
+        for position, exponent in enumerate(monomial):
+            if exponent:
+                term = term * pow(values[variables[position]], exponent, P) % P
+        total = (total + term) % P
+    return total
+
+
+def evaluate_centroid_direct(J: tuple[int, ...], values: dict[int, int]) -> int:
+    """Independent pointwise evaluation of E via the witness recursion."""
+    b = [0] * 21
+    b[19], b[20] = P - 1, 1
+    for k in range(18, M - 1, -1):
+        witness = 1 if k in J else values[k]
+        b[k] = (
+            -sum(
+                comb(20 - k, i - k) * b[i] * pow(witness, i - k, P)
+                for i in range(k + 1, 21)
+            )
+        ) % P
+    return (
+        -1
+        + sum((comb(20, i) // P) * b[i] for i in range(M, 19))
+    ) % P
+
+
+def verify_sparse_expansion(J: tuple[int, ...], variables: list[int],
+                            polynomial: dict[tuple[int, ...], int]) -> None:
+    """Check three deterministic evaluations against direct recursion."""
+    for seed in (1, 7, 13):
+        values = {k: (seed * (k + 3) + 2 * k) % P for k in variables}
+        sparse_value = evaluate_sparse(polynomial, values, variables)
+        direct_value = evaluate_centroid_direct(J, values)
+        if sparse_value != direct_value:
+            raise AssertionError(
+                f"sparse E mismatch for J={J}, seed={seed}: "
+                f"{sparse_value} != {direct_value}"
+            )
+
+
 def root_of_unity_order() -> int:
     x = 1
     for k in range(1, 13):
@@ -110,6 +155,7 @@ def analyse() -> dict:
 
     for J, r in rows:
         variables, E = e_polynomial(J)
+        verify_sparse_expansion(J, variables, E)
         form = lowest_linear_form(variables, E)
         support_counts[len(form)] += 1
         compatible_count = 0
