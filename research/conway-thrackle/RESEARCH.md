@@ -14,7 +14,7 @@ A potential rigorous approach is sign/crossing-order constraints (T triangles, K
 The full block equations give a useful exact support reduction for the remaining mixed equation. With
 \(T=W^2+W+U^TU+V^TV\), the other five idempotence block equations imply
 \(UT=VT=0\), and \(Ba=0\) gives \(T\mathbf1=0\). Since \(T\) is symmetric, it factors as a bilinear form through
-\(\mathbb F_2^{pq-4}/(\operatorname{row}U+\operatorname{row}V+\langle\mathbf1\rangle)\).
+\(\mathbb F_2^{pq-4}/(\operatorname{row}U+\operatorname{row}V+\langle\mathbf1\rangle)\); moreover \(TW=WT\), and this subspace is \(W\)-invariant.
 The final equation is equivalent to the induced quotient form vanishing. A rank bound gives residual dimension at least
 \((-(p-q)^2+3(p+q)-10)/2\), hence at least 13 when \(p=q=6\).
 
