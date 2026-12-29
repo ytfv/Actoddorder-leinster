@@ -2,96 +2,100 @@
 
 **Status: a proved structural reduction; not a proof of Conway's conjecture.**
 
-This complements the general signed-graph diagonal eliminator in `idempotent_diagonal_elimination.py`. The additional fact here is that the interlacement graph of every legal even figure-eight crossing order is connected. Consequently the root-kernel equation pins the diagonal uniquely.
+This complements the general signed-graph diagonal eliminator in idempotent_diagonal_elimination.py. The additional fact here is that the interlacement graph of every legal even figure-eight crossing order is connected. Consequently the root-kernel equation pins the diagonal uniquely.
 
 ## Theorem 1 — connectedness
 
-Let $p,q\ge6$ be even. The two lobes have edge orders $e_0,\ldots,e_{p-1}$ and $f_0,\ldots,f_{q-1}$. A mixed crossing is labelled $(i,j)$ for the crossing of $e_i$ with $f_j$. The four cells with $i\in\{0,p-1\}$ and $j\in\{0,q-1\}$ are absent because those edge pairs share the root.
+Let p,q ≥ 6 be even. Write the first-lobe edges in traversal order as e₀,…,eₚ₋₁, and the second-lobe edges as f₀,…,fᵩ₋₁. A mixed crossing is labelled (i,j), meaning the crossing of eᵢ and fⱼ. The four labels with i ∈ {0,p−1} and j ∈ {0,q−1} are absent because those edge pairs share the root.
 
-Let $G(A)$ join two crossing symbols exactly when their appearances alternate in the concatenated Euler word.
+Let G(A) have the ordinary crossing symbols as vertices, joining two symbols exactly when their appearances alternate in the concatenated Euler word.
 
-**Claim.** $G(A)$ is connected for every legal assignment of crossing orders.
+**Claim.** G(A) is connected for every legal assignment of crossing orders.
 
-**Proof.** Among mixed symbols, if $i<k$ and $j<l$, the appearances of $(i,j)$ and $(k,l)$ occur in the order
-$
-(i,j)_A,\ (k,l)_A,\ (i,j)_B,\ (k,l)_B.
-$
-They therefore interlace, independently of all within-edge orders. The same holds when both coordinate inequalities are reversed. Thus the mixed subgraph contains the strict product-order comparability graph on the grid
-$
-S=\{0,\ldots,p-1\}\times\{0,\ldots,q-1\}
-$
-with the four root-adjacent corners omitted.
+**Proof.** First restrict to mixed crossing symbols. Their labels form the p-by-q grid of cells (i,j), with the four root-adjacent corners omitted. If i<k and j<l, the four appearances of (i,j) and (k,l) occur in the order
 
-That comparability graph is connected. An exhaustive path system to anchor $(1,1)$ is:
+    (i,j)_A, (k,l)_A, (i,j)_B, (k,l)_B.
 
-- If $i>1$ and $j>1$, connect $(i,j)$ directly to $(1,1)$.
-- If $i\in\{0,1\}$ and $2\le j\le q-2$, use $(i,j)\to(2,j+1)\to(1,1)$.
-- The remaining cells in rows $0,1$ are $(0,1)$, $(1,0)$, $(1,1)$, and $(1,q-1)$; $(0,0)$ and $(0,q-1)$ are absent. Use $(0,1)\to(2,2)\to(1,1)$ and $(1,0)\to(2,2)\to(1,1)$; $(1,1)$ is the anchor; use $(1,q-1)\to(0,q-2)\to(2,q-1)\to(1,1)$ for the last cell.
-- If $j\in\{0,1\}$ and $2\le i\le p-2$, use $(i,j)\to(i+1,2)\to(1,1)$.
-- The remaining cells in the last row with $j\le1$ are $(p-1,1)$ and the absent corner $(p-1,0)$. Use $(p-1,1)\to(p-2,0)\to(p-1,2)\to(1,1)$.
+Thus these two crossing symbols interlace. The same argument works when both inequalities are reversed. This gives a fixed subgraph of the mixed interlacement graph: the strict product-order comparability graph, where two cells are adjacent when both coordinates strictly increase or both strictly decrease.
 
-Every displayed cell is in $S$ when $p,q\ge6$, and the cases cover $S$.
+That graph is connected. Here is an exhaustive set of paths to the anchor (1,1), with exceptional boundary cells treated separately.
 
-Every self-crossing also has a mixed neighbour. For a first-lobe self-crossing $x_{ik}$ on $e_i,e_k$, choose $i<k$. Nonadjacency gives $k-i\ge2$ and $1\le i+1\le p-2$. The mixed crossing $c=(i+1,1)$ exists, and its four appearances with $x_{ik}$ occur as
-$
-x_{ik}^{(e_i)},\ c^{(e_{i+1})},\ x_{ik}^{(e_k)},\ c^{(f_1)}.
-$
-So they interlace. For a second-lobe self-crossing $y_{jl}$ on $f_j,f_l$, choose $j<l$ and use $c=(1,j+1)$; the appearance order is
-$
-c^{(e_1)},\ y_{jl}^{(f_j)},\ c^{(f_{j+1})},\ y_{jl}^{(f_l)}.
-$
-Again they interlace. The mixed subgraph is connected and every self-crossing attaches to it. Hence $G(A)$ is connected. $\\square$
+- If i>1 and j>1, the cell (i,j) is adjacent directly to (1,1).
+- If i ∈ {0,1} and 2 ≤ j ≤ q−2, use (i,j) → (2,j+1) → (1,1).
+- The remaining cells in the first two rows are (0,1), (1,0), (1,1), and (1,q−1); (0,0) and (0,q−1) are absent. Use (0,1) → (2,2) → (1,1) and (1,0) → (2,2) → (1,1); (1,1) is the anchor; use (1,q−1) → (0,q−2) → (2,q−1) → (1,1) for the last cell.
+- If j ∈ {0,1} and 2 ≤ i ≤ p−2, use (i,j) → (i+1,2) → (1,1).
+- The remaining cells in the last row with j≤1 are (p−1,1) and the absent corner (p−1,0). Use (p−1,1) → (p−2,0) → (p−1,2) → (1,1).
 
-## Theorem 2 — at most one rooted diagonal
+Every displayed cell belongs to the grid with the four corners removed when p,q ≥ 6, and these cases cover every cell.
 
-Let $A$ be the symmetric zero-diagonal interlacement matrix, $D=\operatorname{diag}(d_1,\ldots,d_c)$, and $B=A+D$, over $\mathbb F_2$.
+Now attach the self-crossing symbols. Suppose a first-lobe self-crossing xᵢₖ lies on eᵢ,eₖ, with i<k. Since those edges are nonadjacent, k−i ≥ 2; since they are not the wraparound adjacent pair, 1 ≤ i+1 ≤ p−2. The mixed crossing c=(i+1,1) exists. In the Euler word its appearances with xᵢₖ occur in the order
 
-The diagonal entries of $B^2=B$ give $(A^2)_{ii}=0$, so every row sum of $A$ is even. For $i\ne j$, expansion gives
-$
-(A^2)_{ij}+A_{ij}(d_i+d_j)=A_{ij}.
-$
-For a nonedge $A_{ij}=0$, this requires an even number of common neighbours. For an edge $A_{ij}=1$, it prescribes
-$
-d_i+d_j=1+(A^2)_{ij}.
-$
-Thus the idempotence equations prescribe the XOR difference of diagonal bits along every edge of $G(A)$.
+    xᵢₖ on eᵢ, c on eᵢ₊₁, xᵢₖ on eₖ, c on f₁.
 
-Since $G(A)$ is connected, any two idempotent diagonals differ by the all-ones vector. There are at most two: $D$ and $D+I$. If $B$ is idempotent, then $B+I$ is also idempotent, since $(B+I)^2=B+I$.
+Hence xᵢₖ interlaces c.
 
-The mixed vector $a$ is nonzero because it has weight $pq-4$. The two candidates act by $(B+I)a=Ba+a$, so they cannot both annihilate $a$. Therefore:
+Similarly, if a second-lobe self-crossing yⱼₗ lies on fⱼ,fₗ, with j<l, then l−j ≥ 2 and the mixed crossing c=(1,j+1) exists. Its appearances occur in the order
 
-**For every legal crossing-order assignment, at most one diagonal $D$ satisfies both $B^2=B$ and $Ba=0$.** $\\square$
+    c on e₁, yⱼₗ on fⱼ, c on fⱼ₊₁, yⱼₗ on fₗ.
 
-This is an *at-most-one* statement: some crossing orders have no compatible diagonal.
+Hence every self-crossing symbol has a neighbour in the connected mixed subgraph. This proves that G(A) is connected. □
+
+## Theorem 2 — at most one diagonal satisfies the rooted system
+
+Let A be the symmetric zero-diagonal interlacement matrix, D=diag(d₁,…,d꜀), and B=A+D, all over GF(2).
+
+The diagonal entries of B²=B give (A²)ᵢᵢ=dᵢ+dᵢ=0, so every row sum of A is even.
+
+For i≠j, expansion gives
+
+    (A²)ᵢⱼ + Aᵢⱼ(dᵢ+dⱼ) = Aᵢⱼ.
+
+If Aᵢⱼ=0, the pair must have an even number of common neighbours. If Aᵢⱼ=1, then
+
+    dᵢ+dⱼ = 1+(A²)ᵢⱼ.
+
+Thus the idempotence equations prescribe the XOR difference of dᵢ,dⱼ along every edge of G(A).
+
+By Theorem 1, G(A) is connected. Therefore any two diagonals satisfying B²=B differ by the all-ones vector: there are at most two, D and D+I. If one idempotent B exists, then B+I is also idempotent because (B+I)²=B+I.
+
+Now a is nonzero, since the number of mixed crossings is pq−4 ≥ 32. The two complementary idempotents act on a by
+
+    (B+I)a = Ba+a.
+
+They cannot both annihilate a nonzero vector. Hence:
+
+**For every legal crossing-order assignment, there is at most one diagonal D satisfying both B²=B and Ba=0.** □
+
+Notice that this is an at-most-one statement: a crossing order may have no such diagonal at all.
 
 ## Fixed-order propagation
 
-For a fixed $A,a$:
+For a fixed A,a:
 
-0. Reject if $a$ has odd weight; the figure-eight target has $|a|=pq-4$, which is even.
-1. Reject an odd row sum of $A$.
-2. Reject a nonedge with odd common-neighbour parity.
-3. Fix one diagonal bit and propagate $d_i+d_j=1+(A^2)_{ij}$ along the connected interlacement graph.
-4. Reject any inconsistent edge.
-5. Test the only possible global flip against $Ba=0$.
-6. Directly verify $B^2=B$ and $Ba=0$.
+1. Reject if a has odd weight; the figure-eight target has |a|=pq−4, which is even.
+2. Reject if some row sum of A is odd.
+3. Reject if a nonedge of G(A) has an odd number of common neighbours.
+4. Set one diagonal bit to zero and propagate dᵢ+dⱼ=1+(A²)ᵢⱼ along the connected interlacement graph.
+5. Reject if any propagated edge constraint disagrees.
+6. Test the only possible global flip against Ba=0; reject if the off-support coordinates or mixed-coordinate consistency fail.
+7. Directly verify B²=B and Ba=0.
 
-The companion JavaScript implements this propagation and direct verification. Its self-test compares against brute-force diagonal enumeration on all connected symmetric zero-diagonal matrices through order five and all nonzero even root vectors; it also checks the mixed-grid connectivity by BFS.
+The companion JavaScript implements these steps and directly verifies the returned matrix. Its self-test compares the propagation against brute-force diagonal enumeration on every connected symmetric zero-diagonal matrix through order five and every nonzero even root vector. It also runs BFS checks on the mixed-grid comparability subgraph.
 
-This removes the diagonal search for each fixed crossing order, but **does not** rule out all legal crossing orders. The remaining uniform problem is to prove that every legal order fails one of the resulting order-only constraints, or to find a length-reducing operation. No drawing or counterexample is claimed.
+This removes the diagonal search for each fixed crossing order, but **does not** rule out all legal crossing orders. The unresolved uniform problem is to show that every legal order fails one of the resulting order-only parity constraints (or to find a length-reducing operation). No drawing or counterexample is claimed.
 
 ## Reproduction
 
-Run from this directory:
+From this directory run:
 
     node diagonal_completion_unique.js --self-test
     node diagonal_completion_unique.js --connectivity 6 8
     node diagonal_completion_unique.js --connectivity 12 12
 
-To check a double-occurrence word, use JSON of the form
+A concrete double-occurrence word can be checked using JSON of the form
 
     { "word": [0,1,0,2,1,2], "mixed": [0,1,0] }
 
-where `mixed[i]` marks the crossings between the lobes:
+where each crossing label occurs exactly twice and mixed[i] marks the crossings between the lobes:
 
     node diagonal_completion_unique.js --check word.json
