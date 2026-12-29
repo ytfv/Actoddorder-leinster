@@ -288,6 +288,17 @@ def run_m6():
     result["p17"]["survivors_by_first_unit_index"] = dict(
         sorted(result["p17"]["survivors_by_first_unit_index"].items())
     )
+
+    # Regression checks for the new m=6 computation.
+    assert result["p5_p19"]["p5_labels"] == 137522
+    assert result["p5_p19"]["p5_labels_low_nonzero"] == 135254
+    assert result["p5_p19"]["p19_centroid_sets"] == 494
+    assert result["p5_p19"]["compatible_before_low_restriction"] == 347
+    assert result["p5_p19"]["compatible_after_low_restriction"] == 340
+    assert result["p17"]["p17_binary_assignments_satisfying_companion"] == 129
+    assert result["p17"]["candidate_sets_with_17_and_18"] == 82
+    assert len(result["p17"]["eliminated_by_p17_companion"]) == 11
+    assert result["p17"]["survivors_count"] == 329
     return result
 
 
