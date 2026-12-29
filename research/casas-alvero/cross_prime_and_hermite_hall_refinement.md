@@ -145,6 +145,73 @@ n\le
 \]
 This improves the prime-power input to the bounded-interior-root finiteness estimate. Since \(B_t\) still grows rapidly with \(t\), (8) does not bound \(n\) when \(t\) is unbounded.
 
+## 4. A maximal-root-count positive-characteristic hostile model
+
+A second residue-only shortcut also fails at the extremal root-count boundary. Let \(p\) be an odd prime and work over \(\mathbb F_p\). Put \(n=p-1\) and
+\[
+F_p(X)=X^2(1+X^2+\cdots+X^{p-3})
+      =\sum_{j=1}^{(p-1)/2}X^{2j}
+      =X^2\frac{X^{p-1}-1}{X^2-1}.
+\]
+Its roots are \(0\) with multiplicity two and every element of \(\mathbb F_p^\times\setminus\{1,-1\}\) with multiplicity one. Hence it has \(p-2=n-1\) distinct roots, the maximum possible for a nontrivial CA polynomial (the first derivative must share a root with the polynomial, so at least one root is repeated).
+
+For a nonzero root \(x\), write \(h_k=F_p^{[k]}(x)\). The identity
+\[
+(X^2-1)F_p(X)=X^{p+1}-X^2
+\]
+and the Hasse product rule give
+\[
+(x^2-1)h_1=-x,\qquad
+(x^2-1)h_2+2xh_1=-1,
+\]
+and for \(3\le k\le p-2\),
+\[
+(x^2-1)h_k+2xh_{k-1}+h_{k-2}=0.
+\]
+Here Lucas's theorem makes \(\binom{p+1}{k}=0\pmod p\) for \(2\le k\le p-1\). Solving this second-order recurrence gives
+\[
+F_p^{[k]}(x)
+=\frac{(-1)^k}{2}\left((x+1)^{-k}+(x-1)^{-k}\right).
+\tag{9}
+\]
+Set \(t=(x-1)/(x+1)\). Then
+\[
+F_p^{[k]}(x)=0\quad\Longleftrightarrow\quad t^k=-1.
+\tag{10}
+\]
+The Möbius map sends the nonzero roots \(x\) bijectively to
+\(\mathbb F_p^\times\setminus\{1,-1\}\). At zero,
+\[
+F_p^{[k]}(0)=
+\begin{cases}
+0,& k\text{ odd},\\
+1,& k\text{ even}.
+\end{cases}
+\tag{11}
+\]
+
+Write \(p-1=2^s u\), with \(u\) odd. Since \(\mathbb F_p^\times\) is cyclic of order \(2^su\), the equation \(t^k=-1\) has a solution exactly when \(v_2(k)<s\). For odd k, zero already witnesses the derivative. For even k with \(v_2(k)<s\), a solution t has order \(2^{v_2(k)+1}\), so \(t\ne\pm1\) and (10) gives a nonzero root witness. For \(v_2(k)\ge s\), there is no such t, and (11) shows zero does not witness. Thus the missing proper derivative orders are exactly
+\[
+2^s,\,2\cdot2^s,\ldots,(u-1)2^s.
+\]
+It follows that
+\[
+\boxed{F_p\text{ is Hasse--CA over }\mathbb F_p
+\iff p-1\text{ is a power of }2.}
+\tag{12}
+\]
+
+In particular, \(F_{257}\) is a degree-256 nonmonomial Hasse--CA polynomial over \(\mathbb F_{257}\), with 255 distinct roots. This is a sharp hostile model for any proposed characteristic-\(p\) theorem which would force monomiality merely from \(p>n\), or from having \(n-1\) distinct roots. Its repeated-root multiplicity profile is \((2,1,\ldots,1)\), so a residue argument cannot expect the contracted quotient to have only a few distinct root labels.
+
+This is not a characteristic-zero Casas--Alvero counterexample: \(256\) is a prime power, and the characteristic-zero conjecture is already known in that degree. The example is a residue-level model only; no characteristic-zero lift satisfying the full simultaneous witness equations is asserted. Its significance is negative but exact: the quotient Hasse--CA condition and root-count profile alone cannot provide the missing upper bound on \(\delta\) or on the number of roots.
+
+A related concurrent draft in this repository gives the divisor-quotient identity
+\[
+H_k\!\left(X^d\frac{X^{p-1}-1}{X^d-1}\right)(x)
+=\frac{(-1)^k}{d}\sum_{\zeta^d=1}(x-\zeta)^{-k}
+\]
+for \(d\mid p-1\), and shows by \((p,d)=(13,4)\) that the tempting claim that every such divisor quotient is CA is false. That identity is not used in (9)–(12).
+
 ## 4. Exact location of the remaining gap
 
 The repository now proves the following uniform necessary conditions for every exact prime-power factor \(q\parallel n\):
