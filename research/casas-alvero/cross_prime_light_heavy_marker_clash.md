@@ -177,7 +177,72 @@ The relevant binomial coefficients are
 \]
 
 
-## 4. A smaller-deficiency family: deficiency nine
+
+## 4. A construction for every ordered pair of distinct primes
+
+The preceding examples are instances of a more general arithmetic construction. Fix any two distinct primes \(p\) and \(r\). Choose an integer \(e>p\) whose base-\(r\) digit sum is exactly \(2\). Such an \(e\) always exists:
+- if \(r\) is odd, take \(e=2r^j>p\);
+- if \(r=2\), take \(e=2^j+1>p\) with \(j\ge1\).
+
+Choose positive integers \(A,B\) with
+\[
+p^A>r,\qquad r^B>\max(p,2e).
+\]
+By the Chinese remainder theorem there are infinitely many positive integers \(t\) satisfying
+\[
+t\equiv1\pmod{p^A},\qquad
+pt\equiv r^B-1\pmod{r^B}.
+\tag{12}
+\]
+The moduli are coprime. These congruences imply \(p\nmid t\) and \(r\nmid t\), so for \(n=prt\) the exact prime powers are \(p\parallel n\) and \(r\parallel n\). Take \(t\) sufficiently large in this progression that \(rt>2r\) and \(pt>2e\). Put
+\[
+m_p=rt,\qquad m_r=pt,\qquad
+\delta=re,\qquad M=n-\delta.
+\]
+
+The two quotient profiles are
+\[
+F_p(X)=X^{m_p-r}(X^r-1)\quad\text{over }\overline{\mathbb F}_p,
+\]
+\[
+F_r(X)=X^{m_r-e}(X^e-1)\quad\text{over }\overline{\mathbb F}_r.
+\tag{13}
+\]
+The first CRT congruence gives \(m_p\equiv r\pmod{p^A}\), hence Lucas gives
+\[
+\binom{m_p}{r}\equiv1\pmod p.
+\]
+For the second quotient, write \(e=\sum_{i=0}^{B-1}e_i r^i\). The second CRT congruence says that the lowest \(B\) base-\(r\) digits of \(m_r\) are all \(r-1\). Therefore
+\[
+\binom{m_r}{e}
+\equiv\prod_i\binom{r-1}{e_i}
+\equiv(-1)^{\sum_i e_i}
+=1\pmod r.
+\]
+Also \(p<r^B\), so the same digit observation gives
+\[
+\binom{m_r}{p}\not\equiv0\pmod r.
+\]
+The two-term criterion applies to both polynomials in (13), including when \(X^e-1\) is inseparable.
+
+Now use the common index \(k=pr\). In characteristic \(p\),
+\[
+F_p^{[m_p-r]}(X)=X^r-1,
+\]
+which has no zero at \(0\). In characteristic \(r\), since \(p<e\),
+\[
+F_r^{[m_r-p]}(X)=\binom{m_r}{p}X^p
+\]
+has the unique root \(0\). Finally, the \(r\)-adic zero block has mass
+\[
+r(m_r-e)=prt-re=n-\delta=M.
+\]
+The collision lemma applies.
+
+Thus **for every ordered pair of distinct primes \((p,r)\), there are infinitely many degrees \(n=prt\) and a fixed deficiency \(\delta=re\) for which the displayed two individually valid Hasse–Casas–Alvero quotient profiles cannot coexist as the marked contractions of one characteristic-zero CA polynomial.** The congruence construction is uniform in the prime pair; it does not classify all possible quotient profiles of a hypothetical polynomial.
+
+
+## 5. A smaller-deficiency family: deficiency nine
 
 The same marker clash occurs at the smaller deficiency \(\delta=9\). Let
 \[
@@ -232,7 +297,7 @@ Here
 \]
 This is a second infinite family of *profile-pair* exclusions, now at deficiency \(9\); it is still conditional on those quotient profiles actually occurring.
 
-## 5. What this proves—and what it does not
+## 6. What this proves—and what it does not
 
 The result is genuinely root-count-independent: it does not assume a bound on the number of distinct roots and uses only one common marked derivative index. It also shows why cross-prime information should be applied to the same original witness label, rather than to independent quotient witnesses.
 
