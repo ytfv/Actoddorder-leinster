@@ -1,0 +1,27 @@
+name: Casas-Alvero support-four exact certificates
+
+on:
+  push:
+    branches:
+      - main
+      - "casas-alvero-*"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  support-four-exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install exact-algebra dependency
+        run: python -m pip install "sympy==1.14.0"
+      - name: Check certificate script syntax
+        run: python -m py_compile Leinster/CasasAlvero/support_four_examples.py
+      - name: Recompute all ten support-four exclusions
+        run: python Leinster/CasasAlvero/support_four_examples.py
