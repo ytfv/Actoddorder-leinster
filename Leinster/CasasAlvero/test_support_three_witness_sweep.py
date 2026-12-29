@@ -87,6 +87,46 @@ class DirectHasseRecurrenceTests(unittest.TestCase):
                         )
                         self.assertEqual(sp.expand(equation - direct_value), 0)
 
+    def test_all_816_supports_and_4896_assignments_directly(self):
+        """Exhaustively audit the recurrence and root equations over Z[u,v]."""
+        witnesses = {1: sp.Integer(1), 2: U, 3: V}
+        roots = (sp.Integer(1), U, V)
+        supports = tuple(itertools.combinations(range(2, DEGREE), 3))
+        self.assertEqual(len(supports), 816)
+        checked = 0
+
+        for support in supports:
+            for sigma in PERMUTATIONS:
+                coefficients = recurrence_coefficients(support, sigma)
+
+                # Check each active Hasse equation from the original
+                # monomial formula, independently of scenario_polynomials.
+                for deficiency, label in zip(support, sigma):
+                    self.assertEqual(
+                        hasse_value(
+                            coefficients,
+                            DEGREE - deficiency,
+                            witnesses[label],
+                        ),
+                        0,
+                    )
+
+                # Check each of the three equations passed to Groebner
+                # against direct evaluation of the polynomial at that root.
+                equations = scenario_polynomials(support, sigma)
+                for root, equation in zip(roots, equations):
+                    direct_value = sp.expand(
+                        sum(
+                            coefficient * root ** (DEGREE - deficiency)
+                            for deficiency, coefficient in coefficients.items()
+                        )
+                    )
+                    self.assertEqual(sp.expand(equation - direct_value), 0)
+
+                checked += 1
+
+        self.assertEqual(checked, 4896)
+
     def test_all_six_assignments_are_enumerated(self):
         self.assertEqual(len(PERMUTATIONS), 6)
         self.assertEqual(set(PERMUTATIONS), set(itertools.permutations((1, 2, 3))))
