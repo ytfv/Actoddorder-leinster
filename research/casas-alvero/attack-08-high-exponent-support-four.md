@@ -19,7 +19,7 @@ f(X) = X^20 + sum_{m in S} a_m X^(20-m).
 
 Thus exponent support {r,s,t,u} corresponds to centred support {20-u,20-t,20-s,20-r}.
 
-The exact calculation covers two families:
+The exact calculation covers three families:
 
 - {r,s,t,u} = {1,2,3,u}, for u=4,...,18: 15 supports;
 - {r,s,t,u} = {1,2,4,u}, for u=5,...,18: 14 supports;
