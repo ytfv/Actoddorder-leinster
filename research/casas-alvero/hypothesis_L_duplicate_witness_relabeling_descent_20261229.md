@@ -79,10 +79,11 @@ j_i,&\zeta_{j_i}\ne\zeta_{j_1},
 \quad 2\leq i\leq n-1.
 \tag{4}
 \]
+At this stage the labels are still in the original labelling.
 
 This is a valid witness word:
 
-- Equation (2) remains true with \(j_i'\), because the selected root value has not changed.
+- Equation (2) remains true with \(j'_i\), because the selected root value has not changed.
 - Every occurrence of the index \(u_0\) in the original word is replaced by \(j_1\), since its coordinate value is \(\zeta_{j_1}\).
 - Therefore \(u_0\notin W_{\mathbf j'}\).
 - No new label has been introduced, so
@@ -91,21 +92,36 @@ This is a valid witness word:
   \tag{5}
   \]
 
-The forms depend on the selected *root value*, not on which label represents that value. Thus the same nonzero configuration remains a common zero for the new word.
+The forms depend on the selected *root value*, not on which label represents that value. Thus the same root configuration remains a common zero for the new word.
 
-Translate all roots by \(-\zeta_{j_1}\). The difference forms are translation-invariant, and (3) becomes
+**The auxiliary-zero label must now be normalized explicitly.** The degree-\(n\) presentation \(R_{n-1}\) uses the convention that label \(n\) is the auxiliary root with coordinate zero. The duplicate \(u_0\) need not originally be \(n\). Choose a permutation \(\sigma\in S_n\) with
 \[
-z_{j'_1}=z_{u_0}=0.
+\sigma(n)=u_0,\qquad \sigma(1)\ne j_1
 \]
-The remaining \(n-2\) coordinates are not all zero: otherwise all roots of \(P\) would coincide, contrary to the original nonzero common zero. Consequently we have produced an admissible degree-\(n\) leading-form base point
+(or, more simply, choose any \(\sigma\) sending \(n\) to \(u_0\)); permute all root labels and the word simultaneously. Write
 \[
-y\ne0,\qquad E_i^{\mathbf j',u_0}(y)=0
+\widehat\zeta_k=\zeta_{\sigma(k)},\qquad
+\widehat j_i=\sigma^{-1}(j'_i).
+\]
+Since \(u_0\notin W_{\mathbf j'}\), we have \(n\notin W_{\widehat{\mathbf j}}\). Also \(\widehat\zeta_n=\zeta_{u_0}=\zeta_{j_1}\). Now translate every root by \(-\zeta_{j_1}\):
+\[
+z_k=\widehat\zeta_k-\zeta_{j_1}.
+\]
+Then
+\[
+z_n=z_{\widehat j_1}=0,
+\]
+and \(n\) is genuinely unused in the relabelled word. Translation preserves every difference \(z_k-z_{\widehat j_i}\), and simultaneous permutation merely reorders the elementary-symmetric entries. Hence the common-zero equations are unchanged.
+
+The remaining \(n-2\) coordinates \(y=(z_k)_{k\notin\{\widehat j_1,n\}}\) are not all zero. Indeed, if they were all zero, every root would equal \(\zeta_{j_1}\); since the original auxiliary root \(\zeta_n\) was zero, all original roots would be zero, contradicting the nonzero common zero. Thus we have an admissible degree-\(n\) base point
+\[
+y\ne0,\qquad E_i^{\widehat{\mathbf j},\,n}(y)=0
 \quad(2\leq i\leq n-1),
 \tag{6}
 \]
-with \(u_0\) unused in \(\mathbf j'\).
+where label \(n\) is the auxiliary zero and is unused.
 
-This relabelling is the key step: the unused index is chosen to be a second occurrence of the first derivative witness, rather than an arbitrary unused label.
+For clarity, this permutation-plus-translation is an isomorphism between the two root-coordinate slices modulo common translation; it does not assume that the originally chosen duplicate label was already the auxiliary label.
 
 ## 4. Isolatedness for the relabelled word from \(C(n+1,w)\)
 
