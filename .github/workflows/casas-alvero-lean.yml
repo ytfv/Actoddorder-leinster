@@ -30,6 +30,12 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Fetch Mathlib cache
         run: lake exe cache get
+      - name: Compile exact certificates
+        run: |
+          set -e
+          find research/casas-alvero -name '*.lean' -print0 | while IFS= read -r -d '' file; do
+            lake env lean "$file"
+          done
       - name: Install exact algebra dependency
         run: python3 -m pip install sympy
       - name: Verify exact degree-20 support arithmetic
@@ -80,12 +86,6 @@ jobs:
           python3 research/casas-alvero/degree20_m6_r7_mask_audit.py
           python3 research/casas-alvero/degree20_three_support_rational_groebner.py
           python3 research/casas-alvero/degree20-six-support-d-generic-audit.py
-      - name: Compile exact certificates
-        run: |
-          set -e
-          find research/casas-alvero -name '*.lean' -print0 | while IFS= read -r -d '' file; do
-            lake env lean "$file"
-          done
 
   degree20-six-root-groebner:
     name: Exclude six-root profile (shard ${{ matrix.shard }})
