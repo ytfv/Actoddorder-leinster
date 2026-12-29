@@ -325,6 +325,24 @@ theorem p17_model_C_fails_exactly_at_order_18 :
     p17MissingHasseOrders p17ModelC [0, 1, 16] = [18] := by
   decide +kernel
 
+/-- Reinterpret the three classified block-mass patterns by their
+canonical residue polynomials. This links the Hasse filter used to recover
+the seven profiles to the actual Hasse derivative computations below. -/
+def p17PatternHasseByPolynomial (pattern : List Nat × Nat) : Bool :=
+  if pattern == ([3, 17], 3) then
+    p17HasseCompatible p17ModelA [0, 1]
+  else if pattern == ([1, 2, 17], 17) then
+    p17HasseCompatible p17ModelB [0, 15, 1]
+  else if pattern == ([1, 1, 18], 1) then
+    p17HasseCompatible p17ModelC [0, 1, 16]
+  else false
+
+theorem p17_pattern_hasse_flag_matches_models :
+    ∀ pattern ∈ [([3, 17], 3), ([1, 2, 17], 17), ([1, 1, 18], 1)],
+      p17PatternHasseCompatible pattern =
+        p17PatternHasseByPolynomial pattern := by
+  decide +kernel
+
 #print axioms six_label_partition_count
 #print axioms simple_six_root_profile_count
 #print axioms p5_compatible_profile_count
@@ -336,5 +354,6 @@ theorem p17_model_C_fails_exactly_at_order_18 :
 #print axioms p17_model_A_is_hasse_CA
 #print axioms p17_model_B_is_hasse_CA
 #print axioms p17_model_C_fails_exactly_at_order_18
+#print axioms p17_pattern_hasse_flag_matches_models
 
 end CasasAlvero
