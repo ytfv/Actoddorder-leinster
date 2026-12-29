@@ -97,6 +97,16 @@ def p3Patterns (profile : List Nat) : List (List Nat × Nat) :=
       some (p3Pattern profile partition)
     else none)).eraseDups
 
+/-- The recursive generator produces all 203 partitions of a six-element set
+without duplicating any partition. -/
+theorem allSetPartitions_range6_length :
+    (allSetPartitions (List.range 6)).length = 203 := by
+  decide +kernel
+
+theorem allSetPartitions_range6_nodup :
+    (allSetPartitions (List.range 6)).Nodup := by
+  decide +kernel
+
 def p3ExpectedPattern (profile : List Nat) (pattern : List Nat × Nat) : Bool :=
   if profile == [1, 1, 2, 5, 5, 6] then
     pattern == ([2, 18], 2) ||
