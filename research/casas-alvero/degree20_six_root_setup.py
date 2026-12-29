@@ -262,6 +262,44 @@ def equations_for_assignment(
     )
 
 
+def union_witness_equations(
+    multiplicities: tuple[int, ...],
+    prime: int,
+    variables=None,
+) -> tuple[sp.Poly, ...]:
+    """Encode each existential Hasse-witness condition by one product.
+
+    Let S(T)=product_j (T-alpha_j) be the monic polynomial of the six
+    distinct roots, and let H^[k]f be the k-th Hasse derivative. Then
+
+        Res_T(S(T), H^[k]f(T)) = product_j H^[k]f(alpha_j).
+
+    The right side is exactly the product of the six root-specific
+    equations returned by hasse_witness_equation. Its vanishing is
+    equivalent to the existence of at least one root witness for order k.
+    The four returned polynomials therefore encode the full existential
+    witness conditions for orders 18,17,16,15 without enumerating 6^4
+    witness assignments. This is an algebraic compression only; the
+    expanded product polynomials may be harder to Groebner-eliminate.
+    """
+    if len(multiplicities) != ROOT_COUNT or sum(multiplicities) != DEGREE:
+        raise ValueError("expected six positive multiplicities summing to 20")
+    if variables is None:
+        variables = sp.symbols("x y z")
+    zero_roots = root_positions(multiplicities, prime, variables)
+    gens = zero_roots[0].gens
+    one = sp.Poly(1, *gens, modulus=prime)
+    products = []
+    for order in DERIVATIVE_ORDERS:
+        product_poly = one
+        for witness_root in range(ROOT_COUNT):
+            product_poly *= hasse_witness_equation(
+                multiplicities, witness_root, order, prime, variables
+            )
+        products.append(product_poly)
+    return tuple(products)
+
+
 def witness_normalized_case_counts() -> tuple[int, int, int, int, int, int, int, int]:
     """Count the order-18 witness-normalized systems in the two exhaustive cases.
 
