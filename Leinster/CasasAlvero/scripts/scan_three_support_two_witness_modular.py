@@ -209,7 +209,7 @@ def scan(
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--min-degree", type=int, default=5)
-    parser.add_argument("--max-degree", type=int, default=50)
+    parser.add_argument("--max-degree", type=int, default=60)
     parser.add_argument("--verbose", action="store_true")
     args = parser.parse_args()
 
