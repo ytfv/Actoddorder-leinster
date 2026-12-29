@@ -23,7 +23,7 @@ jobs:
           - name: Core foundations
             command: lake build Leinster.Basic Leinster.ArithmeticObstruction
           - name: Divisibility obstruction
-            command: lake build Leinster.DivisibilityObstruction
+            command: lake env lean Leinster/DivisibilityObstruction.lean
           - name: Kernel tower
             command: lake env lean Leinster/KernelTower.lean
           - name: Correction search
