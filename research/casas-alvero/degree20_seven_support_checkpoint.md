@@ -1,16 +1,14 @@
-# Latest independent re-audit — 04:20 UTC
+# Latest independent re-audit — 29 December 2026
 
-**The apparent counter-audit of the 43 H2-unit exclusions was itself caused by an out-of-bounds array read.** The corrected exclusion verifier is now restored, with explicit integer checks. In the enumeration, `vals` has exactly t entries, indexed 0,...,t−1; `vals[0]=0` corresponds to normalized group 1. The audit version multiplied slot i by `vals[i+1]`, including the undefined `vals[t]`, so JavaScript silently produced NaN in the aggregate index and left the residue-vector sum zero. The correct expression is `a[i]*vals[i]`. Two separate executions of the corrected code obtained 599 compatible group patterns, 85,760 actual assignments, and zero surviving first homogeneous terms. This restores the 43 H2-unit exclusions, subject to the stated witness-type and simple-root premises; it does not establish the H2-degenerate branches. The historical audit below is preserved for transparency but its H2-unit numerical conclusion is superseded. The S1 corrections remain unresolved pending audit of the specialist's newer branch-specific argument.
+**Current conditional result:** the corrected H2-unit sieve now executes successfully from the current branch. It reproduces the 31,824 → 1,381 → 68 support census, the split into 43 H2-unit and 25 H2-degenerate masks, 12,376 six-column independence checks over the degree-eight root field, 599 first-order-compatible group patterns, 85,760 injective residue assignments, and zero vanishing first homogeneous centroid terms. A separate exact audit excludes all 2,709 nonempty {1,x} witness assignments over those 43 masks (2,685 degree-preserving certificates modulo 1009 and 24 modulo 1013). The local group-diagonal Hensel argument and these two finite checks are documented in [degree20_seven_H2_unit_sieve.md](degree20_seven_H2_unit_sieve.md). Together they give a conditional exclusion of the 43 H2-unit masks, subject to the algebraic-realization/normalization bridge and local Hensel hypotheses stated there. The current GitHub Actions run is pending; CI is not yet green.
+
+The earlier off-by-one calculation is retained only as an audit-history record. It accessed `vals[t]` outside the array and silently introduced NaN; its apparent zero values were not mathematical evidence. The current implementation uses `vals[i]`, checks integer exponent indices, certifies the degree-eight field by Rabin's criterion, and asserts the corrected census.
+
+A support-specific exclusion of S1=(3,4,10,12,14,15,19) is now proposed in [PR #134](https://github.com/ytfv/Actoddorder-leinster/pull/134); it remains open and unmerged, with review/CI pending. The terminal-zero calculations for the two H3-unit size-six supports are proposed separately in [PR #160](https://github.com/ytfv/Actoddorder-leinster/pull/160), also open and unmerged. The 25 H2-degenerate seven-support masks and the full degree-20 problem remain open.
 
 # Degree-20 seven-index support attack
 
-**Audit correction (29 December 2026): the 43-support \(H_2\)-unit elimination is not established.** No seven-index support theorem or full degree-20 proof is claimed.
-
-The exact support and first-order filters leave 68 candidates: 43 with \(H_2(1)/19\ne0\), and 25 with \(H_2(1)/19=0\). The 17th-root field calculation independently checks that all 12,376 six-column selections from \(\mu_{17}\subset\mathbb F_{19^8}\) are linearly independent. That rank calculation remains valid.
-
-However, the previous version of [size7_h2_unit_independent.js](size7_h2_unit_independent.js) evaluated the first homogeneous Taylor term with an off-by-one group/residue index. The corrected evaluation pairs exponent slot \(i\) with the residue assigned to group \(i+1\). It finds 599 linearly admissible group patterns, and for each of the 599 patterns at least one distinct-root assignment makes the first homogeneous Taylor term vanish. Thus this first-term test does **not** eliminate the 43 \(H_2\)-unit supports. These assignments are only leading-residue data, not lifts to characteristic-zero Casas–Alvero polynomials; higher-order Taylor/Hensel conditions are still required.
-
-The remaining discussion of the \(H_3\)-unit branches among the 25 \(H_2\)-degenerate supports records specialist-reported calculations and remains provisional pending independent reconstruction. In particular, the listed twelve \(H_2\)-degenerate masks are not the full size-seven frontier: before any further independently verified exclusions, all 43 \(H_2\)-unit supports must also be retained.
+The remaining discussion of the \(H_3\)-unit branches among the 25 \(H_2\)-degenerate supports records specialist-reported calculations and remains provisional pending independent reconstruction. In particular, the listed twelve \(H_2\)-degenerate masks describe only a reported subfrontier; the separate corrected H2-unit analysis is in degree20_seven_H2_unit_sieve.md, while other H2-degenerate branches require independent proof.
 
 Of these 25, thirteen have index18 present and H3/19 unit. Exact derivative relation
 \[
@@ -124,14 +122,7 @@ The current integration branch contains three reproducible finite checks:
   nonzero, and all 756 nonempty \(\{1,x\}\) assignments have
   degree-preserving coprime modular gcd certificates.
 
-Both S1 lift obligations remain open in this integration. The repository's
-separate degree20_seven_S1_full_independent_audit.md reports an
-exceptional-root calculation, but its eight residual patterns, valuation
-bridge, and prime-17 endpoint reduction are not yet independently
-reproduced by an executable checker. The 99,144-value nonzero-residue
-calculation and conditional 5,712-value zero-residue calculation are
-finite-field evidence only until their respective common-root lifting
-hypotheses are established. The two-value restrictions do
+A new S1 support-specific exclusion is proposed in PR #134, including a common degree-17 root factor and separate residual-constant branches. It remains open and unmerged, with review/CI pending, so treat it as a proposed support-specific result rather than an accepted theorem. The older 99,144-value and 5,712-value exploratory calculations remain conditional and are not substitutes for the shared-root/Hensel argument in that PR. The two-value restrictions do
 not eliminate configurations with three or more distinct free witness
 values, nor do they address the 43 \(H_2\)-unit supports. No size-seven,
 degree-20, or full-conjecture theorem is claimed.
