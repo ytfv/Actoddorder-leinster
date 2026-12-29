@@ -353,3 +353,13 @@ Added `degree20_five_root_high_derivative_audit.py` to the Casas–Alvero CI wor
 I independently reran the exact finite-field three-support checker over all \(\binom{18}{3}=816\) triples: 810 are excluded at p=1009 and the remaining six at p=1013, with zero failed triples. The six p=1013 cases are \((2,4,16),(3,6,19),(3,14,15),(4,16,18),(5,6,17),(6,10,14)\). Added `degree20_three_support_rational_groebner.py`; all six corresponding normalized systems have exact lexicographic Groebner basis \(\{1\}\) over \(\mathbb Q\), and the script is included in CI.
 
 The separate exact-rational Groebner timeout mentioned in earlier discussion is not identified in the committed artifacts. It does not create a gap in the current modular certificate, which has no failed triple; if that timeout concerns a different formulation, its triple and run log still need to be reconciled. Scope remains the exactly-three-nonleading-index subclass, not all degree-20 CA polynomials.
+
+## Six-root degree-20 refinement from the p=17 centroid fibre (29 December 2026)
+
+The exact p=2/p=5/p=19 joint-fibre census leaves 13 sorted six-root multiplicity profiles. The new [p=17 centroid-fibre argument](degree20_six_root_p17_centroid_sieve.md) shows that the five non-centroid root multiplicities must contain a nonempty subset summing to 2. It therefore excludes six of the 13 profiles and leaves seven:
+[
+(1,1,2,5,5,6), (1,2,2,4,5,6), (1,2,2,5,5,5),(1,2,3,3,5,6), (1,2,3,4,4,6), (1,2,3,4,5,5),(1,2,4,4,4,5).
+]
+The checker [degree20_six_root_p17_centroid_sieve.py](degree20_six_root_p17_centroid_sieve.py) performs the exact finite profile comparison and is included in the Casas–Alvero CI workflow. The profile arithmetic was independently rerun.
+
+This remains a **necessary-condition sieve**, conditional on the p-adic integral-model transfer and the degree-20 maximum-root-multiplicity input (M\le6), which is currently cited as a December 2026 arXiv preprint and requires independent verification. It does not exclude the seven surviving profiles, prove the degree-20 case, or solve the unrestricted characteristic-zero conjecture.
