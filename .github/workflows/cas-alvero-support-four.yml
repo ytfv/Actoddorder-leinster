@@ -1,5 +1,9 @@
 name: Casas-Alvero support-four exact certificates
 
+concurrency:
+  group: casas-alvero-support-four-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
   push:
     branches:
