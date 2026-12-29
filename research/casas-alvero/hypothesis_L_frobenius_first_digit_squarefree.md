@@ -82,3 +82,11 @@ l+v_p binom(t,l),      for i>=Q-E l;
 l+1+v_p binom(t,l),    for i>=E(t-l).
 ```
 These bounds are nonincreasing with i, so are also lower bounds on corresponding Taylor coefficients of the full P=G times integral exterior factor. In particular for aggregate square S² with local degree E, at odd p every coefficient with i<min(E,Q-2E) has valuation >=3. At p=2 this improves to i<min(2E,Q-2E). Hence actual val2 low coefficients can reject candidate repeated-factor degrees even when first-digit tests survive. This expansion is exact for every t and every digit; coefficientwise lower bounds alone need not be sufficient for excluding all words. No universal termination proof.
+
+
+## Simple normalized-derivative residue at a known root
+General all-degree fact: let P monic integral, Q=P'/n integral, and beta=0 or1 an exact simple endpoint root of P. If beta is a simple root of Qbar at p, no repeated P-root reduces to beta for p=2 or p>=5 (also p=3 if v_p(r-beta)>1). Proof: simple Hensel root of Qbar has unique lift r in Z_p, so any algebraic Q-root reducing beta is this lift; Q'(r) unit. Since P(r)=P(beta)=0 and P'=nQ, with delta=r-beta nonzero and lambda=v_p(delta)>=1,
+```
+0=sum_{j>=2} (n/j) H_(j-1)Q(r) (-delta)^j.
+```
+Leading j2 term has valuation a-v_p(2)+2lambda, a=v_p(n). Higher terms >=a-v_p(j)+j lambda, strictly larger because (j-2)lambda+v_p(2)-v_p(j)>0 for j>=3 except p3,j3,lambda1. Unique least valuation gives contradiction. At that exceptional tie one needs extra Taylor information; the argument does not assert the p3 case. This result applies even if p does not divide n, and strengthens the first-digit residue degree sieve at the known endpoints 0,1.
