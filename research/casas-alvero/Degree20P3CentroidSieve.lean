@@ -3,10 +3,11 @@ import Mathlib
 /-!
 # Exact characteristic-three centroid-fibre sieve for the seven degree-20 profiles
 
-This file formalizes the finite partition calculation in
-degree20_six_root_p3_centroid_sieve.py.  It proves only the finite residue
-arithmetic, conditional on the p=17 survivor list and the p-adic transfer.
-It does not prove the degree-20 or unrestricted Casas-Alvero conjecture.
+This file formalizes finite partition and residue arithmetic for a
+degree-20 characteristic-three reduction.  It is conditional on the seven
+supplied p=17 profiles and the p-adic transfer; this file does not derive
+those profiles.  It does not prove the degree-20 or unrestricted
+Casas-Alvero conjecture.
 -/
 
 set_option maxRecDepth 100000
@@ -39,8 +40,23 @@ def p17SixRootProfiles : List (List Nat) :=
     [1, 2, 3, 4, 5, 5],
     [1, 2, 4, 4, 4, 5] ]
 
+/-!
+For a root of multiplicity w in the binomial normal form
+f(X) = sum_i binom(20,i) b_i X^i, the order-w Hasse derivative
+has leading coefficient binom(20,w).  The p=3 reduction therefore permits
+only positive w for which this binomial coefficient is nonzero mod 3.
+Compute the finite allowed set, instead of treating its values as input.
+-/
+def p3AllowedWeights : List Nat :=
+  (List.range 21).filter (fun w =>
+    decide (1 ≤ w) && Nat.choose 20 w % 3 != 0)
+
+theorem p3_allowed_weights_classified :
+    p3AllowedWeights = [1, 2, 9, 10, 11, 18, 19, 20] := by
+  decide +kernel
+
 def p3AllowedWeight (w : Nat) : Bool :=
-  [1, 2, 9, 10, 11, 18, 19, 20].contains w
+  p3AllowedWeights.contains w
 
 def p3BlockMass (profile block : List Nat) : Nat :=
   block.foldl (fun total i => total + profile.getD i 0) 0
@@ -54,7 +70,7 @@ def p3CentroidWeight (profile : List Nat) (partition : List (List Nat)) : Nat :=
   | some block => p3BlockMass profile block
 
 def p3RawAdmissible (profile : List Nat) (partition : List (List Nat)) : Bool :=
-  2 ≤ partition.length &&
+  decide (2 ≤ partition.length) &&
     (p3BlockWeights profile partition).all p3AllowedWeight
 
 /-- Nonzero coefficients in the centroid relation
@@ -83,6 +99,26 @@ def insertNatOrdered (x : Nat) : List Nat → List Nat
 def sortNats : List Nat → List Nat
   | [] => []
   | x :: xs => insertNatOrdered x (sortNats xs)
+
+/-- A generated object is a genuine set partition of the six labels. -/
+def p3PartitionValid (partition : List (List Nat)) : Bool :=
+  partition.all (fun block => decide (0 < block.length)) &&
+    (sortNats partition.flatten == List.range 6)
+
+/-- The recursive generator produces the Bell number B_6 = 203 objects. -/
+theorem p3_six_partition_count :
+    (allSetPartitions (List.range 6)).length = 203 := by
+  decide +kernel
+
+/-- No two objects produced by the recursive generator are the same. -/
+theorem p3_six_partitions_nodup :
+    (allSetPartitions (List.range 6)).Nodup := by
+  decide +kernel
+
+/-- Every generated object partitions the six labels exactly once. -/
+theorem p3_six_partitions_valid :
+    (allSetPartitions (List.range 6)).all p3PartitionValid = true := by
+  decide +kernel
 
 def p3Pattern (profile : List Nat) (partition : List (List Nat)) :
     List Nat × Nat :=
@@ -141,28 +177,63 @@ theorem p3_last_profile_patterns :
     ([9, 11], 11) ∈ p3Patterns [1, 1, 2, 5, 5, 6] := by
   decide +kernel
 
-/-- For X^11 (X-1)^9, the order-11 Hasse derivative is nonzero at both
-roots: the endpoint coefficients are binom(9,9) and binom(11,9). -/
-theorem p3_two_block_11_9_fails :
-    Nat.choose 9 9 % 3 ≠ 0 ∧ Nat.choose 11 9 % 3 ≠ 0 := by
-  norm_num
+/-!
+Exact Taylor-coefficient criterion for P(X) = X^a (X - 1)^b in
+characteristic three.
 
-/-- For X^2 (X-1)^18, every proper Hasse derivative has a common root
-among 0 and 1.  This is a finite endpoint check using the two-block
-Hasse-derivative criterion. -/
+At 0, the coefficient of T^k in P(T) vanishes exactly when k < a or
+choose(b,k-a) is divisible by 3.  At 1, the coefficient of T^k in
+P(1+T) vanishes exactly when k < b or choose(a,k-b) is divisible by 3.
+The sign in the first coefficient is a unit and does not affect vanishing.
+-/
+
+/-- Vanishing of the k-th Hasse derivative at the root 0. -/
+def p3TwoBlockAtZeroHasseVanishing (a b k : Nat) : Bool :=
+  decide (k < a) || Nat.choose b (k - a) % 3 == 0
+
+/-- Vanishing of the k-th Hasse derivative at the root 1. -/
+def p3TwoBlockAtOneHasseVanishing (a b k : Nat) : Bool :=
+  decide (k < b) || Nat.choose a (k - b) % 3 == 0
+
+/-- Every proper Hasse derivative has a common root among 0 and 1. -/
 def p3TwoBlockEndpointOK (a b : Nat) : Bool :=
   (List.range (a + b - 1)).all (fun i =>
-    Nat.choose a (i + 1) % 3 == 0 ||
-      Nat.choose b (i + 1) % 3 == 0)
+    p3TwoBlockAtZeroHasseVanishing a b (i + 1) ||
+      p3TwoBlockAtOneHasseVanishing a b (i + 1))
 
+/-- At Hasse order 11 for X^11 (X-1)^9, the endpoint coefficients
+are (-1)^9 * choose(9,0) at 0 and choose(11,2) at 1; both are
+nonzero modulo 3. -/
+theorem p3_two_block_11_9_order11_nonzero :
+    Nat.choose 9 0 % 3 ≠ 0 ∧ Nat.choose 11 2 % 3 ≠ 0 := by
+  norm_num
+
+/-- The exact endpoint test rejects X^11 (X-1)^9. -/
+theorem p3_two_block_11_9_fails :
+    p3TwoBlockEndpointOK 11 9 = false := by
+  decide +kernel
+
+/-- The surviving reduction X^2 (X-1)^18 really is Hasse-CA at its
+two endpoints in characteristic 3. -/
 theorem p3_two_block_2_18_is_hasseCA_at_endpoints :
     p3TwoBlockEndpointOK 2 18 = true := by
+  decide +kernel
+
+/-- At orders 18 and 19, the derivative vanishes at 0 but not at 1.
+These are the boundary orders at which the second root no longer supplies
+the common-root witness. -/
+theorem p3_two_block_2_18_last_orders :
+    p3TwoBlockAtZeroHasseVanishing 2 18 18 = true ∧
+    p3TwoBlockAtOneHasseVanishing 2 18 18 = false ∧
+    p3TwoBlockAtZeroHasseVanishing 2 18 19 = true ∧
+    p3TwoBlockAtOneHasseVanishing 2 18 19 = false := by
   decide +kernel
 
 #print axioms p3_no_three_nonzero_coefficients
 #print axioms p3_patterns_are_classified
 #print axioms p3_first_six_force_9_11
 #print axioms p3_last_profile_patterns
+#print axioms p3_two_block_11_9_order11_nonzero
 #print axioms p3_two_block_11_9_fails
 #print axioms p3_two_block_2_18_is_hasseCA_at_endpoints
 
