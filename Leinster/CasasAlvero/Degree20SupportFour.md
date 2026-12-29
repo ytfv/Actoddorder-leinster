@@ -1,6 +1,6 @@
 # Degree 20: first support-four exclusions
 
-**Status:** exact hand reductions plus symbolic resultant calculations for three supports. The full support-four stratum is not yet settled.
+**Status:** exact elimination excludes the 15-member family `{1,2,3,u}`, 4 <= u <= 18, plus `{1,2,4,5}`. This is 16 of the 2,990 support-four strata allowed by the older multiplicity bound; the full support-four stratum remains open.
 
 ## 1. General setup
 
@@ -84,6 +84,26 @@ typically leave one coefficient parameter. The two remaining active derivative o
 
 All calculations below use integer polynomials and exact resultants.
 
+### Family {1,2,3,u}, 4 <= u <= 18
+
+For every one of these 15 supports, the determinant and singular-consistency gcd are
+```
+Delta(z) = gcd(Delta,A0,B0,C0) = z*(z-1)^2.
+```
+The two nonsingular-branch resultants have degrees 471 and 451 and satisfy
+```
+gcd(R_2,R_3) = z^37*(z-1)^74.
+```
+Thus no nonsingular solution exists. In the singular branch, only z=0,1 can be consistent; z=0 is impossible. At z=1, put T=binom(20,u) and write c=C. The equations at 1 give
+```
+D = -T
+A = c + 18 - (u-2)*T
+B = -2*c - 19 + (u-1)*T.
+```
+For each u=4,...,18, the two remaining resultants (orders 2 and 3) in c have gcd 1. Hence the coincident-witness branch is also excluded.
+
+These 15 cases are checked by the parameterised exact script [support_four_examples.py](support_four_examples.py); run it once for the full family, or use `--u k` to reproduce one value of u.
+
 ### Support \(S=\{1,2,3,4\}\)
 
 The determinant is
@@ -142,9 +162,9 @@ The resultants for derivative orders 2 and 4 have gcd 1 in \(\mathbb Q[c]\). Thu
 
 ## 3. Reproduction and remaining work
 
-The three examples are reproducible with support_four_examples.py, which checks the Cramer determinants, both generic-branch resultants, the singular-consistency gcd, and the coincident-witness gcd using exact SymPy arithmetic.
+The 16 exclusions are reproducible with support_four_examples.py, which checks the Cramer determinants, both generic-branch resultants, the singular-consistency gcd, and the coincident-witness gcd using exact SymPy arithmetic.
 
-The same procedure can be applied to the remaining 2,987 support quadruples, with careful treatment of:
+The same procedure can be applied to the remaining 2,974 support quadruples, with careful treatment of:
 - roots of \(\Delta\) where the linear system is inconsistent;
 - consistent singular values other than \(z=1\);
 - the coincident-endpoint branch \(z=1\);
