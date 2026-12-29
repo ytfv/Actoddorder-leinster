@@ -57,3 +57,15 @@ Indeed for fixed v_p(j)=i the smallest possible j is p^i, and for i>=a-1 the low
 v(T(b)) >= ceil(min(q min(1,m/E)-1, D)).
 ```
 This holds for every choice of integral monic F lifting Fbar, not a claim that higher coefficients of T are invariant under changing F. It forces multiple digits when normalized derivative residue multiplicity is small; e.g. q=8, a=3,m=u=1,t=2 gives E=1,D=3, so v_2(T(b))>=3. This general joint obstruction complements the first-digit multiplicity and Newton contraction, with no assertion that every arbitrary word is excluded.
+
+
+## Stronger Hensel factor degree bound (07:07)
+Let Q=qm be residue cluster mass at beta, s=mult_beta(Tbar). If H monic integral occurs in P with multiplicity t>=2, use unramified Hensel factorization to isolate the factor H_beta with reduction Y^E, Y=X-b, E=mult_beta(Hbar). Then P=H_beta^t R with Rbar divisible by Y^(Q-Et). Write H_beta=Y^E+p h. Mod p²,
+```
+P = Y^(Et)R + p t Y^(E(t-1)) h R.
+```
+The first term has no coefficients below Et; the second divided by p has residue supported in orders >=Q-E, or vanishes if p divides t. From the earlier multinomial argument F^q has all coefficients below Q divisible by p². Therefore
+```
+s >= min(Et,Q-E), and if p|t then s>=Et.
+```
+(If Tbar is zero use s=infinity.) This bounds the full multiplicity of the reduction of an irreducible repeated factor, not just one local ramification index. For s<Q/2, E<=Q/t implies E<=s/t; if s>=Q/2 either E<=s/t or E>=Q-s. Same argument applies to any monic S with S² dividing P, taking t=2 and E=mult_beta(Sbar). **In characteristic 2 one always gets Sbar² dividing Tbar**, with no threshold s<Q/2. This yields a stronger total repeated-square-factor bound for dyadic cases. For general primes, use the stated alternatives, and the normalized derivative gives E(t-1)<=mult_beta((P'/n)bar). Factor Fbar over the finite residue field; at each irreducible residue factor the allowed exponents E are bounded integers, giving finite possibilities for the degree of repeated H. Intersect possible degree sets across all p|n. The higher-digit inequality applies with E as above since any local ramification index e<=E. This is an exact further obstruction, not universal elimination.
