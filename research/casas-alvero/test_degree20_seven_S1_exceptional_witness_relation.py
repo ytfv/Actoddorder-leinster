@@ -3,6 +3,8 @@ import unittest
 from degree20_seven_S1_exceptional_witness_relation import (
     construct_roots,
     enumerate_relation_solutions,
+    enumerate_combined_relation_solutions,
+    verify_f1_relation,
     verify_s1_recurrence_relation,
 )
 
@@ -22,6 +24,18 @@ class S1ExceptionalWitnessRelationTests(unittest.TestCase):
         solutions = enumerate_relation_solutions(roots)
         self.assertEqual(len(solutions), 44)
         self.assertEqual(len(set(solutions)), 44)
+
+    def test_f1_root_equation_gives_exact_linear_relation(self):
+        self.assertEqual(
+            verify_f1_relation(),
+            (0, 14, 0, 12, 12, 0, 0),
+        )
+
+    def test_combined_relations_leave_only_the_simple_root_ten(self):
+        roots = construct_roots()
+        survivors = enumerate_combined_relation_solutions(roots)
+        self.assertEqual(survivors, [(0, 0, 0, 0)])
+        self.assertEqual(roots[survivors[0][0]][0][0], 10)
 
 
 if __name__ == "__main__":
