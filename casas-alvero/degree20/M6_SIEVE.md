@@ -1,0 +1,102 @@
+# Multiplicity six: independent p-adic sieve
+
+**Date:** 2026-12-29  
+**Status:** exact necessary-condition computation; 329 centroid patterns remain.
+
+## 1. Reproduction of the published sieve
+
+The implementation in sieve_m6.py reconstructs the published degree-20 label/centroid sieve for multiplicities \(m=7,8,9,10\). It matches the paper's label counts, 19-adic set counts, kept-set counts, and first-unit-index distributions:
+
+| \(m\) | 5-adic labels | labels used | sets at 19 | compatible sets | distribution by first unit index \(r\) |
+|---:|---:|---:|---:|---:|---|
+| 10 | 2,268 | 2,268 | 12 | 7 | \(10:6,\ 11:1\) |
+| 9 | 5,427 | 3,159 | 50 | 14 | \(9:5,\ 10:5,\ 11:3,\ 12:1\) |
+| 8 | 15,471 | 15,471 | 119 | 72 | \(8:42,\ 9:12,\ 10:11,\ 11:4,\ 12:2,\ 14:1\) |
+| 7 | 47,319 | 47,319 | 226 | 153 | \(7:74,\ 8:46,\ 9:13,\ 10:11,\ 11:4,\ 12:3,\ 13:1,\ 14:1\) |
+
+These matches are an important cross-check of the independent implementation.
+
+## 2. New multiplicity-six output
+
+For \(m=6\), the same exact recursion and congruences give:
+
+| Stage | Count |
+|---|---:|
+| 5-adic labels | 137,522 |
+| Labels with at least one of \(s_6,s_7,s_8,s_9\) nonzero | 135,254 |
+| Sets satisfying the 19-adic centroid congruence | 494 |
+| Compatible centroid sets before the low-witness restriction | 347 |
+| Compatible centroid sets after the low-witness restriction | 340 |
+
+The 340 sets have first-unit-index distribution
+\[
+6:175,\quad 7:80,\quad 8:49,\quad 9:16,\quad
+10:11,\quad 11:4,\quad 12:3,\quad 13:1,\quad 14:1.
+\]
+
+The low-witness restriction removes seven sets, all with first unit index \(6\):
+\[
+\begin{aligned}
+&\{6,7,8,9,11,13,15,16\},\\
+&\{6,8,9,12,13,14,15,16\},\\
+&\{6,8,9,11,12,13,14,15,16\},\\
+&\{6,7,9,13,14,15,17\},\\
+&\{6,7,9,12,13,14,15,17\},\\
+&\{6,7,8,9,11,15,16,18\},\\
+&\{6,7,8,9,11,14,15,16,18\}.
+\end{aligned}
+\]
+
+## 3. An additional 17-adic filter
+
+We can impose one more necessary condition on the 82 surviving sets \(J\) containing both \(17\) and \(18\).
+
+Let \(c\) be the centroid, so \(y_{19}=c\), and suppose \(17,18\in J\), hence \(y_{17}=y_{18}=c\). From the normalized derivative equations,
+\[
+b_{19}=-c,\qquad b_{18}=c^2,\qquad b_{17}=-c^3.
+\]
+At the prime \(17\), since \(\binom{20}{i}\equiv0\pmod {17}\) for \(4\le i\le16\), the reduction is
+\[
+\bar f(X)=X^{17}(X-\bar c)^3.
+\]
+
+The centroid can be normalized to \(c=1\) at this prime. To justify this, first scale a nonzero root of minimum 17-adic valuation to \(1\); all roots are then integral. If \(c\) reduced to \(0\), the displayed reduction would be \(X^{20}\), contradicting the unit root \(1\). Thus \(c\) is a unit, and a further unit scaling makes \(c=1\).
+
+Consequently every witness reduces to \(0\) or \(1\), and \(b_{19}=-1,b_{18}=1,b_{17}=-1\). Since \(17\in J\), both \(f(1)=0\) and \(N_{17}(1)=0\) hold exactly. Subtracting and dividing by \(17\) gives
+\[
+E_{17}:=
+\sum_{i=6}^{20}
+\frac{\binom{20}{i}-\binom{3}{i-17}}{17}\,b_i=0,
+\]
+where \(\binom{3}{j}=0\) outside \(0\le j\le3\).
+
+For every binary assignment \(s_6,\ldots,s_{16}\in\{0,1\}\), set \(s_{17}=s_{18}=1\), recursively compute the \(b_i\) modulo \(17\), and retain the assignment precisely when \(E_{17}=0\pmod {17}\). There are 129 passing assignments, with 129 distinct masks of positions labelled \(1\). A centroid set \(J\) containing \(17,18\) is compatible only if it is contained in one of these masks.
+
+Of the 82 candidate sets containing \(17,18\), this excludes 11 and leaves 71. The 11 excluded sets are:
+\[
+\begin{aligned}
+&\{6,7,8,9,11,12,13,17,18\},\\
+&\{6,7,8,9,10,11,14,17,18\},\\
+&\{6,7,8,9,11,12,14,17,18\},\\
+&\{6,7,8,10,11,12,14,17,18\},\\
+&\{6,8,9,10,11,13,14,17,18\},\\
+&\{7,8,9,11,12,14,15,17,18\},\\
+&\{6,7,8,10,11,13,16,17,18\},\\
+&\{6,7,9,11,12,13,16,17,18\},\\
+&\{6,8,10,12,14,16,17,18\},\\
+&\{6,8,9,11,12,14,16,17,18\},\\
+&\{6,8,9,11,12,14,15,16,17,18\}.
+\end{aligned}
+\]
+
+Thus 329 of the 340 sets remain after this additional filter. Their first-unit-index distribution is
+\[
+6:166,\quad 7:78,\quad 8:49,\quad 9:16,\quad
+10:11,\quad 11:4,\quad 12:3,\quad 13:1,\quad 14:1.
+\]
+
+## 4. Interpretation and next step
+
+This does **not** exclude multiplicity six. The 258 sets not containing both \(17\) and \(18\) are untouched by the companion-equation filter, and 71 sets containing both survive it.
+
+The next task is to attack the remaining patterns using the local root-lifting equations at \(17\) and \(19\), and to derive analogous restrictions for sets not containing both \(17\) and \(18\). The finite-field sieve is only the front end of the valuation argument; it is not a substitute for the higher-digit contradictions.
