@@ -45,8 +45,7 @@ theorem no_four_joint_fibres_with_simple_centroid
     by_cases he : e = 0 <;>
     by_cases hf : f = 0
     all_goals
-      simp [jointPositiveCells, ha, hb, hc, hd, he, hf] at hcount
-      omega
+      simp [jointPositiveCells, ha, hb, hc, hd, he, hf] at hcount <;> omega
 
 #print axioms CasasAlvero.no_four_joint_fibres_with_simple_centroid
 
