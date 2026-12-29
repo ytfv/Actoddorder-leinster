@@ -73,6 +73,20 @@ EXPECTED_TOTAL_HISTOGRAM = {
     (4, 3): 165200,
 }
 
+# Number of the marked orders 5, 10, and 15 whose witness is the centroid.
+# In the centroid-centred p=19 normalisation, this is exactly the number
+# of those witnesses with residue 0 (all other roots have residue 1).
+EXPECTED_P19_CENTROID_COUNTS = {
+    "U1": {0: 184184, 1: 35035},
+    "U2": {0: 184184, 1: 35035},
+    "U3": {0: 177520, 1: 67200, 2: 7280},
+}
+EXPECTED_TOTAL_P19_CENTROID_COUNTS = {
+    0: 545888,
+    1: 137270,
+    2: 7280,
+}
+
 Profile = tuple[tuple[int, ...], tuple[int, ...], tuple[int, ...]]
 RootToken = tuple[int, int]
 
@@ -118,7 +132,7 @@ def compatible_profiles(reduction: Reduction) -> Iterator[Profile]:
 
 def analyse_reduction(
     reduction: Reduction,
-) -> tuple[int, int, Counter[tuple[int, int]]]:
+) -> tuple[int, int, Counter[tuple[int, int]], Counter[int]]:
     """Count partial assignments to orders 5, 10, 15, and 19.
 
     The order-19 witness is the selected simple centroid. Orders 5 and 15
@@ -128,6 +142,7 @@ def analyse_reduction(
     profile_count = 0
     assignment_count = 0
     histogram: Counter[tuple[int, int]] = Counter()
+    p19_centroid_histogram: Counter[int] = Counter()
 
     for profile in compatible_profiles(reduction):
         profile_count += 1
@@ -158,16 +173,30 @@ def analyse_reduction(
             distinct_roots = len(marked_witnesses)
             touched_classes = len({class_id for class_id, _ in marked_witnesses})
             histogram[(distinct_roots, touched_classes)] += 1
+            centroid_witness_count = sum(
+                witness == centroid for witness in (witness5, witness10, witness15)
+            )
+            p19_centroid_histogram[centroid_witness_count] += 1
+
+            # Order 19 is the centroid (p=19 residue 0). At least one of
+            # orders 5, 10, 15 is non-centroid (p=19 residue 1) in every
+            # allowed p=5 reduction, so both p=19 residue classes occur.
+            p19_residues = {
+                0 if witness == centroid else 1
+                for witness in (centroid, witness5, witness10, witness15)
+            }
+            assert p19_residues == {0, 1}
             assignment_count += 1
 
-    return profile_count, assignment_count, histogram
+    return profile_count, assignment_count, histogram, p19_centroid_histogram
 
 
-def validate() -> tuple[int, int, Counter[tuple[int, int]]]:
+def validate() -> tuple[int, int, Counter[tuple[int, int]], Counter[int]]:
     """Check all profile and marked-incidence counts against exact fixtures."""
     total_profiles = 0
     total_assignments = 0
     total_histogram: Counter[tuple[int, int]] = Counter()
+    total_p19_centroid_histogram: Counter[int] = Counter()
 
     for reduction in REDUCTIONS:
         assert len(reduction.residues) == 3
@@ -178,23 +207,43 @@ def validate() -> tuple[int, int, Counter[tuple[int, int]]]:
         assert len(set(reduction.order10_classes)) == 2
         assert all(0 <= i < 3 for i in reduction.order10_classes)
 
-        profiles, assignments, histogram = analyse_reduction(reduction)
+        profiles, assignments, histogram, p19_centroid_histogram = (
+            analyse_reduction(reduction)
+        )
         assert profiles == EXPECTED_PROFILE_COUNTS[reduction.name]
         assert histogram == Counter(EXPECTED_HISTOGRAMS[reduction.name])
+        assert p19_centroid_histogram == Counter(
+            EXPECTED_P19_CENTROID_COUNTS[reduction.name]
+        )
         assert assignments == sum(histogram.values())
+        assert assignments == sum(p19_centroid_histogram.values())
 
         total_profiles += profiles
         total_assignments += assignments
         total_histogram.update(histogram)
+        total_p19_centroid_histogram.update(p19_centroid_histogram)
 
     assert total_profiles == 3724
     assert total_assignments == 690438
     assert total_histogram == Counter(EXPECTED_TOTAL_HISTOGRAM)
-    return total_profiles, total_assignments, total_histogram
+    assert total_p19_centroid_histogram == Counter(
+        EXPECTED_TOTAL_P19_CENTROID_COUNTS
+    )
+    return (
+        total_profiles,
+        total_assignments,
+        total_histogram,
+        total_p19_centroid_histogram,
+    )
 
 
 def main() -> None:
-    total_profiles, total_assignments, total_histogram = validate()
+    (
+        total_profiles,
+        total_assignments,
+        total_histogram,
+        total_p19_centroid_histogram,
+    ) = validate()
 
     print("Degree-20 partial witness-incidence enumeration")
     print(f"Marked derivative orders: {MARKED_ORDERS}")
@@ -205,7 +254,9 @@ def main() -> None:
     print("")
 
     for reduction in REDUCTIONS:
-        profiles, assignments, histogram = analyse_reduction(reduction)
+        profiles, assignments, histogram, p19_centroid_histogram = (
+            analyse_reduction(reduction)
+        )
         print(
             f"{reduction.name} (residues {reduction.residues}): "
             f"{profiles:,} profiles, {assignments:,} partial assignments"
@@ -215,9 +266,25 @@ def main() -> None:
                 f"  {distinct} distinct marked roots in {touched} residue "
                 f"class(es): {count:,}"
             )
+        print(
+            "  marked orders 5, 10, 15 using the centroid "
+            "(p=19 residue 0): "
+            + ", ".join(
+                f"{number} order(s): {count:,}"
+                for number, count in sorted(p19_centroid_histogram.items())
+            )
+        )
 
     print("")
     print(f"Total: {total_profiles:,} profiles, {total_assignments:,} assignments")
+    print(
+        "Across all reductions, marked orders 5, 10, 15 using the centroid "
+        "(p=19 residue 0): "
+        + ", ".join(
+            f"{number} order(s): {count:,}"
+            for number, count in sorted(total_p19_centroid_histogram.items())
+        )
+    )
     for distinct in (2, 3, 4):
         count = sum(
             value
