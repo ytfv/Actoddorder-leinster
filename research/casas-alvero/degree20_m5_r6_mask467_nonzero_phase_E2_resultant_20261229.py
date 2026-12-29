@@ -227,7 +227,7 @@ def verify():
     assert len(R) == 16
 
     # Coefficients in c, descending: R(c) and S(a,c).
-    R_desc = list(reversed(R))
+    R_desc = [[coefficient] for coefficient in reversed(R)]
     S_desc = [[18], [2], [8, 5, 7]]
     syl = sylvester_matrix(R_desc, S_desc)
     assert len(syl) == 17
