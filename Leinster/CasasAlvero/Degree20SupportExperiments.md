@@ -1,0 +1,33 @@
+# Degree-20 support-stratum experiments
+
+**Status:** exploratory exact computations; not yet a certified proof package.
+
+The first unresolved support size after the published two-element-support reduction is three. In degree 20 the coefficient indices are (1,ldots,18), so there are
+[
+inom{18}{3}=816
+]
+candidate supports of size three.
+
+For a support (S), the script [support_stratum.py](support_stratum.py) forms the reduced equations
+[
+Q_1=R_1/a_1^2,qquad Q_i=R_i/a_i (i\ge2, i\in S),
+]
+and adds (z\prod_{j\in S}a_j-1=0). The latter equation restricts to the algebraic torus where every supported coefficient is nonzero. If the resulting ideal is the unit ideal over \(\mathbb Q\), the stratum has no points over \(\overline{\mathbb Q}\), hence none over \(\mathbb C\).
+
+## Initial tested supports
+
+Exact SymPy computations over \(\mathbb Q\) returned the unit ideal for the following samples:
+
+| Degree | Support | Outcome |
+|---:|---|---|
+| 20 | \(\{1,2,3\}\) | Empty torus stratum |
+| 20 | \(\{1,5,10\}\) | Empty torus stratum |
+| 20 | \(\{4,9,15\}\) | Empty torus stratum |
+
+The computation for support \(\{8,12,18\}\) did not finish within the available execution window and is not counted as a result.
+
+These samples are not representative evidence for all 816 supports. The exact Gröbner computations should be rerun from the committed script, with a recorded software version and preferably explicit ideal-membership certificates, before treating individual exclusions as part of a formal proof.
+
+## Immediate objective
+
+Run all 816 supports with a resource-bounded queue, record each status separately (unit ideal / non-unit / timeout), and prioritise supports whose reduced equations have unusually low degree or sparse structure. A timeout is not evidence that a support is possible. A non-unit ideal is not itself a counterexample: the torus and all original equations must be checked.
