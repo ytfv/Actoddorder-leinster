@@ -1,7 +1,7 @@
 name: Casas-Alvero Lean certificates
 on:
   push:
-    branches: [research/casas-alvero]
+    branches: [research/casas-alvero, research/casas-alvero-independent-boundary-hermite-20261229]
     paths:
       - 'research/casas-alvero/**/*.lean'
       - 'research/casas-alvero/*.lean'
@@ -64,6 +64,7 @@ jobs:
           python3 research/casas-alvero/size5_residue_filter.py
           python3 research/casas-alvero/size6_filter.py
           python3 research/casas-alvero/size6_two_value.py
+          python3 research/casas-alvero/mixed_boundary_pascal_audit.py
           python3 research/casas-alvero/size6_h2_unit_exclusion.py
           python3 research/casas-alvero/size5_first_order_audit.py
           node research/casas-alvero/degree20-six-support-frontier.js
