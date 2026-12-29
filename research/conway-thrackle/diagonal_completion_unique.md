@@ -13,13 +13,13 @@ Let $G(A)$ join two crossing symbols exactly when their appearances alternate in
 **Claim.** $G(A)$ is connected for every legal assignment of crossing orders.
 
 **Proof.** Among mixed symbols, if $i<k$ and $j<l$, the appearances of $(i,j)$ and $(k,l)$ occur in the order
-[
+$
 (i,j)_A,\ (k,l)_A,\ (i,j)_B,\ (k,l)_B.
-]
+$
 They therefore interlace, independently of all within-edge orders. The same holds when both coordinate inequalities are reversed. Thus the mixed subgraph contains the strict product-order comparability graph on the grid
-[
+$
 S=\{0,\ldots,p-1\}\times\{0,\ldots,q-1\}
-]
+$
 with the four root-adjacent corners omitted.
 
 That comparability graph is connected. An exhaustive path system to anchor $(1,1)$ is:
@@ -33,34 +33,34 @@ That comparability graph is connected. An exhaustive path system to anchor $(1,1
 Every displayed cell is in $S$ when $p,q\ge6$, and the cases cover $S$.
 
 Every self-crossing also has a mixed neighbour. For a first-lobe self-crossing $x_{ik}$ on $e_i,e_k$, choose $i<k$. Nonadjacency gives $k-i\ge2$ and $1\le i+1\le p-2$. The mixed crossing $c=(i+1,1)$ exists, and its four appearances with $x_{ik}$ occur as
-[
+$
 x_{ik}^{(e_i)},\ c^{(e_{i+1})},\ x_{ik}^{(e_k)},\ c^{(f_1)}.
-]
+$
 So they interlace. For a second-lobe self-crossing $y_{jl}$ on $f_j,f_l$, choose $j<l$ and use $c=(1,j+1)$; the appearance order is
-[
+$
 c^{(e_1)},\ y_{jl}^{(f_j)},\ c^{(f_{j+1})},\ y_{jl}^{(f_l)}.
-]
-Again they interlace. The mixed subgraph is connected and every self-crossing attaches to it. Hence $G(A)$ is connected. $square$
+$
+Again they interlace. The mixed subgraph is connected and every self-crossing attaches to it. Hence $G(A)$ is connected. $\\square$
 
 ## Theorem 2 — at most one rooted diagonal
 
 Let $A$ be the symmetric zero-diagonal interlacement matrix, $D=\operatorname{diag}(d_1,\ldots,d_c)$, and $B=A+D$, over $\mathbb F_2$.
 
 The diagonal entries of $B^2=B$ give $(A^2)_{ii}=0$, so every row sum of $A$ is even. For $i\ne j$, expansion gives
-[
+$
 (A^2)_{ij}+A_{ij}(d_i+d_j)=A_{ij}.
-]
+$
 For a nonedge $A_{ij}=0$, this requires an even number of common neighbours. For an edge $A_{ij}=1$, it prescribes
-[
+$
 d_i+d_j=1+(A^2)_{ij}.
-]
+$
 Thus the idempotence equations prescribe the XOR difference of diagonal bits along every edge of $G(A)$.
 
 Since $G(A)$ is connected, any two idempotent diagonals differ by the all-ones vector. There are at most two: $D$ and $D+I$. If $B$ is idempotent, then $B+I$ is also idempotent, since $(B+I)^2=B+I$.
 
 The mixed vector $a$ is nonzero because it has weight $pq-4$. The two candidates act by $(B+I)a=Ba+a$, so they cannot both annihilate $a$. Therefore:
 
-**For every legal crossing-order assignment, at most one diagonal $D$ satisfies both $B^2=B$ and $Ba=0$.** $square$
+**For every legal crossing-order assignment, at most one diagonal $D$ satisfies both $B^2=B$ and $Ba=0$.** $\\square$
 
 This is an *at-most-one* statement: some crossing orders have no compatible diagonal.
 
