@@ -24,19 +24,21 @@ from degree20_six_root_profile15 import (
     valid_witness_assignments,
 )
 
-CHART = (1, 1, 1, 1, 2, 14)
+DEFAULT_CHART = (1, 1, 1, 1, 2, 14)
 
 
-def run() -> dict:
-    canonical = canonical_witness_assignments(CHART)
-    valid = valid_witness_assignments(CHART)
+def run(chart: tuple[int, int, int, int, int, int] = DEFAULT_CHART) -> dict:
+    if len(chart) != 6 or sum(chart) != 20 or min(chart) < 1:
+        raise ValueError("chart must contain six positive multiplicities summing to 20")
+    canonical = canonical_witness_assignments(chart)
+    valid = valid_witness_assignments(chart)
     if len(canonical) != 776 or len(valid) != 776:
         raise AssertionError(
             f"expected 776 candidate assignments, got {len(canonical)} canonical "
             f"and {len(valid)} valid"
         )
 
-    certificates = audit_profile(CHART, primes=PRIMES)
+    certificates = audit_profile(chart, primes=PRIMES)
     unresolved = [row for row in certificates if row["prime"] is None]
     if unresolved:
         raise AssertionError(f"unresolved witness systems: {unresolved[:10]}")
@@ -48,8 +50,8 @@ def run() -> dict:
         raise AssertionError("certificate prime counts do not sum to 776")
     return {
         "degree": 20,
-        "profile": [1, 1, 1, 1, 2, 14],
-        "chart": list(CHART),
+        "profile": sorted(chart),
+        "chart": list(chart),
         "canonical_assignments": len(canonical),
         "valid_assignments": len(valid),
         "unit_ideal_certificates": len(certificates),
@@ -62,8 +64,12 @@ def run() -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, help="write the complete JSON certificate table")
+    parser.add_argument("--chart", default="1,1,1,1,2,14", help="six chart multiplicities in order: centroid, normalized root, then the sorted remaining four")
     args = parser.parse_args()
-    result = run()
+    chart = tuple(int(piece) for piece in args.chart.split(","))
+    if len(chart) != 6 or tuple(sorted(chart[2:])) != chart[2:]:
+        parser.error("--chart must contain six multiplicities; the last four must be nondecreasing")
+    result = run(chart)
     print(json.dumps({k: v for k, v in result.items() if k != "certificates"}, indent=2))
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)
