@@ -1,6 +1,6 @@
 # Degree 20: a support-three incidence reduction
 
-**Status:** rigorous reduction from the cited degree-20 constraints; the resulting finite algebraic systems have not yet been solved.
+**Status:** exact univariate elimination and a degree-preserving finite-field certificate exclude the entire support-three stratum, conditional on the cited degree-20 root-multiplicity bound. Support sizes four and above remain open.
 
 ## 1. Constraints to combine (and their status)
 
@@ -24,10 +24,11 @@ Let
 \[
 m=\min S.
 \]
-Then the multiplicity of the root 0 of \(P\) is exactly \(m\). If the claimed degree-20 multiplicity bound is valid, then
+Then the multiplicity of the root 0 of \(P\) is exactly \(m\). If the December 2026 bound is accepted, then
 \[
 \boxed{\min S\le6.}
 \]
+The older Massri bound \(M\le10\) already gives the weaker restriction \(\min S\le10\), which is sufficient for the completed 760-case calculation in Section 7. Thus this support-three result does not depend on the newer \(M\le6\) preprint.
 
 For support size exactly three, write
 \[
@@ -122,7 +123,7 @@ A computational campaign should:
 - independently verify every certificate with a second exact algebra system;
 - report any nonempty saturated ideal as a candidate incidence configuration, then check the original equations and all omitted derivative orders.
 
-There are 596 systems after the multiplicity reduction. Symmetries or common elimination structure may reduce this count, but no such reduction is assumed here.
+The newer bound leaves 596 triples; the older \(M\le10\) bound leaves 760. Section 7 records the completed calculation for all 760, so the support-three result does not depend on the newer bound.
 
 ## 5. What this does and does not accomplish
 
@@ -197,7 +198,7 @@ In particular, do not count the already-used witnesses (1,w) as a third distinct
 3. an exact polynomial gcd in (mathbb Q[w]);
 4. a smaller saturation/check only for the exceptional triples where the gcd is nonconstant.
 
-The derivation uses no genericity assumption and is valid for every (1\le r<s<t\le18). It is an exact reduction, not yet a completed exclusion of the 596 triples.
+The derivation uses no genericity assumption and is valid for every \(1\le r<s<t\le18\). Section 7 completes the finite exclusion for every support triple allowed by the older multiplicity bound.
 
 
 ## 7. Completed exact elimination for every support triple allowed by the older multiplicity bound
@@ -213,7 +214,7 @@ Thus (r=\min S\le10), and the number of ordered support triples is
 \[
 \gcd_{\mathbb Q[w]}\bigl(F(w),\operatorname{Res}_v(G_0(v,w),G_1(v,w))\bigr)=1.
 \]
-The calculation was performed in exact integer/rational polynomial arithmetic. In addition, it has a compact modular check at the single prime
+The calculation was performed in exact integer/rational polynomial arithmetic. A proof audit caught and corrected an error in the first version of the scaled coefficient formula: with \(d=\binom{s}{r}-1\), the correct expressions are \(dC=-dT w^{20-t}\), \(dB=1-\beta-(\gamma-1)T w^{20-t}\), and \(dA=-d-dB-dC\). The corrected script was rerun on all 760 triples. In addition, it has a compact modular check at the single prime
 \[
 p=65521.
 \]
@@ -224,6 +225,6 @@ The reproducible script is
 
 **Mathematical consequence (conditional only on the established degree-20 bound (M\le10)):** a degree-20 Casas–Alvero counterexample cannot have exactly three nonzero coefficients in centred normal form. This excludes the entire (|S|=3) stratum, not merely a generic subset of it. The argument does not use the separate theorem about the number of recycled roots; the gcd is already 1 even when the three nonzero-witness roots are allowed to coincide.
 
-**Verification status:** the computation is exact and has a finite-field degree-preserving certificate, but the script has not yet been independently reimplemented in a second computer algebra system. The next rigorous audit is to reproduce the 760 modular resultants/gcds independently (or check the CSV output against a second exact implementation). Do not silently upgrade this to a hand proof or a full degree-20 proof.
+**Verification status:** all 760 exact rational gcds and all 760 degree-preserving modular checks were rerun with the corrected triangular formulas; no case failed. The finite-field certificate is exact once the script output is reproduced. A second independently implemented computer-algebra check remains outstanding. This is a conditional finite algebraic exclusion, not a hand proof or a full degree-20 proof.
 
 This leaves support sizes \(|S|\ge4\) as the next strata in degree 20.
