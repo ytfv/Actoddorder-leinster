@@ -11,8 +11,10 @@ orders are restricted by the degree-2 endpoint gadgets:
   e0: either e2,e3,e1 or e3,e2,e1
   e3: either e2,e0,e1 or e2,e1,e0
 
-The three adjacent-pair signs (01),(12),(23) are negative in the
-original cyclic strand orientations (bit 1 in the convention below).
+Choose the three auxiliary degree-2 endpoint-gadget signs as negative
+in the original cyclic strand orientations (bit 1 below). This is an
+allowed independent choice at each degree-2 vertex: either sign for
+the auxiliary crossing collapses to the same original valence-2 vertex.
 The other three signs are exhaustively enumerated.
 
 Planarity is checked by constructing the dart rotation system, computing
@@ -108,26 +110,26 @@ def face_boundary_h1_rank(orders, sign):
 def main():
     fixed = {0: 1, 3: 1, 5: 1}
     expected = {
-        ((2, 3, 1), (2, 0, 1)): [
+        ((2, 3, 1), (2, 0, 1)): {
             (1, 0, 1, 1, 0, 1),
             (1, 1, 0, 1, 1, 1),
-        ],
-        ((2, 3, 1), (2, 1, 0)): [
+        },
+        ((2, 3, 1), (2, 1, 0)): {
             (1, 1, 1, 1, 0, 1),
             (1, 0, 0, 1, 1, 1),
-        ],
-        ((3, 2, 1), (2, 0, 1)): [
+        },
+        ((3, 2, 1), (2, 0, 1)): {
             (1, 1, 0, 1, 0, 1),
             (1, 0, 1, 1, 1, 1),
-        ],
-        ((3, 2, 1), (2, 1, 0)): [],
+        },
+        ((3, 2, 1), (2, 1, 0)): set(),
     }
 
     found = {}
     for first in ((2, 3, 1), (3, 2, 1)):
         for last in ((2, 0, 1), (2, 1, 0)):
             orders = [first, (0, 3, 2), (1, 0, 3), last]
-            good = []
+            good = set()
             for free_bits in product((0, 1), repeat=3):
                 bits = [0] * 6
                 for index, value in fixed.items():
@@ -137,13 +139,13 @@ def main():
                 sign = sum(value << i for i, value in enumerate(bits))
                 h1, _, _ = face_boundary_h1_rank(orders, sign)
                 if h1 == 0:
-                    good.append(tuple(bits))
+                    good.add(tuple(bits))
             found[first, last] = good
 
     assert found == expected, (found, expected)
     for (first, last), good in found.items():
         print(f"e0={first}, e3={last}: {len(good)} planar signings")
-        for signing in good:
+        for signing in sorted(good):
             print("  sign bits (01,02,03,12,13,23):", signing)
     print("PASS: all 32 admissible order/sign cases independently checked.")
 
