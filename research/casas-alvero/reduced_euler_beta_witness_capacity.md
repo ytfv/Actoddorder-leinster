@@ -196,3 +196,70 @@ The capacity bounds are local to each root and hold for arbitrary \(r\). They do
 A plausible next step is to combine the strictly positive Pascal minors in (7) with the p-adic cluster filtration: the proof gives exact nonvanishing of at least \(m_i\) jets at each nonzero root, while the cluster results constrain the valuations of the same root differences and witness values. No valuation-weighted minor inequality has been proved here. Do not treat (10)–(12) as closing the unbounded-\(r\) gap.
 
 No computer search is used in the proof. No Lean formalization or CI result is claimed.
+
+
+## 5. The positive minors are Schur dimensions (p-adic refinement target)
+
+The determinant in (7) has an explicit representation-theoretic form. Put
+\[
+\lambda=(j_s-s,\ j_{s-1}-(s-1),\ldots,j_0).
+\]
+This is a partition: its parts are nonnegative because \(j_k\ge k\), and they are weakly decreasing because the \(j_k\) are strictly increasing. Reverse both the rows and columns of (7). The resulting matrix is the Jacobi–Trudi matrix
+\[
+\left[h_{\lambda_a-a+b}(1^M)\right]_{1\le a,b\le s+1},
+\qquad
+h_t(1^M)=\binom{M+t-1}{M-1}
+\]
+(with \(h_t=0\) for \(t<0\)). Reversing both axes does not change the determinant. Hence
+\[
+\boxed{\det K=s_\lambda(1^M).}
+\tag{13}
+\]
+The hook-content formula gives
+\[
+s_\lambda(1^M)
+=\prod_{(a,b)\in\lambda}\frac{M+b-a}{h_\lambda(a,b)}
+=\prod_{1\le a<b\le M}
+ \frac{\lambda_a-\lambda_b+b-a}{b-a},
+\tag{14}
+\]
+where \(\lambda\) is padded with zero parts to length \(M\). This recovers strict positivity and exposes the exact prime valuations of the minor:
+\[
+v_p(\det K)
+=\sum_{(a,b)\in\lambda}v_p(M+b-a)
+ -\sum_{(a,b)\in\lambda}v_p(h_\lambda(a,b)).
+\tag{15}
+\]
+
+There is a sharper valuation identity in the extremal case of (4), when exactly \(m\) of the lower jets are nonzero. Write their support as
+\[
+j_0<\cdots<j_{m-1}<j_m=\delta.
+\]
+The \(m\) equations \(H_iQ(\alpha)=0\), \(0\le i<m\), form an \(m\times(m+1)\) system on these jets. For each \(k\), let
+\[
+D_k=\det\left[
+\binom{M+j_\ell-i-1}{M-1}
+\right]_{\substack{0\le i<m\\0\le \ell\le m,\ \ell\ne k}}.
+\]
+Every \(D_k\) is positive by the same predecessor-chain proof; in fact each is another Schur dimension \(s_{\lambda^{(k)}}(1^M)\), where \(\lambda^{(k)}\) is formed from the \(m\) remaining column indices by subtracting \(m-1,m-2,\ldots,0\). Cofactor expansion of the one-dimensional nullspace gives, up to a sign,
+\[
+\frac{\alpha^{j_k}H_{j_k}R(\alpha)}
+     {\alpha^\delta H_\delta R(\alpha)}
+=
+\frac{D_k}{D_m}\,
+\frac{\binom{M+j_k}{M}}{\binom{M+\delta}{M}}
+\qquad(0\le k<m).
+\tag{16}
+\]
+Thus the valuations of all the nonzero jets are determined by explicit Schur dimensions and binomial coefficients, once \(\alpha\)'s valuation is fixed:
+\[
+\begin{aligned}
+v_p(H_{j_k}R(\alpha))-v_p(H_\delta R(\alpha))
+={}&(\delta-j_k)v_p(\alpha)
++v_p(D_k)-v_p(D_m)\\
+&+v_p\binom{M+j_k}{M}
+-v_p\binom{M+\delta}{M}.
+\end{aligned}
+\tag{17}
+\]
+No valuation inequality sufficient for the exceptional \(N\equiv1\pmod p\) branch has yet been extracted from (15)–(17). The value of this reformulation is that it turns the local root-multiplicity obstruction into explicit hook-content factors, which can be compared with the nested p-adic cluster depths rather than only with the number of witness labels.
