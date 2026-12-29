@@ -246,7 +246,7 @@ theorem degree20_centered_shape (P : Polynomial K) [CharP K 19]
     (hroot : ∀ j : ℕ, 0 < j → j < 20 →
       ∃ x : K, (Polynomial.hasseDeriv j P).eval x = 0) :
     P = Polynomial.X ^ 20 + Polynomial.C (P.coeff 1) * Polynomial.X := by
-  letI : Fact 19.Prime := ⟨by norm_num⟩
+  letI : Fact (Nat.Prime 19) := ⟨by norm_num⟩
   ext k
   by_cases hk0 : k = 0
   · subst k
@@ -286,10 +286,14 @@ theorem degree20_linear_coeff_ne_zero (P : Polynomial K) [CharP K 19]
   rcases hunit with ⟨x, hx0, hx⟩
   have hshape := degree20_centered_shape P hn hm h0 h19 hroot
   have heval : x ^ 20 + P.coeff 1 * x = 0 := by
-    simpa [hshape] using hx
+    calc
+      x ^ 20 + P.coeff 1 * x =
+          (Polynomial.X ^ 20 + Polynomial.C (P.coeff 1) * Polynomial.X).eval x := by simp
+      _ = P.eval x := by rw [← hshape]
+      _ = 0 := hx
   intro hzero
   have hpow : x ^ 20 = 0 := by simpa [hzero] using heval
-  exact hx0 (pow_eq_zero hpow)
+  exact (pow_ne_zero 20 hx0) hpow
 
 #print axioms degree20_centered_shape
 #print axioms degree20_linear_coeff_ne_zero
