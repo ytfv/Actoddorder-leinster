@@ -28,7 +28,7 @@ For (i\notin S(P)), the Hasse derivative (D^{[i]}P) has zero constant term, so (
 
 Consequently, the resultant equations split into support strata. On a stratum with support (S), the nontrivial conditions are precisely those indexed by (S). This is a more economical system than treating all (n-2) resultants uniformly.
 
-A necessary support-size restriction of at least three nonzero coefficients (equivalently at least four terms including (x^n)) is especially useful: it removes all coordinate strata of support size one or two from any hypothetical counterexample. It does not by itself settle support size three or larger.
+A necessary support-size restriction is |S| >= 3, equivalently at least four nonzero terms including the leading term x^n. Thus support sizes one and two are excluded by the published support analysis, while support size three remains the first case to attack.
 
 ## Concrete next attack
 
