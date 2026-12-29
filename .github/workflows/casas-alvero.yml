@@ -23,11 +23,9 @@ jobs:
         run: lake --version
       - name: Fetch Mathlib cache
         run: lake exe cache get
-      - name: Compile Casas-Alvero Lean interface
-        run: lake env lean Leinster/CasasAlvero/Basic.lean
-      - name: Compile p=5 quartic classification
-        run: lake env lean Leinster/CasasAlvero/P5Quartic.lean
+      - name: Build the Casas-Alvero library target
+        run: lake build Leinster.CasasAlvero
       - name: Compile research enumerator
         run: python -m py_compile research/casas-alvero/degree20_p5_multiplicity_profiles.py
-      - name: Check p=5 multiplicity profiles
+      - name: Check p=5 simple-root multiplicity profiles
         run: python research/casas-alvero/degree20_p5_multiplicity_profiles.py
