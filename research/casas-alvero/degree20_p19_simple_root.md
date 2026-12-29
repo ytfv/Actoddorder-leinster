@@ -94,4 +94,4 @@ The existing high-multiplicity case analysis is not such a derivation.
 
 V. Jandhyala, [*Root multiplicities of hypothetical Casas–Alvero
 counterexamples: degree twenty and the degrees \(8p^a\)*]
-(https://arxiv.org/abs/2612.04894), Lemma 2.1 and Section 5.
+(https://hexagonmath.org/2612.04894v1), Lemma 2.1 and Section 5.
