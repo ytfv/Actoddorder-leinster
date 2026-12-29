@@ -1,6 +1,6 @@
 # Springer's quotient question and dense commensurators
 
-**Kourovka Notebook 19.79. Research note, 29 December 2026.** The argument below gives a conditional affirmative answer and specifies the missing step. No unconditional proof or counterexample is claimed.
+**Kourovka Notebook 19.79. Research note, 29 December 2026.** Sections 1–6 give a conditional affirmative answer. Section 7 gives an exact criterion in Lean. A [separate growth argument](springer-1979-growth.md) addresses a further class of possible counterexamples. No unconditional proof or counterexample is claimed.
 
 Write $S=\mathrm{SL}_2(\mathbb Q)$ and $S_v=\mathrm{SL}_2(\mathbb Q_v)$, with $\mathbb Q_\infty=\mathbb R$. A subgroup $D$ **commensurates** $\Gamma$ if for every $d\in D$ the group $\Gamma\cap d\Gamma d^{-1}$ has finite index in both groups. A lattice is a discrete subgroup of finite covolume.
 
@@ -109,9 +109,50 @@ Independently, Theorem 1.2 of Wang's December 2026 preprint gives a short test i
 
 The missing step is to force such an element, or rule out both cases of Section 5 by some other method. Dense projections do not themselves give membership in a specified conjugacy class. Neither the general commensurator hypothesis nor a solution of 19.79 is proved here.
 
+## 7. A conjugacy criterion without rational descent as an input
+
+Let $\rho:G\to\mathrm{GL}_2(\mathbb C)$ be any irreducible representation and let $J=\rho(G)$. Under the representation hypothesis, the following are equivalent.
+
+1. $G$ has a quotient isomorphic to $\mathrm{SL}_2(\mathbb Q)$.
+2. There is a single $X\ne I$ in $J$ such that, for every integer $n>0$, some $B_n\in J$ satisfies
+   $$B_nX=X^{n^2}B_n.$$
+
+This equivalence uses only degrees one and two. It is proved in Lean as `quotient_iff_square_powers`. The following proof does not use the results on commensurators or the two-parabolic theorem.
+
+**Proof.** A quotient gives an irreducible two-dimensional complex representation by the standard inclusion. Uniqueness identifies this with $\rho$ up to change of basis. In the quotient use $X=U(1)$ and $B_n=\operatorname{diag}(n,1/n)$.
+
+Conversely, all determinants are one by uniqueness in dimension one. Put $t=\operatorname{tr}X$. The relation for $n=2$ gives
+$$
+0=\operatorname{tr}(X^4)-t=(t-2)(t+1)(t^2+t-1).
+$$
+If $t=-1$, Cayley–Hamilton gives $X^2+X+I=0$. If $t^2+t-1=0$, it gives $X^4+X^3+X^2+X+I=0$. Thus either exception implies $X^{15}=I$. The relation for $n=15$ would conjugate $X$ to $I$. We conclude $t=2$.
+
+Choose a nonzero column $v$ of $X-I$. Since $(X-I)^2=0$, we have $Xv=v$. By irreducibility some $A\in J$ has $Av$ independent of $v$. In the basis $(v,Av)$ we have $X=U(c)$ with $c\ne0$ and $A$ has first column $(0,1)^t$. All traces are rational by uniqueness and the fixed-field argument in Section 1. Here that suffices for descent. For $Y\in J$, using row and column indices $1,2$,
+$$
+c=\operatorname{tr}(XA)-\operatorname{tr}(A),\qquad
+Y_{21}=\frac{\operatorname{tr}(XY)-\operatorname{tr}(Y)}c,\qquad
+Y_{22}=(YA)_{21}.
+$$
+Now $Y_{11}=\operatorname{tr}(Y)-Y_{22}$ and $Y_{12}=(YA)_{11}$. In particular every matrix in this basis is rational. This argument works for any single nonidentity trace-two element, even before the rescaling relations are used.
+
+The identity $B_nU(c)=U(n^2c)B_n$ forces $(B_n)_{21}=0$ and $(B_n)_{11}=n^2(B_n)_{22}$. Hence $B_n^{-1}U(c)B_n=U(c/n^2)$. If $x/c=m/n$ with $m\in\mathbb Z$ and $n>0$, the $(mn)$-th power gives $U(x)$. All upper shears together with $A$ generate $S$ by the elementary calculation in the Lean file. Taking the kernel gives the required normal subgroup. $\square$
+
+It remains to derive condition 2 from the representation hypothesis. Even though two tests suffice to force trace two, the elementary proof of surjectivity uses the other tests to fill the rational root group.
+
 ## Lean scope
 
-[Springer/Quotient.lean](../Springer/Quotient.lean) verifies the linear algebra and quotient criterion of Section 2 assuming equality of the two rational traces. It also verifies generation from all upper shears and one matrix off the upper triangular group, and necessity of a nonidentity element of trace two. The proof of rational descent, finite obstruction, local and commensurator arguments above, and Wang's theorem are outside this Lean file.
+[Springer/Quotient.lean](../Springer/Quotient.lean) uses matrices in a chosen basis. The predicate `Irred` says that for every nonzero column and every nonzero row, at least one group element gives a nonzero matrix coefficient. This is irreducibility because a nonzero proper invariant subspace contains a nonzero column and is annihilated by a nonzero row. Conversely the span of an orbit annihilated by a nonzero row is a proper invariant subspace.
+
+The checks include the following results.
+
+* `det_one` and `rational_trace` derive determinant one and rationality of all the irreducible characters. The latter includes the fixed-field calculation over the complex numbers.
+* `quotient_iff_surjective_of_irred` proves Section 2 for an irreducible complexification of a given rational form.
+* `unipotent_of_quotient` proves necessity directly in the original degree-two representation.
+* `rational_form_of_unipotent` descends that representation to rational matrices assuming a single nonidentity trace-two witness.
+* `quotient_iff_square_powers` proves the equivalence in Section 7. It does not assume a rational form, a density theorem, or Wang's result.
+* `short_powers`, `free_orbit_bound` and `shear_bound` concern the discrete step of the [growth argument](springer-1979-growth.md).
+
+Unconditional quaternion descent, the argument on virtually free groups, the local and commensurator arguments, Wang's theorems, and the analytic counting argument are outside the Lean file. The representation hypothesis alone has not been shown to imply `SquarePowers`.
 
 ## References
 
