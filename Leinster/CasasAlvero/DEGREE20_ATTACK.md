@@ -1,0 +1,87 @@
+# Degree-20 attack: multiplicity-filtered support strata
+
+**Status:** research plan and exact reduction; not a proof of the degree-20 case.
+
+## 1. Current target
+
+The unrestricted characteristic-zero Casas–Alvero conjecture is open. The smallest unresolved degree is 20. The normal form already used in this workspace is
+
+\[
+P(x)=x^{20}+\sum_{j=1}^{18}a_jx^j,
+\]
+
+with the root shared by P and P^(19) translated to zero. Let
+
+\[
+S=\{j\in\{1,\ldots,18\}:a_j\ne0\}.
+\]
+
+For i not in S, the Hasse derivative D^[i]P vanishes at zero, so only indices i in S impose a nonautomatic witness condition.
+
+Marashdeh's 2026 descent-set reduction rules out support sizes one and two in characteristic zero (indeed, the two-element support obstruction is stated in every characteristic). Thus a counterexample must have |S| at least 3. The support-three stratum is the first remaining case.
+
+## 2. A new degree-20 restriction to exploit
+
+Vamshi Jandhyala, *Root multiplicities of hypothetical Casas-Alvero counterexamples: degree twenty and the degrees 8p^a*, version 1 dated 20 December 2026, states:
+
+> Every root of a degree-20 Casas-Alvero counterexample has multiplicity at most 6.
+
+The degree-20 theorem is computer-assisted. The paper combines reductions modulo 2, 5, 17 and 19 with a finite case analysis; it reports two independent implementations. The paper's own data-availability statement points to the code and outputs at https://github.com/jvvk/mathematics/tree/casas-alvero-degree-twenty-v1/casas-alvero-degree-twenty and Zenodo DOI https://doi.org/10.5281/zenodo.25166146.
+
+**Verification policy:** this is a recent external preprint, not yet independently reproduced in this repository. Treat its multiplicity bound as a conditional input until we inspect and reproduce its finite checks. Do not silently promote it to an established dependency.
+
+For our centred polynomial, the multiplicity of the root zero is exactly min(S). Therefore, conditional on the degree-20 multiplicity theorem,
+
+\[
+\min S\le6.
+\]
+
+This sharpens the first support-three batch. There are
+
+\[
+\binom{18}{3}-\binom{12}{3}=816-220=596
+\]
+
+three-element supports with minimum at most 6, rather than all 816. Also, since every root has multiplicity at most 6, any degree-20 counterexample would have at least four distinct roots.
+
+## 3. Reduced equations on a support
+
+For i at least 2, the automatic factor lemma in AutomaticFactors.md gives a_i divides R_i, where
+
+\[
+R_i=\operatorname{Res}_x(P,D^{[i]}P).
+\]
+
+Also a_1 squared divides R_1. Define
+
+\[
+Q_1=R_1/a_1^2,\qquad Q_i=R_i/a_i\quad(i\ge2).
+\]
+
+On the torus corresponding to a fixed support S, the Casas–Alvero conditions are exactly Q_i=0 for i in S. For |S|=3, this is a square system in three nonzero coefficient variables. Square-ness is not an inconsistency argument: each of the 596 systems must be excluded by an exact certificate or by a uniform theorem.
+
+Every Q_i is weighted-homogeneous for wt(a_j)=20-j. Hence if the common zero locus of the three reduced equations is zero-dimensional, its only possible affine-cone point is the origin; that is incompatible with all three support variables being nonzero. A computer proof should output a checkable certificate, e.g. a Groebner basis with pure powers of all three variables in the leading-monomial ideal, together with the exact coefficient field and monomial order.
+
+## 4. Concrete work programme
+
+1. Reproduce the degree-20 multiplicity-at-most-6 computation from the cited paper before using it as a theorem dependency. Record the exact source revision, commands, outputs, and independent checks.
+2. Implement support-restricted Hasse resultants directly, cancelling the automatic factors before Groebner computations.
+3. Enumerate the 596 support triples with min(S) at most 6, using exact rational arithmetic. Do not use floating-point elimination.
+4. First test whether the three reduced equations are zero-dimensional on each support. Save compact certificates, not just a Boolean is_zero_dimensional result.
+5. If a support-three stratum survives, analyse its witness-root pattern directly. The support and descent-set reduction allows multiple recycled roots; never assume one common witness for several derivative orders.
+6. Only after support size three is resolved, move to larger supports. Any use of the root-multiplicity theorem must be clearly marked as conditional until independently checked.
+
+## 5. Sources
+
+- Marashdeh, *A descent-set obstruction for the Casas–Alvero conjecture* (2026): https://arxiv.org/abs/2608.14726.
+- Jandhyala, *Root multiplicities of hypothetical Casas-Alvero counterexamples: degree twenty and the degrees 8p^a* (20 December 2026): https://hexagonmath.org/2612.04894v1.
+- Schaub–Spivakovsky, *A note on the Casas-Alvero Conjecture*: https://arxiv.org/abs/2312.08742.
+
+## Research log
+
+### 2026-12-29 — multiplicity-filtered degree-20 target
+
+- Confirmed against the December 2026 literature that degree 20 is the smallest unresolved degree.
+- Identified the new claimed multiplicity bound 6 for every root of a degree-20 counterexample.
+- Derived the exact reduction from 816 to 596 support-three strata, conditional on that bound.
+- No degree-20 case has been excluded by this note; no proof of the conjecture is claimed.
