@@ -1,6 +1,6 @@
 # Degree 20, maximum multiplicity five, r=6: mask 467 nonzero-phase branch
 
-**Status:** exact characteristic-zero exclusion of the nonzero-active phase branch of mask (J=467). This does **not** close the entire mask: the all-zero-active outer branch with a deeper nonzero witness remains open.
+**Status (restricted subcase only):** the certificate excludes the specialisation [0my_8=y_{10}=y_{18}=q[0m with all five other free witnesses exactly zero. It does **not** exclude the entire nonzero-active phase branch: the five inactive free witnesses may take nonzero roots of the residual phase polynomial. See `degree20_m5_r6_mask467_phase_coverage_audit_20261229.md`.
 
 ## 1. Position in the existing census
 
@@ -182,4 +182,4 @@ E(0)=-8818498367\ne0,
 ]
 but this does not handle one or more genuinely deeper nonzero witnesses.
 
-Masks (1043,1555,10375,10907) also remain outside this certificate. Thus this commit is a strict partial exclusion, not a claim that (M=5), degree (20), or the Casas–Alvero conjecture has been settled.
+Masks (1043,1555,10375,10907) also remain outside this certificate. Thus this file proves only the stated specialisation. Mask 467 remains open pending the mixed-phase analysis; no claim is made that (M=5), degree (20), or the Casas–Alvero conjecture is settled.
