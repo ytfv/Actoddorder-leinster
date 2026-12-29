@@ -41,8 +41,23 @@ const normalizedPatterns=[];function recpat(pat,top){if(pat.length===6){if(top>=
 let results=[],tot=0;
 for(const S of Ss){const full=patternPoly(S,[1,2,3,4,5,6]),E=Array.from({length:6},(_,i)=>full.get(1<<(3*i))||0);let pass=0,tested=0,assign=0;
 for(const [L,t] of normalizedPatterns){let sums=Array(t+1).fill(0);for(let i=0;i<6;i++)sums[L[i]]=mod(sums[L[i]]+E[i]);if(sums.slice(1).some(x=>x))continue;tested++;let G=patternPoly(S,L),md=Infinity;for(const [k,v] of G)if(degree(k)>=2)md=Math.min(md,degree(k));if(md===Infinity){pass++;continue;}const terms=[...G].filter(([k,v])=>degree(k)===md).map(([k,v])=>[Array.from({length:t},(_,i)=>(k>>(3*i))&7),v]);
-const vals=[0];let found=false;function ev(r,used){if(found)return;if(r===t){assign++;let agg=Array(17).fill(0);for(const [a,v] of terms){let q=0;for(let i=1;i<t;i++)q+=a[i]*vals[i];agg[q%17]+=v;}let z=Array(8).fill(0);for(let j=0;j<17;j++)if(agg[j]%19)for(let k=0;k<8;k++)z[k]+=agg[j]*mu[j][k];if(z.every(x=>mod(x)===0))found=true;return;}for(let j=1;j<17;j++)if(!(used&(1<<j))){vals[r]=j;ev(r+1,used|(1<<j));if(found)return;}}
+const vals=[0];let found=false;function ev(r,used){if(found)return;if(r===t){assign++;let agg=Array(17).fill(0);for(const [a,v] of terms){let q=0;for(let i=0;i<t;i++)q+=a[i]*vals[i+1];agg[q%17]+=v;}let z=Array(8).fill(0);for(let j=0;j<17;j++)if(agg[j]%19)for(let k=0;k<8;k++)z[k]+=agg[j]*mu[j][k];if(z.every(x=>mod(x)===0))found=true;return;}for(let j=1;j<17;j++)if(!(used&(1<<j))){vals[r]=j;ev(r+1,used|(1<<j));if(found)return;}}
 ev(1,1);if(found)pass++;}
 results.push({S,tested,pass,assign});tot+=assign;}
-if(results.some(x=>x.pass)||tot!==85760||results.reduce((a,b)=>a+b.tested,0)!==599)throw Error("survivor or census mismatch");
-console.log(JSON.stringify({initial:all.length,modular:first.length,first19:second.length,unitH2:Ss.length,degenerateH2:zero.length,independentSixSubsets:ranks,totalAssignments:tot,patterns:599,remaining:[]}));
+const totalLinearPatterns=results.reduce((a,b)=>a+b.tested,0);
+const totalLeadingTermZeros=results.reduce((a,b)=>a+b.pass,0);
+// The correctly indexed evaluation is a diagnostic: every linearly
+// admissible group pattern has at least one assignment where the first
+// homogeneous Taylor term vanishes. This does NOT exclude those supports;
+// higher-order lifting is still required.
+if(totalLinearPatterns!==599||totalLeadingTermZeros!==599||tot!==599)
+  throw Error("corrected Taylor diagnostic mismatch");
+console.log(JSON.stringify({
+  initial:all.length,modular:first.length,first19:second.length,
+  unitH2:Ss.length,degenerateH2:zero.length,
+  independentSixSubsets:ranks,
+  linearCompatiblePatterns:totalLinearPatterns,
+  vanishingLeadingTermPatterns:totalLeadingTermZeros,
+  witnessAssignmentsInspected:tot,
+  interpretation:"The first homogeneous Taylor term does not eliminate the 43 H2-unit supports."
+}));
