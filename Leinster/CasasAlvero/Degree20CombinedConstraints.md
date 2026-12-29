@@ -107,48 +107,34 @@ Using the external multiplicity cap \(6\), the five-distinct-roots theorem, and 
 
 This is a stronger finite necessary-condition filter, not an exclusion. The witnesses for distinct derivative orders may reduce to the same residue without being the same characteristic-zero root. The remaining task is to retain the full witness-label incidence data and derive the local equations at 17 and 19 for the simple-centroid normalisation.
 
-## 7. A sharp witness-label reduction when the coefficient support has size three
 
-This section combines the support normal form with the degree-20 four-recycled-root theorem. It is a necessary condition that should be used before attempting Gröbner elimination on a support-three stratum.
+## 7. The support-three stratum is excluded by projective finite-field certificates
 
-Suppose
+For a support \(S=\{i_1,i_2,i_3\}\), choose the centroid \(w_k=0\) as witness at every unsupported order, and variables \(w_{i_t}\) at the three supported orders. The exact triangular recurrence
 \[
-f(X)=X^{20}+\sum_{j\in S}a_jX^j,\qquad |S|=3,
+a_{20}=1,\qquad
+a_k=-\sum_{j=k+1}^{20}\binom jk a_jw_k^{j-k}
+\quad(k\in S),\qquad
+a_k=0\quad(k\notin S)
 \]
-with every \(a_j\ne0\), and let \(c=0\) be the centroid. The order-19 Hasse derivative is \(20X\), so every recycling set contains \(0\).
+eliminates all coefficients. The only remaining equations are the three homogeneous degree-20 equations \(f(w_{i_t})=0\). The four-recycled-root theorem ensures that in any genuine counterexample the three supported witnesses are nonzero and pairwise distinct; the computation below proves the stronger statement that the residual homogeneous system has no nonzero solution, without imposing those inequalities.
 
-For each \(i\in S\), choose one common root \(\alpha_i\) of \(f\) and \(D^{[i]}f\), as guaranteed by the Casas–Alvero property. For every \(i\notin S\), the coefficient \(a_i\) is zero, and
+For every one of the \(\binom{18}{3}=816\) supports, an exact Gröbner computation over one of the prime fields \(\mathbb F_2,\mathbb F_3,\mathbb F_5,\mathbb F_{11},\mathbb F_{13}\) finds a pure-power leading monomial in each witness variable. Thus each initial ideal contains
 \[
-D^{[i]}f(0)=a_i=0=f(0).
+w_{i_1}^{e_1},\qquad w_{i_2}^{e_2},\qquad w_{i_3}^{e_3}
 \]
-Consequently
-\[
-R=\{0\}\cup\{\alpha_i:i\in S\}
-\]
-is itself a recycling set: it covers all derivative orders, with \(0\) covering every order outside \(S\).
+for some positive exponents. The quotient is finite-dimensional, so the homogeneous system has only the origin over the algebraic closure of the selected finite field. Homogeneity and p-adic scaling then rule out any nonzero characteristic-zero solution.
 
-The general lower bound and Massri's degree-20 exclusion of three-root recycling sets imply \(|R|\ge4\). But the construction gives \(|R|\le4\). Therefore \(|R|=4\), and the three selected witnesses \(\alpha_i\) are necessarily **nonzero and pairwise distinct**.
+The prime distribution across the 816 certificates is:
 
-This conclusion is independent of which common root is selected for each supported order: every choice of one witness per supported order must produce four distinct roots after adjoining the centroid.
+| Prime | Supports |
+|---:|---:|
+| \(2\) | 560 |
+| \(3\) | 167 |
+| \(5\) | 58 |
+| \(11\) | 25 |
+| \(13\) | 6 |
 
-### Algebraic incidence system for a support triple
+For 724 supports all three exponents are \(20\); the largest exponent is \(58\). The largest computed Gröbner-basis size is \(77\). The recurrence and computation are reproduced by degree20_support3_projective_sieve.py, with the explanatory proof and exact scope in degree20_support3_projective_sieve.md. The CSV table is emitted to research/casas-alvero/degree20_support3_projective_certificates.csv.
 
-For each \(S=\{i_1,i_2,i_3\}\subseteq\{1,\ldots,18\}\), the strengthened system should use coefficient variables \(a_{i_1},a_{i_2},a_{i_3}\) and witness variables \(\alpha_{i_1},\alpha_{i_2},\alpha_{i_3}\), imposing
-\[
-\begin{aligned}
-f(\alpha_{i_t})&=0,\\
-D^{[i_t]}f(\alpha_{i_t})&=0
-\qquad(t=1,2,3),
-\end{aligned}
-\]
-together with the saturation condition
-\[
-z\left(\prod_{i\in S}a_i\right)
- \left(\prod_{i\in S}\alpha_i\right)
- \left(\prod_{i<j,\ i,j\in S}(\alpha_i-\alpha_j)\right)-1=0.
-\]
-The saturation encodes that all supported coefficients are nonzero and that the three witnesses are nonzero and pairwise distinct.
-
-The existing support_stratum.py tests the weaker resultant system, which asks separately for a common root for each supported derivative but does not retain the root labels or enforce their distinctness. A unit-ideal result for that weaker system still excludes the entire stratum. A non-unit result, however, must not be treated as a candidate polynomial until the labelled incidence system and the remaining root-count/multiplicity conditions have also been checked.
-
-This reduces the support-three search from arbitrary assignments of all 19 derivative orders to a fixed three-witness incidence pattern. It does **not** yet eliminate the 816 support triples; no exhaustive certificate is claimed here.
+**Conclusion:** conditional on the cited support lower bound and the degree-20 four-recycled-root theorem, no degree-20 Casas–Alvero counterexample can have exactly three nonzero lower coefficients. This is a computer-assisted Gröbner exclusion, not yet a Lean-checked Buchberger certificate. It does not settle degree 20: supports of size at least four remain.
