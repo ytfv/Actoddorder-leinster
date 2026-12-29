@@ -78,7 +78,26 @@ unordered profile at a time, an explicit all-profile run, and a fast
 summary-only mode. The complete scan is deliberately opt-in because it
 contains 745,427 Gröbner systems.
 
-## 4. Reproduction
+## 4. Fixed-prime quantifier for a valid exclusion
+
+The prime in the valuation argument must be selected before the unknown
+polynomial's valuation-minimal nonzero root is selected. Consequently, a
+profile-level exclusion needs one prime that works for **all** centroid /
+minimum-valuation charts and all valid witness assignments belonging to that
+fixed multiplicity profile. A list of separate successful primes, one per
+chart/assignment, is not enough: the chart selected by the polynomial may
+change with the prime.
+
+The prime may depend on the multiplicity profile. This is sufficient because
+a hypothetical polynomial has one fixed profile; it is not necessary to use
+one prime for all 90 profiles. The original `audit_profile` runner inherited
+from the `(15,1,1,1,1,1)` calculation searches primes separately for each
+assignment and should be treated as a diagnostic unless a common-prime
+condition is checked externally. The fixed-prime runner and its proof boundary
+are recorded in [Attack 12](attack-12-common-prime-per-profile.md).
+
+
+## 5. Reproduction
 
 Count the exact frontier without Gröbner computations:
 ~~~sh
@@ -102,7 +121,7 @@ Fast enumeration regression:
 python -m unittest discover -s research/casas-alvero -p "test_degree20_six_root_profile_sweep.py" -v
 ~~~
 
-## 5. Mathematical boundary
+## 6. Mathematical boundary
 
 A modular unit-ideal certificate is a rigorous exclusion for that chart and
 witness assignment: valuation normalization ensures any characteristic-zero
