@@ -1,4 +1,4 @@
-# Attack 05 — exclude five distinct roots in degree 20
+# Attack 05B — unconditionally exclude five distinct roots in degree 20
 
 **Status:** unconditional exact rational Gröbner-basis exclusion of the five-distinct-root case in degree 20. No global root-multiplicity bound is used. This is a computer-assisted result, not yet a Lean proof, and it does not settle degree 20.
 
