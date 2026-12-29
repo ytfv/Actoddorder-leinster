@@ -5,6 +5,11 @@ on:
     paths:
       - 'research/casas-alvero/*.lean'
       - '.github/workflows/casas-alvero-tensor-lean.yml'
+  pull_request:
+    branches: [research/casas-alvero]
+    paths:
+      - 'research/casas-alvero/*.lean'
+      - '.github/workflows/casas-alvero-tensor-lean.yml'
   workflow_dispatch:
 permissions:
   contents: read
