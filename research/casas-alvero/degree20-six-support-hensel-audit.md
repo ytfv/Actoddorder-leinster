@@ -80,3 +80,7 @@ The two higher-degeneracy cases
 (2,4,10,17,18,19),\qquad (4,10,16,17,18,19)
 \]
 remain unresolved in the current six-support attack. Their low-order Taylor coefficients are independently checked in [degree20-six-support-taylor-audit.md](degree20-six-support-taylor-audit.md); their higher-order residue and lifting branches still need an independent exact audit.
+
+### Cross-check against the independent Cantor–Zassenhaus implementation
+
+A second implementation, [degree20_six_support_residue_audit.py](degree20_six_support_residue_audit.py), constructs \(\mathbb F_{19^{10}}\) using a different degree-10 modulus and factors the squarefree initial polynomial by deterministic-seed Cantor–Zassenhaus. It independently reports 42 and 238 simple-root tuples after removing the one-value patterns, and the same 6/49 double-root counts and 0/15 first-order sign survivors. The explicit tower-field checker above counts all simple-root tuples before that separate one-value exclusion (43 and 240); its second-order equation rejects those extra one-value tuples as well. Thus the two implementations agree on the relevant two-witness-filtered counts and the final zero-survivor result.
