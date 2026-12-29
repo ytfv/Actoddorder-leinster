@@ -1,10 +1,10 @@
-"""Independent Python implementation of the degree-20 five-support residue sieve.
+"""Independent Python implementation of the degree-20 five-support sieve.
 
 This certifies a finite necessary-condition census only. It does not prove
 that any surviving support occurs, nor does it settle the Casas-Alvero
-conjecture. The p=19 stage enumerates all 16 residue patterns for the four
-witnesses r_m with m<19; the derivative-order-one witness r_19 is forced
-to reduce to 1 after normalizing the unique nonzero root of X^20-X.
+conjecture. Hensel uniqueness at the simple residue root 0 forces every
+support-index witness to reduce to 1, so the p=19 stage uses the all-unit
+recurrence independently checked in size5_first_order_audit.py.
 """
 from itertools import combinations
 from math import comb
@@ -73,24 +73,20 @@ def prime_support_condition(support, p):
     )
 
 
-def p19_residue_pattern_possible(support):
+def p19_all_unit_condition(support):
     if 19 not in support:
         return False
-    other_indices = [m for m in support if m != 19]
-    for mask in range(1 << len(other_indices)):
-        b = []
-        for i, m in enumerate(other_indices):
-            if not ((mask >> i) & 1):
-                # r_m reduces to 0, hence a_m/19 reduces to 0.
-                b.append((m, 0))
-                continue
-            value = comb(20, m) // 19
-            for j, b_j in b:
-                value += comb(20 - j, m - j) * b_j
-            b.append((m, -value % 19))
-        if sum(m * b_m for m, b_m in b) % 19 == 1:
-            return True
-    return False
+    indices = [m for m in support if m != 19]
+    c = {0: 1}
+    for m in indices:
+        c[m] = -sum(
+            comb(m, j) * value for j, value in c.items() if j < m
+        ) % 19
+    obstruction = -1 + sum(
+        ((comb(20, m) - 20 * comb(19, m)) // 19) * c[m]
+        for m in indices
+    )
+    return obstruction % 19 == 0
 
 
 supports = list(combinations(range(2, 20), 5))
@@ -101,41 +97,18 @@ first_stage = [
 ]
 second_stage = [
     support for support in first_stage
-    if p19_residue_pattern_possible(support)
+    if p19_all_unit_condition(support)
 ]
 
 expected = [
-    (2, 4, 10, 17, 19),
-    (3, 4, 10, 11, 19),
-    (3, 4, 10, 12, 19),
-    (3, 4, 10, 14, 19),
-    (3, 4, 10, 15, 19),
-    (3, 4, 10, 17, 19),
     (3, 4, 10, 18, 19),
-    (3, 5, 10, 16, 19),
-    (3, 10, 11, 16, 19),
-    (3, 10, 12, 16, 19),
-    (3, 10, 14, 16, 19),
     (3, 10, 16, 17, 19),
     (4, 5, 10, 17, 19),
-    (4, 6, 10, 17, 19),
-    (4, 7, 10, 17, 19),
-    (4, 8, 10, 17, 19),
-    (4, 9, 10, 17, 19),
-    (4, 10, 11, 17, 19),
     (4, 10, 12, 17, 19),
-    (4, 10, 13, 17, 19),
-    (4, 10, 14, 17, 19),
-    (4, 10, 15, 17, 19),
-    (4, 10, 16, 17, 19),
-    (4, 10, 17, 18, 19),
-    (5, 10, 16, 17, 19),
     (8, 10, 16, 17, 19),
-    (10, 11, 16, 17, 19),
-    (10, 12, 16, 17, 19),
 ]
 
 assert len(supports) == 8568
 assert len(first_stage) == 54
 assert second_stage == expected
-print("Verified independently: 8568 total, 54 first-stage, 28 residue-pattern survivors.")
+print("Verified independently: 8568 total, 54 first-stage, 5 Hensel-justified all-unit survivors.")
