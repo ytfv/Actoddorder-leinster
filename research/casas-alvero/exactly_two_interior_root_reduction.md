@@ -183,9 +183,31 @@ Set \(n=M+4\) and \(t=M-2\), with \(M\ge2\).
 
 The script exactly_two_interior_root_reduction.py now reproduces this symbolic calculation using the same formulas (7)–(8), exact resultants over \(\mathbb Q(M)\), coefficient-sign checks and an exact Sturm chain. This is an all-degree exclusion for the \(\delta=4\) specialization of the candidate lemma, not merely a finite search. It is not Lean-formalized; the arithmetic is reproducible exact SymPy algebra.
 
-The shared research branch independently excludes \(\delta=2,3\), and its symbolic \(\delta=4,5,6\) calculations are consistent with the resultants computed here. More strongly, the present \(A,B\) computation directly verifies the candidate coprimality condition for **all** witness masks at each \(\delta=4,5,6\), not only the masks remaining after the two-endpoint restriction. The first unresolved deficiency in this exactly-two-interior-label stratum is now \(\delta\ge7\). The universal coprimality lemma (10) remains unproved in general.
+The shared research branch independently excludes \(\delta=2,3\), and its symbolic \(\delta=4,5,6\) calculations are consistent with the resultants computed here. More strongly, the present \(A,B\) computation directly verifies the candidate coprimality condition for **all** witness masks at each \(\delta=4,5,6\), not only the masks remaining after the two-endpoint restriction. The first unresolved deficiency in this exactly-two-interior-label stratum is now \(\delta\ge8\). The universal coprimality lemma (10) remains unproved in general.
 
 
+
+## 9. Independent symbolic all-degree check for deficiency seven
+
+The same \(A,B\) resultant calculation has now been carried out for every witness set \(T\subseteq\{2,\ldots,7\}\), hence all 64 masks, with \(n=M+7\) and \(t=M-2\).
+
+For 60 masks, the shifted resultant numerator has every coefficient strictly positive or every coefficient strictly negative, so it cannot vanish for \(t\ge0\). Four masks have mixed signs:
+\[
+\begin{array}{c|c|c|c}
+\text{mask}&T&K&\text{sign of coefficients of }R(t+K)\\ \hline
+23&\{2,3,4,6\}&5&+\\
+27&\{2,3,5,6\}&1&-\\
+40&\{5,7\}&1&+\\
+42&\{3,5,7\}&3&+
+\end{array}
+\]
+Here \(R(t)\) is the corresponding shifted resultant numerator. In each row, all coefficients of the translated polynomial \(R(x+K)\) have the indicated strict sign. For \(x\ge0\), it therefore cannot vanish. The only nonnegative integers not covered by that translated half-line are \(t=0,\ldots,K-1\); direct exact evaluation gives nonzero values (with signs respectively \(+,-,-,-,-\) for mask 23 at \(0,\ldots,4\); \(-\) for mask 27 at \(0\); \(-\) for mask 40 at \(0\); and \(-,-,-\) for mask 42 at \(0,1,2\)).
+
+This proves that every one of the 64 resultant numerators is nonzero for every integer \(t=M-2\ge0\). Hence the two-interior-label/boundary-maximum stratum is excluded at deficiency \(\delta=7\), uniformly in \(M\).
+
+The verifier implements the translated-coefficient argument exactly using integer binomial expansion, and checks every exceptional small integer with exact integer evaluation. No numerical root approximation or floating-point computation is used. The complete exact script now checks all masks through \(\delta=7\) symbolically.
+
+Combining the all-degree cases already in the shared branch for \(\delta=2,3,4,5,6\) with this independent \(A,B\)-coordinate computation, the first unresolved deficiency in the exactly-two-interior-label stratum is \(\delta\ge8\). This does not constrain the case of three or more interior labels, so it does not address the unrestricted growing-root-count gap by itself.
 
 ## 8. Independent symbolic all-degree checks for deficiencies five and six
 
