@@ -25,9 +25,12 @@ The unrestricted characteristic-zero statement remains listed as open in the For
 
 Do not state that the full conjecture is solved. Do not repeat the inaccurate claim that all degrees through 19 are settled without a primary-source degree-by-degree audit. The secure known families summarized in Ghosh's v3 introduction include degrees p^k, 2p^k, 3p^k (p>3), 4p^k (p>4, with stated exceptions), 5p^k and further computationally classified cases, as well as degree 12. A December 2026 preprint gives new root-multiplicity restrictions for hypothetical degree-20 counterexamples; it is not a proof of the degree-20 case.
 
-## First attack: make Hypothesis L finite and exact
+## Current attack sequence
 
-See [attack-01-grid-obstruction.md](attack-01-grid-obstruction.md).
+- [Attack 01: finite grid obstruction](attack-01-grid-obstruction.md) identifies the local obstruction ideal and separates it from the global fibre obstruction.
+- [Attack 02: local grid fibres](attack-02-local-grid-fibres.md) reduces Hypothesis L to checking whether the origin is an isolated point in each relevant rational grid fibre. It also records why the naive lowest-homogeneous-terms criterion is circular, and the conditional distinguished-slice reduction from Theorem 5.5.
+
+The next technical deliverable is a verified exact local-standard-basis workflow. A global affine dimension calculation is not sufficient.
 
 The central opportunity is to turn Ghosh's analytic hypothesis into a finite algebraic membership problem at the explicitly defined grid points. The paper already gives an exact algebraic description of the maximal admissible coefficient open set. Our first task is to understand, compute and exploit its obstruction ideals, not to re-prove the generic estimate.
 
