@@ -187,28 +187,6 @@ The shared research branch independently excludes \(\delta=2,3\), and its symbol
 
 
 
-## 9. Independent symbolic all-degree check for deficiency seven
-
-The same \(A,B\) resultant calculation has now been carried out for every witness set \(T\subseteq\{2,\ldots,7\}\), hence all 64 masks, with \(n=M+7\) and \(t=M-2\).
-
-For 60 masks, the shifted resultant numerator has every coefficient strictly positive or every coefficient strictly negative, so it cannot vanish for \(t\ge0\). Four masks have mixed signs:
-\[
-\begin{array}{c|c|c|c}
-\text{mask}&T&K&\text{sign of coefficients of }R(t+K)\\ \hline
-23&\{2,3,4,6\}&5&+\\
-27&\{2,3,5,6\}&1&-\\
-40&\{5,7\}&1&+\\
-42&\{3,5,7\}&3&+
-\end{array}
-\]
-Here \(R(t)\) is the corresponding shifted resultant numerator. In each row, all coefficients of the translated polynomial \(R(x+K)\) have the indicated strict sign. For \(x\ge0\), it therefore cannot vanish. The only nonnegative integers not covered by that translated half-line are \(t=0,\ldots,K-1\); direct exact evaluation gives nonzero values (with signs respectively \(+,-,-,-,-\) for mask 23 at \(0,\ldots,4\); \(-\) for mask 27 at \(0\); \(-\) for mask 40 at \(0\); and \(-,-,-\) for mask 42 at \(0,1,2\)).
-
-This proves that every one of the 64 resultant numerators is nonzero for every integer \(t=M-2\ge0\). Hence the two-interior-label/boundary-maximum stratum is excluded at deficiency \(\delta=7\), uniformly in \(M\).
-
-The verifier implements the translated-coefficient argument exactly using integer binomial expansion, and checks every exceptional small integer with exact integer evaluation. No numerical root approximation or floating-point computation is used. The complete exact script now checks all masks through \(\delta=7\) symbolically.
-
-Combining the all-degree cases already in the shared branch for \(\delta=2,3,4,5,6\) with this independent \(A,B\)-coordinate computation, the first unresolved deficiency in the exactly-two-interior-label stratum is \(\delta\ge8\). This does not constrain the case of three or more interior labels, so it does not address the unrestricted growing-root-count gap by itself.
-
 ## 8. Independent symbolic all-degree checks for deficiencies five and six
 
 I extended the same resultant computation in (7)–(8), independently of the shared branch's antiderivative-based \(P_M,Q_M\) presentation.
@@ -244,6 +222,29 @@ Together with the \(\delta=4\) audit, this gives an all-\(M\) exact resultant ex
 
 The shared research branch also records a second witness-word normalization in two_interior_witness_word_obstruction.md: it places the boundary maximum at \(0\), the centroid at \(1\), and the other interior label at \(T\). Its companion census checks 77,786 cases for \(2\le\delta\le12,\ 2\le M\le20\), with additional exact sweeps at \(\delta=13,14,15\). The Lean file TwoInteriorWitnessWord.lean proves the triangular recurrence and the normalized first coefficient \(b_1=-1\), with no sorry or added axioms; it does not prove the gcd lemma. This is a complementary exact audit in the reflected affine coordinate system, not a substitute for the missing all-\(\delta\) argument.
 
-This remains a **finite list of deficiency values**, not a proof of the candidate lemma for arbitrary \(\delta\). The exactly-two-interior-label case with \(\delta\ge7\), and all cases with three or more interior labels, remain open.
+This remains a **finite list of deficiency values**, not a proof of the candidate lemma for arbitrary \(\delta\). The exactly-two-interior-label case with \(\delta\ge8\), and all cases with three or more interior labels, remain open.
 
-**Unrestricted status:** OPEN. This branch contains a new general reduction and exact all-(M) resultant exclusions through deficiency six; it does not exclude the two-interior case for all deficiencies and does not give a full Casas–Alvero proof or counterexample.
+**Unrestricted status:** OPEN. This branch contains a new general reduction and exact all-\(M\) resultant exclusions through deficiency seven; it does not exclude the two-interior case for all deficiencies and does not give a full Casas–Alvero proof or counterexample.
+
+## 9. Independent symbolic all-degree check for deficiency seven
+
+The same \(A,B\) resultant calculation has now been carried out for every witness set \(T\subseteq\{2,\ldots,7\}\), hence all 64 masks, with \(n=M+7\) and \(t=M-2\).
+
+For 60 masks, the shifted resultant numerator has every coefficient strictly positive or every coefficient strictly negative, so it cannot vanish for \(t\ge0\). Four masks have mixed signs:
+\[
+\begin{array}{c|c|c|c}
+\text{mask}&T&K&\text{sign of coefficients of }R(t+K)\\ \hline
+23&\{2,3,4,6\}&5&+\\
+27&\{2,3,5,6\}&1&-\\
+40&\{5,7\}&1&+\\
+42&\{3,5,7\}&3&+
+\end{array}
+\]
+Here \(R(t)\) is the corresponding shifted resultant numerator. In each row, all coefficients of the translated polynomial \(R(x+K)\) have the indicated strict sign. For \(x\ge0\), it therefore cannot vanish. The only nonnegative integers not covered by that translated half-line are \(t=0,\ldots,K-1\); direct exact evaluation gives nonzero values (with signs respectively \(+,-,-,-,-\) for mask 23 at \(0,\ldots,4\); \(-\) for mask 27 at \(0\); \(-\) for mask 40 at \(0\); and \(-,-,-\) for mask 42 at \(0,1,2\)).
+
+This proves that every one of the 64 resultant numerators is nonzero for every integer \(t=M-2\ge0\). Hence the two-interior-label/boundary-maximum stratum is excluded at deficiency \(\delta=7\), uniformly in \(M\).
+
+The verifier implements the translated-coefficient argument exactly using integer binomial expansion, and checks every exceptional small integer with exact integer evaluation. No numerical root approximation or floating-point computation is used. The complete exact script now checks all masks through \(\delta=7\) symbolically.
+
+Combining the all-degree cases already in the shared branch for \(\delta=2,3,4,5,6\) with this independent \(A,B\)-coordinate computation, the first unresolved deficiency in the exactly-two-interior-label stratum is \(\delta\ge8\). This does not constrain the case of three or more interior labels, so it does not address the unrestricted growing-root-count gap by itself.
+
