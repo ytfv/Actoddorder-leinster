@@ -295,3 +295,32 @@ P_{q p^s}(0)=b_{qp^s}\equiv0.
 Among the two quotient roots \(0,1\), only the heavy root \(0\) can witness this index. The same argument with \(k=q r p^s\) and Lucas digits proves §6 for every \(r\) with \(\binom ur\not\equiv0\).
 
 This establishes the exact frontier of the residue/Appell method: the lower indices can all be absorbed by the free sequence (12); the first forced heavy marker is \(q p^s\), and its later Lucas multiples. It still does not put those different heavy markers at a common original root. A block-level interpolation inequality is needed to combine them.
+
+
+### Uniqueness of the all-light Appell branch
+
+The sequence in (12) is not just a convenient compatible choice. It is **forced** if all the marked witnesses \(w_{q\ell}\), \(1\le\ell<p^s\), reduce to the light residue \(1\).
+
+Indeed, modulo \(p\), Lucas gives
+\[
+P_{q\ell}(1)
+=\sum_{h=0}^{\ell}\binom{\ell}{h}\bar b_{qh}.
+\]
+The coefficient of \(\bar b_{q\ell}\) is \(1\), so these equations are triangular. Starting from \(\bar b_0=1\), the unique solution is
+\[
+\bar b_{q\ell}=(-1)^\ell
+\qquad(0\le\ell<p^s).
+\tag{13}
+\]
+Equivalently, the binomial transform of the coefficient sequence \((1,-1,1,-1,\ldots)\) vanishes at every positive index in this range.
+
+At \(\ell=p^s\), the coefficient comparison from \(\bar f=X^{n-q}(X^q-1)\) forces \(\bar b_{qp^s}=0\), while the same Lucas calculation gives
+\[
+P_{qp^s}(1)=1+\bar b_{qp^s}=1.
+\]
+Thus the all-light branch cannot continue through the first heavy marker. The exact dichotomy is:
+
+- every lower marker may be assigned to the light residue class, but then its normalized Appell coefficients are uniquely prescribed by (13);
+- the first marker \(qp^s\), whenever it lies in the zero-cover range, must be assigned to the heavy residue class.
+
+This does not determine the higher \(p\)-adic digits of the coefficients in (13), and it does not put the successive heavy markers at one common original root. Those are precisely the remaining lift-level and block-interpolation issues.
