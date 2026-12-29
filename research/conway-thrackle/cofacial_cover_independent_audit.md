@@ -67,3 +67,21 @@ This is **not** a proof for arbitrary mixed crossing orders: if mixed crossings 
 g++ -O3 -std=c++17 c6_core_face_cover_two_sided_audit.cpp -o c6_core_face_cover_two_sided_audit
 ./c6_core_face_cover_two_sided_audit
 ```
+
+
+## 4. Direct core-face base audit and scope clarification
+
+The two-sided mask program in §3 is a test for a vertex cover contained in one **full face** of the original cycle drawing. It fixes the one-sided incidence bug described in §2, but it does not merge full faces separated by the crossing-free terminal arcs. Since a face of the crossing core can split into several full faces when those arcs are restored, that program alone is not a certificate for absence of a core-face vertex cover.
+
+The correct direct topological test is now saved in:
+- \`c6_core_face_direct_ribbon_audit.cpp\`
+- \`c6_core_face_direct_ribbon_audit.md\`
+
+It enumerates every C6 edge-order assignment and every crossing rotation, counts faces directly from the dart permutation, and then uses a disjoint-set union to merge the two full faces on either side of each deleted terminal arc through an original degree-two vertex. These merged components are precisely the crossing-core faces. It then tests each component for being a vertex cover.
+
+I compiled and ran the exact saved source with C++17 and \`-O3\). Output:
+\`\`\`
+total=23887872 planar=16 core_face_vertex_covers=0
+[[0,3],[1,4],[2,5]] : 16
+\`\`\`
+This is an independent rotation-system confirmation of the C6 core-face base case, distinct from the matrix/projection calculation in \`C6_crossing_core_cover_census.js\). The all-length branch classification remains a separate geometric proof obligation; neither finite checker settles the unrestricted figure-eight problem.
