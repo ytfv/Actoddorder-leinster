@@ -486,4 +486,4 @@ Combined with the audited equality of root and complete-witness diameters at all
 h_{\rm diam}(\mathrm{Roots}(f))\ge-\log\varepsilon_{n,\delta}.
 \]
 
-This is a new uniform Archimedean constraint on the same marked witness labels, and improves the previous \(6n\) comparison when \(\delta\ll n\). It does not close the unrestricted gap: it is a lower bound on root-diameter height, while neither the p-adic cluster theory nor the Hasse recurrence currently supplies a contradictory upper bound. No proof of \(\delta<q_{\max}\), and no solution of the unrestricted conjecture, is claimed.
+This is a new uniform Archimedean upper-concentration constraint on the same marked witness labels, complementary to the previous \\(6n\\) lower comparison. Together they give a two-sided diameter ratio. It does not close the unrestricted gap: it is a lower bound on root-diameter height, while neither the p-adic cluster theory nor the Hasse recurrence currently supplies a contradictory upper bound. No proof of \(\delta<q_{\max}\), and no solution of the unrestricted conjecture, is claimed.
