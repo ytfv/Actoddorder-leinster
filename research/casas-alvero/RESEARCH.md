@@ -191,3 +191,10 @@ variant and has been superseded.
 The separate Taylor/Newton exclusion of those five supports remains a
 candidate proof requiring hostile audit; this residue correction alone does
 not settle the degree-20 case.
+
+
+## Degree-20 low-multiplicity p=5 reduction (03:34 UTC)
+
+- Added [degree20_p5_low_multiplicity.md](degree20_p5_low_multiplicity.md) and the exact SymPy verifier [degree20_p5_low_multiplicity.py](degree20_p5_low_multiplicity.py). The transfer to degree four over \(\overline{\mathbb F}_5\), followed by an exact resultant/Gröbner calculation, leaves precisely \(T(T-1)^2(T-2)\), \(T(T-1)(T-3)^2\), and \(T^2(T-1)(T+1)\).
+- This fills in the low-multiplicity p=5 residue classification; it does not exclude any branch. For chosen root multiplicity \(m\ge6\), the reduction is divisible by \(T^2\), forcing the third branch. For \(m\le5\), the two additional branches must be handled.
+- Added [degree20_frontier_audit.md](degree20_frontier_audit.md) to distinguish support size from root multiplicity and to record that eliminating \(M=6\) alone still leaves \(M=2,3,4,5\).
