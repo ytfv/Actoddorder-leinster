@@ -14,3 +14,6 @@ For e≥2, odd m≥q/2, no such separated CA scenario. Since t reduces0, B exclu
 ## General interleaved three-witness geometry
 For arbitrary interleaved assignments with witnesses 0,1,t, t is algebraic via triangular coefficient recurrence and nonzero f_t(1) polynomial (t=0 single-witness descent count nonzero). Every conjugate t' preserves same witness pattern. If t' integral at 2, t' reduces0 or1 by two residue classes; if nonintegral, projective reduction [t':1]=∞. Hence the primitive homogeneous minimal polynomial over Q, reduced mod2, has factors only X,Y,X−Y. Any nonlinear irreducible mod2 factor excludes the assignment. Again, not a universal contradiction.
 
+
+## Corrected universal subclass (specialist proof, audit pending)
+For second orientation X³+X², q∈B, 2q∉B. If m≥q then q cannot lie in B, so orientation impossible. The universal separated odd-m subclass therefore survives with corrected range **m≥q** only. For q/2≤m<q, the second orientation needs 5q/2∈B to avoid β_n(B)≡±2 mod4: valuation-zero empty,{q}, and valuation-one singleton {5q/2} only (q/2 and 2q excluded). Without it the contradiction holds; with it the mod4 term cancels. In second orientation centroid class weight2q gives depth≥2/(3q) rather than the stronger first-orientation depth. The corrected conditional/universal statements require independent audit before any claim of novelty.
