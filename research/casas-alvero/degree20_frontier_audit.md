@@ -16,7 +16,8 @@ the support size `|S|` counts nonzero nonleading coefficients. A root multiplici
 
 - Support sizes one and two are excluded by the published support reductions cited in [SupportReduction.md](../../Leinster/CasasAlvero/SupportReduction.md).
 - The open [PR #66](https://github.com/ytfv/Actoddorder-leinster/pull/66) contains a proposed exhaustive exclusion of **all 816 support triples** in degree 20. Its two-nonzero-witness part uses exact rational-polynomial gcd calculations; its three-nonzero-witness part uses finite-field quotient-algebra certificates. The PR's own statement correctly limits the conclusion to support size three.
-- Support sizes four through eighteen are not excluded by those calculations. In particular, there is no established exhaustive support-size-four or support-size-five result in the files cited above.
+- The same PR also adds an exact modular scan of **all 21,420 support-size-four assignments with exactly two distinct nonzero witnesses**: 3,060 supports, seven onto assignments each, no uncertified case, largest prime 37. The per-case polynomial and prime certificates are exported by the companion script.
+- Support size four with three or four distinct nonzero witnesses remains open, as do support sizes five through eighteen.
 
 The PR #66 computations are a finite degree-20 result, not an all-degree result. Until its latest CI run and review are complete, describe them as a proposed result on the PR branch rather than as a merged, repository-wide theorem.
 
@@ -44,7 +45,7 @@ These rows overlap. Any combined proof must show that every remaining intersecti
 
 ## 6. Immediate mathematical target
 
-For degree 20, the next coefficient-support target after a successful review of PR #66 is support size four, not support size six. In parallel, the p=5 (Mle5) profiles and the (M=6) branch require separate treatment unless a single argument covers them together.
+For degree 20, after the proposed support-size-three and support-size-four/two-witness exclusions in PR #66, the immediate coefficient-support target is support size four with three or four distinct nonzero witnesses, followed by support sizes five through eighteen. In parallel, the p=5 (Mle5) profiles and the (M=6) branch require separate treatment unless a single argument covers them together.
 
 Use the p-adic transfer only after checking its hypotheses for the selected root and valuation. A residue solution is a necessary condition, not a characteristic-zero example; a modular survivor is not evidence that a characteristic-zero counterexample exists. All finite enumerations should retain exact arithmetic, explicit coverage counts, and reproducible certificate output.
 
