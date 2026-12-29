@@ -87,6 +87,7 @@ E4 = {e: v % P for e, v in qpart(E, 4).items() if v % P}
 E5 = {e: v % P for e, v in qpart(E, 5).items() if v % P}
 
 assert E0 == -8818498367
+assert E0 % 19 == 0 and (E0 // 19) % 19 != 0
 assert len(E1) == 3
 assert E1 == {
     (0, 1, 0, 0, 0, 0, 0, 0): 27456156000,
@@ -424,9 +425,9 @@ print({
     "all_zero_active_E2_pairs_checked": len(roots12) ** 2,
     "all_zero_active_E2_zero_pairs": zero_pairs_0,
     "all_zero_active_E3_specialization": "18*alpha16^3; excludes alpha16 in mu13",
-    "remaining_gap": (
-        "after E2, E3, E4, E5, all eight free outer phases are zero; "
-        "finish by applying the 256 exact 0/deeper-root subset certificates"
+    "remaining_assignment_sieve": (
+        "all eight free outer phases are zero; the separate exact "
+        "256-subset verifier excludes every choice y_i in {0,t}"
     ),
-    "status": "both outer-phase branches reduced to the 256 exact deeper-root assignments",
+    "status": "outer-phase reduction complete; exact deeper-root sieve is in the companion JS verifier",
 })
