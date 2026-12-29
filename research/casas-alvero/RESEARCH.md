@@ -346,3 +346,10 @@ The p=5/p=19 mask census and residual polynomial are now independently reproduce
 ### Independent five-root high-order audit (29 Dec 2026)
 
 Added `degree20_five_root_high_derivative_audit.py` to the Casas–Alvero CI workflow. It reconstructs the five-root polynomial independently, computes Hasse derivatives from their coefficient formula, and checks orders 18, 17, and 16. All 375 witness assignments across the three surviving multiplicity profiles again have exact Gröbner basis ({1}). This independently cross-checks the existing orders-6/12/18 computation. The conclusion remains conditional on the degree-20 multiplicity and residue-fibre inputs; cases with six or more distinct roots remain open.
+
+
+### Degree-20 three-index support: independent rerun and rational cross-check
+
+I independently reran the exact finite-field three-support checker over all \(\binom{18}{3}=816\) triples: 810 are excluded at p=1009 and the remaining six at p=1013, with zero failed triples. The six p=1013 cases are \((2,4,16),(3,6,19),(3,14,15),(4,16,18),(5,6,17),(6,10,14)\). Added `degree20_three_support_rational_groebner.py`; all six corresponding normalized systems have exact lexicographic Groebner basis \(\{1\}\) over \(\mathbb Q\), and the script is included in CI.
+
+The separate exact-rational Groebner timeout mentioned in earlier discussion is not identified in the committed artifacts. It does not create a gap in the current modular certificate, which has no failed triple; if that timeout concerns a different formulation, its triple and run log still need to be reconciled. Scope remains the exactly-three-nonleading-index subclass, not all degree-20 CA polynomials.
