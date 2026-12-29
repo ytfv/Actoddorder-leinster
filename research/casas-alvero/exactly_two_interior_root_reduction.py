@@ -390,6 +390,96 @@ def audit_symbolic_delta_four() -> None:
     )
 
 
+def audit_symbolic_delta_five_six() -> None:
+    """Exclude every witness mask for delta=5,6 and every integer M>=2."""
+    mvar, zvar, tvar = sp.symbols("M Z t")
+    expected = {
+        5: (10, [8, 7, 7, 7, 7, 7]),
+        6: (20, [12, 11, 11, 10, 10, 10]),
+    }
+    interval_endpoints = (0, 1, 2, 3, 4, sp.oo)
+
+    for delta, (exceptional_mask, expected_variations) in expected.items():
+        exceptional_seen = 0
+        checked = 0
+        n = mvar + delta
+        for mask in range(1 << (delta - 1)):
+            u = u_values(delta, mask)
+            a_expr = sum(
+                symbolic_binomial(n, j)
+                * symbolic_binomial(n - j - 1, delta - j)
+                * u[j]
+                * zvar**j
+                for j in range(delta + 1)
+            )
+            b_expr = sum(
+                symbolic_binomial(n, j)
+                * u[j]
+                * zvar**j
+                * symbolic_binomial(n - j, ell)
+                * (zvar - 1)**(delta - j - ell)
+                for j in range(delta + 1)
+                for ell in range(delta - j + 1)
+            )
+            a_poly = sp.Poly(
+                sp.expand(a_expr), zvar, domain=sp.QQ.frac_field(mvar)
+            )
+            b_poly = sp.Poly(
+                sp.expand(b_expr), zvar, domain=sp.QQ.frac_field(mvar)
+            )
+            resultant = sp.factor(a_poly.resultant(b_poly))
+            numerator, _denominator = sp.fraction(sp.together(resultant))
+            shifted = sp.Poly(
+                sp.expand(numerator.subs(mvar, tvar + 2)), tvar
+            )
+
+            if mask == exceptional_mask:
+                exceptional_seen += 1
+                chain = sp.sturm(shifted.as_expr(), tvar)
+                variations = [
+                    sturm_variations_at(chain, tvar, point)
+                    for point in interval_endpoints
+                ]
+                assert variations == expected_variations, (
+                    delta, variations, expected_variations
+                )
+                if delta == 5:
+                    expected_counts = [1, 0, 0, 0, 0]
+                else:
+                    expected_counts = [1, 0, 1, 0, 0]
+                root_counts = [
+                    shifted.count_roots(left, right)
+                    for left, right in zip(
+                        interval_endpoints[:-1], interval_endpoints[1:]
+                    )
+                ]
+                assert root_counts == expected_counts, (
+                    delta, root_counts, expected_counts
+                )
+                for integer in range(5):
+                    assert shifted.eval(integer) != 0
+            else:
+                coefficient_signs = {
+                    1 if coefficient > 0
+                    else -1 if coefficient < 0
+                    else 0
+                    for coefficient in shifted.all_coeffs()
+                }
+                assert coefficient_signs in ({1}, {-1}), (
+                    delta, mask, coefficient_signs
+                )
+            checked += 1
+
+        assert exceptional_seen == 1
+        print(
+            f"Symbolic delta={delta} resultant audit: checked {checked} "
+            f"masks; only exceptional mask {exceptional_mask} uses Sturm, "
+            f"with variations {expected_variations}. No integer M>=2 "
+            "can make a resultant vanish."
+        )
+
+
 if __name__ == "__main__":
     main()
     audit_symbolic_delta_four()
+    audit_symbolic_delta_five_six()
