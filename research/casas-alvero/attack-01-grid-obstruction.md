@@ -57,15 +57,24 @@ Then the maximal admissible open is U = A^q_C minus V(b_n^CA). For a real coeffi
 
 **Important:** Ghosh does not prove that every point of G_n lies in U. The paper explicitly quantifies the maximal fraction of the grid that can lie in an admissible open, by a finite-dimensional quotient calculation (Corollary 7.9 for a restricted grid slice). Nonemptiness of U, or the existence of positive rational points in U, is not enough for Hypothesis L.
 
-## 3. The concrete first target
+## 3. The concrete first target — distinguish the two obstructions
 
-For each n, determine exactly
+There are two different requirements in Ghosh's maximal admissible open set:
 
-    G_n intersect V(b_n^CA).
+- The local-uniformity obstruction, controlled by b^0_{j,u}.
+- The global positive-dimensional-fibre obstruction, controlled by b^fib_{j,u}.
 
-If this set is empty, then every grid point is admissible. Since G_n is finite, choose a compact neighbourhood of G_n contained in U; Theorem 7.8 gives the required uniform estimate, with exponent B=(n-1)!, simultaneously for all words and unused labels. This proves Hypothesis L in degree n.
+Hypothesis L asks only for the first. It does **not** require every coefficient fibre to be finite-dimensional globally. Thus b^fib is useful for understanding the full admissible open, but must not be imposed as a necessary condition for Hypothesis L.
 
-If it is nonempty, the calculation identifies precise obstruction points and witness patterns. We must then determine whether the obstruction is genuine, whether it is eliminated by the isolated-zero premise in Hypothesis L, or whether the analytic hypothesis itself needs a more refined treatment. Do not silently equate failure of admissibility with failure of the full conjecture.
+For each pair (j,u) for which the premise that 0 is an isolated zero of Q_{u,1} holds, the exact first target is
+
+    G_n intersect V(b^0_{j,u}) = empty.
+
+Lemma 7.6 says that a grid point c^0 avoids V(b^0_{j,u}) if and only if a local estimate holds in a neighbourhood of c^0, with the explicit exponent b_n=(n-1)!. Since G_n and the set of pairs (j,u) are finite, if this holds for every relevant pair and every grid point, finitely many neighbourhoods can be combined by taking minima of constants and radii. This proves Hypothesis L in degree n.
+
+A stronger sufficient target is to prove G_n is contained in the maximal admissible open U from Theorem 7.8, equivalently that all grid points avoid both types of obstruction for every pair. That is not necessary for Hypothesis L, because b^fib only detects positive-dimensional fibres away from the origin.
+
+If a grid point lies in V(b^0_{j,u}) for a pair satisfying the isolated-zero premise, the uniform estimate in Hypothesis L genuinely fails there. If the isolated-zero premise fails, that pair is irrelevant to Hypothesis L. Keep these cases separate.
 
 ## 4. Structural compression before computation
 
