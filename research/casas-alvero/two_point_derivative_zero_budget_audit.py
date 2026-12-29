@@ -231,6 +231,49 @@ def audit_small_polynomials(
     return records
 
 
+def audit_failed_uniform_cover_guess() -> None:
+    """Verify an exact counterexample to a stronger, false cover bound.
+
+    F=(X-1)^2 (X-4)^3 (X+2)^3 has degree 8, three distinct roots,
+    and maximum multiplicity 3. Exactly orders 3, 5, and 7 among
+    orders 3,...,7 vanish at a root; orders 4 and 6 vanish nowhere
+    on the root set. Thus the tempting bound r-2 is false.
+    """
+    coefficients = [-512, 640, 352, -488, -92, 106, 1, -8, 1]
+    roots = (1, 4, -2)
+    expected = {
+        3: (0, 11664, -11664),
+        4: (5832, 54432, 54432),
+        5: (0, 123120, -123120),
+        6: (-19440, 162000, 162000),
+        7: (0, 120960, -120960),
+    }
+
+    for derivative_order, expected_values in expected.items():
+        values = tuple(
+            sum(
+                comb(power, derivative_order)
+                * factorial(derivative_order)
+                * coefficients[power]
+                * root ** (power - derivative_order)
+                for power in range(derivative_order, len(coefficients))
+            )
+            for root in roots
+        )
+        if values != expected_values:
+            raise AssertionError(
+                (derivative_order, values, expected_values)
+            )
+
+    covered_orders = {
+        q
+        for q, values in expected.items()
+        if any(value == 0 for value in values)
+    }
+    if covered_orders != {3, 5, 7}:
+        raise AssertionError(("unexpected common-root orders", covered_orders))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -259,6 +302,9 @@ def main() -> None:
             f"  degree {degree}: {total} polynomials; "
             f"maximum zero count {maximum}; {equalities} attain the bound"
         )
+
+    audit_failed_uniform_cover_guess()
+    print("Exact hostile-test audit: the r-2 cover shortcut is false")
 
     print("PASS: all exact-rational/integer regression checks succeeded")
 
