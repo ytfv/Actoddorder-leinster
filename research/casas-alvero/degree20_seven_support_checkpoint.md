@@ -113,3 +113,36 @@ Z^2\big((L+4)Z^{17}-4Z-L\big),\qquad L=(H_2(1)/19)_1(z).
 The \(L=0\) branch is incompatible with the two-distinct-non-1-witness restriction. For \(L\ne0\), the verifier classifies the two- and three-nonzero-residue-group patterns: five of the six two-group patterns are ruled out by the restricted quadratic, the only apparent two-group survivor fails its first Hensel-correction equations, and the three-group candidate collapses to a two-group pattern.
 
 **This does not close S2.** Four-, five-, and six-distinct-nonzero-residue-group patterns remain unclassified, and the multiple-root cases require care. The new script is in CI; its result is pending.
+
+
+## S1 corrected terminal-residual audit — 29 December 2026
+
+A new exact finite-field verifier, degree20_seven_S1_corrected_resultant_audit.py,
+checks the specialist-reported nonzero-chart terminal arithmetic using
+\[
+P(Z)=2Z^{17}+Z-3.
+\]
+This is not the older \(Z^{17}+Z-2\) polynomial: their gcd over
+\(\mathbb F_{19}\) is \(Z-1\). The verifier reconstructs the recurrence
+Taylor data, checks the factorization and multiplicities of \(P\), and
+computes a degree-34 resultant coprime to \(P\) for the specialized
+quadratic centroid condition. It includes the zero leading-residue cases
+in the finite residue-pair check.
+
+**Proof boundary:** this independently verifies only the conditional
+finite arithmetic. The program takes the proposed residual polynomial
+and the reduction \(c=d=e=a,\ L=2\) as inputs; it does not derive a
+common integral local polynomial for the roots of the different Hasse
+derivatives, nor prove the root-lifting/correction argument needed to
+promote the residue calculation to characteristic zero. A simple root
+of a proposed residual polynomial gives exact coincidence only after
+the common-polynomial bridge is established. The earlier shortcut
+\(f(1+aZ)\) is invalid for this purpose because the witness values are
+roots of different Hasse derivatives, not automatically roots of \(f\).
+
+The specialist-reported \(a=0\) branch (eight exceptional patterns,
+higher-order correction elimination, and the prime-17 endpoint) also
+still lacks a self-contained executable reproduction. Accordingly,
+**S1 remains unresolved**; this update does not increase the number of
+support masks certified as eliminated, and it does not establish a
+degree-20 or full Casas–Alvero theorem.
