@@ -28,14 +28,14 @@ A degree-20 proof must cover both independent stratifications:
 
 | Stratification | Already established | Still required |
 |---|---|---|
-| Coefficient support (|S|) | (|S|\le2) excluded by the published two-element-support result; six individual support-three examples tested | Uniformly exclude all support sizes (3\le|S|\le18) |
+| Coefficient support (|S|) | Sizes 1 and 2: published reductions. Size 3: all 816 witness patterns covered by the proposed finite certificates in PR #66. Size 4 with exactly two nonzero witnesses: all 21,420 assignments covered by the proposed modular certificates in PR #66. | Size 4 with three or four nonzero witnesses; sizes 5 through 18. |
 | Maximum root multiplicity (M) | (M\ge7) excluded by Jandhyala; centroid is simple | Exclude remaining maximum-multiplicity cases (2\le M\le6) |
 
 The rows overlap but neither subsumes the other. A successful proof may combine them, but it must show that every remaining intersection of strata is covered.
 
 ## 5. Immediate mathematical target
 
-The next degree-20 attack should refine the 3,724 simple-centroid p=5 cluster profiles by retaining the actual witness labels for derivative orders 5, 10 and 15, then derive the corresponding p=17 and p=19 local equations. In parallel, the coefficient-support route still needs complete coverage beyond the six sampled support-three cases. Jandhyala's p-adic tables for a selected root of multiplicity (m\ge7) cannot simply be copied to the centroid branch (m=1); its witness equations must be derived separately.
+The immediate coefficient-support target is support size four with three or four distinct nonzero witnesses, followed by support sizes five through eighteen; the finite certificates for support sizes three and support size four with two witnesses are recorded in draft PR #66 and remain subject to CI and mathematical review. In parallel, refine the 3,724 simple-centroid p=5 cluster profiles by retaining the actual witness labels for derivative orders 5, 10 and 15, then derive the corresponding p=17 and p=19 local equations. Jandhyala's p-adic tables for a selected root of multiplicity (m\\ge7) cannot simply be copied to the centroid branch (m=1); its witness equations must be derived separately.
 
 All finite enumerations must be complete, with exact arithmetic and independently reproducible outputs. A residue solution is only a necessary condition; it is not a characteristic-zero counterexample. Conversely, a modular survivor is not evidence that a characteristic-zero example exists.
 
