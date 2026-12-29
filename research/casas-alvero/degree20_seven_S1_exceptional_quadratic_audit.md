@@ -45,24 +45,27 @@ Write
 \qquad \pi^{16}=19.
 \]
 A support witness may equal \(1\), in which case its displacement is
-exactly zero and is not a root of \(\bar F\). Otherwise the displacement is
-a nonzero root of the common factor and its scaled reduction lies in
-\(\mathcal R\). Thus the six labels lie in
+exactly zero. Otherwise its displacement is a nonzero root of the common
+factor \(g\), and its scaled reduction lies in \(\mathcal R\). Thus the
+complete label set is
 \[
 \mathcal R_0:=\{0\}\cup\mathcal R,
 \]
-a set of 17 values.
+where \(0\) records the exact-zero displacement and \(\mathcal R\) is the
+16-element nonzero residual root set. We may write
+\[
+(a,b,c,d,e,f)=\rho(A,B,C_1,D,E,F),
+\qquad A,B,C_1,D,E,F\in\mathcal R_0.
+\]
+Here \(C_1\) is a root label, not the constant term \(C\) of \(\bar F\).
 
-For a nonzero label \(W\in\mathcal R\), the corresponding normalized
-displacement is \(\rho W\); the zero label represents the exact-zero
-displacement. The \(H_2\)-constant equation from the root-cluster bridge is
+The \(H_2\)-constant equation from the root-cluster bridge is
 \[
 10A+17C_1+9D+18E=8. \tag{1}
 \]
 The nonzero-only subscan found 44 ordered quadruples in
 \(\mathcal R^4\). Including exact-zero labels, there are 49 ordered
-quadruples in \(\mathcal R_0^4\) satisfying (1). Here \(C_1\) is a root
-label, not the constant term \(C\) of \(\bar F\).
+quadruples in \(\mathcal R_0^4\) satisfying (1).
 ## 2. The additional first-order equation from \(f(1)=0\)
 
 The normalized order-one witness is \(1\), and it is a common root of \(f\); hence \(f(1)=0\). Eliminating its coefficient \(b_{19}\) from the triangular recurrence gives the integral polynomial
