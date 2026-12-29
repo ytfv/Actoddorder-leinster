@@ -118,7 +118,7 @@ where \(H_j\) denotes the \(j\)-th Hasse derivative. The exact composition ident
 H_jR=\binom{M+j}{M}H_{M+j}f.
 \tag{10}
 \]
-Let \(\alpha=w_{2q}\), and let \(\mathcal C\) be its nonzero residue cluster among the roots of \(Q\), of total multiplicity \(W\) from (9). Let \(t_{\mathcal C}>0\) be the depth of that cluster. The coefficientwise cluster-jet estimate in confluent_hermite_witness_matrix.md states
+Let \(\alpha=w_{2q}\), and let \(\mathcal C\) be its nonzero residue cluster among the roots of \(Q\), of total multiplicity \(W\) from (9). Let \(t_{\mathcal C}>0\) be the depth of that cluster. Since it is a nonzero residue class, \(\alpha\) is a p-adic unit. The coefficientwise cluster-jet estimate in confluent_hermite_witness_matrix.md states
 \[
 v_p(H_iQ(\alpha))\ge (W-i)t_{\mathcal C}
 \qquad(0\le i<W).
