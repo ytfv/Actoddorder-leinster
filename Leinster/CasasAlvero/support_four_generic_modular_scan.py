@@ -504,7 +504,7 @@ def main():
                 f"elapsed={time.time()-started:.1f}s",
                 file=sys.stderr,flush=True
             )
-    writer=csv.writer(sys.stdout,lineterminator="\\n")
+    writer=csv.writer(sys.stdout,lineterminator="\n")
     writer.writerow([
         "s","t","u","degree_Delta","bound_Rs","degree_Rs_mod",
         "bound_Rt","degree_Rt_mod","degree_gcd_mod","degree_gcd_radical",
