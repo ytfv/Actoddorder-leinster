@@ -246,6 +246,7 @@ def p17_companion_filter_m6(candidate_sets):
     return {
         "p17_binary_assignments_satisfying_companion": assignments_passing,
         "p17_distinct_compatibility_masks": len(allowed_masks),
+        "p17_allowed_masks": sorted(allowed_masks),
         "candidate_sets_with_17_and_18": len(tested) + len(eliminated),
         "eliminated_by_p17_companion": eliminated,
         "survivors_after_p17": survivors,
