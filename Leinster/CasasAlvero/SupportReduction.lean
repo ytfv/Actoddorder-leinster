@@ -60,6 +60,7 @@ theorem one_mem_coefficientSupport_of_coeff_one_ne_zero
     (K : Type*) [Semiring K] (P : Polynomial K) (n : ℕ)
     (hn : 3 ≤ n) (h1 : P.coeff 1 ≠ 0) :
     1 ∈ CoefficientSupport P n := by
+  classical
   simp only [CoefficientSupport, Finset.mem_filter]
   refine ⟨Finset.mem_Icc.mpr ?_, h1⟩
   constructor <;> omega
