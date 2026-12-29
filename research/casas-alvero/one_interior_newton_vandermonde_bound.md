@@ -1,28 +1,26 @@
 # One-interior-root Newton–Vandermonde obstruction
 
-**Status:** unconditional characteristic-zero theorem for the one-interior-label branch, in arbitrary degree. This is a new strengthening of the one-interior-root multiplicity-gap checkpoint. It is not a proof of unrestricted Casas–Alvero.
+**Status:** unconditional characteristic-zero exclusion of the entire one-interior-label branch, in arbitrary degree. This strengthens the one-interior-root multiplicity-gap checkpoint. It is not a proof of unrestricted Casas–Alvero.
 
 ## Theorem
 
-Let \(f\in\mathbb C[X]\) be monic, centered, nontrivial and Casas–Alvero of degree \(n\). Suppose exactly one distinct root label \(c\) lies in the relative interior of the convex hull of all root labels. Let \(r\) be the number of distinct roots, \(M\) the maximum root multiplicity, and \(\delta=n-M\). Then
-\[
-\boxed{\delta\le r-2.}
-\]
-In particular, combining this with the already established prime-power divisibility restriction \(n\mid\operatorname{lcm}(1,\ldots,\delta)\), one obtains
-\[
-\boxed{n\mid\operatorname{lcm}(1,\ldots,r-2).}
-\]
-The first inequality is the new step; the second uses the existing valuation-normalized modular argument.
+Let \(f\in\mathbb C[X]\) be monic, centered, nontrivial and Casas–Alvero of degree \(n\). It is impossible for exactly one distinct root label to lie in the relative interior of the convex hull of all root labels.
 
-## Proof of the new inequality
+Equivalently, every nontrivial characteristic-zero Casas–Alvero polynomial has either no interior root labels or at least two interior root labels.
 
-Write the distinct roots as \(c,a_1,\ldots,a_q\), where \(q=r-1\), and let their multiplicities be \(m,m_1,\ldots,m_q\), respectively. All \(m_i\) are positive integers and \(a_i\ne c\).
+## Proof
+
+Suppose for contradiction that exactly one distinct root label \(c\) lies in the relative interior. Write the distinct roots as \(c,a_1,\ldots,a_q\), where \(q=r-1\) and \(r\) is the number of distinct roots. Let their multiplicities be \(m,m_1,\ldots,m_q\), all positive integers. Let \(M\) be the maximum root multiplicity and put \(\delta=n-M\).
+
+### Step 1: all high-order witnesses are forced to be c
 
 The convex-hull witness lemma says that a boundary root of multiplicity \(m_i\le M\) cannot be a common root of \(f\) and \(f^{(n-k)}\) for \(1\le k\le\delta\), since \(n-k\ge M\ge m_i\). As \(c\) is the only interior root label, the Casas–Alvero condition forces
 \[
 f^{(n-k)}(c)=0\qquad(1\le k\le\delta).
 \]
 Equivalently, the Taylor coefficients of \(f(c+Z)\) in degrees \(M,\ldots,n-1\) all vanish.
+
+### Step 2: Newton sums vanish
 
 Define
 \[
@@ -38,7 +36,7 @@ shows that \(g_0=1\) and
 g_1=g_2=\cdots=g_\delta=0. \tag{1}
 \]
 
-Put \(d_i=c-a_i\). These are \(q\) pairwise distinct nonzero complex numbers. In the formal power-series ring \(\mathbb C[[t]]\), \(G\) is a unit. From (1), \(G'(t)\) is divisible by \(t^\delta\), so \(G'(t)/G(t)\) is also divisible by \(t^\delta\). On the other hand, logarithmic differentiation gives
+Put \(d_i=c-a_i\). These are \(q\) pairwise distinct nonzero complex numbers. In \(\mathbb C[[t]]\), \(G\) is a unit. From (1), \(G'(t)\) is divisible by \(t^\delta\), so \(G'(t)/G(t)\) is also divisible by \(t^\delta\). Logarithmic differentiation gives
 \[
 \frac{G'(t)}{G(t)}
  =\sum_{i=1}^q\frac{m_i d_i}{1+d_it}
@@ -51,7 +49,13 @@ Consequently
 \qquad(1\le\ell\le\delta). \tag{2}
 \]
 
-If \(\delta\ge q\), the first \(q\) equations in (2) form a square linear system in \(m_1,\ldots,m_q\), with matrix
+### Step 3: Vandermonde contradiction
+
+There are \(q=r-1\) boundary labels, each with positive multiplicity, and one interior label. Since \(M\) is the maximum multiplicity, deleting one root label of multiplicity \(M\) leaves at least the \(q\) other labels, each contributing at least one to the degree. Therefore
+\[
+\delta=n-M\ge q. \tag{3}
+\]
+In particular, the first \(q\) equations in (2) hold. They form a square linear system in \(m_1,\ldots,m_q\), with matrix
 \[
 V=(d_i^\ell)_{1\le\ell,i\le q}.
 \]
@@ -60,39 +64,18 @@ Its determinant is, up to sign,
 \det V=\left(\prod_{i=1}^q d_i\right)
        \left(\prod_{1\le i<j\le q}(d_j-d_i)\right)\ne0,
 \]
-because the \(d_i\) are nonzero and pairwise distinct. Thus (2) would force every \(m_i=0\), contradicting positivity of the root multiplicities. Hence \(\delta<q=r-1\), i.e. \(\delta\le r-2\). QED.
+because the \(d_i\) are nonzero and pairwise distinct. Thus (2) forces every \(m_i=0\), contradicting the positive integer multiplicities. This proves the theorem.
 
-## Consequences
+## What is new and what remains
 
-The earlier prime-power argument proves that every prime power dividing \(n\) is at most \(\delta\), hence \(n\mid\operatorname{lcm}(1,\ldots,\delta)\). Since \(\delta\le r-2\), divisibility gives the displayed degree restriction.
+The key new implication is that a single fixed interior label would have to witness every derivative order \(n-1,n-2,\ldots,M\). That forces the first \(\delta\) coefficients of one root-offset product to vanish. Logarithmic differentiation converts those coefficient vanishings into the first \(\delta\) weighted power-sum identities; the first \(q\) identities are impossible for \(q\) distinct nonzero offsets with nonzero weights.
 
-For \(r=2,3,4\), this is already impossible for a nontrivial polynomial:
-- \(r=2\): \(\delta\le0\), contrary to nontriviality.
-- \(r=3\): \(n\mid1\), impossible for \(n\ge2\).
-- \(r=4\): \(n\mid2\), while \(n\ge r=4\).
+This argument does not use the prime-power divisibility restriction, finite-degree computation, or any conjectural lemma. It imports only the convex-hull witness lemma already recorded in the research checkpoint. The Vandermonde step is exact over \(\mathbb C\).
 
-Thus a nontrivial characteristic-zero CA polynomial with exactly one interior root label must have at least five distinct roots. This conclusion is unconditional and all-degree.
+The unrestricted problem is now reduced, within this geometric dichotomy, to:
+1. no root label lies in the relative interior of the convex hull; or
+2. at least two distinct root labels lie in that relative interior.
 
-The following exact integer enumeration records the degree candidates left by the divisibility restriction alone. For each row, the final column is the set of \(n\ge r\) dividing \(\operatorname{lcm}(1,\ldots,r-2)\).
+The argument does not handle either remaining case. In particular, with two or more interior labels, the common witness for derivative order \(n-k\) can move among those labels, so there is no single offset product \(G(t)\) whose first \(\delta\) coefficients are all forced to vanish. Controlling that moving-witness assignment is the precise next obstacle.
 
-| \(r\) | \(\operatorname{lcm}(1,\ldots,r-2)\) | possible \(n\) |
-|---:|---:|---|
-| 2 | 1 | none |
-| 3 | 1 | none |
-| 4 | 2 | none |
-| 5 | 6 | 6 |
-| 6 | 12 | 6, 12 |
-| 7 | 60 | 10, 12, 15, 20, 30, 60 |
-| 8 | 60 | 10, 12, 15, 20, 30, 60 |
-| 9 | 420 | 10, 12, 14, 15, 20, 21, 28, 30, 35, 42, 60, 70, 84, 105, 140, 210, 420 |
-| 10 | 840 | 10, 12, 14, 15, 20, 21, 24, 28, 30, 35, 40, 42, 56, 60, 70, 84, 105, 120, 140, 168, 210, 280, 420, 840 |
-
-The enumeration is exact integer divisibility, not a search over polynomials and not evidence that any listed degree is realizable.
-
-## What this does and does not close
-
-This removes the one-interior-label branch in distinct-root counts at most four and gives a linear deficiency bound \(\delta\le r-2\) for every larger one-interior-label configuration. It does not handle two or more interior root labels: in that case the common witness for derivative order \(n-k\) may move among those labels, and no single \(G(t)\) is known to have its first \(\delta\) coefficients zero.
-
-The remaining general obstruction is therefore precise: control the changing witness labels when the number of interior labels is at least two, or derive a second independent condition on the \(q\) boundary offsets that contradicts the remaining prime-power degree possibilities. The Newton–Vandermonde argument must not be applied to a varying witness sequence as if one fixed interior root witnessed every derivative.
-
-No conjectural lemma or unverified computational claim is used in the proof. The convex-hull witness lemma and prime-power restriction are the only imported results; both are already recorded in the research checkpoint.
+No conjectural lemma or unverified computational claim is used in the proof.
