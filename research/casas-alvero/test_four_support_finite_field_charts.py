@@ -78,11 +78,14 @@ def pair_chart_has_solution(a, b, p, chart):
         return has_common_root(A, B, x)
     if numerator:
         return False
-    for A in range(p):
-        B = (-cb - cross * A) % p
-        if has_common_root(A, B, x):
-            return True
-    return False
+    # Here A is free over the algebraic closure. Eliminate it using
+    # H_{20-a}f(x)=0, rather than enumerating only A in the prime field.
+    residual = sp.Poly(
+        (1 - ca) * x**b + cross * ca * x**a - cb,
+        x,
+        modulus=p,
+    )
+    return residual.is_zero or residual.degree() > 0
 
 
 class FourSupportFiniteFieldChartTests(unittest.TestCase):
