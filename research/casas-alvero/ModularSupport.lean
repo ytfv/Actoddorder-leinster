@@ -299,11 +299,11 @@ theorem degree20_centered_shape (P : Polynomial K) [CharP K 19]
   · have hk2 : 2 ≤ k := by omega
     have hk19' : k < 19 := by omega
     have hz := prime_plus_one_interior_coeff_zero P 19 k (by omega) hroot hk2 hk19'
-    simp [hz]
+    simp [hz, hk20, Polynomial.coeff_X_of_ne_one hk1]
   · have hkgt : 20 < k := by omega
     have hz : P.coeff k = 0 :=
       Polynomial.coeff_eq_zero_of_natDegree_lt (by omega)
-    simp [hz, hkgt]
+    simp [hz, hk20, Polynomial.coeff_X_of_ne_one hk1]
 
 /-- The surviving linear coefficient in the characteristic-19 centered
 degree-20 shape is nonzero whenever the reduced polynomial has a nonzero
