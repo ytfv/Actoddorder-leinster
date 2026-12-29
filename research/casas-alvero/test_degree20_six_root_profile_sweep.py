@@ -51,8 +51,11 @@ class Degree20SixRootProfileSweepTests(unittest.TestCase):
         chart_two = (1, 2, 1, 1, 1, 14)
         chart_three = (1, 14, 1, 1, 1, 2)
         chart_four = (2, 1, 1, 1, 1, 14)
+        chart_five = (2, 14, 1, 1, 1, 1)
         self.assertEqual(len(canonical_witness_assignments(chart_one)), 776)
         self.assertEqual(len(valid_witness_assignments(chart_one)), 776)
+        self.assertEqual(len(canonical_witness_assignments(chart_five)), 151)
+        self.assertEqual(len(valid_witness_assignments(chart_five)), 151)
         for chart in (chart_two, chart_three, chart_four):
             self.assertEqual(len(canonical_witness_assignments(chart)), 371)
             self.assertEqual(len(valid_witness_assignments(chart)), 371)
