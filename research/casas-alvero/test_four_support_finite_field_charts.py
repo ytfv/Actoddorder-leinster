@@ -57,7 +57,8 @@ def pair_chart_has_solution(a, b, p, chart):
             variable,
             modulus=p,
         )
-        return sp.gcd(first, second).degree() > 0
+        common = sp.gcd(first, second)
+        return common.is_zero or common.degree() > 0
 
     if chart == "a":
         A = (-ca) % p
@@ -68,7 +69,8 @@ def pair_chart_has_solution(a, b, p, chart):
         ).as_expr()
         first = sp.Poly(1 + A + B, x, modulus=p)
         second = sp.Poly(x**b + A * x ** (b - a) + B, x, modulus=p)
-        return sp.gcd(first, second).degree() > 0
+        common = sp.gcd(first, second)
+        return common.is_zero or common.degree() > 0
 
     denominator = (1 - cross) % p
     numerator = (cb - 1) % p
@@ -78,11 +80,19 @@ def pair_chart_has_solution(a, b, p, chart):
         return has_common_root(A, B, x)
     if numerator:
         return False
-    for A in range(p):
-        B = (-cb - cross * A) % p
-        if has_common_root(A, B, x):
-            return True
-    return False
+    # Here A is free over the algebraic closure. Eliminate it using
+    # H_{20-a}f(x)=0, rather than enumerating only A in the prime field.
+    residual = sp.Poly(
+        (1 - ca) * x**b + cross * ca * x**a - cb,
+        x,
+        modulus=p,
+    )
+    return residual.is_zero or residual.degree() > 0
+
+
+
+def single_support_possible(m, p):
+    return int(sp.binomial(20, m)) % p == 1
 
 
 class FourSupportFiniteFieldChartTests(unittest.TestCase):
@@ -114,6 +124,22 @@ class FourSupportFiniteFieldChartTests(unittest.TestCase):
                 for chart in ("a", "b")
             )
             self.assertEqual(actual, chart_results, msg=f"support={support}")
+
+    def test_all_proper_subsets_of_residual_triples_mod_13(self):
+        for support in RESIDUAL_TRIPLES:
+            for m in support:
+                self.assertFalse(single_support_possible(m, 13), msg=f"singleton={m}")
+            for a, b in __import__('itertools').combinations(support, 2):
+                for chart in ("a", "b"):
+                    self.assertFalse(
+                        pair_chart_has_solution(a, b, 13, chart),
+                        msg=f"pair={(a, b)}, chart={chart}",
+                    )
+
+    def test_single_index_residue_cases_mod_17(self):
+        expected = {2: False, 3: True, 17: True, 18: False, 19: False}
+        for m, possible in expected.items():
+            self.assertEqual(single_support_possible(m, 17), possible)
 
 
 if __name__ == "__main__":

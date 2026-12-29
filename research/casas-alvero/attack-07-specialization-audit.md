@@ -1,88 +1,58 @@
-# Audit 07 — the characteristic-zero bridge for the four-support certificate
+# Audit 07 — closing the characteristic-zero bridge for four-support descent
 
-**Status:** unresolved logical gap. The finite-field calculations in
-[Attack 07](attack-07-four-support-exclusion.md) are reproducible, but they
-do not yet establish the claimed characteristic-zero exclusion.
+**Status:** the original fixed-witness-chart argument was incomplete. It is superseded by the all-roots minimum-valuation argument below, which gives a valid characteristic-zero-to-positive-characteristic descent for every support and every witness pattern. The exact finite-field elimination is recorded in [Attack 07](attack-07-four-support-exclusion.md).
 
-## 1. The required specialization argument
+## 1. The earlier gap
 
-Suppose a hypothetical characteristic-zero counterexample has support
-\(S=\{a,b,c,d\}\) and three distinct nonzero witnesses
-\(\theta_a,\theta_b,\theta_c,\theta_d\) for its four active derivative
-orders (with one repeated witness in the three-witness scenario).
+The original argument normalized one of the active derivative witnesses to 1. Its valuation need not be minimal among all roots of the polynomial, so this normalization does not automatically make every root integral. Without integrality of the full root set, Vieta's formulas do not justify the claimed coefficient reduction. In addition, a fixed affine witness chart can omit cases where a different witness has minimum valuation.
 
-For a rational prime \(p\), choose a prime valuation on a number field
-containing the algebraic witness data. Choose a witness of minimum
-valuation among the distinct active witnesses and scale it to 1. All
-other witness ratios are then \(p\)-integral. The triangular Hasse
-recurrence makes the normalized coefficients \(p\)-integral as well.
+The old JavaScript sieve [sparse_four_support.js](sparse_four_support.js) remains an exploratory calculation; its fixed-chart Lucas-pruning argument is not used in the proof below.
 
-Inductively, the coefficient at support index \(m\) has the form
+## 2. Corrected descent lemma
+
+Fix a centred monic degree-20 polynomial
 \[
-a_m=\binom{20}{m}b_m
+f(X)=X^{20}+\sum_{m\in S}a_mX^{20-m}
 \]
-with \(b_m\) integral at the chosen valuation. This follows from
+with finite support \(S\subseteq\{2,\ldots,19\}\), and suppose each active derivative \(H_{20-m}f\) has a common root with \(f\).
+
+A complex solution of this finite polynomial system with \(a_m\ne0\) and nonzero witnesses yields an algebraic solution: adjoin inverse variables for each nonzero coordinate, use faithful flatness of \(\mathbb Q\subset\mathbb C\) to see the defining ideal over \(\mathbb Q\) is proper, and apply Zariski's lemma to obtain a closed point with number-field residue. Pass to a finite splitting field \(K\) for \(f\).
+
+For any rational prime \(p\), choose a place \(v\mid p\) of \(K\). Among **all nonzero roots** of \(f\), choose \(\rho\) minimizing \(v\). Normalize by
 \[
-\binom{20-i}{m-i}\binom{20}{i}
-=\binom{20}{m}\binom{m}{i}.
+g(X)=\rho^{-20}f(\rho X).
 \]
-Consequently, if \(p\mid\binom{20}{m}\), that coefficient vanishes in
-the reduction.
-
-**But the normalized witness index matters.** If the witness scaled to 1
-has support index \(r\), then
+All roots of \(g\), including the normalized derivative witnesses, are in the valuation ring. Vieta therefore makes every coefficient integral. The triangular Hasse recurrence then gives
 \[
-a_r=-\binom{20}{r}.
+b_m=\binom{20}{m}c_m,\qquad c_m\text{ integral},
 \]
-The reduction is guaranteed to remain nontrivial only when
-\(p\nmid\binom{20}{r}\). The index \(r\) can be any active support index;
-it is not automatically the largest support index or 19.
-
-## 2. The current gap in the finite-field script
-
-The current [sparse_four_support.js](sparse_four_support.js) hard-codes
-Lucas-pruning conditions including \(19\in S\), then tests a normalized
-finite-field system in a fixed witness chart. The reduction argument
-above does not justify those conditions for every possible minimal-
-valuation witness.
-
-In particular, if the normalized witness index is not 19, reduction
-modulo 19 may kill every nonleading coefficient. The reduced polynomial
-is then \(X^{20}\), which is a trivial Casas–Alvero polynomial and gives
-no contradiction. A fixed affine chart can also miss a reduction whose
-normalized witness lies in a different chart.
-
-This does **not** invalidate the finite-field computations themselves.
-It means the implication from a hypothetical characteristic-zero
-solution to one of the checked finite-field systems has not yet been
-proved in full generality.
-
-## 3. A useful auxiliary verification
-
-For the four residual triples tested modulo 13,
+using
 \[
-(3,4,19),\ (3,16,19),\ (4,17,19),\ (16,17,19),
+\binom{20-m_i}{m-m_i}\binom{20}{m_i}
+=\binom{20}{m}\binom{m}{m_i}.
 \]
-an independent exact Gröbner calculation over \(\mathbb F_{13}\) gives
-the unit ideal in each of the three possible normalized-witness charts.
-This checks the final triple systems more thoroughly than the single
-chart used in the JavaScript certificate.
 
-It does not repair the earlier \(p=2,5,17,19\) pruning bridge.
+The reduction \(\bar g\) is monic, has the root 1, and so is not \(X^{20}\). It is still Casas–Alvero: at inactive orders the origin is a common root; at an active order, either its coefficient has reduced to zero (so the origin is a common root), or the reduction of its integral witness is a common root. Thus its residual support is a nonempty subset of
+\[
+\{m\in S:p\nmid\binom{20}{m}\}.
+\]
 
-## 4. What is needed before claiming the four-support theorem
+This argument does **not** require the minimum-valuation root to be an active witness. That is precisely what repairs the earlier gap. It also does not require the active witnesses to be distinct.
 
-1. Enumerate the possible normalized witness index \(r\in S\).
-2. For each prime \(p\), use the Lucas reduction only when
-   \(p\nmid\binom{20}{r}\).
-3. Enumerate every possible reduced support
-   \(T\subseteq S\cap\{m:p\nmid\binom{20}{m}\}\) containing \(r\).
-4. Check the reduced CA system for every possible witness chart, including
-   cases where some other witness reduces to 0 or where witnesses collide.
-5. Alternatively, replace the finite-field argument by exact
-   characteristic-zero elimination for all four-support patterns.
+## 3. Why the finite-field calculation covers every witness chart
 
-Until one of these is done, Attack 07 is an exploratory finite-field
-certificate, **not** a proof that four-support degree-20 counterexamples
-are impossible. Do not use it to claim that every degree-20 counterexample
-has at least five nonleading terms.
+The descent lemma first reduces the characteristic-zero problem to a nontrivial finite-characteristic Casas–Alvero polynomial with some residual support \(T\). The sieve enumerates every nonempty possible \(T\), not a preselected normalized witness chart.
+
+For a residual support of size one or two, the exact singleton and pair obstructions cover every possible nonzero witness. For each final support, the \(p=13\) reduction has three eligible indices. All proper nonempty subsets are excluded by the singleton/pair tests. In the full triple case, the witness for the smallest surviving index must be nonzero, so it may be normalized to 1. The two remaining witnesses are unrestricted variables \(x,y\); they may collide with 1 or with each other. The resultant gcd certificates exclude all affine pairs \((x,y)\), not merely distinct-root charts.
+
+The independent Gröbner-basis checks return the unit ideal for all four final systems over \(\mathbb F_{13}\). The new exact test suite records both elimination methods.
+
+## 4. Final audit result
+
+The repaired descent argument and the complete support sieve are implemented in:
+- [degree20_four_support_descent.py](degree20_four_support_descent.py)
+- [test_degree20_four_support_descent.py](test_degree20_four_support_descent.py)
+
+The older [support_scenario_degree20_four_term.py](support_scenario_degree20_four_term.py) and [sparse_four_support.js](sparse_four_support.js) are supplementary exploratory checks, not proof dependencies.
+
+The four-support exclusion uses neither the unverified \(M\leq6\) preprint nor Massri's type-2 result. The separate support-size-three result still has its explicitly recorded Massri dependency.

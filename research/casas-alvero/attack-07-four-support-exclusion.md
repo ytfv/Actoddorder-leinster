@@ -1,41 +1,123 @@
-# Degree-20 support-size-four exclusion
+# Attack 07 — exclude every degree-20 support of size four
 
-**Status:** exploratory finite-field certificate only. The characteristic-zero specialization bridge is unresolved; see [Audit 07](attack-07-specialization-audit.md). The finite-field calculations are exact, but the claimed four-support exclusion is not yet a theorem.
+**Status:** exact computer-assisted exclusion, with a characteristic-zero-to-finite-characteristic descent lemma. This attack excludes every centred degree-20 Casas–Alvero polynomial having exactly four nonleading nonzero coefficients. It does not use the unverified multiplicity bound \(M\leq6\), and it does not use Massri's degree-20 recycled-root theorem.
 
-## 1. Binomial pruning
+## Theorem
 
-For every prime (p), the coefficient (a_m) of (X^{20-m}) vanishes modulo (p) whenever (inom{20}{m}=0pmod p). This follows by induction from the triangular Hasse-derivative recurrence and
+Let \(f\in\mathbb C[X]\) be monic of degree 20 and suppose that, after translating the root of its first Hasse derivative to 0,
 \[
-\binom{20}{i}\binom{20-i}{m-i}
-=\binom{20}{m}\binom mi.
+f(X)=X^{20}+\sum_{m\in S}a_mX^{20-m},
+\qquad S\subseteq\{2,\ldots,19\},\quad |S|=4,
 \]
-The argument needs the normalized witness index to survive reduction. This is not automatic for the fixed primes and fixed chart used below; see Audit 07.
+with every \(a_m\ne0\). Then \(f\) cannot satisfy the Casas–Alvero condition.
 
-For a support (S\\subseteq\\{2,\\ldots,19\\}) of size four, the verifier's fixed-chart Lucas sieve retains supports satisfying the following candidate filter (not yet proved necessary in characteristic zero):
-- (4\in S) or (16\in S);
-- (19\in S);
-- (S\cap\{2,3,17,18\}\ne\varnothing);
-- (10\in S), or both (5,15\in S).
+The proof has two parts: a valuation argument showing that any such characteristic-zero polynomial would produce nontrivial Casas–Alvero polynomials over the algebraic closures of several finite fields, and exact finite-field obstructions excluding every possible support reduction.
 
-Exact enumeration leaves eight supports.
+## 1. The coefficient recurrence
 
-## 2. The two-index residue obstruction
-
-For a reduced support \(\{a,b\}\) in degree (d), write
+Write \(S=\{m_1<m_2<m_3<m_4\}\), set \(m_0=0\), \(a_{m_0}=1\), and choose a common root \(\theta_k\) of \(f\) and \(H_{20-m_k}f\) for each active derivative order. Since
 \[
-A=\binom da,\quad B=\binom db,\quad K=\binom ba.
+H_{20-m_k}f(0)=a_{m_k}\ne0,
 \]
-Normalize the first nonzero witness to 1. The normalized coefficient at (b) is (v=(A-1)/B). For actual two-index support, (v\ne0). If (y\ne0) is the other witness, put (t=y^{b-a}) and (u=y^b). The derivative and parent equations imply
-\[
-(K-A)t=v-A+1,\qquad u=At-A+1.
-\]
-For (g=\gcd(b,b-a)), it is necessary that
-\[
-t^{b/g}=u^{(b-a)/g}.
-\]
-The checker conservatively retains the degenerate case (K-A=0) only when its right-hand side also vanishes.
+each \(\theta_k\) is nonzero.
 
-Applying this exact test at (p=17) leaves precisely
+Expanding the Hasse derivative gives the triangular recurrence
+\[
+a_{m_k}
+=-\sum_{i=0}^{k-1}
+\binom{20-m_i}{m_k-m_i}
+a_{m_i}\theta_k^{m_k-m_i}.
+\tag{1}
+\]
+This recurrence is the only structural input needed below. No distinctness assumption is made about the four witnesses.
+
+## 2. Valuation descent: normalize by a root, not by a witness
+
+The point that repairs the earlier specialization argument is to choose a root of minimum valuation among **all** roots of \(f\), not merely among the four selected witnesses.
+
+First, the witness configuration can be taken algebraic. For a fixed support \(S\), the equations
+\[
+f(\theta_m)=H_{20-m}f(\theta_m)=0\quad(m\in S)
+\]
+together with \(a_m\ne0\) and \(\theta_m\ne0\) define a finite-type scheme over \(\mathbb Q\): encode each nonzero condition by adjoining an inverse variable. A complex solution makes this scheme nonempty. Hence its coordinate ring is a nonzero finitely generated \(\mathbb Q\)-algebra; by Zariski's lemma it has a closed point with residue field a number field. We may therefore assume that the coefficients and witnesses are algebraic, and put all roots in a finite splitting field \(K/\mathbb Q\).
+
+**Valuation lemma.** For every rational prime \(p\), the polynomial \(f\) gives a non-monomial degree-20 Casas–Alvero polynomial over the algebraic closure of the residue field at some place of \(K\) above \(p\), whose support is a nonempty subset of
+\[
+E_p=\{m\in S:p\nmid\binom{20}{m}\}.
+\]
+
+**Proof.** Choose a place \(v\mid p\) of \(K\). Among all nonzero roots of \(f\), choose \(\rho\) with minimum \(v\)-valuation. Define
+\[
+g(X)=\rho^{-20}f(\rho X)
+=X^{20}+\sum_{m\in S}b_mX^{20-m},
+\qquad b_m=a_m\rho^{-m}.
+\]
+Every root \(\alpha\) of \(f\) has \(v(\alpha/\rho)\geq0\). Thus all roots of \(g\) lie in the valuation ring, and Vieta's formulas show that every \(b_m\) is integral. The normalized witnesses \(\eta_k=\theta_k/\rho\) are integral as well.
+
+Applying (1) to \(g\), induction gives the stronger divisibility
+\[
+b_m=\binom{20}{m}c_m
+\]
+with \(c_m\) integral. Indeed, if this holds for the earlier indices, then
+\[
+c_{m_k}
+=-\sum_{i=0}^{k-1}
+\binom{m_k}{m_i}c_{m_i}\eta_k^{m_k-m_i},
+\]
+because
+\[
+\binom{20-m_i}{m_k-m_i}\binom{20}{m_i}
+=\binom{20}{m_k}\binom{m_k}{m_i}.
+\]
+The right-hand side is integral.
+
+Reduce \(g\) modulo the maximal ideal. The reduction \(\bar g\) is still monic of degree 20. It has the root \(1\), since \(g(1)=0\), so it is not \(X^{20}\). Its support is nonempty and is contained in \(E_p\), because \(p\mid\binom{20}{m}\) forces \(\bar b_m=0\).
+
+It remains to check the Casas–Alvero conditions after reduction. For an inactive order \(i\), the coefficient of \(X^i\) is zero, so \(H_i\bar g(0)=0\). For an active order \(i=20-m\), if \(\bar b_m=0\), again \(H_i\bar g(0)=0\). If \(\bar b_m\ne0\), the reduced integral witness \(\bar\eta_m\) is a common root of \(\bar g\) and \(H_i\bar g\). Thus every order \(1\leq i\leq19\) has a common root over the algebraic closure of the residue field. This proves the lemma. \(\square\)
+
+This is the crucial bridge: it permits us to test **every possible residual support subset** \(T\subseteq E_p\), rather than guessing which original witness should be normalized to 1.
+
+## 3. Exact obstructions for residual supports of size one and two
+
+Let \(p\) be a prime and suppose a nontrivial degree-20 Casas–Alvero polynomial over \(\overline{\mathbb F}_p\) has residual support \(T\).
+
+For \(T=\{a\}\), normalize the nonzero witness for \(H_{20-a}\) to 1. The derivative equation gives the coefficient \(c_a=-A\), where \(A=\binom{20}{a}\bmod p\); the root equation at 1 then forces \(A=1\). Therefore a singleton support is possible only if
+\[
+\binom{20}{a}\equiv1\pmod p.
+\]
+
+For \(T=\{a,b\}\), \(a<b\), put
+\[
+A=\binom{20}{a},\quad B=\binom{20}{b},\quad K=\binom ba
+\quad\text{in }\mathbb F_p.
+\]
+Both \(A\) and \(B\) are nonzero because both indices survive the binomial divisibility filter. Normalize the witness for \(H_{20-a}\) to 1. The derivative and root equations give the two coefficients \(-A\) and \(A-1\). If \(y\ne0\) is a witness for \(H_{20-b}\), put \(t=y^{b-a}\) and \(u=y^b\). Then
+\[
+u=At-A+1,\qquad
+(K-A)t=\frac{A-1}{B}-A+1.
+\tag{2}
+\]
+Writing \(h=\gcd(b,b-a)\), the fact that \(t=y^{b-a}\) and \(u=y^b\) also forces
+\[
+t^{b/h}=u^{(b-a)/h}.
+\tag{3}
+\]
+The checker uses (2)–(3). In the degenerate case \(K-A=0\), it retains the pair whenever (2) is consistent, without attempting the extra power test. Thus a negative result is always a valid exclusion; a positive result may be conservative.
+
+## 4. Exhaustive support sieve
+
+There are \(\binom{18}{4}=3060\) four-element supports in \(\{2,\ldots,19\}\). For each prime, the program enumerates every nonempty subset \(T\) of the indices in \(S\) for which \(p\nmid\binom{20}{m}\). It rejects \(S\) only if **all** such subsets are ruled out by the exact singleton or pair tests. Residual supports of size at least three are conservatively retained at this stage.
+
+The exact survivor counts are:
+
+| Prime | Supports retained |
+|---:|---:|
+| 2 | 1,240 |
+| 5 | 252 |
+| 17 | 60 |
+| 19 | 4 |
+
+The final four original supports are
 \[
 \{3,4,10,19\},\quad
 \{3,10,16,19\},\quad
@@ -43,19 +125,48 @@ Applying this exact test at (p=17) leaves precisely
 \{10,16,17,19\}.
 \]
 
-## 3. Reduction at 13 and final triple certificates
-
-At (p=13), the index 10 vanishes in each of these four supports. The residual support is a nonempty subset of, respectively,
+At \(p=13\), the eligible part of each of these supports is respectively
 \[
 \{3,4,19\},\quad
 \{3,16,19\},\quad
 \{4,17,19\},\quad
 \{16,17,19\}.
 \]
-The singleton and pair routines reject the listed proper subsets in the verifier's chosen chart. Each full triple is rejected in that chart by the finite-field three-index certificate. An independent exact Gröbner calculation over \\(\\mathbb F_{13}\\) also gives the unit ideal in all three normalized-witness charts for these four residual triples. The preceding reductions at primes 2, 5, 17 and 19 still need a chart-complete specialization proof.
+For each triple, all singleton and pair residual supports are excluded by the tests above. It is therefore enough to rule out the full triple.
 
-The self-contained verifier is [sparse_four_support.js](sparse_four_support.js). It uses integer and exact finite-field arithmetic only. It prints the eight initial supports, the four survivors after the (p=17) test, and four successful (p=13) exclusions.
+## 5. Exact characteristic-13 certificates for the final triples
 
-## Consequence and boundary
+For a residual support \(T=\{a,b,c\}\), the singleton and pair cases having been excluded, all three coefficients survive. The witness for \(H_{20-a}\) is nonzero, so normalize it to 1 and call the other two witnesses \(x,y\). No distinctness assumptions are imposed: \(x\) and \(y\) may coincide with 1 or with each other.
 
-The finite-field sieve narrows the listed four-support patterns to four residual cases and excludes those in its tested charts. Because the characteristic-zero specialization bridge is incomplete, no conclusion about all degree-20 four-support polynomials is currently established. The exact support-size-three scan remains separate and valid under its stated Massri hypothesis.
+The triangular recurrence determines the three coefficients in \(\mathbb F_{13}[x,y]\). Substituting each witness into the polynomial and dividing by its nonzero factor \(\theta^{20-c}\) gives three exact equations
+\[
+F_1(x,y)=F_2(x,y)=F_3(x,y)=0.
+\]
+Any common solution would force both
+\[
+R_{12}(x)=\operatorname{Res}_y(F_1,F_2)=0,\qquad
+R_{13}(x)=\operatorname{Res}_y(F_1,F_3)=0.
+\]
+For each triple, both resultants are nonzero and their gcd in \(\mathbb F_{13}[x]\) is 1:
+
+| Residual support | \(\deg R_{12}\) | \(\deg R_{13}\) | gcd degree |
+|---|---:|---:|---:|
+| \(\{3,4,19\}\) | 361 | 136 | 0 |
+| \(\{3,16,19\}\) | 361 | 352 | 0 |
+| \(\{4,17,19\}\) | 361 | 357 | 0 |
+| \(\{16,17,19\}\) | 361 | 357 | 0 |
+
+Thus none of the four residual triples has a common solution even over \(\overline{\mathbb F}_{13}\). As an independent exact-elimination cross-check, Gröbner-basis computations over \(\mathbb F_{13}\) return the unit ideal for all four three-equation systems.
+
+## 6. Reproduction and scope
+
+The implementation is [degree20_four_support_descent.py](degree20_four_support_descent.py). Its tests are [test_degree20_four_support_descent.py](test_degree20_four_support_descent.py). With Python 3 and SymPy 1.14.0:
+
+\`\`\`sh
+python research/casas-alvero/degree20_four_support_descent.py
+python -m unittest discover -s research/casas-alvero -p 'test_degree20_four_support_descent.py' -v
+\`\`\`
+
+The regression suite checks all 3,060 supports, every nonempty residual subset in the four pruning primes, the exact singleton/pair conditions, all four characteristic-13 resultant certificates, and the independent Gröbner-basis cross-checks.
+
+**Conclusion:** no degree-20 Casas–Alvero polynomial can have exactly four nonleading nonzero coefficients in centred form. This result is independent of the disputed \(M\leq6\) claim and independent of Massri's degree-20 type-2 exclusion. It is a finite computer-assisted exclusion, not a Lean formalisation and not a solution of degree 20.
