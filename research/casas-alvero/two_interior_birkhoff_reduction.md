@@ -176,3 +176,32 @@ The Lean file does not formalize the convex-hull witness lemma, the Rolle argume
 This attack substantially compresses the exactly-two-interior-root case: after selecting the maximum-multiplicity root, the high derivative tail is one of (2^{\delta-1}) rational Birkhoff polynomials, and the remaining root is forced to be a common zero of the two explicit degree-at-most-\(\delta\) endpoint moment polynomials.
 
 The missing step is an all-\(\delta\), all-\(M\) proof that the two reduced moment polynomials are coprime (or, more narrowly, that they have no common zero compatible with the boundary-root geometry). No argument proving that claim has been found here. Configurations with three or more distinct interior root labels are also not addressed by this reduction. The unrestricted Casas--Alvero conjecture therefore remains open in this work; no full proof or counterexample is claimed.
+
+
+## 8. Unbounded-M resultant exclusion for deficiency at most five
+
+A supplementary symbolic resultant certificate now proves the endpoint-integral coprimality statement for every positive integer maximum multiplicity M, provided the deficiency satisfies 1 <= delta <= 5. This is an infinite family of total degrees n=M+delta, not a finite-degree sweep.
+
+For each nonzero endpoint word with final entry zero, form
+
+    R_{delta,epsilon}(M) = Res_X(Abar_{M,epsilon}(X), Bbar_{M,epsilon}(X)) in Q(M).
+
+The defining coefficients have only denominators M+j with j>=0, so none vanish at a positive integer M. After clearing denominators and taking the primitive integer numerator r_{delta,epsilon}(M) in Z[M], a positive integer zero would have to divide the nonzero constant term r_{delta,epsilon}(0), by the rational-root theorem. The exact verifier enumerates every positive divisor of its absolute value and checks that none is a root. Thus every resultant is nonzero for all integer M>=1, and the two endpoint moment polynomials are coprime for all such M.
+
+The complete word census is:
+
+| Deficiency delta | Nonzero words | Positive divisors tested | Maximum resultant degree |
+|---:|---:|---:|---:|
+| 2 | 1 | 1 | 2 |
+| 3 | 3 | 14 | 6 |
+| 4 | 7 | 171 | 12 |
+| 5 | 15 | 1,982 | 20 |
+| **Total** | **26** | **2,168** | **20** |
+
+The script `two_point_low_deficiency_resultants.py` recomputes the resultants over exact rational function fields, primitive integer numerators, every positive divisor, and SHA-256 digests of the complete coefficient vectors. The digest records make the finite symbolic output auditable without storing a large table of coefficients in the note. The all-zero word is coprime directly as explained in Section 5. No floating-point calculation is used.
+
+**Consequence:** the exactly-two-interior-root reduction is fully excluded when delta<=5, for arbitrarily large n. This is stronger than the earlier M<=15 gcd sweep, but it is still only a bounded-deficiency result.
+
+## 9. Updated precise remaining obstacle
+
+For the exactly-two-interior-root branch, the endpoint-integral coprimality statement is now proved for delta<=5 and every M>=1. The unresolved cases begin at delta>=6, where the number of endpoint words grows as 2^(delta-1) and the symbolic resultant numerators become larger. The all-degree claim for arbitrary delta remains unproved. More importantly, configurations with three or more distinct interior root labels are still not covered by this two-endpoint reduction. The unrestricted Casas--Alvero conjecture therefore remains open; no full proof or counterexample is claimed.
