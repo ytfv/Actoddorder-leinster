@@ -24,6 +24,8 @@ jobs:
         run: lake exe cache get
       - name: Build Leinster library
         run: lake build Leinster
+      - name: Build Casas-Alvero research library
+        run: lake build CasasAlvero
       - name: Build ultracategory research library
         run: lake build Ultracategories
       - name: Build order-three centralizer library
