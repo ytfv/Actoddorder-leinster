@@ -211,3 +211,12 @@ The case-C support \((2,4,10,17,18,19)\) now has independent exact arithmetic ch
 - (d,e\ne0,[\mathbb F_{19}(r):\mathbb F_{19}]=17): [degree20_caseC_degree17_audit.py](degree20_caseC_degree17_audit.py).
 
 The last two scripts independently reproduce the (r=1) simple/repeated-root second-order tests and the degree-17 quotient-field/Frobenius argument. Case C is therefore closed at the finite-field lifting stage, conditional on the valuation, exceptional-shift, and Taylor-expansion lemmas stated in the lifting checkpoint. Those lemmas still need a single consolidated formal proof.
+
+
+### Independent audit: Case C with \(d,e\ne0\) and \([d:e]\) of degree 17
+
+The degree-17 ratio branch now has a standard-library exact verifier: [degree20_caseC_de_both_nonzero_audit.py](degree20_caseC_de_both_nonzero_audit.py). It independently checks the degree-17 defining polynomial by Rabin's criterion, verifies the Case-C residue polynomial and the four displayed \(K=\mathbb F_{19^{17}}\)-roots \(1,r,u,v\), checks squarefreeness, constructs the residual degree-13 factor, and proves it irreducible using \(X^{q^{13}}-X\) together with \(\gcd(Q_{13},X^q-X)=1\), \(q=19^{17}\).
+
+The verifier exhausts all \(5^3=125\) triples from \(\{0,1,r,u,v\}^3\); only \((r,r,r)\) satisfies \(4a-2b-c=r\). The degree-13 roots are excluded from a sparse relation by the Frobenius argument: \(\operatorname{ord}_{13}(q)=12\), so \(\Phi_{13}\) is irreducible over \(K\); applying \(\sigma-1\) to a putative relation forces a polynomial with at most three nonzero terms to be divisible by \(\Phi_{13}\), impossible because no nonempty subset of \((4,-2,-1)\) sums to zero. Finally, \(11r^2+16r+11\ne0\) in \(K\), giving the quadratic contradiction after the four simple residues coalesce.
+
+This audits the finite-field and sparse-relation part of the reported branch. Its use in the conjecture proof remains conditional on the documented Newton-polygon/initial-form reduction and the simple-residue Hensel uniqueness step.
