@@ -1601,3 +1601,143 @@ theorem infinite_traces (h : SpringerProperty G) {ρ : G →* CM 2} (hi : Irred 
 #print axioms infinite_traces
 end
 end Springer
+
+namespace Springer
+open Matrix
+noncomputable section
+
+/-! ## A finite test for the missing unipotent
+
+The element being tested may vary with the depth.  We only bound the
+denominator and the real value of its trace.  A single sufficiently deep
+root then forces trace two. -/
+
+namespace RootTest
+
+def tower (s : ℚ) : ℕ → ℚ
+  | 0 => s
+  | k+1 => (tower s k)^2 - 2
+
+lemma tower_den (s : ℚ) (k : ℕ) : (tower s k).den = s.den ^ (2^k) := by
+  induction k with
+  | zero => simp [tower]
+  | succ k ih =>
+    rw [tower, Rat.sub_ofNat_den, Rat.den_pow, ih, pow_succ, pow_mul]
+
+lemma tower_above {s : ℚ} (hs : 3 ≤ s) (k : ℕ) : (k : ℚ) + 3 ≤ tower s k := by
+  induction k with
+  | zero => simpa [tower] using hs
+  | succ k ih =>
+    rw [tower, Nat.cast_succ]
+    nlinarith [Nat.cast_nonneg (α := ℚ) k]
+
+lemma tower_fixed (k : ℕ) : tower 2 k = 2 := by
+  induction k with
+  | zero => rfl
+  | succ k ih => rw [tower, ih]; norm_num
+
+lemma tower_shift (s : ℚ) (k : ℕ) : tower s (k+1) = tower (s^2 - 2) k := by
+  induction k with
+  | zero => rfl
+  | succ k ih => rw [tower, ih, tower (s^2 - 2) (k+1)]
+
+lemma cubic_integral (r : ℚ) (h : (r^3 - 3*r).den = 1) : r.den = 1 := by
+  have d := Rat.add_den_dvd (r^3-3*r) (3*r)
+  rw [sub_add_cancel, Rat.den_pow, h, one_mul] at d
+  have d' := Rat.mul_den_dvd 3 r
+  have le : r.den^3 ≤ r.den := Nat.le_of_dvd r.den_pos
+    (d.trans (by simpa using d'))
+  have hp := r.den_pos
+  by_contra e
+  have h₂ : 2 ≤ r.den := by omega
+  nlinarith [Nat.mul_le_mul_right r.den (show 4 ≤ r.den^2 by nlinarith)]
+
+/-- No rational cubic trace followed by deep squaring can have bounded
+    denominator and bounded value unless the final trace is two. -/
+theorem force_two (r : ℚ) (k : ℕ)
+    (hd : (tower (r^3 - 3*r) (k+2)).den ≤ 2^(k+2))
+    (hv : tower (r^3 - 3*r) (k+2) ≤ (k : ℚ) + 3) :
+    tower (r^3 - 3*r) (k+2) = 2 := by
+  let s := r^3 - 3*r
+  have hs : s.den = 1 := by
+    change (tower s (k+2)).den ≤ _ at hd
+    rw [tower_den] at hd
+    by_contra e
+    have hp := s.den_pos
+    have hg : 2 ≤ s.den := by omega
+    exact (Nat.not_lt.mpr hd) (lt_of_lt_of_le (Nat.lt_two_pow_self)
+      (Nat.pow_le_pow_left hg (2^(k+2))))
+  have hr := cubic_integral r hs
+  have he : (r.num : ℚ) = r := by simpa [hr] using Rat.num_div_den r
+  have sb : -2 ≤ s ∧ s ≤ 2 := by
+    by_contra! e
+    have hz : (s.num : ℚ) = s := by simpa [hs] using Rat.num_div_den s
+    have ha : 3 ≤ s^2 - 2 := by
+      by_cases h : -2 ≤ s
+      · have hh : (2 : ℤ) < s.num := by exact_mod_cast (show (2 : ℚ) < s.num by rw [hz]; exact e h)
+        have hd' : (3 : ℚ) ≤ s.num := by exact_mod_cast (show (3 : ℤ) ≤ s.num by omega)
+        nlinarith
+      · have hh : s.num < (-2 : ℤ) := by exact_mod_cast (show (s.num : ℚ) < -2 by rw [hz]; linarith)
+        have hd' : (s.num : ℚ) ≤ -3 := by exact_mod_cast (show s.num ≤ (-3 : ℤ) by omega)
+        nlinarith
+    have hbig := tower_above ha (k+1)
+    change tower s (k+2) ≤ _ at hv
+    rw [tower_shift s (k+1)] at hv
+    rw [Nat.cast_succ] at hbig
+    linarith
+  have small : -2 ≤ r ∧ r ≤ 2 := by
+    dsimp [s] at sb
+    constructor
+    · by_contra! hr'
+      nlinarith [mul_neg_of_neg_of_pos (show r+2 < 0 by linarith)
+        (show 0 < (r-1)^2 by nlinarith)]
+    · by_contra! hr'
+      nlinarith [mul_pos (show 0 < r-2 by linarith)
+        (show 0 < (r+1)^2 by nlinarith)]
+  have bounds : -2 ≤ r.num ∧ r.num ≤ 2 := by
+    rw [← he] at small
+    exact_mod_cast small
+  have base : (s^2 - 2)^2 - 2 = 2 := by
+    dsimp [s]
+    rw [← he]
+    obtain ⟨lo,up⟩ := bounds
+    interval_cases r.num <;> norm_num
+  change tower s (k+2) = 2
+  rw [tower_shift s (k+1), tower_shift _ k, base, tower_fixed]
+
+variable {G : Type*} [Group G]
+
+lemma cube_trace (h : SpringerProperty G) (ρ : G →* CM 2) (g : G) :
+    (ρ (g^3)).trace = (ρ g).trace^3 - 3 * (ρ g).trace := by
+  have e := (complex_law h ρ).skein g (g^2)
+  rw [show g⁻¹ * g^2 = g by group, show g * g^2 = g^3 by group, map_pow ρ g 2,
+    pow_trace_two _ (det_one h ρ _)] at e
+  linear_combination e
+
+lemma trace_tower (h : SpringerProperty G) (ρ : G →* CM 2) (g : G)
+    (s : ℚ) (hs : (s : ℂ) = (ρ g).trace) (k : ℕ) :
+    (tower s k : ℂ) = (ρ (g^(2^k))).trace := by
+  induction k with
+  | zero => simpa [tower] using hs
+  | succ k ih =>
+    rw [tower, Rat.cast_sub, Rat.cast_pow, Rat.cast_ofNat, ih, pow_succ, pow_mul,
+      map_pow ρ _ 2, pow_trace_two _ (det_one h ρ _)]
+
+/-- One exact power equation and two explicit height bounds. -/
+theorem deep_root_trace (h : SpringerProperty G) {ρ : G →* CM 2} (hi : Irred ρ)
+    (g : G) (k : ℕ) (q : ℚ)
+    (he : (q : ℂ) = (ρ (g^(3 * 2^(k+2)))).trace)
+    (hd : q.den ≤ 2^(k+2)) (hv : q ≤ (k : ℚ) + 3) : q = 2 := by
+  obtain ⟨r, hr⟩ := rational_trace h hi (by decide) g
+  have hs : ((r^3 - 3*r : ℚ) : ℂ) = (ρ (g^3)).trace := by
+    rw [cube_trace h, Rat.cast_sub, Rat.cast_mul, Rat.cast_pow, Rat.cast_ofNat, hr]
+  have e : q = tower (r^3 - 3*r) (k+2) := by
+    apply Rat.cast_injective (α := ℂ)
+    rw [he, pow_mul, trace_tower h ρ _ _ hs]
+  subst q
+  exact force_two r k hd hv
+
+#print axioms deep_root_trace
+end RootTest
+end
+end Springer
