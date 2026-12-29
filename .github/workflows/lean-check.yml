@@ -21,7 +21,7 @@ jobs:
       matrix:
         include:
           - name: Casas-Alvero formalisation
-            command: lake build Leinster.CasasAlvero.Basic Leinster.CasasAlvero.SupportCount
+            command: lake build Leinster.CasasAlvero.Basic Leinster.CasasAlvero.SupportCount Leinster.CasasAlvero.SupportReduction
           - name: Core foundations
             command: lake build Leinster.Basic Leinster.ArithmeticObstruction
           - name: Divisibility obstruction
