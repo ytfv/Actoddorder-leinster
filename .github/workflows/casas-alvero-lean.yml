@@ -33,6 +33,7 @@ jobs:
           node research/casas-alvero/size5_filter.js
           python3 research/casas-alvero/size5_taylor.py
           python3 research/casas-alvero/size5_residue_filter.py
+          python3 research/casas-alvero/size5_first_order_audit.py
       - name: Compile exact certificates
         run: |
           set -e
