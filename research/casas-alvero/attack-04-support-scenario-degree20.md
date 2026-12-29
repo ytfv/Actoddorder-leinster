@@ -131,4 +131,10 @@ Run the independent checker with:
 python3 research/casas-alvero/support_scenario_degree20.py
 ```
 
+Run its fast regression tests from the research directory with:
+
+```sh
+cd research/casas-alvero && python3 -m unittest test_support_scenario_degree20.py -v
+```
+
 This is an independent arithmetic/resultant cross-check of the first scanner, not a proof-assistant formalisation. The two implementations share the same mathematically derived triangular recurrence, so the theorem-to-equations reduction remains a separate item for human review.
