@@ -3,9 +3,10 @@ import Mathlib
 /-!
 # Kourovka 19.79 — rational characters, descent and the quotient criterion
 
-Starting with the original hypothesis in matrix form, we prove the
-equivalence `quotient_iff_square_powers`. Existence of the indicated
-element remains open. We also prove an overlap estimate for cosets of
+Starting with the original hypothesis in matrix form, we reduce the quotient
+question to two trace equations on a single pair of group elements in
+`quotient_iff_unit_pair`. Existence of that pair remains open. Alternative
+criteria are `quotient_iff_square_powers` and `quotient_iff_power_test`. We also prove an overlap estimate for cosets of
 subgroups without nonidentity unipotents and derive perfectness and an
 infinite family of distinct traces using a 2-adic argument.
 -/
@@ -2371,7 +2372,8 @@ lemma finite_irred_trivial (h : SpringerProperty G) {φ : G →* S}
         exact congrArg (fun X : CM (n+1) => X *ᵥ Powers.V n 1 0) ha
       have ee := congrFun heq (⟨1,by omega⟩ : Powers.I n)
       simpa [Powers.V] using ee
-    exact False.elim (not_finite ℕ (Finite.of_injective _ hinj))
+    let _ : Finite ℕ := Finite.of_injective _ hinj
+    exact False.elim (not_finite ℕ)
 
 namespace FiniteAction
 variable {R : Type*} [Monoid R] [Finite R]
@@ -2383,6 +2385,7 @@ def D (f : G →* R) (g : G) : (R → ℂ) →ₗ[ℂ] (R → ℂ) where
   map_add' := by intro a b; funext x; simp; ring
   map_smul' := by intro c a; funext x; simp [mul_sub]
 
+omit [Finite R] in
 lemma D_mul (f : G →* R) (x y : G) (v : R → ℂ) :
     D f (x*y) v = D f x (D f y v) := by
   funext z
@@ -2403,7 +2406,8 @@ lemma least (f : G →* R) (r : R) (hr : r ≠ 1) :
       smul_mem' := by intro a b hb; exact (congrArg (a • ·) hb).trans (smul_zero _) }
   have gl : Good f L := by
     refine ⟨⟨fun x => if x = r then 1 else 0, ?_, ?_⟩, fun _ h => h, ?_⟩
-    · exact if_neg (Ne.symm hr)
+    · change (if (1 : R) = r then (1 : ℂ) else 0) = 0
+      simp [Ne.symm hr]
     · intro h
       simpa using congrFun h r
     · intro g v _
@@ -2416,6 +2420,7 @@ lemma least (f : G →* R) (r : R) (hr : r ≠ 1) :
   rw [hd]
   exact Nat.find_min' ex ⟨K,hk,rfl⟩
 
+omit [Finite R] in
 lemma fixed_zero [Group.IsPerfect G] (f : G →* R) (hs : Function.Surjective f)
     (v : R → ℂ) (hz : v 1 = 0) (hv : ∀ g, D f g v = v) : v = 0 := by
   have add (x y : G) : v (f (x*y)) = v (f x) + v (f y) := by
@@ -2552,10 +2557,8 @@ lemma no_surjection (h : SpringerProperty G) {φ : G →* S}
 theorem no_finite_images (h : SpringerProperty G) {φ : G →* S}
     (hu : U 1 ∈ φ.range) (hj : J ∈ φ.range)
     (f : G →* R) (g : G) : f g = 1 := by
-  have hs : Function.Surjective f.rangeRestrict := by
-    rintro ⟨_,a,rfl⟩
-    exact ⟨a,rfl⟩
-  exact congrArg Subtype.val (no_surjection h hu hj f.rangeRestrict hs (f.rangeRestrict g))
+  exact congrArg Subtype.val (no_surjection h hu hj f.mrangeRestrict
+    f.mrangeRestrict_surjective (f.mrangeRestrict g))
 
 #print axioms no_finite_images
 end
