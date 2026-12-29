@@ -124,3 +124,10 @@ These pure powers certify zero-dimensionality. Each resultant is weighted-homoge
 - Exact Groebner calculation completed for degree 5: 26 basis elements; leading monomials include \(a_1^{10},a_2^7,a_3^5\).
 - Degree 6 Groebner computation was interrupted before completion; no degree-6 result is claimed.
 - The degree-4 hand proof and degree-5 computational result are new entries in this workspace, not a resolution of the general conjecture.
+
+
+## Degree 20: current focused attack
+
+The support-size-three stratum has been reduced to univariate gcd tests and excluded for all 760 supports compatible with the older degree-20 root-multiplicity bound (M\le10). The calculation has a degree-preserving modular certificate modulo 65521; see [Degree20SupportThree.md](Degree20SupportThree.md) and the reproducible [certificate script](support_three_modular_certificate.py).
+
+This is a computer-assisted partial result, not a proof of the full degree-20 case. Support sizes four and above remain open in this workspace, and the support-three computation still needs an independent second-CAS audit.
