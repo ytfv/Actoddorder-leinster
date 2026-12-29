@@ -43,7 +43,18 @@ In particular, since \(T\) is symmetric,
 \[
 TU^\top=TV^\top=0.
 \]
-Thus \(T\) annihilates the subspace
+There is one further useful compatibility: the first five block equations say
+\[
+B^2+B=\operatorname{diag}(0,0,T).
+\]
+The matrix \(B^2+B\) commutes with \(B\), so its mixed-block commutator gives
+\[
+TW=WT.
+\]
+Also \(\operatorname{row}(U)\) and \(\operatorname{row}(V)\) are \(W\)-invariant by
+\(UW=(I+X)U\) and \(VW=(I+Y)V\); the all-ones row is sent to zero by symmetry and \(W\mathbf1=0\). Thus \(S\) is \(W\)-invariant, and the quotient operator induced by \(W\) on \(\mathbb F_2^M/S\) is compatible with the induced defect form.
+
+In particular, \(T\) annihilates the subspace
 \[
 S:=\operatorname{row}(U)+\operatorname{row}(V)+\langle\mathbf1\rangle
 \subseteq \mathbb F_2^M.
