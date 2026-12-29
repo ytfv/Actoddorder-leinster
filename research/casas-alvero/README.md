@@ -141,3 +141,8 @@ Primary source and provenance: V. Jandhyala, [Root multiplicities of hypothetica
 
 
 **Literature correction:** Castryck–Laterveer–Ounaïes, Theorem 13, already establish at least five distinct roots for every complex CA polynomial. See [arXiv:1208.5404](https://arxiv.org/abs/1208.5404). The four-root calculation above is a reproducibility check only. Jandhyala's [degree-20 multiplicity preprint](https://hexagonmath.org/2612.04894v1) is not peer reviewed. Its author's current page reports two independent implementations, mutation testing and internal review, but our independent audit is incomplete; the M ≤ 6 claim therefore remains conditional in this research track.
+
+
+## Independent standard-library six-root audits
+
+The (5,3,3,3,3,3) and (10,2,2,2,2,2) six-root profiles now have standard-library-only sparse Buchberger audits that track and directly verify explicit F_19 Bezout identities for all 673 chart/witness systems in each profile. The second-profile audit is documented in [Attack 13](attack-13-independent-10-2-audit.md) and implemented in `degree20_six_root_10_2_independent_buchberger.py`. These are independent finite-field arithmetic checks, not formal proofs of the p-adic transfer lemma and not exclusions of the remaining 88 profiles.
