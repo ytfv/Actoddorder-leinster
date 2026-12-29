@@ -29,6 +29,10 @@ then
 so \(r\geq\lceil20/6\rceil=4\). Thus the multiplicity theorem forces at
 least **four distinct roots**, not five.
 
+In characteristic zero, the order-one common-root condition
+\(\gcd(f,f')\ne1\) also forces at least one repeated root. Combining these
+necessary conditions gives **281** integer-partition profiles.
+
 The earlier working note in this conversation asserted at least five roots
 and quoted 276 profiles. That was too strong: 276 is the count only after
 adding the extra restriction \(r\geq5\), which is not a consequence of
@@ -42,8 +46,9 @@ counting multiplicity parts. Keep these notions separate.
 ## Exact enumeration
 
 A profile is a nonincreasing tuple of positive integers summing to 20, with
-each part at most 6. The number of parts is the number of distinct roots.
-The exact generator and unit tests are:
+each part at most 6, at least four parts, and at least one part at least 2.
+The last condition is forced by the order-one derivative condition. The
+exact generator and unit tests are:
 
 - `degree20_profiles.py`
 - `test_degree20_profiles.py`
@@ -66,9 +71,10 @@ that such a profile is compatible with the Casas–Alvero witness equations.
 ## What this does not accomplish
 
 The 281 profiles are only possible multiplicity partitions after applying
-Theorem B. They do not enumerate the derivative-witness assignments, impose
-the common-root equations, or replace Jandhyala's 26 checks. In particular,
-this count is not a new reduction of the degree-20 problem.
+Theorem B and the order-one condition. They do not enumerate the
+derivative-witness assignments, impose the common-root equations, or replace
+Jandhyala's 26 checks. In particular, this count is not a new reduction of
+the degree-20 problem.
 
 The useful next task is to recover the exact 26-check case split from
 Jandhyala's paper and archived code, then independently audit whether a
