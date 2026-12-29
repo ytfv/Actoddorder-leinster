@@ -1,6 +1,6 @@
 # Attack 12 — exact six-root chart exclusion for \(14+2+1+1+1+1\)
 
-**Result:** the chart \\(1,1,1,1,2,14\\) is excluded by 776 exact modular unit-ideal certificates. A second chart, \\(14,2,1,1,1,1\\), is excluded separately in [Attack 13](attack-13-profile14-centroid14-chart.md). The remaining five charts of this profile are not covered here. This is not a complete six-root exclusion, a degree-20 proof, or a solution of the unrestricted Casas–Alvero conjecture.
+**Result:** the chart \(1,1,1,1,2,14\) is excluded by 776 exact modular unit-ideal certificates. A second chart, \(14,2,1,1,1,1\), is excluded separately in [Attack 13](attack-13-profile14-centroid14-chart.md). The remaining five charts of this profile are not covered here. This is not a complete six-root exclusion, a degree-20 proof, or a solution of the unrestricted Casas–Alvero conjecture.
 
 ## 1. The chart
 
