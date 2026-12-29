@@ -1,6 +1,6 @@
 # Degree 20: first support-four exclusions
 
-**Status:** exact hand reductions plus symbolic resultants fully exclude 29 support quadruples: {1,2,3,u} for u=4,...,18, and {1,2,4,u} for u=5,...,18. The singular Cramer branch and the coincident-witness branch are now excluded uniformly for all 680 supports. The generic branch away from \(z=0,1\) remains open for the other 664 supports.
+**Status:** exact hand reductions plus symbolic resultants fully exclude 29 support quadruples: {1,2,3,u} for u=4,...,18, and {1,2,4,u} for u=5,...,18. The singular Cramer branch and the coincident-witness branch are now excluded uniformly for all 680 supports. The generic branch away from \(z=0,1\) remains open for the other 651 supports.
 
 ## 1. General setup
 
