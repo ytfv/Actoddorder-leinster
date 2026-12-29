@@ -132,3 +132,47 @@ Writing the non-centroid roots as \(1+19u_j\) gives the exact first-moment condi
 with one \(u_j=0\) from the normalized root 1. This gives local coordinates for a future higher-precision attack. It is a separate p-adic normalization from the p=5 transfer; the two sets of residue classes must be joined by characteristic-zero root identities, not by equating residue labels.
 
 This sharpening is a necessary local description, not an exclusion. The remaining task is to express all derivative-witness conditions in the \(u_j\) and combine them with the p=5 incidence data and the other prime reductions.
+
+
+## 9. Common p=5/p=19 root coordinates
+
+The latest extension to [degree20_p19_simple_root.md](../../research/casas-alvero/degree20_p19_simple_root.md) observes that the p=5 scaling root is also p=19-minimal: after the centroid-centred p=19 normalisation every non-centroid root is a unit congruent to 1. The same characteristic-zero coordinate normalisation can therefore be used at both primes.
+
+With non-centroid roots \(x_j=1+19u_j\), define
+\[
+P(U)=\prod_{j=1}^{19}(U-u_j),\qquad
+f(1+19U)=19^{19}(1+19U)P(U).
+\]
+The p=5 quartic \(V_\ell\) determines the exact reduction
+\[
+\bar P(U)=\frac{V_\ell(1+4U^5)}{4(1+4U)}.
+\]
+The three resulting factors are
+\[
+\begin{array}{c|c}
+V_\ell(T)&\bar P(U)\\ \hline
+T(T-1)^2(T-2)&U^{10}(U-1)^4(U-4)^5\\
+T(T-1)(T-3)^2&U^5(U-1)^4(U-3)^{10}\\
+T^2(T-1)(T+1)&U^5(U-1)^9(U-2)^5.
+\end{array}
+\]
+For a non-centroid witness \(u_j\) to order \(i\), the exact Hasse equation is
+\[
+(1+19u_j)D_U^{[i]}P(u_j)+19D_U^{[i-1]}P(u_j)=0.
+\]
+For a centroid witness, it is \(D_U^{[i-1]}P(-1/19)=0\). These formulas preserve the identity of the characteristic-zero witness root. This is a common-coordinate reduction, not yet an elimination of the \(u_j\).
+
+## 10. Every degree-20 support-three stratum is excluded
+
+The new [support-three reduction note](../../research/casas-alvero/degree20_support_three.md) combines the p=5 witness gcds with the simple-centroid and support lower bounds. It reduces the 816 possible three-element supports to 17:
+\[
+\{1,5,15\},\qquad
+\{1,10,k\}\quad (k=2,\ldots,9,11,\ldots,18).
+\]
+After scaling to make the linear coefficient 1, every candidate is represented by
+\[
+f_{j,k}(X)=X^{20}+X+BX^j+CX^k.
+\]
+For each support, the three necessary resultant equations at orders \(1,j,k\), after dividing by their forced coefficient factors, generate the unit ideal in \(\mathbb Q[B,C]\). The exact verifier is [degree20_support_three_groebner.py](../../research/casas-alvero/degree20_support_three_groebner.py); it uses SymPy over \(\mathbb Q\), grevlex order, and F5B. The branch CI reruns all 17 calculations.
+
+Consequently, conditional on the cited support and p=5 structural reductions, a degree-20 counterexample must have at least four nonzero lower coefficients. This is a genuine finite exclusion of the whole support-three case, but it does not address support sizes \(4,\ldots,18\), and the Gröbner computation is not yet formalized in Lean or accompanied by compact Bézout multipliers.
