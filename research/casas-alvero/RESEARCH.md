@@ -102,3 +102,8 @@ The all-support argument is recorded in [degree20-linear-coefficient-obstruction
 ## Degree 20: support-size-four exclusion and next frontier
 
 The elementary modular support filter leaves eight intermediate four-index supports; their exact census is recorded in [degree20-four-support-candidates.md](degree20-four-support-candidates.md) and reproduced by [degree20-four-support-census.py](degree20-four-support-census.py). The stronger argument in [sparse_four_support.md](sparse_four_support.md), with its exact finite-field checker [sparse_four_support.js](sparse_four_support.js), excludes all eight. Consequently every nontrivial centered degree-20 CA polynomial must have at least five nonleading nonzero coefficients. The next support size to attack is five. This is still a finite subclass exclusion, not a degree-20 solution.
+
+
+## Candidate theorem: bounded distinct-root finiteness
+
+[bounded_distinct_root_finiteness.md](bounded_distinct_root_finiteness.md) records a proposed theorem that, for each fixed $R$, nontrivial complex Casas–Alvero polynomials with at most $R$ distinct roots occur in only finitely many degrees. The proof combines a finite-cover obstruction for Appell polynomial sequences with a multiscale normalization of root clusters, then treats the one-divergent-multiplicity case by a constructibility argument. This is a potentially substantial asymptotic restriction, but it is not a solution of the unrestricted conjecture. Treat it as a candidate theorem pending hostile line-by-line audit, external literature/priority checking, and formalization; the document explicitly does not claim external peer review.
