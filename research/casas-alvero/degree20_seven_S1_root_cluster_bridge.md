@@ -337,10 +337,23 @@ condition.
 
 ### The case \(C\ne0\)
 
-Every one of the six scaled witness residues is a nonzero root of
-\(P_C(Z)=Z^{17}+Z+C\), because a witness equal to 1 would force the
-constant coefficient of \(F\) to vanish. In particular \(a,c,d,e\) are
-roots. From (20),
+Each scaled witness residue is either zero (the corresponding
+characteristic-zero witness is exactly 1) or a root of
+$P_C(Z)=Z^{17}+Z+C$. If a witness is not exactly 1, its
+displacement is a root of $g$, hence its scaled reduction is a root
+of $F$ modulo 19. Conversely, a nonzero displacement cannot reduce
+to zero because $P_C(0)=C$ is nonzero.
+
+We already know $a$ is nonzero, so it is a root. Equation (20) gives
+$c+d=2a$. Neither $c$ nor $d$ can be zero. If $c=0$, then
+$d=2a$; comparing $P_C(d)=P_C(a)=0$ gives $a^{16}=2$. The constant
+equation then gives $e=12a$, but
+$P_C(e)/a=2\cdot12^{17}+12-3=6$ modulo 19, a contradiction.
+If $d=0$, then $c=2a$, $a^{16}=2$, and $e=9a$, but
+$P_C(e)/a=2\cdot9^{17}+9-3=2$ modulo 19, again a contradiction.
+The case $c=d=0$ contradicts $c+d=2a$. The residual script checks
+these exact values. Thus $a,c,d$ are all nonzero roots, and the
+subtractions below are justified. From (20),
 \[
 d=2a-c.
 \]
@@ -391,19 +404,29 @@ The derivative of \(P_C\) at \(a\) is nonzero. Indeed, if
 \[
 10\cdot9^{17}=18\ne2\pmod{19}.
 \]
-The equation \(P_C(e)=0\) with \(x=1\) gives
-\[
-e=a(t-1),\qquad t(t-1)^{17}=2.
-\tag{25}
-\]
-Since \(a,c,d\) are roots of the same integral polynomial \(F\), and their
-common residue is a simple root of \(\bar F\), Hensel uniqueness now proves
-that their actual lifts coincide exactly. This is the step that allows the
-linear centroid term to be controlled: after setting the actual
-\(U_3=U_{10}=U_{12}\), its coefficient is divisible by 19 because
-\(14+12+12=38\equiv0\pmod{19}\); the other three linear coefficients are
-also divisible by 19.
+The constant equation gives $e=a(t-1)$ regardless of whether the
+index-14 witness is exactly 1. There are two cases.
 
+- If $e$ is nonzero, it is a root of $P_C$, so
+  $t(t-1)^{17}=2$. The exact resultant checks cover the case
+  where both $b,f$ are nonzero roots. They also separately cover
+  $b=0,f\ne0$ and $f=0,b\ne0$; if both are zero, the quadratic
+  residual is $6a^2$, which is nonzero.
+- If $e=0$, then $t=1$ and the scaled residual polynomial for the
+  remaining two witnesses is $Z^{17}+Z-2$. Each of $b/a$ and
+  $f/a$ is either zero or a root of this polynomial. The checker
+  encodes these alternatives by the ideal
+  $(x(x^{17}+x-2), y(y^{17}+y-2), 6+8x^2+3x+y^2)$
+  and verifies that its Groebner basis over GF(19) is the unit ideal.
+
+In both cases the common residue $a$ is a simple root of $P_C$.
+For $e=0$, the derivative is $17\cdot1+1=18$; for $e$ nonzero,
+$t(t-1)^{17}=2$ rules out $t=10$, the only repeated-root value,
+because $10\cdot9^{17}=18$, not 2, modulo 19. Therefore Hensel
+uniqueness gives the exact equality $U_3=U_{10}=U_{12}$. This
+controls the linear centroid term: its coefficient sum is
+$14+12+12=38$, divisible by 19, and the other three linear
+coefficients are also divisible by 19.
 It remains to show that the quadratic centroid residual cannot vanish.
 After the exact equality \(a=c=d\), (19) becomes
 \[
