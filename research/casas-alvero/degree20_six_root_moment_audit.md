@@ -55,8 +55,8 @@ The exact Gröbner script degree20_six_root_groebner_exclusion.py checks one rep
 Run:
 ~~~sh
 python research/casas-alvero/degree20_six_root_moment_audit.py
-python research/casas-alvero/degree20_six_root_groebner_moment.py --shard 0 --shards 4
+python research/casas-alvero/degree20_six_root_groebner_moment.py --shard 0 --shards 16
 ~~~
-The first command is a fast equation-generation audit. The second is one quarter of the exact rational Gröbner scan; the dedicated workflow runs all four shards.
+The first command is a fast equation-generation audit. The second is one sixteenth of the exact rational Gröbner scan; the dedicated workflow runs all sixteen shards.
 
 Even a successful four-shard scan excludes only the profile \((1,1,2,5,5,6)\) within the stated normal form. Its use for all degree-20 six-root candidates still depends on the upstream p-adic residue-fibre reductions and the proposed global root-multiplicity bound \(M\le6\). Those characteristic-zero transfer and multiplicity-bound inputs are not formalized by this audit. The unrestricted Casas–Alvero conjecture is not claimed solved.
