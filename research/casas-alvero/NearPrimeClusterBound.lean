@@ -135,4 +135,60 @@ theorem CA_binomial_support (P : K[X])
 
 #print axioms CA_binomial_support
 
+
+/-- The multiplicity mass of a centered root cluster in a factorized
+Hasse–CA polynomial must be a binomial-allowed exponent. Thus in CharP p
+it is a base-p digit submask of the degree, by Lucas. -/
+theorem centered_cluster_binomial_nonzero {ι : Type*} [Fintype ι]
+    [DecidableEq ι] [DecidableEq K] (b : ι → K) (m : ι → ℕ)
+    (hCA : ∀ j : ℕ, 0 < j → j < ∑ i, m i → ∃ w : K,
+      (∏ i, (X-C (b i))^(m i)).eval w=0 ∧
+      (hasseDeriv j (∏ i, (X-C (b i))^(m i))).eval w=0) :
+    ((∑ i, m i).choose (∑ i ∈ (Finset.univ : Finset ι).filter (fun i => b i=0), m i) : K) ≠ 0 := by
+  classical
+  let s := (Finset.univ : Finset ι).filter (fun i => b i=0)
+  let t := (Finset.univ : Finset ι).filter (fun i => ¬b i=0)
+  let M := ∑ i ∈ s, m i
+  let F : K[X] := ∏ i, (X-C (b i))^(m i)
+  let G : K[X] := ∏ i ∈ t, (X-C (b i))^(m i)
+  have hFn : F.natDegree=∑ i,m i := by
+    unfold F
+    rw [natDegree_prod_of_monic]
+    · simp
+    · intro i _
+      exact (monic_X_sub_C (b i)).pow _
+  have hsplit : F=X^M*G := by
+    unfold F G M
+    have h := Finset.prod_filter_mul_prod_filter_not (Finset.univ : Finset ι)
+      (fun i => b i=0) (fun i => (X-C (b i))^(m i))
+    rw [← h]
+    change (∏ i ∈ s, (X-C (b i))^(m i)) * (∏ i ∈ t, (X-C (b i))^(m i)) = _
+    congr 1
+    rw [← Finset.prod_pow_eq_pow_sum]
+    apply Finset.prod_congr rfl
+    intro i hi
+    have h_i : b i=0 := (Finset.mem_filter.mp hi).2
+    rw [h_i, C_0, sub_zero]
+  have hG0 : G.coeff 0 ≠ 0 := by
+    rw [coeff_zero_eq_eval_zero]
+    unfold G
+    rw [eval_prod]
+    apply Finset.prod_ne_zero_iff.mpr
+    intro i hi
+    have hib : b i≠0 := (Finset.mem_filter.mp hi).2
+    simp [eval_pow, hib]
+  have hc : F.coeff M ≠ 0 := by
+    rw [hsplit]
+    have hh : (X ^ M * G).coeff M = G.coeff 0 := by
+      simpa only [zero_add] using coeff_X_pow_mul G M 0
+    rw [hh]
+    exact hG0
+  intro hchoose
+  apply hc
+  apply CA_binomial_support F (fun j hj hjn => hCA j hj (by rwa [hFn] at hjn)) M
+  rw [hFn]
+  exact hchoose
+
+#print axioms centered_cluster_binomial_nonzero
+
 end CasasAlvero.NearPrimeClusterBound
