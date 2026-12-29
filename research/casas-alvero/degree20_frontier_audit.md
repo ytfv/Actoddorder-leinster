@@ -1,42 +1,66 @@
-# Degree-20 frontier audit: support size versus root multiplicity
+# Degree-20 frontier audit: coefficient support and root multiplicity
 
-**Status:** research planning correction based on the current branch and Jandhyala's December 2026 multiplicity paper. No new exclusion theorem is claimed.
+**Status: corrected scope audit.** This note separates two independent restrictions and records exactly what the current repository has, and has not, excluded. It is not a degree-20 proof.
 
-## 1. Two different parameters
+## 1. Coefficient-support restriction
 
-The support size in the centered form
-[
-f(X)=X^{20}+\sum_{m\in S}a_mX^{20-m}
-]
-is (|S|), the number of nonzero nonleading coefficients. A root multiplicity (M) is the multiplicity of one particular root of (f). These parameters are not interchangeable.
+After the standard centred normalisation, write
 
-The existing exact support work excludes (|S|\le5), so any degree-20 counterexample would have at least six nonleading nonzero coefficients. This does **not** imply that a root has multiplicity at least six, or that a root-multiplicity case has been eliminated.
+    f(X) = X^20 + sum_{j=1}^{18} a_j X^j,
+    S = {j in {1,...,18} : a_j != 0}.
 
-## 2. What the December 2026 multiplicity theorem gives
+The literature-derived support reduction in SupportReduction.md rules out support sizes one and two. Thus a hypothetical degree-20 counterexample must have |S| >= 3. It does **not** rule out support sizes three, four, or five.
 
-Jandhyala, *Root multiplicities of hypothetical Casas–Alvero counterexamples: degree twenty and the degrees (8p^a)*, arXiv:2612.04894v1 (December 2026), proves that every root of a hypothetical degree-20 counterexample has multiplicity at most six. The paper's degree-20 computation handles multiplicities (7,8,9,10); it leaves the possibility (M\le6).
+The present support-size-three experiment has
 
-Thus the residual degree-20 problem includes all possible maximum-multiplicity cases (M=2,3,4,5,6) (a nontrivial polynomial has at least two distinct roots). Excluding the (M=6) case alone would not settle degree 20: one must still exclude (M\le5), unless a separate argument proves that every counterexample has a root of multiplicity six.
+    binomial(18,3) = 816
 
-## 3. Relation to the current multiplicity-six checkpoint
+possible supports. Degree20SupportExperiments.md records six individual supports for which the exact SymPy Groebner computation reported the unit ideal:
 
-[degree20_m6_lifting_checkpoint.md](degree20_m6_lifting_checkpoint.md) is a proposed attack on the (M=6) case. Its own status correctly says that the verifier must be reconstructed and independently reproduced, and that (M\le5) remains open. Keep its reported mask counts provisional until the exact recurrence, compatibility filter, precision bounds and all complete assignments are independently checked.
+- {1,2,3}
+- {1,5,10}
+- {4,9,15}
+- {1,2,4}
+- {1,3,5}
+- {2,3,4}
 
-The checkpoint is not a continuation of Jandhyala's proof of (M\le6): it is an attempt to eliminate the remaining equality case (M=6).
+The computation for {8,12,18} timed out and is not an exclusion. Consequently, 809 of the 816 supports have not been run in the recorded batch, and one additional support remains unresolved after a timeout. No support of size four or larger has been covered by a complete support-by-support classification in the current log.
 
-## 4. Required coverage matrix
+**Correction to earlier wording:** the statement that the existing exact support work excludes |S| <= 5, or that support size six is the first remaining case, is unsupported and false as a description of the current files. The verified literature reduction only gives |S| >= 3; the repository has six reported support-three computations, not an exclusion of all support-three strata.
 
-A degree-20 proof must cover both independent stratifications:
+The six reported unit-ideal outcomes should be rerun from support_stratum.py and recorded with reproducible output (ideally explicit Groebner or ideal-membership certificates) before being treated as a durable proof package. A timeout is neither a positive solution nor a negative result. Even a non-unit ideal needs further analysis to determine whether it has a point on the coefficient torus satisfying the original equations.
 
-| Stratification | Already established | Still required |
-|---|---|---|
-| Coefficient support (|S|) | (|S|\le5) excluded by the current research files | (|S|\ge6) |
-| Maximum root multiplicity (M) | (M\ge7) excluded by Jandhyala; (M\le6) necessary | Exclude (M=2,3,4,5,6) |
+## 2. Root-multiplicity restriction
 
-The rows overlap but neither subsumes the other. A successful proof may combine them, but it must show that every remaining intersection of strata is covered.
+The December 2026 preprint by Vamshi Jandhyala, *Root multiplicities of hypothetical Casas-Alvero counterexamples: degree twenty and the degrees 8p^a*, gives a computer-assisted upper bound of six on every root multiplicity of a hypothetical degree-20 counterexample. The paper uses reductions at several primes and two independent implementations. This is published/preprint input, not a theorem formalised in this repository.
 
-## 5. Immediate mathematical target
+The classical lower bound recalled in the Marashdeh support paper is that a counterexample has at least five distinct roots. Thus a degree-20 counterexample would have a multiplicity partition of 20 with at least five parts, each part at most six. Since the order-one derivative condition forces a repeated root, the maximum root multiplicity lies between two and six.
 
-The next degree-20 attack should not stop after the (M=6) lifting computation. Build a parallel exact classification for (M\le5), starting from the same normalized Hasse-derivative recurrence and keeping the exact nonvanishing conditions that certify the root multiplicity. The p-adic reductions at 2, 5, 17 and 19 should be used only where their hypotheses are verified for the chosen multiplicity; the (m\ge7) reductions in Jandhyala's paper cannot simply be copied to (m\le5).
+Keep this parameter distinct from coefficient-support size. A bound on the multiplicity of each root does not imply a bound on the number of nonzero coefficients in the centred form, and a support calculation does not by itself eliminate a multiplicity partition.
 
-All finite enumerations must be complete, with exact arithmetic and independently reproducible outputs. A residue solution is only a necessary condition; it is not a characteristic-zero counterexample. Conversely, a modular survivor is not evidence that a characteristic-zero example exists.
+There is also a separate recycled-root restriction: the Marashdeh reduction rules out a counterexample using only one or two recycled roots, so at least three distinct roots must occur as derivative witnesses. This witness count must not be conflated with the total number of distinct roots or with the number of parts in the root-multiplicity partition.
+
+## 3. What a degree-20 proof still has to cover
+
+A proof must cover every intersection of the remaining strata, not just one convenient slice:
+
+- coefficient supports of sizes 3 through 18;
+- root-multiplicity profiles with at least five parts and all parts at most six (with at least one repeated root);
+- derivative-witness assignments using at least three recycled roots, including repeated and non-injective assignments.
+
+The support and multiplicity restrictions may interact, but the project must prove the interaction it uses. In particular, it is not valid to eliminate the maximum-multiplicity-six case and infer degree 20 unless the cases with maximum multiplicity two through five are also covered.
+
+## 4. Immediate reproducible targets
+
+1. Complete the 816-case support-three classification, with exact per-support status and independently checkable certificates for every claimed unit-ideal case.
+2. Extend the computation to support sizes four and above, or find a structural theorem that handles them uniformly.
+3. Build exact witness-assignment systems that retain the root-multiplicity equations and the three-recycled-root constraint. Do not assume witnesses are distinct unless a separate argument proves it.
+4. Check every local-to-global or modular lifting step: a residue-field classification is only a necessary condition unless the relevant characteristic-zero lifting argument is proved.
+
+Relevant repository files:
+- SupportReduction.md — literature-derived support and recycled-root constraints.
+- Degree20SupportExperiments.md — the six reported support-three unit-ideal calculations and one timeout.
+- Degree20CombinedConstraints.md — an initial proposal for combining root and coefficient constraints.
+- degree20_p5_low_multiplicity.py — exact classification of the degree-four Hasse-CA reductions in characteristic five.
+
+None of these items establishes degree 20, let alone the unrestricted conjecture.
