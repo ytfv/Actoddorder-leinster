@@ -7,7 +7,7 @@ for each of the 31 nonempty subsets assigned x, we form F(x)=f(1) and
 J(x)=f(x). A prime with both degrees preserved and gcd(F,J)=1 certifies
 that this assignment is impossible over characteristic zero.
 """
-from math import comb
+from math import comb, isqrt
 
 SUPPORTS = [
     (2, 3, 4, 10, 12, 19),
@@ -29,6 +29,20 @@ PRIMES = (1009, 1013, 1019, 1021, 1031, 1033, 1039, 1049, 1051,
           1061, 1063, 1069, 1087, 1091, 1093, 1097, 1103, 1109,
           1117, 1123, 1129, 1151, 1153, 1163, 1171, 1181, 1187,
           1193, 1201)
+
+def is_prime(n):
+    if n < 2:
+        return False
+    if n % 2 == 0:
+        return n == 2
+    for divisor in range(3, isqrt(n) + 1, 2):
+        if n % divisor == 0:
+            return False
+    return True
+
+
+# The modular gcd certificates are valid over fields only.
+assert all(is_prime(prime) for prime in PRIMES)
 
 
 def trim(poly):
