@@ -90,7 +90,7 @@ The theorem \(m_j\leq6\) leaves exactly 282 unordered integer partitions of 20 w
 (6,6,6,2),\quad(6,6,5,3),\quad(6,6,4,4),\quad
 (6,5,5,4),\quad(5,5,5,5).
 \]
-The exact enumeration is implemented in [degree20_multiplicity_profiles.py](degree20_multiplicity_profiles.py) and regression-tested.
+The exact enumeration is implemented in [degree20_multiplicity_profiles.py](degree20_multiplicity_profiles.py) and regression-tested. The five four-root profiles have now been excluded by [Attack 04](attack-04-four-root-exclusion.md), using only the order-19, order-18 and order-17 conditions. There are 18 five-root profiles, which form the next target.
 
 ## 5. Concrete next attack
 
@@ -110,4 +110,4 @@ Do not brute-force complex numerical roots and infer nonexistence from failure t
 
 The reduction (*) packages every high-order witness condition into elementary symmetric functions of the root-difference multiset, with degree index \(s=20-k\) independent of the multiplicity of the witness root. This makes the residual problem naturally a finite family of symmetric polynomial systems indexed by multiplicity profiles and witness assignments.
 
-The first target should be the five four-root profiles, where after normalisation there are only two free root coordinates before the centroid constraint and the equations. If those are excluded cleanly, proceed to five-root profiles, not to an undirected search over all coefficient vectors.
+The four-root profiles are excluded in Attack 04 by reducing the order-18 and order-17 conditions to coprime univariate polynomials. The next target is the 18 five-root profiles: after centroid and affine normalization, these give two free coordinates. Proceed profile by profile and use exact elimination certificates, not an undirected search over all coefficient vectors.
