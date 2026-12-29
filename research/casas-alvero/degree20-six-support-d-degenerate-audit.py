@@ -72,8 +72,13 @@ assert_constant_one(sp.gcd(H_b, R_e), "d=0,e!=0,1 resultant/H_b")
 g_e1 = sp.gcd(H_b, poly(B_b - 15, b)).monic()
 assert_constant_one(g_e1, "d=0,e=1")
 
-# b=0 is impossible: Q(0,0,B)=0 forces B=18, but P(0)=B.
+# b=0 forces B=18. The zero b-coordinate is not required to be a
+# root of P; instead a=-1 and c=1 are nonzero, and the other nonzero
+# coordinate e would have to satisfy both P(e)=0 and B_e=18.
 assert int(poly(B_b, b).eval(0)) % p == 18
+P_e_B18 = poly(Pfun(e, 0, 18), e)
+B_e_minus_18 = poly(B_e - 18, e)
+assert_constant_one(sp.gcd(P_e_B18, B_e_minus_18), "d=0,b=0")
 # a=0 means 2b-1=0, hence b=10. Then Q forces B=1; no e
 # simultaneously satisfies B_e=1 and P(e;A=0,B=1)=0.
 P_e_B1 = poly(Pfun(e, 0, 1), e)
