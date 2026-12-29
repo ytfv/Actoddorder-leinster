@@ -15,7 +15,7 @@ permissions:
   contents: read
 concurrency:
   group: casas-alvero-lean
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   lean:
     runs-on: ubuntu-latest
