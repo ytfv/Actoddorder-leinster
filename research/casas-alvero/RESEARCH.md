@@ -659,3 +659,17 @@ The new note [third-band cofactor-residue-two lift](prime_power_third_band_resid
 The appended first-digit audit is deliberately negative: in the remaining odd-prime quotient cases \(N\equiv-1\pmod p,\ c=0\), and \(N^2-2N-1\equiv0\pmod p,\ c\ne0\), the same reduced subtraction identity becomes \(0=0\) or an exact identity, respectively. Hence the first residue digit is exhausted there; further progress needs a higher \(p\)-adic digit or another marked derivative. The \(p=3,\ N\equiv2,\ c=0\) split-light branch also remains. See §6 of the linked note.
 
 This is a stronger necessary deficiency bound in one third-band residue class, **not** a proof of the unrestricted conjecture. The unbounded-\(r\) obstruction and the range \(\delta\ge3q\) remain. The earlier prime_power_q_plus_two_moment_dichotomy.md is a redundant subcritical audit because \(q+2<2q\) for \(q\ge3\); it is not new progress.
+
+
+## Latest obstruction audits: first nonzero word break and surviving p-adic residues
+
+The newest branch commits add two useful diagnostics to the remaining general cases:
+
+- [hypothesis_L_added_root_and_marked_break_audit.md](hypothesis_L_added_root_and_marked_break_audit.md) identifies \(Q_{i,\mathbf c}\) exactly as a Hasse derivative of \((1-c_iX)P(X)\). At \(\mathbf c=\mathbf1\), all conditions use one common appended root \(1\); at a general grid point, the appended roots \(c_i^{-1}\) vary independently. It also proves that zero-valued breaks permit a local word-entry merge, but the first actual change of selected centre necessarily has
+  \[
+  \Gamma_{n-s+1}(p)=-\binom ns(a-b)^s\ne0.
+  \]
+  Therefore the merge operation cannot cross the first change of centre. The one-break word theorem is all-degree, but arbitrary switching words are not reduced to it.
+- [prime_power_third_band_residue_two_lift.md](prime_power_third_band_residue_two_lift.md) and [prime_power_third_band_residue_two_lift_audit.py](prime_power_third_band_residue_two_lift_audit.py) leave a precisely stated family of possible residues after the cofactor-one and cofactor-two lifts. The newest [prime_power_third_band_residue_two_lift.md](prime_power_third_band_residue_two_lift.md) companion calculation in [the residue audit](prime_power_third_band_residue_two_lift.md) shows the first mod-\(p\) digit equation is tautological in both remaining odd-prime branches: \(N\equiv-1\pmod p\) with split-light witness, and \(N^2-2N-1=0\pmod p\) with nonzero linear quotient. Those cases need a higher \(p\)-adic digit or a different derivative index; the first digit gives no further contradiction.
+
+These do not close the root-count gap. In the p-adic route, exceptional residue classes and higher deficiency remain; in the word route, arbitrary multiple switches remain. Both are exact explanations of why the current reductions do not yet yield a uniform contradiction.
