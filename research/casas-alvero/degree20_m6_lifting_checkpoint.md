@@ -95,3 +95,13 @@ Q(z)=15z^{16}+5z-1=0,
 and the centroid equation is (4a-2b-c=1). The factorization over (mathbb F_{19}) has irreducible degrees (1,4,5,6). The checker verifies the factorization and Rabin irreducibility, exhausts the assignments in each single factor field, and uses field-intersection degrees to exclude mixed factor types. The only global solution is ((a,b,c)=(1,1,1)), so all five deviations lie in ({0,1}), contrary to the exact size-six two-value exclusion.
 
 This closes that branch conditional on the exceptional-shift reduction and the displayed initial polynomial. The (d=e=0) and (d,e\ne0) branches of case C remain to be audited.
+
+
+## Reported complete r7 small-pivot subclass, subsequent lift
+
+Full lift for every uncapped mask among 45 quadratic survivors: 43 masks excluded, 5,226 complete assignments (already excluding ≤3 recycled roots), all fail: 5,038 at q³, 180 at q⁴, 8 at q⁵. Exact specialist-reported masks: 190,1318,1546,1578,1862,1930,2246,2338,2378,2410,2470,2594,2958,3126,3142,3146,3178,3250,3394,3534,4190,4206,4306,4370,4498,4526,4674,4682,4714,5146,5342,5462,5466,5494,5582,6246,6334,6454,6470,6474,6506,7350,8066.
+For q=y6 of valuation1/12, use \(A(z)=\sum_{i=6}^{18}A_i b_i q^{i-7} z^{i-6}\) with b6/q interpreted exactly. For the kth root correction compute b_i through q^(k+1), G=(20−q)A(z)−(20−qz)z^13 A(1) through q^k. Unknown z_e[k] affects b7 at ≥k+1 and b6/q likewise since y6 fixed; solve diagonal via G0'(ξ). Check E to q^11 only; orders ≥12 can mix with 19. All reported candidates passed q⁰ through q² by construction, confirming agreement with earlier filters.
+
+Remaining formerly capped masks 2058 and 7170 were reportedly completely excluded via support-projected q³ lifts. For target k expand b_i(Y),E(Y) mod19 truncated at total degree k. Keep union of variables in E monomials of degree≤k, and in b_i monomials with degree+i−7≤k−1 for correction terms; include pivot6. Omitted witnesses provably do not affect E coefficients through q^k according to recurrence. For k=3 projected support 2058=[6,8,14,15,16,18], 7170=[6,13,14,15]. Enumerate only projected labels with compatible p5 pattern, q¹ and q² constraints. Exactly five each remain, all ten fail q³; 210 and 41 DFS nodes.
+
+**Updated provisional total:** all 76 r7 masks with 6 outside J excluded, plus all 175 r6 masks; 89 of initial 340 m6 masks remain, four r7 with 6 in J and r≥8 classes. Entire verification is specialist-reported pending independent code reconstruction. This is still a partial search within degree20.
