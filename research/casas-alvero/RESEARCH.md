@@ -215,3 +215,10 @@ The 14 supports are a new frontier, not excluded cases. Next investigate their r
 
 
 The 14 size-six survivors also pass a further exact local exclusion: all 434 assignments in which the five witnesses other than \(r_{19}=1\) take at most one additional common value \(x\) are ruled out by modular gcd certificates. The verifier is [size6_two_value.py](size6_two_value.py): 433 certificates use modulus 1009 and one uses 1013. Thus any remaining degree-20 candidate in this frontier must use at least three distinct non-1 witness values among those five derivatives. This is not yet a contradiction.
+
+
+## Sharp joint-fibre root-count bounds (03:39 UTC)
+
+- The (p=2) and (p=5) residue partitions can be paired root-by-root in a common splitting field. For maximum root multiplicity (M), each nonempty joint residue cell of total multiplicity (q) contains at least \(\lceil q/M\rceil\) distinct roots; the chosen root of multiplicity (M) lies in cell \((0,0)\).
+- Exact enumeration of all compatible \(2\times3\) integer matrices, in [degree20_joint_fibre_root_count.py](degree20_joint_fibre_root_count.py), gives lower bounds on the number of distinct roots: \(M=2\Rightarrow r\ge11\), \(M=3\Rightarrow r\ge8\), \(M=4\Rightarrow r\ge7\), \(M=5\Rightarrow r\ge5\), \(M=6\Rightarrow r\ge4\). The proof and sharpness-for-the-marginal-constraints qualification are in [degree20_frontier_audit.md](degree20_frontier_audit.md).
+- In particular, the low multiplicity cases \(M\le4\) have at least seven distinct roots. This is a stronger necessary condition than \(\lceil20/M\rceil\), but no contradiction or degree-20 resolution follows yet.
