@@ -158,12 +158,22 @@ R(0)=16\ne0,\qquad
 So the specialized quadratic has no zero on any pair in
 \((\{0\}\cup V(P))^2\).
 
-This last paragraph is an exact finite-field statement about the
-specialized leading form. Turning it into a characteristic-zero
-exclusion still requires the missing root-lifting/correction argument
-that makes this leading form the first nonzero term on every actual
-witness branch. In particular, it is not enough to know only the
-residue polynomial if some residue roots are multiple.
+This finite-field calculation gives a characteristic-zero obstruction
+once the preceding p-adic reduction has placed the solution in this
+nonzero-pivot chart. Indeed, after the common-root Hensel argument gives
+\(a=c=d=e\) exactly, the linear part of
+\(G=f(1)/19\) is
+\(14a+12c+12d\pmod {19}\), which vanishes on that diagonal. Its
+actual contribution therefore has valuation at least \(1+s\), where
+\(s=v(a)=1/16\); terms involving zero-residue \(b\) or \(f\) have the
+same or larger valuation. The checked quadratic form is nonzero on every
+allowed leading-residue pair, so its contribution has exact valuation
+\(2s\). Every term of degree at least three has valuation at least
+\(3s>2s\). Thus the quadratic term is the first nonzero term of
+\(G\), and \(G=0\) is impossible. This argument also covers the
+double residual root \(2\) and the zero residual root: it uses their
+leading values in the quadratic form, not simple-root uniqueness for
+those coordinates.
 
 ## Reproduction and scope
 
