@@ -48,6 +48,20 @@ theorem choose_ge_n_of_between (n k : ℕ)
 /-- Cast of a natural binomial coefficient into the rationals. -/
 def chooseQ (n k : ℕ) : ℚ := Nat.choose n k
 
+/-- A nonzero common witness ratio in the equal-two-witness assignment
+must have positive rational a-th power. -/
+theorem equalWitnessRatio_power_positive
+    (K L lambdaPower : ℚ)
+    (hK : 0 < K) (hL : L < 0)
+    (hEquation : K * lambdaPower + L = 0) :
+    0 < lambdaPower := by
+  have hEq : lambdaPower = -L / K := by
+    field_simp [ne_of_gt hK]
+    linarith
+  rw [hEq]
+  exact div_pos (neg_pos.mpr hL) hK
+
+
 /-- The actual binomial data from a support triple satisfies all four
 multiplicative identities and the three lower bounds needed by the
 equal-witness sign lemma. -/
@@ -226,19 +240,6 @@ theorem equalWitnessCoefficientSigns
     rw [hLidentity]
     exact mul_neg_of_pos_of_neg hA hLfactor
   exact ⟨hKpos, hLneg⟩
-
-/-- A nonzero common witness ratio in the equal-two-witness assignment
-must have positive rational a-th power. -/
-theorem equalWitnessRatio_power_positive
-    (K L lambdaPower : ℚ)
-    (hK : 0 < K) (hL : L < 0)
-    (hEquation : K * lambdaPower + L = 0) :
-    0 < lambdaPower := by
-  have hEq : lambdaPower = -L / K := by
-    field_simp [ne_of_gt hK]
-    linarith
-  rw [hEq]
-  exact div_pos (neg_pos.mpr hL) hK
 
 
 /-- Interior binomial coefficients are at least their upper index:
