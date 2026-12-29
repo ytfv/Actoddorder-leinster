@@ -75,9 +75,9 @@ This polynomial has the following factorization over \(\mathbb F_{19}\):
 \[
 \begin{aligned}
 10W^{17}+W+8={}&10(W+9)(W-1)^2
-(W^2+3W-6)(W^2-5W-2)\\
+\cdot(W^2+3W-6)(W^2-5W-2)\\
 &\cdot(W^5+W^4+7W^3-6W^2-7)\\
-&\cdot(W^5-6W^4+2W^3+7W^2-W+4).
+&\cdot(W^5-6W^4+2W^3+7W^2-W+4)
 \end{aligned}
 \]
 Both quadratic factors are irreducible because their discriminant is
