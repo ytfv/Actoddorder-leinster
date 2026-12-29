@@ -48,6 +48,17 @@ def qpart(poly, qdegree):
     return {e: v for (q, e), v in poly.items() if q == qdegree and v % P}
 
 
+def eval_sparse_mod(poly, values, add, mul, scale, zero, one):
+    total = zero
+    for exponents, coefficient in poly.items():
+        term = scale(one, coefficient)
+        for value, exponent in zip(values, exponents):
+            for _ in range(exponent):
+                term = mul(term, value)
+        total = add(total, term)
+    return total
+
+
 # Exact sparse polynomial descent in q and the eight independent free phases.
 b = {20: {(0, ZERO_EXP): 1}, 19: {(0, ZERO_EXP): -1}}
 for i in range(18, 4, -1):
