@@ -37,4 +37,4 @@ e_s(\Delta_j)=0,qquad s=1,\ldots,14,
 ]
 for the actual multiplicity profile and all possible witness choices. Any exclusion must end in an exact, independently checkable certificate (for example, a unit-ideal certificate after saturation by root differences).
 
-The $m=6$ extension is a new computational regression result, not a theorem. Its value is that the finite sieve can now be used as a reproducible front-end to the residual algebraic elimination, with the $m=7,8$ published controls guarding against indexing or recurrence errors.
+The $m=6$ extension is a new computational regression result, not a theorem. Its value is that the finite sieve can now be used as a reproducible front-end to the residual algebraic elimination, with the $m=7,8$ source-reported control counts guarding against indexing or recurrence errors. The source submission is primarily AI-generated and unaudited, so this matching check does not validate its claimed global multiplicity bound.
