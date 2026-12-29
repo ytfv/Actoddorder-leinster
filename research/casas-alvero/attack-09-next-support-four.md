@@ -1,6 +1,6 @@
 # Degree 20: next exact support-four families
 
-**Status:** endpoint computations have been independently reproduced; the complete 19-support exact scan is wired into a dedicated GitHub Actions workflow and remains pending. This is a finite characteristic-zero elimination, not a solution of degree 20 or the unrestricted Casas–Alvero conjecture.
+**Status:** endpoint computations have been independently reproduced; the complete 19-support exact scan is wired into the existing Casas–Alvero research workflow and remains pending. This is a finite characteristic-zero elimination, not a solution of degree 20 or the unrestricted Casas–Alvero conjecture.
 
 ## 1. Scope
 
@@ -50,7 +50,7 @@ At \(z=1\), put \(T=\binom{20}{u}\) and leave \(C=c\) free. Solving \(P(1)=D^{[1
 D=-T,\qquad A=6c+18-(u-2)T,\qquad
 B=-7c-19+(u-1)T.
 \]
-The remaining order-2 and order-8 resultants in \(\mathbb Q[c]\) have gcd \(1\); the independent endpoint computations at \(u=9,18\) give degrees \(26\) and \(20\), respectively. The exact scan checks coprimality for every \(u=9,\ldots,18\).
+The remaining order-2 and order-8 resultants in \(\mathbb Q[c]\) have gcd \(1\); independent endpoint computations at \(u=9,18\) give degrees \(26\) and \(20\), respectively. The exact scan checks coprimality for every \(u=9,\ldots,18\).
 
 Independent endpoint recomputations at \(u=9\) and \(u=18\) reproduce the determinant, singular gcd, generic resultant gcd and degrees, together with the coincident-branch gcd \(1\).
 
@@ -76,12 +76,12 @@ At \(z=1\), with \(T=\binom{20}{u}\) and \(C=c\), the equations give
 D=-T,\qquad A=7c+18-(u-2)T,\qquad
 B=-8c-19+(u-1)T.
 \]
-The remaining order-2 and order-9 resultants in \(\mathbb Q[c]\) have gcd \(1\); the independent endpoint computations at \(u=10,18\) give degrees \(27\) and \(20\), respectively. The exact scan checks coprimality for every \(u=10,\ldots,18\).
+The remaining order-2 and order-9 resultants in \(\mathbb Q[c]\) have gcd \(1\); independent endpoint computations at \(u=10,18\) give degrees \(27\) and \(20\), respectively. The exact scan checks coprimality for every \(u=10,\ldots,18\).
 
 Independent endpoint recomputations at \(u=10\) and \(u=18\) reproduce the generic resultant identities and the coincident-branch gcd \(1\).
 
 ## 5. Reproduction and limits
 
-The script degree20_support_four_next_families.py imports the Cramer/resultant implementation from Attack 08 and rechecks all 19 supports. It asserts the determinant, singular-consistency gcd, generic resultant gcd and degrees, the \(z=1\) coefficient solution, and coprimality of the two coincident-branch resultants. The fast tests check support enumeration and the coefficient formulas. The dedicated workflow reruns the full exact scan and uploads a per-support JSON audit.
+The script degree20_support_four_next_families.py imports the Cramer/resultant implementation from Attack 08 and rechecks all 19 supports. It asserts the determinant, singular-consistency gcd, generic resultant gcd and degrees, the \(z=1\) coefficient solution, and coprimality of the two coincident-branch resultants. The fast tests check support enumeration and the coefficient formulas. The next-support-four job in .github/workflows/casas-alvero.yml reruns the full exact scan and uploads a per-support JSON audit.
 
 This is still computer-assisted algebra, not a Lean-checked resultant certificate. A second computer-algebra-system audit of the new families remains desirable. The remaining support-four sets, all support sizes at least five, and the unrestricted conjecture are not resolved by this note.
