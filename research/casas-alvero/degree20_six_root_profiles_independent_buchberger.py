@@ -407,7 +407,7 @@ def write_bezout_record(
         "witnesses_for_orders_18_17_16_15": list(witnesses),
         "q": [serialize_polynomial(poly) for poly in certificate],
     }
-    output.write(json.dumps(record, separators=(",", ":")) + "\\n")
+    output.write(json.dumps(record, separators=(",", ":")) + "\n")
 
 
 def root_coordinates(
