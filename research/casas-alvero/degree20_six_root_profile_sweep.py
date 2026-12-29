@@ -7,8 +7,9 @@ enumeration: all 90 unordered partitions of 20 into six positive
 multiplicities, every centroid-root and valuation-minimal-root choice, and
 all canonical witness assignments for Hasse orders 18, 17, 16, 15.
 
-The complete sweep is opt-in: it contains 745,427 canonical systems after
-the order-15/multiplicity-15 impossibility is removed.
+The complete sweep is opt-in: there are 745,578 canonical witness
+assignments before the order-15/multiplicity-15 impossibility is removed,
+leaving 745,427 valid systems for modular certification.
 """
 from __future__ import annotations
 
