@@ -6,6 +6,7 @@ on:
       - 'research/casas-alvero/two_root_hasse_ca_audit.py'
       - 'research/casas-alvero/boundary_max_witness_load_audit.py'
       - 'research/casas-alvero/prime_power_third_band_lift_audit.py'
+      - 'research/casas-alvero/prime_power_third_band_residue_two_lift_audit.py'
       - '.github/workflows/casas-alvero-independent-audits.yml'
   workflow_dispatch:
 permissions:
@@ -21,3 +22,5 @@ jobs:
         run: python3 research/casas-alvero/boundary_max_witness_load_audit.py --max-delta 8
       - name: Verify odd-prime third-band coefficient lift
         run: python3 research/casas-alvero/prime_power_third_band_lift_audit.py
+      - name: Verify odd-prime cofactor-residue-two lift
+        run: python3 research/casas-alvero/prime_power_third_band_residue_two_lift_audit.py
