@@ -137,14 +137,29 @@ F(Z)=\pi^{-17}g(1+\pi Z).
 Equations (7), (9), (10), and (8) show coefficient by coefficient that \(F\in\mathcal O[Z]\). Its reduction has the form
 \[
 \bar F(Z)=Z^{17}+\lambda Z+C,
-\qquad \lambda\ne0.
+\qquad \lambda=1.
 \tag{13}
 \]
-All intermediate coefficients vanish: for \(2\leq k\leq16\), their valuations are at least
+In fact, coefficient comparison gives \(c_1=h_3-h_2\). Since
+\(\pi^{16}=19\), the coefficient of \(Z\) in \(F\) is
+\[
+\lambda=\overline{\frac{c_1}{\pi^{16}}}
+=\overline{\frac{h_3-h_2}{19}}
+=\overline{\frac{h_3}{19}}-\overline{\frac{h_2}{19}}
+=1-0=1.
+\]
+Here \(h_3/19\) is integral with constant term \(1\) modulo \(19\), while
+\(h_2/19\) is integral with zero constant term; all six \(u_m\) lie in the
+maximal ideal, so every nonconstant term vanishes on reduction. The attached
+first-order recurrence checker verifies precisely the two constant terms
+needed for this conclusion.
+
+All intermediate coefficients vanish: for \(2\leq k\leq16\), their
+valuations are at least
 \[
 1+\frac{k-17}{16}=\frac{k-1}{16}>0.
 \]
-The \(Z\)-coefficient is a unit by (8), and the constant coefficient is integral by (9)–(10).
+The constant coefficient is integral by (9)–(10).
 
 This is the promised common polynomial. Every support witness \(\theta_m\ne1\) is a root of the same \(g\), and its scaled displacement \(u_m/\pi\) is a root of \(F\). Thus equal *simple* residue roots really do have equal characteristic-zero lifts; the shared-root-polynomial hypothesis is no longer an additional assumption.
 
@@ -158,7 +173,7 @@ There are two residual cases:
 
 2. If all seventeen roots have valuation exactly \(1/16\), then \(C\ne0\). The common polynomial is still constructed, but squarefreeness is not automatic. A repeated root exists exactly when
    \[
-   \left(\frac{17C}{16\lambda}\right)^{16}=-\frac{\lambda}{17}
+   \left(\frac{17C}{16}\right)^{16}=-\frac1{17}
    \quad\text{in the residue field}.
    \tag{14}
    \]
