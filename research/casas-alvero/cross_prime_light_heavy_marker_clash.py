@@ -94,6 +94,67 @@ def check_delta_nine_parameter(t: int) -> tuple[int, int, int, int]:
     return n, maximum_multiplicity, m2, m3
 
 
+
+def base_r_digit_sum(value: int, r: int) -> int:
+    total = 0
+    while value:
+        total += value % r
+        value //= r
+    return total
+
+
+def check_general_prime_pair(p: int, r: int) -> tuple[int, int, int, int]:
+    """Audit one ordered-prime-pair CRT construction."""
+    assert p != r
+
+    if r == 2:
+        j = 1
+        while 2**j + 1 <= p:
+            j += 1
+        e = 2**j + 1
+    else:
+        j = 0
+        while 2 * r**j <= p:
+            j += 1
+        e = 2 * r**j
+
+    assert e > p
+    assert base_r_digit_sum(e, r) == 2
+
+    A = 1
+    while p**A <= r:
+        A += 1
+    B = 1
+    while r**B <= max(p, 2 * e):
+        B += 1
+
+    mod_p, mod_r = p**A, r**B
+    residue_r = (pow(p, -1, mod_r) * (mod_r - 1)) % mod_r
+    multiplier = ((1 - residue_r) * pow(mod_r, -1, mod_p)) % mod_p
+    t = residue_r + mod_r * multiplier
+    period = mod_p * mod_r
+
+    while t <= 0 or r * t <= 2 * r or p * t <= 2 * e:
+        t += period
+
+    m_p, m_r = r * t, p * t
+    n, delta = p * r * t, r * e
+    maximum_multiplicity = n - delta
+
+    assert t % p == 1 % p
+    assert (p * t) % r == r - 1
+    assert m_p % mod_p == r
+    assert m_r % mod_r == mod_r - 1
+    assert lucas_binom(m_p, r, p) == 1
+    assert lucas_binom(m_r, e, r) == 1
+    assert lucas_binom(m_r, p, r) != 0
+    assert m_p > 2 * r and m_r > 2 * e
+    assert p * r <= delta and p < e
+    assert r * (m_r - e) == maximum_multiplicity
+
+    return n, delta, m_p, m_r
+
+
 def main() -> None:
     delta12 = [check_parameter(u) for u in range(1, 1000, 36)]
     assert len(delta12) == 28
@@ -105,12 +166,18 @@ def main() -> None:
     assert delta9[0] == (150, 141, 75, 50)
     assert delta9[-1] == (5982, 5973, 2991, 1994)
 
-    print("PASS: 28 members of the delta-12 family u = 1 (mod 36).")
-    print("PASS: 28 members of the delta-9 family t = 25 (mod 36).")
-    print("PASS: all exact prime-power and Lucas congruences.")
-    print("PASS: both two-term quotient Hasse-CA hypotheses in each family.")
-    print("PASS: common index k=6 and exact heavy-block mass M.")
-    print("The infinite families are justified by Lucas's theorem in the note.")
+    primes = (2, 3, 5, 7, 11, 13, 17, 19)
+    general_pairs = [
+        check_general_prime_pair(p, r)
+        for p in primes for r in primes if p != r
+    ]
+    assert len(general_pairs) == len(primes) * (len(primes) - 1)
+
+    print("PASS: 28 members of the deficiency-12 family u = 1 (mod 36).")
+    print("PASS: 28 members of the deficiency-9 family t = 25 (mod 36).")
+    print("PASS: 56 ordered prime pairs in the general CRT construction.")
+    print("PASS: all Lucas residues, quotient hypotheses, shared index, and heavy-block mass.")
+    print("The infinite families are justified by the Lucas/CRT proofs in the note.")
 
 
 if __name__ == "__main__":
