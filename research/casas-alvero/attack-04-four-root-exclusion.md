@@ -58,7 +58,7 @@ For each of the 22 tuples, the code constructs \(P_2,P_3\) exactly in \(\mathbb 
 A second implementation constructs the same elementary-symmetric products directly in \(\mathbb F_{19}[x]\), without using SymPy's rational polynomial expansion. The two constructions are checked to agree up to nonzero scalar, and a separately implemented Euclidean algorithm verifies gcd 1.
 
 | Multiplicities \((m_1,m_2,m_3,m_4)\) | \(\deg P_2\) | \(\deg P_3\) | \(\operatorname{lc}(P_2)\bmod19\) | \(\operatorname{lc}(P_3)\bmod19\) | \(\operatorname{Res}(P_2,P_3)\bmod19\) |
-|---|---:|---:|---:|---:|
+|---|---:|---:|---:|---:|---:|
 | (2,6,6,6) | 8 | 10 | 8 | 17 | 11 |
 | (6,2,6,6) | 8 | 10 | 18 | 3 | 9 |
 | (6,6,2,6) | 8 | 12 | 10 | 11 | 9 |
