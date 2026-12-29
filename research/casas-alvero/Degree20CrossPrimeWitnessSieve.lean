@@ -39,7 +39,7 @@ def degree20RootsP17A : List Nat := [0, 1, 0, 1, 1, 1]
 def degree20RootsP17B : List Nat := [0, 15, 1, 0, 0, 0]
 
 /-- The raw large-block (1,1,18) pattern, excluded at orders 18 and 19. -/
-def degree20RootsP17Rejected : List Nat := [0, 1, 15, 15, 15, 15]
+def degree20RootsP17Rejected : List Nat := [0, 1, 16, 16, 16, 16]
 
 /-- Build the residue polynomial from its six labelled roots and multiplicities. -/
 def degree20ResiduePolynomial (p : Nat) (roots : List Nat) :
@@ -131,9 +131,9 @@ theorem degree20_p3_rejected_pattern_missing_order :
     degree20PrimeMissingOrders 3 degree20RootsP3Rejected = [11] := by
   decide +kernel
 
-/-- The discarded p=17 (1,1,18) pattern has no order-18 or order-19 witness. -/
+/-- The discarded p=17 (1,1,18) pattern fails at Hasse order 18. -/
 theorem degree20_p17_rejected_pattern_missing_orders :
-    degree20PrimeMissingOrders 17 degree20RootsP17Rejected = [18, 19] := by
+    degree20PrimeMissingOrders 17 degree20RootsP17Rejected = [18] := by
   decide +kernel
 
 /-- In the surviving p=3 and p=17 models, order 18 forces label C. -/
