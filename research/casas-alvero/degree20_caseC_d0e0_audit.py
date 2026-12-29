@@ -128,6 +128,28 @@ def main():
               for e,v in quadratic.items() if e[3]==0 and e[4]==0)%19
     assert value==14
 
+    # The raw quadratic value is not the full second-order obstruction:
+    # simple-root Hensel displacement contributes through the linear part
+    # E=(4,17,18) of G. Normalize the common scale so (a,b,c)=(1,11,1).
+    # Here B=(6,4,12).(a,b,c)=5 and
+    # P1(Z)=B+4Z-(B+18)Z^15+14Z^16.
+    B=(6+4*11+12)%19
+    assert B==5
+    def P1(z):
+        return (B+4*z-(B+18)*pow(z,15,19)+14*pow(z,16,19))%19
+    def P0prime(z):
+        return (210*pow(z,14,19))%19
+    assert (P1(1),P1(11))==(0,9)
+    assert (P0prime(1),P0prime(11))==(1,7)
+    delta_a=(-P1(1)*pow(P0prime(1),-1,19))%19
+    delta_b=(-P1(11)*pow(P0prime(11),-1,19))%19
+    delta_c=delta_a
+    assert (delta_a,delta_b,delta_c)==(0,15,0)
+    linear_hensel_correction=(4*delta_a+17*delta_b+18*delta_c)%19
+    corrected_second_order=(linear_hensel_correction+value)%19
+    assert (linear_hensel_correction,corrected_second_order)==(8,3)
+    assert corrected_second_order!=0
+
     # The low-degree Taylor data defining the higher-scale initial form.
     assert {e:v%19 for e,v in A[2].items() if sum(e)<=2 and v%19}=={
         (0,0,0,0,2):8,(0,0,0,1,1):3}
@@ -144,7 +166,8 @@ def main():
     assert (4*3**2+8+3*3)%19==15
 
     print("Case C d=e=0: 15 nonzero first-scale triples, all (x,11x,x).")
-    print("Quadratic G value is 14*x^2, nonzero; higher-scale branches all fail.")
+    print("Raw quadratic G value is 14*x^2; Hensel linear correction is 8*x^2.")
+    print("Corrected second-order coefficient is 3*x^2 != 0; higher-scale branches all fail.")
 
 
 if __name__=="__main__":
