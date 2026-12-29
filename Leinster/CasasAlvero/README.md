@@ -144,6 +144,12 @@ uses modular certificates: per-degree local runs through degree 70 cover
 2,593,503 cases with no uncertified case. The Gauss-lemma criterion and the
 pending full CI rerun are recorded in ATTACK-001.md.
 
+The equal-witness assignment (1, lambda, lambda) also has an all-degree sign
+reduction: its second witness equation is binomial with positive leading
+coefficient and negative constant term, forcing lambda^a to be a positive
+rational. The remaining first-witness equation has not yet been eliminated;
+the abstract sign calculation is formalised in TwoWitness.lean.
+
 For degree 20, the three-distinct-nonzero-witness case is now also excluded
 for every one of the 816 support triples. The proof of the finite-field
 certificate criterion and the complete prime count are in
