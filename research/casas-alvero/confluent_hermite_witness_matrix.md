@@ -190,7 +190,7 @@ These have the required endpoints \(\delta_1=2,\delta_2=\delta_3=3\), the unique
 (1,0)\mapsto0,\quad (1,1)\mapsto1,\quad
 (2,0)\mapsto3,\quad (3,0)\mapsto2.
 \]
-Thus every Hall inequality holds, but for \(p=2\) every matched addition \(j+(\sigma(i,j)-j)\) has zero carries, so the minimum carry statistic in (16) is \(0\). This is only an abstract support pattern; it is not asserted to arise from a polynomial. In fact, its extra zero \(Q_2(a_2)=0\) is impossible for this multiplicity profile once the centroid relation is imposed: after translating the centroid root \(a_1\) to \(0\), the weighted centroid equation forces \(a_3=-a_2=: -u\), and
+Thus every Hall inequality holds, but for \(p=2\) every matched addition \(j+(\sigma(i,j)-j)\) has zero carries, so the minimum carry statistic in (16) is \(0\). This pattern also satisfies the rootwise density condition (8e): the two non-maximum rows have respectively one and two nonzero entries in \(\{1,2\}\), each at least their multiplicity \(1\). It satisfies the zero-run budget (8c) as well: for \(k=1,2,3\), the vectors \((d_1(k),d_2(k),d_3(k))\) are respectively \((1,0,0),(0,1,0),(1,0,0)\), whose sums are at most \(k\). This is only an abstract support pattern; it is not asserted to arise from a polynomial. In fact, its extra zero \(Q_2(a_2)=0\) is impossible for this multiplicity profile once the centroid relation is imposed: after translating the centroid root \(a_1\) to \(0\), the weighted centroid equation forces \(a_3=-a_2=: -u\), and
 \[
 f(X)=X^2(X-u)(X+u)=X^4-u^2X^2,\qquad
 Q_2(X)=\frac{6X^2-u^2}{12}.
