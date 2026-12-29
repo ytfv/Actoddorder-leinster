@@ -141,3 +141,7 @@ Primary source and provenance: V. Jandhyala, [Root multiplicities of hypothetica
 
 
 **Literature correction:** Castryck–Laterveer–Ounaïes, Theorem 13, already establish at least five distinct roots for every complex CA polynomial. See [arXiv:1208.5404](https://arxiv.org/abs/1208.5404). The four-root calculation above is a reproducibility check only. Jandhyala's [degree-20 multiplicity preprint](https://hexagonmath.org/2612.04894v1) is not peer reviewed. Its author's current page reports two independent implementations, mutation testing and internal review, but our independent audit is incomplete; the M ≤ 6 claim therefore remains conditional in this research track.
+
+## Supplementary direct support-four resultants
+
+[Attack 08: exact high-exponent support-four families](attack-08-high-exponent-support-four.md) records an independent characteristic-zero resultant exclusion for 75 of the 3,060 degree-20 four-term supports. It covers the six exponent families (1,2,k,u) with k=3,...,8 and the corresponding ranges u=k+1,...,18. This supplementary route uses neither the unverified multiplicity bound M <= 6 nor finite-field specialization. It does not replace the repository's separate all-support descent in [Attack 07](attack-07-four-support-exclusion.md); the exact audit is pending its refreshed CI run and a second-CAS check of the newer families.
