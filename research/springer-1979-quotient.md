@@ -1,6 +1,6 @@
 # Springer's quotient question and dense commensurators
 
-**Kourovka Notebook 19.79. Research note, 29 December 2026.** Sections 1–6 give a conditional affirmative answer. Section 7 gives an exact criterion in Lean. A [separate growth argument](springer-1979-growth.md) addresses a further class of possible counterexamples. No unconditional proof or counterexample is claimed.
+**Kourovka Notebook 19.79. Research note, 29 December 2026.** Sections 1–6 give a conditional affirmative answer. Section 7 gives an exact criterion in Lean. The [finite trace criterion](springer-1979-finite-pair.md) reduces the same question to two equations on a single pair in $G$. A [separate growth argument](springer-1979-growth.md) addresses a further class of possible counterexamples. No unconditional proof or counterexample is claimed.
 
 Write $S=\mathrm{SL}_2(\mathbb Q)$ and $S_v=\mathrm{SL}_2(\mathbb Q_v)$, with $\mathbb Q_\infty=\mathbb R$. A subgroup $D$ **commensurates** $\Gamma$ if for every $d\in D$ the group $\Gamma\cap d\Gamma d^{-1}$ has finite index in both groups. A lattice is a discrete subgroup of finite covolume.
 
@@ -150,6 +150,7 @@ The checks include the following results.
 * `unipotent_of_quotient` proves necessity directly in the original degree-two representation.
 * `rational_form_of_unipotent` descends that representation to rational matrices assuming a single nonidentity trace-two witness.
 * `quotient_iff_square_powers` proves the equivalence in Section 7. It does not assume a rational form, a density theorem, or Wang's result.
+* `quotient_iff_unit_pair` gives the finite criterion. `quotient_iff_all_roots` and `quotient_iff_small_power` give the two versions using roots and rational bounds.
 * `short_powers`, `free_orbit_bound` and `shear_bound` concern the discrete step of the [growth argument](springer-1979-growth.md).
 
 Unconditional quaternion descent, the argument on virtually free groups, the local and commensurator arguments, Wang's theorems, and the analytic counting argument are outside the Lean file. The representation hypothesis alone has not been shown to imply `SquarePowers`.
