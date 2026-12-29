@@ -107,7 +107,7 @@ G_2={}&8u_4^2+3u_3u_4+u_{10}^2+11u_3u_{10}
 &+16u_3u_{12}+2u_{10}u_{12}+17u_{14}u_{15}.
 \end{aligned}
 \]
-All omitted terms have total degree at least three and integral coefficients.
+All omitted terms have total degree at least three and integral coefficients. The constant term of (G=f(1)/19) is exactly (-53019368368), of 19-adic valuation 1, so it also disappears after division by (pi^2).
 
 Normally, substituting \(u_m=\pi r_m+O(\pi^2)\) into \(G=0\) would make the unknown first Hensel corrections contribute through \(G_1\) at order \(\pi^2\). Here (3) removes that issue. The three variables occurring in \(G_1\) are the *same actual shift*, and their coefficient sum is
 \[
