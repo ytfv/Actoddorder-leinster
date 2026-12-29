@@ -135,3 +135,36 @@ and, because \(p^s\ge2\),
 Thus this later marked zero lies **inside** the controlled initial jet block of the heavy cluster. If \(\beta\) is the actual original witness in that cluster, then the cluster estimate (18) and the tail-cancellation identity (23), applied at \(\beta\) with \(W=\delta-q\), give a second exact p-adic relation.
 
 This is the best current route beyond \(\delta\ge2q\): combine the unit-witness identity at the light root (index \(\delta-q\)) with the heavy-cluster marked tail cancellation at \(j_*=\delta-q p^s\). The two marked roots need not be the same, so they must be coupled through the common coefficients of \(Q\), not by pretending that one root witnesses both derivatives. No contradiction from this pair has yet been proved.
+
+
+### Applying the heavy-cluster marker: the witness-at-zero split
+
+For \(\ell=p^s\) and \(j_*=\delta-qp^s\), let \(w_*\) be an original witness for \(H_{n-qp^s}f\). It reduces to the heavy residue class by (4).
+
+There are two exact cases, which must not be conflated:
+
+- If \(w_*=0\), the anchored maximum root itself is the witness. Then
+  \[
+  H_{n-qp^s}f(0)=\binom{n-qp^s}{M+j_*}\,q_{j_*}=0.
+  \]
+  The binomial coefficient is nonzero in characteristic zero, so \(q_{j_*}=0\), equivalently \(H_{j_*}R(0)=0\). This is a forced zero coefficient of \(Q\), with no nonzero-root Pascal normalization.
+- If \(w_*=\beta\ne0\), then \(\beta\) is an actual root of \(Q\) in the heavy cluster. The remaining \(Q\)-mass in that cluster is \(W=\delta-q\), and \(0\le j_*<W\). The cluster jet estimate and the integer Pascal transform (21) apply at \(\alpha=\beta\). Since \(H_{j_*}R(\beta)=0\), the high tail
+  \[
+  B_{j_*}(\beta)=
+  \sum_{h=q(p^s-1)}^{qp^s}
+  \binom Mh\,\beta^{j_*+h}H_{j_*+h}Q(\beta)
+  \]
+  must cancel the low block \(A_{j_*}(\beta)\). In particular,
+  \[
+  v_p(B_{j_*}(\beta))\ge
+  \min_{0\le h<q(p^s-1)}
+  \left(
+  v_p\binom Mh+
+  v_p\!\left(\beta^{j_*+h}\right)
+  +(W-j_*-h)t
+  \right).
+  \tag{5}
+  \]
+  Here \(W-j_*=q(p^s-1)\). The bound is the direct termwise valuation estimate; it retains the actual witness \(\beta\) and does not replace the cluster by a coincident root.
+
+Thus the first later marker gives a genuine dichotomy: a vanishing coefficient \(q_{j_*}\), or a nonzero heavy-cluster root satisfying the second tail-cancellation equation (5). The light marker at \(q\) gives the separate critical-witness identity (9). Coupling these two cases through the common coefficients of \(Q\) is the outstanding step. In the witness-at-zero case, any such coupling must use the exact coefficient equation \(q_{j_*}=0\), not a division by \(\beta\).
