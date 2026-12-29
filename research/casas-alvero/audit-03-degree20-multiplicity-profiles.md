@@ -48,6 +48,11 @@ which has **276** profiles. The earlier working note was right to impose
 five roots; its justification should cite Laterveer–Ounaïes, not claim that
 five follows from Jandhyala's multiplicity bound alone.
 
+The exact p=5 reduction imposes a further residue-cluster condition: the
+root multiplicity parts must partition into bins of sums 5, 10, and 5.
+This leaves **236** profiles; see degree20_p5_residue_partition.md for
+the derivation and exact dynamic-programming check.
+
 The four-root profile \((6,6,6,2)\) illustrates the distinction: it is
 allowed by the multiplicity bound alone, but excluded by the independent
 five-root theorem.
@@ -71,14 +76,14 @@ and unit tests are:
 
 The results are:
 
-| Maximum part | At least 4 parts | At least 5 parts |
+| Maximum part | At least 4 parts | At least 5 parts | p=5-compatible |
 |---:|---:|---:|
-| 2 | 10 | 10 |
-| 3 | 33 | 33 |
-| 4 | 64 | 64 |
-| 5 | 84 | 83 |
-| 6 | 90 | 86 |
-| **Total** | **281** | **276** |
+| 2 | 10 | 10 | 9 |
+| 3 | 33 | 33 | 31 |
+| 4 | 64 | 64 | 55 |
+| 5 | 84 | 83 | 81 |
+| 6 | 90 | 86 | 60 |
+| **Total** | **281** | **276** | **236** |
 
 The five-root lower bound is sharp at the level of integer partitions; for
 example, \((6,6,4,2,2)\) has five parts and maximum part six. This does
@@ -87,8 +92,9 @@ equations.
 
 ## What this does not accomplish
 
-The 276 profiles are only possible multiplicity partitions after applying
-both cited root-count and multiplicity theorems. They do not enumerate the
+The 236 profiles are only possible multiplicity partitions after applying
+both cited root-count and multiplicity theorems and the p=5 residue-cluster
+condition. They do not enumerate the
 derivative-witness assignments, impose the common-root equations, or replace
 Jandhyala's 26 checks. In particular, this count is not a new exclusion
 result for degree 20.
