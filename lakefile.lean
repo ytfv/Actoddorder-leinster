@@ -9,6 +9,11 @@ require mathlib from git
 lean_lib Leinster where
   roots := #[`Leinster]
 
+/- Dedicated, isolated library for the Casas–Alvero formalisation. -/
+lean_lib CasasAlvero where
+  roots := #[`Leinster.CasasAlvero.Basic,
+             `Leinster.CasasAlvero.SupportReduction]
+
 /- Separate formalisation track; intentionally not imported by Leinster.lean. -/
 lean_lib Ultracategories where
   roots := #[`Ultracategories]
