@@ -34,3 +34,14 @@ Execution with Node, using exact safe integer modular arithmetic:
 - \(n=24\): all 1540 possible triples excluded (1511 at 1009, 29 at 1013).
 
 Both runs returned no failed triples. Reproduce with \`node research/casas-alvero/sparse_three_support.js\`. The verifier is not itself Lean formalized. The degree-20 exclusion also follows from the simpler support sieve; degree 24 is covered here by a different certificate. Novelty relative to the literature is not certified.
+
+
+## Exact-rational cross-check of the six p=1013 cases
+
+Added `degree20_three_support_rational_groebner.py` and wired it into CI. The six triples for which the modular checker needs p=1013 rather than p=1009 are
+
+`(2,4,16), (3,6,19), (3,14,15), (4,16,18), (5,6,17), (6,10,14)`.
+
+For each triple, the script reconstructs the three normalized equations `D_0 x^a-R=0`, `F_y=0), and `Q(x,y)=0) over `QQ`, and computes the lexicographic Gröbner basis with SymPy's exact `f5b` algorithm. All six bases are exactly `{1}`; the independent run completed in approximately 0.02s, 0.69s, 1.07s, 0.15s, 5.83s, and 0.25s respectively.
+
+This is a rational-arithmetic cross-check of the six hardest modular cases, not a replacement for the all-816 finite-field certificate. A separate previously reported Gröbner timeout is not identified by the committed artifacts; the existing modular checker reports no failed triples, so that timeout must be reconciled with its original triple/run log rather than treated as an outstanding modular case.
