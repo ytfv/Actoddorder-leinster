@@ -51,3 +51,12 @@ The right side has degree at most \((d-e)a+d(a-1)+ea=d(2a-1)\). Therefore \(\deg
 \]
 For \(p\ge2u-2\) and \(m_0>0\), the expression is decreasing in a since d≥1, so \(r_F\ge \lceil m_0/u\rceil(p-2u+2)+u\). In particular if \(R<p-u+2\) in a characteristic-zero profile, the entire normalized residue must be \(A(X)Q(X^p)\). For \(a=1\) the bound is the exact degree of \(G\), so it is squarefree. One can also remove pure-\(X\) factors before defining \(J\), which can lower \(a\) further and increase the bound.
 
+
+
+## Simple-root corollary, arbitrary quotient
+
+For \(u=1\), remove the full \(Y\)-gcd \(D\). The squarefree residual \(G=XA_0(X^p)+B_0(X^p)\) has degree \(pm_0+1\), where \(m_0=m-\deg D\). At most \(m-m_0\) of these distinct roots can overlap a root of \(D(X^p)\); all other \(G\)-roots are simple in \(F\). If \(s\) counts simple residue roots,
+\[
+s\ge(p+1)m_0+1-m.
+\]
+If \(s=0\) and \(m\le p+1\), this forces \(m_0=0\). Centering the highest linear Hasse derivative gives \(F=XQ(X^p)\) with \(Q(0)=0\), otherwise zero would be simple. Lucas gives \(H_{kp+1}F=H_kQ(X^p)\) for \(1\le k<m\), and all \(F\)-roots are \(Q(X^p)\)-roots because \(Q(0)=0\); hence \(Q\) is Hasse-CA of degree \(m\). If degree \(m\) CA holds in characteristic \(p\), \(Q\) is monomial (its root is zero), contradiction to nonmonomial \(F\). Thus in these conditions the normalized reduction, and therefore the original characteristic-zero candidate, must possess a simple root. For example \(m=3,\ p\ge3\); more generally fixed \(m\) with degree-\(m\) CA known and sufficiently large \(p\) outside its finite set of bad primes.
