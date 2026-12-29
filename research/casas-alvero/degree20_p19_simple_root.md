@@ -95,3 +95,43 @@ The existing high-multiplicity case analysis is not such a derivation.
 V. Jandhyala, [*Root multiplicities of hypothetical Casas–Alvero
 counterexamples: degree twenty and the degrees \(8p^a\)*]
 (https://hexagonmath.org/2612.04894v1), Lemma 2.1 and Section 5.
+
+
+## Second p=19 normalisation: centre at the simple centroid
+
+There is a further reduction after the proposition above. Apply Jandhyala's valuation-and-integrality lemma a second time, now choosing the **simple centroid itself** as the root moved to 0. This is legitimate because the lemma allows a root of any multiplicity \(M\ge1\), not only a multiple root.
+
+After scaling by a nonzero root of least 19-adic valuation, all roots and witnesses are integral and \(1\) is a root. In the binomial normal form
+\[
+f(X)=\sum_{i=0}^{20}\binom{20}{i}b_iX^i,\qquad b_{20}=1,
+\]
+the centring and the order-19 witness give
+\[
+b_0=0,\qquad b_{19}=0,
+\]
+because \(N_{19}(X)=X+b_{19}\) and its root is the centroid.
+
+Modulo 19, \(\binom{20}{i}=0\) for \(2\le i\le18\), while \(\binom{20}{1}=\binom{20}{19}=20\equiv1\). Hence
+\[
+\bar f(X)=\bar b_1X+X^{20}.
+\]
+The normalized root \(1\) satisfies \(\bar f(1)=0\), so \(\bar b_1=-1\). Therefore
+\[
+\boxed{\bar f(X)=X^{20}-X=X(X-1)^{19}\quad\text{in }\overline{\mathbb F}_{19}[X].}
+\]
+
+This has an exact root-cluster interpretation. The centroid is the unique characteristic-zero root reducing to \(0\), and it is simple; every other root, counted with multiplicity, reduces to \(1\). In particular every witness for derivative orders \(1,\ldots,18\) reduces to either \(0\) (if it is the centroid) or \(1\) (if it is any other root). The order-1 witness cannot be the centroid because the centroid is simple, so its residue is \(1\).
+
+Write the 19 roots other than the centroid, counted with multiplicity, as
+\[
+\alpha_j=1+19u_j,\qquad 1\le j\le19,
+\]
+where every \(u_j\) is 19-adically integral. Since the centroid is zero, the sum of all roots is zero. Thus
+\[
+\sum_{j=1}^{19}\alpha_j=0
+\quad\Longrightarrow\quad
+\boxed{\sum_{j=1}^{19}u_j=-1.}
+\]
+One of the \(u_j\) is \(0\), corresponding to the normalized root \(1\).
+
+This is a second, independently scaled p-adic normalization of the same characteristic-zero roots. Its residue labels must not be identified with the p=5 residue labels: the roots are the same, but the two valuations and normalizing scales are different. The reduction gives a useful local coordinate system for the next step—derive the Hasse-witness equations in the \(u_j\), while retaining which characteristic-zero root each witness selects. It does not, by itself, eliminate any of the three p=5 quartics or prove degree 20.
