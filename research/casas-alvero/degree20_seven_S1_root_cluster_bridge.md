@@ -234,18 +234,17 @@ python3 -m unittest research/casas-alvero/test_degree20_seven_S1_root_cluster_br
 
 The checker verifies the first-order recurrence inputs (4)–(5), the coefficient \(b_{19}\bmod19\), and the binomial divisibility giving (2). The valuation deductions (6)–(14) are proved above and are not inferred from a finite-field search.
 
-**Scope of this intermediate section:** the root-cluster lemma alone does not eliminate S1. The completed support-specific exclusion is proved in the following section; other support profiles and the full Casas–Alvero conjecture remain open.
+**Scope of this intermediate section:** the root-cluster lemma constructs the common integral factor and identifies the residual forms. The later audit closes the nonzero-constant branch, but the zero-constant exact-zero lift remains open.
 
 
 ## Completing the S1 support exclusion
 
-The preceding root-cluster lemma leaves a residual constant \(C\). The new
-checker, degree20_seven_S1_residual_exclusion.py, treats both cases \(C=0\)
-and \(C\ne0\). It reconstructs the centroid Taylor polynomial through degree
-two, checks the generic branch by exact resultants over \(\mathbb F_{19}\),
-and checks the zero-constant branch in a Rabin-certified model of
-\(\mathbb F_{19^8}\). Together with the exact two-value certificate
-degree20_seven_S1_two_value_audit.py, this excludes \(S_1\).
+The preceding root-cluster lemma leaves a residual constant \(C\). The
+checker degree20_seven_S1_residual_exclusion.py reconstructs the centroid
+Taylor polynomial through degree two and verifies exact resultant
+certificates for \(C\ne0\). For \(C=0\), it exhausts the finite residue
+possibilities in a Rabin-certified model of \(\mathbb F_{19^8}\), but the
+exact-zero/high-valuation lift issue described below is not yet resolved.
 
 ### The normalized local chart follows from any hypothetical solution
 
@@ -556,20 +555,27 @@ conditional on the common-root lift hypothesis and cannot substitute for
 this chart analysis.
 
 
-We have therefore excluded the complete support mask
-\[
-\boxed{S_1=(3,4,10,12,14,15,19)}
-\]
-in degree 20. The new executable audit is
-degree20_seven_S1_residual_exclusion.py; the existing exact two-value
-certificate is a separate necessary final input. Both are wired into the
-Casas--Alvero workflow. This is a support-specific result only: the other
-degree-20 support masks and the full Casas--Alvero conjecture remain open.
+The present rigorous conclusion is partial:
 
-## Reproduction of the completed S1 exclusion
+- The \(C\ne0\) branch is reduced to exact finite-field and resultant
+  certificates, including all zero/nonzero patterns of the six witness
+  coordinates.
+- The \(C=0\) residue census forces \(a=c=d=e=0\), and the quadratic
+  residue equation has only \(b=f=0\). But the lift from these residue facts
+  to the required characteristic-zero two-value configuration still has
+  an unresolved mixed zero/\(\Delta\) chart.
+- Therefore \(S_1=(3,4,10,12,14,15,19)\) is **not yet excluded**. The next
+  task is the exact \(\pi\)-adic lift analysis in the \(C=0\) branch; other
+  degree-20 support masks and the unrestricted conjecture also remain open.
+
+The Python verifier certifies the finite-field and resultant statements.
+It does not certify the missing \(C=0\) lift.
+
+## Reproduction of the current residual audits
 
 \`\`\`sh
 python3 research/casas-alvero/degree20_seven_S1_root_cluster_bridge.py
+python3 research/casas-alvero/degree20_seven_S1_repeated_root_census.py
 python3 research/casas-alvero/degree20_seven_S1_residual_exclusion.py
 python3 research/casas-alvero/degree20_seven_S1_two_value_audit.py
 \`\`\`
