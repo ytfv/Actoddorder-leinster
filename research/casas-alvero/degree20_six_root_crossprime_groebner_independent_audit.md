@@ -49,7 +49,7 @@ The script computes the Hasse derivatives from their coefficient formula, clears
 Reproduce with:
 
 ```bash
-python3 research/casas-alvero/degree20_six_root_crossprime_groebner_independent.py
+python3 research/casas-alvero/degree20_six_root_crossprime_direct_exact_audit.py
 ```
 
 The independent script has its own Actions workflow, so its characteristic-zero calculation is checked separately. It is an exact computer-algebra certificate, not a Lean proof.
