@@ -411,3 +411,10 @@ For every assignment, the equations are homogeneous in \((a,b,s)\), and the grev
 **Conclusion:** the sole six-root profile \((1,1,2,5,5,6)\) is now excluded, conditional on the upstream profile classification, p-adic integral-model transfer, and multiplicity bound. The separate 776-orbit unrestricted witness-assignment Groebner job remains as an independent audit; do not report it as passed until its four shards complete.
 
 This does **not** solve the degree-20 Casas–Alvero case or the unrestricted conjecture. The broader support-size/valuation frontier and the applicability proofs recorded above remain open. The p=5/p=19 40-set census remains a reproducible intermediate checkpoint, not the current bottleneck for the six-root profile.
+
+
+## S1 seven-support profile: C=0 mixed lifts excluded (29 December 2026)
+
+The four valuation-two mixed charts left by degree20_seven_S1_C0_mixed_lift_chart.py are now excluded by degree20_seven_S1_C0_higher_lift_audit.py, with the derivation in degree20_seven_S1_C0_higher_lift_audit.md. The checker reconstructs \(G=f(1)/19\) and \(H_2,\ldots,H_5\) from the triangular Hasse recurrence through total degree four. In the first three charts, the corrected order-\(\pi^3\) centroid residuals are \(8r+3\) with \(r^2=1\), \(8-r\) with \(r^2=1\), and \(-3r-3\) with \(r^2=-1\); each is nonzero. In the fourth chart, the zero \(F\)-residue is split into the exact centre \(U_{15}=0\) and exceptional root \(U_{15}=\Delta\). Their order-\(\pi^4\) centroid residuals are \(B^4\) and \(12B^4\), respectively, with \(B\ne0\).
+
+Together with the already recorded \(C\ne0\) residue/resultant/repeated-root analysis and the \(s\ne1\), \(\Delta=0\) valuation branches, this excludes the S1 seven-support profile \((3,4,10,12,14,15,19)\), conditional on the common integral root-factor construction and the exact two-value certificate. This is a degree-20 support-profile exclusion only; the remaining degree-20 support profiles and the unrestricted Casas--Alvero conjecture are still open. The new verifier and tests are in the Casas-Alvero workflow.
