@@ -1137,3 +1137,280 @@ theorem logarithmic_zero_cover_bound {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 #print axioms logarithmic_zero_cover_bound
 end CasasAlvero.CACompanionStateBound
+
+
+open scoped BigOperators
+open Polynomial
+namespace CasasAlvero.ProductData
+variable {K : Type*} [Field K] [CharZero K]
+variable {ι : Type*} [DecidableEq ι]
+
+noncomputable def L (c : ι → K) (j : ι) : K[X] := 1+C (c j)*X
+noncomputable def A (s : Finset ι) (c : ι → K) : K[X] := ∏ j ∈ s, L c j
+noncomputable def G (s : Finset ι) (c : ι → K) (m : ι → ℕ) : K[X] := ∏ j ∈ s, (L c j)^(m j)
+noncomputable def B (s : Finset ι) (c : ι → K) (m : ι → ℕ) : K[X] :=
+  ∑ j ∈ s, C ((m j:K)*c j) * A (s.erase j) c
+
+theorem L_deg (c : ι → K) (j : ι) (hc : c j ≠ 0) : (L c j).natDegree=1 := by
+  unfold L
+  rw [add_comm, natDegree_add_one, natDegree_C_mul_X _ hc]
+
+theorem L_ne (c : ι → K) (j : ι) : L c j ≠ 0 := by
+  have H : (L c j).coeff 0=1 := by simp [L]
+  intro h
+  rw [h, coeff_zero] at H
+  exact zero_ne_one H
+
+theorem A_deg (s : Finset ι) (c : ι → K) (hc : ∀ j ∈ s, c j ≠ 0) :
+    (A s c).natDegree=s.card := by
+  unfold A
+  rw [natDegree_prod _ _ (fun j _ => L_ne c j)]
+  calc
+    _ = ∑ j ∈ s, (1:ℕ) := Finset.sum_congr rfl (fun j hj => L_deg c j (hc j hj))
+    _ = _ := by simp
+
+theorem G_deg (s : Finset ι) (c : ι → K) (m : ι → ℕ) (hc : ∀ j ∈ s, c j ≠ 0) :
+    (G s c m).natDegree=∑ j ∈ s, m j := by
+  unfold G
+  rw [natDegree_prod _ _ (fun j _ => pow_ne_zero _ (L_ne c j))]
+  apply Finset.sum_congr rfl
+  intro j hj
+  rw [natDegree_pow, L_deg c j (hc j hj), mul_one]
+
+theorem A0 (s : Finset ι) (c : ι → K) : (A s c).coeff 0=1 := by
+  simp [A, coeff_zero_prod, L]
+
+theorem G0 (s : Finset ι) (c : ι → K) (m : ι → ℕ) : (G s c m).coeff 0=1 := by
+  unfold G L
+  simp only [coeff_zero_eq_eval_zero, eval_prod, eval_pow, eval_add, eval_one, eval_mul, eval_C, eval_X, mul_zero, add_zero, one_pow, Finset.prod_const_one]
+
+theorem B_deg (s : Finset ι) (c : ι → K) (m : ι → ℕ) (hc : ∀ j ∈ s, c j ≠ 0) :
+    (B s c m).natDegree ≤ s.card-1 := by
+  unfold B
+  apply natDegree_sum_le_of_forall_le
+  intro j hj
+  calc
+    _ ≤ (C ((m j:K)*c j)).natDegree + (A (s.erase j) c).natDegree := natDegree_mul_le
+    _ = s.card-1 := by
+      rw [natDegree_C, zero_add, A_deg _ _ (fun b hb => hc b (Finset.mem_of_mem_erase hb)), Finset.card_erase_of_mem hj]
+
+theorem linear_log (c : ι → K) (j : ι) (m : ℕ) :
+    L c j * ((L c j)^m).derivative = C ((m:K)*c j)*(L c j)^m := by
+  cases m with
+  | zero => simp
+  | succ m =>
+    rw [derivative_pow_succ, show (L c j).derivative=C (c j) by simp [L]]
+    rw [pow_succ, C_mul]
+    push_cast
+    ring
+
+theorem log_identity (s : Finset ι) (c : ι → K) (m : ι → ℕ) :
+    A s c * (G s c m).derivative=B s c m * G s c m := by
+  unfold G B
+  rw [derivative_prod_finset, Finset.mul_sum, Finset.sum_mul]
+  apply Finset.sum_congr rfl
+  intro j hj
+  have ha : A s c = A (s.erase j) c * L c j := by
+    unfold A
+    exact (Finset.prod_erase_mul _ _ hj).symm
+  have hg : (∏ b ∈ s, (L c b)^(m b)) =
+      (∏ b ∈ s.erase j, (L c b)^(m b)) * (L c j)^(m j) :=
+      (Finset.prod_erase_mul _ _ hj).symm
+  rw [ha, hg]
+  calc
+    _ = A (s.erase j) c * (∏ b ∈ s.erase j, (L c b)^(m b)) *
+        (L c j * ((L c j)^(m j)).derivative) := by ring
+    _ = _ := by rw [linear_log]; ring
+
+theorem B_top (s : Finset ι) (c : ι → K) (m : ι → ℕ)
+    (hc : ∀ j ∈ s, c j ≠ 0) (hs : 0<s.card) (hN : 0<∑ j ∈ s, m j) :
+    (B s c m).coeff (s.card-1) = ((∑ j ∈ s, m j:ℕ):K)*(A s c).coeff s.card := by
+  let N := ∑ j ∈ s, m j
+  let aa := A s c
+  let bb := B s c m
+  let gg := G s c m
+  have ha : aa.natDegree=s.card := A_deg s c hc
+  have hg : gg.natDegree=N := G_deg s c m hc
+  have hb : bb.natDegree ≤ s.card-1 := B_deg s c m hc
+  have hd : gg.derivative.natDegree ≤ N-1 := by rw [← hg]; exact natDegree_derivative_le _
+  have hlog : aa * gg.derivative=bb*gg := log_identity s c m
+  have H := congrArg (fun p : K[X] => p.coeff (s.card + (N-1))) hlog
+  change (aa*gg.derivative).coeff (s.card+(N-1))=(bb*gg).coeff (s.card+(N-1)) at H
+  rw [coeff_mul_add_eq_of_natDegree_le ha.le hd,
+      show s.card+(N-1) = (s.card-1)+N by omega,
+      coeff_mul_add_eq_of_natDegree_le hb hg.le, coeff_derivative,
+      show N-1+1=N by omega] at H
+  have hcast : ((N-1:ℕ):K)+1=(N:K) := by
+    calc
+      _ = ((N-1+1:ℕ):K) := by rw [Nat.cast_add, Nat.cast_one]
+      _ = _ := by rw [show N-1+1=N by omega]
+  rw [hcast] at H
+  have hgc : gg.coeff N ≠ 0 := by
+    rw [← hg, coeff_natDegree]
+    apply leadingCoeff_ne_zero.mpr
+    intro h
+    have hh := G0 s c m
+    change gg.coeff 0=1 at hh
+    rw [h, coeff_zero] at hh
+    exact zero_ne_one hh
+  change bb.coeff (s.card-1)=(N:K)*aa.coeff s.card
+  apply mul_right_cancel₀ hgc
+  calc
+    _ = aa.coeff s.card * (gg.coeff N * (N:K)) := H.symm
+    _ = _ := by ring
+
+#print axioms B_top
+#print axioms log_identity
+end CasasAlvero.ProductData
+
+
+open scoped BigOperators
+open Polynomial
+namespace CasasAlvero.TaylorCoeff
+variable {K : Type*} [Field K]
+
+noncomputable def reverseHom : K[X] →* K[X] where
+  toFun := Polynomial.reverse
+  map_one' := by simpa using (Polynomial.reverse_C (1 : K))
+  map_mul' := Polynomial.reverse_mul_of_domain
+
+private theorem reverse_taylor_linear (a b : K) :
+    Polynomial.reverse (Polynomial.taylor a (X-C b)) = 1+C (a-b)*X := by
+  rw [map_sub, Polynomial.taylor_X, Polynomial.taylor_C, add_sub_assoc, ← C_sub]
+  rw [Polynomial.reverse_add_C]
+  have hx : (X : K[X]).reverse = 1 := by
+    calc
+      _ = (X * (1 : K[X])).reverse := by rw [mul_one]
+      _ = (1 : K[X]).reverse := Polynomial.reverse_X_mul _
+      _ = 1 := by simpa using (Polynomial.reverse_C (1 : K))
+  simp [hx]
+
+/-- Reversal of the translated root factorization. -/
+theorem reverse_taylor_factors {ι : Type*} [Fintype ι]
+    (a : K) (roots : ι → K) (mult : ι → ℕ) :
+    Polynomial.reverse (Polynomial.taylor a (∏ i, (X-C (roots i))^(mult i))) =
+      ∏ i, (1+C (a-roots i)*X)^(mult i) := by
+  classical
+  change reverseHom ((Polynomial.taylorAlgHom a) (∏ i, (X-C (roots i))^(mult i))) = _
+  rw [map_prod, map_prod]
+  apply Finset.prod_congr rfl
+  intro i _
+  rw [map_pow, map_pow]
+  change (Polynomial.reverse (Polynomial.taylor a (X-C (roots i))))^(mult i) = _
+  rw [reverse_taylor_linear]
+
+/-- The reverse Taylor coefficient is precisely the complementary-order Hasse value. -/
+theorem complementary_hasse_coeff (P : K[X]) (a : K) (k : ℕ)
+    (hk : k ≤ P.natDegree) :
+    (Polynomial.reverse (Polynomial.taylor a P)).coeff k =
+      (Polynomial.hasseDeriv (P.natDegree-k) P).eval a := by
+  rw [Polynomial.coeff_reverse, Polynomial.natDegree_taylor, revAt_le hk, Polynomial.taylor_coeff]
+
+/-- Explicit equality for the factorized polynomial, the first tensor-recurrence bridge. -/
+theorem factor_coeff_eq_hasse {ι : Type*} [Fintype ι]
+    (a : K) (roots : ι → K) (mult : ι → ℕ) (k : ℕ)
+    (hk : k ≤ ∑ i, mult i) :
+    (∏ i, (1+C (a-roots i)*X)^(mult i)).coeff k =
+      (Polynomial.hasseDeriv ((∑ i, mult i)-k)
+        (∏ i, (X-C (roots i))^(mult i))).eval a := by
+  have hdeg : (∏ i, (X-C (roots i))^(mult i)).natDegree = ∑ i, mult i := by
+    rw [Polynomial.natDegree_prod_of_monic]
+    · simp
+    · intro i _
+      exact (Polynomial.monic_X_sub_C (roots i)).pow _
+  rw [← reverse_taylor_factors]
+  rw [complementary_hasse_coeff _ _ _ (hdeg.symm ▸ hk), hdeg]
+
+end CasasAlvero.TaylorCoeff
+
+namespace CasasAlvero.CACompanionStateBound
+open scoped BigOperators
+open Polynomial
+variable {K : Type*} [Field K] [CharZero K]
+
+/-- The fixed-root-count deficiency bound, directly for a monic factorized
+polynomial and genuine Hasse derivative witness conditions. No observability
+or recurrence hypotheses are imposed on the root configuration. -/
+theorem factorized_CA_deficiency_bound {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (a : ι → K) (m : ι → ℕ) (imax : ι)
+    (ha : Function.Injective a) (hm : ∀ i, 0 < m i)
+    (hr : 2 ≤ Fintype.card ι) (hmax : ∀ i, m i ≤ m imax)
+    (hCA : ∀ j : ℕ, 0 < j → j < ∑ i, m i → ∃ i,
+      (Polynomial.hasseDeriv j (∏ i, (X-C (a i))^(m i))).eval (a i)=0) :
+    (∑ i, m i)-m imax+(Fintype.card ι-2) ≤
+      Fintype.card ι * (((Fintype.card ι-1)^(Fintype.card ι))*
+        ((Fintype.card ι-1)^(Fintype.card ι)-1)/2) := by
+  classical
+  let d := Fintype.card ι-2
+  let n := ∑ i, m i
+  let s (i : ι) := (Finset.univ : Finset ι).erase i
+  let c (i j : ι) := a i-a j
+  let N (i : ι) := ∑ j ∈ s i, m j
+  let AA (i : ι) := ProductData.A (s i) (c i)
+  let BB (i : ι) := ProductData.B (s i) (c i) m
+  let GG (i : ι) := ProductData.G (s i) (c i) m
+  have hs (i : ι) : (s i).card=d+1 := by
+    simp [s,d]
+    omega
+  have hc (i j : ι) (hj : j ∈ s i) : c i j ≠ 0 := by
+    have hji := Finset.ne_of_mem_erase hj
+    exact sub_ne_zero.mpr (fun h => hji ((ha h).symm))
+  have hN (i : ι) : N i=n-m i := by
+    dsimp [N,n,s]
+    have he := Finset.sum_erase_add Finset.univ m (Finset.mem_univ i)
+    omega
+  have hNp (i : ι) : 0<N i := by
+    have hh : 0<(s i).card := by rw [hs]; omega
+    obtain ⟨j,hj⟩ := Finset.card_pos.mp hh
+    have hle : m j ≤ N i := Finset.single_le_sum (fun _ _ => Nat.zero_le _) hj
+    exact (hm j).trans_le hle
+  have hAA (i : ι) : (AA i).natDegree=d+1 := by
+    exact (ProductData.A_deg _ _ (hc i)).trans (hs i)
+  have hGG (i : ι) : GG i=∏ j, (1+C (a i-a j)*X)^(m j) := by
+    change (∏ j ∈ (Finset.univ : Finset ι).erase i, (1+C (a i-a j)*X)^(m j)) = _
+    rw [← Finset.prod_erase_mul Finset.univ (fun j => (1+C (a i-a j)*X)^(m j))
+      (Finset.mem_univ i)]
+    simp
+  have h := logarithmic_zero_cover_bound AA BB GG N d (n-m imax+d)
+      (fun i => ProductData.log_identity _ _ _)
+      (fun i => ProductData.A0 _ _)
+      (fun i => (hAA i).le)
+      (fun i => by
+        have ht := ProductData.B_deg (s i) (c i) m (hc i)
+        rw [hs] at ht
+        simpa only [Nat.add_sub_cancel] using ht)
+      (fun i => by
+        rw [← hAA i, coeff_natDegree]
+        exact leadingCoeff_ne_zero.mpr (fun hzero =>
+          zero_ne_one (by
+            have h0 := ProductData.A0 (s i) (c i)
+            change (AA i).coeff 0=1 at h0
+            rwa [hzero, coeff_zero] at h0)))
+      (fun i => by
+        have ht := ProductData.B_top (s i) (c i) m (hc i)
+          (by rw [hs]; omega) (hNp i)
+        rw [hs] at ht
+        simpa only [Nat.add_sub_cancel] using ht)
+      (fun i => by rw [hN]; have hm' := hmax i; omega)
+      (fun i => ProductData.G0 _ _ _)
+      (fun k hk => by
+        by_cases hkn : k<n
+        · have hkn' : k≤n := hkn.le
+          obtain ⟨i,hi⟩ := hCA (n-k) (by omega) (by omega)
+          apply Finset.prod_eq_zero (Finset.mem_univ i)
+          rw [hGG, TaylorCoeff.factor_coeff_eq_hasse _ _ _ _ hkn']
+          exact hi
+        · apply Finset.prod_eq_zero (Finset.mem_univ imax)
+          apply coeff_eq_zero_of_natDegree_lt
+          have hdeg : (GG imax).natDegree=N imax :=
+            ProductData.G_deg _ _ _ (hc imax)
+          rw [hdeg, hN]
+          have hp := hm imax
+          have hn : m imax≤n := Finset.single_le_sum (fun _ _ => Nat.zero_le _) (Finset.mem_univ imax)
+          omega)
+  have hd : d+1=Fintype.card ι-1 := by dsimp [d]; omega
+  rw [hd] at h
+  exact h
+
+#print axioms factorized_CA_deficiency_bound
+end CasasAlvero.CACompanionStateBound
