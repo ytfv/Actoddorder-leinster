@@ -8,8 +8,11 @@ assignments for profiles (6,6,2,2,2,2), (4,4,4,4,2,2), and (4,4,3,3,3,3).
 """
 from __future__ import annotations
 
+import argparse
+import json
 from collections import deque
 from itertools import permutations, product
+from pathlib import Path
 
 PRIME = 19
 Monomial = tuple[int, int, int]
@@ -193,20 +196,123 @@ def leading_monomials_coprime(left: Polynomial, right: Polynomial) -> bool:
     )
 
 
-def is_unit_ideal(
-    generators: tuple[Polynomial, ...], max_pairs: int = 10_000
-) -> tuple[bool, int, int]:
-    """Buchberger with the product criterion; return unit, basis size, pairs."""
+BezoutVector = tuple[Polynomial, Polynomial, Polynomial, Polynomial]
+
+
+def vector_sub(left: BezoutVector, right: BezoutVector) -> BezoutVector:
+    return tuple(subtract(a, b) for a, b in zip(left, right))
+
+
+def vector_scale(vector: BezoutVector, scalar: int) -> BezoutVector:
+    return tuple(scale(poly, scalar) for poly in vector)
+
+
+def vector_multiply_monomial(
+    vector: BezoutVector, monomial: Monomial, coefficient: int = 1
+) -> BezoutVector:
+    return tuple(
+        multiply_monomial(poly, monomial, coefficient) for poly in vector
+    )
+
+
+def reduce_with_representation(
+    target: Polynomial,
+    target_representation: BezoutVector,
+    basis: list[Polynomial],
+    basis_representations: list[BezoutVector],
+) -> tuple[Polynomial, BezoutVector]:
+    """Return r and Q with r = sum Q_i*F_i, tracking every division step."""
+    work = dict(target)
+    remainder: Polynomial = {}
+    representation = target_representation
+    while work:
+        leading = leading_term(work)
+        assert leading is not None
+        monomial, coefficient = leading
+        reducer = None
+        for candidate, candidate_representation in zip(
+            basis, basis_representations
+        ):
+            candidate_leading = leading_term(candidate)
+            assert candidate_leading is not None
+            candidate_monomial, candidate_coefficient = candidate_leading
+            if all(a >= b for a, b in zip(monomial, candidate_monomial)):
+                reducer = (
+                    candidate, candidate_representation,
+                    candidate_monomial, candidate_coefficient,
+                )
+                break
+        if reducer is None:
+            remainder[monomial] = coefficient
+            del work[monomial]
+            continue
+
+        candidate, candidate_representation, candidate_monomial, candidate_coefficient = reducer
+        quotient_monomial = tuple(
+            a - b for a, b in zip(monomial, candidate_monomial)
+        )
+        quotient_coefficient = (
+            coefficient * pow(candidate_coefficient, -1, PRIME)
+        ) % PRIME
+        work = subtract(
+            work,
+            multiply_monomial(
+                candidate, quotient_monomial, quotient_coefficient
+            ),
+        )
+        representation = vector_sub(
+            representation,
+            vector_multiply_monomial(
+                candidate_representation,
+                quotient_monomial,
+                quotient_coefficient,
+            ),
+        )
+    return remainder, representation
+
+
+def bezout_identity_holds(
+    certificate: BezoutVector,
+    generators: tuple[Polynomial, Polynomial, Polynomial, Polynomial],
+) -> bool:
+    total: Polynomial = {}
+    for multiplier, generator in zip(certificate, generators):
+        total = add(total, multiply(multiplier, generator))
+    return total == ONE
+
+
+def unit_bezout_certificate(
+    generators: tuple[Polynomial, Polynomial, Polynomial, Polynomial],
+    max_pairs: int = 10_000,
+) -> tuple[BezoutVector | None, int, int]:
+    """Buchberger with representations; produce Q_i with sum Q_i*F_i = 1."""
     basis: list[Polynomial] = []
-    for generator in generators:
-        remainder = make_monic(reduce_by_basis(generator, basis))
+    basis_representations: list[BezoutVector] = []
+
+    for index, generator in enumerate(generators):
+        initial = tuple(
+            ONE if component == index else {} for component in range(4)
+        )
+        remainder, representation = reduce_with_representation(
+            generator, initial, basis, basis_representations
+        )
         if not remainder:
             continue
         leading = leading_term(remainder)
         assert leading is not None
-        if leading[0] == ZERO_MONOMIAL:
-            return True, len(basis), 0
+        inverse = pow(leading[1], -1, PRIME)
+        remainder = scale(remainder, inverse)
+        representation = vector_scale(representation, inverse)
+        if set(remainder) == {ZERO_MONOMIAL}:
+            certificate = vector_scale(
+                representation,
+                pow(remainder[ZERO_MONOMIAL], -1, PRIME),
+            )
+            if not bezout_identity_holds(certificate, generators):
+                raise AssertionError("tracked initial-reduction certificate is invalid")
+            return certificate, len(basis), 0
         basis.append(remainder)
+        basis_representations.append(representation)
 
     pairs = deque(
         (i, j)
@@ -220,28 +326,88 @@ def is_unit_ideal(
         processed_pairs += 1
         if processed_pairs > max_pairs:
             raise RuntimeError("Buchberger pair limit exceeded; no result claimed")
-        remainder = reduce_by_basis(
-            s_polynomial(basis[left_index], basis[right_index]), basis
+
+        left, right = basis[left_index], basis[right_index]
+        left_rep = basis_representations[left_index]
+        right_rep = basis_representations[right_index]
+        left_leading = leading_term(left)
+        right_leading = leading_term(right)
+        assert left_leading is not None and right_leading is not None
+        left_monomial, left_coefficient = left_leading
+        right_monomial, right_coefficient = right_leading
+        common_multiple = tuple(
+            max(a, b) for a, b in zip(left_monomial, right_monomial)
         )
-        remainder = make_monic(remainder)
+        left_quotient = tuple(
+            a - b for a, b in zip(common_multiple, left_monomial)
+        )
+        right_quotient = tuple(
+            a - b for a, b in zip(common_multiple, right_monomial)
+        )
+        left_inverse = pow(left_coefficient, -1, PRIME)
+        right_inverse = pow(right_coefficient, -1, PRIME)
+
+        s_polynomial = subtract(
+            multiply_monomial(left, left_quotient, left_inverse),
+            multiply_monomial(right, right_quotient, right_inverse),
+        )
+        s_representation = vector_sub(
+            vector_multiply_monomial(left_rep, left_quotient, left_inverse),
+            vector_multiply_monomial(right_rep, right_quotient, right_inverse),
+        )
+        remainder, representation = reduce_with_representation(
+            s_polynomial, s_representation, basis, basis_representations
+        )
         if not remainder:
             continue
+
         leading = leading_term(remainder)
         assert leading is not None
-        if leading[0] == ZERO_MONOMIAL:
-            return True, len(basis), processed_pairs
+        inverse = pow(leading[1], -1, PRIME)
+        remainder = scale(remainder, inverse)
+        representation = vector_scale(representation, inverse)
+        if set(remainder) == {ZERO_MONOMIAL}:
+            certificate = vector_scale(
+                representation,
+                pow(remainder[ZERO_MONOMIAL], -1, PRIME),
+            )
+            if not bezout_identity_holds(certificate, generators):
+                raise AssertionError("tracked Buchberger certificate is invalid")
+            return certificate, len(basis), processed_pairs
+
         new_index = len(basis)
         basis.append(remainder)
+        basis_representations.append(representation)
         for old_index in range(new_index):
             if not leading_monomials_coprime(basis[old_index], remainder):
                 pairs.append((old_index, new_index))
 
-    is_unit = any(
-        leading_term(poly)[0] == ZERO_MONOMIAL
-        for poly in basis
-        if leading_term(poly) is not None
-    )
-    return is_unit, len(basis), processed_pairs
+    return None, len(basis), processed_pairs
+
+
+def serialize_polynomial(poly: Polynomial) -> list[list[int]]:
+    return [
+        [x, y, z, coefficient]
+        for (x, y, z), coefficient in sorted(poly.items())
+    ]
+
+
+def write_bezout_record(
+    output,
+    profile: str,
+    chart: int,
+    multiplicities: tuple[int, int, int, int, int, int],
+    witnesses: tuple[int, int, int, int],
+    certificate: BezoutVector,
+) -> None:
+    record = {
+        "profile": profile,
+        "chart": chart,
+        "multiplicities": list(multiplicities),
+        "witnesses_for_orders_18_17_16_15": list(witnesses),
+        "q": [serialize_polynomial(poly) for poly in certificate],
+    }
+    output.write(json.dumps(record, separators=(",", ":")) + "\\n")
 
 
 def root_coordinates(
@@ -312,7 +478,9 @@ def canonical_witness_assignments(
     }))
 
 
-def check_configuration(index: int) -> dict[str, int | tuple[int, ...] | str]:
+def check_configuration(
+    index: int, output=None
+) -> dict[str, int | tuple[int, ...] | str]:
     profile, multiplicities, expected_count = PROFILE_CHARTS[index]
     equations = {
         (witness, degree): hasse_root_difference_equation(
@@ -322,79 +490,108 @@ def check_configuration(index: int) -> dict[str, int | tuple[int, ...] | str]:
         for degree in range(2, 6)
     }
     assignments = canonical_witness_assignments(multiplicities)
-    statistics = [
-        is_unit_ideal((
+    basis_sizes = []
+    pair_counts = []
+    for labels in assignments:
+        generators = (
             equations[labels[0], 2],
             equations[labels[1], 3],
             equations[labels[2], 4],
             equations[labels[3], 5],
-        ))
-        for labels in assignments
-    ]
+        )
+        certificate, basis_size, pair_count = unit_bezout_certificate(generators)
+        if certificate is None:
+            raise AssertionError(
+                f"non-unit witness system in {profile} chart "
+                f"{index % 4 + 1}: {labels}"
+            )
+        if not bezout_identity_holds(certificate, generators):
+            raise AssertionError(
+                f"invalid Bezout identity in {profile} chart "
+                f"{index % 4 + 1}: {labels}"
+            )
+        if output is not None:
+            write_bezout_record(
+                output, profile, index % 4 + 1, multiplicities, labels, certificate
+            )
+        basis_sizes.append(basis_size)
+        pair_counts.append(pair_count)
+
     if len(assignments) != expected_count:
         raise AssertionError(
-            f"{profile} chart {index % 4 + 1}: expected {expected_count} orbits, got {len(assignments)}"
-        )
-    if not all(result[0] for result in statistics):
-        failures = [
-            assignments[i]
-            for i, result in enumerate(statistics)
-            if not result[0]
-        ]
-        raise AssertionError(
-            f"non-unit witness systems in {profile} chart {index % 4 + 1}: {failures}"
+            f"{profile} chart {index % 4 + 1}: expected {expected_count} "
+            f"orbits, got {len(assignments)}"
         )
 
     return {
         "profile": profile,
         "multiplicities": multiplicities,
         "orbit_representatives": len(assignments),
-        "unit_ideals": sum(result[0] for result in statistics),
-        "max_basis_size": max(result[1] for result in statistics),
-        "max_processed_pairs": max(result[2] for result in statistics),
-        "total_processed_pairs": sum(result[2] for result in statistics),
+        "unit_ideals": len(assignments),
+        "max_basis_size": max(basis_sizes),
+        "max_processed_pairs": max(pair_counts),
+        "total_processed_pairs": sum(pair_counts),
     }
 
 
-def check_all() -> tuple[dict[str, int | tuple[int, ...] | str], ...]:
+def check_all(certificates_path: Path | None = None) -> tuple[dict[str, int | tuple[int, ...] | str], ...]:
     results = []
-    for index, (profile, multiplicities, _expected) in enumerate(PROFILE_CHARTS):
-        result = check_configuration(index)
-        result["chart"] = sum(
-            1 for previous in results if previous["profile"] == profile
-        ) + 1
-        print(
-            f"chart {profile}-{result['chart']}: "
-            f"multiplicities={multiplicities}, "
-            f"witness_orbits={result['orbit_representatives']}, "
-            f"unit_ideals={result['unit_ideals']}, "
-            f"max_basis_size={result['max_basis_size']}, "
-            f"max_S_pairs={result['max_processed_pairs']}, "
-            f"total_S_pairs={result['total_processed_pairs']}",
-            flush=True,
-        )
-        results.append(result)
+    output = None
+    if certificates_path is not None:
+        certificates_path.parent.mkdir(parents=True, exist_ok=True)
+        output = certificates_path.open("w", encoding="utf-8")
+    try:
+        for index, (profile, multiplicities, _expected) in enumerate(PROFILE_CHARTS):
+            result = check_configuration(index, output=output)
+            result["chart"] = sum(
+                1 for previous in results if previous["profile"] == profile
+            ) + 1
+            print(
+                f"chart {profile}-{result['chart']}: "
+                f"multiplicities={multiplicities}, "
+                f"witness_orbits={result['orbit_representatives']}, "
+                f"verified_bezout_identities={result['unit_ideals']}, "
+                f"max_basis_size={result['max_basis_size']}, "
+                f"max_S_pairs={result['max_processed_pairs']}, "
+                f"total_S_pairs={result['total_processed_pairs']}",
+                flush=True,
+            )
+            if output is not None:
+                output.flush()
+            results.append(result)
+    finally:
+        if output is not None:
+            output.close()
 
     for profile in ("662222", "444422", "443333"):
         family = [result for result in results if result["profile"] == profile]
         total = sum(int(result["unit_ideals"]) for result in family)
         if total != 1349:
-            raise AssertionError(f"{profile}: expected 1349 unit ideals, got {total}")
-    print("total unit-ideal checks:", sum(int(r["unit_ideals"]) for r in results))
-    print("PASS: all 4047 independent sparse Buchberger ideals are unit ideals")
+            raise AssertionError(f"{profile}: expected 1349 certificates, got {total}")
+    total_certificates = sum(int(r["unit_ideals"]) for r in results)
+    if total_certificates != 4047:
+        raise AssertionError(f"expected 4047 certificates, got {total_certificates}")
+    print("total verified Bezout identities:", total_certificates)
+    print("PASS: all 4047 finite-field systems have explicit checked Bezout identities")
     return tuple(results)
 
 
 if __name__ == "__main__":
-    results = check_all()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--certificates",
+        type=Path,
+        help="optional JSONL output containing every explicit Bezout identity",
+    )
+    args = parser.parse_args()
+    results = check_all(args.certificates)
     for index, result in enumerate(results):
         print(
             f"chart {index}: multiplicities={result['multiplicities']}, "
             f"witness_orbits={result['orbit_representatives']}, "
-            f"unit_ideals={result['unit_ideals']}, "
+            f"verified_bezout_identities={result['unit_ideals']}, "
             f"max_basis_size={result['max_basis_size']}, "
             f"max_S_pairs={result['max_processed_pairs']}, "
             f"total_S_pairs={result['total_processed_pairs']}"
         )
-    print("total unit-ideal checks:", sum(r["unit_ideals"] for r in results))
-    print("PASS: all 4047 independently implemented sparse Buchberger ideals are unit ideals")
+    print("total verified Bezout identities:", sum(r["unit_ideals"] for r in results))
