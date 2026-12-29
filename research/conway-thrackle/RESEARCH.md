@@ -144,3 +144,14 @@ total=23887872 planar=16 core_face_vertex_covers=0
 [[0,3],[1,4],[2,5]] : 16
 \`\`\`
 This validates the finite C6 base only. It does not prove the all-length core-face theorem or exclude arbitrary even figure-eights. The distinction between full faces and crossing-core faces is also recorded in \`cofacial_cover_independent_audit.md\`.
+
+
+## Four-edge window clause (29 December 2026)
+
+A new uniformly valid local restriction on the complete-strand order system is saved in:
+- `four_edge_window_local_clause.md`
+- `four_edge_window_exact_check.py`
+
+For any four consecutive edges of either lobe, write their end-edge crossing orders as the two binary choices in the note. The combination in which the first edge orders its two nonadjacent crossings as (third, second), while the fourth edge orders them as (second, first), has no planar four-strand realization. Each of the other three order combinations has exactly two compatible assignments of the three ordinary-crossing signs after fixing the three degree-two endpoint-gadget signs. The checker enumerates all 32 admissible cases and certifies planarity by the rank of the GF(2) face-boundary map, independently of the existing C++ rotation-genus census.
+
+This gives a clause for every four-edge window, not merely a finite length test. It is not a closing lemma: three local order combinations remain possible, and no global contradiction from overlapping windows or mixed-lobe four-strand restrictions has been established. The all-even-length figure-eight exclusion remains open.
