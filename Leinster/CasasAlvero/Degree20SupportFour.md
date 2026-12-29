@@ -130,10 +130,11 @@ the input degrees in \(X\) are also preserved, reduction commutes with the
 Sylvester determinant.  Therefore a modular gcd of 1 certifies a gcd of 1
 over \(\mathbb Q[c]\).
 
-The first 225 supports (\(s=2,3\)) have passed this certificate in a local
-run.  The full 680-support GitHub Actions run is now configured; its uploaded
-CSV is the completion check.  Until that run passes, this is a pending
-extension, not a claimed exclusion of the whole \(z=1\) branch.
+The full modular procedure has passed locally for all 680 supports, in three
+batches covering \\(s=2,3\\), \\(s=4,\\ldots,9\\), and
+\\(s=10,\\ldots,16\\). Every modular gcd is 1, and both resultant
+degrees attain their Sylvester matching bounds. The committed GitHub Actions
+job is queued to rerun the complete sweep and upload the 680-row CSV artifact.
 
 ### Coincident endpoint witnesses (\(z=1\))
 
@@ -242,9 +243,10 @@ The support_four_examples.py script now checks both branches for all nine values
 
 The ten examples are reproducible with support_four_examples.py, which checks the Cramer determinants, both generic-branch resultants, the singular-consistency gcd, and the coincident-witness gcd using exact SymPy arithmetic.
 
-The remaining 670 supports now require only the nonsingular branch and the coincident-endpoint branch \(z=1\); the singular consistency analysis is complete uniformly. The outstanding checks are:
-- the common roots of the two generic-branch resultants away from \(z=0,1\);
-- the coincident-endpoint branch \(z=1\);
-- exact degree preservation if modular certificates are used.
+The coincident-endpoint branch \\(z=1\\) and singular consistency branch
+are now excluded uniformly for all 680 supports. The remaining 670 supports
+require only the generic branch away from \\(z=0,1\\). The outstanding
+task is to certify that the two generic-branch resultants have no common root
+outside the singular locus.
 
 No genericity argument is being used. A support is excluded only after every singular and nonsingular branch has been checked.
