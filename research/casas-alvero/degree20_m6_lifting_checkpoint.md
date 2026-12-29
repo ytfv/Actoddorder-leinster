@@ -174,7 +174,9 @@ Two of five low-u branches provisionally eliminated. Whole r8 masks not yet excl
 
 ## Case C closure addendum (29 December 2026)
 
-The remaining d=e=0 and d,e≠0 branches have been independently audited and excluded:
-- d=e=0, including the higher-valuation exceptional-shift branch: see degree20_caseC_d0e0_audit.md and its exact checker.
-- d,e≠0: see degree20_caseC_both_nonzero_audit.md and its exact finite-field checker. The d/e=1 branch reduces to a single all-one two-value configuration (excluded by size6_two_value.py); the generic degree-17 ratio branch has a complete 17-root splitting-field enumeration and nonzero quadratic parent residual.
-Together with the existing d=0,e≠0 and e=0,d≠0 audits, all case-C branches are closed, conditional on the shared Newton-polygon/valuation reduction. The support (2,4,10,17,18,19) is removed from the five-support-size-six list. Four support candidates remain; this does not settle degree 20.
+All four case-C valuation branches have exact residue/lift audits, conditional on the shared Newton-polygon and exceptional-shift reductions:
+- d=e=0: degree20_caseC_d0e0_audit.py includes the raw quadratic value 14, the simple-root Hensel correction 8, the complete second-order residual 3, and the higher-valuation A2/A3/A4 argument.
+- d=0,e≠0 and e=0,d≠0: degree20_caseC_d0e1_audit.py and degree20_caseC_e0d1_audit.py.
+- d,e≠0: degree20_caseC_r1_audit.py gives the corrected r=1 simple/repeated-root lift; degree20_caseC_degree17_audit.py gives the generic degree-17 ratio exclusion. degree20_caseC_both_nonzero_audit.py is an independent raw residue-fibre cross-check, not the complete lift proof.
+
+The support (2,4,10,17,18,19) is removed from the five-support-size-six list, conditional on those common reductions and exact Taylor/Hensel expansions. Four support candidates remain; this does not settle degree 20.

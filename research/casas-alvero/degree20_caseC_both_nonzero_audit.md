@@ -1,7 +1,7 @@
 # Degree-20 case C: exclusion of d,e both nonzero
 
 **Date:** 2026-12-29  
-**Status:** The both-nonzero first-scale branch is excluded by exact finite-field root enumeration and the quadratic parent-root equation. Together with the d=e=0 audit and the existing one-zero audits, this closes all case-C branches, conditional on the case-C initial-form reduction in degree20_m6_lifting_checkpoint.md. It does not by itself settle the other degree-20 six-support cases.
+**Status:** Exact residue-fibre diagnostic. The complete second-order exclusions are supplied by degree20_caseC_r1_audit.py and degree20_caseC_degree17_audit.py. This file independently cross-checks the residue root sets and centroid fibres; its raw quadratic values are not, by themselves, a complete Hensel-lift obstruction.
 
 ## Reduction
 
@@ -49,7 +49,7 @@ Its squarefree part has degree 15 and splits over F_(19^6). The exact enumeratio
 \[
 (a,b,c)\in(\{0\}\cup\operatorname{Roots}(R_1))^3
 \]
-against 4a+17b+18c+18=0. There are exactly 16 centroid-compatible triples. This is a raw quadratic diagnostic only: Q vanishes on exactly one, (a,b,c)=(1,1,1), but nonvanishing of Q alone is not the full second-order parent equation when the simple residue roots move. The complete d=1 exclusion is instead checked in [degree20_caseC_r1_audit.py](degree20_caseC_r1_audit.py), which computes the Hensel corrections for all nontrivial simple-root tuples and the correction equations for the three repeated-root patterns. The all-one tuple has a unique Hensel lift with all five support-index witnesses equal; together with the normalized index-19 witness this is a two-value configuration, excluded by the modular gcd certificate in size6_two_value.py.
+against 4a+17b+18c+18=0. There are exactly 16 centroid-compatible triples. This is a raw quadratic diagnostic only: Q vanishes on exactly one, (a,b,c)=(1,1,1), but nonvanishing of Q alone is not the full second-order parent equation when simple residue roots move. The complete d=1 exclusion is checked in [degree20_caseC_r1_audit.py](degree20_caseC_r1_audit.py): it computes the Hensel corrections for all 12 nontrivial simple-root tuples and the correction equations for the three repeated-root patterns. The all-one tuple has a unique Hensel lift with all five support-index witnesses equal; together with the normalized index-19 witness this is a two-value configuration, excluded by the modular gcd certificate in size6_two_value.py.
 
 ## Case d has degree 17
 
@@ -67,11 +67,11 @@ At this tuple,
 \[
 Q(d,d,d,d,1)=11d^2+16d+11\ne0,
 \]
-because d has minimal polynomial degree 17 and the displayed polynomial has degree 2. This contradicts G=0 at quadratic order.
+because d has minimal polynomial degree 17 and the displayed polynomial has degree 2. The raw fibre computation identifies the only candidate; the complete simple-root uniqueness and final quadratic obstruction are recorded in [degree20_caseC_degree17_audit.md](degree20_caseC_degree17_audit.md). The present script is an independent full-splitting-field cross-check of the centroid fibre, not a replacement for that corrected lift argument.
 
 ## Conclusion and scope
 
-Both d,e≠0 cases are excluded. Combined with:
+The complete r=1 and degree-17 audits exclude both d,e≠0 cases. The present script is a residue-fibre cross-check. Combined with:
 - degree20_caseC_d0e0_audit.md (d=e=0, including higher-valuation exceptional roots);
 - degree20_caseC_d0e1_audit.md (d=0,e≠0);
 - degree20_caseC_e0d1_audit.md (e=0,d≠0);

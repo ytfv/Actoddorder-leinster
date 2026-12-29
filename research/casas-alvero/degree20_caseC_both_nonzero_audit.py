@@ -256,6 +256,7 @@ def main():
 
     print("d/e=1: 16 centroid triples; Q=0 only for (1,1,1), excluded by size6_two_value.py.")
     print("d/e!=1: 17 roots; unique centroid triple (d,d,d); Q=11d^2+16d+11 != 0.")
-    print("Both nonzero case-C branches excluded.")
+    print("Raw residue-fibre diagnostics passed for both d/e subcases.")
+    print("Complete second-order exclusions: degree20_caseC_r1_audit.py and degree20_caseC_degree17_audit.py.")
 
 if __name__=="__main__": main()
