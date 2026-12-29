@@ -4,7 +4,7 @@
 
 ## 1. The new input
 
-Jandhyala, *Root multiplicities of hypothetical Casas–Alvero counterexamples: degree twenty and the degrees 8p^a*, Hexagon v1 (20 December 2026), **claims** that every root of a hypothetical degree-20 counterexample has multiplicity at most 6 (Theorem B). The source page explicitly labels the text primarily AI-generated and says that no part has been checked and understood by a human. The degree-20 argument is computer-assisted and combines reductions at 2, 5, 17 and 19 with 26 finite checks, but the claim must be treated as **unverified** until the hand arguments and every finite check are independently audited.
+Jandhyala, *Root multiplicities of hypothetical Casas–Alvero counterexamples: degree twenty and the degrees 8p^a*, Hexagon v1 (20 December 2026), **claims** that every root of a hypothetical degree-20 counterexample has multiplicity at most 6 (Theorem B). The author's current project page describes the discovery and verification process: Codex produced the main proof and first implementation; Claude re-derived the hand arguments, wrote a second independent implementation with mutation tests and found corrections; Codex reviewed four rounds of fixes; and the author directed the work and takes responsibility. The preprint is not peer reviewed, and we have not independently audited all hand arguments and finite checks, so Theorem B remains a **preprint claim** in this research track.
 
 All reductions below that assume (m_j\leq6) are conditional on this unverified input. They do **not** settle degree 20.
 
