@@ -434,8 +434,11 @@ def zero_C_residue_certificate():
             quadruples.append((a, c, d, e))
     assert quadruples == [(FZERO, FZERO, FZERO, FZERO)]
 
-    # After a=c=d=e exactly by simple-root Hensel uniqueness, the
-    # quadratic residual reduces to 8*b^2+f^2. Exhaust all root pairs.
+    # At the residue level the first four labels are a=c=d=e=0,
+    # so the quadratic residue is 8*b^2+f^2. This does NOT identify the
+    # actual shifts: a zero first residue may mean the exact centre or
+    # the unique higher-valuation root. The C=0 higher-lift audit handles
+    # those characteristic-zero possibilities separately.
     pairs = []
     for b, f in product(roots, repeat=2):
         residual = fadd(fscale(fmul(b, b), 8), fmul(f, f))
