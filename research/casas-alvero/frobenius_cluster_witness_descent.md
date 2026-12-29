@@ -1,6 +1,6 @@
 # Frobenius cluster quotient and marked-witness descent
 
-**Status (29 December 2026).** An all-degree necessary condition derived from the zero-cover hypothesis. It combines the binomial-normalized Hasse recurrence with the characteristic-\\(p\\) Frobenius reduction and retains the actual witness labels. It is not a proof of the unrestricted Casas–Alvero conjecture. The exceptional quotient case below is real and prevents a stronger estimate from the quotient alone; its first characteristic-zero lift layer is subsequently excluded by [critical_witness_coefficient_lift.md](critical_witness_coefficient_lift.md).
+**Status (29 December 2026).** An all-degree necessary condition derived from the zero-cover hypothesis. It combines the binomial-normalized Hasse recurrence with the characteristic-\(p\) Frobenius reduction and retains the actual witness labels. It is not a proof of the unrestricted Casas–Alvero conjecture. The exceptional quotient case below is real and prevents a stronger estimate from the quotient alone; its first characteristic-zero lift layer is subsequently excluded by [critical_witness_coefficient_lift.md](critical_witness_coefficient_lift.md).
 
 ## 1. The quotient theorem
 

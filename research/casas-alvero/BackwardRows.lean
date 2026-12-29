@@ -144,3 +144,78 @@ theorem back_eval_succ {ι : Type*} [Fintype ι] [DecidableEq ι]
 #print axioms adjugate_back_step
 #print axioms back_eval_succ
 end CasasAlvero.BackwardRows
+namespace CasasAlvero.BackwardRows
+open scoped BigOperators
+open Polynomial Matrix
+variable {K : Type*} [Field K]
+
+/-- A backward adjugate observation is nonzero at every invertible
+prefix of a state recurrence whose initial observation is nonzero. -/
+theorem backwards_nonzero {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (U : Matrix ι ι K[X]) (e : ι → K[X]) (W : ℕ → ι → K) (c : ℕ → K) (L : ℕ)
+    (hstep : ∀ j, j<L →
+      (U.map (Polynomial.evalRingHom (j:K))) *ᵥ W j = c j • W (j+1))
+    (hdet : ∀ j, j<L → (U.map (Polynomial.evalRingHom (j:K))).det ≠ 0)
+    (h0 : (fun i => (e i).eval 0) ⬝ᵥ W 0 ≠ 0) :
+    (fun i => (backRows U e L i).eval (L:K)) ⬝ᵥ W L ≠ 0 := by
+  have aux : ∀ j, j≤L → (fun i => (backRows U e j i).eval (j:K)) ⬝ᵥ W j ≠ 0 := by
+    intro j
+    induction j with
+    | zero =>
+      intro _
+      simpa [backRows] using h0
+    | succ j ih =>
+      intro hj
+      have hp := ih (by omega)
+      have hlt : j<L := by omega
+      let A := U.map (Polynomial.evalRingHom (j:K))
+      let b := fun i => (backRows U e j i).eval (j:K)
+      have hEq : c j • ((fun i => (backRows U e (j+1) i).eval ((j+1:ℕ):K)) ⬝ᵥ W (j+1)) =
+          A.det • (b ⬝ᵥ W j) := by
+        rw [← dotProduct_smul, ← hstep j hlt, back_eval_succ, Matrix.dotProduct_mulVec]
+        change ((b ᵥ* A.adjugate) ᵥ* A) ⬝ᵥ W j = _
+        rw [Matrix.vecMul_vecMul, Matrix.adjugate_mul, Matrix.vecMul_smul, Matrix.vecMul_one,
+          smul_dotProduct]
+      intro hz
+      rw [hz, smul_zero] at hEq
+      exact (mul_ne_zero (hdet j hlt) hp) hEq.symm
+  exact aux L le_rfl
+
+/-- Evaluation of the polynomial forward observation rows commutes with
+one transition step. -/
+theorem forward_eval_succ {ι : Type*} [Fintype ι]
+    (U : Matrix ι ι K[X]) (e : ι → K[X]) (j L : ℕ) :
+    (fun a => (Internal.RationalObservationRows.rows U e (j+1) a).eval (L:K)) =
+      (fun a => (Internal.RationalObservationRows.rows U e j a).eval ((L+1:ℕ):K)) ᵥ*
+        U.map (Polynomial.evalRingHom (L:K)) := by
+  funext a
+  change (∑ b, Polynomial.taylor 1 (Internal.RationalObservationRows.rows U e j b) * U b a).eval (L:K) =
+    ∑ b, (Internal.RationalObservationRows.rows U e j b).eval ((L+1:ℕ):K) * (U b a).eval (L:K)
+  change (Polynomial.evalRingHom (L:K)) (∑ b, _) = _
+  rw [map_sum]
+  apply Finset.sum_congr rfl
+  intro b _
+  rw [map_mul]
+  change (Polynomial.taylor 1 (Internal.RationalObservationRows.rows U e j b)).eval (L:K) * _ = _
+  rw [Polynomial.taylor_eval, Nat.cast_add, Nat.cast_one]
+  rfl
+
+theorem forward_zero {ι : Type*} [Fintype ι]
+    (U : Matrix ι ι K[X]) (e : ι → K[X]) (W : ℕ → ι → K) (c : ℕ → K)
+    (hstep : ∀ L : ℕ, (U.map (Polynomial.evalRingHom (L:K))) *ᵥ W L = c L • W (L+1))
+    (hzero : ∀ L : ℕ, 1≤L → (fun i => (e i).eval (L:K)) ⬝ᵥ W L = 0) :
+    ∀ j L : ℕ, 1≤L → (fun i => (Internal.RationalObservationRows.rows U e j i).eval (L:K)) ⬝ᵥ W L = 0 := by
+  intro j
+  induction j with
+  | zero =>
+    intro L hL
+    exact hzero L hL
+  | succ j ih =>
+    intro L hL
+    rw [forward_eval_succ, ← Matrix.dotProduct_mulVec, hstep L, dotProduct_smul,
+      ih (L+1) (by omega), smul_zero]
+
+#print axioms backwards_nonzero
+#print axioms forward_eval_succ
+#print axioms forward_zero
+end CasasAlvero.BackwardRows
