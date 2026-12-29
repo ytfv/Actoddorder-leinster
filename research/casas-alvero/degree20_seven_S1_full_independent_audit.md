@@ -1,6 +1,8 @@
-# Degree-20 seven-support S1 exclusion — complete independent reconstruction
+# Degree-20 seven-support S1: reported exceptional-root calculation
 
-Support \(S_1=(3,4,10,12,14,15,19)\). This audit concerns the specialist's newer exact-coincidence and exceptional-root analysis, not the earlier invalid raw quadratic scripts. Independent auditor reports both branches closed.
+> **Audit status — 29 December 2026.** The repository's `degree20_seven_support_checkpoint.md` explicitly retains S1 as unresolved, and PR #109 also leaves both S1 Hensel branches open. PR #89 records that the nonzero-residue argument still needs the common-integral-root-polynomial correspondence; the changed files of PR #109 do not include an executable verifier for the zero-residue eight-pattern enumeration, the third-order residual calculation, or the characteristic-17 endpoint reduction. I could not locate a tracked script that independently reproduces those steps. Accordingly, the calculations below are retained as a research lead only. **Do not count S1 as excluded, or include it in any claimed support-exclusion tally, until the proof bridge and all exceptional cases are independently reproduced.**
+
+Support \(S_1=(3,4,10,12,14,15,19)\). This audit concerns the specialist's newer exact-coincidence and exceptional-root analysis, not the earlier invalid raw quadratic scripts. This is a specialist-reported analysis, not an accepted exclusion certificate.
 
 ## Nonzero first residue a
 
@@ -23,4 +25,4 @@ is valid (the \(H_{19}\) term has valuation at least \(-1+34s>3s\)). At order \(
 
 For the first two exceptional patterns, \(w_3=w_{19}=1\) are an actual coincident witness. Now normalize at prime 17 by a maximal-norm root. Only indices 3 and 19 survive; common witness \(r\) gives normalized \(c_3=-r^3,c_{19}=-r^{19}\) (all \(\binom{19}{m}\) for \(m=3,4,10,12,14,15\) vanish mod17). Ordinary polynomial is \(x^{20}-r^3x^{17}-3r^{19}x\). If \(r=0\) there is no unit root; otherwise \(f(r)=-3r^{20}\ne0\), contradiction.
 
-Both cases excluded. Thus 57 of the 68 initially remaining size-seven support masks are now independently excluded; 11 remain. Degree 20 and the full conjecture remain unresolved.
+The note above reports that both cases are excluded, but that conclusion is **not certified by the current repository state**: the zero-residue enumeration and endpoint reduction have no tracked executable verifier, and the nonzero-residue Hensel correspondence remains explicitly open in the checkpoint/PR history. Treat S1 as unresolved and do not count it among the excluded masks. The calculations are a concrete lead for the next audit, not a theorem. Degree 20 and the full conjecture remain unresolved.
