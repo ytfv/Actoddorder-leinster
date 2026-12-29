@@ -170,3 +170,31 @@ where \(\mu=\sum_j\mu_jp^j\) and \(m=\sum_jm_jp^j\). In particular, if \(M_F\) i
 so \(d_F\) is also digitwise bounded by \(m\); the subtraction \(m-d_F=M_F\) has no borrowing in base \(p\).
 
 This is an all-degree arithmetic filter on the quotient multiplicity profile. It rules out any proposed quotient deficiency whose base-\(p\) digits exceed those of \(m\), even when the quotient deficiency is too large for the deficiency-one/two classification. The branch's exact hostile family with \(m=1+(p+1)p^b\) and \(d_F=p^b\) passes the test, since its nonzero digits are supported at positions already present in \(m\). Thus (15) is a genuine necessary condition, not a contradiction by itself.
+
+
+### A gap in the quotient deficiency spectrum when \(m\equiv1\pmod p\)
+
+Let \(h=v_p(m-1)\ge1\). If \(d_F\) is the quotient deficiency, then
+\[
+\boxed{d_F=1\quad\text{or}\quad d_F\ge p^h.}
+\tag{16}
+\]
+Indeed, (15) says the base-\(p\) digits of \(d_F\) are bounded by those of \(m\). Since \(m\equiv1\pmod{p^h}\), its digits below position \(h\) are \(1,0,\ldots,0\). A positive digitwise-bounded integer smaller than \(p^h\) can therefore only be \(1\). This proves (16).
+
+Combining \(q d_F\le\delta\) with (16), we obtain the following sharper alternative for every exact prime-power divisor \(q=p^a\parallel n\), with \(m=n/q\):
+\[
+\boxed{
+v_p(m-1)=h\ge1
+\quad\Longrightarrow\quad
+\left[
+\begin{array}{ll}
+d_F=1,&\text{the quotient is }X^{m-1}(X-c),\ c\ne0,\\[1mm]
+\text{or}&\delta\ge q p^h.
+\end{array}
+\right.
+}
+\tag{17}
+\]
+The first branch is precisely the exceptional deficiency-one quotient left by the critical-witness coefficient-lift theorem; that theorem still gives \(\delta\ge2q\) in this branch. For odd \(p\), the gap \(2,\ldots,p^h-1\) is completely removed, and for \(p=2,h\ge2\) the next quotient deficiency is at least \(4\). When \(p=2,h=1\), the threshold \(p^h=2\) is consistent with the known deficiency-two hostile quotient.
+
+This narrows the unresolved lift problem: below \(q p^h\), the quotient is forced to be exactly the two-root deficiency-one polynomial. It does not prove that this exceptional quotient cannot lift when \(2q\le\delta<q p^h\); the exact coefficient identities at the next q-multiple indices are still needed.
