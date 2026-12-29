@@ -7,6 +7,8 @@
 Assume that a nontrivial characteristic-zero Casas–Alvero polynomial \(f\) has exactly two distinct root labels in the relative interior of its root convex hull. Let \(M\) be its maximum root multiplicity, and suppose
 \[
 \delta=n-M=7.
+
+Since the boundary root \(A\) is distinct from the two interior labels, which each have positive multiplicity, \(n\ge M+2\), so \(\delta\ge2\) automatically.
 \]
 
 The pairwise Pascal-witness inequality from the shared branch gives \(m_a+m_b\le M\) for the two interior multiplicities. Hence \(M\ge2\), neither interior root has multiplicity \(M\), and some maximum-multiplicity root \(A\) is on the convex-hull boundary. The centroid is one of the two interior roots. By an affine change of variable, take the centroid to be \(0\), the other interior root to be \(1\), and write \(A\) for the boundary root. Thus \(A\ne0,1\).
