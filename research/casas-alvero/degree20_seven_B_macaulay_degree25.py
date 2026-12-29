@@ -130,7 +130,7 @@ def monomials_upto(degree: int) -> list[EXP]:
     ]
 
 
-def macauley_matrix(generators: list[Poly], degree: int) -> np.ndarray:
+def macaulay_matrix(generators: list[Poly], degree: int) -> np.ndarray:
     monomials = monomials_upto(degree)
     columns = {e: i for i, e in enumerate(monomials)}
     generator_degrees = [max(sum(e) for e in g) for g in generators]
@@ -196,7 +196,7 @@ def main() -> None:
     assert term_counts == [18, 213, 52, 136, 680, 527]
 
     degree = 25
-    matrix = macauley_matrix(generators, degree)
+    matrix = macaulay_matrix(generators, degree)
     assert matrix.shape == (4539, 3276)
 
     # The constant polynomial is the final row in the augmented matrix.
