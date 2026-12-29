@@ -59,9 +59,11 @@ five-root theorem.
 
 Also, the number of distinct roots is not automatically the number of
 *recycled roots* used as common-root witnesses for the derivative orders.
-The separate lower bound of three recycled roots is a statement about the
-witness set, not a substitute for the five-distinct-roots theorem. Keep
-these notions separate.
+Massri's degree-20 theorem additionally excludes counterexamples with a
+recycling set of at most three roots (type at most two), so a degree-20
+counterexample would need a minimal recycling set of at least four roots.
+This is a constraint on the witness set, not a substitute for the
+five-distinct-roots theorem. Keep these notions separate.
 
 ## Exact enumeration
 
