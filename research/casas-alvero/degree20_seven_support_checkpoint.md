@@ -1,3 +1,7 @@
+# Latest independent re-audit — 04:20 UTC
+
+**The apparent counter-audit of the 43 H2-unit exclusions was itself caused by an out-of-bounds array read.** The corrected exclusion verifier is now restored, with explicit integer checks. In the enumeration, `vals` has exactly t entries, indexed 0,...,t−1; `vals[0]=0` corresponds to normalized group 1. The audit version multiplied slot i by `vals[i+1]`, including the undefined `vals[t]`, so JavaScript silently produced NaN in the aggregate index and left the residue-vector sum zero. The correct expression is `a[i]*vals[i]`. Two separate executions of the corrected code obtained 599 compatible group patterns, 85,760 actual assignments, and zero surviving first homogeneous terms. This restores the 43 H2-unit exclusions, subject to the stated witness-type and simple-root premises; it does not establish the H2-degenerate branches. The historical audit below is preserved for transparency but its H2-unit numerical conclusion is superseded. The S1 corrections remain unresolved pending audit of the specialist's newer branch-specific argument.
+
 # Degree-20 seven-index support attack
 
 **Audit correction (29 December 2026): the 43-support \(H_2\)-unit elimination is not established.** No seven-index support theorem or full degree-20 proof is claimed.
