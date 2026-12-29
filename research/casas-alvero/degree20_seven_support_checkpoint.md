@@ -100,3 +100,16 @@ It reproduces the four reported residues exactly:
 - \((2,5,10,14,16,18)\), pattern \((1,1,9,9,0,0)\): \(3\).
 
 All four are nonzero modulo 19, so these four specific leading-residue tuples cannot lift. The verifier is now in CI. This independently checks the final four tuple calculations, but it does **not** independently reproduce the earlier specialist reductions of the other branches among the thirteen \(H_3\)-unit supports; those remain conditional on their separate proofs.
+
+
+## Partial S2 no-index-18 leading-residue audit
+
+For \(S_2=(3,5,6,10,13,16,19)\), see [degree20_seven_no18_S2_partial_audit.md](degree20_seven_no18_S2_partial_audit.md) and its verifier [degree20_seven_no18_S2_partial_audit.py](degree20_seven_no18_S2_partial_audit.py).
+
+The parameter-dependent leading root polynomial is
+\[
+Z^2\big((L+4)Z^{17}-4Z-L\big),\qquad L=(H_2(1)/19)_1(z).
+\]
+The \(L=0\) branch is incompatible with the two-distinct-non-1-witness restriction. For \(L\ne0\), the verifier classifies the two- and three-nonzero-residue-group patterns: five of the six two-group patterns are ruled out by the restricted quadratic, the only apparent two-group survivor fails its first Hensel-correction equations, and the three-group candidate collapses to a two-group pattern.
+
+**This does not close S2.** Four-, five-, and six-distinct-nonzero-residue-group patterns remain unclassified, and the multiple-root cases require care. The new script is in CI; its result is pending.
