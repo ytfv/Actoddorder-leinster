@@ -76,3 +76,10 @@ These are audit obligations, not evidence that the theorem is false. The first p
 ## 6. Caution about theorem statements
 
 Theorem 1.3 of the reduction-and-descent preprint states type **at least** 3. The caption of its Table 1 says type \(>3\), which is stronger; do not silently use the table caption as the theorem. The exact theorem statement and its proof are the current basis for this project.
+
+
+## 7. New multiplicity-six sieve
+
+The independent extension of the published p=5/p=19 sieve to m=6, together with a p=17 companion-centroid filter for 17,18 in J, is documented in M6_SIEVE.md and implemented in sieve_m6.py.
+
+The first two primes leave 340 compatible centroid sets after the necessary low-witness restriction. The p=17 filter eliminates 11 of the 82 sets containing both 17 and 18, leaving 329 sets overall. This is a finite necessary-condition reduction only; it does not exclude multiplicity six.
