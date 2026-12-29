@@ -90,8 +90,12 @@ def audit_case(p: int, N: int, s: int) -> None:
         forced_overlap |= force_one and force_zero
         if force_one:
             assert value_zero != 0
+            if is_ca:
+                assert value_one == 0
         if force_zero:
             assert value_one != 0
+            if is_ca:
+                assert value_zero == 0
 
     disjoint, digit_submask = digit_conditions(N, s, p)
     assert is_ca == (not forced_overlap)
