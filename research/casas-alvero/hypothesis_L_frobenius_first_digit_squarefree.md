@@ -34,3 +34,8 @@ for n,T in [(55,[22,33,50]),(12,[2,3,8]),(20,[2,4,10])]:
         print(n,p,S.gcd(S.gcd(S.Poly(F,x,modulus=p),Tbar),Tbar.diff()).as_expr())
 ```
 No claim of novelty relative to all p-adic literature. First-digit obstruction only, not full CA.
+
+## Quantitative Newton-polygon contraction
+At a root beta of Fbar of multiplicity m, write Q=qm and s=mult_beta(Tbar). Suppose 0<=s<Q/2. Then the total multiplicity of repeated roots of P in that residue cluster is at most s (so s=0 or 1 excludes repeated roots there).
+
+Indeed in the unramified lift b of beta, every Taylor coefficient of F^q of order j<Q has valuation >=2: at least one factor must use a Taylor index less than m, hence has coefficient divisible by p. Group terms by multiplicity vector of indices. Every nonconstant multiplicity vector in the q-fold multinomial expansion has multinomial coefficient divisible by p, because (sum X_i)^q = sum X_i^q mod p. A constant vector with all q entries equal to the same low index instead gives valuation >=q. Thus P=F^q+pT has coefficient valuations >=2 at j<s, exactly1 at j=s, >=1 at s<j<Q, and 0 at j=Q. The Newton segment (s,1) to (Q,0) lies strictly below all earlier and intermediate points (since Q>2s); later coefficient valuations are nonnegative. It yields Q-s roots with v(r-b)=1/(Q-s). Every such root has ramification index over the unramified field divisible by Q-s, so a repeated root on this segment would account for at least 2(Q-s) conjugate roots on the same face, impossible. Hence every root on this segment is simple. The residue cluster contains Q roots counting multiplicity, and only s deeper roots remain, proving the claim. Equality Q=2s needs a separate argument; the preceding strict-segment proof does not cover it.
