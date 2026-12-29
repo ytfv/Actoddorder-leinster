@@ -312,8 +312,10 @@ def run_audit():
                 for j in range(len(variables))
                 if any(monomial[j] for monomial in F)
             )
-            base_nonzero = [k for k, v in assignment.items() if v is not None]
-            new_variables = tuple(k for k in support if k not in base_nonzero)
+            # Every key in assignment is already fixed: None means exact zero,
+            # and an integer means a fixed nonzero 13th-root exponent. Do not
+            # reintroduce assigned-zero variables as fresh coordinates.
+            new_variables = tuple(k for k in support if k not in assignment)
             key_variables = sorted(set(assignment) | set(support))
             patterns = defaultdict(list)
 
