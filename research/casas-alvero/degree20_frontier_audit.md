@@ -53,3 +53,8 @@ Use the p-adic transfer only after checking its hypotheses for the selected root
 - M. F. Marashdeh, [*A descent-set obstruction for the Casas–Alvero conjecture*](https://arxiv.org/abs/2608.14726), 2026.
 - V. Jandhyala, [*Root multiplicities of hypothetical Casas–Alvero counterexamples: degree twenty and the degrees (8p^a)*](https://arxiv.org/abs/2612.04894), December 2026.
 - [PR #66: Eliminate degree-20 Casas–Alvero supports of size three](https://github.com/ytfv/Actoddorder-leinster/pull/66), finite computation and formal research note in review.
+
+
+## Additional witness-pattern exclusion
+
+The repository also contains a separate written exclusion for three consecutive witness blocks when the middle block has length one or two, for arbitrary outer block lengths. Its auxiliary real inequalities are in `Leinster/CasasAlvero/ThreeBlockAuxiliary.lean`; the precise theorem statement and the portions not formalised are recorded in [attack-05-three-block-exclusion.md](../../research/casas-alvero/attack-05-three-block-exclusion.md). This restriction does not cover arbitrary witness assignments and does not close the degree-20 support-size-four frontier.
