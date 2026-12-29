@@ -30,3 +30,15 @@ The next unresolved step is to combine the commutant/Fitting structure with the 
 
 ## Coordination
 Existing user ChatGPT conversation https://chatgpt.com/c/6b32651e-59c0-83ed-9bd5-3730a3f053ea asks thrackle full proof and is currently marked working. At 10:14 it had no visible new result and did not support send_message. This branch serves shared checkpoint; read its latest results and coordinate when authorized idle/chat messaging available; don't invent direct communication. User can paste this branch link. Do not start new separate Work/Codex sessions.
+
+## Exact diagonal elimination for a fixed crossing order (29 December 2026)
+
+A further exact reduction is now saved in:
+- `idempotent_diagonal_elimination.md`
+- `idempotent_diagonal_elimination.py`
+
+For a fixed interlacement matrix A and root vector a, the diagonal D in B=A+D need not be searched exponentially. Existence of D with B^2=B and Ba=0 is equivalent to: (i) A has even row sums; (ii) every nonedge of the interlacement graph has even common-neighbour parity; (iii) edge constraints d_i+d_j=1+(A^2)_{ij} are consistent on every cycle of the interlacement graph; and (iv) the mixed vertices pin d_i=(Aa)_i consistently, while (Aa)_i=0 off the mixed set. This is an exact necessary-and-sufficient criterion for the fixed A,a system, not yet a uniform obstruction for legal figure-eight crossing orders.
+
+The Python checker returns either a diagonal, rechecked directly against B^2=B and Ba=0, or a short verifiable obstruction (odd vertex degree, odd common-neighbour nonedge, odd signed cycle, or conflicting mixed pins). Its independent self-test compared against brute-force diagonal enumeration in 16,933 exhaustive cases through order five, over every symmetric zero-diagonal A and every even-weight a; all failure certificates were replayed. This finite algebra test validates the diagonal eliminator, not Conway's conjecture.
+
+The next target is now diagonal-free: prove that every legal crossing-order matrix of every even C_p vee C_q triggers one of these exact obstructions. Full crossing-order structure and the mixed Gram commutant/interval conditions remain to be exploited; no proof or counterexample has been found.
