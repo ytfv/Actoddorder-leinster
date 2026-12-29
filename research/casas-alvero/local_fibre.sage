@@ -13,7 +13,6 @@ contains the origin iff every generator of its prime radical vanishes there.
 The local dimension is the maximum dimension among those components.
 """
 import argparse
-import itertools
 import json
 import sys
 
@@ -129,6 +128,14 @@ def run_case(n, word, grid_index):
     # Check the premise at c=(1,...,1) separately.
     I_one = R.ideal([low + high for low, high in pieces])
     premise_dim, premise_components = local_dimension(I_one, R)
+    if premise_dim != 0:
+        status = "not-applicable-premise-not-isolated"
+    elif dim == 0:
+        status = "passes-at-this-grid-point"
+    elif dim is None:
+        status = "origin-not-on-this-fibre"
+    else:
+        status = "obstruction-positive-dimensional-component-through-origin"
     return {
         "degree": n,
         "word": list(word),
@@ -140,9 +147,7 @@ def run_case(n, word, grid_index):
         "grid_components_through_origin": components,
         "premise_c_equals_one_local_dimension": premise_dim,
         "premise_components_through_origin": premise_components,
-        "hypothesis_L_point_passes": (
-            premise_dim == 0 and dim == 0
-        ),
+        "status": status,
     }
 
 
