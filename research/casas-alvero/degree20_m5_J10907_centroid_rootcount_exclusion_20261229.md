@@ -2,13 +2,13 @@
 
 **Status: partial stratum exclusion. This does not exclude the full mask, all M=5 cases, or degree 20.**
 
-This is a new exact-algebra calculation for one of the five still-open \(r=6\), centroid-\(y_5\) masks in \`degree20_m5_r6_centroid_special_checkpoint.md\). It is complementary to the branch's \(19\)-adic phase-lift work: it uses only the centroid-witness identities at four derivative orders and the exact multiplicity partitions.
+This is a new exact-algebra calculation for one of the five still-open \(r=6\), centroid-\(y_5\) masks in `degree20_m5_r6_centroid_special_checkpoint.md\). It is complementary to the branch's \(19\)-adic phase-lift work: it uses only the centroid-witness identities at four derivative orders and the exact multiplicity partitions.
 
 ## 1. Normalization and the simple-centroid input
 
 Assume a hypothetical degree-20 CA polynomial has maximum root multiplicity exactly \(5\), and translate/scale the maximum root to \(0\). For mask
 \[
-J=10907=\sum_{i\in\{5,6,9,11,12,13\}}2^{i-5}
+J=10907=\sum_{i\in\{5,6,8,9,12,14,16,18\}}2^{i-5}
 \]
 the centroid witnesses are precisely
 \[
@@ -90,8 +90,8 @@ For each six-root profile, use the indicated eliminated root and all four equati
 
 A unit ideal has no common zero over \(\overline{\mathbb Q}\). The systems above even allow the \(r_j\) to coincide with one another or with \(0\) or \(1\); dropping the distinctness/noncollision inequalities enlarges the algebraic set. Thus their emptiness excludes the corresponding genuine root profiles a fortiori.
 
-The exact verifier is \`degree20_m5_J10907_centroid_rootcount_exclusion_20261229.py\`. Run its eight independent cases in separate Python processes (SymPy exact arithmetic):
-\`\`\`bash
+The exact verifier is `degree20_m5_J10907_centroid_rootcount_exclusion_20261229.py`. Run its eight independent cases in separate Python processes (SymPy exact arithmetic):
+```bash
 python degree20_m5_J10907_centroid_rootcount_exclusion_20261229.py 5,5,4 2
 python degree20_m5_J10907_centroid_rootcount_exclusion_20261229.py 5,5,3,1 3
 python degree20_m5_J10907_centroid_rootcount_exclusion_20261229.py 5,5,2,2 3
@@ -100,7 +100,7 @@ python degree20_m5_J10907_centroid_rootcount_exclusion_20261229.py 5,4,3,2 3
 python degree20_m5_J10907_centroid_rootcount_exclusion_20261229.py 5,3,3,3 3
 python degree20_m5_J10907_centroid_rootcount_exclusion_20261229.py 4,4,4,2 0
 python degree20_m5_J10907_centroid_rootcount_exclusion_20261229.py 4,4,3,3 0
-\`\`\`
+```
 Each run asserts that the exact reduced grevlex basis contains \(1\). No floating-point computation is used.
 
 ## 4. Exact remaining gap
