@@ -94,3 +94,39 @@ theorem repeated_factor_bound (A B H : K[X]) (m : ℕ)
 
 #print axioms repeated_factor_bound
 end CasasAlvero.LacunaryRepeatedFactorBound
+
+namespace CasasAlvero.LacunaryRepeatedFactorBound
+open Polynomial
+variable {K : Type*} [Field K] [CharZero K]
+
+/-- The same elimination without forcing a zero at the Taylor center. -/
+theorem elimination_plain (A B : K[X]) (m : ℕ) :
+    let F := A+X^m*B
+    X*B*F.derivative-(X*B.derivative+C (m:K)*B)*F =
+      wronskian A B m := by
+  cases m with
+  | zero =>
+    simp [wronskian, derivative_add]
+    ring
+  | succ m =>
+    dsimp
+    unfold wronskian
+    rw [derivative_add, derivative_mul, derivative_pow_succ]
+    rw [pow_succ, Nat.cast_succ, C_add, C_1, derivative_X]
+    ring
+
+/-- Every common divisor of a lacunary polynomial and its derivative
+has bounded degree, including at the Taylor center. -/
+theorem repeated_factor_bound_plain (A B H : K[X]) (m : ℕ)
+    (hA : A ≠ 0) (hB : B ≠ 0) (hm : A.natDegree<m)
+    (hf : H ∣ A+X^m*B)
+    (hder : H ∣ (A+X^m*B).derivative) :
+    H.natDegree ≤ A.natDegree+B.natDegree := by
+  have hdiv : H ∣ wronskian A B m := by
+    rw [← elimination_plain]
+    exact dvd_sub (dvd_mul_of_dvd_right hder _) (dvd_mul_of_dvd_right hf _)
+  exact (natDegree_le_of_dvd hdiv
+    (wronskian_ne_zero A B m hA hB hm)).trans (wronskian_degree A B m)
+
+#print axioms repeated_factor_bound_plain
+end CasasAlvero.LacunaryRepeatedFactorBound
