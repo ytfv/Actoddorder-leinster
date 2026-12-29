@@ -214,17 +214,17 @@ Thus (r=\min S\le10), and the number of ordered support triples is
 \[
 \gcd_{\mathbb Q[w]}\bigl(F(w),\operatorname{Res}_v(G_0(v,w),G_1(v,w))\bigr)=1.
 \]
-The calculation was performed in exact integer/rational polynomial arithmetic. A proof audit caught and corrected an error in the first version of the scaled coefficient formula: with \(d=\binom{s}{r}-1\), the correct expressions are \(dC=-dT w^{20-t}\), \(dB=1-\beta-(\gamma-1)T w^{20-t}\), and \(dA=-d-dB-dC\). The corrected script was rerun on all 760 triples. In addition, it has a compact modular check at the single prime
+The script computes the integer polynomials and the resultant exactly over \(\mathbb Z[w]\), then certifies the gcd over \(\mathbb Q[w]\) by reduction modulo a single prime. A proof audit caught and corrected an error in the first version of the scaled coefficient formula: with \(d=\binom{s}{r}-1\), the correct expressions are \(dC=-dT w^{20-t}\), \(dB=1-\beta-(\gamma-1)T w^{20-t}\), and \(dA=-d-dB-dC\). The corrected script was rerun on all 760 triples. It uses the single prime
 \[
 p=65521.
 \]
-For every one of the 760 triples, the exact degrees of (F) and of the resultant are preserved modulo (p), and the gcd of their reductions in \(\mathbb F_p[w]\) is 1. Since a nonconstant common factor over \(\mathbb Q) would, by Gauss' lemma, remain nonconstant modulo (p) when both degrees are preserved, this proves the characteristic-zero gcd is 1, provided the finite computations are correctly reproduced.
+For every one of the 760 triples, the degrees in the elimination variable of both inputs \(G_0,G_1\) are preserved modulo (p), as are the degrees of \(F\) and the resultant. The gcd of the reductions of \(F\) and the resultant in \(\mathbb F_p[w]\) is 1. The input-degree checks ensure that the computed modular resultant is the reduction of the exact integer resultant. Since a nonconstant common factor over \(\mathbb Q\) would, by Gauss' lemma, remain nonconstant modulo (p) when the degree of \(F\) is preserved, this proves the characteristic-zero gcd is 1, provided the finite computations are correctly reproduced.
 
 The reproducible script is
 [`support_three_modular_certificate.py`](support_three_modular_certificate.py). It prints one CSV row per triple, including both exact degrees and the modular gcd degree, and aborts on any degree drop or nontrivial gcd. It uses only integer coefficients: the common denominator \(d=\binom{s}{r}-1\) is cleared before computing either resultant, and (d<65521) for every triple in the range.
 
 **Mathematical consequence (conditional only on the established degree-20 bound (M\le10)):** a degree-20 Casas–Alvero counterexample cannot have exactly three nonzero coefficients in centred normal form. This excludes the entire (|S|=3) stratum, not merely a generic subset of it. The argument does not use the separate theorem about the number of recycled roots; the gcd is already 1 even when the three nonzero-witness roots are allowed to coincide.
 
-**Verification status:** all 760 exact rational gcds and all 760 degree-preserving modular checks were rerun with the corrected triangular formulas; no case failed. The finite-field certificate is exact once the script output is reproduced. A second independently implemented computer-algebra check remains outstanding. This is a conditional finite algebraic exclusion, not a hand proof or a full degree-20 proof.
+**Verification status:** the script does not compute 760 rational gcds directly. It computes each exact integer resultant, then checks the degree-preserving reduction and modular gcd at (p=65521). These 760 modular certificates were rerun with the corrected triangular formulas; no case failed. Together with Gauss' lemma and the explicit input-degree checks, they certify the rational gcds are 1. A second independently implemented computer-algebra check remains outstanding. This is a conditional finite algebraic exclusion, not a hand proof or a full degree-20 proof.
 
 This leaves support sizes \(|S|\ge4\) as the next strata in degree 20.
