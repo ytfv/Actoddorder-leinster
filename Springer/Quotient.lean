@@ -1263,7 +1263,7 @@ variable {R : Type*} [CommRing R] {t : G → R}
 lemma map {S' : Type*} [CommRing S'] (ht : TraceLaw t) (f : R →+* S') :
     TraceLaw (fun x => f (t x)) := by
   constructor
-  · simp [ht.one]
+  · simp [ht.one, map_ofNat]
   · intro x y
     exact congrArg f (ht.cyclic x y)
   · intro x y
@@ -1282,7 +1282,7 @@ lemma fricke (ht : TraceLaw t) (x y : G) :
       t x ^ 2 + t y ^ 2 + t (x*y) ^ 2 - t x * t y * t (x*y) - 2 := by
   have e := ht.skein (x*y) (y*x)
   rw [ht.cyclic (x*y) (y*x), ← ht.inv ((x*y)⁻¹ * (y*x)),
-      mul_inv_rev, inv_inv, ht.cyclic ((y*x)⁻¹), mul_inv_rev, ← mul_assoc,
+      _root_.mul_inv_rev, inv_inv, ht.cyclic ((y*x)⁻¹), _root_.mul_inv_rev, ← mul_assoc (x*y),
       ht.cyclic y x] at e
   have h₁ := ht.skein y (x*(x*y))
   rw [← ht.cyclic (x*(x*y)) y⁻¹, mul_assoc x (x*y), mul_inv_cancel_right,
@@ -1302,17 +1302,15 @@ noncomputable section
 variable {G : Type*} [Group G] [Group.IsPerfect G] {t : G → ZMod 2}
 
 private lemma bit_flip (u v : ZMod 2) (h : u + v = 0) : u = v := by
-  revert h
-  fin_cases u <;> fin_cases v <;> decide
-
-private lemma bit_add (u v : ZMod 2) (h : u + v = 1) : v = u + 1 := by
-  revert h
-  fin_cases u <;> fin_cases v <;> decide
+  revert u v
+  decide
 
 private lemma bit_fricke (u v : ZMod 2) :
     (1 : ZMod 2) ^ 2 + u ^ 2 + v ^ 2 - 1 * u * v - 2 = 1 ↔ u = 0 ∧ v = 0 := by
-  fin_cases u <;> fin_cases v <;> decide
+  revert u v
+  decide
 
+omit [Group.IsPerfect G] in
 lemma reverses (ht : TraceLaw t) (a b : G) (ha : t a = 1)
     (hb : t b = 0) (hab : t (a*b) = 0) (x : G) :
     t (a * (b * x * b⁻¹)) = t (a*x) + t x := by
@@ -1329,6 +1327,7 @@ lemma reverses (ht : TraceLaw t) (a b : G) (ha : t a = 1)
     _ = _ := by rw [← e₃, ← add_assoc, show t (a*x) + t (a*x) = 0 from
                          by rw [← two_mul, show (2 : ZMod 2) = 0 by decide, zero_mul], zero_add]
 
+omit [Group.IsPerfect G] in
 private lemma commutator_bit (ht : TraceLaw t) (a : G) (ha : t a = 1) (x : G) :
     t (a * (x * a⁻¹ * x⁻¹)) = 1 ↔ t x = 0 ∧ t (a*x) = 0 := by
   rw [← mul_assoc a (x*a⁻¹), ← mul_assoc a x, ht.fricke, ha]
@@ -1345,7 +1344,8 @@ lemma no_reversal (ht : TraceLaw t) (a b : G) (ha : t a = 1)
     · have ez : f g = 0 := by
         revert e
         generalize f g = i
-        fin_cases i <;> decide
+        revert i
+        decide
       have hbg : f (b*g) = 1 := by
         change t (a * (b*g * a⁻¹ * (b*g)⁻¹)) = 1
         rw [show b*g * a⁻¹ * (b*g)⁻¹ = b * (g * a⁻¹ * g⁻¹) * b⁻¹ by group,
@@ -1380,7 +1380,8 @@ lemma no_reversal (ht : TraceLaw t) (a b : G) (ha : t a = 1)
   rw [flip, ha] at he
   revert he
   generalize t (a*a) = z
-  fin_cases z <;> decide
+  revert z
+  decide
 
 end
 end Springer.TraceLaw
@@ -1394,8 +1395,8 @@ private lemma bit_zero (u v w : ZMod 2)
     (h₂ : u = 0 → w = 0 → v = 0)
     (h₃ : v = 0 → w = 0 → u = 0) :
     u ^ 2 + v ^ 2 + w ^ 2 - u * v * w - 2 = 0 := by
-  revert h₁ h₂ h₃
-  fin_cases u <;> fin_cases v <;> fin_cases w <;> decide
+  revert u v w
+  decide
 
 /-- A determinant-one two-dimensional trace on a perfect group vanishes
     over the prime field of two elements. -/
@@ -1405,7 +1406,8 @@ theorem mod_two {t : G → ZMod 2} (ht : TraceLaw t) (g : G) : t g = 0 := by
     have ha : t (x*y) = 1 := by
       revert he
       generalize t (x*y) = i
-      fin_cases i <;> decide
+      revert i
+      decide
     exact ht.no_reversal (x*y) y⁻¹ ha (by rw [ht.inv, hy]) (by rw [mul_inv_cancel_right, hx])
   let C : Subgroup G :=
     { carrier := {x | t x = 0}
@@ -1425,3 +1427,173 @@ theorem mod_two {t : G → ZMod 2} (ht : TraceLaw t) (g : G) : t g = 0 := by
 #print axioms mod_two
 end
 end Springer.TraceLaw
+
+namespace Springer.TraceLaw
+noncomputable section
+variable {G : Type*} [Group G] [Group.IsPerfect G]
+
+/-- After reduction modulo 2, invariance under squares lifts one power of 2
+    at a time. Every commutator is a product of three squares. -/
+theorem integral_two {t : G → ℤ_[2]} (ht : TraceLaw t) (g : G) : t g = 2 := by
+  have even (x : G) : (2 : ℤ_[2]) ∣ t x := by
+    have hx := (ht.map PadicInt.toZMod).mod_two x
+    change PadicInt.toZMod (t x) = 0 at hx
+    rw [← RingHom.mem_ker, PadicInt.ker_toZMod, PadicInt.maximalIdeal_eq_span_p,
+      Ideal.mem_span_singleton] at hx
+    exact hx
+  have div (n : ℕ) : ∀ x : G, (2 : ℤ_[2])^n ∣ t x - 2 := by
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      let m := (2 : ℤ_[2])^(n+1)
+      let C : Subgroup G :=
+        { carrier := {x | ∀ y, m ∣ t (x*y) - t y}
+          one_mem' := by simp
+          mul_mem' := by
+            intro x y hx hy z
+            rw [mul_assoc, ← sub_add_sub_cancel (t (x * (y*z))) (t (y*z)) (t z)]
+            exact dvd_add (hx (y*z)) (hy z)
+          inv_mem' := by
+            intro x hx y
+            simpa using dvd_neg.mpr (hx (x⁻¹*y)) }
+      have sq (x : G) : x ^ 2 ∈ C := by
+        intro y
+        have e := ht.skein x (x*y)
+        rw [inv_mul_cancel_left] at e
+        rw [pow_two, mul_assoc,
+          show t (x*(x*y)) - t y = t x * (t (x*y) - 2) +
+            2 * ((t x - 2) - (t y - 2)) by linear_combination e]
+        dsimp only [m]
+        rw [pow_succ']
+        exact dvd_add (mul_dvd_mul (even x) (ih _))
+          (mul_dvd_mul (dvd_refl _) (dvd_sub (ih x) (ih y)))
+      have hall : ∀ x : G, x ∈ C := by
+        refine whole_of_commutators C ?_
+        intro x y
+        rw [show x*y*x⁻¹*y⁻¹ = x^2 * (x⁻¹*y)^2 * (y⁻¹)^2 by group]
+        exact C.mul_mem (C.mul_mem (sq x) (sq _)) (sq _)
+      intro x
+      have e := hall x 1
+      rwa [mul_one, ht.one] at e
+  apply PadicInt.ext_of_toZModPow.mp
+  intro n
+  rw [← sub_eq_zero, ← map_sub, ← RingHom.mem_ker, PadicInt.ker_toZModPow,
+    Ideal.mem_span_singleton]
+  exact div n g
+
+#print axioms integral_two
+end
+end Springer.TraceLaw
+
+namespace Springer
+open Matrix
+noncomputable section
+variable {G : Type*} [Group G]
+
+lemma complex_law (h : SpringerProperty G) (ρ : G →* CM 2) :
+    TraceLaw (fun g => (ρ g).trace) := by
+  constructor
+  · norm_num [Matrix.trace, Matrix.diag, Fin.sum_univ_two]
+  · intro x y
+    simp only [map_mul, Matrix.trace_mul_comm (ρ x)]
+  · intro x y
+    have e := congrArg (fun a : CM 2 => a * ρ (x⁻¹ * y)) (ch_two (ρ x) (det_one h ρ x))
+    try dsimp only at e
+    rw [add_mul, one_mul, pow_two, mul_assoc, smul_mul_assoc, ← map_mul,
+      mul_inv_cancel_left] at e
+    simpa only [map_mul, Matrix.trace_add, Matrix.trace_smul, smul_eq_mul] using
+      congrArg Matrix.trace e
+
+lemma trace_not_constant (h : SpringerProperty G) {ρ : G →* CM 2} (hi : Irred ρ)
+    (ht : ∀ g, (ρ g).trace = 2) : False := by
+  obtain ⟨u, hu⟩ := hi ![1,0] ![0,1] (by intro e; simpa using congrFun e 0) (by intro e; simpa using congrFun e 1)
+  have hne : ρ u ≠ 1 := by
+    intro e
+    simp [e, Fin.sum_univ_two] at hu
+  obtain ⟨τ, a, he, h₀, h₁, h₂, hc, _, ha⟩ := adapted_basis h hi u hne (ht u)
+  have eq : (τ (u * a)).trace - (τ a).trace = τ u 0 1 * τ a 1 0 := by
+    simp [Matrix.trace, Matrix.diag, Matrix.mul_apply, Fin.sum_univ_two, h₀, h₁, h₂]
+  rw [he.trace_eq, he.trace_eq, ht, ht, sub_self, ha, mul_one] at eq
+  exact hc eq.symm
+
+/-- In the irreducible representation of dimension two some rational trace
+    has 2-adic norm strictly greater than one. No arithmeticity input. -/
+theorem nonintegral_trace_two (h : SpringerProperty G) {ρ : G →* CM 2} (hi : Irred ρ) :
+    ∃ g : G, ∃ q : ℚ, (q : ℂ) = (ρ g).trace ∧ 1 < ‖(q : ℚ_[2])‖ := by
+  letI := perfect h
+  choose r hr using rational_trace h hi (by decide)
+  have tl : TraceLaw r := by
+    have hC := complex_law h ρ
+    constructor
+    · apply Rat.cast_injective (α := ℂ)
+      rw [hr, Rat.cast_ofNat]
+      exact hC.one
+    · intro x y
+      apply Rat.cast_injective (α := ℂ)
+      rw [hr, hr]
+      exact hC.cyclic x y
+    · intro x y
+      apply Rat.cast_injective (α := ℂ)
+      rw [Rat.cast_add, Rat.cast_mul, hr, hr, hr, hr]
+      exact hC.skein x y
+  by_contra! hno
+  let s : G → ℤ_[2] := fun g => ⟨(r g : ℚ_[2]), hno g _ (hr g)⟩
+  have ts : TraceLaw s := by
+    have tr := tl.map (Rat.castHom ℚ_[2])
+    constructor
+    · exact PadicInt.coe_inj.mp tr.one
+    · exact fun x y => PadicInt.coe_inj.mp (tr.cyclic x y)
+    · exact fun x y => PadicInt.coe_inj.mp (tr.skein x y)
+  apply trace_not_constant h hi
+  intro x
+  have eq : (r x : ℚ_[2]) = 2 := PadicInt.coe_inj.mpr (ts.integral_two x)
+  have e : r x = 2 := by exact_mod_cast eq
+  rw [← hr, e, Rat.cast_ofNat]
+
+#print axioms nonintegral_trace_two
+end
+end Springer
+
+namespace Springer
+open Matrix
+noncomputable section
+variable {G : Type*} [Group G]
+
+/-- Successive squaring gives an explicit infinite family of distinct traces. -/
+theorem infinite_traces (h : SpringerProperty G) {ρ : G →* CM 2} (hi : Irred ρ) :
+    ∃ x : G, Function.Injective (fun n : ℕ => (ρ (x ^ (2 ^ n))).trace) := by
+  obtain ⟨x, q, hx, hq⟩ := nonintegral_trace_two h hi
+  choose r hr using rational_trace h hi (by decide)
+  let f (n : ℕ) : ℚ_[2] := r (x ^ (2 ^ n))
+  have h₀ : 1 < ‖f 0‖ := by
+    have e : r x = q := Rat.cast_injective (α := ℂ) ((hr x).trans hx.symm)
+    simpa [f, e] using hq
+  have recf (n : ℕ) : f (n+1) = f n ^ 2 - 2 := by
+    have e : r (x ^ (2^(n+1))) = r (x ^ (2^n)) ^ 2 - 2 := by
+      apply Rat.cast_injective (α := ℂ)
+      rw [Rat.cast_sub, Rat.cast_pow, Rat.cast_ofNat, hr, hr, pow_succ, pow_mul,
+        map_pow ρ _ 2, pow_trace_two _ (det_one h ρ _)]
+    simp only [f, e, Rat.cast_sub, Rat.cast_pow, Rat.cast_ofNat]
+  have step (n : ℕ) (hn : 1 < ‖f n‖) : ‖f n‖ < ‖f (n+1)‖ := by
+    have hs : ‖f n‖ < ‖f n‖^2 := by nlinarith
+    have h₂ : ‖(2 : ℚ_[2])‖ ≤ 1 := by simpa using Padic.norm_int_le_one (p := 2) 2
+    have he : ‖f (n+1) - f n ^ 2‖ < ‖f n ^ 2‖ := by
+      rw [recf, sub_right_comm, sub_self, zero_sub, norm_neg, norm_pow]
+      exact h₂.trans_lt (hn.trans hs)
+    rw [Padic.norm_eq_of_norm_sub_lt_right he, norm_pow]
+    exact hs
+  have gt (n : ℕ) : 1 < ‖f n‖ := by
+    induction n with
+    | zero => exact h₀
+    | succ n ih => exact ih.trans (step n ih)
+  have mono : StrictMono (fun n => ‖f n‖) := strictMono_nat_of_lt_succ fun n => step n (gt n)
+  refine ⟨x, fun i j hij => mono.injective ?_⟩
+  have e : r (x^(2^i)) = r (x^(2^j)) := by
+    apply Rat.cast_injective (α := ℂ)
+    rw [hr, hr]
+    exact hij
+  simp only [f, e]
+
+#print axioms infinite_traces
+end
+end Springer
