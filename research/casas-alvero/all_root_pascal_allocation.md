@@ -89,7 +89,7 @@ The row list \(R\) and column list \(C\) have the same size, since
 \[
 |R|=d+s+1+|K_b|=d+|K_b|+s+1=|C|.
 \]
-Their increasing enumerations satisfy the componentwise inequalities required by (2). Indeed, the first \(d\) rows \(0,\ldots,d-1\) are bounded termwise by the columns \(u,\ldots,M-1\), because \(u\ge1\). The next \(s+1\) rows \(d,\ldots,d+s\) are bounded termwise by the first \(s+1\) elements of \(H\): its \(j\)-th element is at least \(M+j-1\), whereas the corresponding row is \(M-u+j-2\). Finally, after deleting those first \(s+1\) elements of \(H\), its remaining elements dominate the sorted list \(Q_b\): before the deletion, at most \(s+1\) elements of \(H\) can precede the \(j\)-th element of \(Q_b\).
+Their increasing enumerations satisfy the componentwise inequalities required by (2). Indeed, the first \(d\) rows \(0,\ldots,d-1\) are bounded termwise by the columns \(u,\ldots,M-1\), because \(u\ge1\). The next \(s+1\) rows \(d,\ldots,d+s\) are bounded termwise by the first \(s+1\) elements of \(H\): its \(j\)-th element is at least \(M+j-1\), whereas the corresponding row is \(M-u+j-1\). Finally, after deleting those first \(s+1\) elements of \(H\), its remaining elements dominate the sorted list \(Q_b\): before the deletion, at most \(s+1\) elements of \(H\) can precede the \(j\)-th element of \(Q_b\).
 
 For \(q\in R\), the equation \(f^{(q)}(1)=0\), divided by \(q!\), is
 \[
