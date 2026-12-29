@@ -234,3 +234,64 @@ where \(u=\sum_j u_jp^j\). This can be much larger than one, but the actual orig
 In the first unresolved dyadic band \(p=2\), \(s=1\), the first marker is \(k=2q\), and additional markers occur at \(k=2rq\) when \(\binom ur\) is odd and \(2rq\le\delta\). For odd \(p\), the first possible marker is at least \(pq\), so this family does not enter the strict third band \(\delta<3q\). This explains why it is relevant to the dyadic \(2q\)-and-beyond attack but does not replace the odd-prime third-band lift arguments.
 
 **Limitation.** The conclusion that all these witnesses lie in the heavy residue class is exact. The stronger assertion that they lie at the same original root, or that their zero equations can be combined as if the whole cluster were one root of multiplicity \(W\), is not justified. The \(q+2\) marker-shadow example in prime_power_deficiency_q_plus_two_marker_shadow.md is an explicit warning that symmetric contributions from several roots in one cluster can cancel.
+
+
+## 7. Appell explanation: why the first heavy marker is exactly \(p^s\)
+
+The marker statement in §6 can be derived directly from the **integral normalized Appell sequence**, and this makes the obstruction below \(p^s\) explicit. Translate the maximum root to zero and write
+\[
+f(X)=\sum_{j=0}^n\binom nj b_jX^{n-j},\qquad
+P_k(X)=\sum_{j=0}^k\binom kjb_jX^{k-j}.
+\]
+The p-adic integrality lemma gives \(b_j\in\mathcal O\), and
+\[
+f^{[n-k]}(X)=\binom nkP_k(X).
+\tag{9}
+\]
+Since the binomial scalar is nonzero in the characteristic-zero field, every original witness \(w_k\) satisfies \(P_k(w_k)=0\) exactly.
+
+In the exceptional quotient case \(N=1+p^su\), \(p\nmid u\), the first residue polynomial is
+\[
+\bar f(X)=X^{n-q}(X^q-1).
+\]
+The unique quotient centroid witness at index \(q\) lies at the light root \(1\); after scaling the actual witness to \(w_q=1\), the recurrence \(P_q(1)=0\) gives
+\[
+\bar b_q=-1.
+\tag{10}
+\]
+For \(2\le\ell<p^s\), Lucas gives
+\[
+\binom N\ell\equiv0\pmod p.
+\]
+Therefore the coefficient \(\binom n{q\ell}b_{q\ell}\) of \(f\) is zero in the first residue polynomial regardless of \(\bar b_{q\ell}\). These \(b_{q\ell}\) are not fixed by \(\bar f\). If the witness at index \(q\ell\) is the light residue \(1\), then
+\[
+0=P_{q\ell}(1)
+ \equiv\sum_{h=0}^{\ell}\binom{\ell}{h}\bar b_{qh}\pmod p.
+\tag{11}
+\]
+The sequence
+\[
+\boxed{\bar b_{qh}=(-1)^h\quad(0\le h<p^s)}
+\tag{12}
+\]
+satisfies all these equations simultaneously, because
+\(\sum_{h=0}^{\ell}\binom{\ell}{h}(-1)^h=0\) for every \(\ell\ge1\). Thus the light root can remain a valid Appell witness at every lower q-multiple index \(2q,\ldots,q(p^s-1)\). This is an exact residue-level explanation of the failure of the proposed \(2q\)-heavy localization; merely dividing \(S^{[N-\ell]}\) by its first p-adic valuation would omit the free lift coefficients \(b_{q\ell}\).
+
+At the first index \(\ell=p^s\), the situation changes. Lucas gives
+\[
+\binom N{p^s}\equiv u\ne0\pmod p,
+\]
+so the absence of an \(X^{n-qp^s}\) term in \(\bar f=X^{n-q}(X^q-1)\) forces
+\[
+\bar b_{qp^s}=0.
+\]
+Also, in characteristic \(p\), the only nonzero binomial coefficients
+\(\binom{q p^s}{q h}\) for \(0\le h\le p^s\) occur at \(h=0,p^s\). Consequently
+\[
+P_{q p^s}(1)\equiv1+\bar b_{qp^s}=1,
+\qquad
+P_{q p^s}(0)=b_{qp^s}\equiv0.
+\]
+Among the two quotient roots \(0,1\), only the heavy root \(0\) can witness this index. The same argument with \(k=q r p^s\) and Lucas digits proves §6 for every \(r\) with \(\binom ur\not\equiv0\).
+
+This establishes the exact frontier of the residue/Appell method: the lower indices can all be absorbed by the free sequence (12); the first forced heavy marker is \(q p^s\), and its later Lucas multiples. It still does not put those different heavy markers at a common original root. A block-level interpolation inequality is needed to combine them.
