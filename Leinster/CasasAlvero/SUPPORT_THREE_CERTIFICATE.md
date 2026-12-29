@@ -19,7 +19,7 @@ Let \(S=\{j:a_j\ne0\}\). Then **\(|S|\ne3\)**. The proof checks all
 
 possible three-element supports, with exact rational elimination and a separate modular certificate for each support. It does not use the 2026 multiplicity-at-most-six theorem; the check covers all 816 triples.
 
-Combined with the published result excluding support sizes one and two, this raises the necessary lower bound to \(|S|\ge4\) for a hypothetical degree-20 counterexample. The support sizes four through eighteen remain open in this repository.
+Combined with Marashdeh's 2026 preprint result excluding support sizes one and two (a separate literature input), this raises the necessary lower bound to |S|≥4 for a hypothetical degree-20 counterexample.
 
 ## Reduction for one support \(S=\{r,s,t\}\)
 
