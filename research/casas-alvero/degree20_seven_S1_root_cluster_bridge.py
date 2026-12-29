@@ -96,7 +96,11 @@ def main() -> None:
 
     # Variable order is (a,b,c,d,e,f), corresponding to the six indices.
     assert h2 == (0, 10, 0, 17, 9, 18, 0), h2
+    assert h2[0] == 0
     assert h3[0] == 1, h3
+    # Since c_1=h_3-h_2 and pi^16=19, this is the residual
+    # coefficient lambda = (h_3-h_2)/19 modulo the maximal ideal.
+    assert (h3[0] - h2[0]) % P == 1
     assert b19 == (P - 1,) + (0,) * DIM, b19
 
     # Lucas' theorem / direct binomial check gives the characteristic-19 form.
@@ -107,8 +111,9 @@ def main() -> None:
     print("S1 first-order recurrence audit: PASS")
     print("H_2 f(1)/19 mod 19 =", h2)
     print("H_3 f(1)/19 constant mod 19 =", h3[0])
+    print("Residual coefficient lambda = (h_3-h_2)/19 mod 19 =", (h3[0] - h2[0]) % P)
     print("b_19 mod 19 =", b19[0])
-    print("Thus f mod 19 = X^20 - X in the stated normalized chart.")
+    print("Thus f mod 19 = X^20 - X and Fbar(Z) = Z^17 + Z + C.")
     print("The common-factor valuation lemma still leaves the residual constant C open.")
 
 
