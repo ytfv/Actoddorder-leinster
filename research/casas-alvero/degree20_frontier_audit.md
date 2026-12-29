@@ -50,7 +50,33 @@ The **support-four stratum is locally closed**: the singular Cramer, coincident-
 
 ### Support sizes five and above
 
-There is no complete support-five or larger support-stratum certificate in this branch. The general support-stratum script can test individual supports, and earlier notes record a handful of exploratory individual computations, but those do not constitute an all-support exclusion. Therefore \(|S|\ge5\) remains untreated by a complete degree-20 support classification.
+A new 19-adic first-jet sieve is derived in
+[Degree20P19JetSieve.md](../../Leinster/CasasAlvero/Degree20P19JetSieve.md).
+It uses the centroid-simple-root reduction and the order-one repeated root
+to write the normalized polynomial as
+\[
+Q(X)=X^{20}-X+19R(X),\qquad \operatorname{supp}(R)\subseteq S.
+\]
+All active derivative witnesses reduce to 1. Their Hasse-derivative
+equations, together with the higher vanishing orders forced by the
+multiplicity of the repeated root, give a triangular linear system over
+\(\mathbb F_{19}\). This is a necessary condition, not an exclusion
+of the supports that survive.
+
+For support size five, the sieve reduces 2,380 possible supports to 122;
+for size six, it reduces 6,188 to 302. Across all sizes containing 1, it
+retains 6,680 of 131,072 supports. It also records the maximal possible
+multiplicity of the repeated order-one witness: for size five the profile
+is 85 with \(M_{\max}=2\), 23 with 3, 12 with 4, and 2 with 5;
+no size-five support passes for \(M\ge6\). The script
+[degree20_p19_jet_sieve.py](../../Leinster/CasasAlvero/degree20_p19_jet_sieve.py)
+enumerates all cases in exact arithmetic, and its dedicated CI workflow
+uploads the survivor table.
+
+The surviving supports still require characteristic-zero exclusion. The
+first concrete next target is the 122 support-five cases, split by their
+allowed repeated-root multiplicity.
+
 
 ## 3. Corrected coverage matrix
 
@@ -59,7 +85,7 @@ There is no complete support-five or larger support-stratum certificate in this 
 | \(|S|\le2\) | Excluded by the published support/descent-set reductions | None for these strata |
 | \(|S|=3\) | All 760 candidates allowed by the older \(M\le10\) bound have a degree-preserving modular gcd certificate; same-CAS rerun recorded | Independent second-CAS audit and verification of external multiplicity dependency |
 | \(|S|=4\) | For all 680 centroid-normalised supports, singular, \(z=1\), and distinct-endpoint generic branches are locally excluded | GitHub Actions reproduction of the all-680 exact-lift scan is pending |
-| \(|S|\ge5\) | No complete all-support computation | Exclude every admissible support, or prove a uniform structural theorem |
+| \(|S|\ge5\) | Exact p=19 first-jet sieve: 122 of 2,380 support-five sets and 302 of 6,188 support-six sets survive; 6,680 of 131,072 supports overall | Characteristic-zero exclusion of the surviving supports, starting with the 122 support-five cases |
 
 | Maximum root multiplicity | Current evidence | Remaining work |
 |---|---|---|
