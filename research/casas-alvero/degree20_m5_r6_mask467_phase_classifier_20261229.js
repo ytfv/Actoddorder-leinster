@@ -29,7 +29,7 @@ function bezout(a,b){
 // Normalize a=alpha_8=1 when a!=0. Then
 // P(b)=H_C(b)=b+C-(1+C)b^14 and Q(b)=H_C(c).
 // Coefficients are ascending.
-const P=[10,4,...Array(11).fill(0),8,16];
+const P=[10,4,...Array(12).fill(0),8,16];
 const Q=[6,13,4,3,18,7,17,3,6,3,15,5,16,3,9,5];
 const U=[1,3,16,6,12,0,11,0,18,10,10,6,9,13];
 const V=[14,18,18,10,18,0,2,16,16,0,5,10,4,4];
@@ -42,8 +42,8 @@ if(evalP(9)!==8)throw Error('c=0 boundary mismatch');
 let pow=1;for(let i=0;i<14;i++)pow=mod(pow*7);
 if(mod(10-4*pow)!==4)throw Error('a=0 boundary mismatch');
 // The surviving solution a=b=c=1 has C=13 and H_13(1)=0,
-// H'_13(1)=1-14*13=14 mod 19.
-if(mod(1+13-(1+13))!==0||mod(1-14*13)!==14)throw Error('surviving phase check mismatch');
+// H'_13(1)=1-14(1+13)=14 mod 19.
+if(mod(1+13-(1+13))!==0||mod(1-14*14)!==14)throw Error('surviving phase check mismatch');
 console.log(JSON.stringify({
   field:'F_19',
   relation:'2a+4b+13c=0',
