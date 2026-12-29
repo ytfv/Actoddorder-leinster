@@ -3,8 +3,7 @@
 // Exact diagonal-completion checker for the rooted interlacement criterion.
 //
 // Input word format: each crossing label 0,...,n-1 occurs exactly twice.
-// Input mixed vector: a[i]=1 exactly for crossings with one endpoint in
-// each lobe.  The routine derives the only possible D (if it exists) from A.
+// mixed[i]=1 precisely for crossings with one endpoint in each lobe.
 //
 // CLI:
 //   node diagonal_completion_unique.js --self-test
@@ -81,7 +80,7 @@ function interlacementFromWord(word, n) {
 function commonNeighbourParity(A, i, j) {
   let value = 0;
   for (let k = 0; k < A.length; k++) {
-    value ^= (A[i][k] & A[j][k]);
+    value ^= A[i][k] & A[j][k];
   }
   return value;
 }
@@ -113,15 +112,42 @@ function verifyIdempotence(A, d) {
   return true;
 }
 
+function verifyRootedSystem(A, a, d) {
+  if (!verifyIdempotence(A, d)) return false;
+  const Aa = multiplyVector(A, a);
+  return Aa.every((x, i) => (x ^ (d[i] & a[i])) === 0);
+}
+
+function isConnected(A) {
+  const n = A.length;
+  if (n === 0) return false;
+  const seen = new Set([0]);
+  const queue = [0];
+  for (let head = 0; head < queue.length; head++) {
+    const i = queue[head];
+    for (let j = 0; j < n; j++) {
+      if (A[i][j] && !seen.has(j)) {
+        seen.add(j);
+        queue.push(j);
+      }
+    }
+  }
+  return seen.size === n;
+}
+
 /**
  * For connected interlacement graph G(A), find the at-most-one diagonal D
- * satisfying B^2=B and Ba=0.  Returns a certificate or a precise failure.
+ * satisfying B^2=B and Ba=0. The target figure-eight always has connected
+ * G(A); the runtime check prevents misuse on unrelated disconnected inputs.
  */
 function completeDiagonal(A, a) {
   validateMatrix(A, a);
   const n = A.length;
   if (n === 0) return fail("empty crossing set");
   if (!a.some((x) => x === 1)) return fail("a must be nonzero");
+  if (!isConnected(A)) {
+    return fail("interlacement graph is disconnected; figure-eight uniqueness theorem does not apply");
+  }
 
   // The diagonal equations of B^2=B force every interlacement degree even.
   for (let i = 0; i < n; i++) {
@@ -130,59 +156,49 @@ function completeDiagonal(A, a) {
     if (degreeParity !== 0) return fail("Gauss-even condition fails");
   }
 
-  // Along each edge ij of G(A), idempotence forces
-  // d_i + d_j = 1 + |N(i) cap N(j)| (mod 2).
-  // Nonedges must have an even number of common neighbours.
+  // For i != j, (A^2)_ij + A_ij(d_i+d_j) = A_ij.
+  // Thus nonedges need even common-neighbour parity and edges determine
+  // d_i+d_j. Propagate from one vertex; connectedness leaves one global flip.
   const d = Array(n).fill(-1);
-  const component = Array(n).fill(-1);
-  let componentCount = 0;
-
-  for (let root = 0; root < n; root++) {
-    if (d[root] !== -1) continue;
-    d[root] = 0;
-    component[root] = componentCount;
-    const queue = [root];
-    for (let head = 0; head < queue.length; head++) {
-      const i = queue[head];
-      for (let j = 0; j < n; j++) {
-        if (i === j) continue;
-        const common = commonNeighbourParity(A, i, j);
-        if (A[i][j] === 0) {
-          if (common !== 0) {
-            return fail("a noninterlacing pair has an odd number of common neighbours");
-          }
-          continue;
+  d[0] = 0;
+  const queue = [0];
+  for (let head = 0; head < queue.length; head++) {
+    const i = queue[head];
+    for (let j = 0; j < n; j++) {
+      if (i === j) continue;
+      const common = commonNeighbourParity(A, i, j);
+      if (A[i][j] === 0) {
+        if (common !== 0) {
+          return fail("a noninterlacing pair has an odd number of common neighbours");
         }
-        const delta = 1 ^ common;
-        const wanted = d[i] ^ delta;
-        if (d[j] === -1) {
-          d[j] = wanted;
-          component[j] = componentCount;
-          queue.push(j);
-        } else if (d[j] !== wanted) {
-          return fail("diagonal parity constraints are inconsistent");
-        }
+        continue;
+      }
+      const wanted = d[i] ^ 1 ^ common;
+      if (d[j] === -1) {
+        d[j] = wanted;
+        queue.push(j);
+      } else if (d[j] !== wanted) {
+        return fail("diagonal parity constraints are inconsistent");
       }
     }
-    componentCount++;
+  }
+  if (queue.length !== n) {
+    return fail("internal error: connected graph traversal missed a vertex");
   }
 
-  // The figure-eight theorem below proves this graph is connected.  Keeping
-  // the runtime check makes the tool safe on inputs outside that theorem.
-  if (componentCount !== 1) {
-    return fail("interlacement graph is disconnected; figure-eight uniqueness theorem does not apply");
-  }
-
-  // The two idempotent diagonals are d and d+1.  Exactly one can kill a
-  // nonzero a.  Determine which global flip is required.
-  const baseB_a = multiplyVector(A, a).map((x, i) => x ^ (d[i] & a[i]));
+  // For this representative, (Ba)_i=(Aa)_i+d_i*a_i. A global flip t
+  // changes this only on supp(a), by adding t. Hence there is at most one
+  // rooted completion: all off-support entries must be 0 and all support
+  // entries must have the same value (the required global flip).
+  const Aa = multiplyVector(A, a);
   let flip = null;
   for (let i = 0; i < n; i++) {
+    const current = Aa[i] ^ (d[i] & a[i]);
     if (a[i] === 0) {
-      if (baseB_a[i] !== 0) return fail("Ba cannot vanish on a non-mixed crossing");
+      if (current !== 0) return fail("Ba cannot vanish on a non-mixed crossing");
     } else if (flip === null) {
-      flip = baseB_a[i];
-    } else if (baseB_a[i] !== flip) {
+      flip = current;
+    } else if (current !== flip) {
       return fail("Ba cannot be corrected by a global diagonal flip");
     }
   }
@@ -190,26 +206,22 @@ function completeDiagonal(A, a) {
     for (let i = 0; i < n; i++) d[i] ^= 1;
   }
 
-  const finalBa = multiplyVector(A, a).map((x, i) => x ^ (d[i] & a[i]));
-  if (finalBa.some((x) => x !== 0)) {
-    return fail("internal error: derived diagonal does not satisfy Ba=0");
+  if (!verifyRootedSystem(A, a, d)) {
+    return fail("internal error: derived diagonal failed direct B^2=B and Ba=0 verification");
   }
-  if (!verifyIdempotence(A, d)) {
-    return fail("internal error: derived diagonal does not satisfy B^2=B");
-  }
-
   return {
     ok: true,
     diagonal: d,
-    components: componentCount,
+    components: 1,
     idempotentDiagonals: 2,
     rootedDiagonalCompletions: 1,
     rootParity: parity(a),
+    directVerification: true,
   };
 }
 
-// The interlacement graph on mixed labels contains the strict product-order
-// comparability graph on S=[p]x[q] minus the four root-adjacent corners.
+// The mixed interlacement graph contains the strict product-order
+// comparability graph on [p]x[q] with the four root-adjacent corners removed.
 function mixedComparabilityConnectivity(p, q) {
   if (!Number.isInteger(p) || !Number.isInteger(q) || p < 6 || q < 6 ||
       p % 2 !== 0 || q % 2 !== 0) {
@@ -264,9 +276,53 @@ function mixedComparabilityConnectivity(p, q) {
   };
 }
 
+function bruteForceRootedDiagonals(A, a) {
+  const n = A.length;
+  const solutions = [];
+  for (let mask = 0; mask < (1 << n); mask++) {
+    const d = Array.from({ length: n }, (_, i) => (mask >>> i) & 1);
+    if (verifyRootedSystem(A, a, d)) solutions.push(d);
+  }
+  return solutions;
+}
+
+function exhaustiveConnectedMatrixAudit(maxN = 5) {
+  let comparisons = 0;
+  for (let n = 1; n <= maxN; n++) {
+    const pairs = [];
+    for (let i = 0; i < n; i++) {
+      for (let j = i + 1; j < n; j++) pairs.push([i, j]);
+    }
+    for (let graphMask = 0; graphMask < (1 << pairs.length); graphMask++) {
+      const A = Array.from({ length: n }, () => Array(n).fill(0));
+      for (let bit = 0; bit < pairs.length; bit++) {
+        if ((graphMask >>> bit) & 1) {
+          const [i, j] = pairs[bit];
+          A[i][j] = A[j][i] = 1;
+        }
+      }
+      if (!isConnected(A)) continue;
+      for (let aMask = 1; aMask < (1 << n); aMask++) {
+        const a = Array.from({ length: n }, (_, i) => (aMask >>> i) & 1);
+        if (parity(aMask) !== 0) continue;
+        const fast = completeDiagonal(A, a);
+        const slow = bruteForceRootedDiagonals(A, a);
+        if (fast.ok !== (slow.length === 1) || slow.length > 1) {
+          throw new Error("exhaustive diagonal audit mismatch");
+        }
+        if (fast.ok && (slow.length !== 1 ||
+            fast.diagonal.some((x, i) => x !== slow[0][i]))) {
+          throw new Error("derived diagonal differs from brute-force solution");
+        }
+        comparisons++;
+      }
+    }
+  }
+  return comparisons;
+}
+
 function selfTest() {
-  // K_7 has an idempotent adjacency matrix A=J+I over F_2.
-  // For an even nonzero a, D=I is the unique rooted completion (B=J).
+  // K_7 has A=J+I. For even nonzero a, D=I gives B=J and Ba=0.
   const n = 7;
   const A = Array.from({ length: n }, (_, i) =>
     Array.from({ length: n }, (_, j) => Number(i !== j)));
@@ -276,14 +332,20 @@ function selfTest() {
   if (result.diagonal.some((x) => x !== 1)) {
     throw new Error("K7 self-test returned the wrong diagonal");
   }
-  if (!verifyIdempotence(A, result.diagonal)) {
-    throw new Error("K7 self-test failed direct B^2=B verification");
-  }
   for (const [p, q] of [[6, 6], [6, 8], [8, 12], [12, 12], [20, 22]]) {
     const c = mixedComparabilityConnectivity(p, q);
     if (!c.ok) throw new Error("mixed connectivity failed at " + p + "," + q);
   }
-  return { ok: true, test: "K7 diagonal propagation plus five even grid-connectivity cases" };
+  const comparisons = exhaustiveConnectedMatrixAudit(5);
+  return {
+    ok: true,
+    matrixComparisons: comparisons,
+    checks: [
+      "direct K7 verification",
+      "mixed-grid BFS for five even length pairs",
+      "brute-force comparison on all connected symmetric zero-diagonal matrices through order five and all nonzero even a",
+    ],
+  };
 }
 
 function main(argv) {
@@ -315,6 +377,7 @@ if (typeof module !== "undefined") {
     completeDiagonal,
     mixedComparabilityConnectivity,
     verifyIdempotence,
+    exhaustiveConnectedMatrixAudit,
   };
 }
 if (typeof require !== "undefined" && require.main === module) {
