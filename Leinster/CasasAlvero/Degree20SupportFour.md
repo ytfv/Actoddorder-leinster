@@ -169,6 +169,14 @@ the two generic-branch resultants have degrees \(471\) and \(451\), and
 \]
 Thus no nonsingular solution with \(z\ne0,1\) exists, and the only consistent singular value other than the impossible \(z=0\) is \(z=1\). The coincident-witness branch \(z=1\) was checked separately for every \(u\); its two remaining resultants, as polynomials in the free coefficient \(c=C\), have gcd \(1\).
 
+An independent direct-formula SymPy rerun on 29 December 2026 reproduced all ten coincident-branch gcds. For \(S=\{1,2,3,u\}\), the equations give
+\[
+D=-\binom{20}{u},\quad
+A=c+18-(u-2)\binom{20}{u},\quad
+B=-19+(u-1)\binom{20}{u}-2c.
+\]
+For every \(u=4,\ldots,12\), the two resultants have degrees \(21\) and \(20\), with gcd \(1\). For \(S=\{1,2,4,5\}\), the resultants have degrees \(22\) and \(20\), again with gcd \(1\).
+
 The exact parameter solutions in the \(z=1\) branch for the newly checked cases are:
 
 | \(u\) | \(A(c)\) | \(B(c)\) | \(D\) | gcd of the two \(z=1\) resultants |
