@@ -50,6 +50,8 @@ Source: https://hexagonmath.org/pdf/2611.00040v1, Theorem 1.2, Theorem 1.3, Prop
 
 This is a useful independent constraint, but not enough to settle degree 20. It rules out a common witness assignment using at most three roots; it does not bound the total number of roots or force the witness set to have exactly four elements.
 
+A separate theorem of Castryck–Laterveer–Ounaïes proves that every complex CA-polynomial has at least five distinct roots (Theorem 13 of <https://arxiv.org/abs/1204.0450>). Thus a degree-20 counterexample, if one exists, has at least five distinct roots, while each root has multiplicity at most 6. This does not by itself reduce the multiplicity-profile search very much, but it gives an additional condition when classifying the roots outside a minimal recycling set.
+
 ## 4. Audit of the published multiplicity computation
 
 The public archive is https://github.com/jvvk/mathematics/tree/casas-alvero-degree-twenty-v1/casas-alvero-degree-twenty. It contains the paper, both implementations, outputs, and mutation suites. Its verify/MANIFEST.md records 26 numbered Checks and a reproduction sequence.
