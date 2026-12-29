@@ -2,7 +2,8 @@
 """Exact degree-20 support-four exclusions for two high-exponent families.
 
 The polynomial is P(X)=X^20+A X^r+B X^s+C X^t+D X^u, with
-(r,s,t,u)=(1,2,3,u), 4<=u<=18, or (1,2,4,u), 5<=u<=9.
+(r,s,t,u)=(1,2,3,u), 4<=u<=18; (1,2,4,u), 5<=u<=18; or
+(1,2,5,u), 6<=u<=11.
 The code treats every possible witness assignment for the four active
 Hasse-derivative orders r,s,t,u: normalize the r-witness to 1, use z
 for the u-witness, eliminate the coefficients by Cramer's rule, and
