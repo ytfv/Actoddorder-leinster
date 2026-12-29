@@ -125,42 +125,73 @@ The extension to [degree20_p19_simple_root.md](../../research/casas-alvero/degre
 \]
 Thus the centroid is the only root reducing to 0; all other 19 roots counted with multiplicity reduce to 1. Every derivative witness of orders 1 through 18 is therefore either the centroid (residue 0) or a non-centroid root (residue 1), and the order-1 witness must be non-centroid.
 
-Writing the non-centroid roots as \(1+19u_j\) gives the exact first-moment condition
+Writing the non-centroid roots as \(\alpha_j=1+\varepsilon_j\) gives
 \[
-\sum_{j=1}^{19}u_j=-1,
+v_{19}(\varepsilon_j)>0,\qquad
+\sum_{j=1}^{19}\varepsilon_j=-19,
 \]
-with one \(u_j=0\) from the normalized root 1. This gives local coordinates for a future higher-precision attack. It is a separate p-adic normalization from the p=5 transfer; the two sets of residue classes must be joined by characteristic-zero root identities, not by equating residue labels.
+with one \(\varepsilon_j=0\) from the normalized root 1. In a ramified number field, positive valuation does not imply divisibility by 19: \(\varepsilon_j/19\) need not be integral. The safe integral local polynomial is \(E(T)=\prod_j(T-\varepsilon_j)\), with \(\bar E(T)=T^{19}\) at 19.
 
-This sharpening is a necessary local description, not an exclusion. The remaining task is to express all derivative-witness conditions in the \(u_j\) and combine them with the p=5 incidence data and the other prime reductions.
+This sharpening is a necessary local description, not an exclusion. The remaining task is to express all derivative-witness conditions in the \(\varepsilon_j\) and combine them with the p=5 incidence data and the other prime reductions.
 
 
-## 9. Common p=5/p=19 root coordinates
+## 9. Common p=5/p=19 scale, with separate integral coordinates
 
-The latest extension to [degree20_p19_simple_root.md](../../research/casas-alvero/degree20_p19_simple_root.md) observes that the p=5 scaling root is also p=19-minimal: after the centroid-centred p=19 normalisation every non-centroid root is a unit congruent to 1. The same characteristic-zero coordinate normalisation can therefore be used at both primes.
+The centroid-centred p=19 reduction shows that every non-centroid root has the same 19-adic valuation: after scaling by a least-valuation non-centroid root, each such root is a unit reducing to \(1\). Therefore the non-centroid root selected as the p=5 scale is also p=19-minimal. We may use the same characteristic-zero scale at both primes.
 
-With non-centroid roots \(x_j=1+19u_j\), define
+In the common coordinate, write the non-centroid roots as \(x_j=1+\varepsilon_j\), and set
 \[
-P(U)=\prod_{j=1}^{19}(U-u_j),\qquad
+E(T)=\prod_{j=1}^{19}(T-\varepsilon_j),\qquad
+f(1+T)=(1+T)E(T).
+\]
+At 19, all \(\varepsilon_j\) have positive valuation, so \(E\) is integral and \(\bar E(T)=T^{19}\). We do **not** assert that \(\varepsilon_j/19\) is integral at 19.
+
+For the p=5 calculation put \(T=19U\), \(u_j=\varepsilon_j/19\), and \(P(U)=\prod_j(U-u_j)\). These \(u_j\) and the coefficients of \(P\) are integral at 5, because 19 is a 5-adic unit and the \(x_j\) are integral in the p=5 normalization. They need not be integral at 19. The exact identity is
+\[
 f(1+19U)=19^{19}(1+19U)P(U).
 \]
-The p=5 quartic \(V_\ell\) determines the exact reduction
+
+If the p=5 quartic reduction is \(V_\ell\), so that \(\bar f(X)=V_\ell(X^5)\), then \(19\equiv4\pmod5\), \(19^{19}\equiv4\pmod5\), and Frobenius gives \((1+4U)^5=1+4U^5\). Hence
 \[
 \bar P(U)=\frac{V_\ell(1+4U^5)}{4(1+4U)}.
 \]
-The three resulting factors are
+The three explicit p=5 reductions are
 \[
 \begin{array}{c|c}
-V_\ell(T)&\bar P(U)\\ \hline
-T(T-1)^2(T-2)&U^{10}(U-1)^4(U-4)^5\\
-T(T-1)(T-3)^2&U^5(U-1)^4(U-3)^{10}\\
-T^2(T-1)(T+1)&U^5(U-1)^9(U-2)^5.
+V_\ell(X)&\bar P(U)\\ \hline
+X(X-1)^2(X-2)&U^{10}(U-1)^4(U-4)^5\\
+X(X-1)(X-3)^2&U^5(U-1)^4(U-3)^{10}\\
+X^2(X-1)(X+1)&U^5(U-1)^9(U-2)^5.
 \end{array}
 \]
-For a non-centroid witness \(u_j\) to order \(i\), the exact Hasse equation is
+Equivalently, the p=5 reduction of the p=19-integral polynomial \(E\) is
 \[
-(1+19u_j)D_U^{[i]}P(u_j)+19D_U^{[i-1]}P(u_j)=0.
+\bar E(T)=\frac{V_\ell((1+T)^5)}{1+T}
+=\frac{V_\ell(1+T^5)}{1+T},
 \]
-For a centroid witness, it is \(D_U^{[i-1]}P(-1/19)=0\). These formulas preserve the identity of the characteristic-zero witness root. This is a common-coordinate reduction, not yet an elimination of the \(u_j\).
+namely
+\[
+\begin{array}{c|c}
+V_\ell(X)&\bar E(T)\\ \hline
+X(X-1)^2(X-2)&T^{10}(T+1)^4(T-1)^5\\
+X(X-1)(X-3)^2&T^5(T+1)^4(T-2)^{10}\\
+X^2(X-1)(X+1)&T^5(T+1)^9(T-3)^5.
+\end{array}
+\]
+These formulas are compatible under \(T=4U\) over \(\mathbb F_5\). The \(E\)-description is integral at 19; the \(P\)-description is useful at 5. There is no valid mod-19 reduction of \(P\) without a further divisibility estimate.
+
+The exact witness equations can be written integrally in the \(T\)-coordinate. Put \(F(T)=(1+T)E(T)=f(1+T)\). For a non-centroid witness \(x_j=1+\varepsilon_j\), the order-\(i\) condition is
+\[
+(1+\varepsilon_j)D_T^{[i]}E(\varepsilon_j)
++D_T^{[i-1]}E(\varepsilon_j)=0.
+\]
+For a centroid witness \(X=0\), which corresponds to \(T=-1\), it is
+\[
+D_T^{[i-1]}E(-1)=0.
+\]
+These are exact characteristic-zero equations in p=19-integral coordinates. Reducing them further requires controlling their positive valuations and the ramification; the residue equation \(\bar E=T^{19}\) alone makes the non-centroid derivative terms vanish modulo the maximal ideal.
+
+This is a common-scale formulation, not an elimination of the remaining Hasse-witness equations.
 
 ## 10. Every degree-20 support-three stratum is excluded
 
