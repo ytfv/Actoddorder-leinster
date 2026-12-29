@@ -36,4 +36,4 @@ The GitHub Actions workflow runs this audit as well as the first chart \((1,1,1,
 
 ## 3. Scope
 
-Together with Attack 12, this excludes two of the seven charts of the profile \(14+2+1+1+1+1\), covering 1,147 witness systems. The other five charts remain unexcluded in this work. No conclusion for the entire six-root profile, all six-root profiles, degree 20, or the unrestricted Casas–Alvero conjecture is claimed.
+Together with Attacks 12 and 14, this excludes three of the seven charts of the profile \\((14+2+1+1+1+1)\\), covering 1,298 witness systems in total (776 + 371 + 151). Four charts remain unexcluded. No conclusion for the entire six-root profile, all six-root profiles, degree 20, or the unrestricted Casas–Alvero conjecture is claimed.
