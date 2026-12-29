@@ -648,7 +648,6 @@ lemma entries_from_traces (τ : G →* CM 2)
   have diff (g : G) :
       (τ (u * g)).trace - (τ g).trace = τ u 0 1 * τ g 1 0 := by
     simp [Matrix.trace, Matrix.diag, Matrix.mul_apply, Fin.sum_univ_two, hu₀, hu₁, hu₂]
-    ring
   obtain ⟨r, hr⟩ := ht (u * a)
   obtain ⟨s, hs⟩ := ht a
   have c : ((r - s : ℚ) : ℂ) = τ u 0 1 := by
@@ -672,7 +671,9 @@ lemma entries_from_traces (τ : G →* CM 2)
   intro g i j
   fin_cases i <;> fin_cases j
   · exact first g
-  · simpa only [shift] using first (g * a)
+  · change ∃ q : ℚ, (q : ℂ) = τ g 0 1
+    rw [← shift]
+    exact first _
   · exact left g
   · exact right g
 
@@ -693,7 +694,7 @@ lemma descend_entries (h : SpringerProperty G) (τ : G →* CM 2)
         apply Subtype.ext
         change X 1 = 1
         ext i j
-        apply (Rat.cast_injective (K := ℂ))
+        apply (Rat.cast_injective (α := ℂ))
         rw [he, map_one]
         by_cases hij : i = j <;> simp [Matrix.one_apply, hij]
       map_mul' := by
@@ -701,7 +702,7 @@ lemma descend_entries (h : SpringerProperty G) (τ : G →* CM 2)
         apply Subtype.ext
         change X (a * b) = X a * X b
         ext i j
-        apply (Rat.cast_injective (K := ℂ))
+        apply (Rat.cast_injective (α := ℂ))
         simp only [Matrix.mul_apply, Fin.sum_univ_two, Rat.cast_add, Rat.cast_mul, he, map_mul] }
   refine ⟨φ, ?_⟩
   apply MonoidHom.ext
@@ -734,5 +735,163 @@ theorem rational_form_of_unipotent (h : SpringerProperty G) {ρ : G →* CM 2}
   · exact_mod_cast ha₁
 
 #print axioms rational_form_of_unipotent
+end
+end Springer
+
+namespace Springer
+open Matrix
+noncomputable section
+variable {G : Type*} [Group G]
+
+/-! ## A criterion in the abstract image group
+
+The following condition uses just conjugacy, multiplication and powers.
+No reference to a preferred basis, the trace or an ambient field is needed.
+-/
+
+def SquarePowers (ρ : G →* CM 2) : Prop :=
+  ∃ u : G, ρ u ≠ 1 ∧ ∀ n : ℕ, 0 < n →
+    ∃ b : G, ρ b * ρ u = (ρ u) ^ (n ^ 2) * ρ b
+
+lemma pow_trace_two (X : CM 2) (hd : X.det = 1) :
+    (X ^ 2).trace = X.trace ^ 2 - 2 := by
+  simp [Matrix.trace, Matrix.diag, Matrix.det_fin_two, Matrix.mul_apply,
+    Fin.sum_univ_two, pow_two] at hd ⊢
+  linear_combination 2 * hd
+
+lemma ch_two (X : CM 2) (hd : X.det = 1) :
+    X ^ 2 + 1 = X.trace • X := by
+  simp [Matrix.det_fin_two] at hd
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [Matrix.trace, Matrix.diag, Matrix.mul_apply, Fin.sum_univ_two, pow_two] <;>
+      first | ring1 | linear_combination -hd
+
+lemma fifteenth_power (X : CM 2) (hd : X.det = 1) (ht : (X ^ 4).trace = X.trace)
+    (hn : X.trace ≠ 2) : X ^ 15 = 1 := by
+  have hs : (X ^ 2).det = 1 := by simp [hd]
+  rw [show 4 = 2 * 2 from rfl, pow_mul, pow_trace_two _ hs, pow_trace_two X hd] at ht
+  have h : (X.trace - 2) * ((X.trace + 1) * (X.trace ^ 2 + X.trace - 1)) = 0 := by
+    linear_combination ht
+  have hch := ch_two X hd
+  rcases mul_eq_zero.mp ((mul_eq_zero.mp h).resolve_left (sub_ne_zero.mpr hn)) with h₃ | h₅
+  · have hc : X ^ 2 + X + 1 = 0 := by
+      rw [add_right_comm, hch, ← add_one_smul, h₃, zero_smul]
+    have h3 : X ^ 3 = 1 := by
+      calc
+        X ^ 3 = (X ^ 2 + X + 1) * (X - 1) + 1 := by noncomm_ring
+        _ = 1 := by rw [hc, zero_mul, zero_add]
+    rw [show 15 = 3 * 5 from rfl, pow_mul, h3, one_pow]
+  · have hc : X ^ 4 + X ^ 3 + X ^ 2 + X + 1 = 0 := by
+      calc
+        _ = ((X ^ 2) ^ 2 + 1) + (X ^ 2 + 1) * X + X ^ 2 := by noncomm_ring
+        _ = (X.trace ^ 2 + X.trace - 1) • (X ^ 2) := by
+          rw [ch_two _ hs, pow_trace_two _ hd, hch, smul_mul_assoc, ← pow_two,
+            ← add_smul, ← add_one_smul]
+          congr 1
+          ring
+        _ = 0 := by rw [h₅, zero_smul]
+    have h5 : X ^ 5 = 1 := by
+      calc
+        X ^ 5 = (X ^ 4 + X ^ 3 + X ^ 2 + X + 1) * (X - 1) + 1 := by noncomm_ring
+        _ = 1 := by rw [hc, zero_mul, zero_add]
+    rw [show 15 = 5 * 3 from rfl, pow_mul, h5, one_pow]
+
+lemma unipotent_from_powers (h : SpringerProperty G) {ρ : G →* CM 2}
+    (u : G) (hne : ρ u ≠ 1)
+    (hp : ∀ n : ℕ, 0 < n → ∃ b : G, ρ b * ρ u = (ρ u) ^ (n ^ 2) * ρ b) :
+    (ρ u).trace = 2 := by
+  have conj (n : ℕ) (hn : 0 < n) : ∃ b, ρ b * ρ u * ρ b⁻¹ = (ρ u) ^ (n ^ 2) := by
+    obtain ⟨b, hb⟩ := hp n hn
+    exact ⟨b, by rw [hb, mul_assoc, ← map_mul, mul_inv_cancel, map_one, mul_one]⟩
+  obtain ⟨b, hb⟩ := conj 2 (by decide)
+  have ht : ((ρ u) ^ 4).trace = (ρ u).trace := by
+    rw [show 4 = 2 ^ 2 from rfl, ← hb, Matrix.trace_mul_comm, ← mul_assoc,
+      ← map_mul, inv_mul_cancel, map_one, one_mul]
+  by_contra hn
+  have he := fifteenth_power _ (det_one h ρ u) ht hn
+  obtain ⟨c, hc⟩ := hp 15 (by decide)
+  rw [pow_two (15 : ℕ), pow_mul, he, one_pow, one_mul] at hc
+  apply hne
+  have hx := congrArg (fun A : CM 2 => ρ c⁻¹ * A) hc
+  change ρ c⁻¹ * (ρ c * ρ u) = ρ c⁻¹ * ρ c at hx
+  rw [← mul_assoc, ← map_mul, inv_mul_cancel, map_one, one_mul] at hx
+  exact hx
+
+end
+end Springer
+
+namespace Springer
+open Matrix
+noncomputable section
+variable {G : Type*} [Group G]
+
+lemma U_add (x y : ℚ) : U (x + y) = U x * U y := by
+  apply Subtype.ext
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp only [Matrix.SpecialLinearGroup.coe_mul,
+    Matrix.mul_apply, Fin.sum_univ_two] <;> simp [U, add_comm]
+
+lemma U_zero : U 0 = 1 := by
+  apply Subtype.ext
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [U]
+
+lemma U_nat (x : ℚ) (n : ℕ) : (U x) ^ n = U (n * x) := by
+  induction n with
+  | zero => simp [U_zero]
+  | succ n ih => rw [pow_succ, ih, ← U_add, Nat.cast_succ, add_mul, one_mul]
+
+lemma U_int_mem {H : Subgroup S} {x : ℚ} (hx : U x ∈ H) (m : ℤ) :
+    U (m * x) ∈ H := by
+  have aux (n : ℕ) : U (n * x) ∈ H := by rw [← U_nat]; exact H.pow_mem hx n
+  cases m with
+  | ofNat n => simpa using aux n
+  | negSucc n =>
+    have he (y : ℚ) : U (-y) = (U y)⁻¹ := by
+      apply eq_inv_of_mul_eq_one_left
+      rw [← U_add, neg_add_cancel, U_zero]
+    simpa [neg_mul, he] using H.inv_mem (aux (n + 1))
+
+lemma rescale (b : S) (c k : ℚ) (hc : c ≠ 0) (hk : k ≠ 0) (hb : b * U c = U (k*c) * b) :
+    b * U (c/k) = U c * b := by
+  have h₀ := congrArg (fun a : S => a 0 0) hb
+  have h₁ := congrArg (fun a : S => a 0 1) hb
+  simp only [coord] at h₀ h₁
+  have hz : b 1 0 = 0 := by
+    have hx : k * c * b 1 0 = 0 := by
+      change b 0 0 * 1 + b 0 1 * 0 = 1 * b 0 0 + k * c * b 1 0 at h₀
+      linear_combination -h₀
+    exact (mul_eq_zero.mp hx).resolve_left (mul_ne_zero hk hc)
+  have he : b 0 0 = k * b 1 1 := by
+    apply mul_right_cancel₀ hc
+    change b 0 0 * c + b 0 1 * 1 = 1 * b 0 1 + k * c * b 1 1 at h₁
+    linear_combination h₁
+  apply Subtype.ext
+  ext i j
+  simp only [coord]
+  fin_cases i <;> fin_cases j <;> simp [U, hz, he] <;> field_simp <;> ring
+
+lemma translations_of_square_powers (H : Subgroup S) (c : ℚ) (hc : c ≠ 0)
+    (hu : U c ∈ H)
+    (hp : ∀ n : ℕ, 0 < n → ∃ b ∈ H, b * U c = (U c) ^ (n ^ 2) * b) :
+    ∀ x : ℚ, U x ∈ H := by
+  intro x
+  let q := x / c
+  obtain ⟨b, hb, he⟩ := hp q.den q.den_pos
+  rw [U_nat] at he
+  have hd : (q.den : ℚ) ≠ 0 := by exact_mod_cast q.den_ne_zero
+  have hr := rescale b c (↑(q.den ^ 2 : ℕ)) hc (by push_cast; exact pow_ne_zero _ hd) he
+  have hu' := H.mul_mem (H.inv_mem hb) (H.mul_mem hu hb)
+  rw [← hr, inv_mul_cancel_left] at hu'
+  have hz := U_int_mem hu' (q.num * (q.den : ℤ))
+  have heq : ((↑(q.num * ↑q.den : ℤ) : ℚ) * (c / ↑(q.den ^ 2 : ℕ))) = x := by
+    push_cast
+    calc
+      _ = (q.num / (q.den : ℚ)) * c := by field_simp
+      _ = x := by rw [Rat.num_div_den]; exact div_mul_cancel₀ x hc
+  rw [heq] at hz
+  exact hz
+
 end
 end Springer
