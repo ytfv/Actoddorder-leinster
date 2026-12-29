@@ -126,4 +126,3 @@ The regression suite checks:
 - the 2,562 exact unit-ideal calculations over the same fixed prime.
 
 This is a computer-assisted exclusion of one six-root multiplicity profile. It has not yet been formalized in Lean or independently reproduced by a second computer algebra system. The other six-root profiles and all cases with seven or more distinct roots remain open in this research track.
-```
