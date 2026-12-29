@@ -203,3 +203,42 @@ The remaining implication specific to Hypothesis L is subtler:
 \text{the exceptional divisor contains no common zero}.
 \]
 For arbitrary homogeneous-plus-higher-order systems it is false (Section 3). Whether the special elementary-symmetric identities force it for all words satisfying the isolated-fibre premise is the unresolved question.
+
+
+## 7. Exact radical-ideal formulation of the missing local-algebra step
+
+In the same chart, let w=v-v_0 and work in the convergent local ring
+\[
+R_p=\mathbb C\{t,w_1,\ldots,w_{q-1}\},\qquad
+I_p=(\Phi_2,\ldots,\Phi_{n-1}).
+\]
+The analytic Nullstellensatz gives the exact equivalence
+\[
+t\in\sqrt{I_p}
+\quad\Longleftrightarrow\quad
+\text{the germ }V(I_p)\text{ at }(0,v_0)\text{ has no point with }t\ne0.
+\tag{6}
+\]
+The forward implication is immediate from t^N in I_p for some N. For the reverse implication, t vanishes on the analytic zero germ, so it belongs to the radical ideal.
+
+It follows that the fixed-fibre isolatedness premise is equivalent to
+\[
+t\in\sqrt{I_p}
+\quad\text{at every projective base point }p\in V(E_2,\ldots,E_{n-1})\subset\mathbb P^{q-1}.
+\tag{7}
+\]
+For this equivalence, cover the projective base locus by the finitely many coordinate charts; compactness of projective space handles directions outside the base locus, where the vector E is bounded away from zero. Thus there is no hidden assumption of a finite base locus.
+
+The all-degree implication sought in Hypothesis L can therefore be stated as the following special-family radical assertion:
+\[
+\left[
+t\in\sqrt{(E_i(v,1)+t\Gamma_i(v,1))_{i=2}^{n-1},\,(t,v-v_0)}
+\text{ at every projective base point }v_0
+\right]
+\Longrightarrow
+V_{\mathbb P^{q-1}}(E_2,\ldots,E_{n-1})=\varnothing.
+\tag{8}
+\]
+In (8), the radical is taken in the corresponding convergent local ring at (0,v_0), as in (6). A counterexample to Hypothesis L would require a nonempty projective base locus for the special elementary-symmetric forms for which this radical condition holds at every base point. The toy system in Section 3 has exactly this phenomenon for its single projective base point, but is not a special elementary-symmetric system.
+
+This formulation turns the remaining problem into a concrete deformation-theoretic question about whether the exceptional parameter t is nilpotent in every local blow-up algebra. It does not solve that question.
