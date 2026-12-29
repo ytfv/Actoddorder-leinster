@@ -1,0 +1,63 @@
+"""Exact multiplicity partitions for the degree-20 Casas--Alvero case.
+
+A profile is a nonincreasing tuple of positive root multiplicities summing
+to 20.  Jandhyala's December 2026 preprint proves that every root of a
+hypothetical degree-20 counterexample has multiplicity at most 6.
+
+This module only enumerates the resulting integer partitions.  It does not
+encode derivative-witness assignments and is not a Casas--Alvero proof.
+"""
+
+from __future__ import annotations
+
+from collections import Counter
+from typing import Iterator
+
+
+def multiplicity_profiles(
+    degree: int = 20, max_multiplicity: int = 6, min_roots: int = 4
+) -> Iterator[tuple[int, ...]]:
+    """Yield nonincreasing root-multiplicity profiles with the given bounds."""
+    if degree < 1:
+        raise ValueError("degree must be positive")
+    if max_multiplicity < 1:
+        raise ValueError("max_multiplicity must be positive")
+    if min_roots < 1:
+        raise ValueError("min_roots must be positive")
+
+    def extend(
+        remaining: int, largest: int, prefix: tuple[int, ...]
+    ) -> Iterator[tuple[int, ...]]:
+        if remaining == 0:
+            if len(prefix) >= min_roots:
+                yield prefix
+            return
+        for part in range(min(largest, max_multiplicity, remaining), 0, -1):
+            # Even filling all remaining slots with 1s cannot reach min_roots.
+            if len(prefix) + remaining < min_roots:
+                return
+            yield from extend(remaining - part, part, prefix + (part,))
+
+    yield from extend(degree, max_multiplicity, ())
+
+
+def profile_counts_by_maximum(
+    degree: int = 20, max_multiplicity: int = 6, min_roots: int = 4
+) -> dict[int, int]:
+    """Count profiles, grouped by their largest part."""
+    return dict(
+        sorted(
+            Counter(
+                profile[0]
+                for profile in multiplicity_profiles(
+                    degree, max_multiplicity, min_roots
+                )
+            ).items()
+        )
+    )
+
+
+if __name__ == "__main__":
+    profiles = list(multiplicity_profiles())
+    print(f"profiles: {len(profiles)}")
+    print(f"by maximum multiplicity: {profile_counts_by_maximum()}")
