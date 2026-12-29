@@ -616,3 +616,20 @@ The following supplementary arguments were added on this branch. They refine the
 The branch also contains the separate odd-prime cofactor-one third-band theorem in [prime_power_third_band_cofactor_one_lift.md](prime_power_third_band_cofactor_one_lift.md), which excludes \(2q\le\delta<3q\) when \(p\) is odd and \(n/q\equiv1\pmod p\). Combined with the quotient deficiency-two classification, the only odd-prime cofactor residues that can remain below \(3q\) are \(2,-1\), and roots of \(x^2-2x-1\) modulo \(p\).
 
 **Current global status:** the strongest general root-count-independent bound recorded here is still \(\delta\ge2p^{v_p(n)}\) for each exact prime-power divisor, with several stronger cofactor/branch-specific exclusions. The new symmetric-moment invariant does not control the low-depth multi-root cluster, and the dyadic result covers only one coefficient branch. There is still no upper bound on \(\delta\), no proof that \(\delta<q_{\max}\), no uniform-in-\(r\) tensor closure, and no proof of the unrestricted Casas--Alvero conjecture. The supplementary p-adic arguments are not formalized as Lean theorems, and no CI pass is claimed for them.
+
+
+## Four-root minimum from sparse saturation and all-root Pascal loads
+
+Added [four_root_minimum_via_saturation_and_pascal.md](four_root_minimum_via_saturation_and_pascal.md). Combining the sparse-Taylor/Vandermonde bound with the branch's equality-case rigidity (a root with exactly \(M+1\) nonzero Taylor coefficients must be the centroid) gives the strict capacity
+\[
+m_b+q_b\le\delta-1
+\]
+for every non-centroid root label \(b\) other than a chosen maximum-multiplicity root. The all-root pairwise Pascal inequality then rules out three distinct roots: if the maximum root is not the centroid, the other non-centroid label would need load plus multiplicity at least \(\delta\), contradicting strict capacity; if the maximum root is the centroid, summing the two pairwise inequalities forces its high-derivative load to be zero, contradicting the \(n-1\) derivative's unique centroid witness. Hence every nontrivial characteristic-zero CA polynomial has at least four distinct roots. This is an all-degree root-count lower bound, not an upper bound, and it does not address \(r\to\infty\).
+
+## Odd-prime cofactor-residue-two third-band lift
+
+The latest branch note [prime_power_third_band_residue_two_lift.md](prime_power_third_band_residue_two_lift.md) closes another all-degree branch of the third-band analysis. If \(q=p^{v_p(n)}\parallel n\), \(p\) is odd and \(n/q\equiv2\pmod p\), then \(\delta\ge3q\) for every \(p\ge5\). For \(p=3\), the same conclusion holds in the nonzero-linear quotient branch; the split-light-root branch \(c=0\) remains open. Together with the cofactor-one lift, for odd \(p\ge5\) a counterexample in \(2q\le\delta<3q\) can only have cofactor residue \(-1\) or a root of \(x^2-2x-1\) modulo \(p\).
+
+The companion audit [prime_power_third_band_residue_two_lift_audit.py](prime_power_third_band_residue_two_lift_audit.py) was independently run with exact integer binomial coefficients and valuations: **114 parameter cases and 14,382 non-special coefficient valuation checks passed**. It is now included in casas-alvero-independent-audits.yml. This validates the tested arithmetic only; the all-degree proof is the written lift argument.
+
+**Updated central obstruction:** these additional restrictions are still local in the cofactor residue and third-band range. The remaining odd-prime cases include cofactor residue \(-1\) and roots of \(x^2-2x-1\), the \(p=3\) split-light-root case, and higher deficiencies \(\delta\ge3q\); the dyadic nonunit branch also remains open. No argument controls the number of distinct roots in these cases. The all-degree four-root minimum does not bound that number from above, and the unrestricted conjecture remains unresolved.
