@@ -1,0 +1,40 @@
+# Elliptic curves over Q: rank at least 33
+
+**Status (2026-12-29): OPEN. No rank-33 curve has been found or certified.**
+
+Goal: give a nonsingular integral Weierstrass model E/Q and 33 rational points with a rigorous linear-independence certificate. If the exact rank is required, also prove an upper bound of 33.
+
+## Current frontier and avoidable duplication
+
+The ICARM [leaderboard](https://elliptic-rank.icarm.cloud/curves) currently lists 11 curves with 32 independent points, none with 33. [Dujella's record table](https://dujella.github.io/tors/rankhist.html) reports conditional upper bounds 32 for the nine older rank-32 examples. The Dec 29 preprint by Mack Grenfell [Two elliptic curves of rank exactly 32](https://aixiv.online/abs/2612.12126) reports conditional upper bounds of 32 for the two newest (ICARM #9196 and #9197), using 2-descent and number-field Riemann hypotheses. The full proof has not been independently audited here. Prioritize new specializations instead of seeking extra points on these eleven curves unless an upper bound is shown defective.
+
+## Executed first sieve
+
+`x1152_sieve.py` implements two homogeneous models of rank-17 elliptic fibrations of X1152, using the exact coefficients from [ICARM #3897](https://elliptic-rank.icarm.cloud/curve/3897) and [ICARM #4239](https://elliptic-rank.icarm.cloud/curve/4239). The published rank-30 and rank-32 fibers were checked by equality of j-invariants and additionally by exact c4/c6 scaling factors 46 and 4, respectively (rational isomorphism).
+
+Run (Python 3, numpy, sympy):
+```
+python x1152_sieve.py --family 3897 --height 750 --first 300 --second 1300 --keep 1000 --out x1152_3897_candidates.json
+python x1152_sieve.py --family 4239 --height 750 --first 300 --second 1300 --keep 1000 --out x1152_4239_candidates.json
+```
+
+Each run examines 684,071 coprime parameters, |numerator| and denominator <= 750. It computes a good-prime trace score -sum a_p log(p)/p, first through 300 and then through 1300 on 1,000 retained parameters. Singular reductions are skipped rather than assigned a good-reduction score. The top 50 per family and exact integral Weierstrass coefficients are saved. This is purely a **heuristic** and no rank is inferred. The highest-score parameters were #3897 family 310/209 (70.819) and #4239 family 462/685 (71.265); rank-30 and rank-32 controls scored 67.812 and 58.838 respectively under these particular cutoffs. The controls do not establish a predictive calibration or imply that the candidates beat the record.
+
+## Seven coordinated research tracks
+
+1. Literature and public database census; confirm or exclude competing claims.
+2. X1152 rank-17 fibrations: broaden the sieve beyond these initial small parameter boxes and use additional fibration models (#3900, #848, #3856, #3926, #6010, #4263, #4216).
+3. X2820, X1932 and related rank-15/16 fibrations.
+4. Audit upper bounds and candidate rational-point searches, avoiding already settled fibers.
+5. Alternative explicit constructions, rank-18/19 base changes, twists and other fibrations.
+6. Independent computational pipeline and alternative family sieve.
+7. Direct coordination, candidate scoring, exact certificates and reproducibility checks.
+
+Each researcher should write separate files in this directory, record source equations, tested parameter ranges, timings and blockers; do not overwrite others' results. Use the branch research/elliptic-rank-33 only. No rank claims based on analytic scores, floating-point matrices without rigorous error bounds, or mere Selmer upper bounds. Verify exact rational coordinates, torsion, and independence, and distinguish lower bound from exact rank.
+
+## Sources and tools
+
+- Elkies–Klagsbrun, *New rank records for elliptic curves having rational torsion* (ANTS XIV, 2020), https://www.math.auckland.ac.nz/~sgal018/ANTS/papers/Elkies-Klagsbrun.pdf, explains the family sieve.
+- Public research tools: https://github.com/MarcusBarnes/elliptic_rank_search, https://github.com/Layr-Labs/elliptic-rank-challenge-public, https://github.com/sectio-aurea-q/radix-rank.
+- Mathematical record data are public; no outside repository modifications are needed.
+- Immediate next stages: broaden the family census; exact point discovery via sections and descent, rational-point search and saturation; certify independent points via reduction/Kummer signatures or rigorously bounded canonical-height pairing. The top candidates have not yet been checked for previously known isomorphism classes.
