@@ -37,7 +37,7 @@ Do not state that the full conjecture is solved. Do not repeat the inaccurate cl
   An independent monomial-reduced exact rerun is available in [support_scenario_degree20.py](support_scenario_degree20.py); it also checks all 816 supports and has a direct Gröbner cross-check for (2,3,4).
 - [Attack 05: equal five-root exclusion](attack-05-equal-five-root-exclusion.md) unconditionally excludes the exact degree-20 multiplicity profile (4,4,4,4,4) using the order-19 centroid and exact resultant/Groebner certificates. It does not rely on Jandhyala's unverified global multiplicity-six claim.
 - [Exact finite-field checker](finite_field_ca.py) and its tests support separate reduction/descent investigations. Positive-characteristic CA polynomials are not characteristic-zero counterexamples.
-- [Degree-20 multiplicity-six sieve](degree20_multiplicity_sieve.py) extends the published 5-adic/19-adic witness-pattern sieve from multiplicities 7 and 8 to exact multiplicity 6. It leaves 347 compatible patterns. The [r=6 staged exclusion](degree20-m6-r6-candidate-exclusion.md) records a candidate elimination of that branch; it is explicitly awaiting a consolidated, independent audit script. This does not address multiplicities at most five.
+- [Degree-20 multiplicity-six sieve](degree20_multiplicity_sieve.py) extends the 5-adic/19-adic witness-pattern sieve reported in Jandhyala's unaudited submission from multiplicities 7 and 8 to exact multiplicity 6. It leaves 347 compatible patterns. The [r=6 staged exclusion](degree20-m6-r6-candidate-exclusion.md) records a candidate elimination of that branch; it is explicitly awaiting a consolidated, independent audit script. This does not address multiplicities at most five.
 
 - [Degree-five exact grid scan](degree-5-local-grid-scan.md), implemented in [local_grid_fibres.py](local_grid_fibres.py), checks all 15 normalized witness patterns, the 15 premise fibres at c=1, and all 90 grid fibres over Q. Every checked global fibre is zero-dimensional, so the origin is isolated. This is a known-degree regression check, not new progress on the conjecture.
 
@@ -109,7 +109,7 @@ The test suite exhausts every normalized restricted-growth word through degree e
 
 ## Degree-20 multiplicity-six sieve regression
 
-The exact sieve has been extended to multiplicity six. An independent implementation reproduces the published multiplicity-seven and multiplicity-eight control counts exactly, then obtains 494 candidates modulo 19^2, 137,522 modulo-5 labels, and 347 compatible survivors at multiplicity six. This is a necessary-condition filter, not an exclusion. See [the full regression note](degree20-multiplicity-six-sieve.md) and `test_degree20_multiplicity_sieve.py`.
+The exact sieve has been extended to multiplicity six. An independent implementation reproduces the multiplicity-seven and multiplicity-eight counts reported in Jandhyala's unaudited submission, then obtains 494 candidates modulo 19^2, 137,522 modulo-5 labels, and 347 compatible survivors at multiplicity six. Matching those source-reported counts is a regression check, not validation of the external M ≤ 6 proof. This is a necessary-condition filter, not an exclusion. See [the full regression note](degree20-multiplicity-six-sieve.md) and `test_degree20_multiplicity_sieve.py`.
 
 ## Degree 20: residual witness equations
 
