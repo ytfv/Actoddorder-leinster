@@ -140,8 +140,89 @@ for (const M of [2, 4, 8, 16, 32, 64]) {
   }
 }
 
+function multiplyGF2(A, B) {
+  const n = A.length;
+  const out = Array.from({ length: n }, () => Array(n).fill(0));
+  for (let i = 0; i < n; i += 1) {
+    for (let k = 0; k < n; k += 1) {
+      if (A[i][k] === 1) {
+        for (let j = 0; j < n; j += 1) out[i][j] ^= B[k][j];
+      }
+    }
+  }
+  return out;
+}
+
+function xorMatrices(A, B) {
+  return A.map((row, i) => row.map((value, j) => value ^ B[i][j]));
+}
+
+function orderMatrix(order) {
+  const rank = Array(order.length);
+  order.forEach((label, position) => { rank[label] = position; });
+  return rank.map((r, i) =>
+    rank.map((s, j) => i === j ? r % 2 : Number(r < s))
+  );
+}
+
+function verifyOrderPair(M, orderA, orderB) {
+  const J = Array.from({ length: M }, () => Array(M).fill(1));
+  const zero = Array.from({ length: M }, () => Array(M).fill(0));
+  const KA = orderMatrix(orderA);
+  const KB = orderMatrix(orderB);
+
+  for (const K of [KA, KB]) {
+    if (JSON.stringify(multiplyGF2(K, K)) !== JSON.stringify(K)) {
+      throw new Error("Order matrix is not idempotent for M=" + M);
+    }
+    if (JSON.stringify(multiplyGF2(K, J)) !== JSON.stringify(J)) {
+      throw new Error("KJ != J for M=" + M);
+    }
+    if (JSON.stringify(multiplyGF2(J, K)) !== JSON.stringify(zero)) {
+      throw new Error("JK != 0 for M=" + M);
+    }
+  }
+
+  const W = xorMatrices(xorMatrices(J, KA), KB);
+  for (let i = 0; i < M; i += 1) {
+    for (let j = 0; j < M; j += 1) {
+      if (W[i][j] !== W[j][i]) throw new Error("W is not symmetric.");
+    }
+    if (W[i].reduce((sum, value) => sum ^ value, 0) !== 0) {
+      throw new Error("W1 != 0 for M=" + M);
+    }
+  }
+
+  const lhs = xorMatrices(multiplyGF2(W, W), W);
+  const rhs = xorMatrices(
+    J,
+    xorMatrices(multiplyGF2(KA, KB), multiplyGF2(KB, KA))
+  );
+  if (JSON.stringify(lhs) !== JSON.stringify(rhs)) {
+    throw new Error("Mixed-order defect identity failed for M=" + M);
+  }
+}
+
+function randomPermutation(M) {
+  const order = Array.from({ length: M }, (_, i) => i);
+  for (let i = M - 1; i > 0; i -= 1) {
+    const j = randomInt(i + 1);
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  return order;
+}
+
+let orderPairCount = 0;
+for (const M of [2, 4, 6, 8, 16, 32]) {
+  for (let trial = 0; trial < 500; trial += 1) {
+    verifyOrderPair(M, randomPermutation(M), randomPermutation(M));
+    orderPairCount += 1;
+  }
+}
+
 process.stdout.write(
-  "Passed " + exhaustiveCount + " exhaustive families and " +
-  randomCount + " deterministic random multigraph families.\n"
+  "Passed " + exhaustiveCount + " exhaustive families, " +
+  randomCount + " deterministic random multigraph families, and " +
+  orderPairCount + " random mixed-order pairs.\n"
 );
-process.stdout.write("All interval-rank identities verified.\n");
+process.stdout.write("All interval-rank and mixed-order identities verified.\n");
