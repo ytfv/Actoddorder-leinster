@@ -532,6 +532,39 @@ zero, and zero need not be an actual root of \(F\). In a mixed
 zero/\(\Delta\) chart, the linear part \(G_1\) can therefore contribute
 before, or at the same valuation as, the quadratic term \(G_2\).
 
+The exceptional nonzero root has actual displacement \(\Delta\), and its
+scaled root in \(F\) is \(Z_\Delta=\Delta/\pi\). Put
+\(s=v_\pi(Z_\Delta)>0\), and write \(Z_\Delta=\pi^s\eta\) with
+\(\eta\) a unit. The valuation cases \(s\ne1\) reduce to the two-value
+configuration and are therefore excluded by the exact two-value audit.
+
+If \(0<s<1\), the linear centroid term from the high displacements has
+valuation \(1+s<2\), with coefficient
+\(\beta=14\epsilon_a+12\epsilon_c+12\epsilon_d\). If \(\beta\ne0\),
+it is the unique lowest-order term, impossible. If \(\beta=0\), the
+order-\(\pi^2\) centroid equation is
+\[
+8B^2+F^2=0.
+\]
+If exactly one of \(B,F\) is zero this is impossible; if both are nonzero,
+then \((F/B)^2=11\), contradicting \((F/B)^{16}=1\) because
+\(11^8=7\ne1\). Thus \(B=F=0\), and all support witnesses lie in
+\(\{1,1+\Delta\}\), excluded by the two-value certificate.
+
+If \(s>1\), the order-\(\pi\) term of the root equation
+\(F(Z_\Delta)=0\) and the order-\(\pi^2\) term of the centroid equation
+give respectively
+\[
+15B^2+7F^2=0,\qquad 8B^2+F^2=0.
+\]
+The determinant \(15-7\cdot8=-41=16\) is nonzero modulo 19, so
+\(B=F=0\) again, reducing to the excluded two-value configuration.
+Consequently only \(s=1\), equivalently
+\[
+\Delta=\pi^2\eta,\qquad \eta\in k^\times,
+\]
+requires a genuinely mixed lift analysis.
+
 The first boundary requiring a genuine mixed lift is
 \[
 \Delta=\pi^2\eta,\qquad \eta\in k^\times,
