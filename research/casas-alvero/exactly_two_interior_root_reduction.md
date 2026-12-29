@@ -150,4 +150,31 @@ where \(\beta_n(T)\) is the descent-set count already derived in RESEARCH.md. Th
 
 The Lean files currently in the repository formalize other algebraic and tensor reductions. I have not added an uncompiled Lean theorem or hidden the missing coprimality step behind an axiom: the finite gcd calculations are exact computer algebra, not a kernel proof of (10).
 
+## 7. Independent symbolic all-degree check for deficiency four
+
+The shared research branch independently added a symbolic resultant proof for the two-interior/boundary-maximum case at \(\delta=4\). I checked its six nonempty witness patterns against the recurrence (2), then recomputed the same subcase from the new \(A_{n,\delta,T},B_{n,\delta,T}\) pair. The latter also covers the empty and full witness masks, so the check is for all eight \(T\subseteq\{2,3,4\}\).
+
+Set \(n=M+4\) and \(t=M-2\), with \(M\ge2\).
+
+- For \(T=\varnothing\), \(A(Z)=M(M+1)(M+2)(M+3)/24\), a nonzero constant.
+- For \(T=\{2\},\{3\},\{2,3\},\{4\},\{3,4\},\{2,3,4\}\), the numerator of \(\operatorname{Res}_Z(A,B)\), after substituting \(M=t+2\), has all coefficients strictly of one sign. It cannot vanish for \(t\ge0\).
+- The exceptional \(T=\{2,4\}\) has, up to the positive factor
+  \[
+  (t+2)^4(t+3)^4(t+4)^4(t+5)^4(t+7),
+  \]
+  the polynomial
+  \[
+  \begin{aligned}
+  H(t)={}&5t^{11}+205t^{10}+3579t^9+34655t^8
+  +202270t^7+717222t^6\\
+  &+1431954t^5+1075050t^4-1334691t^3\\
+  &-3336579t^2-2182221t-314361.
+  \end{aligned}
+  \]
+  Its exact Sturm variations at \(0,1,2,+\infty\) are \(3,3,2,2\). Thus it has no root in \([0,1]\) or \([2,\infty)\), and exactly one root in \((1,2)\). Since \(t=M-2\) is a nonnegative integer, this factor cannot vanish at an admissible \(M\).
+
+The script exactly_two_interior_root_reduction.py now reproduces this symbolic calculation using the same formulas (7)–(8), exact resultants over \(\mathbb Q(M)\), coefficient-sign checks and an exact Sturm chain. This is an all-degree exclusion for the \(\delta=4\) specialization of the candidate lemma, not merely a finite search. It is not Lean-formalized; the arithmetic is reproducible exact SymPy algebra.
+
+The concurrent shared-branch note already supplies arbitrary-\(M\) exclusions for \(\delta=2,3\), and its \(\delta=4\) computation is independently consistent with this check. Consequently, within the exactly-two-interior-label/boundary-maximum stratum, the first unresolved deficiency is now \(\delta\ge5\). The universal coprimality lemma (10) remains unproved, so no conclusion for those deficiencies is claimed.
+
 **Unrestricted status:** OPEN. This branch contains a new general reduction and reproducible finite evidence only; it contains no unconditional exclusion of the two-interior case and no full Casas–Alvero proof or counterexample.
