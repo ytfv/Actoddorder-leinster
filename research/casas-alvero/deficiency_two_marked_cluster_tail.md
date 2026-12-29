@@ -176,7 +176,7 @@ When \(A\ne0\) and \(N\equiv2\pmod p\), the two quotient light roots coalesce in
 H_{q+s}R(\beta)=0,
 \qquad M+(q+s)=n-q.
 \]
-Because \(q+s<2q=W\), the same calculation gives a second independent tail cancellation:
+Because \(q+s<2q=W\), the same calculation gives an additional tail cancellation:
 \[
 \boxed{\displaystyle
 v_p\!\left(
