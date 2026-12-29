@@ -55,3 +55,25 @@ f^{[5]}(a_i)=\prod_{j\ne i}(a_i-a_j)^5\ne0,
 because the coefficient of \(T^5\) in \(f(a_i+T)\) is exactly that product. Thus \(f\) and \(f^{[5]}\) would have no common root, a contradiction. Since M≤5 and the degree is 20, there are at least four distinct roots; excluding the four-root case gives at least five.
 
 Combine this with the exact \(\mathbb F_5\) quartic reduction in [degree20_p5_low_multiplicity.py](degree20_p5_low_multiplicity.py): the reduced quartic has three residue roots with multiplicity pattern \((2,1,1)\). The degree-20 roots are distributed among these three residue classes with total multiplicities \((10,5,5)\). The multiplicity-10 class contains at least two original roots because each original root has multiplicity at most 5. Since there are at least five roots in total, either that class contains at least three roots or at least one of the two multiplicity-5 classes splits into multiple original roots. This is a concrete cluster-splitting constraint for the next p-adic lifting stage; it does not yet exclude M≤5.
+
+
+## 6. A sharper root-count bound from the joint p=2/p=5 fibres
+
+The residue classifications in [degree20_p5_low_multiplicity.md](degree20_p5_low_multiplicity.md) give a (2\times3) joint-fibre matrix for the twenty roots, counted with multiplicity. If the maximum characteristic-zero root multiplicity is (M), the allowed marginal patterns are:
+
+- At (p=2): row sums ((4,16)) or ((16,4)) when (M\le4), and only ((16,4)) when (M\ge5).
+- At (p=5): column sums ((5,10,5)), ((5,5,10)), or ((10,5,5)) when (M\le5), and only ((10,5,5)) when (M=6).
+
+The chosen root of multiplicity (M) lies in the ((0,0)) cell, so that cell has size at least (M). Every joint cell containing (q>0) roots counted with multiplicity must contain at least (\lceil q/M\rceil) distinct characteristic-zero roots, because no root has multiplicity greater than (M). Summing over the six cells gives a lower bound on the total number of distinct roots.
+
+The complete integer enumeration is [degree20_joint_fibre_root_count.py](degree20_joint_fibre_root_count.py). It checks every (2\times3) nonnegative integer matrix with the allowed marginals and (n_{00}\ge M), and gives:
+
+| Maximum root multiplicity (M) | Minimum number of distinct roots |
+|---:|---:|
+| 2 | 11 |
+| 3 | 8 |
+| 4 | 7 |
+| 5 | 5 |
+| 6 | 4 |
+
+The script also prints a matrix attaining each minimum, so these are sharp for the residue-marginal constraints alone (not necessarily realizable by a CA polynomial). In particular, the (M\le4) cases require at least seven distinct roots. This is stronger than the elementary bound (\lceil20/M\rceil) and provides a more focused target for the low-multiplicity attack, but it is not a contradiction.
