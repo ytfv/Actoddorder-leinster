@@ -92,12 +92,12 @@ For a root \(z\ne0\), divide \(f(\alpha+z)=0\) by \(z^n\). If
 \[
 1\leq\sum_{k=1}^{n-1}q^k<\frac{q}{1-q}<1,
 \]
-a contradiction. Hence every root is within \(4nD_\alpha\) of \(\alpha\).
+a contradiction. Hence every root is within \(3nD_\alpha\) of \(\alpha\).
 
 If \(\alpha\in W\), then \(D_\alpha\leq\operatorname{diam}(W)\), so the triangle inequality gives
 \[
 \boxed{\operatorname{diam}_{\infty}(\mathrm{Roots}(f))
-\leq 8n\,\operatorname{diam}_{\infty}(W).} \tag{6}
+\leq 6n\,\operatorname{diam}_{\infty}(W).} \tag{6}
 \]
 For the small skeleton \(W_\alpha\) above, \(\alpha\in W_\alpha\), so (6) applies.
 
@@ -110,7 +110,7 @@ h_{\rm diam}(S)=\sum_v\frac{n_v}{[L:\mathbb Q]}\log D_S(v),\quad n_v=[L_v:\mathb
 Here the local base field is \(\mathbb Q_p\) at a finite place and \(\mathbb R\) at an archimedean place (so a complex place has \(n_v=2\)). The diameter is positive at every place when \(S\) contains two distinct algebraic numbers. The finite-place equality and archimedean estimate (6), whose archimedean weights sum to one, imply
 \[
 \boxed{0\leq h_{\rm diam}(\mathrm{Roots}(f))
--h_{\rm diam}(W_\alpha)\leq\log(8n).} \tag{7}
+-h_{\rm diam}(W_\alpha)\leq\log(6n).} \tag{7}
 \]
 Thus the p-adic lower bounds in padic_cluster_depths.md transfer, up to an additive \(\log(8n)\), to the height of at most \(\delta+1\) explicitly selected derivative witnesses.
 
