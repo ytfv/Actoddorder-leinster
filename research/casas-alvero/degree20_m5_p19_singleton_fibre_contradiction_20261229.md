@@ -1,174 +1,139 @@
-# Degree 20, maximum multiplicity five: the p=19 singleton-fibre contradiction
+# Degree 20, maximum multiplicity five: p=19 singleton-fibre valuation audit
 
-**Status: the entire \(M=5\) stratum is excluded**, conditional only on the degree-20 p-adic root-fibre normalization already proved in this directory. This replaces the need to enumerate the 528 witness masks for this stratum. It does **not** settle the degree-20 conjecture: \(M=2,3,4\) remain outside this note.
+**Status: \(M=5\) is still open.** This file records a useful coefficient-valuation reduction and, crucially, the ramification gap that prevents it from being promoted to an exclusion. It supersedes the initial over-strong version of this note.
 
-## 1. Exact p-adic normalization
+## 1. What the p=19 root-fibre theorem actually gives
 
-Work in a finite extension of \(\mathbb Q_{19}\), with valuation ring \(\mathcal O\), maximal ideal \(19\mathcal O\), and residue field \(\kappa\). The algebraic-realization step for a hypothetical counterexample is the one used in [degree20-linear-coefficient-obstruction.md](degree20-linear-coefficient-obstruction.md).
-
-That obstruction gives, in centered coordinates \(Z\), the reduction
+Work in a finite extension of \(\mathbb Q_{19}\), with valuation ring \(\mathcal O\), maximal ideal \(\mathfrak m\), and valuation normalized by \(v(19)=1\). The existing [degree20-linear-coefficient-obstruction.md](degree20-linear-coefficient-obstruction.md) gives, in centered coordinates \(Z\), the residue polynomial
 \[
-\bar F(Z)=Z(Z-c)^{19},\qquad c\in\kappa^\times.
+\bar F(Z)=Z(Z-c)^{19},\qquad c\ne0.
 \]
-Thus the centroid is the unique root in the residue class \(0\), and the other nineteen root copies all reduce to \(c\). (The root \(c\) has multiplicity nineteen in the reduction, not necessarily as an exact characteristic-zero root.)
+The centroid is the unique root in residue class \(0\); all other nineteen root copies reduce to \(c\).
 
-Assume for contradiction that the maximum exact root multiplicity is \(M=5\). Let \(r_0\) be a root of multiplicity five. It is not the centroid, which is simple, so \(r_0\) is a unit and \(\bar r_0=c\). Make the affine change
+Assume the exact maximum root multiplicity is five, and let \(r_0\) be a root of multiplicity five. It lies in the nonzero residue class and is a unit. The coordinate change
 \[
-X=1-\frac{Z}{r_0}.
+X=1-\frac{Z}{r_0}
 \]
-It sends the centroid \(Z=0\) to \(X=1\), and \(r_0\) to \(X=0\). Every other root copy lies in the same residue class as \(r_0\), so its new coordinate is in \(19\mathcal O\). Consequently the twenty roots, counted with multiplicity, have the form
+sends the centroid to \(1\), \(r_0\) to \(0\), and all other roots into the *maximal ideal* \(\mathfrak m\). Thus the normalized roots have the form
 \[
-\underbrace{0,\ldots,0}_{5\ \text{copies}},\quad 1,\quad
-\alpha_1,\ldots,\alpha_{14},
-\qquad \alpha_\ell\in19\mathcal O.
+0^{(5)},\quad 1,\quad \alpha_1,\ldots,\alpha_{14},
+\qquad \alpha_\ell\in\mathfrak m.
 \tag{1}
 \]
-In particular,
-\[
-f(X)=X^5(X-1)P(X),\qquad
-P(X)=\prod_{\ell=1}^{14}(X-\alpha_\ell).
-\tag{2}
-\]
+Here \(0^{(5)}\) means five copies counted with multiplicity. It does **not** follow from the residue statement that \(\alpha_\ell\in19\mathcal O\).
 
-The centroid of the original roots is \(Z=0\). Hence the sum of the twenty new roots is exactly \(20\), so the \(X^{19}\)-coefficient is \(-20\). In the prescribed binomial normalization
+The transformed root sum is \(20\), so for
 \[
 f(X)=\sum_{i=0}^{20}\binom{20}{i}b_iX^i,\qquad b_{20}=1,
 \]
-we therefore have
+we have
 \[
-b_{19}=-1,\qquad b_{20}=1,\qquad b_0=\cdots=b_4=0.
+b_{19}=-1,\qquad b_0=\cdots=b_4=0,
+\tag{2}
+\]
+and \(f(1)=0\). The order-18 CA witness \(y_{18}\) is an actual root, so
+\[
+\bar y_{18}\in\{0,1\}.
 \tag{3}
 \]
-The equalities in (1)–(3) are in characteristic zero; only the \(\alpha_\ell\) are being asserted to lie in \(19\mathcal O\).
 
-## 2. Coefficient valuations
+## 2. The coefficient-valuation calculation with the missing parameter
 
-Write
+Put
 \[
-P(X)=\sum_{k=0}^{14}c_kX^k.
+P(X)=\prod_{\ell=1}^{14}(X-\alpha_\ell)=\sum_{k=0}^{14}c_kX^k,
+\qquad
+t=\min_\ell v(\alpha_\ell)>0.
 \]
-Each \(c_k\) is, up to sign, an elementary symmetric polynomial of degree \(14-k\) in the \(\alpha_\ell\). From (1),
+Every monomial in \(c_k\) contains \(14-k\) of the \(\alpha_\ell\), hence
 \[
-c_k\in 19^{\,14-k}\mathcal O
-\quad(0\le k\le14).
+v(c_k)\ge(14-k)t.
 \tag{4}
 \]
-Let \(a_i=\binom{20}{i}b_i\) denote the ordinary coefficient of \(X^i\). Equation (2) gives
+Writing \(a_i=\binom{20}{i}b_i\), the factorization
 \[
-a_i=c_{i-6}-c_{i-5},
+f=X^5(X-1)P
+\]
+gives \(a_i=c_{i-6}-c_{i-5}\), with out-of-range \(c_k=0\). Therefore
+\[
+v(a_i)\ge(19-i)t\qquad(5\le i\le18).
 \tag{5}
 \]
-where \(c_k=0\) for \(k\notin\{0,\ldots,14\}\). By (4), for every \(5\le i\le18\),
+For all these indices \(v_{19}\binom{20}{i}=1\), so
 \[
-a_i\in19^{\,19-i}\mathcal O.
+\boxed{v(b_i)\ge(19-i)t-1\qquad(5\le i\le18).}
 \tag{6}
 \]
-For \(5\le i\le18\), the binomial coefficient has exactly one factor of \(19\):
+This is the correct bound supplied by the root-fibre information alone.
+
+To conclude \(b_i\in19\mathcal O\) for every \(5\le i\le17\), the strongest case is \(i=17\), where (6) only says
 \[
-v_{19}\binom{20}{i}=1.
+v(b_{17})\ge2t-1.
+\]
+It forces \(v(b_{17})\ge1\) only when \(t\ge1\). The residue-fibre theorem gives \(t>0\), not \(t\ge1\). In a ramified extension, \(\mathfrak m\) is not \(19\mathcal O\), and \(t\) may be fractional.
+
+This distinction is decisive. Replacing \(\alpha_\ell\in\mathfrak m\) by \(\alpha_\ell\in19\mathcal O\) silently assumes a depth-one cluster that has not been proved.
+
+## 3. Why the tempting final contradiction is only conditional
+
+If one adds the extra hypothesis
+\[
+\alpha_\ell\in19\mathcal O\quad\text{for all }\ell
+\quad\text{(equivalently, }t\ge1\text{)},
 \tag{7}
 \]
-Indeed,
+then (6) gives \(b_5,\ldots,b_{17}\equiv0\pmod{19}\), and \(b_{18}\in\mathcal O\). Since \(f(1)=0\), \(b_{19}=-1\), and \(b_{20}=1\),
 \[
-\binom{20}{i}=\frac{20}{i}\binom{19}{i-1},
-\]
-where \(19\nmid i\), and \(v_{19}\binom{19}{i-1}=1\) for \(1\le i-1\le17\).
-
-Dividing (6) by (7) in the characteristic-zero valuation field gives
-\[
-b_i\in19^{\,18-i}\mathcal O
-\quad(5\le i\le18).
+-1+\sum_{i=5}^{18}\frac{\binom{20}{i}}{19}b_i=0.
 \tag{8}
 \]
-In particular,
+Modulo \(19\), only the \(i=18\) term remains. Since \(\binom{20}{18}/19=10\),
 \[
-b_5,\ldots,b_{17}\in19\mathcal O,\qquad b_{18}\in\mathcal O.
+\bar b_{18}=10^{-1}=2.
 \tag{9}
 \]
-The endpoint \(i=18\) is important: (8) proves integrality of \(b_{18}\), but does not assert that \(b_{18}\) is divisible by \(19\).
+On the other hand, the Hasse-derivative identity
+\[
+f^{[18]}(y)=\binom{20}{18}
+\left(b_{18}+2b_{19}y+b_{20}y^2\right)
+\]
+and the actual CA witness \(y_{18}\) imply
+\[
+b_{18}=2y_{18}-y_{18}^2.
+\]
+By (3), this gives \(\bar b_{18}=0\) or \(1\), a contradiction to (9).
 
-For clarity, the lower bounds in (6) and (8) are respectively
+Thus the advertised contradiction is rigorous **under (7)**. The missing implication is exactly
+\[
+\alpha_\ell\in\mathfrak m\quad\Longrightarrow\quad
+\alpha_\ell\in19\mathcal O,
+\]
+which is false for a general ramified extension and is not part of the current p=19 root-fibre theorem.
+
+## 4. Exact diagnostic from an unresolved mask
+
+The p=19 first-residue recurrence for mask \(J=15566\) (an \(r=6\) entry in the census and present in the later \(r=6\) phase checkpoint) gives
 \[
 \begin{array}{c|rrrrrrrrrrrrrr}
 i&5&6&7&8&9&10&11&12&13&14&15&16&17&18\\ \hline
-v_{19}(a_i)\ge&14&13&12&11&10&9&8&7&6&5&4&3&2&1\\
-v_{19}(b_i)\ge&13&12&11&10&9&8&7&6&5&4&3&2&1&0
+b_i\bmod19&0&16&9&4&0&0&0&2&0&0&18&1&18&1.
 \end{array}
 \]
-
-## 3. The centroid equation forces \(b_{18}=2\)
-
-Because the centroid is the root \(X=1\), equation (3) gives
+Substitution in the necessary equation gives
 \[
-0=f(1)
-=\sum_{i=5}^{18}\binom{20}{i}b_i-20+1.
+-1+\sum_{i=5}^{18}\frac{\binom{20}{i}}{19}b_i=0
+\quad\text{in }\mathbb F_{19}.
 \]
-Thus the exact characteristic-zero equation is
-\[
--1+\sum_{i=5}^{18}\frac{\binom{20}{i}}{19}b_i=0.
-\tag{10}
-\]
-All terms in (10) are integral by (7)–(9). Reduce (10) modulo \(19\). The terms for \(5\le i\le17\) vanish by (9), while
-\[
-\frac1{19}\binom{20}{18}=\frac{190}{19}=10.
-\]
-Therefore
-\[
-10\bar b_{18}=1\quad\text{in }\kappa.
-\]
-Since \(10^{-1}=2\) in characteristic \(19\),
-\[
-\boxed{\bar b_{18}=2.}
-\tag{11}
-\]
+In particular \(b_{17}\equiv18\), not zero. This is a necessary first-residue mask, not an exact lifted CA polynomial; it shows why the extra vanishing cannot simply be read off from the existing first-order census.
 
-## 4. The order-18 CA witness forces \(b_{18}\in\{0,1\}\)
+## 5. Precise remaining gap
 
-The CA property for Hasse derivative order \(18\) supplies a root \(y_{18}\) of \(f\) such that
-\[
-f^{[18]}(y_{18})=0.
-\]
-Using the binomial normalization and the identity
-\[
-\binom{j}{18}\binom{20}{j}
-=\binom{20}{18}\binom{2}{j-18},
-\]
-we obtain the exact equation
-\[
-0=f^{[18]}(y_{18})
-=\binom{20}{18}
-\left(b_{18}+2b_{19}y_{18}+b_{20}y_{18}^2\right).
-\]
-The factor \(\binom{20}{18}\) is nonzero in characteristic zero. Substituting (3),
-\[
-b_{18}=2y_{18}-y_{18}^2.
-\tag{12}
-\]
+To close this \(M=5\) route by the above argument, one must prove at least one of the following, with exact algebraic justification:
 
-By the complete root list (1), the residue of any root witness is either \(0\) or \(1\):
-- if \(y_{18}\) is the root \(0\) or one of the \(\alpha_\ell\), then \(\bar y_{18}=0\), and (12) gives \(\bar b_{18}=0\);
-- if \(y_{18}\) is in the centroid residue class, then \(\bar y_{18}=1\), and (12) gives \(\bar b_{18}=2-1=1\).
+1. a uniform depth-one bound \(v(\alpha_\ell)\ge1\) for the fourteen non-centroid roots; or
+2. a sharper ramified-lift argument showing that the lower terms \(i=5,\ldots,17\) in (8) cannot balance the order-18 witness equation, retaining their actual fractional valuations and the witness identities.
 
-These are all possibilities: the p-adic root fibre has no third residue class. Thus
-\[
-\bar b_{18}\in\{0,1\},
-\tag{13}
-\]
-contradicting (11).
-
-This exhausts the witness branches, including the case where the order-18 witness is the maximum root itself and the case where it is any of the fourteen other roots reducing to zero.
-
-## 5. Conclusion and scope
-
-There is no degree-20 characteristic-zero CA polynomial whose maximum root multiplicity is exactly five. The contradiction uses only:
-1. the established \(p=19\) singleton-centroid root fibre;
-2. exact root factorization at the multiplicity-five root;
-3. the centroid equation \(f(1)=0\);
-4. the order-18 Hasse-derivative witness.
-
-No proportionality assumption at \(p=17\) is used. No cross-prime witness identity is silently substituted: the sole derivative witness used is the actual order-18 CA witness, and its only needed information is its forced \(p=19\) residue. The argument covers every mask \(J\), including all 528 initial masks and every later necessary-condition survivor.
-
-This closes \(M=5\) only. It makes no claim about \(M=2,3,4\), and hence is not a proof of the full degree-20 conjecture.
+The p=19 residue fibre alone proves only \(t>0\). No \(M=5\) exclusion or counterexample is claimed here. The p=17, p=5, and p=2 intersections still need to be used with actual witness labels if the ramified branches are attacked by cross-prime lifting.
 
 ## 6. Reproducibility
 
@@ -176,8 +141,4 @@ Run:
 \`\`\`sh
 python degree20_m5_p19_singleton_fibre_certificate_20261229.py
 \`\`\`
-The standard-library verifier checks the complete finite table of binomial valuations, the order-18 Hasse identity, \(10^{-1}=2\pmod{19}\), and both witness-residue branches. The mathematical implications (1)–(13) are proved above; the script is an arithmetic audit, not a numerical search or a substitute for those arguments.
-
-## Dependency audit
-
-The p-adic root-fibre input is the existing [degree20-linear-coefficient-obstruction.md](degree20-linear-coefficient-obstruction.md): in centered coordinates its residue polynomial is \(Z(Z-c)^{19}\), with \(c\ne0\), and its unique simple residue root is the centroid. The coordinate change in §1 explicitly transports that statement to the user's convention (maximum root \(0\), centroid \(1\)). If that root-fibre theorem is weakened or changed, §1 is the only external dependency of this \(M=5\) exclusion; the remaining valuation and witness contradiction is self-contained.
+The standard-library verifier checks the exact binomial valuations, coefficient-factor counts, Hasse order-18 identity, and the \(J=15566\) first-residue recurrence. It also checks the threshold \(t\ge1\) needed for the conditional contradiction. It does not assert that this threshold follows from the existing root-fibre theorem.
