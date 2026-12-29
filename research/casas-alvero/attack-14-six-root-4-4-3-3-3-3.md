@@ -38,7 +38,7 @@ e_5(\Delta_{j_{15}})=0.
 
 ## Minimum-valuation charts
 
-Pass to a number field for a hypothetical configuration, extend the 19-adic valuation, translate the centroid root to zero, and choose a nonzero root of minimum valuation among the other five roots. Scale it to one. The six roots now have coordinates
+For a hypothetical configuration, fix the four witness indices. The root coordinates then satisfy polynomial equations over Q, together with the open conditions that the six roots are distinct and that the required witness equations hold. A complex solution gives a nonempty finite-type locally closed scheme over Q; such a scheme has a closed point, whose residue field is a finite extension of Q by Zariski's lemma. Thus it suffices to exclude algebraic configurations over number fields. Extend the 19-adic valuation to that number field, translate the centroid root to zero, and choose a nonzero root of minimum valuation among the other five roots. Scale it to one. The six roots now have coordinates
 \[
 (0,1,x,y,z,w).
 \]
