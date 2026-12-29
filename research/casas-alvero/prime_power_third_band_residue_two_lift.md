@@ -196,3 +196,63 @@ F(X)=X^{N-2}(X^2+d),\qquad d\ne0.
 The remaining cases have two distinct nonzero residue roots. They are not covered by the one-nonzero-residue argument in general_single_residue_gap.md. The proof above is independent of the number of original root labels inside each p-adic residue block; it uses only the two marked witnesses and their exact residue locations.
 
 This does not bound \(\delta\) from above, does not prove that any \(Y_k\) is nonzero, and does not solve the unrestricted conjecture. The quotient classification and p-adic cluster inputs are not yet assembled into one Lean theorem. The companion Python file is an exact finite regression for the binomial congruences only, not the proof.
+
+
+## 6. First-digit audit of the surviving exceptional quotient branches
+
+The mod-\(p\) reduction of the same subtraction identity explains why it does not dispose of the remaining cases from the quotient classification. This is an exact calculation, not an assertion that the cases lift.
+
+For any \(2q\le\delta<3q\), reducing (9) modulo \(p\) kills every index \(i\ne q,2q\), because \(q\mid n\) and Lucas gives
+\(\binom ni\equiv0\pmod p\) for \(0<i<3q\) not divisible by \(q\). The \(2q\)-term has already cancelled. Hence
+\[
+\boxed{
+\binom N2-1
+=N(2-N)\,\bar b_q\,\bar w_{2q}^{-q}.
+}
+\tag{15}
+\]
+The normalized \(q\)-witness recurrence gives
+\[
+\bar b_q=-\bar w_q^{\,q}.
+\tag{16}
+\]
+
+There are two surviving odd-prime patterns.
+
+**(i) \(N\equiv-1\pmod p\), \(c=0\).** The quotient is
+\(X^{N-2}(X^2+d)\). Its \(q\)-witness reduces to the heavy root \(0\), so \(\bar w_q=0\) and \(\bar b_q=0\). Also \(\binom N2-1=0\) and \(N(2-N)\) is a unit when \(p\ge5\). Thus (15) is simply \(0=0\). This is the split-light-root branch; the first residue digit cannot exclude it.
+
+**(ii) \(N^2-2N-1=0\), \(c\ne0\).** Put
+\[
+x=-c/N.
+\]
+The root of \(F^{[N-1]}\) is \(x\). The quotient quadratic has roots \(x\) and
+\[
+y=(N-1)x=-c(N-1)/N.
+\]
+Moreover \(F^{[N-2]}\) vanishes at \(y\), not at \(x\): direct substitution gives
+\[
+F^{[N-2]}(x)
+=-\frac{c^2(N-1)(N-2)}{2N^2}\ne0,
+\]
+while the quotient Hasse--CA condition supplies a common root of the quadratic and \(F^{[N-2]}\). Therefore the marked witnesses reduce to \(x\) at index \(q\) and \(y\) at index \(2q\). In particular
+\[
+\left(\frac{x}{y}\right)^q
+=(N-1)^{-q}=(N-1)^{-1},
+\]
+since \(N-1\in\mathbb F_p^\times\) and \(q=p^a\).
+
+Using (16), the right side of (15) is
+\[
+-N(2-N)(x/y)^q
+=\frac{N(N-2)}{N-1}
+=\frac1{N-1}.
+\]
+The left side is
+\[
+\binom N2-1=\frac{N^2-N-2}{2}
+=\frac{N-1}{2}.
+\]
+These are equal because \((N-1)^2=2\), which is exactly the same quotient congruence \(N^2-2N-1=0\). Thus (15) is again an identity. The first residue digit contains no further contradiction in this branch.
+
+This calculation pinpoints the remaining third-band task: in the split-light branch one needs more than the heavy/light residue labels, and in the quadratic branch one needs at least one higher \(p\)-adic digit (or a genuinely different derivative index). Reusing (15) cannot strengthen the third-band bound.
