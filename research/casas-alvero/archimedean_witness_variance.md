@@ -211,7 +211,13 @@ follows from \(\varepsilon_{n,\delta}\le2\delta/n\).
 
 ## 4. Why this does not close the unrestricted gap
 
-This supplies a rank-independent Archimedean contraction of the *same marked witness skeleton* whose non-Archimedean diameter is forced to equal the full root diameter. It is stronger than the \(6n\) Archimedean comparison in \`all_anchor_witness_diameter.md\` when \(\delta\ll n\).
+This supplies a rank-independent Archimedean contraction of the *same marked witness skeleton* whose non-Archimedean diameter is forced to equal the full root diameter. It complements, rather than replaces, the lower comparison in \`all_anchor_witness_diameter.md\`: together the two estimates give
+\[
+\frac{1}{6n}D_\infty(\mathrm{Roots}(f))
+\le D_\infty(W_\alpha)
+\le\varepsilon_{n,\delta}D_\infty(\mathrm{Roots}(f)).
+\]
+The new upper bound is especially informative when \(\delta\ll n\).
 
 However, (7) is a **lower** bound on the root-diameter height. The p-adic cluster-depth argument in \`padic_cluster_depths.md\` also supplies lower bounds. Neither currently supplies an upper bound for this height, and the Hasse recurrence does not bound the algebraic heights of the selected witnesses. Thus there is no contradiction yet.
 
