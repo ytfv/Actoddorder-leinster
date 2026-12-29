@@ -45,6 +45,14 @@ class AssignmentWisePrimeTests(unittest.TestCase):
         self.assertEqual(result["chart_witness_systems"], 673)
         self.assertEqual(result["cases_per_common_prime"], {"19": 203})
 
+    def test_positive_control_6_6_at_one_prime_per_case(self):
+        result = audit_assignmentwise_profile((2, 2, 2, 2, 6, 6), primes=(19,))
+        self.assertEqual(result["centroid_witness_cases"], 362)
+        self.assertEqual(result["cases_certified"], 362)
+        self.assertEqual(result["cases_unresolved"], 0)
+        self.assertEqual(result["chart_witness_systems"], 1349)
+        self.assertEqual(result["cases_per_common_prime"], {"19": 362})
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
