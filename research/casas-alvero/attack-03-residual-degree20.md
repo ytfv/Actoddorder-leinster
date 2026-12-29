@@ -1,0 +1,113 @@
+# Attack 03 — residual degree-20 witness equations after the multiplicity-six bound
+
+**Status:** exact reduction of the remaining degree-20 problem; no exclusion theorem claimed.
+
+## 1. The new input
+
+Jandhyala, *Root multiplicities of hypothetical Casas–Alvero counterexamples: degree twenty and the degrees 8p^a*, arXiv:2612.04894v1 (13 December 2026), proves that every root of a hypothetical degree-20 counterexample has multiplicity at most 6 (Theorem B). The degree-20 argument is computer-assisted and combines reductions at 2, 5, 17 and 19 with 26 finite checks, each run in two independently organised implementations. The paper states that this work is not formalised in a proof assistant.
+
+This is a strong restriction, but it does **not** settle degree 20. The remaining possibility is a CA polynomial with all root multiplicities at most 6.
+
+Primary source: https://hexagonmath.org/2612.04894v1
+
+## 2. Exact residual equations
+
+Suppose a monic degree-20 polynomial has distinct roots
+\[
+\alpha_1,\ldots,\alpha_r
+\]
+with multiplicities
+\[
+m_1,\ldots,m_r,\qquad \sum_{j=1}^r m_j=20,
+\]
+where every \(m_j\leq 6\). In particular \(r\geq 4\).
+
+Fix a root \(\alpha_j\). Factor around that root:
+\[
+f(\alpha_j+T)
+=T^{m_j}\prod_{\ell\ne j}
+(\alpha_j-\alpha_\ell+T)^{m_\ell}.
+\]
+The order-k Hasse derivative evaluated at \(\alpha_j\) is the coefficient of \(T^k\). Therefore, for \(k\geq m_j\),
+\[
+H_k f(\alpha_j)
+=[T^{k-m_j}]
+\prod_{\ell\ne j}(\alpha_j-\alpha_\ell+T)^{m_\ell}.
+\]
+The product has degree \(20-m_j\), so complementary-degree symmetry gives the exact identity
+\[
+\boxed{
+H_k f(\alpha_j)
+=e_{20-k}\Big(
+\underbrace{\alpha_j-\alpha_1,\ldots}_{m_1},
+\ldots,
+\underbrace{\alpha_j-\alpha_r,\ldots}_{m_r}
+\Big)
+}
+\tag{*}
+\]
+where the block for \(\ell=j\) is omitted and each other difference is repeated \(m_\ell\) times. This is just the coefficient formula for a product of linear factors; no approximation or reduction modulo a prime is involved.
+
+Since \(m_j\leq6\), every root is eligible as a witness for every order \(k=6,\ldots,19\). Thus the CA property forces, for each \(s=1,\ldots,14\), at least one index \(j\) such that
+\[
+e_s(\Delta_j)=0,
+\qquad
+\Delta_j=\{(\alpha_j-\alpha_\ell)^{[m_\ell]}:\ell\ne j\}.
+\]
+Here the exponent \([m_\ell]\) means repetition in a multiset, not a power.
+
+This is the central residual system. It has only 14 high-order witness conditions, and its equations have a uniform elementary-symmetric form.
+
+## 3. The centroid condition is forced
+
+For \(s=1\), equation (*) says that some root \(\alpha_j\) satisfies
+\[
+0=e_1(\Delta_j)
+=\sum_{\ell\ne j}m_\ell(\alpha_j-\alpha_\ell)
+=20\alpha_j-\sum_{\ell=1}^r m_\ell\alpha_\ell.
+\]
+Consequently at least one root is the weighted centroid
+\[
+\alpha_j=\frac1{20}\sum_\ell m_\ell\alpha_\ell.
+\]
+Translate that root to 0 and scale a second root to 1. The remaining root variables then satisfy the exact linear relation
+\[
+\sum_{\ell\ne j}m_\ell\alpha_\ell=0.
+\]
+This removes translation and scaling and gives a smaller polynomial system.
+
+The order-18 condition is the next equation: some root must have \(e_2(\Delta_j)=0\). If the centroid root itself is the order-18 witness, then
+\[
+e_2(\Delta_j)
+=-\frac12\sum_{\ell\ne j}m_\ell\alpha_\ell^2,
+\]
+so the weighted second moment must vanish. If another root witnesses order 18, its corresponding quadratic equation applies instead.
+
+## 4. Finite multiplicity-profile reduction
+
+The theorem \(m_j\leq6\) leaves exactly 282 unordered integer partitions of 20 with largest part at most 6. The number of distinct roots is between 4 and 20. Exactly five profiles have four distinct roots:
+\[
+(6,6,6,2),\quad(6,6,5,3),\quad(6,6,4,4),\quad
+(6,5,5,4),\quad(5,5,5,5).
+\]
+The exact enumeration is implemented in [degree20_multiplicity_profiles.py](degree20_multiplicity_profiles.py) and regression-tested.
+
+## 5. Concrete next attack
+
+For each multiplicity profile:
+
+1. Choose a centroid root and normalise it to 0; normalise one other root to 1.
+2. Impose the weighted-centroid linear relation.
+3. For each \(s=1,\ldots,14\), choose a witness root \(j_s\) and impose \(e_s(\Delta_{j_s})=0\).
+4. Quotient the witness assignments by permutations of roots having equal multiplicity and by any remaining profile symmetries.
+5. Use exact elimination over \(\mathbb Q\), with saturation by all root-difference products to enforce distinctness.
+6. A contradiction must be a checkable ideal-membership / unit-ideal certificate. A nonempty variety is not automatically a counterexample: the equations for orders 1 through 5 and the original factorisation must still be imposed.
+7. Independently verify every certificate and compare it with the four-prime reductions in Jandhyala's proof.
+
+Do not brute-force complex numerical roots and infer nonexistence from failure to find a solution. Do not claim that the multiplicity bound alone settles degree 20.
+
+## 6. What is genuinely new here
+
+The reduction (*) packages every high-order witness condition into elementary symmetric functions of the root-difference multiset, with degree index \(s=20-k\) independent of the multiplicity of the witness root. This makes the residual problem naturally a finite family of symmetric polynomial systems indexed by multiplicity profiles and witness assignments.
+
+The first target should be the five four-root profiles, where after normalisation there are only two free root coordinates before the centroid constraint and the equations. If those are excluded cleanly, proceed to five-root profiles, not to an undirected search over all coefficient vectors.
