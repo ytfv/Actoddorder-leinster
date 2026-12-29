@@ -163,7 +163,7 @@ def main() -> None:
         basis = sp.groebner(
             equations,
             *VARIABLES,
-            order="grlex",
+            order="grevlex",
             domain=sp.QQ,
             method="f5b",
         )
