@@ -170,3 +170,11 @@ If pivot valuation >1/11, 4u+12=0 would give u=16, failing the u equation; thus 
 **Next u=1:** H factors \(z-1,\ z^3+7z^2+8z-2,\ z^4+9z^3-9z^2+8z-2,\ z^5+4z^4+8z^3+9z^2+2z-6\). Each nontrivial factor conjugates form normal basis (det7,11,17; traces12,10,15). Degrees3,4,5 coprime; tensor field dimension60. y7=y6=q exact since H'(1) nonzero. Residual first corrections use \(A(z)=B_8(91A_6-13A_7z+A_8z^2)+q B_9(728A_6-78A_7z+A_9z^3)+q b'_8(91A_6-13A_7z+A_8z^2)\), latter term cancels at roots. Proceed via field-group and quadratic tests. u=6 has repeated root1; degree8 factor case also outstanding.
 
 Two of five low-u branches provisionally eliminated. Whole r8 masks not yet excluded, total m6 survivors still 85. Need independent exact verifier for these calculations.
+
+
+## Case C closure addendum (29 December 2026)
+
+The remaining d=e=0 and d,e≠0 branches have been independently audited and excluded:
+- d=e=0, including the higher-valuation exceptional-shift branch: see degree20_caseC_d0e0_audit.md and its exact checker.
+- d,e≠0: see degree20_caseC_both_nonzero_audit.md and its exact finite-field checker. The d/e=1 branch reduces to a single all-one two-value configuration (excluded by size6_two_value.py); the generic degree-17 ratio branch has a complete 17-root splitting-field enumeration and nonzero quadratic parent residual.
+Together with the existing d=0,e≠0 and e=0,d≠0 audits, all case-C branches are closed, conditional on the shared Newton-polygon/valuation reduction. The support (2,4,10,17,18,19) is removed from the five-support-size-six list. Four support candidates remain; this does not settle degree 20.

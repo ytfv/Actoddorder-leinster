@@ -54,3 +54,20 @@ Thus all nine \(H_2\)-unit supports are excluded. The remaining five supports ha
 \end{aligned}
 \]
 These five require higher-order Newton/Taylor analysis; no degree-20 conclusion follows yet.
+
+
+## Case-C support removed (29 December 2026)
+
+The support (2,4,10,17,18,19) has now been excluded in all four case-C branches:
+- d=e=0, including higher-valuation exceptional shifts: degree20_caseC_d0e0_audit.md;
+- d,e both nonzero: degree20_caseC_both_nonzero_audit.md;
+- d=0,e≠0 and e=0,d≠0: degree20_caseC_d0e1_audit.md and degree20_caseC_e0d1_audit.md.
+
+The five-support residual list above is therefore reduced to these four supports:
+\[
+(2,4,10,12,18,19),\quad
+(3,4,9,10,12,19),\quad
+(3,4,10,13,18,19),\quad
+(4,10,16,17,18,19).
+\]
+This reduction is conditional on the common case-C initial-form/valuation bridge and the cited exact two-value certificate. It is not a degree-20 solution.

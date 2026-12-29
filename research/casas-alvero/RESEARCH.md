@@ -363,3 +363,13 @@ The exact p=2/p=5/p=19 joint-fibre census leaves 13 sorted six-root multiplicity
 The checker [degree20_six_root_p17_centroid_sieve.py](degree20_six_root_p17_centroid_sieve.py) performs the exact finite profile comparison and is included in the Casas–Alvero CI workflow. The profile arithmetic was independently rerun.
 
 This remains a **necessary-condition sieve**, conditional on the p-adic integral-model transfer and the degree-20 maximum-root-multiplicity input (M\le6), which is currently cited as a December 2026 arXiv preprint and requires independent verification. It does not exclude the seven surviving profiles, prove the degree-20 case, or solve the unrestricted characteristic-zero conjecture.
+
+
+## Case-C closure audit (29 December 2026)
+
+The two previously outstanding case-C branches have now been independently closed:
+- **d=e=0**, including the higher-valuation exceptional-shift subcase: [degree20_caseC_d0e0_audit.md](degree20_caseC_d0e0_audit.md), with exact checker [degree20_caseC_d0e0_audit.py](degree20_caseC_d0e0_audit.py). The first-scale centroid fibre is exactly zero plus (x,11x,x) for x in μ15; the quadratic parent equation has residual 14x². If all first-scale shifts vanish, the next-scale root equation gives immediate contradictions by substituting r=d and/or r=e.
+- **d,e both nonzero**: [degree20_caseC_both_nonzero_audit.md](degree20_caseC_both_nonzero_audit.md), with exact finite-field checker [degree20_caseC_both_nonzero_audit.py](degree20_caseC_both_nonzero_audit.py). After e=1, the ratio d is either 1 or has degree 17. The d=1 branch has 16 centroid triples and the quadratic residual vanishes only on the all-one pattern, which is excluded by the existing size6 two-value gcd certificate. In the degree-17 branch, the full 17-root set is constructed in the degree-13 splitting extension; the unique centroid triple is (d,d,d), with quadratic residual 11d²+16d+11 nonzero.
+- The one-zero branches remain covered by [degree20_caseC_d0e1_audit.md](degree20_caseC_d0e1_audit.md) and [degree20_caseC_e0d1_audit.md](degree20_caseC_e0d1_audit.md).
+
+Thus all four case-C branches are now excluded, conditional on the common case-C Newton-polygon/valuation reduction and the cited two-value certificate. This removes support (2,4,10,17,18,19) from the five-support-size-six residual list. Four other supports remain in the support-size-six audit, and the broader degree-20 multiplicity/valuation applicability chain remains open. Do not claim degree 20 or the unrestricted conjecture solved.
