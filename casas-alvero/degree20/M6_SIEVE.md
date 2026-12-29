@@ -158,7 +158,7 @@ All roots of the scaled polynomial are simple, so Hensel uniqueness implies that
 \Lambda_J=\sum_{k\notin J}\lambda_k x_k=0
 \quad\text{over }\mathbb F_{19}.
 \]
-For these 166 patterns it is nonzero. Also
+For these 166 patterns it is nonzero and has at most six nonzero coefficients. Also
 \[
 \operatorname{ord}_{13}(19)=12,
 \]
