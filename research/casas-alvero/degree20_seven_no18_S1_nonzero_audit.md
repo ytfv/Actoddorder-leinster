@@ -89,3 +89,24 @@ This result is only a partial reduction within one of the two no-index-18
 seven-support masks. It does not settle the other mask, the 43 supports
 with \(H_2(1)/19\ne0\), any full support-size-seven theorem, or the
 Casas–Alvero conjecture.
+
+
+## Conditional calculation in the zero-residue branch
+
+The same recurrence-derived quadratic form gives, when \(a=c=d=0\),
+\[
+G_2=8b^2+17ef+f^2.
+\]
+If one proves that every zero first-order residue is the *exact* normalized
+root (so that no higher-order correction remains in \(a,c,d\)), then the
+two-value exclusion above forces \(b,e,f\) to contain at least two distinct
+nonzero residues. The script now checks all \(5,712\) such assignments in
+\(\mathbb F_{19^{14}}\), and \(G_2\) is nonzero in every one.
+
+This is not yet an exclusion of \(a=0\). The missing step is the exact
+zero-residue lifting statement: it must be derived from the full scaled
+root polynomial after dividing out the known double factor at the
+normalized root. Until the quotient's integral reduction and its nonzero
+constant term are proved for every hypothetical S1 solution, the zero
+residues may have higher-order corrections, and this raw \(G_2\) calculation
+cannot be promoted to a characteristic-zero contradiction.
