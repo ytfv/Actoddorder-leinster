@@ -32,3 +32,14 @@ The diagonal root derivative is a unit, and unknown \(z_e[k]\) affects \(b_i\) o
 With bit i−6 encoding J, eight masks with ≤6 free slots excluded: 3551,439,5151,6463,5243,7417,5235,6489 (last two using Massri). Nine further masks excluded: 417,1029,1039,1137,1729,2103,2433,2753,3155. Thus ≤10 of the previous 27 lifted masks survive, including two truncated searches at masks 3585,4225. Full exact verifier source must be reconstructed and independently run. For r=7 with 6 not in J, two further exclusions were reported: J={7,8,9,11,16,17} and J={7,9,10,11,13,17,18}; details need separate reproduction. Other r≥7 cases and m≤5 remain open.
 
 Do not confuse an admissible residue assignment with a characteristic-zero witness system. Every elimination must be supported by conservative conditions, complete enumeration, and independent exact recurrence checking.
+
+
+## New exact subcase exclusion: case C with d=0 and e≠0
+
+The branch (d=0,e\ne0) in case (S_C=(2,4,10,17,18,19)) is now excluded by [degree20_caseC_d0e1_audit.py](degree20_caseC_d0e1_audit.py). After normalizing (e=1), the initial-form equation becomes
+[
+R(z)=6z^{17}+5z^2+8=0
+]
+for each nonzero scaled witness residue, while the first-order centroid equation is (4a+17b+18c=0). Exact enumeration in (mathbb F_{19^{20}}) shows that the only assignment ((a,b,c)\in(\{0\}\cup\operatorname{Roots}(R))^3) satisfying the centroid equation is ((0,0,0)). Together with (d=0,e=1), this leaves only one distinct nonzero scaled deviation, contradicting the size-six two-value exclusion in [size6_two_value.py](size6_two_value.py).
+
+This closes only the (d=0,e\ne0) branch. The (d\ne0,e\ne0), (e=0,d\ne0), and (d=e=0) branches of case C, as well as case D, remain open. The initial-form reduction itself also remains a separate proof obligation.
