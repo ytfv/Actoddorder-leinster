@@ -64,17 +64,54 @@ def check_parameter(u: int) -> tuple[int, int, int, int]:
     return n, maximum_multiplicity, m2, m3
 
 
-def main() -> None:
-    tested = [check_parameter(u) for u in range(1, 1000, 36)]
-    assert len(tested) == 28
-    assert tested[0] == (78, 66, 39, 26)
-    assert tested[-1] == (75894, 75882, 37947, 25298)
+def check_delta_nine_parameter(t: int) -> tuple[int, int, int, int]:
+    """Check one member n=6t, delta=9 of the second profile-pair family."""
+    assert t >= 1 and t % 36 == 25
 
-    print("PASS: 28 members of u = 1 (mod 36), 1 <= u < 1000.")
-    print("PASS: exact 2-adic and 3-adic quotient congruences.")
-    print("PASS: both two-term quotient Hasse-CA hypotheses.")
+    n = 6 * t
+    delta = 9
+    maximum_multiplicity = n - delta
+
+    # The exact prime powers of 2 and 3 in n are respectively 2 and 3.
+    assert n % 4 == 2
+    assert n % 3 == 0 and n % 9 != 0
+
+    m2, m3 = n // 2, n // 3
+    assert m2 == 3 * t and m3 == 2 * t
+    assert m2 % 4 == 3
+    assert m3 % 9 == 5
+
+    assert lucas_binom(m2, 3, 2) == 1
+    assert lucas_binom(m3, 3, 3) == 1
+    assert lucas_binom(m3, 2, 3) == 1
+
+    check_two_term_quotient(m2, 3, 2)
+    check_two_term_quotient(m3, 3, 3)
+
+    assert 2 * 3 == 3 * 2 == 6 <= delta
+    assert 2 < 3
+    assert 3 * (m3 - 3) == maximum_multiplicity
+
+    return n, maximum_multiplicity, m2, m3
+
+
+def main() -> None:
+    delta12 = [check_parameter(u) for u in range(1, 1000, 36)]
+    assert len(delta12) == 28
+    assert delta12[0] == (78, 66, 39, 26)
+    assert delta12[-1] == (75894, 75882, 37947, 25298)
+
+    delta9 = [check_delta_nine_parameter(t) for t in range(25, 1000, 36)]
+    assert len(delta9) == 28
+    assert delta9[0] == (150, 141, 75, 50)
+    assert delta9[-1] == (5982, 5973, 2991, 1994)
+
+    print("PASS: 28 members of the delta-12 family u = 1 (mod 36).")
+    print("PASS: 28 members of the delta-9 family t = 25 (mod 36).")
+    print("PASS: all exact prime-power and Lucas congruences.")
+    print("PASS: both two-term quotient Hasse-CA hypotheses in each family.")
     print("PASS: common index k=6 and exact heavy-block mass M.")
-    print("The infinite family is justified by the Lucas congruences in the note.")
+    print("The infinite families are justified by Lucas's theorem in the note.")
 
 
 if __name__ == "__main__":
