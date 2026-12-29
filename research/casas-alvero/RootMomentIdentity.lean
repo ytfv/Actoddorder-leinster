@@ -36,8 +36,13 @@ theorem listE2_moment_identity (xs : List ℝ) :
   | cons x xs ih =>
       change 2 * (x * listSum xs + listE2 xs) =
         (x + listSum xs) ^ 2 - (x ^ 2 + listSquareSum xs)
-      rw [ih]
-      ring
+      calc
+        2 * (x * listSum xs + listE2 xs) =
+            2 * (x * listSum xs) + 2 * listE2 xs := by ring
+        _ = 2 * (x * listSum xs) +
+              ((listSum xs) ^ 2 - listSquareSum xs) := by rw [ih]
+        _ = (x + listSum xs) ^ 2 -
+              (x ^ 2 + listSquareSum xs) := by ring
 
 /-- The sum of squares is nonnegative. -/
 theorem listSquareSum_nonneg (xs : List ℝ) :
