@@ -1,0 +1,33 @@
+name: Casas-Alvero focused Lean
+
+on:
+  push:
+    branches: [research/casas-alvero-witness-nonzero-20261229]
+    paths:
+      - 'Leinster/CasasAlvero/*.lean'
+      - 'lakefile.lean'
+      - 'lean-toolchain'
+      - '.github/workflows/casas-alvero-focused.yml'
+  pull_request:
+    paths:
+      - 'Leinster/CasasAlvero/*.lean'
+      - 'lakefile.lean'
+      - 'lean-toolchain'
+      - '.github/workflows/casas-alvero-focused.yml'
+
+concurrency:
+  group: casas-alvero-focused-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  formalisation:
+    name: Compile Casas-Alvero Lean modules
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+      - name: Build the formalisation
+        run: lake build Leinster.CasasAlvero.Basic Leinster.CasasAlvero.SupportReduction
