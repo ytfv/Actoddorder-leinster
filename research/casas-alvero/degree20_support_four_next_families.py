@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Exact support-four resultant audit for the next two (1,2,t,u) families.
+"""Exact support-four resultant audit for the next three (1,2,t,u) families.
 
 This module imports the exact Cramer/resultant engine from
 degree20_support_four_high_exponent_families.py in the parent PR branch.
-It checks every u in (1,2,8,u), 9 <= u <= 18, and (1,2,9,u),
-10 <= u <= 18. All computations are exact over QQ.
+It checks every u in (1,2,8,u), 9 <= u <= 18;
+(1,2,9,u), 10 <= u <= 18; and (1,2,10,u), 11 <= u <= 18.
+All computations are exact over QQ.
 """
 from __future__ import annotations
 
@@ -43,6 +44,14 @@ FAMILIES = {
                        * (Z**6 + 2*Z**5 + 3*Z**4 + 4*Z**3 + 5*Z**2 + 6*Z + 7)**11,
         "resultant_degrees": (639, 499),
     },
+    "1210": {
+        "prefix": (1, 2, 10),
+        "u_values": tuple(range(11, 19)),
+        "q": Z**7 + 2*Z**6 + 3*Z**5 + 4*Z**4 + 5*Z**3 + 6*Z**2 + 7*Z + 8,
+        "generic_gcd": Z**30 * (Z - 1)**60
+                       * (Z**7 + 2*Z**6 + 3*Z**5 + 4*Z**4 + 5*Z**3 + 6*Z**2 + 7*Z + 8)**10,
+        "resultant_degrees": (660, 500),
+    },
 }
 
 
@@ -60,7 +69,7 @@ def family_name(support: tuple[int, int, int, int]) -> str:
     for name, data in FAMILIES.items():
         if data["prefix"] == prefix and support[3] in data["u_values"]:
             return name
-    raise ValueError(f"support is outside the two audited families: {support}")
+    raise ValueError(f"support is outside the audited families: {support}")
 
 
 def expected_z1_solution(support: tuple[int, int, int, int]) -> dict:
@@ -77,7 +86,6 @@ def expected_z1_solution(support: tuple[int, int, int, int]) -> dict:
 def audit_support(support: tuple[int, int, int, int]) -> dict:
     name = family_name(support)
     expected = FAMILIES[name]
-    _, s, t, _ = support
 
     delta, singular, Rs, Rt, common = generic_branch(support)
     assert sp.factor(delta.as_expr()) == sp.factor(Z*(Z - 1)**2*expected["q"])
@@ -120,7 +128,7 @@ def run_audit(family: str = "all") -> dict:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--family", choices=("all", "128", "129"), default="all")
+    parser.add_argument("--family", choices=("all", "128", "129", "1210"), default="all")
     parser.add_argument(
         "--json",
         type=Path,
