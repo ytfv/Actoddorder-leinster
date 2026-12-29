@@ -22,4 +22,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Run exact modular coprimality scan
-        run: python3 Leinster/CasasAlvero/scripts/scan_three_support_two_witness_modular.py --max-degree 50
+        run: python3 Leinster/CasasAlvero/scripts/scan_three_support_two_witness_modular.py --max-degree 60 --verbose
