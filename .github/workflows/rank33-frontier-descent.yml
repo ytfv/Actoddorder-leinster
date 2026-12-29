@@ -1,0 +1,40 @@
+name: Rank 33 frontier descent
+on:
+  push:
+    branches: ["research/elliptic-rank-33"]
+    paths: [".github/workflows/rank33-frontier-descent.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bound:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - id: 9018
+            ainvs: "1,0,1,-33098475340620903850714094711866586333534207841068266853,74273929858001614946523142720259380670718192202825249690957365861172012269056848148"
+          - id: 9111
+            ainvs: "1,-1,1,-592103020267364508740628603871611745655055544863634354131632,193151653971703862736348537381550464537695519396738276684887600023063224071391603414565139"
+          - id: 9112
+            ainvs: "1,-1,1,-9295515266287378781770808187789780925667929306407141977,10982233001302042558093425019826975957309140043461312588656035802131600811062659129"
+    steps:
+      - name: Install public arithmetic dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y pari-gp libgmp-dev gmp-ecm
+          python -m venv /tmp/rankbound-env
+          /tmp/rankbound-env/bin/pip install 'git+https://github.com/rjain2470/rankbound@v3.2'
+          gp --version
+      - name: Rank-bound cost estimate and capped descent
+        env:
+          CURVE: ${{ matrix.ainvs }}
+        run: |
+          /tmp/rankbound-env/bin/rankbound bound "$CURVE" --estimate
+          timeout 30m /tmp/rankbound-env/bin/rankbound bound "$CURVE"
+      - name: Report witness metadata
+        if: always()
+        run: |
+          find rankbound_work -name '*.witness.json.gz' -print -exec sha256sum {} \; 2>/dev/null || true
