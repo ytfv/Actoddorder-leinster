@@ -129,3 +129,8 @@ These pure powers certify zero-dimensionality. Each resultant is weighted-homoge
 ### Degree-20 combined constraints
 
 The note [Degree20CombinedConstraints.md](Degree20CombinedConstraints.md) combines the support-size reduction, the lower bound of five distinct roots, the three-recycled-root obstruction, and the December 2026 root-multiplicity bound of six. It records a concrete route for coupling the root-witness assignments with the exact support-stratum equations. This is a reduction programme, not a proof of degree 20.
+
+
+## Three-block exclusion
+
+[ThreeBlockExclusion.md](ThreeBlockExclusion.md) records an independently audited all-degree exclusion for a prescribed three-block witness pattern when the middle block has length one or two. The Lean helper module `ThreeBlockAuxiliary.lean` formalises its discrete sine-sum and convexity ingredients. The full polynomial theorem is not yet formalised, and this special pattern does not cover arbitrary witness assignments.
