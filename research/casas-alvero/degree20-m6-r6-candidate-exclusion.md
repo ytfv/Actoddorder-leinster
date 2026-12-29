@@ -108,35 +108,36 @@ Among the 140 compatible label patterns, 138 are eliminated at this quadratic fo
 
 Thus the support-six case is also eliminated.
 
-## 5. Remaining small-support branches
+## 5. Consolidated staged search
 
-For the 67 quadratic survivors from support sizes at most four, the exact successive lowest-form search gives:
+The full branch search is now encoded in degree20_m6_r6_staged_audit.py. It propagates only the exact 5-adic label classes compatible with each assignment, merges equal nonzero roots, sets zero roots to exact zero, and evaluates each homogeneous form using the 13 cyclotomic coefficient buckets. The support-five and support-six quadratics are handled by their complete zero-sum coefficient partitions, not by a truncated numerical search.
 
-| next form stage | compatible label patterns tested | eliminated | survive to next stage | constant-term contradictions |
-|---|---:|---:|---:|---:|
-| cubic stage | 196 | 159 | 37 | 3 |
-| next stage | 132 | 108 | 24 | 3 |
-| next stage | 166 | 131 | 35 | 3 |
-| next stage | 184 | 108 | 76 | 1 |
-| final stage | 50 | 50 | 0 | 13 |
+The deterministic run gives:
 
-Every constant-term contradiction uses the exact integer
+| stage | input states | label patterns | eliminated | survive | child assignments | constant contradictions |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 121 | 1,134 | 1,059 | 75 | 635 | 1 |
+| 2 | 83 | 242 | 192 | 50 | 74 | 3 |
+| 3 | 38 | 145 | 121 | 24 | 140 | 3 |
+| 4 | 24 | 166 | 131 | 35 | 81 | 3 |
+| 5 | 30 | 184 | 108 | 76 | 76 | 1 |
+| 6 | 26 | 50 | 50 | 0 | 0 | 13 |
+
+Here a state is a fixed witness pattern \(J\) together with the exact zero/equality classes already imposed on its free witnesses. A label pattern records the restrictions of all compatible 5-adic labels to the assigned variables and the current lowest-form support. A child assignment is retained only if it is compatible with the representative label of that pattern; the child carries precisely the labels in that pattern.
+
+The first-form filter separately eliminates 75 of the 182 \(r=6\) sets before this table begins. The staged audit starts from all 15,832 first-form assignments arising from the 9,349 passing label/case pairs. It reaches zero states and reports zero unresolved or stalled branches.
+
+For a constant-term contradiction, the audit checks the exact integer
 \[
-E(0)/19=\frac{1}{19^2}
-\sum_{i=6}^{20}\binom{20}{i}B_i,
+\frac{E(0)}{19}
+=\frac{1}{19^2}\sum_{i=6}^{20}\binom{20}{i}B_i
 \]
-which is nonzero modulo 19. Once the substituted polynomial vanishes identically modulo 19, its constant term has valuation exactly one, while every nonconstant term has strictly larger valuation.
-
-Among the 8,890 label/case pairs whose first-form support labels are all zero, 61 distinct nonzero first-assignment branches occur in addition to the all-zero assignment. Sixty are eliminated at the quadratic stage and one survives to the cubic stage. In that last branch the next equation is
-\[
-x_{13}(14+8x_{13}^2)=0.
-\]
-All compatible labels have \(s_{13}\ne0\), so \(x_{13}\ne0\) and \(x_{13}^2=3\). But \(3\notin\mu_{13}\): the only 13th root of unity in \(\mathbb F_{19}\) is 1.
-
-The 459 nonzero-support label/case pairs (each with 13 first assignments related by global root-of-unity scaling) give 53 quadratic-stage label patterns: 47 are eliminated and six survive. The next form leaves 26 patterns, all in one witness case, with \(x_{13}=0\). The following form is \(8x_9^4\), which is nonzero because \(x_9\) is a nonzero scaled root. This eliminates that branch.
+and requires it to be nonzero modulo 19. This gives valuation exactly one; every remaining nonconstant term has strictly larger valuation.
 
 ## 6. Current conclusion and audit boundary
 
+
+
 The staged calculation eliminates every enumerated branch with exact root multiplicity six and first unit index \(r=6\). The separate claim that multiplicities at least seven are impossible comes from Jandhyala's primarily AI-generated, not-yet-human-verified Hexagon v1 submission. Thus the conclusion that only multiplicities at most five remain is conditional on that external claim and on completing the independent audit of this staged computation.
 
-**Do not yet cite this as a theorem.** The first-order calculation is reproducible in degree20_m6_linear_test.py; the full staged search and its branch bookkeeping still need to be consolidated into a single deterministic script and independently checked. The next repository task is precisely that audit, followed by the multiplicity-five case. The unrestricted Casas–Alvero conjecture remains open.
+**Do not yet cite this as a theorem.** The first-order calculation is reproducible in degree20_m6_linear_test.py, and the complete staged branch search is now reproducible in degree20_m6_r6_staged_audit.py. The next audit is an independent implementation of the same finite-field and p-adic reductions, followed by formal verification of the algebraic lemmas. The next repository task is precisely that audit, followed by the multiplicity-five case. The unrestricted Casas–Alvero conjecture remains open.
