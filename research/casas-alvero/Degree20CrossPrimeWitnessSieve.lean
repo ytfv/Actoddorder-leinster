@@ -236,28 +236,45 @@ theorem degree20_crossprime_witness_assignment_count :
     translation and scaling; it is valid in every commutative semiring. -/
 theorem hasseDeriv_comp_affine_eval
     {R : Type*} [CommSemiring R] (f : R[X]) (a b x : R) (k : ℕ) :
-    (Polynomial.hasseDeriv k (f.comp (C a * X + C b))).eval x =
+    (Polynomial.hasseDeriv k (f.comp (Polynomial.C a * Polynomial.X + Polynomial.C b))).eval x =
       a ^ k * (Polynomial.hasseDeriv k f).eval (a * x + b) := by
   have hAffine :
-      (C a * X + C b).comp (X + C x) =
-        (X + C (a * x + b)).comp (C a * X) := by
-    simp only [add_comp, mul_comp, X_comp, C_comp]
+      (Polynomial.C a * Polynomial.X + Polynomial.C b).comp
+          (Polynomial.X + Polynomial.C x) =
+        (Polynomial.X + Polynomial.C (a * x + b)).comp
+          (Polynomial.C a * Polynomial.X) := by
+    simp only [Polynomial.add_comp, Polynomial.mul_comp,
+      Polynomial.X_comp, Polynomial.C_comp]
     ring
   have hTaylor :
-      Polynomial.taylor x (f.comp (C a * X + C b)) =
-        (Polynomial.taylor (a * x + b) f).comp (C a * X) := by
+      Polynomial.taylor x
+          (f.comp (Polynomial.C a * Polynomial.X + Polynomial.C b)) =
+        (Polynomial.taylor (a * x + b) f).comp
+          (Polynomial.C a * Polynomial.X) := by
     calc
-      Polynomial.taylor x (f.comp (C a * X + C b)) =
-          (f.comp (C a * X + C b)).comp (X + C x) := rfl
-      _ = f.comp ((C a * X + C b).comp (X + C x)) :=
-        comp_assoc f (C a * X + C b) (X + C x)
-      _ = f.comp ((X + C (a * x + b)).comp (C a * X)) :=
+      Polynomial.taylor x
+          (f.comp (Polynomial.C a * Polynomial.X + Polynomial.C b)) =
+          (f.comp (Polynomial.C a * Polynomial.X + Polynomial.C b)).comp
+            (Polynomial.X + Polynomial.C x) := rfl
+      _ = f.comp
+          ((Polynomial.C a * Polynomial.X + Polynomial.C b).comp
+            (Polynomial.X + Polynomial.C x)) :=
+        Polynomial.comp_assoc f
+          (Polynomial.C a * Polynomial.X + Polynomial.C b)
+          (Polynomial.X + Polynomial.C x)
+      _ = f.comp
+          ((Polynomial.X + Polynomial.C (a * x + b)).comp
+            (Polynomial.C a * Polynomial.X)) :=
         congrArg (fun q : R[X] => f.comp q) hAffine
-      _ = (f.comp (X + C (a * x + b))).comp (C a * X) :=
-        (comp_assoc f (X + C (a * x + b)) (C a * X)).symm
-      _ = (Polynomial.taylor (a * x + b) f).comp (C a * X) := rfl
-  rw [← Polynomial.taylor_coeff x (f.comp (C a * X + C b)) k,
-    hTaylor, comp_C_mul_X_coeff, Polynomial.taylor_coeff]
+      _ = (f.comp (Polynomial.X + Polynomial.C (a * x + b))).comp
+          (Polynomial.C a * Polynomial.X) :=
+        (Polynomial.comp_assoc f (Polynomial.X + Polynomial.C (a * x + b))
+          (Polynomial.C a * Polynomial.X)).symm
+      _ = (Polynomial.taylor (a * x + b) f).comp
+          (Polynomial.C a * Polynomial.X) := rfl
+  rw [← Polynomial.taylor_coeff x
+      (f.comp (Polynomial.C a * Polynomial.X + Polynomial.C b)) k,
+    hTaylor, Polynomial.comp_C_mul_X_coeff, Polynomial.taylor_coeff]
   ring
 
 end CasasAlvero
