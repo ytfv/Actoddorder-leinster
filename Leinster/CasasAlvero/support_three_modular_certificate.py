@@ -63,6 +63,14 @@ def certificate(r: int, s: int, t: int, p: int) -> tuple[int, int, int]:
     fpoly = GF(p).poly_ring(w)
     P0p = sp.Poly(G0, v, domain=fpoly)
     P1p = sp.Poly(G1, v, domain=fpoly)
+    # The Sylvester resultant commutes with coefficient reduction only when
+    # the degrees in v of both inputs are preserved. Check these explicitly.
+    if P0p.degree() != P0z.degree() or P1p.degree() != P1z.degree():
+        raise ArithmeticError(
+            f"input degree drop at {(r, s, t)} modulo {p}: "
+            f"G0 {P0z.degree()}->{P0p.degree()}, "
+            f"G1 {P1z.degree()}->{P1p.degree()}"
+        )
     Rp = P0p.resultant(P1p)
     Fp = sp.Poly(F, w, modulus=p)
     Rmod = sp.Poly(Rp, w, modulus=p)
