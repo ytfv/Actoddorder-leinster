@@ -36,6 +36,9 @@ class BezoutEngineTests(unittest.TestCase):
             del damaged[0][ZERO]
         self.assertFalse(verify_identity(generators, damaged, 5))
 
+    def test_zero_generators_are_not_a_unit_ideal(self):
+        self.assertIsNone(bezout_certificate([{}, {}, {}], 5))
+
     def test_non_unit_ideal_does_not_produce_a_certificate(self):
         # The ideal (u,v) is proper in F_5[u,v].
         generators = [{(1, 0): 1}, {(0, 1): 1}]
