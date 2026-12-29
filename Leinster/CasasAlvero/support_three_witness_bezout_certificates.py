@@ -391,6 +391,11 @@ def main() -> int:
         supports = supports[: args.limit_supports]
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
+    print(
+        f"generating {len(supports) * len(PERMUTATIONS)} systems "
+        f"for {len(supports)} supports",
+        flush=True,
+    )
     certificate_count = 0
     with args.output.open("w", encoding="utf-8", newline="") as handle:
         for support_index, support in enumerate(supports, start=1):
