@@ -20,7 +20,7 @@ Thus the residual degree-20 problem includes all possible maximum-multiplicity c
 
 ## 3. Relation to the current multiplicity-six checkpoint
 
-The current main branch now records a different foothold: `degree20_p19_simple_root.md` proves that the centroid is a simple root, using only Jandhyala's integrality lemma and the degree-20 binomial normalisation. Translating this simple root to zero before the p=5 transfer leaves three quartic reductions and exactly 3,724 unordered residue-cluster profile types. The enumerator is in `degree20_p5_multiplicity_profiles.py`; its counts are reproducible, but it does not impose the full characteristic-zero witness equations. No M=6 elimination checkpoint is present in the current `research/casas-alvero/` directory.
+The research branch records a different foothold: `degree20_p19_simple_root.md` proves that the centroid is a simple root, using Jandhyala's integrality lemma and the degree-20 binomial normalisation. Translating this simple root to zero before the p=5 transfer leaves three quartic reductions and 3,724 unordered residue-cluster profiles. The added `degree20_p5_labelled_witness_profiles.py` expands these into 690,438 ordered choices for the witnesses to derivative orders 5, 10 and 15. It preserves the fact that the order-10 witness must be a different root from both other witnesses, while the order-5 and order-15 witnesses may coincide. This still records residue-level possibilities only; it does not impose the full characteristic-zero witness equations or higher p-adic lifting conditions. No M=6 elimination checkpoint is present in the current `research/casas-alvero/` directory.
 
 ## 4. Required coverage matrix
 
