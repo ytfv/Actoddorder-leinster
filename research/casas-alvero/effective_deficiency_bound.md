@@ -121,3 +121,15 @@ S\le(D-1)\sum_{j=1}^{D}(r-\beta_j)
 \qquad n-\max m_i\le r d^{r-1}(D-1)-r+2.
 \]
 This improves the original bound by an asymptotic factor at least about \((r-1)/2\), though still grows exponentially and does not resolve unrestricted CA.
+
+
+## Convex-hull reduction of the tensor dimension
+
+Let t be the number of distinct roots in the relative interior of the convex hull of all root labels. A boundary root \(a_i\) cannot witness derivative order \(j\ge m_i\). Indeed, differentiating a polynomial preserves the centroid (when the derivative is nonconstant), and any new critical root not already a root lies in the relative interior of the convex hull of its roots, by the positive distance-weighted convex-combination formula. The original centroid is in the relative interior of the original hull, so no derivative of positive degree can have all its roots on an original supporting hyperplane. A boundary root persists only through its original multiplicity, not as a newly created boundary root. This also holds for the collinear case by using relative interiors. Hence for \(1\le k\le\delta=n-\max m_i\), all Hasse witnesses must be among the t interior labels. If t=0 a nontrivial CA polynomial is immediately impossible.
+
+Tensor just those t companion states; then D=d^t, generic rank s≤D, and the output vanishes for 1≤k≤δ. In the minor argument positive indices L only need lie in 1≤L≤δ−s+1 so every forward output used is zero. The backward matrices are invertible throughout that interval. The same negative Smith factors now use multiset \(\beta_j\) with multiplicities \(\binom t\ell(d-1)^\ell\). Thus
+\[
+\delta\le s-1+\sum_{j=1}^{s-1}(s-j)(t-\beta_j)
+\le D-1+t d^{t-1}(D-1).
+\]
+(The inequality is immediate if \(\delta<s\).) For bounded interior root count t this is polynomial in total root count r, a genuine improvement over generic tensor rank. It does not control configurations with an increasing number of interior labels and is not a full solution.
