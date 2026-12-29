@@ -122,3 +122,20 @@ node research/casas-alvero/sparse_five_support.js
 The script copies the exact singleton, pair and direct triple tests used in sparse_four_support.js. It enumerates all 8,568 raw supports, all 104 binomial-pruned candidates, and every nonempty eligible residual subset of size at most three. It asserts the counts 104, 58, 42, 54 and 38.
 
 The next mathematical task is to strengthen the residual-support test beyond three terms, or to derive additional exact coefficient relations for the 38 survivors. The support-size-five case is still open in this project.
+
+
+## 7. Independent Python cross-check
+
+A second implementation, [degree20_five_support_frontier.py](degree20_five_support_frontier.py), starts from all 8,568 supports instead of the 104-support binomial-pruned list. It enumerates every nonempty eligible residual subset and uses only the conservative exact singleton/pair conditions at the primes \(2,3,5,7,11,13,17,19\). The successive survivor counts are
+\[
+4200,\ 2605,\ 1065,\ 1065,\ 1065,\ 943,\ 351,\ 54.
+\]
+It then applies the same four exact mod-13 triple resultant certificates, checking first that every proper singleton and pair residual support is impossible. This independently removes 16 original supports and returns exactly the same 38 unresolved supports listed above.
+
+Regression tests are in [test_degree20_five_support_frontier.py](test_degree20_five_support_frontier.py). Run them together with the support-four certificate tests using:
+
+\`\`\`sh
+python -m unittest discover -s research/casas-alvero -p 'test_degree20_*support*.py' -v
+\`\`\`
+
+This independent implementation does not rely on the JavaScript \`tripleNoSolution\` routine or its initial 104-support filter. It is a cross-check of the 38-support frontier, not an additional exclusion of those 38 supports.

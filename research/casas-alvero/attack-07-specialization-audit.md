@@ -32,7 +32,7 @@ using
 =\binom{20}{m}\binom{m}{m_i}.
 \]
 
-The reduction \(\bar g\) is monic, has the root 1, and so is not \(X^{20}\). It is still Casas–Alvero: at inactive orders the origin is a common root; at an active order, either its coefficient has reduced to zero (so the origin is a common root), or the reduction of its integral witness is a common root. Thus its residual support is a nonempty subset of
+The reduction \(\bar g\) is monic and retains both roots \(0\) and \(1\): the first comes from the centred form, and the second from \(g(1)=0\) by the choice of \(\rho\). Since these roots are distinct, the reduction is not a pure power \((X-c)^{20}\); it is a nontrivial Casas–Alvero polynomial. At inactive orders the origin is a common root; at an active order, either its coefficient has reduced to zero (so the origin is a common root), or the reduction of its integral witness is a common root. Thus its residual support is a nonempty subset of
 \[
 \{m\in S:p\nmid\binom{20}{m}\}.
 \]

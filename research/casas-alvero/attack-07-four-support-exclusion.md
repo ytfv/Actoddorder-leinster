@@ -4,7 +4,7 @@
 
 ## Theorem
 
-Let \(f\in\mathbb C[X]\) be monic of degree 20 and suppose that, after translating the root of its first Hasse derivative to 0,
+Let \(f\in\mathbb C[X]\) be monic of degree 20 and suppose that, after translating a root of its first Hasse derivative to 0,
 \[
 f(X)=X^{20}+\sum_{m\in S}a_mX^{20-m},
 \qquad S\subseteq\{2,\ldots,19\},\quad |S|=4,
@@ -41,7 +41,7 @@ f(\theta_m)=H_{20-m}f(\theta_m)=0\quad(m\in S)
 \]
 together with \(a_m\ne0\) and \(\theta_m\ne0\) define a finite-type scheme over \(\mathbb Q\): encode each nonzero condition by adjoining an inverse variable. A complex solution makes this scheme nonempty. Hence its coordinate ring is a nonzero finitely generated \(\mathbb Q\)-algebra; by Zariski's lemma it has a closed point with residue field a number field. We may therefore assume that the coefficients and witnesses are algebraic, and put all roots in a finite splitting field \(K/\mathbb Q\).
 
-**Valuation lemma.** For every rational prime \(p\), the polynomial \(f\) gives a non-monomial degree-20 Casas–Alvero polynomial over the algebraic closure of the residue field at some place of \(K\) above \(p\), whose support is a nonempty subset of
+**Valuation lemma.** For every rational prime \(p\), the polynomial \(f\) gives a nontrivial degree-20 Casas–Alvero polynomial over the algebraic closure of the residue field at some place of \(K\) above \(p\), whose support is a nonempty subset of
 \[
 E_p=\{m\in S:p\nmid\binom{20}{m}\}.
 \]
@@ -71,7 +71,7 @@ because
 \]
 The right-hand side is integral.
 
-Reduce \(g\) modulo the maximal ideal. The reduction \(\bar g\) is still monic of degree 20. It has the root \(1\), since \(g(1)=0\), so it is not \(X^{20}\). Its support is nonempty and is contained in \(E_p\), because \(p\mid\binom{20}{m}\) forces \(\bar b_m=0\).
+Reduce \(g\) modulo the maximal ideal. The reduction \(\bar g\) is still monic of degree 20. It retains both roots \(0\) and \(1\): \(f(0)=0\), and \(g(1)=0\) by the choice of \(\rho\). These roots remain distinct in every residue characteristic, so \(\bar g\) cannot be a pure power \((X-c)^{20}\). Its support is therefore nonempty and is contained in \(E_p\), because \(p\mid\binom{20}{m}\) forces \(\bar b_m=0\).
 
 It remains to check the Casas–Alvero conditions after reduction. For an inactive order \(i\), the coefficient of \(X^i\) is zero, so \(H_i\bar g(0)=0\). For an active order \(i=20-m\), if \(\bar b_m=0\), again \(H_i\bar g(0)=0\). If \(\bar b_m\ne0\), the reduced integral witness \(\bar\eta_m\) is a common root of \(\bar g\) and \(H_i\bar g\). Thus every order \(1\leq i\leq19\) has a common root over the algebraic closure of the residue field. This proves the lemma. \(\square\)
 

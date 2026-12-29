@@ -171,6 +171,9 @@ function run(){
   const p17Survivors=p17.filter(r=>r.keep).map(r=>r.S);
   const p13=p17Survivors.map(S=>({S,...primeFilter(S,13,allowed[13])}));
   const p3=p17Survivors.map(S=>({S,...primeFilter(S,3,allowed[3])}));
+  const p2=p17Survivors.map(S=>({S,...primeFilter(S,2,allowed[2])}));
+  const p5=p17Survivors.map(S=>({S,...primeFilter(S,5,allowed[5])}));
+  const p19=p17Survivors.map(S=>({S,...primeFilter(S,19,allowed[19])}));
   const p13Keep=new Set(p13.filter(r=>r.keep).map(r=>r.S.join(",")));
   const p3Keep=new Set(p3.filter(r=>r.keep).map(r=>r.S.join(",")));
   const final=p17Survivors.filter(S=>p13Keep.has(S.join(","))&&p3Keep.has(S.join(",")));
@@ -181,6 +184,9 @@ function run(){
     p17:{eliminated:p17.filter(r=>!r.keep).length,survivors:p17Survivors.length},
     p13_on_p17_survivors:{eliminated:p13.filter(r=>!r.keep).length,survivors:p13.filter(r=>r.keep).length},
     p3_on_p17_survivors:{eliminated:p3.filter(r=>!r.keep).length,survivors:p3.filter(r=>r.keep).length},
+    p2_on_p17_survivors:{eliminated:p2.filter(r=>!r.keep).length,survivors:p2.filter(r=>r.keep).length},
+    p5_on_p17_survivors:{eliminated:p5.filter(r=>!r.keep).length,survivors:p5.filter(r=>r.keep).length},
+    p19_on_p17_survivors:{eliminated:p19.filter(r=>!r.keep).length,survivors:p19.filter(r=>r.keep).length},
     combined_survivors:final.length,
     p11_diagnostic:{
       eliminated:p11.filter(r=>!r.keep).length,
@@ -198,6 +204,9 @@ if(result.raw_supports!==8568||result.binomial_candidates!==104||
    result.p17.eliminated!==46||result.p17.survivors!==58||
    result.p13_on_p17_survivors.eliminated!==16||
    result.p3_on_p17_survivors.eliminated!==4||
+   result.p2_on_p17_survivors.eliminated!==0||
+   result.p5_on_p17_survivors.eliminated!==0||
+   result.p19_on_p17_survivors.eliminated!==0||
    result.combined_survivors!==38) {
   throw Error("support-five sieve counts changed; audit the implementation");
 }

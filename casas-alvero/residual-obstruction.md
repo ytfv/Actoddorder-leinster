@@ -1,0 +1,3 @@
+# Residual obstruction
+
+For prime p, over F_p the polynomial f=x^(p+1)-x^p has roots 0 and 1. Its Hasse derivative of order 1 is x^p, those of orders 2 through p-1 vanish, and order p is x-1. Thus all intermediate Hasse derivatives share a root with f. Translation preserves the property and can normalize the centroid since p+1 is a unit. This is not a characteristic-zero counterexample, nor does it establish that the stronger normalized binomial-coefficient witness system admits a lift. It only refutes naive universal elimination using Hasse derivative incidence alone. Future work must retain normalized derivative constraints or higher valuation information. No novelty claim.
