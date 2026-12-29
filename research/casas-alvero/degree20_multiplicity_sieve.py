@@ -60,7 +60,6 @@ def centroid_sets(m: int) -> list[tuple[tuple[int, ...], int | None]]:
 def five_adic_labels(m: int) -> list[tuple[int, tuple[int, ...]]]:
     """Enumerate all labels allowed by the mod-5 reduction and label equation."""
     K = list(range(m, 19))
-    position = {k: j for j, k in enumerate(K)}
     coeffs_div_5 = {i: comb(20, i) // 5 for i in range(m, 10)}
     labels = []
     # Values are represented by 0, 1, -1 in Z; calculations are modulo 5.
