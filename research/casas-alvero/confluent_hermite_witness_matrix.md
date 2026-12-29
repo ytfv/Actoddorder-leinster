@@ -351,3 +351,148 @@ A concrete sufficient target for this route is a bound, uniform in \(r\), on
 for support sets arising from a CA witness allocation, stronger than the unconstrained maximum over all \(S_i\) with \(0,\delta_i\in S_i\). It must use the fact that each \(k=1,\ldots,\delta\) is omitted from at least one \(S_i\), the zero-run budget (8c), the non-maximum row-density bound (8e), the cross-root exponential shift (8d), and the p-adic cluster/marked-witness equations. The abstract support pattern above shows that zero-cover, centroid, Hall, carry, zero-run, and row-density constraints alone are insufficient; the remaining leverage must come from the actual value-level Appell shift identities (or an equivalent algebraic relation among the \(G_i\)).
 
 No claim is made that (14) proves \(\delta<q\), where \(q\) is the largest prime power dividing \(n\). No characteristic-zero counterexample is known. The unrestricted Casas–Alvero conjecture remains open in this repository.
+
+
+## 9. A rank-independent Archimedean determinant contraction
+
+The shifted-support matching can be combined with the variance contraction of archimedean_witness_variance.md to obtain a stronger bound on the *whole determinant*, not merely on individual witness positions. This is uniform in \(r\).
+
+Let \(\alpha\) be a maximum-multiplicity root, with multiplicity \(M=n-\delta\). Fix one high-order witness label for each \(k=1,\ldots,\delta\), and let \(S'\) be the set of distinct nonmaximum root labels that occur among those witnesses. Put
+\[
+T=\sum_{i\in S'}m_i,\qquad u=\delta-T.
+\]
+The centroid-plus-two-label obstruction, together with the maximum-root skeleton, gives \(|S'|\ge2\), so \(T\ge2\).
+
+For a perfect matching \(\sigma\) in the nonzero-entry graph of \(\mathcal H\), let
+\[
+\ell_{i,j}=\sigma(i,j)-j\ge0.
+\]
+The sum over all rows is fixed:
+\[
+\sum_{i,j}\ell_{i,j}
+=\binom n2-\sum_i\binom{m_i}{2}
+=B:=\sum_{i<h}m_im_h.
+\tag{18}
+\]
+Call the rows belonging to \(\alpha\) or to a label in \(S'\) trusted. The other rows have total multiplicity \(u\). Their assigned columns are \(u\) distinct members of \(\{0,\ldots,n-1\}\), so their column sum is at most the sum of the largest \(u\) columns,
+\[
+\frac{u(2n-u-1)}2.
+\]
+Subtracting the sum of their row indices, \(\sum_{i\notin S'\cup\{\alpha\}}\binom{m_i}{2}\), from this upper bound and then using (18) gives the exact matching inequality
+\[
+\boxed{\displaystyle
+\sum_{\substack{i\in S'\cup\{\alpha\}\\0\le j<m_i}}\ell_{i,j}
+\ge
+MT+\sum_{\substack{i<h\\i,h\in S'}}m_im_h
+\ge 2M+1.
+}
+\tag{19}
+\]
+The first lower bound is an identity after simplification:
+\[
+B-\frac{u(2n-u-1)}2+
+\sum_{i\notin S'\cup\{\alpha\}}\binom{m_i}{2}
+=MT+\sum_{i<h,\ i,h\in S'}m_im_h.
+\]
+In particular (19) uses the *actual labels* that witness the zero cover. It is not an estimate based on the number \(r\) of all roots.
+
+We now bound the corresponding entries at a complex embedding. Put
+\[
+D=\operatorname{diam}_\infty(\{a_i\}),\qquad x=\delta/n,\qquad
+s^2=\frac{\delta-1}{n-1}\left(1-\frac{\delta+1}{2n}\right),
+\]
+and
+\[
+\rho^2=x\left(1-\frac x2\right)(1+x^2).
+\tag{20}
+\]
+For every root \(a_i\), set \(d_i=n-m_i\) and
+\[
+S_i=\sum_{h\ne i}m_h|a_i-a_h|^2.
+\]
+Since \(g_{\ell,i}\) is the \(\ell\)-th elementary symmetric function of the \(d_i\) offsets \(a_i-a_h\), Cauchy–Schwarz followed by Maclaurin's inequality gives
+\[
+|g_{\ell,i}|
+\le \binom{d_i}{\ell}\left(\frac{S_i}{d_i}\right)^{\ell/2}.
+\]
+As \(Q_\ell(a_i)=g_{\ell,i}/(n)_\ell\) and
+\((d_i)_\ell/(n)_\ell\le(d_i/n)^\ell\), it follows that
+\[
+\boxed{\displaystyle
+|Q_\ell(a_i)|
+\le\frac1{\ell!}
+\left(\frac{\sqrt{d_iS_i}}n\right)^\ell.
+}
+\tag{21}
+\]
+This inequality is valid for all \(0\le\ell\le d_i\); coefficients outside that range are zero.
+
+For \(i=\alpha\), \(d_\alpha=\delta\) and \(S_\alpha\le\delta D^2\), so (21) gives
+\[
+|Q_\ell(\alpha)|\le\frac{(xD)^\ell}{\ell!}.
+\tag{22}
+\]
+For every high-order witness root \(a_i\) (so \(i\in S'\)), the variance estimate in archimedean_witness_variance.md gives
+\[
+|a_i-c|\le x sD,
+\]
+where \(c\) is the weighted centroid. The identity
+\[
+S_i=V(f)+n|a_i-c|^2
+\]
+and the root-variance bound there yield
+\[
+\frac{S_i}{n}
+\le x\left(1-\frac x2\right)+x^2s^2
+\le x\left(1-\frac x2\right)(1+x^2)=\rho^2.
+\tag{23}
+\]
+Here we used \((\delta-1)/(n-1)\le x\) and
+\(1-(\delta+1)/(2n)\le1-x/2\). Since \(d_i\le n\), (21) and (23) imply
+\[
+|Q_\ell(a_i)|\le\frac{(\rho D)^\ell}{\ell!}
+\qquad(i\in S').
+\tag{24}
+\]
+For all remaining, untrusted roots, the crude inequalities \(S_i\le d_iD^2\) and \(d_i\le n\) give
+\[
+|Q_\ell(a_i)|\le\frac{D^\ell}{\ell!}.
+\tag{25}
+\]
+Finally \(x\le\rho<1\), since
+\[
+\rho^2-x^2=\frac{x(1-x)(x^2-x+2)}2>0,\qquad
+1-\rho^2=(1-x)\left(1+\frac{x^2(1-x)}2\right)>0.
+\]
+
+Every nonzero term in the permutation expansion of \(\det\mathcal H\) is a perfect matching. Applying (22), (24), and (25) to its entries, then using (19) and \(1/\ell!\le1\), shows that each term has modulus at most
+\[
+\rho^{\,MT+\sum_{i<h,\ i,h\in S'}m_im_h}D^B
+\le\rho^{\,2M+1}D^B.
+\]
+There are \(n!\) permutation terms. We obtain the exact all-degree bound
+\[
+\boxed{\displaystyle
+|\det\mathcal H|
+\le n!\,\rho^{\,2M+1}D^B,
+\qquad
+\rho^2=\frac{\delta}{n}
+\left(1-\frac{\delta}{2n}\right)
+\left(1+\frac{\delta^2}{n^2}\right)<1.
+}
+\tag{26}
+\]
+This is an Archimedean determinant contraction with a loss exponential in the maximum multiplicity \(M\), and it does not involve the total number \(r\) of distinct roots.
+
+### Why (26) still does not close the conjecture
+
+The exact determinant formula (5) writes \(\det\mathcal H=C_{n,\mathbf m}\Delta\), where
+\[
+C_{n,\mathbf m}
+=\frac{\prod_i\prod_{j=0}^{m_i-1}j!}{\prod_{k=0}^{n-1}k!},
+\qquad
+\Delta=\prod_{i<h}(a_h-a_i)^{m_im_h}.
+\]
+Thus (26) bounds the normalized discriminant factor \(|\Delta|/D^B\) from above at each complex embedding. The p-adic matching inequality in (17) also gives upper bounds for the corresponding normalized determinant factors at finite places. Summing these upper bounds with the product formula yields a *lower* bound on the root-diameter height, not an upper bound. The existing scale audit witness_diameter_height_scale_audit.md explains why the currently available p-adic lower cluster estimate does not reverse this direction. No contradiction or upper bound for the algebraic root-diameter height follows from (26) alone.
+
+The new useful invariant is therefore the matching exponent (19): any successful global argument can now exploit a forced \(\ge2M+1\) Taylor-order contribution on the maximum root and the actual high-order witness roots. A further local or global estimate must turn that exponent into a lower bound for a normalized determinant at some place, or otherwise cap the projective root-diameter height. The lemma does not prove \(\delta<q_{\max}\), and the unrestricted characteristic-zero gap remains open.
