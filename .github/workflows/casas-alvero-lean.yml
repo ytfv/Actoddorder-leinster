@@ -54,6 +54,7 @@ jobs:
           python3 research/casas-alvero/degree20_six_root_p3_centroid_sieve.py
           python3 research/casas-alvero/degree20_seven_no18_initial_audit.py
           python3 research/casas-alvero/degree20_seven_no18_S1_nonzero_audit.py
+          python3 research/casas-alvero/degree20_seven_S1_two_value_audit.py
           python3 research/casas-alvero/degree20_five_root_multiplicity_patterns.py
           python3 research/casas-alvero/degree20_five_root_CA_exclusion.py
           python3 research/casas-alvero/degree20_five_root_high_derivative_audit.py
