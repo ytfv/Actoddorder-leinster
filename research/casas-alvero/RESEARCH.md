@@ -633,3 +633,20 @@ The latest branch note [prime_power_third_band_residue_two_lift.md](prime_power_
 The companion audit [prime_power_third_band_residue_two_lift_audit.py](prime_power_third_band_residue_two_lift_audit.py) was independently run with exact integer binomial coefficients and valuations: **114 parameter cases and 14,382 non-special coefficient valuation checks passed**. It is now included in casas-alvero-independent-audits.yml. This validates the tested arithmetic only; the all-degree proof is the written lift argument.
 
 **Updated central obstruction:** these additional restrictions are still local in the cofactor residue and third-band range. The remaining odd-prime cases include cofactor residue \(-1\) and roots of \(x^2-2x-1\), the \(p=3\) split-light-root case, and higher deficiencies \(\delta\ge3q\); the dyadic nonunit branch also remains open. No argument controls the number of distinct roots in these cases. The all-degree four-root minimum does not bound that number from above, and the unrestricted conjecture remains unresolved.
+
+
+## Higher Lucas markers in the exceptional deficiency-one quotient
+
+Extended [critical_witness_lift_independent_audit.md](critical_witness_lift_independent_audit.md). If the Frobenius quotient is the exceptional \(S(X)=X^{N-1}(X-1)\), write \(N-1=p^s u\), \(p\nmid u\). For every \(r\) with \(\binom ur\not\equiv0\pmod p\),
+\[
+S^{[N-rp^s]}(X)\equiv\binom urX^{rp^s}\pmod p.
+\]
+Thus every original witness at index \(q r p^s\le\delta\) is forced into the heavy residue class. Its reduced jet index \(j_r=\delta-q r p^s\) is strictly below the remaining heavy-cluster \(Q\)-mass \(W=\delta-q\). Each such witness therefore gives either an exact zero coefficient at the anchored root or a cluster Pascal-tail cancellation at a nonzero heavy-cluster root. The number of candidate markers is controlled by Lucas digits of \(u\), but their actual witnesses need not be the same root. This is an all-index marked family, especially relevant to the dyadic case \(p=2,s=1\); for odd \(p\) its first index is at least \(3q\), so it does not affect the strict third band.
+
+The attempted shortcut that the \(2q\)-witness must be heavy in every exceptional deficiency-one quotient is false. At the light root \(1\),
+\[
+S^{[N-\ell]}(1)=\binom{N-1}{\ell},
+\]
+which vanishes for \(1\le\ell<p^{v_p(N-1)}\); the heavy root \(0\) also witnesses these orders automatically. Hence the quotient often allows both residue roots, and no common-root conclusion follows. This limitation is explicitly recorded in the lift audit.
+
+**Current third-band and global status:** for odd \(p\ge5\), both cofactor residues \(1\) and \(2\pmod p\) are now excluded throughout \(2q\le\delta<3q\); the remaining cofactor residues in that interval are \(-1\) and roots of \(x^2-2x-1\). For \(p=3\), the split-light-root \(N\equiv2\pmod3\) branch remains open; for \(p=2\), only one coefficient branch of \(2q\le\delta<5q/2\) has been excluded by the dyadic Newton-polygon audit. The main growing-\(r\) obstruction remains: there is no uniform upper bound on \(\delta\), no theorem closing the marked heavy-cluster tail cancellations, and no proof that some \(Y_k\ne0\) in every configuration. The newer Lean additions and p-adic lift syntheses remain unverified by a completed CI run.
