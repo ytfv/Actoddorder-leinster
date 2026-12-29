@@ -68,8 +68,9 @@ theorem hasCasasAlveroRootProp_iff_support
   constructor
   · intro h i hi
     simp only [CoefficientSupport, Finset.mem_filter] at hi
-    have hi_pos : 1 ≤ i := hi.1.1
-    have hi_le : i ≤ n - 2 := hi.1.2
+    have hi_Icc := Finset.mem_Icc.mp hi.1
+    have hi_pos : 1 ≤ i := hi_Icc.1
+    have hi_le : i ≤ n - 2 := hi_Icc.2
     have hi_upper : i ≤ P.natDegree - 1 := by
       rw [hcenter.2.1]
       omega
