@@ -1,4 +1,4 @@
-"""Exact degree-20 exclusions for two six-root multiplicity profiles.
+"""Exact degree-20 exclusions for five six-root multiplicity profiles.
 
 The script imposes only Hasse-derivative conditions of orders 15--18 and the
 order-19 centroid condition. It checks every canonical witness assignment
@@ -14,6 +14,9 @@ X, Y, Z = sp.symbols("x y z")
 PROFILES = (
     (15, 1, 1, 1, 1, 1),
     (14, 2, 1, 1, 1, 1),
+    (13, 3, 1, 1, 1, 1),
+    (13, 2, 2, 1, 1, 1),
+    (12, 4, 1, 1, 1, 1),
 )
 
 
@@ -111,6 +114,9 @@ def run_audit() -> dict[str, object]:
     expected_tuple_counts = {
         (15, 1, 1, 1, 1, 1): 3,
         (14, 2, 1, 1, 1, 1): 7,
+        (13, 3, 1, 1, 1, 1): 7,
+        (13, 2, 2, 1, 1, 1): 8,
+        (12, 4, 1, 1, 1, 1): 7,
     }
 
     for profile in PROFILES:
@@ -159,9 +165,23 @@ def run_audit() -> dict[str, object]:
         if profile == (15, 1, 1, 1, 1, 1):
             expected_counts = [217, 216, 216]
             expected_skipped = 131
+            expected_ideals = 649
+        elif profile == (14, 2, 1, 1, 1, 1):
+            expected_counts = [260] * 7
+            expected_skipped = 0
+            expected_ideals = 1820
+        elif profile == (13, 3, 1, 1, 1, 1):
+            expected_counts = [260] * 7
+            expected_skipped = 0
+            expected_ideals = 1820
+        elif profile == (13, 2, 2, 1, 1, 1):
+            expected_counts = [260] * 8
+            expected_skipped = 0
+            expected_ideals = 2080
         else:
             expected_counts = [260] * 7
             expected_skipped = 0
+            expected_ideals = 1820
 
         if checked_by_tuple != expected_counts:
             raise AssertionError(
@@ -171,6 +191,8 @@ def run_audit() -> dict[str, object]:
             raise AssertionError(
                 f"unexpected degenerate count for {profile}: {skipped_for_profile}"
             )
+        if sum(checked_by_tuple) != expected_ideals:
+            raise AssertionError(f"unexpected ideal total for {profile}")
 
         total_checked += sum(checked_by_tuple)
         total_skipped += skipped_for_profile
@@ -184,8 +206,8 @@ def run_audit() -> dict[str, object]:
             }
         )
 
-    if total_checked != 2469:
-        raise AssertionError(f"expected 2469 exact ideals, got {total_checked}")
+    if total_checked != 8189:
+        raise AssertionError(f"expected 8189 exact ideals, got {total_checked}")
     if total_skipped != 131:
         raise AssertionError(f"expected 131 degenerate witnesses, got {total_skipped}")
     if failures:
@@ -204,7 +226,7 @@ def main() -> None:
     result = run_audit()
     for key, value in result.items():
         print(f"{key}: {value}")
-    print("PASS: both six-root degree-20 multiplicity profiles are excluded")
+    print("PASS: all five listed six-root degree-20 profiles are excluded")
 
 
 if __name__ == "__main__":
