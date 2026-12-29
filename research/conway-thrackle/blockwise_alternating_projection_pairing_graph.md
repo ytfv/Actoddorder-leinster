@@ -78,11 +78,16 @@ whose union is its mixed-order Hamilton cycle. Differences of (V)-columns
 on (M_A^0) lie in (operatorname{im}Q_Y), and those on (M_A^1) lie in
 (operatorname{im}Y_0).
 
-Every edge of (M_B^0\cup M_B^1) joins two crossing symbols on the same
-second-lobe original edge; every edge of (M_A^0\cup M_A^1) joins symbols
-on the same first-lobe original edge. Thus the four matchings form a
+Only the unshifted matching (M_B^0) is block-internal: each of its pairs
+lies in one second-lobe original-edge block because all such block lengths
+are even. The shifted matching (M_B^1) pairs the last position of one
+even-sized block with the first position of the next, including the cyclic
+wrap pair; it therefore has block-boundary connector edges. The same
+distinction holds for (M_A^0,M_A^1). Their unions are still the cyclic
+mixed-order Hamilton cycles, and together the four matchings form a
 4-regular graph on the (M) mixed-crossing symbols (for the target range,
-there are no duplicate matching edges).
+there are no duplicate matching edges). Any argument using edge-block
+locality must distinguish the unshifted pairs from these shifted connectors.
 
 ## What remains
 
