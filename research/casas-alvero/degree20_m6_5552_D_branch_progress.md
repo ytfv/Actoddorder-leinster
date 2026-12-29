@@ -30,3 +30,5 @@ All inconsistent. Trivial D branches verified; a0,D(b) independent N(b)=15 at b9
 h51 extension field F19[a]/(a²+5a+17), (a,b,u;p,r;s)=(a,1,0;0,15a,7+7a), all used phases simple H0=1+a. Variables (a,7+7a,15a). J=[[6+16a,0,0],[14+14a,1+13a,0],[14+14a,0,8+15a],[0,18,3]], rhs=[13+8a,8+6a,5+18a,9+7a]. Exact row-reduction residual16+a nonzero. Excluded.
 
 Independent a1,D(b)=0 check of N(b): b1→0,b9→9,b14→0, degree10 b=theta→[7,14,18,1,17,0,...] nonzero. Only b1,b14 survive, exactly routed branches. For a0,D(b)=0 only b1. Confirms degenerate b-root enumeration sourcing.
+
+Replay pseudocode for first-digit matrices: for each distinct nonzero phase z!=1 use Z_z=z+q t_z, set Z0=0,Z1=1 (simple H phases,H0 nonzero). y_i=q Z_phase(i) at free indices,1 otherwise. Exact recurrence b_i through q6, allowing the indicated negative shifts. Collect [coeff_q G(Z_z) for variable phases, coeff_q² E]. Base t=0 gives minus RHS; Jacobian column from setting t_z=1 minus base. Arithmetic in F19 or specified degree2 extension; no 19 carries before q9. Exact coefficient recurrence guarantees q^(10−i) divides b_i for i6..9, so P shift safe.
