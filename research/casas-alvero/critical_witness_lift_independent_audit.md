@@ -98,3 +98,40 @@ This is an exact obstruction to the proposed iteration “the witness at \(q\) l
 The bound \(\delta\ge2p^{v_p(n)}\) is genuinely uniform in the number of distinct roots, but is still a lower bound. It does not give the upper bound \(\delta<q_{\max}\) requested as an alternative in the problem, nor does it force a \(Y_k\ne0\).
 
 The Euler–beta capacity lemma in `reduced_euler_beta_witness_capacity.md` supplies a different kind of information: at each actual nonzero root of multiplicity \(m\), at least \(m\) reduced Hasse jets of \(H_Mf\) are nonzero. A possible next attack is to combine that rootwise jet budget with the *nested* p-adic cluster tree, not with only the first quotient. The missing ingredient is a valid cluster-level interpolation inequality that retains the individual original labels and the valuations of the Schur minors. No such inequality is proved here.
+
+
+## 5. The first guaranteed later marker is at \(\ell=p^s\), not \(\ell=2\)
+
+The vanishing in (3) does not mean that the exceptional quotient has no later marked derivative. Write
+\[
+N-1=p^s u,\qquad p\nmid u.
+\]
+At \(\ell=p^s\), Lucas' theorem gives
+\[
+\binom N{p^s}\equiv u\pmod p,\qquad
+\binom{N-1}{p^s-1}\equiv0\pmod p.
+\]
+Therefore
+\[
+\boxed{
+H_{N-p^s}S\equiv uX^{p^s}\pmod p.
+}
+\tag{4}
+\]
+This derivative is nonzero and has the unique root \(0\), the heavy quotient-root class. Consequently, whenever \(q p^s\le\delta\), every original witness for \(H_{n-q p^s}f\) reduces to the heavy p-adic cluster.
+
+After removing the anchored maximum-root factor \(X^M\), the remaining \(Q\)-mass in that heavy cluster is
+\[
+q(N-1)-M=q(N-1)-(qN-\delta)=\delta-q.
+\]
+The corresponding reduced jet index is
+\[
+j_*= \delta-q p^s,
+\]
+and, because \(p^s\ge2\),
+\[
+0\le j_*<\delta-q.
+\]
+Thus this later marked zero lies **inside** the controlled initial jet block of the heavy cluster. If \(\beta\) is the actual original witness in that cluster, then the cluster estimate (18) and the tail-cancellation identity (23), applied at \(\beta\) with \(W=\delta-q\), give a second exact p-adic relation.
+
+This is the best current route beyond \(\delta\ge2q\): combine the unit-witness identity at the light root (index \(\delta-q\)) with the heavy-cluster marked tail cancellation at \(j_*=\delta-q p^s\). The two marked roots need not be the same, so they must be coupled through the common coefficients of \(Q\), not by pretending that one root witnesses both derivatives. No contradiction from this pair has yet been proved.
