@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""All-positive-multiplicity resultant certificates for deficiencies <= 5.
+"""All-positive-multiplicity resultant certificates for deficiencies <= 6.
 
 Requires sympy==1.14.0. All polynomial arithmetic and divisor checks are
 exact. This proves coprimality for every positive integer M in the finite
@@ -96,8 +96,8 @@ def primitive_resultant(delta: int, mask: int):
 
 def audit(max_delta: int):
     """Check all nonzero binary words with final digit zero."""
-    if not 2 <= max_delta <= 5:
-        raise ValueError("--max-delta must be in the proved range 2..5")
+    if not 2 <= max_delta <= 6:
+        raise ValueError("--max-delta must be in the proved range 2..6")
 
     summaries = defaultdict(lambda: {"words": 0, "divisors": 0, "max_deg": 0})
     records = []
