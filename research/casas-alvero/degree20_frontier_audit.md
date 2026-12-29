@@ -121,4 +121,4 @@ The exhaustive refinement is [degree20_joint_three_prime_root_count.py](degree20
 | 5 | 5 |
 | 6 | 5 |
 
-The (M=6) lower bound improves from five? The two-prime matrix alone only gave four; the (p=19) singleton raises it to five. Thus **every hypothetical degree-20 counterexample has at least five distinct roots**, and the (M\le4) cases have at least seven. The bounds are sharp for the three-prime marginal constraints alone, not asserted to be realized by CA polynomials. This is a stronger necessary condition, not a contradiction.
+The (M=6) lower bound improves from four to five: the two-prime matrix alone gave four; the (p=19) singleton raises it to five. Thus **every hypothetical degree-20 counterexample has at least five distinct roots**, and the (M\le4) cases have at least seven. The bounds are sharp for the three-prime marginal constraints alone, not asserted to be realized by CA polynomials. This is a stronger necessary condition, not a contradiction.
