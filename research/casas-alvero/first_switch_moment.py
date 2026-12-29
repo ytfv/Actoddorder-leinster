@@ -92,9 +92,39 @@ def verify_second_moment_near_misses(max_t: int = 15) -> tuple[int, int]:
     return checked_polynomials, checked_derivatives
 
 
+
+def verify_unequal_multiplicity_cancellation() -> None:
+    """Check a q=s=3 first-switch pattern with unequal multiplicities."""
+    f_expr = sp.expand(X * (X - 1) ** 2 * (X**2 + 2 * X + 3))
+    f = sp.Poly(f_expr, X, domain=sp.QQ)
+    roots_with_multiplicity = [
+        (sp.Integer(1), 2),
+        (-1 + sp.sqrt(2) * sp.I, 1),
+        (-1 - sp.sqrt(2) * sp.I, 1),
+    ]
+
+    moments = [
+        sp.simplify(sum(m * root**j for root, m in roots_with_multiplicity))
+        for j in (1, 2, 3)
+    ]
+    assert moments == [0, 0, 12]
+
+    # The first-switch derivative has no common root with f.
+    h2 = hasse_derivative(f, 2)
+    assert h2 == sp.Poly(10 * X**3 - 4, X, domain=sp.QQ)
+    assert sp.gcd(f, h2).degree() == 0
+
+    # Every other proper Hasse order has a common root: 1 for k=1,
+    # and 0 for k=3,4.
+    assert hasse_derivative(f, 1).eval(1) == 0
+    assert hasse_derivative(f, 3).eval(0) == 0
+    assert hasse_derivative(f, 4).eval(0) == 0
+
+
 def main() -> None:
     q_count = verify_first_switch_near_misses()
     t_count, derivative_count = verify_second_moment_near_misses()
+    verify_unequal_multiplicity_cancellation()
     print(
         "PASS: first-switch near-miss family; "
         f"{q_count} exact QQ polynomials (q=2..20)"
@@ -104,6 +134,7 @@ def main() -> None:
         f"{t_count} exact QQ polynomials and {derivative_count} "
         "proper Hasse-derivative gcd checks (t=1..15)"
     )
+    print("PASS: unequal-multiplicity q=s=3 cancellation near-miss")
 
 
 if __name__ == "__main__":
