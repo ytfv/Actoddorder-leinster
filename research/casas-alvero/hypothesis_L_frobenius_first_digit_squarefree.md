@@ -69,3 +69,16 @@ The first term has no coefficients below Et; the second divided by p has residue
 s >= min(Et,Q-E), and if p|t then s>=Et.
 ```
 (If Tbar is zero use s=infinity.) This bounds the full multiplicity of the reduction of an irreducible repeated factor, not just one local ramification index. For s<Q/2, E<=Q/t implies E<=s/t; if s>=Q/2 either E<=s/t or E>=Q-s. Same argument applies to any monic S with S² dividing P, taking t=2 and E=mult_beta(Sbar). **In characteristic 2 one always gets Sbar² dividing Tbar**, with no threshold s<Q/2. This yields a stronger total repeated-square-factor bound for dyadic cases. For general primes, use the stated alternatives, and the normalized derivative gives E(t-1)<=mult_beta((P'/n)bar). Factor Fbar over the finite residue field; at each irreducible residue factor the allowed exponents E are bounded integers, giving finite possibilities for the degree of repeated H. Intersect possible degree sets across all p|n. The higher-digit inequality applies with E as above since any local ramification index e<=E. This is an exact further obstruction, not universal elimination.
+
+
+## All-digit coefficient restrictions
+Hensel isolate the entire residue cluster G, monic degree Q with reduction Y^Q over an unramified lift b. If H_beta^t divides G and E=deg H_beta, write H_beta=Y^E+p h, G/H_beta^t=Y^(Q-Et)+p u. Expansion gives
+```
+G=sum_{l=0}^t binom(t,l)p^l Y^(E(t-l))h^l (Y^(Q-Et)+p u).
+```
+Thus its Taylor coefficient at i<Q has valuation at least the minimum of the following two finite sets (omit terms whose condition fails):
+```
+l+v_p binom(t,l),      for i>=Q-E l;
+l+1+v_p binom(t,l),    for i>=E(t-l).
+```
+These bounds are nonincreasing with i, so are also lower bounds on corresponding Taylor coefficients of the full P=G times integral exterior factor. In particular for aggregate square S² with local degree E, at odd p every coefficient with i<min(E,Q-2E) has valuation >=3. At p=2 this improves to i<min(2E,Q-2E). Hence actual val2 low coefficients can reject candidate repeated-factor degrees even when first-digit tests survive. This expansion is exact for every t and every digit; coefficientwise lower bounds alone need not be sufficient for excluding all words. No universal termination proof.
