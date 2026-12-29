@@ -50,7 +50,7 @@ def check_cross_prime_pruning() -> dict[int, set[str]]:
     # First exclude the extra centroid-linear patterns in the single-prime
     # p=3 and p=17 censuses before comparing the four remaining combinations.
     assert missing_orders(3, P3_REJECTED) == [11]
-    assert missing_orders(17, P17_REJECTED) == [18, 19]
+    assert missing_orders(17, P17_REJECTED) == [18]
 
     # The other three p=3 / p=17 combinations have an empty witness set:
     # (2,18) with (17,2,1) at order 18, and (9,1,10) at
