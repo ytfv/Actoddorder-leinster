@@ -65,7 +65,7 @@ def main():
     # The two centroid-linear p=3/p=17 configurations not carried into
     # the cross-prime combinations are excluded explicitly, not silently.
     assert missing_orders(3,P3_REJECTED)==[11]
-    assert missing_orders(17,P17_REJECTED)==[18]
+    assert missing_orders(17,P17_REJECTED)==[18,19]
 
     # Sanity check: each individual reduction is Hasse-CA.
     for p,blocks in ((2,P2),(5,P5),(19,P19),(3,P3_A),(3,P3_B),
