@@ -90,7 +90,7 @@ class Degree20SixRootProfile15Tests(unittest.TestCase):
         )
         for assignment in cases:
             with self.subTest(assignment=assignment):
-                unit, _ = modular_unit_certificate(equations, assignment, 101)
+                unit, _ = modular_unit_certificate(equations, assignment, 103)
                 self.assertTrue(unit)
 
     def test_all_522_normalized_witness_systems_have_certificates(self):
