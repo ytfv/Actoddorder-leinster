@@ -1,6 +1,6 @@
 # Scale audit: the current p-adic cluster lower bound is below the archimedean loss
 
-**Purpose:** Quantify exactly why the existing cluster-depth/product-formula estimate and the all-anchor \(4n/\log2\) archimedean comparison do not yet contradict each other. This is a bound on the displayed necessary-condition expression, not a new restriction on actual CA polynomials.
+**Purpose:** Quantify exactly why the existing cluster-depth/product-formula estimate and the all-anchor \(2n/\log(3/2)\) archimedean comparison do not yet contradict each other. This is a bound on the displayed necessary-condition expression, not a new restriction on actual CA polynomials.
 
 Let \(m_1,\ldots,m_r\) be the positive root multiplicities of a nontrivial degree-\(n\) polynomial, \(r\ge2\), and put
 \[
@@ -55,9 +55,9 @@ L_{\rm cl}\le
 \end{cases}
 \tag{5}
 \]
-For even \(n\ge4\), the first line is at most \(\log n+\frac13\log2\). Since \(\frac13\log2<\log4<\log(4/\log2)\), this is strictly below \(\log(4n/\log2)\). For odd \(n\ge5\), the second line is less than \(\log n<\log(4n/\log2)\); the remaining case \(n=3\) is immediate. Consequently
+For even \(n\ge4\), the first line is at most \(\log n+\frac13\log2\). Since \(\frac13\log2<\log4<\log(4/\log2)\), this is strictly below \(\log(2n/\log(3/2))\). For odd \(n\ge5\), the second line is less than \(\log n<\log(2n/\log(3/2))\); the remaining case \(n=3\) is immediate. Consequently
 \[
-\boxed{L_{\rm cl}<\log(4n/\log 2)\qquad(n\ge3).}
+\boxed{L_{\rm cl}<\log(2n/\log(3/2))\qquad(n\ge3).}
 \tag{6}
 \]
 
@@ -66,7 +66,7 @@ For even \(n\ge4\), the first line is at most \(\log n+\frac13\log2\). Since \(\
 The all-anchor diameter estimate gives
 \[
 0\le h_{\rm diam}(\mathrm{Roots}(f))
-      -h_{\rm diam}(W_\alpha)\le\log(4n/\log 2),
+      -h_{\rm diam}(W_\alpha)\le\log(2n/\log(3/2)),
 \]
 where \(W_\alpha\) is a selected witness skeleton, and the product formula gives \(h_{\rm diam}(W_\alpha)\ge0\) whenever it contains at least two distinct labels. Combining this with the current coarse layered cluster lower bound \(h_{\rm diam}(\mathrm{Roots}(f))\ge L_{\rm cl}\) cannot yield a contradiction: (6) shows that the lower bound never exceeds the entire allowed archimedean loss.
 
