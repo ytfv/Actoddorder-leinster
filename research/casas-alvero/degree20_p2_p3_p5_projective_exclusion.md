@@ -135,6 +135,15 @@ The complete cross-prime and projective checks run with:
 
 The first script recomputes the p=2/p=3/p=5 residue compatibility; the second builds the homogeneous forms and recomputes all four chart Gröbner bases for every high-order witness pattern. The associated GitHub Actions workflow runs both scripts and uploads the per-pattern certificate index.
 
+
+## 7. Independent characteristic-zero Gröbner route
+
+The same multiplicity profile now has a second, independent proof route in `degree20_six_root_moment_audit.py` and `degree20_six_root_groebner_moment.py`. This route does not use prime-field projective transfer for the final four equations. It fixes the second simple root to (1) by an ordinary characteristic-zero affine scaling, eliminates the final root using the centroid relation, and expresses the Hasse equations through weighted moments and Newton identities. The audit checks all 24 moment/direct-Hasse identities exactly over (mathbb Q) and verifies the symmetry exchanging the two multiplicity-5 roots.
+
+There are (6^4=1296) witness assignments for orders (18,17,16,15). Quotienting by the simultaneous swap of the two multiplicity-5 roots leaves 776 representatives. For each representative the moment script asks SymPy's exact F5B Gröbner implementation over (mathbb Q[u,v,w]) for the reduced basis and requires it to be exactly ({1}). If all 776 systems pass, that is a direct characteristic-zero exclusion of this profile, without any prime-per-assignment transfer in the final step. The new Actions workflow runs a moment-identity audit and divides the 776 systems into 16 deterministic shards.
+
+**Status of this route:** the 776-system exact scan has been added to CI, but its shards have not yet all reported success. Do not treat this as a completed exclusion until all 16 shards pass. It remains conditional on the upstream reduction to this profile and on the validity of the simple-centroid/two-simple-root input. Unlike the finite-field route above, the final ideal computations are over (mathbb Q); they are still computer algebra evidence rather than Lean-checked Buchberger certificates.
+
 ## 6. What remains open
 
 This is a genuine exclusion for one multiplicity profile, conditional on the stated inputs. It is not a degree-20 proof. The remaining global work includes:
