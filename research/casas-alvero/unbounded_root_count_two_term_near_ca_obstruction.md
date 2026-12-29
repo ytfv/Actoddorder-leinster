@@ -255,6 +255,12 @@ P_q=X^q,\qquad P_{qp^b}=X^{qp^b},\qquad P_D=X^D-1.
 \]
 So this near-CA model survives not only the first quotient marker but also the later \(p^{v_p(N-1)}\)-marker: the first two are witnessed at the heavy root, while the critical nonzero-residue marker is precisely the one failed in characteristic zero.
 
+For an arbitrary characteristic-zero lift with this exact first residue profile and deficiency \(D\), the zero residue block has total mass \(qa=n-D=M\). A maximum-multiplicity root must lie in that block, and its multiplicity already exhausts the block mass; hence it is the **only** root label reducing to zero. The two nonzero quotient derivatives above therefore force their original witnesses to be this same exact maximum root. In coordinates where that root is zero, this gives the exact coefficient identities
+\[
+b_q=P_q(0)=0,\qquad b_{qp^b}=P_{qp^b}(0)=0.
+\]
+The critical witness for \(k=D\), by contrast, must reduce to one of the nonzero \(d\)-th-root classes.
+
 This does not establish the same Appell formulas for an arbitrary lift. The binomial-kernel freedom above is why the general problem remains: the quotient forces the two marked witnesses to reduce to the heavy class, but the many coefficients invisible in \(\bar f\) can still alter the intervening Appell polynomials. A successful lift argument must control those coefficients together with the final nonzero-class witness.
 
 ## 4. An infinite family clearing the recorded prime-power deficiency tests
