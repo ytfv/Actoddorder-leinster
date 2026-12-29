@@ -33,7 +33,7 @@ The published support reductions are important here:
 - The one-nonzero-witness case (all surviving conditions use the same nonzero root) is excluded in characteristic zero by the descent-set/MacMahon determinant argument in Marashdeh.
 - The two-element support case \(|S|=2\) is excluded by Marashdeh's two-support theorem.
 
-A hypothetical counterexample must therefore have at least three distinct nonzero recycled roots in total when the translated root \(0\) is counted, and support size at least \(3\). The first remaining support size is \(|S|=3\). For this note we address the subcase with exactly two distinct nonzero witness roots; this is \(t=2\) in Marashdeh's notation. The case of three distinct nonzero witness roots is **not** covered.
+A hypothetical counterexample must therefore use at least three distinct recycled roots in a minimal witness set; one is the translated root \(0\), so at least two are nonzero. The support-size restriction gives \(|S|\ge3\). The first remaining support size is \(|S|=3\). For this note we address the subcase with exactly two distinct nonzero witness roots; this is \(t=2\) in Marashdeh's notation. The case of three distinct nonzero witness roots is **not** covered.
 
 ## 2. Triangular coefficient recurrence
 
