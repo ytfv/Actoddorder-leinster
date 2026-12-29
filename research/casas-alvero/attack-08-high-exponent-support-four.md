@@ -1,6 +1,6 @@
 # Degree 20: exact support-four high-exponent families
 
-**Status:** exact characteristic-zero elimination of 54 four-element coefficient supports. No global root-multiplicity bound, p-adic hypothesis, or finite-field specialization is used. This is a finite family exclusion, not a theorem for all 3,060 support-four cases and not a proof of degree 20.
+**Status:** exact characteristic-zero elimination of 65 four-element coefficient supports. No global root-multiplicity bound, p-adic hypothesis, or finite-field specialization is used. This is a finite family exclusion, not a theorem for all 3,060 support-four cases and not a proof of degree 20.
 
 ## 1. Coordinate convention and support list
 
@@ -19,7 +19,7 @@ f(X) = X^20 + sum_{m in S} a_m X^(20-m).
 
 Thus exponent support {r,s,t,u} corresponds to centred support {20-u,20-t,20-s,20-r}.
 
-The exact calculation covers three families:
+The exact calculation covers five families:
 
 - {r,s,t,u} = {1,2,3,u}, for u=4,...,18: 15 supports;
 - {r,s,t,u} = {1,2,4,u}, for u=5,...,18: 14 supports;
@@ -33,7 +33,7 @@ In centred-support notation these are respectively:
 - S = {20-u,15,18,19}, with 20-u in {2,...,14};
 - S = {20-u,14,18,19}, with 20-u in {2,...,13}.
 
-They are 54 of the binomial(18,4)=3,060 possible support-four sets.
+They are 65 of the binomial(18,4)=3,060 possible support-four sets.
 
 ## 2. Why the elimination covers every witness pattern
 
@@ -149,7 +149,31 @@ B = -5*c - 19 + (u-1)*T.
 
 For each u=7,...,18, the remaining order-2 and order-6 resultants in QQ[c] have degrees 24 and 20 and gcd 1. Hence the coincident-witness branch is impossible too. The symbolic scan checks the Cramer identities, determinant, singular gcd, resultant gcd and degrees, and the z=1 solution for every member of the family.
 
-## 7. Reproduction and scope
+## 7. Family {1,2,7,u}, 8 <= u <= 18
+
+For each of these 11 supports, direct exact calculations at both endpoints u=8 and u=18 agree with the following invariant resultant pattern; the CI scan recomputes each intermediate support separately:
+
+```
+Delta(z) = z*(z-1)^2*(z^4+2*z^3+3*z^2+4*z+5)
+gcd(Delta,A0,B0,C0) = z*(z-1)^2
+degree(R_2) = 591
+degree(R_7) = 491
+gcd(R_2,R_7) = z^33*(z-1)^66*(z^4+2*z^3+3*z^2+4*z+5)^13.
+```
+
+The quartic factor of the resultant gcd is also a factor of Delta, but is absent from the singular-consistency gcd. Thus it contributes no singular solutions. Away from Delta=0, the only possible common resultant roots are z=0 and z=1; zero is impossible because the order-u witness is nonzero, and z=1 is handled separately.
+
+At z=1, with T=binomial(20,u) and c=C, the equations give
+
+```
+D = -T
+A = 5*c + 18 - (u-2)*T
+B = -6*c - 19 + (u-1)*T.
+```
+
+For u=8 and u=18, direct exact rational resultants in orders 2 and 7 have degrees 25 and 20 and gcd 1. The full 11-case CI scan checks the same identities, degree data, and coincident-branch gcd for every u=8,...,18. A separate second-CAS audit remains desirable.
+
+## 8. Reproduction and scope
 
 Run the full 54-support scan from the repository root:
 
@@ -170,6 +194,6 @@ Write the per-support certificate index:
 python research/casas-alvero/degree20_support_four_high_exponent_families.py --json degree20_support_four_high_exponent_families.json
 ```
 
-The implementation uses exact SymPy polynomial resultants and gcds over ZZ and QQ, and checks the Cramer identities and coincident-branch equations symbolically. The original 42-case calculation was separately rerun with direct rational resultants and gcds. The added 12-case family is now included in the same exhaustive symbolic regression and CI run; a second computer-algebra system audit of this new family remains desirable.
+The implementation uses exact SymPy polynomial resultants and gcds over ZZ and QQ, and checks the Cramer identities and coincident-branch equations symbolically. The original 42-case calculation was separately rerun with direct rational resultants and gcds. The added 12-case and 11-case families are included in the exhaustive symbolic regression and CI run; a second computer-algebra system audit of these new families remains desirable.
 
-This direct characteristic-zero elimination excludes all witness patterns for these 54 support sets, including the three- and four-distinct-nonzero-witness cases. It is not conditional on Jandhyala's claimed multiplicity bound M<=6, and it does not rely on finite-field specialization. The other 3,006 support-four sets are addressed separately by the all-roots valuation descent and residual-support sieve in Attack 07 / Audit 07; support sizes five and above remain open in this research line, as does the unrestricted Casas-Alvero conjecture.
+This direct characteristic-zero elimination excludes all witness patterns for these 65 support sets, including the three- and four-distinct-nonzero-witness cases. It is not conditional on Jandhyala's claimed multiplicity bound M<=6, and it does not rely on finite-field specialization. The other 2,995 support-four sets are addressed separately by the all-roots valuation descent and residual-support sieve in Attack 07 / Audit 07; support sizes five and above remain open in this research line, as does the unrestricted Casas-Alvero conjecture.
