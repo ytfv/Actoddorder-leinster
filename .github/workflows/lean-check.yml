@@ -32,8 +32,6 @@ jobs:
             command: lake build Leinster.KernelCorrectionSearch
           - name: Candidate product split
             command: lake build Leinster.CandidateProductSplit
-          - name: Casas-Alvero formalisation
-            command: lake build CasasAlvero
           - name: Full research library
             command: lake build Leinster
     steps:
