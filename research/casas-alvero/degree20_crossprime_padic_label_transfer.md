@@ -103,7 +103,7 @@ The residue coordinates and even the maximizing pair can vary with \(p\); only t
 
 ## 4. What the finite certificates do and do not prove
 
-The Lean module \`Degree20CrossPrimeWitnessSieve.lean\` checks the Hasse evaluations and the resulting label intersections for the residue models specified in the research branch. The independent SymPy program then checks the 24 characteristic-zero witness systems left by those intersections.
+The Lean module \`Degree20CrossPrimeWitnessSieve.lean\` checks the Hasse evaluations and the resulting label intersections for the residue models specified in the research branch. The independent SymPy program `degree20_six_root_crossprime_direct_exact_audit.py` then checks the 24 characteristic-zero witness systems left by those intersections, directly constructing the polynomial in the affine chart \\(C=0,A=1\\) and including all four Hasse incidences at orders 18, 17, 16 and 15 in each ideal. In a local exact run with grevlex order, all 24 reduced Gröbner bases are \\(\\{1\\}\\); this PR's Actions job is the reproducible CI check.
 
 The finite computations do **not** prove the preceding existence/transfer argument. The precise formal theorem still needed is:
 
