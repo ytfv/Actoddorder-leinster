@@ -3,8 +3,8 @@
 For the nine supports with H_2(1)/19 nonzero, the Newton polygon gives
 17 shifted roots of valuation 1/17. Their leading residues are a common
 scalar times mu_17. The exact linear Taylor equation for G=f(1)/19 is
-checked in F_19^8; the quadratic Taylor equation eliminates the remaining
-six cases. Together with the two-value exclusion, this removes all nine
+checked in F_19^8; the quadratic and cubic Taylor equations eliminate the remaining
+six cases. Together with the exclusion of assignments in {1,x}, this uses at least two distinct non-1 witnesses and removes all nine
 H_2-unit supports. Five H_2-constant-zero supports remain.
 """
 from itertools import product
@@ -236,7 +236,7 @@ def linear_assignments(g):
         exponent = last[target]
         if exponent:
             distinct.add(exponent - 1)
-        if len(distinct) + free >= 3:
+        if len(distinct) + free >= 2:
             count += 1
     return count, free
 
