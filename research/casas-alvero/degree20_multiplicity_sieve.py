@@ -146,8 +146,8 @@ def sieve(m: int) -> dict:
 
 
 # Source-reported first-stage Check 2 counts from Jandhyala's preprint.
-# For m=9 the 5,427 raw labels include 2,268? No: 3,159 are used after
-# the forced s_9 != 0 restriction. For m=10 the index 15 is omitted from J.
+# For m=9, 5,427 raw labels reduce to 3,159 used labels after the
+# forced s_9 != 0 restriction. For m=10 the index 15 is omitted from J.
 CONTROL = {
     7: (226, 47319, 153),
     8: (119, 15471, 72),
