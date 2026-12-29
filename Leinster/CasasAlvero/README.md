@@ -159,3 +159,8 @@ of the multiple-witness cases.
 
 Both exact scans are wired into
 [casas-alvero-exact-scans.yml](../../.github/workflows/casas-alvero-exact-scans.yml).
+
+
+## Three-block witness reduction
+
+The restricted three-consecutive-witness-block argument and its exact limitations are recorded in [attack-05-three-block-exclusion.md](../../research/casas-alvero/attack-05-three-block-exclusion.md). The auxiliary inequalities are compiled by the isolated target `lake build CasasAlvero`; this does not formalise the repeated-integration argument or prove the general conjecture.
