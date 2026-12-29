@@ -357,7 +357,7 @@ No claim is made that (14) proves \(\delta<q\), where \(q\) is the largest prime
 
 The shifted-support matching can be combined with the variance contraction of archimedean_witness_variance.md to obtain a stronger bound on the *whole determinant*, not merely on individual witness positions. This is uniform in \(r\).
 
-Let \(\alpha\) be a maximum-multiplicity root, with multiplicity \(M=n-\delta\). Fix one high-order witness label for each \(k=1,\ldots,\delta\), and let \(S'\) be the set of distinct nonmaximum root labels that occur among those witnesses. Put
+Let \(\alpha\) be a maximum-multiplicity root, with multiplicity \(M=n-\delta\). Fix one high-order witness label for each \(k=1,\ldots,\delta\), and let \(S'\) be the set of distinct root labels other than the chosen anchor \(\alpha\) that occur among those witnesses (this includes any other root of multiplicity \(M\)). Put
 \[
 T=\sum_{i\in S'}m_i,\qquad u=\delta-T.
 \]
