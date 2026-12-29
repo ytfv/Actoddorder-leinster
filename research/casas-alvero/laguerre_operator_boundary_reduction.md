@@ -1,0 +1,85 @@
+# Boundary normalization and the Laguerre operator
+
+**Purpose.** Recast the unrestricted many-interior-root problem as a stability/interpolation problem for one degree-δ polynomial. This is an exact reduction, not a proof of the remaining interpolation statement.
+
+## 1. Boundary normalization
+
+Let f be a nontrivial monic Casas–Alvero polynomial of degree n, and let A be a root of maximum multiplicity M on the boundary of the convex hull of the roots. Such a boundary maximum exists whenever there are at least two distinct interior root labels: the pairwise Pascal inequality gives m_i+m_j≤M for any two interior labels, so neither can have multiplicity M.
+
+Translate A to 0. Choose a supporting line through 0 and rotate coordinates so all roots lie in the closed right half-plane. Then
+\[
+f(z)=z^M g(z),\qquad \deg g=\delta=n-M,\quad g(0)\ne0.
+\]
+All roots of g lie in the closed right half-plane. By the boundary-witness lemma, no derivative f^(q), q≥M, has a root on the supporting line: a common root there would force multiplicity at least q+1>M. Gauss–Lucas puts every root of f^(q) in the closed right half-plane, hence every root of f^(q) for q≥M is in the open right half-plane.
+
+The centroid c of the roots of f is a root of f because it is the unique root of f^(n−1); it is not on the supporting line, so c is a root of g in the open right half-plane. Every high-order CA witness is also a root of g in the open right half-plane.
+
+## 2. Exact Laguerre-operator identity
+
+Let E=zD be the Euler differential operator. For every polynomial g,
+\[
+\boxed{D^M(z^M g)=\prod_{j=1}^{M}(E+j)g.}
+\tag{1}
+\]
+Proof on monomials: for g(z)=z^\ell, both sides equal
+\[
+\frac{(M+\ell)!}{\ell!}z^\ell
+=\prod_{j=1}^{M}(\ell+j)z^\ell.
+\]
+Write
+\[
+h:=f^{(M)}=L_Mg,\qquad L_M:=\prod_{j=1}^{M}(E+j).
+\]
+Then for every s=0,…,δ−1,
+\[
+h^{(s)}=f^{(M+s)}
+\]
+has a common root with g. In other words, there must be a finite set C of roots of g in the open right half-plane such that
+\[
+\boxed{\forall s\in\{0,\ldots,\delta-1\},\quad
+\exists c_s\in C:\ h^{(s)}(c_s)=0,\quad h=L_Mg.}
+\tag{2}
+\]
+The centroid c is one of the roots of g and is the centroid of h as well. Indeed, if g is monic and its roots sum to nc, the coefficients of z^δ and z^(δ−1) are multiplied by (δ+1)_M and (δ)_M respectively under L_M, whose ratio is δ/(δ+M)=δ/n; hence the roots of h sum to δc. Thus h^(δ−1)(c)=0, as required by (2).
+
+This formulation retains the crucial half-plane geometry and all marked derivative witnesses. It does not replace them by an unmarked root-count profile.
+
+## 3. Hostile test: a tempting stronger lemma is false
+
+A tempting shortcut would be to claim that g and L_Mg are always coprime when the roots of g lie in the right half-plane and the centroid c of f is a root of g. This is false, even with all roots positive real.
+
+Let
+\[
+s_0=\frac{299+11\sqrt{65}}{98},\qquad
+g(z)=(z-1)(z^2-4z+s_0).
+\]
+Since 0<s_0<4 and s_0\ne3, the three roots 1 and 2±√(4−s_0) are distinct and positive. Their sum is 5. With M=2 and f(z)=z^2g(z), the degree is n=5 and the centroid is 1, which is a root of g.
+
+The operator gives
+\[
+h=L_2g=20z^3-60z^2+6(4+s_0)z-2s_0.
+\]
+Direct exact resultants are
+\[
+\operatorname{Res}_z(g,h)
+=16s_0(s_0-4)(49s_0^2-299s_0+416)=0,
+\]
+but
+\[
+\operatorname{Res}_z(g,h')
+=216(s_0-6)(81s_0^2-392s_0+336)\ne0.
+\]
+The last inequality is exact: the quadratics 49s²−299s+416 and 81s²−392s+336 are coprime, and s_0 is not 6. Also h''(z)=120(z−1), so h'' shares the centroid root 1 with g.
+
+Thus this f has a double boundary root at 0, three simple positive interior roots, and:
+- f''=h shares a root with f;
+- f'''=h' shares no root with f;
+- f''''=h'' shares the centroid root 1 with f.
+
+It is not a Casas–Alvero counterexample: the middle derivative order is missing. It is an exact counterexample to the shortcut “one high derivative sharing a root with g is impossible,” and shows why the *entire consecutive witness family* in (2) must be used.
+
+## 4. Precise remaining obstacle
+
+The unrestricted problem is reduced here to excluding nonconstant g with roots in a closed half-plane, at least one selected root in its open half-plane, and h=L_Mg such that every derivative h^(s), s=0,…,δ−1, shares a root with g in the open half-plane, together with the centroid constraint above.
+
+A viable proof must use the whole marked sequence c_0,…,c_(δ−1), not just gcd(g,h), root multiplicity profiles, or the fact that h is half-plane-rooted. The exact example in §3 rules out the first of those shortcuts. No general multipoint interpolation theorem has been proved here; no Lean formalization or full Casas–Alvero proof is claimed.
