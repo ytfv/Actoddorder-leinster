@@ -1,5 +1,9 @@
 import unittest
 
+from degree20_six_root_profile15 import (
+    canonical_witness_assignments,
+    valid_witness_assignments,
+)
 from degree20_six_root_profile_sweep import (
     chart_system_counts,
     charted_profiles,
@@ -41,6 +45,14 @@ class Degree20SixRootProfileSweepTests(unittest.TestCase):
             len(charted_profiles((1, 1, 1, 1, 2, 14))),
             7,
         )
+
+    def test_profile14_chart_assignment_counts(self):
+        chart_one = (1, 1, 1, 1, 2, 14)
+        chart_two = (1, 2, 1, 1, 1, 14)
+        self.assertEqual(len(canonical_witness_assignments(chart_one)), 776)
+        self.assertEqual(len(valid_witness_assignments(chart_one)), 776)
+        self.assertEqual(len(canonical_witness_assignments(chart_two)), 371)
+        self.assertEqual(len(valid_witness_assignments(chart_two)), 371)
 
     def test_full_frontier_count_is_exact(self):
         summary = enumeration_summary()
