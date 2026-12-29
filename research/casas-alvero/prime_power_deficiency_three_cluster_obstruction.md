@@ -1,6 +1,6 @@
 # Prime-power obstruction at deficiency \(q+1\)
 
-**Status:** Exact all-degree p-adic lift obstruction, using the cluster-depth theorem in \`padic_cluster_depths.md\). It excludes the next case after the two-block endpoint obstruction in \`prime_power_deficiency_two_cluster_obstruction.md\). It is not a proof of the unrestricted Casas–Alvero conjecture.
+**Status:** Exact all-degree p-adic lift obstruction, using the cluster-depth theorem in `padic_cluster_depths.md\). It excludes the next case after the two-block endpoint obstruction in `prime_power_deficiency_two_cluster_obstruction.md\). It is not a proof of the unrestricted Casas–Alvero conjecture.
 
 ## Theorem
 
@@ -14,7 +14,7 @@ Let \(q=p^a\parallel n\) be any exact prime-power divisor of \(n\). Then
 \]
 Together with the established p-adic lower bound \(\delta\ge q\) and the earlier exclusion \(\delta\ne q\), this gives \(\delta\ge q+2\) whenever \(q\) is the prime power under consideration and \(\delta\) is in this endpoint range.
 
-The proof uses only the two zero-cover equations \(Y_q=0\) and \(Y_{q+1}=0\), after the standard algebraization and p-adic normalization from \`padic_cluster_depths.md\).
+After the standard algebraization, normalization, and cluster theorem from `padic_cluster_depths.md` have been applied to the full Casas--Alvero configuration, the new lift-level step uses the two marked zero-cover equations \(Y_q=0\) and \(Y_{q+1}=0\).
 
 ## 1. The two p-adic blocks
 
@@ -22,7 +22,7 @@ Assume for contradiction that \(\delta=q+1\). Write
 \[
 n=qm,\qquad u=m-1,\qquad M=qu-1.
 \]
-Since \(q\ge2\), we have \(q\le\delta<2q\). The cluster theorem at the depth \(\lambda_a\) from \`padic_cluster_depths.md\` partitions the roots into blocks whose total multiplicities are divisible by \(q\). The block \(A\) containing a root \(\alpha\) of multiplicity \(M\) has weight \(n-q=qu\); the complementary block \(B\) has weight \(q\). There are exactly two blocks.
+Since \(q\ge2\), we have \(q\le\delta<2q\). The cluster theorem at the depth \(\lambda_a\) from `padic_cluster_depths.md` partitions the roots into blocks whose total multiplicities are divisible by \(q\). The block \(A\) containing a root \(\alpha\) of multiplicity \(M\) has weight \(n-q=qu\); the complementary block \(B\) has weight \(q\). There are exactly two blocks.
 
 The weight of \(A\) is \(M+1\). Consequently \(A\) consists of precisely:
 - one root \(\alpha\) of multiplicity \(M=qu-1\);
@@ -258,7 +258,7 @@ This argument does **not** handle \(\delta=q+s\) for \(s\ge2\). In that range th
 
 ## Repository dependencies
 
-- \`padic_cluster_depths.md\`: ramification-independent p-adic cluster divisibility and normalization.
-- \`prime_power_deficiency_two_cluster_obstruction.md\`: two-block structure, order-\(q\) witness localization, and the separate exclusion of \(\delta=q\).
-- \`all_root_pairwise_witness_load.md\`: exact characteristic-zero witness-load constraints; not required for this proof.
-- \`run_length_cluster_obstruction.md\`: explains why block masses and count-only witness allocations do not force long consecutive witness runs.
+- `padic_cluster_depths.md`: ramification-independent p-adic cluster divisibility and normalization.
+- `prime_power_deficiency_two_cluster_obstruction.md`: two-block structure, order-\(q\) witness localization, and the separate exclusion of \(\delta=q\).
+- `all_root_pairwise_witness_load.md`: exact characteristic-zero witness-load constraints; not required for this proof.
+- `run_length_cluster_obstruction.md`: explains why block masses and count-only witness allocations do not force long consecutive witness runs.
