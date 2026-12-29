@@ -208,7 +208,7 @@ def analyse_reduction(
 
 def analyse_order1_availability(
     reduction: Reduction,
-) -> tuple[int, int, int, Counter[int]]:
+) -> tuple[int, int, int, int, Counter[int]]:
     """Count profiles and marked choices compatible with the order-1 witness.
 
     Since the centroid is simple, an order-1 witness must be a non-centroid
