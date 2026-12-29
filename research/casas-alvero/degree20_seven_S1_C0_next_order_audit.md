@@ -4,8 +4,9 @@
 \(S_1=(3,4,10,12,14,15,19)\), this audit eliminates three of the four
 valuation-two leading charts left by
 [the first mixed-lift census](degree20_seven_S1_C0_mixed_lift_chart.py).
-One chart remains. This is progress on S1, not a complete S1 or
-degree-20 exclusion.
+At the stage recorded in this note, mask 14 remained; the follow-up
+[fourth-order audit](degree20_seven_S1_C0_mask14_fourth_order_audit.md)
+now excludes that final chart as well.
 
 ## 1. Setup and leading charts
 
