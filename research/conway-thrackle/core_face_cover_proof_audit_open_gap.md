@@ -44,6 +44,6 @@ This is a genuine constraint on degree-two chains, but it does not by itself bou
 - The branch-node classification in `crossing_core_face_cover_proof.md` is incomplete because it suppresses degree-two chains without proving they can be removed or normalized.
 - Consequently, the all-length core-face vertex-cover theorem and its “every other-lobe edge crosses the core” consequence should be treated as **unproved** until this gap is repaired.
 - This audit does not provide a counterexample to that theorem.
-- The separate (C_6) exact enumeration and its restricted contiguous-endpoint-block consequence remain unaffected.
+- The separate direct C6 core-face enumeration in `c6_core_face_direct_ribbon_audit.cpp` is an exact finite base-case certificate, and it validly excludes the contiguous-endpoint-block regime for C6∨Cq. The earlier two-sided full-face mask checker alone was not a core-face certificate; see `cofacial_cover_independent_audit.md` for the correction.
 
 A minimal repair target is now precise: classify all labelled dual trees (H) with the path-parity condition above, together with the requirement that all labels incident to a region node have their state differences in the same one of the two complementary projection spaces. One must then show that no such tree can carry a vertex cover, or find an actual crossing-order realization that disproves the proposed core-face theorem.
