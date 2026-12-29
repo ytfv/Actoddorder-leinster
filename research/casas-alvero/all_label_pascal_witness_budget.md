@@ -132,6 +132,19 @@ For \(t\ge2\), summing (1) over all pairs in \(I\) yields
 \]
 For \(t=2\), (8) says \(B\ge\delta\). Thus a maximum-multiplicity root cannot be interior when there are exactly two interior labels: if it were, the positive multiplicity of the other interior label would make \(B<\delta\). For \(t=3\), the new restriction is \(M+B\ge n/2\). For \(t\ge4\), this aggregate inequality is vacuous.
 
+### Hostile model for the witness-budget inequalities
+
+The pairwise budgets alone do not bound the interior-label count. For every (tge4), take a root configuration with three boundary labels at the vertices (1,omega,omega^2) of a triangle ((omega^3=1)), and (t) interior labels
+[
+0,quad epsilonzeta^0,ldots,epsilonzeta^{t-2},
+qquad zeta=e^{2pi i/(t-1)},
+]
+where (epsilon>0) is sufficiently small. Give the centroid label (0) multiplicity (2), and every other label multiplicity (1). The centroid is (0), since both the boundary triangle and the small regular ((t-1))-gon have sum zero. Here (n=t+4), (M=2), and (delta=t+2).
+
+As an abstract witness-count allocation, set (kappa_0=2), give one other interior label count (2), and give each of the remaining (t-2) interior labels count (1); assign (k=1) to (0), (k=2) to that second label, and distribute the remaining (k)'s to fill these counts. The counts sum to (delta). The values (m_i+kappa_i) are at most (4,3,2) on the interior labels and (1) on the boundary labels, so every pairwise budget (1) holds because (nge8).
+
+This is **not** asserted to be a Casas–Alvero polynomial or an actual realization of the higher-derivative witness incidences. It is a geometric/multiplicity/assignment model showing exactly that the pairwise budget inequalities, even with the centroid-root and multiplicity-two first-derivative witness built in, cannot by themselves control (t). The missing information is in the higher-derivative equations, not in further summation of (1).
+
 ## Exact audit and remaining obstacle
 
 The repository's pairwise_pascal_witness_certificate.py was rerun against the current checkpoint. It checked 11,736 relevant Pascal minors for all degree/multiplicity/assignment shapes through degree 10 using exact Bareiss integer elimination; every determinant was positive, the minimum was 1, and the largest matrix dimension was 10. This finite audit is reproducibility evidence only; the all-size result rests on the path-determinant proof above, not extrapolation from the search.
