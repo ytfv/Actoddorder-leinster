@@ -121,6 +121,8 @@ Several useful special cases follow.
    \]
    This limits the number of high derivatives that can be assigned to a maximum-multiplicity root.
 
+This top-order allocation statement is complementary to centroid_two_label_obstruction.md, which proves that a complete witness assignment across all derivative orders needs at least three distinct labels. The theorem here additionally controls every pair of root multiplicities and top-order witness counts.
+
 The theorem also gives a short proof that there are at least two interior root labels. The root of \(f^{(n-1)}\) is the centroid, and the CA condition makes it a root of \(f\); the centroid lies in the relative interior of the root hull. If it were the only interior root label, all \(\delta\) high-order witnesses would be assigned to it. Pair it in (1) with a maximum-multiplicity root (a different boundary label if the centroid itself has multiplicity \(M\)); the inequality would read \(M+m+\delta\le n=M+\delta\) for some \(m>0\), a contradiction.
 
 ## 5. Why this still does not settle the conjecture
@@ -136,6 +138,8 @@ These are all strictly inside the triangle, and the weighted centroid of the six
 K_p=\{1,2,3\},\qquad K_q=\{4,5,6\},\qquad K_r=\{7,8\}
 \]
 satisfies every pairwise inequality (1); boundary labels receive no witnesses. Thus the new inequalities, even with a centroid root and three interior labels, do not by themselves force a contradiction. This is an allocation model only, not a polynomial counterexample: it does not satisfy the derivative-witness equations.
+
+The live branch also records multipoint_pascal_extension_counterexample.md: the polynomial \(X^7-9X^4+8X\) shows that adding several root-value rows to a sparse Taylor support need not produce a full-rank interpolation matrix. That is a different warning from the count-level allocation model above; neither example is a Casas–Alvero counterexample.
 
 The exact remaining obstacle is to couple the *values* of the witnesses across at least three interior labels, not merely their counts. One needs an additional simultaneous interpolation determinant, a non-pairwise algebraic identity, or a genuinely lift-level cross-prime obstruction. The construction above prevents treating the pairwise inequalities as if they already supply that missing step.
 
