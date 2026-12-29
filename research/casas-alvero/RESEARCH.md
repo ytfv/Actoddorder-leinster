@@ -140,15 +140,11 @@ The project is running sustained active research every 30 minutes, using availab
 
 ## Correction: degree-20 support size five, 29 December 2026
 
-The initial all-unit \(p=19\) specialization was too restrictive: the four witnesses indexed by \(S\setminus\{19\}\) need not all reduce to \(1\). The correct reduction has \(\bar f=X(X-1)^{19}\), forces \(r_{19}\equiv1\pmod{19}\), and allows each of the other four witnesses to reduce independently to \(0\) or \(1\). Enumerating all 16 patterns, together with the necessary first-order condition \(\sum_{m\in S\setminus\{19\}}m b_m\equiv1\pmod{19}\), leaves **28** five-element supports, not five.
+A simple-root Hensel argument resolves the apparent witness-residue gap in the degree-20 five-support sieve. Modulo 19 the normalized polynomial is \(X(X-1)^{19}\). Since zero is a simple residue root and \(f(0)=0\) exactly, Hensel uniqueness forces any root reducing to zero to equal zero. A support-index derivative witness cannot equal zero because its derivative equation would force the corresponding nonzero coefficient to vanish. Therefore every support-index witness reduces to one; see [size5-first-order-audit.md](size5-first-order-audit.md).
 
-The corrected result is in [size5_filter.js](size5_filter.js), with an independent standard-library Python reproduction in [size5_residue_filter.py](size5_residue_filter.py) and the full audit in [size5_filter_audit.md](size5_filter_audit.md). CI now runs both exact residue enumerations. The earlier five-support list is superseded and must not be used as a necessary restriction. The 28 supports are only survivors of a necessary residue filter; none has been shown to occur, and the full degree-20 case remains open.
-
-The Taylor experiment in [size5_taylor.py](size5_taylor.py) is restricted and exploratory, not a proof of the remaining cases. The next step is to retain independent higher-order \(19\)-adic lifts for every unit-residue witness across all 28 supports and all admissible residue patterns.
-
-
-## Degree-20 coverage audit (03:29 UTC)
-
-- Added [degree20_frontier_audit.md](degree20_frontier_audit.md) to keep coefficient-support size distinct from root multiplicity. The current support result \(|S|\le5\) and Jandhyala's multiplicity theorem \(M\le6\) are different stratifications.
-- Jandhyala's December 2026 paper excludes root multiplicities 7 through 10 and proves \(M\le6\); the current multiplicity-six lifting checkpoint targets only the equality case \(M=6\). Even a successful exclusion of \(M=6\) would leave \(M=2,3,4,5\) to handle. No degree-20 solution is claimed.
-- The next complete degree-20 proof must cover every intersection of support and root-multiplicity strata, not just the current size-six or support-size-six calculations.
+The first-order all-unit recurrence, independently checked by [size5_first_order_audit.py](size5_first_order_audit.py) and the all-prime sieve in [size5_filter.js](size5_filter.js) / [size5_residue_filter.py](size5_residue_filter.py), leaves **five** degree-20 support-size-five candidates:
+\[
+\{3,4,10,18,19\},\ \{3,10,16,17,19\},\ \{4,5,10,17,19\},\
+\{4,10,12,17,19\},\ \{8,10,16,17,19\}.
+\]
+The earlier 28-case computation was an over-relaxation that allowed impossible residue-zero witnesses; it is superseded. These five supports remain only necessary-condition survivors. The subsequent Taylor and Hensel-lifting eliminations are still exploratory, and no degree-20 or unrestricted proof is claimed.
