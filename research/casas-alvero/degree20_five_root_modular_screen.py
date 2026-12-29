@@ -317,7 +317,7 @@ def main():
             })
         with open(args.json, "w", encoding="utf-8") as handle:
             json.dump(rows, handle, indent=2)
-            handle.write("\\n")
+            handle.write("\n")
         print("wrote", args.json)
 
 
