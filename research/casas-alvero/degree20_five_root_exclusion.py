@@ -7,10 +7,12 @@ that every multiplicity is at most 16, so Hasse derivative orders 16,17,18
 apply at every root without an external multiplicity bound.
 
 This script checks all 84 five-part multiplicity profiles, all 885 ordered
-tuples after quotienting permutations of the three free roots, and all 125
-witness assignments per tuple. Every ideal in Q[x,y] has Groebner basis
-{1}. The exclusion is exact and unconditional for the five-root case, but
-it is not a degree-20 or unrestricted Casas-Alvero proof.
+tuples after quotienting permutations of the three free roots, and all 32 canonical witness assignments per tuple. The normalization
+chooses the first non-centroid witness among orders 18,17,16 as the root
+scaled to 1; the all-centroid assignment is included separately. Every
+ideal in Q[x,y] has Groebner basis {1}. The exclusion is exact and
+unconditional for the five-root case, but it is not a degree-20 or
+unrestricted Casas-Alvero proof.
 """
 from __future__ import annotations
 
@@ -109,13 +111,30 @@ def witness_assignment_is_excluded(
     return any(poly.as_expr() == 1 for poly in basis.polys)
 
 
+
+def canonical_witness_assignments() -> list[tuple[int, int, int]]:
+    """Represent all 5^3 witness assignments after root normalization.
+
+    If any witness is non-centroid, relabel the witness for the first
+    derivative order (18, then 17, then 16) that uses a non-centroid root
+    as root 1, and scale it to 1. Earlier witness indices are 0; later
+    indices remain arbitrary. If all three use the centroid, choose any
+    non-centroid root as the normalized root. This gives 25+5+1+1=32
+    representatives, while ordered_five_root_cases ranges over all
+    multiplicity assignments to the normalized root.
+    """
+    assignments = [(1, j17, j16) for j17, j16 in product(range(5), repeat=2)]
+    assignments += [(0, 1, j16) for j16 in range(5)]
+    assignments += [(0, 0, 1), (0, 0, 0)]
+    return assignments
+
 def audit_case(
     multiplicities: tuple[int, int, int, int, int],
 ) -> tuple[int, list[tuple[int, int, int]]]:
     equations = root_difference_equations(multiplicities)
     failures = []
     checked = 0
-    for witnesses in product(range(5), repeat=3):
+    for witnesses in canonical_witness_assignments():
         checked += 1
         if not witness_assignment_is_excluded(equations, witnesses):
             failures.append(witnesses)
@@ -138,8 +157,8 @@ def run_audit() -> dict[str, int]:
         if failures:
             failed_cases.append((multiplicities, failures))
 
-    if checked_assignments != 110_625:
-        raise AssertionError(f"unexpected assignment count: {checked_assignments}")
+    if checked_assignments != 28_320:
+        raise AssertionError(f"unexpected canonical assignment count: {checked_assignments}")
     if failed_cases:
         raise AssertionError(f"non-unit witness ideals remain: {failed_cases[:5]}")
 
