@@ -46,7 +46,7 @@ The total is now six individually tested supports. The support \(\{8,12,18\}\) c
 
 ## External degree-20 constraint
 
-Vamshi Jandhyala's December 2026 preprint, [Root multiplicities of hypothetical Casas-Alvero counterexamples: degree twenty and the degrees \(8p^a\)](https://hexagonmath.org/2612.04894v1), proves that in degree 20 every root of a hypothetical counterexample has multiplicity at most 6. Thus any degree-20 counterexample would have at least four distinct roots, since three roots of multiplicity at most six account for at most 18 degrees. The degree-20 argument in that preprint is computer-assisted and uses reductions at several primes; it is a literature constraint, not a result of this repository.
+Vamshi Jandhyala's December 2026 preprint, [Root multiplicities of hypothetical Casas-Alvero counterexamples: degree twenty and the degrees \(8p^a\)](https://hexagonmath.org/2612.04894v1), proves that in degree 20 every root of a hypothetical counterexample has multiplicity at most 6. Jandhyala's bound alone implies at least four distinct roots, since three roots of multiplicity at most six account for at most 18 degrees. Independently, Laterveer and Ounaïes prove that every hypothetical Casas–Alvero counterexample has at least five distinct roots. The degree-20 argument in Jandhyala's preprint is computer-assisted and uses reductions at several primes; both are literature constraints, not results newly proved by this repository.
 
 This multiplicity bound and the support-stratum elimination are different constraints. A future combined attack should encode both the derivative-witness assignment and the root-multiplicity partition, rather than treating the 816 support patterns as the only combinatorial state space.
 
@@ -74,3 +74,9 @@ Thus the complete degree-20 support-size-three stratum is eliminated. The
 remaining degree-20 problem starts at support size four. Neither the old
 sample Gröbner calculations nor the new support-size-three elimination should
 be represented as a proof of the full degree-20 case.
+
+## Support-size-four two-witness follow-up
+
+The degree-20 support-size-four case has also been reduced for the pattern with exactly two distinct nonzero derivative witnesses. For each of the 3,060 four-element supports there are seven onto assignments to two witness roots after normalising the first witness to 1, giving 21,420 cases. The exact standard-library scanner and per-case modular certificates are documented in [Degree20FourSupportTwoWitness.md](Degree20FourSupportTwoWitness.md). All 21,420 cases are certified, with largest prime 37.
+
+Thus support size four remains open only for the three- and four-distinct-nonzero-witness patterns. Support sizes five through eighteen also remain open. The result is on draft PR #66 pending CI and mathematical review; it is not a proof of the degree-20 case.

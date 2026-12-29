@@ -37,9 +37,8 @@ def IsCentredNormalForm {K : Type*} [Semiring K]
     P.coeff 0 = 0 ∧ P.coeff (n - 1) = 0
 
 /-- A coefficient support for a centred polynomial. -/
-noncomputable def CoefficientSupport {K : Type*} [Semiring K]
-    (P : Polynomial K) (n : ℕ) : Finset ℕ := by
-  classical
-  exact (Finset.Icc 1 (n - 2)).filter (fun j => P.coeff j ≠ 0)
+def CoefficientSupport {K : Type*} [Semiring K]
+    (P : Polynomial K) (n : ℕ) : Finset ℕ :=
+  (Finset.Icc 1 (n - 2)).filter (fun j => P.coeff j ≠ 0)
 
 end Leinster.CasasAlvero

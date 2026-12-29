@@ -1,111 +1,122 @@
 # Degree-20 combined root and coefficient constraints
 
-**Status:** rigorous literature constraints plus finite certificate packages under review in [PR #66](https://github.com/ytfv/Actoddorder-leinster/pull/66). This is a reduction of the degree-20 problem, not a proof of degree 20.
+**Status:** rigorous consequences of published/preprint results, assembled here as a reduction target. This is not a degree-20 proof.
 
-## 1. Normal form and independent constraints
+## 1. Three independent constraints on a hypothetical counterexample
 
-Assume that a characteristic-zero Casas–Alvero counterexample of degree 20 exists. After making it monic and translating the common root of the \((20-1)\)-st Hasse derivative to zero, write
+Assume a characteristic-zero Casas–Alvero counterexample of degree 20 exists.
+
+1. **Coefficient support.** After translating the root of the (d-1)-st Hasse derivative to zero, write
+   \[
+   f(x)=x^{20}+\sum_{j=1}^{18}a_jx^j.
+   \]
+   Marashdeh's support reduction says that the condition at order i is automatic when a_i=0. His two-element-support theorem, together with the one-recycled-root obstruction, implies that a counterexample has at least three nonzero lower coefficients. Thus the support S={j:a_j≠0} has |S|≥3. This is exactly why a support-three stratum is the first unresolved coefficient stratum; it is not an arbitrary truncation.
+
+2. **Number of distinct roots.** The classical structural results recalled by Marashdeh imply that a counterexample has at least five distinct roots. This is stronger than merely having two distinct roots.
+
+3. **Root multiplicities in degree 20.** Jandhyala's December 2026 preprint proves, by a computer-assisted argument with two independent implementations, that every root of a hypothetical degree-20 counterexample has multiplicity at most six. Combining this with (2), the multiplicity partition of 20 has at least five parts and every part is at most six.
+
+There is also a separate witness-count constraint: a counterexample requires at least three recycled roots, meaning at least three distinct roots are needed to realise the derivative common-root conditions. Do not conflate this with the total number of distinct roots: the latter is at least five.
+
+## 2. What the existing support-stratum program actually tests
+
+For a fixed support S⊆{1,…,18}, set
 \[
-f(x)=x^{20}+\sum_{m\in S}a_mx^{20-m},
-\qquad S\subseteq\{2,\ldots,19\},
-\qquad a_m\ne0\quad(m\in S).
+f_S(x)=x^{20}+\sum_{j\in S}a_jx^j.
 \]
-The set \(S\) is the coefficient support in reverse indexing. For \(m\notin S\), the order-\((20-m)\) Hasse condition is automatic at zero because
+For each i∈S, impose
 \[
-D^{[20-m]}f(0)=a_m=0.
+Q_i=\operatorname{Res}_x(f_S,D^{[i]}f_S)/a_i^{e_i}=0,
+\qquad e_1=2,\quad e_i=1\ (i>1),
 \]
-For \(m\in S\), this value is nonzero, so the corresponding common-root witness cannot be zero.
-
-Three different types of constraints must be kept separate.
-
-1. **Coefficient support.** Marashdeh's support reduction and two-element-support theorem, together with the one-recycled-root obstruction, imply \(|S|\ge3\). The newer computations in PR #66 further eliminate every support of size three, and eliminate support size four when exactly two distinct nonzero witnesses occur. The resulting proposed degree-20 frontier is summarised in Section 5 below.
-
-2. **Number of distinct roots.** The classical structural results recalled by Marashdeh imply that a hypothetical counterexample has at least five distinct roots. This is a statement about the roots of \(f\), not about the number of derivative-witness values appearing in a selected support stratum.
-
-3. **Root multiplicities.** Jandhyala's December 2026 preprint proves, by a computer-assisted argument with two independent implementations, that every root of a hypothetical degree-20 counterexample has multiplicity at most six. Combining this with the five-root lower bound, the multiplicity partition of 20 has at least five positive parts, each at most six.
-
-There is also a separate recycled-witness constraint: a counterexample needs at least three distinct nonzero roots among the derivative common-root witnesses. Do not identify this number with the total number of distinct roots of \(f\), which is at least five.
-
-## 2. How the support/witness certificates are formed
-
-For a fixed support
+and impose
 \[
-S=\{i_1<\cdots<i_k\}\subseteq\{2,\ldots,19\},
+z\prod_{j\in S}a_j-1=0.
 \]
-write \(a_0=1\) and \(a_j=0\) outside \(S\cup\{0\}\). The Hasse equation at support index \(i_r\), with nonzero witness \(\theta_{i_r}\), gives the triangular recurrence
-\[
-a_{i_r}
-=
--\sum_{j\in\{0,i_1,\ldots,i_{r-1}\}}
-\binom{20-j}{i_r-j}a_j\theta_{i_r}^{\,i_r-j}.
-\tag{1}
-\]
-Once the witness values are fixed, this determines all supported coefficients.
+The last equation restricts to the torus where all supported coefficients are nonzero. If the resulting ideal is the unit ideal over Q, this particular support stratum has no point over C.
 
-If the selected witnesses take \(t\) distinct nonzero values, rescale the variable so that one is \(1\), and parameterise the others by \(\lambda_2,\ldots,\lambda_t\). The recurrence then makes each supported coefficient a polynomial with integer coefficients in those parameters. Since every witness is also a root of \(f\), dividing by the nonzero monomial factor gives root equations for a lower-degree polynomial \(G\).
+Only indices in S need equations: if i∉S, then a_i=0, so D^{[i]}f_S(0)=a_i=0=f_S(0); the order-i condition is automatic at the origin.
 
-For two witness values, the root equations at \(1\) and \(\lambda\) give two integer polynomials in \(\lambda\). A common complex solution would force a nonconstant gcd over \(\mathbb Q[\lambda]\). The modular scans use the following exact certificate: after taking primitive parts, find a prime \(p\) that divides neither leading coefficient and for which the reductions have gcd \(1\) in \(\mathbb F_p[\lambda]\). Gauss's lemma then rules out a nonconstant common factor over \(\mathbb Q\).
+The division factors are also forced by the origin: for i>1, the resultant is divisible by a_i; for i=1, the origin is a common root with the additional multiplicity reflected by a_1^2. These factors must be checked symbolically when changing the normalisation or derivative convention.
 
-For three witness values in the degree-20 support-three case, the third root equation is retained and eliminated using resultants and quotient finite fields; see [Degree20ThreeWitnessScan.md](Degree20ThreeWitnessScan.md). These are exact finite computations, not numerical root searches.
+The current experiment log records six support-three unit-ideal computations and one timeout. It does not classify all 816 support-three strata, and a timeout is not evidence either way.
 
-The older support_stratum.py resultant/Groebner experiments recorded six individual support-three examples and one timeout. Those samples were exploratory only and are superseded, for the witness patterns actually covered, by the exhaustive scans linked below. A timeout or a non-unit ideal in an exploratory run is not an exclusion theorem.
+## 3. Combined finite-state reduction to pursue
 
-## 3. Root multiplicity and the characteristic-five branch
+The two viewpoints should be coupled rather than run as independent filters.
 
-The degree-20 multiplicity restriction and the characteristic-five transfer give a second, independent way to reduce possible counterexamples.
+- Enumerate the partitions 20=m_1+⋯+m_r with r≥5 and 1≤m_i≤6. These are the only possible root-multiplicity profiles under the cited bounds.
+- For each profile, encode the 19 derivative orders by a witness-root label. Retain only assignments using at least three distinct recycled roots.
+- For each assignment, write the Hasse equations D^[i]f(α_{w_i})=0, together with the root multiplicity equations at the distinct roots. Keep repeated witnesses and coincident algebraic constraints; do not impose injectivity of the witness map.
+- Eliminate root locations and coefficients only after fixing translation and scale. Compare the resulting elimination ideal with the support-stratum resultant ideal. The two descriptions must be shown equivalent on each stratum before using either as a certificate.
+- Use exact rational arithmetic and retain explicit ideal-membership certificates (or a checkable Gröbner basis), not just a software unit-ideal flag.
 
-The exact calculation recorded in [degree20_p5_low_multiplicity.md](../../research/casas-alvero/degree20_p5_low_multiplicity.md) considers a chosen root moved to zero. Under the hypotheses of the transfer lemma in Jandhyala, reduction modulo five has the form
-\[
-\bar f(X)=U(X^5),
-\]
-where \(U\) is a monic quartic with roots \(0\) and \(1\) and is Hasse-Casas–Alvero over \(\overline{\mathbb F}_5\).
+A useful first target is not all of degree 20 at once: determine whether the support-three strata can be excluded uniformly using the root-multiplicity partition and recycled-root constraints. If this succeeds, move to support sizes four and above. The support-size range is finite (3 through 18), but the polynomial systems and witness assignments still require an actual uniform argument or independently checkable finite certificates.
 
-- If the selected characteristic-zero root has multiplicity at least six, the global upper bound makes its multiplicity exactly six. The reduced quartic is divisible by \(T^2\), and the Hasse-Casas–Alvero conditions force
+## 4. References and status
+
+- M. F. Marashdeh, A descent-set obstruction for the Casas–Alvero conjecture, arXiv:2608.14726 (2026), especially the support stratification, the one-recycled-root reduction, the two-element-support theorem, and the recalled root-count constraint: https://arxiv.org/abs/2608.14726
+- V. Jandhyala, Root multiplicities of hypothetical Casas-Alvero counterexamples: degree twenty and the degrees 8p^a, arXiv:2612.04894 (December 2026): https://arxiv.org/abs/2612.04894
+
+Both references give constraints, not an unconditional resolution of the conjecture. The degree-20 multiplicity result is explicitly computer-assisted; this repository must not silently treat it as a Lean theorem.
+
+
+## 5. Additional characteristic-five filter from the degree-20 root multiplicity
+
+The exact reduction recorded in [degree20_p5_low_multiplicity.md](../../research/casas-alvero/degree20_p5_low_multiplicity.md) sharpens the degree-20 search state when a chosen root is moved to zero. In characteristic five, the transfer has the form \(\bar f(X)=U(X^5)\), where \(U\) is a monic quartic with roots 0 and 1 and is Hasse-CA.
+
+- If the chosen characteristic-zero root has multiplicity at least six, then the reduced quartic is divisible by \(T^2\), and the Hasse-CA conditions force \(U=T^2(T-1)(T+1)\).
+- If its multiplicity is at most five, exact elimination over \(\mathbb F_5\) leaves three possibilities:
   \[
-  U=T^2(T-1)(T+1).
+  U=T(T-1)^2(T-2),\quad T(T-1)(T-3)^2,\quad T^2(T-1)(T+1).
   \]
-- If the selected root has multiplicity at most five, exact elimination over \(\mathbb F_5\) leaves three possibilities:
-  \[
-  U=T(T-1)^2(T-2),\qquad
-  U=T(T-1)(T-3)^2,\qquad
-  U=T^2(T-1)(T+1).
-  \]
-  All three are Hasse-Casas–Alvero over \(\mathbb F_5\), so none can be discarded using this residue calculation alone.
+  All three really are Hasse-CA over \(\mathbb F_5\), so none can be discarded using this residue calculation alone.
 
-Thus the \(p=5\) calculation produces necessary residue shapes; it does not show that any of them lifts to characteristic zero, and it does not by itself exclude the remaining multiplicity profiles. The \(p=17\) and \(p=19\) restrictions and the witness labels must also be retained when combining these filters.
+Because the degree-20 multiplicity bound is at most six, this means the maximal-multiplicity case six has a single (p=5) residue shape, while a counterexample whose root multiplicities are all at most five must be treated across all three shapes. The accompanying script verifies the Groebner basis and the three Hasse-CA gcd checks exactly. These are necessary reductions only; lifting/excluding the remaining branches in characteristic zero is still required.
 
-## 4. Combined finite-state target
 
-A degree-20 proof should combine the two stratifications rather than run them as unrelated filters.
+## 6. The p=19 simple centroid and marked p=5 profiles
 
-- Enumerate the partitions \(20=m_1+\cdots+m_r\) with \(r\ge5\) and \(1\le m_i\le6\). These are the only possible root-multiplicity profiles under the cited bounds.
-- For each profile, assign the 19 derivative orders to witness-root labels. Retain the requirement of at least three distinct nonzero recycled witnesses, but allow repeated labels and repeated algebraic constraints.
-- Impose the Hasse equations \(D^{[i]}f(\alpha_{w_i})=0\), together with the root-multiplicity equations at the distinct roots. Fix translation and scale before elimination.
-- Enforce the current support restrictions: \(|S|\ge4\) on the proposed PR #66 computation; if \(|S|=4\), at least three distinct nonzero witnesses remain. Supports of size five through eighteen, and the three-/four-witness part of support size four, still require actual exclusions.
-- Compare the witness-equation elimination ideal with the support-stratum resultant ideal on each fixed stratum before using either as a certificate.
-- Keep the characteristic-zero proof separate from residue-field filters. A modular survivor is a necessary condition, not a characteristic-zero example; a modular exclusion needs a degree-preserving coprimality or unit-ideal certificate.
+The order-19 derivative witness is the centroid
+\[
+c=-b_{19}
+\]
+in the binomial normal form
+\[
+f(X)=\sum_{i=0}^{20}\binom{20}{i}b_iX^i.
+\]
+If all roots are simple, the centroid is already a simple root. Otherwise translate a root of multiplicity at least two to zero, apply Jandhyala's p-adic normalisation at 19, and reduce. Integrality gives \(b_0=b_1=0\) and
+\[
+\bar f(X)=X^{20}+\bar b_{19}X^{19}.
+\]
+The normalized root \(1\) forces \(\bar b_{19}=-1\), so
+\[
+\bar f(X)=X^{19}(X-1).
+\]
+The centroid reduces to \(1\), the unique simple residue root; hence the centroid itself is simple. The complete argument and its hypotheses are recorded in [degree20_p19_simple_root.md](../../research/casas-alvero/degree20_p19_simple_root.md), using Jandhyala's Lemma 2.1.
 
-The next focused target is therefore support size four with three or four distinct nonzero witnesses, followed by support sizes five and above. A uniform theorem for one of these patterns would be stronger than merely increasing a finite degree cutoff.
+Choose that simple centroid as the root moved to zero for the p=5 transfer. The quartic classification then yields three residue-root patterns with cluster masses \(5,10,5\), and the selected centroid lies in the residue-zero cluster. The exact witness gcds further give:
 
-## 5. Current degree-20 coverage matrix
-
-| Coefficient support | Witness pattern | Current status |
+| Quartic | Order 5 and 15 witnesses | Order 10 witnesses |
 |---|---|---|
-| Sizes 1 and 2 | All patterns | Excluded by published support reductions. |
-| Size 3 | One distinct nonzero witness | Excluded by the published descent-set obstruction. |
-| Size 3 | Two distinct nonzero witnesses | Exact univariate gcd scan; degree 20 is included in the tested range \(5\le d\le24\). |
-| Size 3 | Three distinct nonzero witnesses | Exact finite-field quotient-algebra certificates for all 816 supports: 812 at \(p=1009\), four at \(p=1013\). |
-| Size 4 | One distinct nonzero witness | Excluded by the published one-witness obstruction. |
-| Size 4 | Exactly two distinct nonzero witnesses | Exact modular certificates for all \(3060\cdot7=21{,}420\) support/assignment cases; largest certifying prime 37. |
-| Size 4 | Three or four distinct nonzero witnesses | Open. |
-| Sizes 5 through 18 | General witness patterns | Open. |
+| \(U_1=T(T-1)^2(T-2)\) | residue \(1\), mass \(10\) | residues \(0\) or \(2\), each mass \(5\) |
+| \(U_2=T(T-1)(T-3)^2\) | residue \(3\), mass \(10\) | residues \(0\) or \(1\), each mass \(5\) |
+| \(U_3=T^2(T-1)(T+1)\) | residue \(0\), mass \(10\) | residues \(1\) or \(4\), each mass \(5\) |
 
-The exhaustive support-three and support-four/two-witness computations are in [PR #66](https://github.com/ytfv/Actoddorder-leinster/pull/66) and remain subject to its CI and mathematical review. They are not a proof of degree 20, and they do not exclude every witness pattern for support size four.
+Using the external multiplicity cap \(6\), the five-distinct-roots theorem, and the simple-centroid condition, the pure-Python enumerator leaves \(1,225\), \(1,225\), and \(1,274\) unordered residue-cluster profile types for \(U_1,U_2,U_3\), respectively: \(3,724\) total. The exact counts and assumptions are documented in [degree20_p5_multiplicity_profiles.md](../../research/casas-alvero/degree20_p5_multiplicity_profiles.md) and tested in [degree20_p5_multiplicity_profiles.py](../../research/casas-alvero/degree20_p5_multiplicity_profiles.py).
 
-## References
+This is a stronger finite necessary-condition filter, not an exclusion. The witnesses for distinct derivative orders may reduce to the same residue without being the same characteristic-zero root. The remaining task is to retain the full witness-label incidence data and derive the local equations at 17 and 19 for the simple-centroid normalisation.
 
-- M. F. Marashdeh, [*A descent-set obstruction for the Casas–Alvero conjecture*](https://arxiv.org/abs/2608.14726), 2026. Source for the centred support framework, the one-recycled-root obstruction, the two-element-support theorem, and the recalled distinct-root constraint.
-- V. Jandhyala, [*Root multiplicities of hypothetical Casas–Alvero counterexamples: degree twenty and the degrees \(8p^a\)*](https://arxiv.org/abs/2612.04894), December 2026. Source for the degree-20 multiplicity bound and the characteristic-five transfer used above.
-- [PR #66: Eliminate degree-20 Casas–Alvero supports of size three](https://github.com/ytfv/Actoddorder-leinster/pull/66), the current finite certificate workstream.
 
-Both preprints give constraints, not an unconditional resolution of the Casas–Alvero conjecture. The degree-20 multiplicity theorem is computer-assisted and must not be represented as a Lean theorem.
+
+## 7. Support-size and witness-pattern certificates in PR #66
+
+The current draft [PR #66](https://github.com/ytfv/Actoddorder-leinster/pull/66) adds exact finite exclusions in the centred support formulation:
+
+- For support size three in degree 20, all witness counts are covered: one nonzero witness by Marashdeh's published obstruction, two by univariate rational-polynomial gcd certificates, and three by quotient-field gcd certificates for all 816 supports.
+- For support size four with exactly two distinct nonzero witnesses, the standard-library scanner checks all 3,060 supports and seven onto witness assignments per support. All 21,420 cases have modular coprimality certificates; the largest prime used is 37.
+- These conclusions concern the stated support/witness strata only. Support size four with three or four distinct nonzero witnesses, and support sizes five through eighteen, remain open.
+
+The p=19 simple-centroid result and the p=5 marked residue-profile enumeration are independent necessary filters. The 3,724 residue-cluster profiles are not characteristic-zero solutions and have not yet been combined with the full derivative-witness incidence data.
+
+PR #66 remains under CI and mathematical review; these finite computations are not a proof of degree 20 or of the general conjecture.

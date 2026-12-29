@@ -131,6 +131,23 @@ These pure powers certify zero-dimensionality. Each resultant is weighted-homoge
 The note [Degree20CombinedConstraints.md](Degree20CombinedConstraints.md) combines the support-size reduction, the lower bound of five distinct roots, the three-recycled-root obstruction, and the December 2026 root-multiplicity bound of six. It records a concrete route for coupling the root-witness assignments with the exact support-stratum equations. This is a reduction programme, not a proof of degree 20.
 
 
+### 2026-12-29 — Degree-20 characteristic-five branches and three-block formalisation
+
+- Classified the degree-four Hasse-CA reductions at (p=5) when a selected root has multiplicity at most five. The exact candidates are (T(T-1)^2(T-2)), (T(T-1)(T-3)^2), and (T^2(T-1)(T+1)); for multiplicity at least six the reduction is forced to the third candidate. This is a necessary modular reduction, not an exclusion of degree-20 counterexamples. The SymPy verification is now run in the Lean build workflow.
+- Added `research/casas-alvero/attack-05-three-block-exclusion.md` to record the precise scope of the characteristic-zero three-consecutive-block theorem and the gap between its written proof and the auxiliary Lean lemmas.
+- Imported `Leinster.CasasAlvero.ThreeBlockAuxiliary` into `Leinster.lean`, so the library build checks the analytic lemmas rather than silently leaving the file uncompiled.
+- Current limitation: the full Casas–Alvero conjecture and the remaining degree-20 witness patterns are still open.
+
+
+### 2026-12-29 — simple centroid and marked p=5 residue clusters
+
+- The p=19 normalisation gives a simple-root proposition: the degree-20 centroid is a root by the order-19 condition, and its reduction is the unique simple root of \(\bar f=X^{19}(X-1)\). See [degree20_p19_simple_root.md](../../research/casas-alvero/degree20_p19_simple_root.md).
+- Selecting this simple centroid for the p=5 transfer fixes the residue-zero class to contain a part \(1\). Across the three classified quartics \(U_1,U_2,U_3\), the standard-library enumerator leaves 1,225, 1,225 and 1,274 residue-cluster profile types, respectively (3,724 total). See [degree20_p5_multiplicity_profiles.md](../../research/casas-alvero/degree20_p5_multiplicity_profiles.md).
+- Added an exact Lean finite-field classification in Leinster/CasasAlvero/P5Quartic.lean, asserting the three Hasse-resultant-zero quartics over ZMod 5. The aggregate module Leinster.CasasAlvero imports the basic interface, this p=5 classification, and the three-block auxiliary lemmas; Leinster.lean imports the aggregate module so the library build checks all three.
+- CI now runs both the exact SymPy p=5 resultant verifier and the pure-Python residue-profile enumerator before the Lean build.
+- These are necessary reductions only. The full order-by-order characteristic-zero witness equations are still unaccounted for, and no degree-20 or general proof is claimed.
+
+
 ## Focused support-size-three attack
 
 [ATTACK-001.md](ATTACK-001.md) treats the case of exactly two distinct
@@ -167,7 +184,7 @@ need at least three distinct nonzero witnesses among its four supported
 derivative conditions. Support size four with three or four witnesses, and
 support sizes five through eighteen, remain open.
 
-Both exact scans are wired into
+All exact witness-pattern scans are wired into
 [casas-alvero-exact-scans.yml](../../.github/workflows/casas-alvero-exact-scans.yml).
 
 
