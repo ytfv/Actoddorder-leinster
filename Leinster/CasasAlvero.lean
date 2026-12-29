@@ -1,3 +1,4 @@
 import Leinster.CasasAlvero.Basic
 import Leinster.CasasAlvero.P5Quartic
 import Leinster.CasasAlvero.ThreeBlockAuxiliary
+import Leinster.CasasAlvero.ModularSupport
