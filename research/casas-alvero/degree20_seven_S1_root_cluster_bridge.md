@@ -370,22 +370,22 @@ Q(x)=x^{17}+(2-x)^{17}-2=0.
 \]
 First note that the denominator $D=x^{17}-1$ has no common root with
 $Q$ except $x=1$: the executable audit verifies
-$\\gcd_{\\mathbb F_{19}[x]}(Q,D)=x-1$. We can therefore divide by
-$D$ whenever $x\\ne1$.
+$\gcd_{\mathbb F_{19}[x]}(Q,D)=x-1$. We can therefore divide by
+$D$ whenever $x\ne1$.
 
 The constant equation (22), together with $C=-a^{17}-a$, gives
 $$e/a=t+10+8x.$$
 We must split according to whether the index-14 witness is exactly 1.
 
-**Case 1: $e\\ne0$.** Then $e$ is a root of $P_C$. Suppose $x\\ne1$.
+**Case 1: $e\ne0$.** Then $e$ is a root of $P_C$. Suppose $x\ne1$.
 Set
-$$D=x^{17}-1,\\qquad t=(1-x)/D,$$
+$$D=x^{17}-1,\qquad t=(1-x)/D,$$
 and
 $$E=1-x+(10+8x)D.$$
 Clearing denominators in $P_C(e)=0$ gives
 $$N=(1-x)E^{17}+(E-(1-x))D^{17}-D^{18}=0.$$
 For $R=N$ modulo $Q$, the following exact identity holds in
-$\\mathbb F_{19}[x]$:
+$\mathbb F_{19}[x]$:
 $$U(x)Q(x)+V(x)R(x)=(x-1)^2,$$
 where the coefficient lists are in ascending order:
 $$U=(0,13,9,17,2,4,16,1,0,13,14,1,12),$$
@@ -395,15 +395,15 @@ Thus $Q=N=0$ forces $x=1$, contradicting the supposition. Hence $x=1$.
 **Case 2: $e=0$.** The constant equation gives $t=-10-8x$.
 The first root-difference equation is then
 $$(-10-8x)(x^{17}-1)+(x-1)=0.$$
-The checker verifies that its gcd with $Q$ is exactly $x-1
+The checker verifies that its gcd with $Q$ is exactly $x-1$
 (and checks the corresponding polynomial Bézout identity). Thus
-$x=1$ in this case as well, and $t=-10-8=1$ in $\\mathbb F_{19}$.
+$x=1$ in this case as well, and $t=-10-8=1$ in $\mathbb F_{19}$.
 
 In both cases $x=1$, so $a=c=d$. The constant equation gives
 $e=a(t-1)$. The common residue $a$ is simple in $P_C$: if $e=0$,
-then $t=1$ and $P_C'(a)=17t+1=18$; if $e\\ne0$, then
+then $t=1$ and $P_C'(a)=17t+1=18$; if $e\ne0$, then
 $t(t-1)^{17}=2$, which rules out $t=10$, the only repeated-root
-value, because $10\\cdot9^{17}=18$, not 2, modulo 19.
+value, because $10\cdot9^{17}=18$, not 2, modulo 19.
 Since $a,c,d$ are roots of the same integral polynomial $F$,
 Hensel uniqueness proves the exact equality
 $$U_3=U_{10}=U_{12}.$$
@@ -412,19 +412,19 @@ It remains to show that the quadratic centroid residual cannot vanish.
 After this exact equality, (19) becomes
 $$G_2=6a^2+8b^2+3ab+f^2+17ef.$$
 
-If $e\\ne0$, we have $t(t-1)^{17}=2$ and $e=a(t-1)$. When both
+If $e\ne0$, we have $t(t-1)^{17}=2$ and $e=a(t-1)$. When both
 $b$ and $f$ are nonzero roots, the four necessary equations are
 $$A(a)=a^{16}(a^{16}-1)^{17}-2=0,$$
 $$B(a,b)=b^{17}+b-a^{17}-a=0,$$
 $$D(a,f)=f^{17}+f-a^{17}-a=0,$$
 $$T(a,b,f)=6a^2+8b^2+3ab+f^2+17a(a^{16}-1)f=0.$$
-The checker forms $R_f=\\operatorname{Res}_f(D,T)$ and
-$R_b=\\operatorname{Res}_b(B,R_f)$ and verifies
-$$\\gcd_{\\mathbb F_{19}[a]}(A,R_b)=1.$$
+The checker forms $R_f=\operatorname{Res}_f(D,T)$ and
+$R_b=\operatorname{Res}_b(B,R_f)$ and verifies
+$$\gcd_{\mathbb F_{19}[a]}(A,R_b)=1.$$
 It separately checks the omitted witness-zero subcases:
-$$\\gcd(A,\\operatorname{Res}_f(D,T|_{b=0}))=1,$$
-$$\\gcd(A,\\operatorname{Res}_b(B,T|_{f=0}))=1.$$
-If both $b=f=0$, then $T=6a^2\\ne0$.
+$$\gcd(A,\operatorname{Res}_f(D,T|_{b=0}))=1,$$
+$$\gcd(A,\operatorname{Res}_b(B,T|_{f=0}))=1.$$
+If both $b=f=0$, then $T=6a^2\ne0$.
 
 If $e=0$, then $t=1$, $C=-2a$, and the remaining normalized
 witness residues $x=b/a$ and $y=f/a$ are each either zero or roots
@@ -433,9 +433,9 @@ $$6+8x^2+3x+y^2=0.$$
 The executable checker encodes the zero-or-root alternatives by the
 ideal
 $$
-(xP_0(x),\\ yP_0(y),\\ 6+8x^2+3x+y^2)
+(xP_0(x),\ yP_0(y),\ 6+8x^2+3x+y^2)
 $$
-and verifies that its Gröbner basis over $\\mathbb F_{19}$ is
+and verifies that its Gröbner basis over $\mathbb F_{19}$ is
 the unit ideal.
 
 Thus in every subcase the quadratic residue is nonzero. It is the
@@ -444,7 +444,7 @@ $1+1/16$, because the exact equality $U_3=U_{10}=U_{12}$ makes its
 coefficient sum $14+12+12=38$ divisible by 19; terms of degree at
 least three have valuation at least $3/16$. A nonzero $G_2$ has
 valuation exactly $2/16$, so it cannot be cancelled. This
-contradicts $G=0$ and excludes $C\\ne0$.
+contradicts $G=0$ and excludes $C\ne0$.
 
 ### The case \(C=0\)
 
