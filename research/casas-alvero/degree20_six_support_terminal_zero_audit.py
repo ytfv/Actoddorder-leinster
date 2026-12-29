@@ -290,6 +290,8 @@ def build_taylor(
         result: dict[tuple[int, ...], int] = {}
         factor = comb(20, order) // 19
         for m, coefficient in coefficients.items():
+            if m > 20 - order:
+                continue
             result = padd(
                 result,
                 pscale(coefficient, factor * comb(20 - order, m)),
