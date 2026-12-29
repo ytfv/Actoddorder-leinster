@@ -172,3 +172,14 @@ The direct quotient-matrix computation and the four matching component counts ag
 Deterministic random samples of legal edge-block orders triggered the rank rejection in 499/500 cases for (6,6), 200/200 for (6,8), 193/200 for (6,10), and 200/200 for (8,8). These are samples, not exhaustive counts. One legal (6,6) sampled mixed-order pair has quotient rank 17 against 18 available self-crossing coordinates and therefore passes this rank filter. It is not a full block-system solution and is not a drawing. The identity is a useful exact prefilter, not a uniform contradiction.
 
 **Matching offset caution:** the shifted matching (mathcal A_1) or (mathcal B_1) has a connector across each successive pair of even-sized edge blocks; only the unshifted matching is wholly internal to individual edge blocks. Do not assume the shifted matching stays in one original-edge block.
+
+
+## Independent replay of the symplectic matching rank formula
+
+A second implementation is now saved in:
+- `mixed_symplectic_matching_rank_independent_audit.js`
+- `mixed_symplectic_matching_rank_independent_audit.md`
+
+It uses ordinary GF(2) arrays and Gaussian elimination, not the primary BigInt implementation. It independently compares the quotient commutator rank to the four matching-component formula on all 576 pairs at M=4, all 518,400 pairs at M=6, and 1,500 deterministic random pairs at M=8,10,12,16,32. It also reproduces the sampled legal edge-block rank-rejection counts and explicitly prints a (6,6) rank-17 pass with kappa=(4,4,4,5). This pass is not a completion of the full system.
+
+The earlier `blockwise_alternating_projection_pairing_graph.md` statement about matching locality is corrected: only the unshifted perfect matching remains inside original-edge blocks; the shifted matching has connectors across consecutive block boundaries.
