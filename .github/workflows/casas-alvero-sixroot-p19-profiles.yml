@@ -9,6 +9,9 @@ on:
       - 'research/casas-alvero/degree20_six_root_444422.py'
       - 'research/casas-alvero/test_degree20_six_root_444422.py'
       - 'research/casas-alvero/attack-12-six-root-444422.md'
+      - 'research/casas-alvero/degree20_six_root_443333.py'
+      - 'research/casas-alvero/test_degree20_six_root_443333.py'
+      - 'research/casas-alvero/attack-13-six-root-443333.md'
       - '.github/workflows/casas-alvero-sixroot-p19-profiles.yml'
   workflow_dispatch:
 
@@ -30,14 +33,19 @@ jobs:
         run: |
           python -m py_compile research/casas-alvero/degree20_six_root_662222.py
           python -m py_compile research/casas-alvero/degree20_six_root_444422.py
+          python -m py_compile research/casas-alvero/degree20_six_root_443333.py
       - name: Verify the (6,6,2,2,2,2) chart and Hasse identities
         run: python -m unittest discover -s research/casas-alvero -p 'test_degree20_six_root_662222.py' -v
       - name: Verify the (4,4,4,4,2,2) chart and Hasse identities
         run: python -m unittest discover -s research/casas-alvero -p 'test_degree20_six_root_444422.py' -v
+      - name: Verify the (4,4,3,3,3,3) chart and Hasse identities
+        run: python -m unittest discover -s research/casas-alvero -p 'test_degree20_six_root_443333.py' -v
       - name: Run both exact Groebner algorithms on the first profile
         run: python research/casas-alvero/degree20_six_root_662222.py --method both --csv /tmp/degree20-six-root-662222.csv
       - name: Run both exact Groebner algorithms on the second profile
         run: python research/casas-alvero/degree20_six_root_444422.py --method both --csv /tmp/degree20-six-root-444422.csv
+      - name: Run both exact Groebner algorithms on the third profile
+        run: python research/casas-alvero/degree20_six_root_443333.py --method both --csv /tmp/degree20-six-root-443333.csv
       - name: Preserve finite-field audit tables
         uses: actions/upload-artifact@v4
         with:
@@ -47,3 +55,5 @@ jobs:
             /tmp/degree20-six-root-662222-buchberger.csv
             /tmp/degree20-six-root-444422-f5b.csv
             /tmp/degree20-six-root-444422-buchberger.csv
+            /tmp/degree20-six-root-443333-f5b.csv
+            /tmp/degree20-six-root-443333-buchberger.csv
