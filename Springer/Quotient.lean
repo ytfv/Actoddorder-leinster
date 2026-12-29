@@ -5,8 +5,9 @@ import Mathlib
 
 Starting with the original hypothesis in matrix form, we prove the
 equivalence `quotient_iff_square_powers`. Existence of the indicated
-element remains open. The last section proves a separate overlap estimate
-for cosets of subgroups without nonidentity unipotents.
+element remains open. We also prove an overlap estimate for cosets of
+subgroups without nonidentity unipotents and derive perfectness and an
+infinite family of distinct traces using a 2-adic argument.
 -/
 
 namespace Springer
@@ -1395,8 +1396,11 @@ private lemma bit_zero (u v w : ZMod 2)
     (h₂ : u = 0 → w = 0 → v = 0)
     (h₃ : v = 0 → w = 0 → u = 0) :
     u ^ 2 + v ^ 2 + w ^ 2 - u * v * w - 2 = 0 := by
-  revert u v w
-  decide
+  have bits (i : ZMod 2) : i = 0 ∨ i = 1 := by revert i; decide
+  rcases bits u with rfl | rfl <;> rcases bits v with rfl | rfl <;>
+    rcases bits w with rfl | rfl <;>
+    first | decide | exact False.elim (one_ne_zero (h₁ rfl rfl)) |
+      exact False.elim (one_ne_zero (h₂ rfl rfl)) | exact False.elim (one_ne_zero (h₃ rfl rfl))
 
 /-- A determinant-one two-dimensional trace on a perfect group vanishes
     over the prime field of two elements. -/
@@ -1470,7 +1474,8 @@ theorem integral_two {t : G → ℤ_[2]} (ht : TraceLaw t) (g : G) : t g = 2 := 
       have hall : ∀ x : G, x ∈ C := by
         refine whole_of_commutators C ?_
         intro x y
-        rw [show x*y*x⁻¹*y⁻¹ = x^2 * (x⁻¹*y)^2 * (y⁻¹)^2 by group]
+        rw [show x*y*x⁻¹*y⁻¹ = x^2 * (x⁻¹*y)^2 * (y⁻¹)^2 by
+          simp only [pow_two, mul_assoc, mul_inv_cancel_left]]
         exact C.mul_mem (C.mul_mem (sq x) (sq _)) (sq _)
       intro x
       have e := hall x 1
@@ -1498,7 +1503,6 @@ lemma complex_law (h : SpringerProperty G) (ρ : G →* CM 2) :
     simp only [map_mul, Matrix.trace_mul_comm (ρ x)]
   · intro x y
     have e := congrArg (fun a : CM 2 => a * ρ (x⁻¹ * y)) (ch_two (ρ x) (det_one h ρ x))
-    try dsimp only at e
     rw [add_mul, one_mul, pow_two, mul_assoc, smul_mul_assoc, ← map_mul,
       mul_inv_cancel_left] at e
     simpa only [map_mul, Matrix.trace_add, Matrix.trace_smul, smul_eq_mul] using
@@ -1520,7 +1524,7 @@ lemma trace_not_constant (h : SpringerProperty G) {ρ : G →* CM 2} (hi : Irred
     has 2-adic norm strictly greater than one. No arithmeticity input. -/
 theorem nonintegral_trace_two (h : SpringerProperty G) {ρ : G →* CM 2} (hi : Irred ρ) :
     ∃ g : G, ∃ q : ℚ, (q : ℂ) = (ρ g).trace ∧ 1 < ‖(q : ℚ_[2])‖ := by
-  letI := perfect h
+  let _ := perfect h
   choose r hr using rational_trace h hi (by decide)
   have tl : TraceLaw r := by
     have hC := complex_law h ρ
