@@ -113,3 +113,43 @@ Z^2\big((L+4)Z^{17}-4Z-L\big),\qquad L=(H_2(1)/19)_1(z).
 The \(L=0\) branch is incompatible with the two-distinct-non-1-witness restriction. For \(L\ne0\), the verifier classifies the two- and three-nonzero-residue-group patterns: five of the six two-group patterns are ruled out by the restricted quadratic, the only apparent two-group survivor fails its first Hensel-correction equations, and the three-group candidate collapses to a two-group pattern.
 
 **This does not close S2.** Four-, five-, and six-distinct-nonzero-residue-group patterns remain unclassified, and the multiple-root cases require care. The new script is in CI; its result is pending.
+
+
+## S1 corrected local-root polynomial and terminal resultant — 29 December 2026
+
+For \(S_1=(3,4,10,12,14,15,19)\), the recurrence audit gives
+\(G_1=14a+12c+12d\), \(A_{2,1}=10a+17c+9d+18e\), and
+\(A_3(0)=1\). Under the specialist-reported reduction
+\(v(a)=1/16\), \(a=c=d=e\) at leading order, the common Hasse--Taylor
+expansion of the original polynomial gives
+\[
+F(Z)=\frac{f(1+aZ)}{19a^3},\qquad
+\overline F(Z)=Z^2(2Z^{17}+Z-3).
+\]
+This is a valid common polynomial: by the Casas--Alvero property every
+derivative witness is also a root of \(f\). The simple root \(Z=1\)
+therefore identifies the actual \(a,c,d,e\) lifts by Hensel uniqueness,
+once the preceding residue reduction is established.
+
+The exact verifier
+\`degree20_seven_S1_corrected_resultant_audit.py\`
+reconstructs the Taylor coefficients, derives \(q=16=-3\) and the
+\(Z^{19}\) coefficient \(2\) from the pivot-root equation, checks the
+factorization and multiplicities of \(P(Z)=2Z^{17}+Z-3\), and verifies
+that the degree-34 resultant for the specialized quadratic form
+\[
+G_2=6+8b^2+3b+f^2+17f
+\]
+is coprime to \(P\). It separately handles zero leading residues and
+confirms that the earlier \(Z^{17}+Z-2\) finite-field sweep is not the
+same residual polynomial (the gcd is \(Z-1\)).
+
+**Proof boundary:** the common-polynomial/Hensel step and terminal
+finite-field obstruction are now explicit. The factor-field and
+valuation calculations forcing \(v(a)=1/16\) and the four normalized
+residues \(a,c,d,e\equiv1\) remain to be independently reconstructed.
+The zero-pivot branch (eight exceptional patterns, higher-order
+correction elimination, and prime-17 endpoint) also remains
+specialist-reported and lacks a self-contained executable verifier.
+Thus S1 is not yet fully eliminated; no count of support masks is
+increased, and no degree-20 or full Casas--Alvero theorem is claimed.

@@ -1,0 +1,29 @@
+name: S1 corrected residual audit
+
+on:
+  push:
+    branches: [research/casas-alvero-s1-resultant-audit-20261229]
+    paths:
+      - 'research/casas-alvero/degree20_seven_no18_initial_audit.py'
+      - 'research/casas-alvero/degree20_seven_S1_corrected_resultant_audit.py'
+      - '.github/workflows/casas-alvero-s1-corrected-audit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Recompute S1 Taylor data
+        working-directory: research/casas-alvero
+        run: python3 degree20_seven_no18_initial_audit.py
+      - name: Verify corrected residual factor and resultant
+        working-directory: research/casas-alvero
+        run: python3 degree20_seven_S1_corrected_resultant_audit.py
