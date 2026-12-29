@@ -479,7 +479,112 @@ def audit_symbolic_delta_five_six() -> None:
         )
 
 
+def shift_polynomial_ascending(poly, shift: int) -> list[int]:
+    """Coefficients of P(X+shift), stored from constant term upward."""
+    if shift < 0:
+        raise ValueError("shift must be nonnegative")
+    coefficients = [int(poly.nth(j)) for j in range(poly.degree() + 1)]
+    shifted = [0] * len(coefficients)
+    for degree, coefficient in enumerate(coefficients):
+        if coefficient == 0:
+            continue
+        for power in range(degree + 1):
+            shifted[power] += (
+                coefficient * comb(degree, power) * shift ** (degree - power)
+            )
+    return shifted
+
+
+def sign_variations(coefficients: list[int]) -> int:
+    """Descartes sign variations after deleting zero coefficients."""
+    signs = [1 if c > 0 else -1 for c in coefficients if c]
+    return sum(left != right for left, right in zip(signs, signs[1:]))
+
+
+def audit_symbolic_delta_seven() -> None:
+    """Exclude all 64 witness masks for delta=7 and every integer M>=2.
+
+    For 60 masks, the resultant numerator in t=M-2 already has coefficients
+    of one strict sign. Four exceptions are handled without high-degree Sturm
+    chains: after an integer translation t=x+K their coefficients all have
+    one strict sign, while the finitely many nonnegative integers t<K are
+    checked individually. This is an exact Descartes/rational-integer proof.
+    """
+    mvar, zvar, tvar = sp.symbols("M Z t")
+    delta = 7
+    exceptional_shifts = {23: 5, 27: 1, 40: 1, 42: 3}
+    checked = 0
+
+    for mask in range(1 << (delta - 1)):
+        n = mvar + delta
+        u = u_values(delta, mask)
+        a_expr = sum(
+            symbolic_binomial(n, j)
+            * symbolic_binomial(n - j - 1, delta - j)
+            * u[j]
+            * zvar**j
+            for j in range(delta + 1)
+        )
+        b_expr = sum(
+            symbolic_binomial(n, j)
+            * u[j]
+            * zvar**j
+            * symbolic_binomial(n - j, ell)
+            * (zvar - 1)**(delta - j - ell)
+            for j in range(delta + 1)
+            for ell in range(delta - j + 1)
+        )
+        a_poly = sp.Poly(
+            sp.expand(a_expr), zvar, domain=sp.QQ.frac_field(mvar)
+        )
+        b_poly = sp.Poly(
+            sp.expand(b_expr), zvar, domain=sp.QQ.frac_field(mvar)
+        )
+        resultant = sp.factor(a_poly.resultant(b_poly))
+        numerator, _denominator = sp.fraction(sp.together(resultant))
+        shifted = sp.Poly(
+            sp.expand(numerator.subs(mvar, tvar + 2)), tvar
+        )
+
+        if mask in exceptional_shifts:
+            shift = exceptional_shifts[mask]
+            translated = shift_polynomial_ascending(shifted, shift)
+            variations = sign_variations(translated)
+            assert variations == 0, (mask, shift, variations)
+            assert all(c > 0 for c in translated) or all(
+                c < 0 for c in translated
+            ), (mask, shift, translated)
+            for integer in range(shift):
+                assert shifted.eval(integer) != 0, (
+                    mask, integer, shifted.eval(integer)
+                )
+            print(
+                f"delta=7 mask={mask}: translate t=x+{shift}; "
+                f"all translated coefficients have one sign; "
+                f"checked t=0,...,{shift-1} separately."
+            )
+        else:
+            coefficient_signs = {
+                1 if coefficient > 0
+                else -1 if coefficient < 0
+                else 0
+                for coefficient in shifted.all_coeffs()
+            }
+            assert coefficient_signs in ({1}, {-1}), (
+                mask, coefficient_signs
+            )
+        checked += 1
+
+    assert checked == 64
+    print(
+        "Symbolic delta=7 resultant audit: all 64 witness masks excluded "
+        "for every integer M>=2 (60 one-sign numerators, 4 exact "
+        "integer-shift/Descartes certificates)."
+    )
+
+
 if __name__ == "__main__":
     main()
     audit_symbolic_delta_four()
     audit_symbolic_delta_five_six()
+    audit_symbolic_delta_seven()
