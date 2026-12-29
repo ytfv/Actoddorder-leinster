@@ -22,7 +22,7 @@ The p=5 low-multiplicity reduction in [degree20_p5_low_multiplicity.md](degree20
 
 ### Centroid simple root
 
-The p=19 argument in [Degree20CentroidSimpleRoot.md](../../Leinster/CasasAlvero/Degree20CentroidSimpleRoot.md), conditional on the valuation-integrality lemma in Jandhyala's preprint, forces the centroid to be a simple root. In centroid-centred coordinates this gives \(a_1\ne0\), so every nonzero coefficient support contains 1. This is a conditional reduction, not an unconditional theorem established in Lean here.
+The p=19 argument in [Degree20CentroidSimpleRoot.md](../../Leinster/CasasAlvero/Degree20CentroidSimpleRoot.md) forces the centroid to be a simple root. That note now proves the valuation-and-integrality lemma from the weak Nullstellensatz and coefficient recurrence, so the reduction no longer depends on Jandhyala's external lemma or separate multiplicity bound. In centroid-centred coordinates this gives \(a_1\ne0\), so every nonzero coefficient support contains 1. This is a conditional reduction, not an unconditional theorem established in Lean here.
 
 ### Support size three
 
