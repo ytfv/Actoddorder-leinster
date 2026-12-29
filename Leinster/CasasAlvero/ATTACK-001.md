@@ -147,7 +147,61 @@ python Leinster/CasasAlvero/scripts/scan_three_support_two_witness_modular.py --
 
 This is still finite evidence, not a uniform statement in \(d\): the certifying prime may depend on the degree, support, and assignment.
 
-## 6. Exact next mathematical step
+## 6. An all-degree sign reduction for assignment \((1,\lambda,\lambda)\)
+
+Write
+\[
+A=\binom da,\quad B=\binom db,\quad C=\binom dc,\quad
+p=\binom ba,\quad q=\binom ca,\quad r=\binom cb,
+\]
+and
+\[
+U=\binom{d-a}{b-a},\quad V=\binom{d-a}{c-a},\quad
+W=\binom{d-b}{c-b},\quad S=\binom{c-a}{b-a}.
+\]
+
+For the witness assignment \((\theta_a,\theta_b,\theta_c)=(1,\lambda,\lambda)\), the recurrence gives
+\[
+a_a=-A,\qquad
+a_b=-B\lambda^b+Bp\lambda^{b-a},\qquad
+a_c=C(r-1)\lambda^c+C(q-rp)\lambda^{c-a}.
+\]
+Consequently
+\[
+\Phi_2(\lambda)
+=\lambda^{c-a}\bigl(K\lambda^a+L\bigr),
+\quad
+K=1-B+C(r-1),\quad
+L=-A+Bp+C(q-rp).
+\]
+
+The standard binomial identities give
+\[
+Bp=AU,\quad Cq=AV,\quad Cr=BW,\quad VS=UW.
+\]
+The index inequalities \(d\ge c+1\), \(2\le b\le c-1\), and \(a<b<c\) give
+\[
+W\ge2,\qquad r\ge4,\qquad S\ge2.
+\]
+Since \(B>0\),
+\[
+K=1+B\left(W-1-\frac Wr\right)>0,
+\]
+because \(W-1-W/r\ge 2(1-1/4)-1=1/2\). Also
+\[
+L=A(U-1+V-UW)
+ =A\left(U-1-UW\left(1-\frac1S\right)\right)
+ \le -A<0,
+\]
+because \(W(1-1/S)\ge1\).
+
+Thus every common witness ratio in this assignment must satisfy
+\[
+\lambda^a=-L/K\in\mathbb Q_{>0}.
+\]
+This is an unconditional all-degree reduction for the \((1,\lambda,\lambda)\) assignment. It does **not** yet rule out such a \(\lambda\); the remaining equation \(\Phi_1(\lambda)=0\) must be combined with this positive rational power condition. The abstract sign lemma is formalised in Leinster/CasasAlvero/TwoWitness.lean; the binomial identities still need to be connected to Nat.choose in Lean.
+
+## 7. Exact next mathematical step
 
 The next step is not to increase the degree cutoff blindly. It is to understand why (4) holds uniformly in \(d,a,b,c\), or to find an exceptional parameter pattern.
 
@@ -162,13 +216,13 @@ or a structured factor/resultant argument proving that the two polynomials are c
 
 After that, the three-distinct-witness case for \(|S|=3\) remains the next unresolved stratum. Its normalized witness values are \(1,u,v\), and the three root equations give three polynomial constraints in \(u,v\). Any argument here must retain the conditions \(u,v\ne0\), \(u,v\ne1\), and \(u\ne v\).
 
-## 7. Literature and provenance
+## 8. Literature and provenance
 
 - M. Marashdeh, [*A descent-set obstruction for the Casas-Alvero conjecture*](https://arxiv.org/abs/2608.14726), 2026. Source for the centred support form, support-index reduction, the one-witness determinant obstruction, and elimination of two-element support. In particular, §8 leaves the \(t\ge2\) multiple-witness scenarios as the natural elimination problem; it explicitly treats \(t=2\) only for two-element support. This note re-derives the recurrence in the indexing used here; it does not claim those reductions as new.
 - V. Jandhyala, [*Root multiplicities of hypothetical Casas-Alvero counterexamples: degree twenty and the degrees \(8p^a\)*](https://hexagonmath.org/pdf/2612.04894v1.pdf), December 2026. Gives further multiplicity restrictions, including the bound \(M\le6\) for roots of a hypothetical degree-20 counterexample. This is an independent restriction and is not used in the computation above.
 - M. Ghosh, [*A conditional proof of the Casas-Alvero conjecture*](https://arxiv.org/abs/2501.09272), revised 2026. Its general conclusion is conditional on a uniform local Łojasiewicz-type hypothesis, so it is not an unconditional resolution.
 
-## 8. Research log
+## 9. Research log
 
 ### 2026-12-29 — Attack 001
 
