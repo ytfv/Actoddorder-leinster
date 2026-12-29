@@ -105,3 +105,41 @@ This independently checks the finite-field and Taylor arithmetic only. The Newto
 The two H3-unit cases A and B above have now been independently reproduced in [degree20-six-support-hensel-audit.py](degree20-six-support-hensel-audit.py). The script constructs the splitting field explicitly, verifies all 17 roots of the initial polynomial, reproduces the 49 and 289 compatible residue tuples, checks the double-root sign condition, and finds no second-order survivors. The exact Taylor coefficients used in these tests are independently checked in [degree20-six-support-taylor-audit.py](degree20-six-support-taylor-audit.py).
 
 This closes the finite-arithmetic reproduction gap for A and B, conditional on the stated Newton-polygon/Hensel expansions. It does not independently establish those expansions from the original characteristic-zero witness equations. Cases C and D remain the active mathematical frontier; their higher-degeneracy residue branches and lifting conditions are not yet independently verified.
+
+
+## Final D branch checkpoint (candidate size-six exclusion)
+
+Specialist reports all branches of D=[4,10,16,17,18,19] excluded. The coordinator independently reproduced the highest-degree generic ring calculation and its final gcd certificates. Other branch arithmetic and the full applicability proof still require a consolidated independent audit. Do not claim the whole degree-20 case.
+
+Here first five scaled shifts are (a,b,c,d,e) at indices 4,10,16,17,18. G gradient=(18,2,18,0,0), quadratic
+\(8a^2+15b^2+7ab+13c^2+15ac+bc+2d^2+15cd\).
+A2,A3,A4 exact constants zero; A5≡15. Exact derivative Taylor identities at w16,w17,w18 give v(A4)≥s, v(A3)≥2s, v(A2)≥3s where s is least nonzero shifted near-1 root valuation; Newton forces s=1/14. Scale \(\pi^{14}=19\). Nonzero residues satisfy
+\[
+P_0=X^{17}+15X^3+cX^2+(2d^2+15cd)X+2e^3+13ce^2+13d^2e+12cde,\qquad -a+2b=c.
+\]
+
+### Local small-degree reduction
+If c=d=e=0 and any associated actual exceptional shift is nonzero, maximal-norm exceptional shift \(\lambda\) has \(v(\lambda)>1/14\). Taylor identities successively bound v(A4)≥vλ, v(A3)≥2vλ, v(A2)≥3vλ. Reduction of \(f(1+\lambda X)/(19\lambda^5)\) would be degree5 CA in characteristic19 with a unit nonzero witness. If e=d=0,c≠0, use \(f(1+\lambda X)/(H_4(1)\lambda^4)\) with highest exceptional other shift similarly to obtain degree4 CA. Both impossible: exact small-degree characteristic19 certificate reported: d4 centered support {2,3}, singleton binom6,4≠1 and pair gcd constant12. d5 centered support {2,3,4}, singleton binom10,10,5≠1, pair gcd constants9,16,4; full triple witness system from the same sparse-support recurrence yields R(Y)=10Y⁴+10Y³+Y²+8Y+9=(Y−1)(10Y³+Y²+2Y+10), cubic no F19 root, remaining common-root equations gcd constants3 and 13+5Y over the two quotient fields. Independently verify these exact assertions with the three-index support equations before relying on them. Analogous local degree4 reduction simplifies the C case d=e=0 exceptional-shift exclusion.
+
+### D: explicit residual branches
+- All deep residues c,d,e zero: local degree5 result forces w16=w17=w18=1; remaining bulk \(\mu_{14}\), a=2b impossible nonzero since 2^14≠1 (mod19). Hence too few witness roots.
+- e=d=0,c≠0: local degree4 argument forces w17=w18=1. Normalize c=1. Q=3X^15+15X+1; gcd(Q(X),Q(2X−1))=X−1, Q(−1), Q(1/2) nonzero; root1 simple, hence a=b=c=1 actual coincidence, violates local two-nonzero-witness exclusion.
+- e=0,d≠0: normalize d=1, Q=(2+3c)X^16+15X²+cX+2+15c. c≠0 satisfies (2+3c)c^16+16c²+15c+2=0; c=10 fails. Thus A3 leading bulk² unit; w18 cannot be exceptional by H2 Taylor and f evaluation, so w18=1. When c=0 affine gcd(Q(X),Q(2X))=1. Otherwise the c equation factors degrees1,11,5, arrays ascending [18,1],[15,15,8,14,4,15,15,11,16,8,5,1],[10,18,15,12,9,3]. In each factor field Q(−c),Q(c/2),Q'(c) nonzero, gcd(Q(X),Q(2X−c))=X−c. So a=b=c with actual witness equality. Quadratic 2c²+15c+2 either nonzero (degree5,11) or all witnesses coincide (c=1).
+- e≠0 normalize e=1. \(L=2+5c+4d^2+11cd,\ P=LX^{17}+15X^3+cX^2+(2d^2+15cd)X+2+13c+13d^2+12cd\).
+  - c=0: either d=0 or \(R_d=(2+4d^2)d^{17}+17d^3+13d^2+2=0\), factor degrees3,1,15. All L,P(0) units, gcd(P(X),P(2X))=1 in each factor field. Thus a=b=c=0 actual, G quadratic2d² excludes nonzero d, else too few witnesses.
+  - d=0,c≠0: \(R_c=(2+5c)c^{17}+16c^3+13c+2\) factors degrees1,17. All L,P(0),P(−c),P(c/2),P'(c) units, gcd(P(X),P(2X−c))=X−c. So a=b=c actual, G quadratic2c² nonzero.
+  - c,d≠0: \(P(d)=A(d)+B(d)c\), \(A=4d^{19}+2d^{17}+17d^3+13d^2+2,\ B=11d^{18}+5d^{17}+16d^2+12d+13\), gcd(A,B)=d−1.
+  - B=0 implies d=1. c equation \(R_c=(6+16c)c^{17}+16c^3+15c^2+8c+15\) squarefree factor degrees3,1,1,12. Same affine gcd and nonzero tests also P'(1) unit, hence a=b=c and w17=w18 actual. G quadratic2c²+15c+2 nonzero except c=1 violates witness-type condition.
+
+### Generic D ring calculation (independently executed)
+For B≠0 put N=−A, c=N/B. Clear P(c)=0 to obtain
+\[
+R=(2+4d^2)N^{17}B+(5+11d)N^{18}+16N^3B^{15}+15dN^2B^{16}+(13+12d+2d^2)NB^{17}+(2+13d^2)B^{18}.
+\]
+Coordinate computation using ordinary exact JS integer modular arithmetic verified:
+- degree(R)=327, squarefree radical degree306. Remove gcd(radical,B)=d−1, giving squarefree modulus M of degree305.
+- gcd(M,d), gcd(M,N), gcd(M,L), gcd(M,P(0)), gcd(M,P(−c)), gcd(M,P(c/2)), gcd(M,P'(c)) all degree0, P(c)=0 exactly in the quotient.
+- In \(\mathbb F_{19}[d]/M\), construct c by extended Euclid for B. Synthetic divide P(X) and P(2X−c) by X−c (zero remainders). Apply Euclidean algorithm in X, checking gcd of each leading coefficient with M. For nonunit, split squarefree M and restart on each factor, reducing the original divided polynomials. Independently reproduced single split on factor [3,17,1] (ascending), with degree2 and degree303 children; terminal gcd degree0 in both (7 and 8 loop iterations). Thus gcd(P,P(2X−c)) has exactly the root c across M, and nonzero tests exclude a or b=0. Simplicity forces a=b=c to correspond to an actual common witness.
+- gcd(M, Gquadratic after identifying a=b=c = \(2c^2+15cd+2d^2\)) is the degree17 polynomial F=[7,2,17,8,1,4,0,18,13,7,15,17,8,1,4,0,18,1] ascending. Reducing c modulo F gives exactly [0,1], i.e. c=d. Since P'(c) unit, w17 also equals the same actual witness. Substituting first four shifts W and last t in G gives vanishing linear and quadratic modulo19 and cubic \(2W^3+13W^2t+6Wt^2+17t^3\). Exact gcd(F,17+6d+13d²+2d³)=1 verified independently. This excludes the latest generic branch, conditional on earlier root-lifting and coefficient identities (which must be audited).
+
+Specialist reports all six-index supports excluded, candidate bound ≥7 nonleading coefficients (≥8 total terms) in centered degree20. No general degree20 conclusion. The generic degree305 quotient-ring calculation was independently reproduced by the coordinator; full Lean certificate and earlier-branch reproduction outstanding.
