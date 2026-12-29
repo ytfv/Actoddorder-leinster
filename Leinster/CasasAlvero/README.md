@@ -142,3 +142,20 @@ cases. The reproducible script is
 [`scripts/scan_three_support_two_witness.py`](scripts/scan_three_support_two_witness.py).
 This is bounded evidence only: (t=3) for (|S|=3), larger support, and degrees
 beyond the tested range remain open.
+
+
+## Degree-20 support-size-three result
+
+The three-witness case is now also excluded in degree 20. See
+[Degree20ThreeWitnessScan.md](Degree20ThreeWitnessScan.md) and the exact
+finite-field scanner
+[scripts/scan_degree20_three_witness.py](scripts/scan_degree20_three_witness.py).
+All 816 reverse-indexed support triples were certified: 812 at prime 1009
+and four at prime 1013. The two-witness case is covered by ATTACK-001.md,
+and the one-witness case plus support sizes one and two are excluded by the
+published support reductions.
+
+Consequently, a degree-20 counterexample would need support size at least
+four. This is not a degree-20 proof: supports of size four and above remain
+unresolved. The finite-field certificate uses exact quotient-field gcds;
+the note states the characteristic-zero lifting argument and audit limits.
