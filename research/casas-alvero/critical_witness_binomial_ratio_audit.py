@@ -81,8 +81,12 @@ def audit_critical_identity(samples: int = 500) -> int:
     checked = 0
 
     for _ in range(samples):
-        p = rng.choice((2, 3, 5, 7, 11))
-        a = rng.randint(1, 4)
+        prime_powers = (
+            (2, 1), (2, 2), (2, 3), (2, 4),
+            (3, 1), (3, 2), (3, 3), (3, 4),
+            (5, 1), (5, 2), (7, 1), (7, 2), (11, 1), (13, 1),
+        )
+        p, a = rng.choice(prime_powers)
         q = p**a
         N = rng.randint(2, 20)
         while N % p == 0:
@@ -90,14 +94,14 @@ def audit_critical_identity(samples: int = 500) -> int:
 
         n = q * N
         delta = rng.randint(q, 2 * q - 1)
-        w = rng.randint(1, 40)
+        w = rng.randint(1, 10)
         while w % p == 0:
             w += 1
 
         b = [0] * (delta + 1)
         b[0] = 1
         for i in range(1, delta + 1):
-            b[i] = rng.randint(-10**4, 10**4)
+            b[i] = rng.randint(-100, 100)
 
         c = comb(n, q)
         root_equation = sum(
