@@ -110,13 +110,19 @@ G_2={}&8u_4^2+3u_3u_4+u_{10}^2+11u_3u_{10}
 &+16u_3u_{12}+2u_{10}u_{12}+17u_{14}u_{15}.
 \end{aligned}
 \]
-All omitted terms have total degree at least three and integral coefficients. The constant term of \\(G=f(1)/19\\) is exactly \\(-53019368368\\), of 19-adic valuation 1, so it also disappears after division by \\(\\pi^2\\). The constant term of (G=f(1)/19) is exactly (-53019368368), of 19-adic valuation 1, so it also disappears after division by (pi^2). The constant term of (G=f(1)/19) is exactly (-53019368368), of 19-adic valuation 1, so it also disappears after division by (pi^2).
+All omitted terms have total degree at least three and integral
+coefficients. The exact constant term is
+\[
+G(0)=-53019368368,
+\]
+which has 19-adic valuation exactly \(1\). It is therefore also of higher
+valuation than the quadratic scale \(\pi^2\).
 
 Normally, substituting \(u_m=\pi r_m+O(\pi^2)\) into \(G=0\) would make the unknown first Hensel corrections contribute through \(G_1\) at order \(\pi^2\). Here (3) removes that issue. The three variables occurring in \(G_1\) are the *same actual shift*, and their coefficient sum is
 \[
 14+12+12=38\equiv0\pmod{19}.
 \]
-Thus the complete linear contribution has valuation at least \(1+1/16=17/16\), strictly higher than the quadratic scale \(2/16\). The degree-three-and-higher terms also have valuation at least \(3/16\). Dividing \(G=0\) by \(\pi^2\) and reducing therefore forces
+Thus the complete linear contribution has valuation at least \(1+1/16=17/16\), strictly higher than the quadratic scale \(2/16\). The constant term has valuation \(1\), also strictly higher than \(2/16\). The degree-three-and-higher terms also have valuation at least \(3/16\). Dividing \(G=0\) by \(\pi^2\) and reducing therefore forces
 \[
 G_2(\rho A,\rho B,\rho C_1,\rho D,\rho E,\rho F)=0. \tag{4}
 \]
@@ -128,6 +134,14 @@ Substituting \(A=C_1=D=E=10\) into (4), and dividing by \(\rho^2\ne0\), leaves t
 The two remaining witness labels \(B,F\) may be any elements of
 \(\mathcal R_0\), including zero and the double-root value \(1\), and they
 may coincide.
+
+The exact verifier checks (5) over every ordered pair
+\[
+(B,F)\in\mathcal R_0^2.
+\]
+There are \(17^2=289\) pairs, including the cases where either or both
+remaining witnesses are exactly \(1\). None makes the left side zero in
+\(\mathbb F_{19^{10}}\).
 
 Consequently (4) cannot hold, contradicting \(f(1)=0\). The \(C^{16}=15\) non-squarefree residual branch is excluded under the stated S1 local hypotheses.
 
