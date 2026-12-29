@@ -43,7 +43,7 @@ class AssignmentWisePrimeTests(unittest.TestCase):
         self.assertEqual(result["cases_certified"], 203)
         self.assertEqual(result["cases_unresolved"], 0)
         self.assertEqual(result["chart_witness_systems"], 673)
-        self.assertEqual(result["systems_per_common_prime"], {"19": 203})
+        self.assertEqual(result["cases_per_common_prime"], {"19": 203})
 
 
 if __name__ == "__main__":
