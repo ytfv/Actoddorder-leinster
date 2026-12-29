@@ -31,7 +31,7 @@ class IndependentResidueSieveTests(unittest.TestCase):
 
     def test_rejected_two_block_patterns_have_the_expected_first_failure(self):
         self.assertEqual(independent_missing_orders(3, P3_REJECTED), [11])
-        self.assertEqual(independent_missing_orders(17, P17_REJECTED), [18, 19])
+        self.assertEqual(independent_missing_orders(17, P17_REJECTED), [18])
 
     def test_p17_rejected_profile_is_centroid_compatible_and_fails_order_18(self):
         # The order-19 Hasse derivative has the unique root C; the rejection
