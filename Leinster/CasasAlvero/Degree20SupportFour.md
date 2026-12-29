@@ -130,11 +130,27 @@ the input degrees in \(X\) are also preserved, reduction commutes with the
 Sylvester determinant.  Therefore a modular gcd of 1 certifies a gcd of 1
 over \(\mathbb Q[c]\).
 
-The full modular procedure has passed locally for all 680 supports, in three
-batches covering \\(s=2,3\\), \\(s=4,\\ldots,9\\), and
-\\(s=10,\\ldots,16\\). Every modular gcd is 1, and both resultant
-degrees attain their Sylvester matching bounds. The committed GitHub Actions
-job is queued to rerun the complete sweep and upload the 680-row CSV artifact.
+The full modular procedure has now passed locally for all 680 supports in
+seven independent batches (support indices 0:100, 100:200, ..., 600:680).
+The merged CSV contains 680 distinct supports; every modular gcd is 1, and
+both resultant degrees attain their Sylvester matching bounds. Three
+additional evaluation points per resultant independently check each
+interpolated polynomial.
+
+For clarity, the lifting step is as follows. The denominator-cleared
+resultants lie in \\(\\mathbb Z[c]\\). A degree equal to the Sylvester
+matching bound modulo \\(p\\) proves that the characteristic-zero
+resultant has that same degree. If the two primitive integer resultants
+shared a nonconstant factor over \\(\\mathbb Q[c]\\), Gauss' lemma would
+give a primitive common factor in \\(\\mathbb Z[c]\\). Since the
+resultants retain their full degrees modulo \\(p=65521\\), the leading
+coefficient of that common factor cannot be divisible by \\(p\\); its
+reduction would remain nonconstant and divide both modular resultants.
+This contradicts the computed modular gcd 1. Therefore the exact gcd over
+\\(\\mathbb Q[c]\\) is 1 for every support.
+
+The dedicated GitHub Actions workflow reruns the sweep in the same seven
+chunks and uploads the combined 680-row CSV artifact.
 
 ### Coincident endpoint witnesses (\(z=1\))
 
