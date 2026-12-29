@@ -1,0 +1,30 @@
+name: Casas-Alvero root moment identity
+on:
+  push:
+    branches:
+      - assistant/casas-alvero-root-moment-identity-20261229
+    paths:
+      - 'research/casas-alvero/RootMomentIdentity.lean'
+      - '.github/workflows/casas-alvero-root-moment-identity.yml'
+  pull_request:
+    branches:
+      - research/casas-alvero
+    paths:
+      - 'research/casas-alvero/RootMomentIdentity.lean'
+      - '.github/workflows/casas-alvero-root-moment-identity.yml'
+permissions:
+  contents: read
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch Mathlib cache
+        run: lake exe cache get
+      - name: Compile exact root-moment certificate
+        run: lake env lean research/casas-alvero/RootMomentIdentity.lean
