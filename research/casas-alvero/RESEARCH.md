@@ -93,3 +93,8 @@ For supports of size at most three, the above filter gives exactly:
 The finite enumeration is independently evaluated with exact integer arithmetic and encoded in [SupportSieve.lean](SupportSieve.lean). The GitHub compiler workflow was launched; compilation status is separate from the mathematical argument. It checks the finite filter, not yet the reduction from arbitrary complex polynomials.
 
 Consequently every nontrivial centered degree-20 CA polynomial must have at least four nonleading nonzero coefficients. This is a limited but unconditional necessary condition, and publication novelty is not certified. Work next on extending the sieve to arbitrary support sizes and formalizing the field/reduction bridge. No proof of degree 20 or of the unrestricted conjecture is claimed.
+
+
+## Degree 20: all-support obstruction
+
+A further all-support argument is recorded in [degree20-linear-coefficient-obstruction.md](degree20-linear-coefficient-obstruction.md). It proves that every nontrivial centered degree-20 characteristic-zero CA polynomial must have a nonzero coefficient of \(X\), i.e. its support must contain index 19. The key point is that for every \(2\le m\le18\), \(19\mid\binom{20}{m}\). In the valuation-normalized reduction modulo 19, the triangular Hasse-derivative recurrence therefore forces every coefficient with index below 19 to vanish if index 19 is absent, leaving \(X^{20}\), which cannot have a unit witness. This does not assume a support-size bound. Combined with the existing size-at-most-three exclusion, any hypothetical degree-20 example must have at least four nonleading coefficients and include its linear term. The algebraic-point and valuation-scaling bridge remains to be formalized in Lean; this is not a degree-20 solution.
