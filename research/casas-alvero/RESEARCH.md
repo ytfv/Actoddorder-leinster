@@ -511,3 +511,12 @@ reduces to \(H^q\) and its complete normalized Appell sequence has a residue roo
 This is an exact family of hostile quotient/residue models and near-CA lifts, not a CA counterexample. It rules out both a bounded-quotient-deficiency shortcut and a contradiction using only the first residue plus the all-index Appell root-cover. A continuation must use simultaneous exact lift equations at multiple indices and retain the individual witness labels inside the clusters.
 
 No unrestricted proof or upper bound \(\delta<q_{\max}\) is claimed.
+
+
+## Deficiency-two Frobenius quotient classification
+
+Added [prime_power_quotient_deficiency_two.md](prime_power_quotient_deficiency_two.md). For a prime-power quotient \(F\) of degree \(m=n/q\), \(p\nmid m\), whose deficiency is exactly two, write \(F=X^{m-2}(X^2+aX+b)\). The two final Hasse derivatives are \(mX+a\) and \(\binom m2X^2+(m-1)aX+b\). Their common-root conditions give, for odd \(p\),
+\[
+m\bmod p\in E_p=\{1,2,-1\}\cup\{x:x^2-2x-1=0\},
+\]
+where \(1\) is the already-classified deficiency-one branch; for \(p=2\), the deficiency-two branch forces \(m\equiv3\pmod4\). Hence, when \(p\) is odd and \(n/q\bmod p\notin E_p\), any characteristic-zero CA zero-cover must have \(\delta\ge3q\). In particular, all degrees \(n=3p^a\) with odd \(p\ne3\) are excluded by this argument, since \(3\notin E_p\). The note gives exact characteristic-\(p\) hostile models and explicitly does not claim that the exceptional quotients lift to characteristic zero or that the unrestricted conjecture is solved.
