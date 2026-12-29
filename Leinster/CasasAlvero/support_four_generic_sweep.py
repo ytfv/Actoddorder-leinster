@@ -268,6 +268,90 @@ def sylvester_degree_bound(
     return maximum_weight_assignment(weights)
 
 
+def phi_valuation(expression: sp.Expr, factor: sp.Poly) -> int | None:
+    """Exact exponent of an irreducible factor in a Z-polynomial; None for 0."""
+    polynomial = sp.Poly(expression, Z, domain=sp.ZZ)
+    if polynomial.is_zero:
+        return None
+    exponent = 0
+    while polynomial.rem(factor).is_zero:
+        polynomial = polynomial.exquo(factor)
+        exponent += 1
+    return exponent
+
+
+def sylvester_min_valuation(
+    f_expression: sp.Expr,
+    g_expression: sp.Expr,
+    factor: sp.Poly,
+) -> int:
+    """Lower-bound factor valuation of a Sylvester determinant.
+
+    Each determinant term is a product selected by a permutation. The
+    minimum total valuation over perfect matchings is therefore a rigorous
+    lower bound for the valuation of the determinant itself.
+    """
+    f = sp.Poly(f_expression, X, domain=sp.ZZ.poly_ring(Z))
+    g = sp.Poly(g_expression, X, domain=sp.ZZ.poly_ring(Z))
+    degree_f = f.degree()
+    degree_g = g.degree()
+    size = degree_f + degree_g
+    weights: list[list[int | None]] = [[None] * size for _ in range(size)]
+
+    f_values = [
+        phi_valuation(f.nth(i).as_expr(), factor)
+        for i in range(degree_f, -1, -1)
+    ]
+    g_values = [
+        phi_valuation(g.nth(i).as_expr(), factor)
+        for i in range(degree_g, -1, -1)
+    ]
+
+    for shift in range(degree_g):
+        for index, value in enumerate(f_values):
+            if value is not None:
+                weights[shift][shift + index] = -value
+    for shift in range(degree_f):
+        row = degree_g + shift
+        for index, value in enumerate(g_values):
+            if value is not None:
+                weights[row][shift + index] = -value
+
+    return -maximum_weight_assignment(weights)
+
+
+def forced_common_singular_factor(
+    delta_expression: sp.Expr,
+    f_expression: sp.Expr,
+    g_expression: sp.Expr,
+    h_expression: sp.Expr,
+    k_expression: sp.Expr,
+) -> tuple[sp.Expr, list[tuple[str, int, int, int]]]:
+    """Build a factor known to divide both resultants over Q.
+
+    For every irreducible factor phi of Delta, the Sylvester determinant
+    valuation bounds give exponents e_s,e_t. Their minimum is a certified
+    common exponent, so the product phi^min(e_s,e_t) divides both resultants.
+    """
+    _, factors = sp.factor_list(delta_expression, Z)
+    forced = sp.Integer(1)
+    details: list[tuple[str, int, int, int]] = []
+    for factor_expression, _multiplicity in factors:
+        factor = sp.Poly(factor_expression, Z, domain=sp.ZZ)
+        if factor.degree() <= 0:
+            continue
+        e_s = sylvester_min_valuation(f_expression, g_expression, factor)
+        e_t = sylvester_min_valuation(h_expression, k_expression, factor)
+        common_exponent = min(e_s, e_t)
+        if common_exponent <= 0:
+            raise ArithmeticError(
+                f"no positive common Sylvester valuation for {factor.as_expr()}"
+            )
+        forced *= factor_expression**common_exponent
+        details.append((str(factor.as_expr()), e_s, e_t, common_exponent))
+    return sp.expand(forced), details
+
+
 def integer_polynomial_in_z(expression: sp.Expr) -> list[int]:
     polynomial = sp.Poly(expression, Z, domain=sp.ZZ)
     if polynomial.is_zero:
@@ -279,7 +363,7 @@ def coefficient_arrays_in_z(
     expression: sp.Expr, prime: int
 ) -> tuple[list[list[int]], list[int]]:
     """Return low-to-high X coefficients, each as low-to-high z coefficients."""
-    polynomial = sp.Poly(expression, X, domain=sp.ZZ)
+    polynomial = sp.Poly(expression, X, domain=sp.ZZ.poly_ring(Z))
     arrays: list[list[int]] = []
     degrees: list[int] = []
     for power in range(polynomial.degree() + 1):
