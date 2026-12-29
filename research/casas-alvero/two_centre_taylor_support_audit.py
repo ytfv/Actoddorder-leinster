@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Exact audit of the two-centre Taylor-support uncertainty lemma.
 
-Requires SymPy 1.14.0. All matrices and ranks are over Q; no floats.
+Requires SymPy 1.14.0. All matrices and nullspaces are over Q; no floats.
 For each degree d <= 9, every support S containing the leading exponent d
-and every set T of |S| lower Taylor coefficients are tested. The last
-coefficient column is never in the span of the earlier columns.
+and every set T of |S| lower Taylor coefficients are tested. The resulting
+Pascal system has no null vector whose leading-support coordinate is nonzero.
 
 This is a finite hostile audit, not the arbitrary-degree proof. The proof
-is the suffix-Pascal-minor argument in two_centre_taylor_support_uncertainty.md.
+is the suffix-Pascal-minor argument in
+two_centre_taylor_support_uncertainty.md.
 """
 
 from __future__ import annotations
@@ -32,13 +33,14 @@ def audit_degree(d: int) -> int:
             support = low_support + (d,)
             for zeros in combinations(range(d), s):
                 matrix = pascal_matrix(support, zeros)
-                earlier_columns = matrix[:, :-1]
-                if matrix.rank() <= earlier_columns.rank():
+                nullspace = matrix.nullspace()
+                if any(vector[-1] != 0 for vector in nullspace):
                     raise AssertionError({
                         "degree": d,
                         "support": support,
                         "zero_indices": zeros,
                         "matrix": matrix,
+                        "nullspace": nullspace,
                     })
                 total += 1
     return total
@@ -91,11 +93,9 @@ def sharpness_example(d: int, u: int) -> None:
 
 
 def main() -> None:
-    counts = []
     grand_total = 0
     for degree in range(1, 10):
         count = audit_degree(degree)
-        counts.append(count)
         grand_total += count
         print(f"degree={degree}: {count} exact support/zero patterns checked",
               flush=True)
