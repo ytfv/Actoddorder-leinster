@@ -34,7 +34,10 @@ def verify_irred(f,d):
  x=[0,1]
  assert bpow(x,P**d,list(f))==x
  primes=[q for q in range(2,d+1) if d%q==0 and all(q%r for r in range(2,q))]
- for q in primes:assert len(bgcd(brem(bpow(x,P**(d//q),list(f)),list(f)),list(f)))==1
+ for q in primes:
+  frob=bpow(x,P**(d//q),list(f))
+  diff=btrim([(frob[i] if i<len(frob) else 0)-(x[i] if i<len(x) else 0) for i in range(max(len(frob),len(x)))])
+  assert len(bgcd(diff,list(f)))==1
 def field(d,mod):
  Z=(0,)*d;O=(1,)+(0,)*(d-1)
  def add(a,b):return tuple((x+y)%P for x,y in zip(a,b))
