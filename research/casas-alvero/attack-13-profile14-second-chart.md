@@ -1,6 +1,6 @@
 # Attack 13 — second exact chart exclusion for \(14+2+1+1+1+1\)
 
-**Result:** the second centroid/normalization chart for the six-root profile \(14+2+1+1+1+1\) is also excluded by exact modular unit-ideal certificates. The chart is \((1,2,1,1,1,14)\) and has 371 canonical witness assignments. Five charts of this multiplicity profile remain open.
+**Result:** the second centroid/normalization chart for the six-root profile \(14+2+1+1+1+1\) is also excluded by exact modular unit-ideal certificates. The chart is \((1,2,1,1,1,14)\) and has 371 canonical witness assignments. Four charts of this multiplicity profile remain open after also accounting for Attack 14.
 
 ## 1. Chart and centroid equation
 
