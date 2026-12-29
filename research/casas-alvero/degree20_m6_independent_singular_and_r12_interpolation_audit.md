@@ -37,3 +37,14 @@ Checkpoint p17_r12_outer_generic_fft_verifier.js constructs C=(z−1)^2(z−a)(z
 Independently at 30 distinct pairs (a,c)=(gen^(131k),gen^(271k)) in the stated GF17^4 field (generator packed17, modulus x^4−7x^3−7x²+6), construct C,R,N,H directly by univariate remainders rather than the symbolic bivariate map. All 90 resulting values match the stored Fi checkpoint exactly. The symbolic H coefficient maximum a-degree vector is (10,10,10,10,10,8,8,−∞,−∞,−∞,−∞,3); c-degree vector (11,11,11,11,8,8,8,−∞,−∞,−∞,−∞,3). Independently applying maximum-weight assignment to the Sylvester determinant supports gives first bounds (156,163),(156,163),(146,152), before removing ac from F6. Thus the 160×174 grid has strict degree margins. Applying the same independent assignment algorithm to actual Fi support gives second a-degree bounds 27736 and25770, both strictly below27840.
 
 Coset3 was independently calculated by direct sparse evaluation of Fi at a=gen^(12k+9), k=0..6959, followed by exact fixed-degree resultant computation (not FFT evaluation of Fi). Both result arrays have length6960, base36 fixed-width4. The checkpoint p17_r12_outer_generic_coset3.json was committed as 0a169274516e3f64e54ee84ffca8e6a24bd3b412. The inverse Fourier combine, factor filtering, and remaining specialization are separate steps; this audit does not claim the generic branch is eliminated until those are completed.
+
+### Final independent generic candidate audit (completed)
+
+Recombined the four exact coset checkpoints independently: both inverse Fourier outputs entirely in F17, degrees 27493 and25584, leading coefficients6 and4. An independently coded naive Euclidean F17 gcd took17945 steps and yielded monic degree6541. Multiplication of the following packed ascending base17 factors with their given multiplicities equals this gcd coefficient-for-coefficient:
+
+- g1^1, 31^2, 91^276, 1e1^1, b01^1, 211^1;
+- gg5d511^272, 5f7a33a1^272, e60550a4b71^272.
+
+Every factor is independently irreducible: iterated Frobenius x→x^17 in each monic quotient gives gcd(m,x^(17^j)−x)=1 for every j≤floor(deg(m)/2), and final Frobenius x^(17^deg(m))=x.
+
+Evaluate all three Fi checkpoint arrays in each extension quotient. The c-polynomial joint gcd degrees are respectively 0,0,16,0,0,0,16,16,16. In each of the four degree16 cases, independently compute D(c)=sum_{i+j≤8}(9−i−j)a^i c^j. Repeated gcd-and-exact-division with D removes a linear factor at each of sixteen iterations, leaving a unit. Thus no candidate has D≠0. This proves elimination of the generic repeated-outer branch subject to its stated branch premises, independently of the first specialist’s candidate code.
