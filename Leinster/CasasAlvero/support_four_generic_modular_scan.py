@@ -73,12 +73,32 @@ def max_weight_matching(weights: list[list[int | None]]) -> int:
             j0 = j1
             if j0 == 0:
                 break
+    # Verify the Hungarian dual inequalities on every allowed edge and
+    # tightness on every matched edge.  This supplies a checkable optimality
+    # certificate for the maximum-weight Sylvester assignment.
+    for i in range(n):
+        for j in range(n):
+            if weights[i][j] is not None:
+                if cost[i][j] - u[i+1] - v[j+1] < 0:
+                    raise ArithmeticError(
+                        f"maximum-degree Hungarian dual infeasible at {(i,j)}"
+                    )
+
     total = 0
+    primal_cost = 0
     for j in range(1,n+1):
-        value = weights[p[j]-1][j-1]
+        row = p[j] - 1
+        col = j - 1
+        value = weights[row][col]
         if value is None:
             raise ArithmeticError("matching used a zero Sylvester entry")
+        if cost[row][col] - u[row+1] - v[col+1] != 0:
+            raise ArithmeticError("maximum-degree matched edge is not tight")
         total += value
+        primal_cost += cost[row][col]
+    dual_cost = sum(u[1:]) + sum(v[1:])
+    if primal_cost != dual_cost:
+        raise ArithmeticError("maximum-degree Hungarian primal/dual values disagree")
     return total
 
 
