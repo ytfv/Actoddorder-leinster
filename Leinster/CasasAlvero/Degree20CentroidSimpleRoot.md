@@ -66,7 +66,7 @@ There are exactly
 \]
 such supports, rather than the 2,990 supports obtained by allowing \(1\le\min S\le10\).
 
-The three exact support-four examples in Degree20SupportFour.md already lie in this reduced family. The remaining count after those examples is 677.
+Ten exact support-four exclusions are recorded in Degree20SupportFour.md. The remaining count after those exclusions is 670.
 
 ## Formal interface
 
