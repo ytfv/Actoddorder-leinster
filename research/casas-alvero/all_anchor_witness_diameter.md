@@ -117,6 +117,22 @@ If \(\alpha\in W\), then \(D_\alpha\leq\operatorname{diam}(W)\), so the triangle
 \]
 For the small skeleton \(W_\alpha\) above, \(\alpha\in W_\alpha\), so (6) applies.
 
+This is a **lower** comparison for the witness skeleton. The independent branch theorem in archimedean_witness_variance.md supplies the complementary **upper** comparison
+\[
+D_\infty(W_\alpha)\le
+\varepsilon_{n,\delta}D_\infty(\mathrm{Roots}(f)),\qquad
+\varepsilon_{n,\delta}=\frac{\delta}{n}
+\left(1+\sqrt{\frac{\delta-1}{n-1}
+\left(1-\frac{\delta+1}{2n}\right)}\right).
+\]
+Thus, at each complex embedding,
+\[
+\frac{1}{6n}D_\infty(\mathrm{Roots}(f))
+\le D_\infty(W_\alpha)
+\le\varepsilon_{n,\delta}D_\infty(\mathrm{Roots}(f)).
+\]
+The variance estimate is stronger as an upper concentration bound when \(\delta\ll n\). It is complementary to (6), not a height upper bound.
+
 ## 4. Product-formula consequence
 
 The number-field reduction is legitimate for a hypothetical complex counterexample. Fix its finite root-multiplicity list and one witness-root label for each derivative order. Write the roots as variables, define \(f(X)=\prod_i(X-a_i)^{m_i}\), impose the polynomial equations \(H_kf(a_{i(k)})=0\), and impose pairwise distinctness using inverse variables. This is a finite-type system over \(\mathbb Q\) with a complex point, hence its defining ideal is proper and has a point over \(\overline{\mathbb Q}\) by the weak Nullstellensatz. Thus a hypothetical counterexample yields an algebraic one with the same fixed incidence pattern.
@@ -133,25 +149,26 @@ Here the local base field is \(\mathbb Q_p\) at a finite place and \(\mathbb R\)
 Thus the p-adic lower bounds in padic_cluster_depths.md transfer, up to an additive \(\log(6n)\), to the height of at most \(\delta+1\) explicitly selected derivative witnesses.
 
 For example, if \(m_i\) are the distinct-root multiplicities and
-\(B=\sum_{i<j}m_im_j\), the checkpoint's cluster estimate gives
+\(B=\sum_{i<j}m_im_j\), the single-threshold cluster term in the checkpoint is
 \[
-h_{\rm diam}(\mathrm{Roots}(f))\geq
+L_{\rm one}=
 \frac1B\sum_{p^a\parallel n}
 \frac{\log p}{n-p^{a-1}}
 \max\left(0,\frac{n(p^a-1)}2-\sum_i {m_i\choose2}\right).
 \]
-Combining with (7) gives the same lower bound minus \(\log(6n)\) for the small witness skeleton. In fact, this particular lower bound is uniformly tiny: since
+For this particular term, use
 \[
 \frac{n(q-1)}2-\sum_i{m_i\choose2}\leq
 \frac{n(n-1)}2-\sum_i{m_i\choose2}=B
 \]
-and \(n-p^{a-1}\geq n(1-1/p)\geq n/2\), its entire right-hand side is at most
+and \(n-p^{a-1}\geq n(1-1/p)\geq n/2\), to obtain
 \[
+L_{\rm one}\le
 \frac{2}{n}\sum_{p\mid n}\log p
 =\frac{2\log\operatorname{rad}(n)}n
 \leq\frac{2\log n}{n}.
 \]
-So the known cluster lower bound by itself cannot overcome even a constant archimedean loss, much less \(\log(6n)\). A successful height argument needs substantially stronger local information, not just a better constant in (6). The existing argument also has no sufficiently strong upper bound for this height.
+This estimate concerns only the displayed single-threshold term. The stronger layered cluster-depth estimate is audited separately in witness_diameter_height_scale_audit.md, where it is shown to remain below \(\log(6n)\), the full loss allowed by (7). Neither lower bound supplies the missing upper bound for the root-diameter height. A successful height argument needs stronger local information that interacts with the marked witnesses, not just a better constant in (6).
 
 ## 5. Ideal-theoretic reformulation
 
@@ -172,20 +189,20 @@ In particular, every centered root \(\rho-c\) belongs to \(I_W\), and every cent
 
 This packages all finite-prime root-diameter data into at most \(\delta\) centroid-to-witness differences. It is a genuine global algebraic constraint, but not a contradiction: the ideal may be generated collectively by several differences, and those generators need not be associates or have a common prime divisor. For instance, two rational integers can generate the unit ideal without either being a unit.
 
-## 5. Hostile checks and scope
+## 6. Hostile checks and scope
 
 - The arbitrary-anchor recurrence uses every derivative order. It is not inferred from only a few marked derivatives.
 - The hostile family \(X^q(X-1)^{2q-1}(X+1)+tX^2(X-1)\) recorded in cross_prime_marked_witness_sieve.md satisfies selected high-order common-root conditions and cluster-mass constraints, but not the full Casas–Alvero system in general. It therefore does not contradict (3); it warns against dropping the missing derivative witnesses.
 - If all selected witnesses coincide at one root \(\alpha\), (1) forces every \(c_k=0\) for \(k<n\), so \(f=(X-\alpha)^n\). Thus for a nontrivial CA polynomial the witness skeleton has at least two distinct points, and its diameter height is well-defined.
 - The argument is characteristic-zero only where the usual Casas–Alvero hypotheses are identified with Hasse-derivative root conditions; the local recurrence itself only uses the displayed Hasse equations and \(|\mathbb Z|\leq1\).
 
-## 6. Exact remaining obstacle
+## 7. Exact remaining obstacle
 
 The new theorem reduces all finite-place root-diameter information to at most \(\delta+1\) marked roots, where \(\delta=n-M\) is the deficiency of a maximum-multiplicity root, and controls the archimedean loss by \(\log(6n)\). It does **not** bound the projective height of those witnesses from above. Their algebraic heights can still grow, and the existing Hasse recurrence gives no contradiction with the p-adic lower bound.
 
 A full proof by this route now needs a new global estimate on the witness skeleton—e.g. an upper bound for \(h_{\rm diam}(W_\alpha)\) in terms of \(n\) and the multiplicity profile that beats the p-adic lower bound, or an additional algebraic relation forcing the selected witnesses to collide at some place. Neither has been proved here. No full proof or counterexample is claimed.
 
-## Artifacts and verification
+## 8. Artifacts and verification
 
 - AllAnchorWitnessDiameter.lean: abstract Lean proofs of the descending coefficient bound and non-Archimedean root-exclusion lemma, with #print axioms; no sorry or added global axioms.
 - all_anchor_witness_diameter.md: this proof and the archimedean/height consequences.
