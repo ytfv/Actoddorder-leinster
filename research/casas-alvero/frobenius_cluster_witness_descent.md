@@ -184,7 +184,7 @@ The rigid two-cluster alternative still does not by itself contradict the origin
 Assume \(N\equiv1\pmod p\), and use the residue model
 \[
 \bar f(X)=X^{q(N-1)}(X-1)^q
-        =X^n+(-1)^qX^{n-q}.
+        =X^n-X^{n-q}.
 \]
 In the binomial-normalized expansion
 \[
@@ -192,7 +192,7 @@ f(X)=\sum_{i=0}^n\binom ni b_iX^{n-i},
 \]
 the residue conditions are consistent with
 \[
-\bar b_0=1,\qquad \bar b_q=(-1)^q,\qquad
+\bar b_0=1,\qquad \bar b_q=-1,\qquad
 \bar b_i=0\quad(i\ne0,q).
 \]
 Indeed, Lucas gives \(\binom nq\equiv N\equiv1\pmod p\). Define the normalized derivative polynomials
@@ -204,23 +204,23 @@ For this exact coefficient model,
 \Phi_k(X)=
 \begin{cases}
 X^k,&1\le k<q,\\[2mm]
-X^q+(-1)^q,&k=q,\\[2mm]
-X^{k-q}\bigl(X^q+\binom{k}{q}(-1)^q\bigr),&q<k<2q.
+X^q-1,&k=q,\\[2mm]
+X^{k-q}\bigl(X^q-\binom{k}{q}\bigr),&q<k<2q.
 \end{cases}
 \]
 Thus every \(\Phi_k\), \(1\le k<2q\), has a root in the two residue classes \(\{0,1\}\): use \(0\) for \(k\ne q\) and \(1\) for \(k=q\). These are exactly the residue classes of the roots of \(\bar f\). Hence the two-cluster partition plus the full list of first-residue normalized derivative-root conditions does not force a contradiction.
 
 This is not a characteristic-zero CA example. Its natural characteristic-zero lift is the two-term polynomial
 \[
-f_0(X)=X^n+\binom nq(-1)^qX^{n-q}.
+f_0(X)=X^n-\binom nq X^{n-q}.
 \]
-At the critical index \(k=q\), its normalized derivative is \(X^q+(-1)^q\), whereas its nonzero roots satisfy
+At the critical index \(k=q\), its normalized derivative is \(X^q-1\), whereas its nonzero roots satisfy
 \[
-X^q=-\binom nq(-1)^q.
+X^q=\binom nq.
 \]
 A common nonzero root would force \(\binom nq=1\), impossible for \(1\le q<n\); zero is not a root of that normalized derivative. So \(f_0\) misses exactly the critical derivative condition, even though its reduction and all the residue-level endpoint conditions above fit the rigid two-cluster pattern.
 
-This exact near-miss forces the next step to use more than the residue field: it must detect the higher \(p\)-adic precision of the critical coefficient \(\binom nq\), or couple it to another prime/another lift equation. A proof based only on the two residue classes and the reduced Appell root cover cannot close the exceptional case.
+This exact near-miss is the residue-level form of the descent-word obstruction in [two_cluster_marked_descent_obstruction.md](two_cluster_marked_descent_obstruction.md): for \(T=\{q\}\), \(\beta_n(T)=\binom nq-1\), which need only be divisible by \(p\), not by \(p^a\). It forces the next step to use more than the residue field: it must detect the higher \(p\)-adic precision of the critical coefficient \(\binom nq\), or couple it to another prime/another lift equation. A proof based only on the two residue classes and the reduced Appell root cover cannot close the exceptional case.
 
 ## 4. A cross-prime marked-witness condition
 
