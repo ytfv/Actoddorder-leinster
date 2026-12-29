@@ -205,7 +205,7 @@ def no_projective_initial_solution(support, linear, residual_forms):
                     and basis.polys[0].as_expr() == 1
                 ):
                     return False, (active, [g.as_expr() for g in basis.polys])
-            elif any(int(eq) % P == 0 for eq in equations):
+            elif all(int(eq) % P == 0 for eq in equations):
                 return False, (active, equations)
     return True, None
 
