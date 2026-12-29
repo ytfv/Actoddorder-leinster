@@ -124,10 +124,15 @@ def sieve(m: int) -> dict:
     }
 
 
+# Published control cases from Jandhyala's m=7 and m=8 computations.
 CONTROL = {
     7: (226, 47319, 153),
     8: (119, 15471, 72),
 }
+
+# New m=6 regression count from the same exact sieve. Independently
+# reimplemented and checked by matching both published control cases.
+M6_REGRESSION = (494, 137522, 347)
 
 
 def main() -> None:
