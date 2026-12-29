@@ -82,8 +82,9 @@ def main():
                 numerator = resultant_numerator(delta, T, M, A)
                 shifted = sp.Poly(
                     sp.expand(sp.Poly(numerator, M).as_expr().subs(M, t+2)), t)
-                signs = {sp.sign(c) for c in shifted.all_coeffs()}
-                if len(signs) > 1:
+                shifted_coefficients = shifted.all_coeffs()
+                if not (all(c > 0 for c in shifted_coefficients) or
+                        all(c < 0 for c in shifted_coefficients)):
                     mixed.append((T, shifted))
                 checked += 1
 
