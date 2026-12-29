@@ -145,6 +145,25 @@ and \(n-p^{a-1}\geq n(1-1/p)\geq n/2\), its entire right-hand side is at most
 \]
 So the known cluster lower bound by itself cannot overcome even a constant archimedean loss, much less \(\log(6n)\). A successful height argument needs substantially stronger local information, not just a better constant in (6). The existing argument also has no sufficiently strong upper bound for this height.
 
+## 5. Ideal-theoretic reformulation
+
+The finite-place diameter equality also gives a global ideal identity. Let \(L\) be a number field containing the roots and the selected complete witness set, and form the fractional ideals
+\[
+I_R=(\rho-\rho':\rho,\rho'\in\mathrm{Roots}(f)),\qquad
+I_W=(w-w':w,w'\in W_\alpha).
+\]
+At a prime ideal \(\mathfrak p\), the valuation of either generated ideal is the minimum valuation of its generators. Equality of the finite-place diameters therefore gives equality of these minimum valuations for every \(\mathfrak p\), hence
+\[
+\boxed{I_R=I_W.}
+\]
+Since the centroid \(c\) belongs to \(W_\alpha\), this can be rewritten as
+\[
+I_R=I_W=(w-c:w\in W_\alpha,\ w\ne c).
+\]
+In particular, every centered root \(\rho-c\) belongs to \(I_W\), and every centered coefficient of degree \(n-j\), being an elementary symmetric sum of products of \(j\) centered roots counted with multiplicity, belongs to \(I_W^j\).
+
+This packages all finite-prime root-diameter data into at most \(\delta\) centroid-to-witness differences. It is a genuine global algebraic constraint, but not a contradiction: the ideal may be generated collectively by several differences, and those generators need not be associates or have a common prime divisor. For instance, two rational integers can generate the unit ideal without either being a unit.
+
 ## 5. Hostile checks and scope
 
 - The arbitrary-anchor recurrence uses every derivative order. It is not inferred from only a few marked derivatives.
