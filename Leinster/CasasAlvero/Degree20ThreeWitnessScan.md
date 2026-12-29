@@ -4,7 +4,7 @@
 
 This note completes the support-size-three analysis in degree 20 for the scenario with three distinct nonzero derivative witnesses. It complements [ATTACK-001.md](ATTACK-001.md), which handles two distinct nonzero witnesses by an exact rational-polynomial gcd scan. The one-nonzero-witness scenario and support sizes one and two are excluded by the published reductions cited below.
 
-The conclusion is deliberately limited: a degree-20 counterexample, if one exists, must have at least four nonzero coefficients in the centred normal form. This is not a proof of the degree-20 case, much less the unrestricted conjecture.
+The conclusion is deliberately limited: a degree-20 counterexample, if one exists, must have support size at least four in the centred normal form. This is not a proof of the degree-20 case, much less the unrestricted conjecture.
 
 ## 1. Normal form and witness parametrisation
 
