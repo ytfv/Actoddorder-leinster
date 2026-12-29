@@ -73,6 +73,16 @@ U_3&T&T^2-1&T
 ]
 and so the classification is exact, not merely a list of necessary candidates.
 
+Equivalently, the possible residue witnesses for the three nontrivial Hasse orders are:
+
+| Residue polynomial | (H_1)-witness | (H_2)-witness | (H_3)-witness |
+|---|---:|---:|---:|
+| (U_1) | (1) | (0) or (2) | (1) |
+| (U_2) | (3) | (0) or (1) | (3) |
+| (U_3) | (0) | (1) or (-1) | (0) |
+
+These choices are exactly the roots of the monic gcds in the table above. The verifier now checks equality with each listed gcd, not just that its degree is positive. This is the residue-level witness data to retain when building the later (17)- and (19)-adic constraints.
+
 The computation is independently reproducible with [degree20_p5_low_multiplicity.py](degree20_p5_low_multiplicity.py), using exact arithmetic over (mathbb F_5).
 
 ## 3. Consequence for the remaining multiplicity cases
