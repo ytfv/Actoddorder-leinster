@@ -41,6 +41,13 @@ Write
 \[
 h:=f^{(m)}=L_mg,\qquad L_m:=\prod_{j=1}^{m}(E+j).
 \]
+The inverse operator also has an exact integral form:
+\[
+\boxed{g(z)=\frac1{(m-1)!}\int_0^1(1-t)^{m-1}h(tz)\,dt.}
+\tag{2a}
+\]
+Indeed, on z^ℓ the integral multiplier is \(\frac1{(m-1)!}B(\ell+1,m)=\ell!/(m+\ell)!\), the reciprocal of the multiplier \((m+\ell)!/\ell!\) in (2). Thus every selected node c_s also satisfies the exact weighted-integral identity \(\int_0^1(1-t)^{m-1}h(tc_s)dt=0\). This may be useful for a half-plane nonvanishing argument, but no such argument is established here.
+
 Then (1) is exactly
 \[
 \boxed{\forall s\in\{0,\ldots,d-1\},\quad
