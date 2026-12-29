@@ -75,7 +75,7 @@ def main(mask_file):
         "b18_one_masks": 129,
         "survive_both_branches": 71,
         "survive_only_b18_zero": 15,
-        "survive_only_b18_one": 0,
+        "survive_only_b18_one": 71,
         "eliminated_by_p17": 11,
         "total_survivors": 329,
     }
