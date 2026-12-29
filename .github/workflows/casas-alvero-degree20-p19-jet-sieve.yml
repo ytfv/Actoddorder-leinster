@@ -18,7 +18,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: casas-alvero-degree20-p19-jet-sieve-\${{ github.ref }}
+  group: casas-alvero-degree20-p19-jet-sieve-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
