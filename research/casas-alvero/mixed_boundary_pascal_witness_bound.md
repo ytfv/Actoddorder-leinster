@@ -73,7 +73,11 @@ Consequently, if \(M^{(i)}=\max_{b\ne a_i}m_b\) is the largest multiplicity amon
 \boxed{|S_i|\le n-m_i-M^{(i)}.}\tag{3}
 \]
 
-This bound counts *all* derivative orders at least \(m_i\) assigned to \(a_i\), not only the top \(\delta\) orders. By the chosen assignment, every non-maximum root can only be assigned one of the top \(\delta\) orders, so for such a root \(a_i\), \(S_i\) is exactly its top-order witness set \(K_i\). Thus
+The low orders \(q<M\) were assigned to \(A\), and are below \(m_A=M\); hence \(S_i\) is exactly the set \(K_i\) of top-order witnesses assigned to \(a_i\), for every root label i. In particular, for every pair of distinct root labels i,j we have the pairwise capacity
+\[
+m_i+m_j+|K_i|\le n.
+\]
+Choosing j with the largest multiplicity among the other roots gives
 \[
 \boxed{|K_i|\le\delta-m_i\quad\text{for every non-maximum root }a_i.}\tag{4}
 \]
