@@ -1,10 +1,10 @@
 # Degree 20, M=5, mask 467: restricted certificates and open phase-coverage gap
 
-**Current status: NOT EXCLUDED.** The prior complete-exclusion claim is withdrawn after the phase-coverage audit. The following computations certify only the stated specialisations and do not cover mixed nonzero phases of the five inactive free witnesses; see degree20_m5_r6_mask467_phase_coverage_audit_20261229.md.
-1. nonzero-active outer phase, by degree20_m5_r6_mask467_nonzero_phase_bezout_20261229.md and the independent phase classifier degree20_m5_r6_mask467_phase_classifier_20261229.js;
-2. all-zero outer phase with its possible deeper root, by the exhaustive exact verifier degree20_m5_r6_mask467_deeper_branch_bezout_20261229.js.
+**Current status: NOT EXCLUDED.** The prior complete-exclusion claim was withdrawn after the phase-coverage audit. The full nonzero-active (c0=13) branch, including all mixed phases, is now excluded by degree20_m5_r6_mask467_nonzero_phase_E2_resultant_20261229.md. The all-zero-active (c0=0) branch remains open.
+1. nonzero-active branch: full exact E2/resultant proof in degree20_m5_r6_mask467_nonzero_phase_E2_resultant_20261229.md (the older specialised E/F certificates remain valid for their narrower assignments);
+2. all-zero-active branch: only the restricted {0,t} assignments are covered by degree20_m5_r6_mask467_deeper_branch_bezout_20261229.js; nonzero thirteenth-root phases and any mixed deeper-root lifts remain open.
 
-These are restricted subbranch calculations, not a complete exclusion of mask 467. The mixed-phase lift remains open.
+See degree20_m5_r6_mask467_phase_coverage_audit_20261229.md for the hostile audit and its subsequent follow-up. Mask 467 as a whole is not excluded.
 
 ## 1. Setup and branch dichotomy
 
