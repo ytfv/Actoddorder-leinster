@@ -3,6 +3,7 @@ import unittest
 from degree20_support_four_high_exponent_families import (
     centred_support,
     run_audit,
+    support_cases,
 )
 
 
