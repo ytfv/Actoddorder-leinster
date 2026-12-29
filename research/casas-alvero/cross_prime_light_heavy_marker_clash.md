@@ -18,7 +18,7 @@ Here \(f^{[j]}\) is the Hasse derivative. The word “globally” matters: the s
 
 The algebraic reduction is legitimate for a hypothetical complex counterexample. Fix its root multiplicities and its witness-label assignment. The equations for the roots and the selected witnesses, together with inverse variables imposing pairwise distinctness of the distinct root labels, form a finite polynomial system over \(\mathbb Q\). A complex solution makes the ideal proper, so the weak Nullstellensatz gives a solution over \(\overline{\mathbb Q}\) with the same multiplicity and witness incidence data. We may therefore work with a number field containing all root labels and all \(w_k\).
 
-For an exact prime power \(q=p^{v_p(n)}\parallel n\), put \(m_p=n/q\). The marked Frobenius contraction theorem already established in this repository gives a monic nontrivial Hasse–Casas–Alvero quotient \(F_p\) of degree \(m_p\). After a \(p\)-adic normalization that sends a chosen maximum-multiplicity root \(\alpha\) to residue \(0\), it has the property
+For an exact prime power \(q=p^{v_p(n)}\parallel n\), put \(m_p=n/q\). The marked Frobenius contraction theorem already established in this repository gives a monic nontrivial Hasse–Casas–Alvero quotient \(F_p\) of degree \(m_p\). After a \(p\)-adic normalization that sends a chosen maximum-multiplicity root \(\alpha\) to residue \(0\), the usual quotient theorem records
 \[
 \overline{w_{q\ell}}\in
 Z(F_p)\cap Z(F_p^{[m_p-\ell]})
@@ -26,15 +26,29 @@ Z(F_p)\cap Z(F_p^{[m_p-\ell]})
 (1\le \ell\le \delta(F_p)).
 \tag{1}
 \]
-The same selected algebraic witness \(w_k\) can be used in (1) at every prime. We use only this marked form of quotient descent below.
+In fact, the same marked identity holds in the larger range
+\[
+1\le\ell\le\left\lfloor\frac{\delta}{q}\right\rfloor.
+\tag{2}
+\]
+This extension is immediate from the reduction proof, although for \(\ell>\delta(F_p)\) it is an extra marked coincidence rather than one of the witnesses needed to prove that \(F_p\) is Casas–Alvero.
 
+Indeed, \(q\ell\le\delta\) ensures that the original selected witness \(w_{q\ell}\) exists. All roots and witnesses are integral in the normalized p-adic model. Since \(\bar f=F_p^q\), reduction of
+\(f^{[n-q\ell]}(w_{q\ell})=0\), together with \(n-q\ell=q(m_p-\ell)\), gives
+\[
+0=(F_p^q)^{[q(m_p-\ell)]}(\bar w_{q\ell})
+=\bigl(F_p^{[m_p-\ell]}(\bar w_{q\ell})\bigr)^q.
+\]
+Also \(F_p(\bar w_{q\ell})=0\), because \(f(w_{q\ell})=0\). Thus (2) follows. The index \(m_p-\ell\) is positive throughout this range because \(q\ge2\) and \(\delta\le n-1\).
+
+The same selected algebraic witness \(w_k\) is used at every prime. The cross-prime argument below relies on (2), not merely on the narrower CA-witness range (1).
 ## 2. General light/heavy collision lemma
 
 Let \(q=p^a\parallel n\) and \(q'=\ell^b\parallel n\) be exact powers of distinct primes. Write
 \[
 m_p=n/q,\qquad m_\ell=n/q'.
 \]
-Suppose \(k=qd_p=q'h\le\delta\), where \(d_p,h\ge1\). Assume that the corresponding marked quotient data satisfy:
+Suppose \(k=qd_p=q'h\le\delta\), where \(d_p,h\ge1\). By the extended marked identity (2), both quotient derivative equations are inherited from the same original witness. Assume the corresponding marked quotient data satisfy:
 
 1. \(F_p^{[m_p-d_p]}(0)\ne0\). Then (1) forces the \(p\)-adic residue of \(w_k-\alpha\) to be nonzero, so \(w_k\ne\alpha\).
 2. \(Z(F_\ell^{[m_\ell-h]})=\{0\}\). Then (1) forces the \(\ell\)-adic residue of \(w_k-\alpha\) to be zero.
