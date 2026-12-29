@@ -84,3 +84,28 @@ This is coefficient-data verification only, not an exclusion. In particular, the
 ### Follow-up audit of the full S1 residue fibre
 
 A later exploratory script, degree20_seven_no18_S1_full_audit.py, correctly avoids the unsupported derivative-root constraints and exhausts the full leading-residue fibre. However, it still evaluates only the raw \(G_2\) term. It omits the first Hensel corrections to the simple roots, whose contribution through \(G_1\) occurs at the same order and can cancel \(G_2\). It has therefore also been removed from proof CI and is **not** an exclusion certificate. S1 remains unresolved until the next root-polynomial coefficient and its simple-root corrections are computed.
+
+
+## Independently checked S1 nonzero-residue branch — 29 December 2026
+
+For \(S_1=(3,4,10,12,14,15,19)\), a new exact certificate excludes the
+entire branch in which the first support witness has nonzero residue at
+the \(1/16\) scale. The full first-order centroid fibre forces \(a=c=d\);
+when \(a\ne0\), the corresponding residue is simple, so Hensel uniqueness
+identifies those three actual witness roots. This controls the linear
+correction to \(G=f(1)/19\): its combined coefficient is divisible by 19.
+The recurrence-derived quadratic term is then
+\[
+G_2=6u^2+3ub+8b^2+17ef+f^2,
+\]
+and exact enumeration in \(\mathbb F_{19^{14}}\) checks all 99,144
+assignments for \(b,e,f\in\{0\}\cup\operatorname{Roots}(Z^{17}+Z-2)\);
+none has \(G_2=0\). See
+[degree20_seven_no18_S1_nonzero_audit.md](degree20_seven_no18_S1_nonzero_audit.md)
+and its Python checker.
+
+**S1 is not yet excluded:** the branch \(a=0\) remains open. There the
+initial root polynomial has a double zero residue, so the simple-root
+Hensel uniqueness argument does not apply and first corrections may
+contribute to \(G\) at the same order. Do not remove S1 from the unresolved
+support list.
