@@ -76,7 +76,7 @@ def main():
 
     print(
         "m=2, d=7: 2187 assignments / 365 node-permutation orbits; "
-        "all pairwise-resultant gcds are nonzero constants"
+        "all two-resultant gcds are nonzero constants"
     )
 
 
