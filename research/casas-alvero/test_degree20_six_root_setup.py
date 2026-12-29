@@ -7,6 +7,7 @@ from degree20_six_root_setup import (
     canonical_configurations,
     enumeration_counts,
     hasse_witness_equation,
+    hasse_witness_equation_moments,
     multiplicity_profiles,
     root_positions,
     witness_assignments,
@@ -67,7 +68,11 @@ class SixRootSetupTests(unittest.TestCase):
                 encoded = hasse_witness_equation(
                     multiplicities, j, order, p, (x, y, z)
                 )
-                self.assertEqual(direct, encoded, (order, j))
+                moment_encoded = hasse_witness_equation_moments(
+                    multiplicities, j, order, p, (x, y, z)
+                )
+                self.assertEqual(direct, encoded, (order, j, "direct"))
+                self.assertEqual(encoded, moment_encoded, (order, j, "moments"))
 
 
 if __name__ == "__main__":
