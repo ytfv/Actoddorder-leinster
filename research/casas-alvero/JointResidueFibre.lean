@@ -8,7 +8,7 @@ Rows have sums 4 and 16 (in either order), columns have sums 5, 10, 5.
 If there are at most four nonzero cells, every cell is a distinct root
 multiplicity in a hypothetical four-root example. The p=19
 prime-plus-one obstruction makes one of those multiplicities equal to 1,
-while the published degree-20 bound makes every entry at most 6.
+while the cited December 2026 degree-20 multiplicity bound (an arXiv preprint) makes every entry at most 6.
 This finite arithmetic configuration is impossible.
 
 The p-adic residue-fibre construction and the cited multiplicity bound
