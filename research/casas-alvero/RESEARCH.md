@@ -336,3 +336,8 @@ Two more alternate-field implementations have been added and wired into CI:
 The existing (r=1) repeated-root audit had two implementation defects: the degree-six modulus test computed (gcd(X^{19^k},M)) instead of (gcd(X^{19^k}-X,M)), and the constant-field embedding helper was missing. Both have been corrected, and the audit is now included in the workflow. Do not count it as passed until an uncancelled Actions run completes.
 
 The remaining case-C review is therefore concentrated on the exceptional-shift valuation bridge in (d=e=0), the corrected (r=1) repeated-root correction equations, and their derivation from the exact Taylor data. Case D's generic quotient-ring branch now has its own standard-library verifier; the special D branches and the p-adic applicability chain still need a consolidated hostile audit. No degree-20 or unrestricted Casas–Alvero proof is claimed.
+
+
+### r=7 quadratic-lift audit status
+
+The p=5/p=19 mask census and residual polynomial are now independently reproduced (see `degree20_m6_r7_mask_audit.py`). The subsequent q^2 lift is not yet independently reproducible from the checkpoint as written: the normalization of `B_7,B_8,L_i,Q` relative to the mask recurrence, the q-scaling, and the exact DFS assignment predicates are not defined. A naive identification of `B_7,B_8` with the first-order mask coefficients is inconsistent with the stated `u(0)=0` relation for 73 of the 76 masks, so it is not the intended normalization. Do not treat the reported 31/43/76 exclusions as independently verified until those definitions and the exact verifier are recovered or derived.
