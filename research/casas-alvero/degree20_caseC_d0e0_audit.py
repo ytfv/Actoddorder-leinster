@@ -1,55 +1,151 @@
-#!/usr/bin/env python3
-"""Exact F_19^2 audit of case C with d=e=0, conditional on its Hensel expansion."""
 from itertools import product
+from math import comb
+
 P=19
-Z=(0,0); O=(1,0)
-def add(a,b): return ((a[0]+b[0])%P,(a[1]+b[1])%P)
-def neg(a): return ((-a[0])%P,(-a[1])%P)
-def sub(a,b): return add(a,neg(b))
-def scale(c,a): return (c*a[0]%P,c*a[1]%P)
-def mul(a,b):
- A,B=a;C,D=b
- return ((A*C-14*B*D)%P,(A*D+B*C-6*B*D)%P)
-def power(a,n):
- r=O
- while n:
-  if n&1:r=mul(r,a)
-  a=mul(a,a);n>>=1
- return r
+ZERO2=(0,0)
+ONE2=(1,0)
+
+
+def add2(a,b):
+    return ((a[0]+b[0])%P,(a[1]+b[1])%P)
+
+
+def scale2(k,a):
+    return (k*a[0]%P,k*a[1]%P)
+
+
+def mul2(a,b):
+    # F_19[i]/(i^2+1); -1 is nonsquare since 19 == 3 mod 4.
+    return ((a[0]*b[0]-a[1]*b[1])%P,
+            (a[0]*b[1]+a[1]*b[0])%P)
+
+
+def pow2(a,n):
+    out=ONE2
+    while n:
+        if n&1:out=mul2(out,a)
+        a=mul2(a,a)
+        n>>=1
+    return out
+
+
+def const(c):
+    return {(0,0,0,0,0):c} if c else {}
+
+
+def add_poly(a,b,scale=1):
+    out=a.copy()
+    for e,v in b.items():out[e]=out.get(e,0)+scale*v
+    return {e:v for e,v in out.items() if v}
+
+
+def mul_poly(a,b,degree=2):
+    out={}
+    for e,v in a.items():
+        for f,w in b.items():
+            g=tuple(x+y for x,y in zip(e,f))
+            if sum(g)<=degree:out[g]=out.get(g,0)+v*w
+    return {e:v for e,v in out.items() if v}
+
+
+def pow_poly(a,n,degree=2):
+    out=const(1)
+    for _ in range(n):out=mul_poly(out,a,degree)
+    return out
+
+
+def build_case():
+    support=(2,4,10,17,18)
+    zero=(0,0,0,0,0)
+    witnesses=[]
+    for i in range(5):
+        e=tuple(int(i==j) for j in range(5))
+        witnesses.append(add_poly(const(1),{e:1}))
+    coeff={0:const(1)}
+    for slot,m in enumerate(support):
+        value={}
+        for j,bj in coeff.items():
+            if j<m:
+                value=add_poly(value,
+                    mul_poly(bj,pow_poly(witnesses[slot],m-j)),
+                    -comb(m,j))
+        coeff[m]=value
+
+    W=lambda m:(comb(20,m)-20*comb(19,m))//19
+    G=const(-1)
+    for m in support:G=add_poly(G,coeff[m],W(m))
+
+    A={}
+    for k in (2,3,4):
+        value=const(comb(20,k)//19)
+        for m in support:
+            value=add_poly(value,coeff[m],
+                           comb(20,m)*comb(20-m,k)//19)
+        A[k]=value
+    return G,A
+
 
 def main():
- # v^2+6v+14 is irreducible over F_19: its discriminant is -1,
- # a nonsquare because 19 == 3 (mod 4).
- zeta=(18,15)
- assert power(zeta,15)==O
- for q in (1,3,5): assert power(zeta,q)!=O
- mu=[];x=O
- for _ in range(15):mu.append(x);x=mul(x,zeta)
- assert len(set(mu))==15 and x==O
- choices=[Z]+mu
- solutions=[]
- for a,b,c in product(choices,repeat=3):
-  if add(add(scale(4,a),scale(17,b)),scale(18,c))==Z:
-   solutions.append((a,b,c))
- assert len(solutions)==16 and (Z,Z,Z) in solutions
- nontrivial=[t for t in solutions if len({v for v in t if v!=Z})>=2]
- assert len(nontrivial)==15
- expected={(x,scale(11,x),x) for x in mu}
- assert set(nontrivial)==expected
- # For r in mu_15, P0=5+14r^15=0, P0'=210r^14=r^-1.
- # P1(r)=B+4r-(B+18)r^15+14r^16=1-r, so delta=r(r-1).
- # The second-order G obstruction is 4 delta_a+17 delta_b+18 delta_c+G_2.
- # Substituting (x,11x,x) gives 3*x^2, nonzero for every x.
- for x in mu:
-  a=x;b=scale(11,x);c=x
-  da=mul(a,sub(a,O));db=mul(b,sub(b,O));dc=mul(c,sub(c,O))
-  G2=add(add(scale(2,mul(a,a)),scale(13,mul(a,b))),
-         add(scale(7,mul(a,c)),scale(3,mul(b,c))))
-  residual=add(add(scale(4,da),scale(17,db)),add(scale(18,dc),G2))
-  assert residual==scale(3,mul(x,x)) and residual!=Z
- print("F_19^2 contains all 15 roots of P0=5+14X^15; all are simple.")
- print("First-order centroid equation has 16 assignments: (0,0,0) and (x,11x,x), x in mu_15.")
- print("For every nontrivial assignment the second-order residual is 3*x^2 != 0.")
- print("Case C d=e=0 residue/Hensel branch excluded, conditional on the stated expansion.")
+    # Enumerate mu_15 in F_19^2. There are exactly 15 roots of X^15-1.
+    mu15=[(a,b) for a in range(P) for b in range(P)
+          if pow2((a,b),15)==ONE2]
+    assert len(mu15)==15 and len(set(mu15))==15
+    choices=[ZERO2]+mu15
 
-if __name__=="__main__":main()
+    solutions=[]
+    for a,b,c in product(choices,repeat=3):
+        total=add2(add2(scale2(4,a),scale2(17,b)),scale2(18,c))
+        if total==ZERO2:solutions.append((a,b,c))
+    assert len(solutions)==16
+    assert solutions.count((ZERO2,ZERO2,ZERO2))==1
+    nonzero=[triple for triple in solutions if triple!=(ZERO2,ZERO2,ZERO2)]
+    assert len(nonzero)==15
+    for a,b,c in nonzero:
+        assert a==c and b==scale2(11,a) and a!=ZERO2
+
+    G,A=build_case()
+    zero=(0,0,0,0,0)
+    assert G[zero]==821143520
+    assert G[zero]%19==0 and (G[zero]//19)%19==15
+    linear=[G.get(tuple(int(i==j) for j in range(5)),0)%19
+            for i in range(5)]
+    assert linear==[4,17,18,18,0]
+    quadratic={e:v%19 for e,v in G.items()
+               if sum(e)==2 and v%19}
+    assert quadratic=={
+        (2,0,0,0,0):2,
+        (1,1,0,0,0):13,
+        (1,0,1,0,0):7,
+        (0,1,1,0,0):3,
+        (0,0,0,2,0):17,
+        (1,0,0,1,0):14,
+        (0,1,0,1,0):3,
+        (0,0,1,1,0):9,
+        (0,0,0,0,2):11,
+        (0,0,0,1,1):16,
+    }
+    value=sum(v*(1**e[0])*(11**e[1])*(1**e[2])
+              for e,v in quadratic.items())%19
+    assert value==14
+
+    # The low-degree Taylor data defining the higher-scale initial form.
+    assert {e:v%19 for e,v in A[2].items() if sum(e)<=2 and v%19}=={
+        (0,0,0,0,2):8,(0,0,0,1,1):3}
+    assert {e:v%19 for e,v in A[3].items() if sum(e)<=1 and v%19}=={
+        (0,0,0,1,0):18}
+    assert {e:v%19 for e,v in A[4].items() if sum(e)==0 and v%19}=={
+        (0,0,0,0,0):5}
+
+    # Higher-scale polynomial R(r)=5r^2-dr+8e^2+3de.
+    # If d=0,e!=0: R(e)=13e^2. If e=0,d!=0: R(d)=4d^2.
+    # If d,e!=0: R(e)=0 forces d=3e, then R(d)=15e^2.
+    assert 13%19 and 4%19 and 15%19
+    assert (13+2*3)%19==0
+    assert (4*3**2+8+3*3)%19==15
+
+    print("Case C d=e=0: 15 nonzero first-scale triples, all (x,11x,x).")
+    print("Quadratic G value is 14*x^2, nonzero; higher-scale branches all fail.")
+
+
+if __name__=="__main__":
+    main()

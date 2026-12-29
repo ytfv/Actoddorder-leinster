@@ -1,51 +1,56 @@
-# Case C: independent exclusion of the branch \(d=e=0\)
+# Degree-20 case C: exclusion of the branch d=e=0
 
-**Status:** exact finite-field and second-order calculation reproduced, conditional on the local exceptional-shift and Hensel expansion in [degree20_m6_lifting_checkpoint.md](degree20_m6_lifting_checkpoint.md).
+**Date:** 2026-12-29  
+**Status:** Exact residue and Taylor elimination, including the higher-valuation subcase. This closes one of the two remaining case-C branches, conditional on the case-C Newton-polygon reduction in degree20_m6_lifting_checkpoint.md. It does not close case C with d,e both nonzero, nor case D.
 
-For support \(S_C=(2,4,10,17,18,19)\), after the exceptional shifts at indices 17 and 18 are shown to vanish, the three remaining scaled deviations \((a,b,c)\) lie in
+For support
 \[
-\{0\}\cup\mu_{15},\qquad P_0(X)=5+14X^{15}.
+S_C=(2,4,10,17,18,19),
 \]
-The centroid equation is
+write the five scaled witness deviations in increasing support-index order as (a,b,c,d,e). The case-C initial equation at the first scale v(q)=1/15 is
 \[
-4a+17b+18c=0.
+\lambda r^{17}+5r^2-dr+8e^2+3de=0
 \]
-The field \(\mathbb F_{19^2}=\mathbb F_{19}[v]/(v^2+6v+14)\) contains all fifteen roots of unity of order 15. The checker verifies that \(\zeta=18+15v\) has exact order 15 and enumerates all \(16^3\) assignments.
+for every nonzero scaled witness residue r, and the first-order centroid equation is
+\[
+4a+17b+18c+18d=0.
+\]
+In the branch d=e=0, this becomes \(\lambda r^{17}+5r^2=0\). Hence every nonzero a,b,c has the same 15th power, and ratios of nonzero entries lie in μ15. The common scalar λ is immaterial to the ratios.
 
-The only first-order assignments are
-\[
-(a,b,c)=(0,0,0)
-\quad\text{or}\quad
-(a,b,c)=(x,11x,x),\quad x\in\mu_{15}.
-\]
-The zero assignment is ruled out by the local witness-type condition. The nontrivial assignments all have at least two distinct nonzero residues, so they pass that first-order condition.
+## First-scale residue enumeration
 
-For \(r\in\mu_{15}\),
+Divide a,b,c by any one nonzero entry. The centroid equation becomes
 \[
-P_0'(r)=210r^{14}=r^{-1}.
+4a+17b+18c=0,\qquad a,b,c\in\{0\}\cup\mu_{15}.
 \]
-Using the recorded first correction polynomial
-\[
-P_1(Z)=B+4Z-(B+18)Z^{15}+14Z^{16},
-\]
-one gets \(P_1(r)=1-r\), hence the simple-root correction is
-\[
-\delta(r)=-P_1(r)/P_0'(r)=r(r-1).
-\]
-The second-order compatibility expression is
-\[
-4\delta(a)+17\delta(b)+18\delta(c)
-+2a^2+13ab+7ac+3bc.
-\]
-Substituting \((a,b,c)=(x,11x,x)\) simplifies exactly to
-\[
-3x^2\ne0.
-\]
-Thus no nontrivial first-order assignment satisfies the second-order equation.
+The field \(\mathbb F_{19^2}=\mathbb F_{19}[i]/(i^2+1)\) contains μ15. The exact enumeration in degree20_caseC_d0e0_audit.py checks all 16^3 assignments and finds exactly:
+- (a,b,c)=(0,0,0);
+- (a,b,c)=(x,11x,x) for each x∈μ15.
 
-Run:
-```bash
-python3 research/casas-alvero/degree20_caseC_d0e0_audit.py
-```
+The all-zero tuple is the higher-valuation subcase, treated below. In the nonzero case the quadratic homogeneous part of G=f(1)/19, computed from the exact binomial recurrence, evaluates at (1,11,1,0,0) to 14 modulo 19. Thus for general x it is 14x²≠0. The linear part vanishes by the centroid equation. The constant term of G has valuation 1, the quadratic term has valuation 2/15, and terms of degree at least three have valuation at least 3/15. The quadratic term is uniquely lowest, contradicting G=0. Therefore no nonzero first-scale assignment exists.
 
-This closes the \(d=e=0\) branch conditional on the preceding valuation argument, the exceptional-shift vanishing, and the stated \(P_1\) expansion. It does not address the remaining case-C branch \(d,e\ne0\).
+## Higher-valuation subcase
+
+If (a,b,c,d,e)=(0,0,0,0,0) at the 1/15 scale, either all five actual deviations are exactly zero or their minimum valuation is some m>1/15. If all are exactly zero, the exact constant G(0)=821143520 is nonzero. Otherwise rescale by an element of valuation m. The r^17 term now has strictly higher valuation than the quadratic terms, so the initial equation for every nonzero scaled witness residue r becomes
+\[
+R(r)=5r^2-dr+8e^2+3de=0.
+\]
+At least one of a,b,c,d,e is nonzero by the choice of m.
+
+Now use the fact that d and e are themselves witness residues whenever nonzero:
+- If d=e=0, then R(r)=5r², so no nonzero r exists, contradiction.
+- If d=0 and e≠0, then R(e)=13e²≠0.
+- If e=0 and d≠0, then R(d)=4d²≠0.
+- If d,e≠0, then R(e)=e(13e+2d)=0 gives d=3e. But R(d)=4d²+8e²+3de=53e²=15e²≠0.
+
+Every possibility is impossible. Hence the d=e=0 branch, including all higher-valuation exceptional roots, is excluded.
+
+## Exact checks and scope
+
+The script degree20_caseC_d0e0_audit.py:
+1. constructs F19² and enumerates μ15 and all centroid-compatible triples;
+2. independently reconstructs G and its quadratic homogeneous part from the exact binomial recurrence;
+3. checks the Taylor data A2=8e²+3de+O(3), A3=−d+O(2), A4=5+O(1);
+4. verifies the nonzero quadratic value 14 and the higher-scale substitutions.
+
+This result is conditional on the initial-form/valuation reduction in the multiplicity-six checkpoint. It closes only d=e=0. Case C with d,e both nonzero and case D remain to be audited; degree 20 is not solved.
