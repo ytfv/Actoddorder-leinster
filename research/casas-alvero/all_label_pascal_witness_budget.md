@@ -148,6 +148,38 @@ For \(t\ge2\), summing (1) over all pairs in \(I\) yields
 \]
 For \(t=2\), (8) says \(B\ge\delta\). Thus a maximum-multiplicity root cannot be interior when there are exactly two interior labels: if it were, the positive multiplicity of the other interior label would make \(B<\delta\). For \(t=3\), the new restriction is \(M+B\ge n/2\). For \(t\ge4\), this aggregate inequality is vacuous.
 
+### Overlap-sensitive aggregate bound
+
+The full-set form (1') gives a refinement when some high derivative has more than one interior common-root witness. For (k=1,ldots,delta), let
+[
+d_k=|{iin I:kin W_i}|,
+]
+where (I) is the set of (t) interior labels. The boundary lemma gives (d_kge1). Summing (1') over all pairs in (I) and counting, for each fixed (k), the pairs containing at least one of its (d_k) witness labels yields the exact inequality
+[
+(t-1)sum_{iin I}m_i+
+sum_{k=1}^{delta}
+left[inom t2-inom{t-d_k}{2}ight]
+le inom t2 n.
+	ag{9}
+]
+For (d_k=1), the bracket is (t-1). Define the excess
+[
+Psi_t(d)=inom t2-inom{t-d}{2}-(t-1)
+=rac{(d-1)(2t-d-2)}2.
+]
+Since (sum_{iin I}m_i=n-B) and (delta=n-M), (9) is equivalent to
+[
+oxed{M+Bge rac{4-t}{2}n+
+rac1{t-1}sum_{k=1}^{delta}Psi_t(d_k).}
+	ag{10}
+]
+In particular, if (E) high-derivative orders have at least two distinct interior witnesses, then
+[
+oxed{M+Bge rac{4-t}{2}n+rac{t-2}{t-1}E.}
+	ag{11}
+]
+For (t=3), every order witnessed at two or three interior labels contributes (1/2) to the lower bound (M+Bge n/2). This does not force (E>0); the condition is deliberately conditional, and records exactly how multiple common roots of the same derivative strengthen the geometric mass requirement.
+
 ### Hostile model for the witness-budget inequalities
 
 The pairwise budgets alone do not bound the interior-label count. For every (tge4), take a root configuration with three boundary labels at the vertices (1,omega,omega^2) of a triangle ((omega^3=1)), and (t) interior labels
