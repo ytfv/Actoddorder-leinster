@@ -14,7 +14,7 @@ We first justify the geometric input used by the witness assignment. The centroi
 
 **Boundary lemma.** If \(a_i\) is a boundary root label of multiplicity \(m_i\), then
 \[
-f^{(q)}(a_i)\ne0\qquad(q\ge m_i).
+f^{(q)}(a_i)\ne0\qquad(m_i\le q\le n-1).
 \]
 
 To see the strict boundary step, choose a supporting line \(L\) of the original root hull through \(a_i\), and use a complex affine coordinate in which \(a_i=0\) and all roots of the polynomial under consideration lie in \(\{\operatorname{Im}z\ge0\}\). Its centroid is not on \(L\), so at least one of its roots is strictly above \(L\). If \(P(0)\ne0\), then
