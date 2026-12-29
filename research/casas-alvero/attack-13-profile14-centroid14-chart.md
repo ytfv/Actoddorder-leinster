@@ -54,13 +54,11 @@ No assignment remains unresolved. A direct numerical-integer expansion at the di
 
 The reproducible driver is `degree20_six_root_profile14_centroid14_chart.py`; its JSON output records every witness assignment and its certifying prime. Re-run from the repository root:
 
-\`\`\`sh
+```sh
 python -m pip install sympy==1.14.0
-python research/casas-alvero/degree20_six_root_profile14_centroid14_chart.py \\
-  --output degree20_profile14_centroid14_chart_certificates.json
-python -m unittest discover -s research/casas-alvero \\
-  -p 'test_degree20_six_root_profile14_centroid14_chart.py' -v
-\`\`\`
+python research/casas-alvero/degree20_six_root_profile14_centroid14_chart.py --output degree20_profile14_centroid14_chart_certificates.json
+python -m unittest discover -s research/casas-alvero -p 'test_degree20_six_root_profile14_centroid14_chart.py' -v
+```
 
 The unit-ideal certificates are exact finite-field calculations. Under the stated minimum-valuation normalization, a hypothetical characteristic-zero solution would give an integral common zero and hence a common zero after reduction (possibly over an algebraic residue-field extension). A unit ideal over the base finite field remains the unit ideal over its algebraic closure, so each assignment is excluded.
 
