@@ -56,8 +56,24 @@ def reduced_hasse_resultants(j: int, k: int) -> tuple[sp.Expr, ...]:
 def certify_support(j: int, k: int) -> None:
     """Verify that the three necessary equations generate the unit ideal."""
     equations = reduced_hasse_resultants(j, k)
+    # Build the basis of the first two equations before adjoining the third.
+    # In these two-variable systems this staged F5B computation is substantially
+    # faster than asking SymPy to process all three dense resultants at once.
+    first_basis = sp.groebner(
+        equations[:2],
+        B,
+        C,
+        order="grevlex",
+        domain=sp.QQ,
+        method="f5b",
+    )
+    third_remainder = first_basis.reduce(equations[2])[1]
+    if third_remainder == 0:
+        raise AssertionError(
+            f"third resultant is redundant for support {{1,{j},{k}}}"
+        )
     basis = sp.groebner(
-        equations,
+        [*first_basis.polys, third_remainder],
         B,
         C,
         order="grevlex",
