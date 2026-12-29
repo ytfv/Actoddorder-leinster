@@ -134,9 +134,64 @@ def p17PatternIsClassified (pattern : List Nat × Nat) : Bool :=
     pattern == ([1, 2, 17], 17) ||
     pattern == ([1, 1, 18], 1)
 
+def p17ModelA : Polynomial (ZMod 17) :=
+  X ^ 3 * (X - C (1 : ZMod 17)) ^ 17
+
+def p17ModelB : Polynomial (ZMod 17) :=
+  X ^ 17 * (X - C (15 : ZMod 17)) * (X - C (1 : ZMod 17)) ^ 2
+
+def p17ModelC : Polynomial (ZMod 17) :=
+  X * (X - C (1 : ZMod 17)) ^ 18 * (X - C (16 : ZMod 17))
+
+def p17HasseCompatible (polynomial : Polynomial (ZMod 17))
+    (roots : List (ZMod 17)) : Bool :=
+  (List.range 19).all
+    (fun index =>
+      roots.any
+        (fun root =>
+          (Polynomial.hasseDeriv (index + 1) polynomial).eval root == 0))
+
+def p17MissingHasseOrders (polynomial : Polynomial (ZMod 17))
+    (roots : List (ZMod 17)) : List Nat :=
+  (List.range 19).filter
+    (fun index =>
+      !(roots.any
+        (fun root =>
+          (Polynomial.hasseDeriv (index + 1) polynomial).eval root == 0)))
+    |>.map (fun index => index + 1)
+
+/-- The exact normalized residue polynomials determined by the three
+    centroid-feasible block-mass patterns.  For one inactive block, scale
+    its nonzero root to 1.  For two active blocks, the centroid equation
+    fixes the ratio: the (1,2,17) pattern has coordinates (0,15,1), and
+    the (1,1,18) pattern has coordinates (0,1,16). -/
 def p17PatternHasseCompatible (pattern : List Nat × Nat) : Bool :=
-  pattern == ([3, 17], 3) ||
-    pattern == ([1, 2, 17], 17)
+  if pattern == ([3, 17], 3) then
+    p17HasseCompatible p17ModelA [0, 1]
+  else if pattern == ([1, 2, 17], 17) then
+    p17HasseCompatible p17ModelB [0, 15, 1]
+  else if pattern == ([1, 1, 18], 1) then
+    p17HasseCompatible p17ModelC [0, 1, 16]
+  else
+    false
+
+/-- The three canonical coordinate choices satisfy the centroid equation
+    in F_17; the coordinates within each model are pairwise distinct. -/
+theorem p17_canonical_centroid_equations :
+    ((3 : ZMod 17) * 0 + (17 : ZMod 17) * 1 = 0) ∧
+    ((17 : ZMod 17) * 0 + (1 : ZMod 17) * 15 +
+      (2 : ZMod 17) * 1 = 0) ∧
+    ((1 : ZMod 17) * 0 + (1 : ZMod 17) * 1 +
+      (18 : ZMod 17) * 16 = 0) := by
+  decide +kernel
+
+theorem p17_canonical_roots_distinct :
+    (0 : ZMod 17) ≠ 1 ∧
+    (0 : ZMod 17) ≠ 15 ∧
+    (15 : ZMod 17) ≠ 1 ∧
+    (1 : ZMod 17) ≠ 16 ∧
+    (0 : ZMod 17) ≠ 16 := by
+  decide +kernel
 
 def reconstructedP17SixRootProfiles : List (List Nat) :=
   simpleSixRootProfiles.filter
@@ -216,31 +271,6 @@ theorem p17_seven_profiles_count :
     reconstructedP17SixRootProfiles.length = 7 := by
   decide +kernel
 
-def p17ModelA : Polynomial (ZMod 17) :=
-  X ^ 3 * (X - C (1 : ZMod 17)) ^ 17
-
-def p17ModelB : Polynomial (ZMod 17) :=
-  X ^ 17 * (X - C (15 : ZMod 17)) * (X - C (1 : ZMod 17)) ^ 2
-
-def p17ModelC : Polynomial (ZMod 17) :=
-  X * (X - C (1 : ZMod 17)) ^ 18 * (X - C (16 : ZMod 17))
-
-def p17HasseCompatible (polynomial : Polynomial (ZMod 17))
-    (roots : List (ZMod 17)) : Bool :=
-  (List.range 19).all
-    (fun index =>
-      roots.any
-        (fun root =>
-          (Polynomial.hasseDeriv (index + 1) polynomial).eval root == 0))
-
-def p17MissingHasseOrders (polynomial : Polynomial (ZMod 17))
-    (roots : List (ZMod 17)) : List Nat :=
-  (List.range 19).filter
-    (fun index =>
-      !(roots.any
-        (fun root =>
-          (Polynomial.hasseDeriv (index + 1) polynomial).eval root == 0)))
-    |>.map (fun index => index + 1)
 
 theorem p17_model_A_is_hasse_CA :
     p17HasseCompatible p17ModelA [0, 1] = true := by
