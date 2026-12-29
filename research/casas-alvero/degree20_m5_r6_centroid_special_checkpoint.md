@@ -1,6 +1,6 @@
 # Multiplicity five r6 centroid-y5 specials (checkpoint at pause)
 
-All 167 free-y5 r6 cases are excluded in degree20_m5_r6_p19_nonspecial_proof.md. The five centroid-y5 specials remain OPEN: 467,1043,1555,10375,10907. Latest exact reduction:
+All 167 free-y5 r6 cases are excluded in degree20_m5_r6_p19_nonspecial_proof.md, and local special mask 467 is now fully excluded by degree20_m5_r6_mask467_full_exclusion_E2_E5_20261229.md. Four centroid-y5 specials remain OPEN: 1043,1555,10375,10907. Latest exact reduction:
 
 At outer minimum q, normalized residual P=z+c0, H=z+c0−(1+c0)z14, with c0=Σ K_i α_i and E1=Σ L_i α_i=0. Normalize any nonzero active phase to1; α_i=0 is allowed because actual root0 exists. For masks whose active variables are all zero phase, c0=0 and H=z(1−z13), with one deeper nonzero root possible, not automatically exact0. These deeper branches are not solved.
 
@@ -241,7 +241,10 @@ c0=13 is the same squarefree H=z−6+5z14 used in the nonspecial theorem; all ac
 
 The entire nonzero-active (c0=13) branch of the formerly special mask J=467 is now excluded by [degree20_m5_r6_mask467_nonzero_phase_E2_resultant_20261229.md](degree20_m5_r6_mask467_nonzero_phase_E2_resultant_20261229.md). Unlike the first restricted E/F certificates, this new proof retains every leading phase of the five inactive free indices. It derives E2 exactly and applies a degree-30 resultant plus an explicit F19 Bezout identity. The all-zero-active (c0=0) branch of J=467 remains open.
 
-The nonzero-active (c0=13) branch of J=1555 was independently excluded by [degree20_m5_r6_mask1555_nonzero_phase_E2_20261229.md](degree20_m5_r6_mask1555_nonzero_phase_E2_20261229.md); its c0=0 branch remains open. These are branch exclusions only: the five centroid-y5 masks 467,1043,1555,10375,10907 remain in the global M5 exceptional frontier until all their c0=0 or other exceptional branches are resolved.
+The nonzero-active (c0=13) branch of J=1555 was independently excluded by [degree20_m5_r6_mask1555_nonzero_phase_E2_20261229.md](degree20_m5_r6_mask1555_nonzero_phase_E2_20261229.md); its c0=0 branch remains open. These are branch exclusions only for the remaining four masks 1043,1555,10375,10907. The local mask 467 is fully excluded by the E2-resultant plus E2-E5/deeper-root proof linked above.
 
 
 **Further update 29 December 2026 — mask 1555, zero-outer-phase subbranch:** the subbranch in which every free witness has zero outer phase is now excluded by [degree20_m5_r6_mask1555_deeper_branch_bezout_20261229.md](degree20_m5_r6_mask1555_deeper_branch_bezout_20261229.md). Its 511 nonempty assignments \(y_i\in\{0,t\}\) have modular Bézout certificates, and the empty assignment has \(E=17\,665\,471\,255\ne0\). The mixed \(c_0=0\) branches with at least one free witness in a nonzero thirteenth-root phase remain open. Thus mask 1555 is still not wholly excluded.
+
+
+**Further update 29 December 2026 — local mask 467 fully excluded:** the (c_0=13) branch is covered by the exact E2/resultant proof. For (c_0=0), the recurrence's successive homogeneous forms give (E_2=7\alpha_7^2+18\alpha_{17}^2), then (E_3=18\alpha_{16}^3), (E_4=5\alpha_{15}^4), and (E_5=18\alpha_{15}^5+17\alpha_{14}\alpha_{15}^4+8\alpha_{14}^5) after the prior forced-zero phases. Thus all eight free outer phases are zero. The Newton polygon leaves only the exact root 0 and one distinct deeper nonzero root (t), and the 256-assignment modular Bezout verifier excludes all actual witness identities. See [full exclusion proof](degree20_m5_r6_mask467_full_exclusion_E2_E5_20261229.md) and [exact E2--E5 verifier](degree20_m5_r6_mask467_mixed_phase_E2_E5_20261229.py). The remaining centroid-y5 special masks are 1043, 1555, 10375, and 10907.
