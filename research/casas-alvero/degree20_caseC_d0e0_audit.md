@@ -27,7 +27,11 @@ The field \(\mathbb F_{19^2}=\mathbb F_{19}[i]/(i^2+1)\) contains μ15. The exac
 - (a,b,c)=(0,0,0);
 - (a,b,c)=(x,11x,x) for each x∈μ15.
 
-The all-zero tuple is the higher-valuation subcase, treated below. In the nonzero case the quadratic homogeneous part of G=f(1)/19, computed from the exact binomial recurrence, evaluates at (1,11,1,0,0) to 14 modulo 19. Thus for general x it is 14x²≠0. The linear part vanishes by the centroid equation. The constant term of G has valuation 1, the quadratic term has valuation 2/15, and terms of degree at least three have valuation at least 3/15. The quadratic term is uniquely lowest, contradicting G=0. Therefore no nonzero first-scale assignment exists.
+The all-zero tuple is the higher-valuation subcase, treated below. In the nonzero case the raw quadratic homogeneous part of G=f(1)/19, computed from the exact binomial recurrence, evaluates at (1,11,1,0,0) to 14 modulo 19. It is not by itself the full second-order coefficient: the first-order cancellation must be lifted through the simple-root equation. Normalize the common scale so (a,b,c)=(1,11,1). The H4/19 gradient is (6,4,12), so B=6+44+12=5. The first correction polynomial is
+\[
+P_1(Z)=B+4Z-(B+18)Z^{15}+14Z^{16},
+\]
+while P0(Z)=5+14Z^15 and P0'(Z)=210Z^14. At the simple residues 1 and 11, the Hensel corrections are respectively 0 and 15 (mod 19). Thus the correction contributed by the linear part E=(4,17,18) of G is 17·15=8 (mod 19). The complete second-order coefficient is therefore 14+8=3 (mod 19), and for a general common scale x it is 3x²≠0. Terms of degree at least three have valuation at least 3/15, and the constant term has valuation 1, so this nonzero second-order coefficient contradicts G=0. Therefore no nonzero first-scale assignment exists.
 
 ## Higher-valuation subcase
 
@@ -49,8 +53,8 @@ Every possibility is impossible. Hence the d=e=0 branch, including all higher-va
 
 The script degree20_caseC_d0e0_audit.py:
 1. constructs F19² and enumerates μ15 and all centroid-compatible triples;
-2. independently reconstructs G and its quadratic homogeneous part from the exact binomial recurrence;
+2. independently reconstructs G and its quadratic homogeneous part from the exact binomial recurrence, then includes the simple-root P1/P0' Hensel correction in the linear part;
 3. checks the Taylor data A2=8e²+3de+O(3), A3=−d+O(2), A4=5+O(1);
-4. verifies the nonzero quadratic value 14 and the higher-scale substitutions.
+4. verifies the raw quadratic value 14, the Hensel linear correction 8, the corrected nonzero coefficient 3, and the higher-scale substitutions.
 
 This result is conditional on the initial-form/valuation reduction in the multiplicity-six checkpoint. It closes only d=e=0. Case C with d,e both nonzero and case D remain to be audited; degree 20 is not solved.
