@@ -1,0 +1,144 @@
+# All-anchor witness diameter and a small witness skeleton
+
+**Status:** New all-degree reduction; the valuation argument is proved on paper. The abstract recurrence is formalized in AllAnchorWitnessDiameter.lean without sorry or new global axioms; CI is pending. The archimedean estimate below is an elementary analytic consequence, not yet Lean-formalized. This does **not** prove the unrestricted conjecture.
+
+## 1. Arbitrary-anchor non-Archimedean recurrence
+
+Let \(K\) be a characteristic-zero splitting field with a non-Archimedean absolute value satisfying \(|m|\leq1\) for every integer \(m\). Let \(f\in K[X]\) be monic of degree \(n\), and choose a complete labelled witness list
+\[
+w_k\in K,\qquad H_k f(w_k)=0\quad(1\leq k<n),
+\]
+where \(H_k\) is the \(k\)-th Hasse derivative. Since \(f(w_k)=0\), every \(w_k\) is a root of \(f\).
+
+Fix **any** root \(\alpha\) of \(f\), and write
+\[
+f(\alpha+X)=\sum_{j=0}^n c_jX^j,\quad c_0=0,\quad c_n=1,\qquad d_k=w_k-\alpha.
+\]
+Taylor expansion of the Hasse derivative at \(w_k\) gives
+\[
+0=H_kf(w_k)=\sum_{j=k}^n {j\choose k}c_jd_k^{j-k}.
+\]
+Therefore, for \(1\leq k<n\),
+\[
+c_k=-\sum_{j=k+1}^n {j\choose k}c_jd_k^{j-k}. \tag{1}
+\]
+Let \(D_\alpha=\max_{1\leq k<n}|w_k-\alpha|\). Descending induction on \(k\), using (1), the ultrametric inequality, and \(\left|{j\choose k}\right|\leq1\), proves
+\[
+\boxed{|c_k|\leq D_\alpha^{\,n-k}\quad(1\leq k\leq n).} \tag{2}
+\]
+The \(k=n\) endpoint is \(|c_n|=1\).
+
+If \(z\) were another root with \(|z-\alpha|>D_\alpha\), then each lower term in
+\[
+0=f(\alpha+z)=z^n+\sum_{k=1}^{n-1}c_kz^k
+\]
+would have absolute value at most
+\[
+D_\alpha^{n-k}|z|^k < |z|^n.
+\]
+The leading term would be the unique term of maximal absolute value, impossible in a non-Archimedean sum equal to zero. Thus
+\[
+\max_{\rho:f(\rho)=0}|\rho-\alpha|
+=\max_{1\leq k<n}|w_k-\alpha|. \tag{3}
+\]
+The reverse inequality is immediate because every \(w_k\) is itself a root.
+
+Now take the maximum over anchors. If \(\alpha,\beta\) realize the full root diameter, (3) produces a witness \(w\) at distance \(\operatorname{diam}(\mathrm{Roots}(f))\) from \(\alpha\). Apply (3) again with anchor \(w\): some witness is at least that far from \(w\). Since witnesses are roots, it cannot be farther. Hence
+\[
+\boxed{\operatorname{diam}_v(W)=\operatorname{diam}_v(\mathrm{Roots}(f))}
+\]
+at every non-Archimedean place \(v\), for every complete selected witness set \(W=\{w_1,\ldots,w_{n-1}\}\).
+
+This is stronger than the centroid-normalized version in the existing cluster checkpoint: the anchor can be any root and need not be the centroid or a marked derivative-one witness.
+
+## 2. Only deficiency-many witness labels are needed
+
+Let \(\alpha\) be a root of maximum multiplicity \(M\), and put \(\delta=n-M\). For derivative orders \(1\leq k<M\), the Hasse derivative \(H_k f\) vanishes at \(\alpha\) automatically. Choose \(w_k=\alpha\) for these orders, and choose any Casas–Alvero witness for the remaining \(\delta\) orders \(M\leq k<n\). Then
+\[
+W_\alpha=\{\alpha\}\cup\{w_M,\ldots,w_{n-1}\},\qquad |W_\alpha|\leq\delta+1.
+\]
+The preceding theorem applies to this complete witness list. Thus, at every finite place, a set of at most \(\delta+1\) root labels already has the full root diameter.
+
+This is a genuine root-count-independent reduction when the maximum multiplicity is large. It does **not** assert that the number of distinct roots is at most \(\delta+1\); the other roots can lie inside the same local disks.
+
+## 3. Archimedean comparison
+
+There is also a weaker but uniform comparison at a complex embedding. Keep the same arbitrary anchor \(\alpha\), and write the binomially normalized Taylor expansion
+\[
+f(\alpha+X)=\sum_{k=0}^n {n\choose k}b_kX^{n-k},\qquad b_0=1.
+\]
+The witness equation of derivative order \(n-k\), after division by \({n\choose k}\), is
+\[
+b_k=-\sum_{j=0}^{k-1}{k\choose j}b_jd_{n-k}^{\,k-j},\qquad 1\leq k<n. \tag{4}
+\]
+Let \(A_0=1\) and \(A_k=\sum_{j<k}{k\choose j}A_j\). With
+\(D_\alpha=\max_k|d_k|\), ordinary induction in (4) gives
+\[
+|b_k|\leq A_kD_\alpha^k.
+\]
+A second induction gives \(A_k\leq 2^kk!\): indeed
+\[
+\frac{A_k}{k!}\leq
+2^k\sum_{h=1}^k\frac{1}{2^hh!}<2^k.
+\]
+It follows that
+\[
+\left|{n\choose k}b_k\right|
+\leq {n\choose k}2^kk!D_\alpha^k
+\leq (2nD_\alpha)^k. \tag{5}
+\]
+For a root \(z\ne0\), divide \(f(\alpha+z)=0\) by \(z^n\). If
+\(|z|>4nD_\alpha\), then \(q=2nD_\alpha/|z|<1/2\), and (5) yields
+\[
+1\leq\sum_{k=1}^{n-1}q^k<\frac{q}{1-q}<1,
+\]
+a contradiction. Hence every root is within \(4nD_\alpha\) of \(\alpha\).
+
+If \(\alpha\in W\), then \(D_\alpha\leq\operatorname{diam}(W)\), so the triangle inequality gives
+\[
+\boxed{\operatorname{diam}_{\infty}(\mathrm{Roots}(f))
+\leq 8n\,\operatorname{diam}_{\infty}(W).} \tag{6}
+\]
+For the small skeleton \(W_\alpha\) above, \(\alpha\in W_\alpha\), so (6) applies.
+
+## 4. Product-formula consequence
+
+Let \(L\) be a number field containing the roots and witnesses. For a finite set \(S\subset L\) with at least two elements write \(D_S(v)=\operatorname{diam}_v(S)\), and define its homogeneous diameter height by
+\[
+h_{\rm diam}(S)=\sum_v\frac{[L_v:\mathbb Q_v]}{[L:\mathbb Q]}\log D_S(v).
+\]
+The diameter is positive at every place when \(S\) contains two distinct algebraic numbers. The finite-place equality and archimedean estimate (6), whose archimedean weights sum to one, imply
+\[
+\boxed{0\leq h_{\rm diam}(\mathrm{Roots}(f))
+-h_{\rm diam}(W_\alpha)\leq\log(8n).} \tag{7}
+\]
+Thus the p-adic lower bounds in padic_cluster_depths.md transfer, up to an additive \(\log(8n)\), to the height of at most \(\delta+1\) explicitly selected derivative witnesses.
+
+For example, if \(m_i\) are the distinct-root multiplicities and
+\(B=\sum_{i<j}m_im_j\), the checkpoint's cluster estimate gives
+\[
+h_{\rm diam}(\mathrm{Roots}(f))\geq
+\frac1B\sum_{p^a\parallel n}
+\frac{\log p}{n-p^{a-1}}
+\max\left(0,\frac{n(p^a-1)}2-\sum_i {m_i\choose2}\right).
+\]
+Combining with (7) gives the same lower bound minus \(\log(8n)\) for the small witness skeleton. The existing argument still has no sufficiently strong upper bound for this height.
+
+## 5. Hostile checks and scope
+
+- The arbitrary-anchor recurrence uses every derivative order. It is not inferred from only a few marked derivatives.
+- The hostile family \(X^q(X-1)^{2q-1}(X+1)+tX^2(X-1)\) recorded in cross_prime_marked_witness_sieve.md satisfies selected high-order common-root conditions and cluster-mass constraints, but not the full Casas–Alvero system in general. It therefore does not contradict (3); it warns against dropping the missing derivative witnesses.
+- If all selected witnesses coincide at one root \(\alpha\), (1) forces every \(c_k=0\) for \(k<n\), so \(f=(X-\alpha)^n\). Thus for a nontrivial CA polynomial the witness skeleton has at least two distinct points, and its diameter height is well-defined.
+- The argument is characteristic-zero only where the usual Casas–Alvero hypotheses are identified with Hasse-derivative root conditions; the local recurrence itself only uses the displayed Hasse equations and \(|\mathbb Z|\leq1\).
+
+## 6. Exact remaining obstacle
+
+The new theorem reduces all finite-place root-diameter information to at most \(\delta+1\) marked roots, where \(\delta=n-M\) is the deficiency of a maximum-multiplicity root, and controls the archimedean loss by \(\log(8n)\). It does **not** bound the projective height of those witnesses from above. Their algebraic heights can still grow, and the existing Hasse recurrence gives no contradiction with the p-adic lower bound.
+
+A full proof by this route now needs a new global estimate on the witness skeleton—e.g. an upper bound for \(h_{\rm diam}(W_\alpha)\) in terms of \(n\) and the multiplicity profile that beats the p-adic lower bound, or an additional algebraic relation forcing the selected witnesses to collide at some place. Neither has been proved here. No full proof or counterexample is claimed.
+
+## Artifacts and verification
+
+- AllAnchorWitnessDiameter.lean: abstract Lean proofs of the descending coefficient bound and non-Archimedean root-exclusion lemma, with #print axioms; no sorry or added global axioms.
+- all_anchor_witness_diameter.md: this proof and the archimedean/height consequences.
+- Source predecessor reviewed: cross_prime_marked_witness_sieve.md, padic_cluster_depths.md, and the latest branch checkpoint RESEARCH.md.
