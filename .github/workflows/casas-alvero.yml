@@ -1,0 +1,53 @@
+name: Casas-Alvero research CI
+
+on:
+  push:
+    branches: [casas-alvero-research]
+    paths:
+      - "CasasAlvero/**"
+      - "research/casas-alvero/**"
+      - "lakefile.lean"
+      - "lean-toolchain"
+      - ".github/workflows/casas-alvero.yml"
+  pull_request:
+    paths:
+      - "CasasAlvero/**"
+      - "research/casas-alvero/**"
+      - "lakefile.lean"
+      - "lean-toolchain"
+      - ".github/workflows/casas-alvero.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: casas-alvero-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  python-regressions:
+    name: Exact finite-field regression tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run exact Hasse-derivative tests
+        run: python -m unittest discover -s research/casas-alvero -p "test_*.py" -v
+
+  lean-build:
+    name: Lean formalisation and repository libraries
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+      - name: Fetch Mathlib cache
+        run: lake exe cache get
+      - name: Build Casas-Alvero formalisation
+        run: lake build CasasAlvero
+      - name: Regression-build existing libraries
+        run: lake build Leinster Ultracategories OrderThreeCentralizers
