@@ -21,12 +21,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: casas-alvero-six-root-crossprime-\${{ github.ref }}
+  group: casas-alvero-six-root-crossprime-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   exact-qq-groebner:
-    name: Exact QQ Groebner shard \${{ matrix.shard }}
+    name: Exact QQ Groebner shard ${{ matrix.shard }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
@@ -43,5 +43,5 @@ jobs:
       - name: Check cross-prime witness intersections and exact ideals
         run: >-
           python research/casas-alvero/degree20_six_root_crossprime_groebner.py
-          --shard \${{ matrix.shard }}
+          --shard ${{ matrix.shard }}
           --shards 4
