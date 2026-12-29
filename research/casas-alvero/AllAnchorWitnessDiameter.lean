@@ -101,6 +101,7 @@ theorem coefficient_bound
                         rw [v.value_mul, v.value_mul]
               _ ≤ (1 * D ^ (n-j)) * D ^ (j-k) := by
                     gcongr
+              _ = D ^ (n-j) * D ^ (j-k) := by ring
               _ = D ^ (n-k) := by
                     rw [← pow_add]
                     congr 1
@@ -163,10 +164,9 @@ theorem no_root_outside_witness_radius
       _ ≤ (D * r ^ (n-k-1)) * r ^ k :=
         mul_le_mul_of_nonneg_right hpowD
           (pow_nonneg (v.value_nonneg z) _)
-      _ = D * r ^ (n-1) := by
-          rw [← pow_add]
-          congr 1
-          omega
+      _ = D * (r ^ (n-k-1) * r ^ k) := by ring
+      _ = D * r ^ ((n-k-1) + k) := by rw [← pow_add]
+      _ = D * r ^ (n-1) := by congr 1 <;> omega
   have hsum : v.value (∑ k ∈ Finset.Icc 1 (n-1), c k * z ^ k)
       ≤ D * r ^ (n-1) := by
     apply value_sum_le_bound v
