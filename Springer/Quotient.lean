@@ -2643,7 +2643,7 @@ lemma square_shear {y : S} {c : ℚ} (hc : c ≠ 0) (hy : y * U c = U c * y) :
   ext i j
   rw [pow_two]
   simp only [coord]
-  fin_cases i <;> fin_cases j <;> simp [U,hz,he,hd,coord]
+  fin_cases i <;> fin_cases j <;> simp [U,hz,he,hd]
 
 /-- A numerator no bigger than n can be absorbed by an n!-th root. -/
 lemma multiplier (s : ℚ) (n : ℕ) (hp : 0 < s.num.natAbs) (hs : s.num.natAbs ≤ n) :
@@ -2675,7 +2675,6 @@ lemma difference {ρ : G →* CM 2} {φ : G →* S} (e : Equivalent ρ (complexi
   rw [← e.trace_eq,← e.trace_eq a,complexify_trace,complexify_trace,map_mul,hu]
   rw [show (U c * φ a).val = (U c).val * (φ a).val from rfl]
   simp [U, Matrix.trace, Matrix.diag, Matrix.mul_apply, Fin.sum_univ_two]
-  <;> ring
 
 /-- Extract a unit pair from a trace-two element with one sufficiently
     divisible root. The root is only required in the image. -/
@@ -2764,8 +2763,7 @@ theorem small_power_of_roots (h : SpringerProperty G) {ρ : G →* CM 2} (hi : I
   refine ⟨g,a,n,2,c,?_,?_,?_,?_,hp,le_rfl⟩
   · rw [hg,ht,Rat.cast_ofNat]
   · rw [map_mul,hg,← map_mul,difference e u a hu,ha,mul_one]
-  · change 1 ≤ 2^(n+2)
-    positivity
+  · exact Nat.succ_le_of_lt (show 0 < (2 : ℕ)^(n+2) by positivity)
   · linarith [Nat.cast_nonneg (α := ℚ) n]
 
 theorem roots_of_quotient (h : SpringerProperty G) {ρ : G →* CM 2} (hi : Irred ρ)
