@@ -126,7 +126,7 @@ Primary source and provenance: V. Jandhyala, [Root multiplicities of hypothetica
 ## Degree-20 residual-profile computations
 
 - `degree20_multiplicity_profiles.py` enumerates the 282 profiles with all parts at most 6.
-- `degree20_multiplicity_sieve.py` implements the 5-adic/19-adic necessary-condition sieve for multiplicities 6, 7 and 8. It is a filter only; surviving sets are not counterexamples.
+- `degree20_multiplicity_sieve.py` implements the 5-adic/19-adic necessary-condition sieve for multiplicities 6 through 10. It is a filter only; surviving sets are not counterexamples. The m=7,8,9,10 first-stage counts and first-unit distributions are regression-tested, and the complete m=9 and m=10 label/subset sets are cross-checked against the archived independent implementation; see [the m=9/m=10 audit](degree20_multiplicity_sieve_m9_m10_audit.md).
 - `degree20_four_root_exclusion.py` gives exact rational polynomials and independent mod-19 coprimality checks for all 22 normalized four-root assignments. Run `python3 degree20_four_root_exclusion.py` and `python3 -m unittest -v test_degree20_four_root_exclusion.py`.
 - `degree20_five_root_exclusion.py` checks all 28,320 normalized five-root witness assignments across all 84 multiplicity profiles by exact Gröbner bases over Q; `test_degree20_five_root_exclusion.py` also verifies the Hasse root-difference identity directly.
 
