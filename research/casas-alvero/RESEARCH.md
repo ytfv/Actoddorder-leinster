@@ -424,3 +424,10 @@ For every assignment, the equations are homogeneous in \((a,b,s)\), and the grev
 **Conclusion:** the sole six-root profile \((1,1,2,5,5,6)\) is now excluded, conditional on the upstream profile classification, p-adic integral-model transfer, and multiplicity bound. The separate 776-orbit unrestricted witness-assignment Groebner job remains as an independent audit; do not report it as passed until its four shards complete.
 
 This does **not** solve the degree-20 Casas–Alvero case or the unrestricted conjecture. The broader support-size/valuation frontier and the applicability proofs recorded above remain open. The p=5/p=19 40-set census remains a reproducible intermediate checkpoint, not the current bottleneck for the six-root profile.
+
+
+## Frobenius descent of the marked zero-cover — 29 December 2026
+
+Added [frobenius_zero_cover_descent.md](frobenius_zero_cover_descent.md). For every exact prime-power divisor \(q=p^a\parallel n\), the positive-depth \(q\)-mass cluster partition descends the entire original zero-cover at indices \(\ell q\) to a Hasse–Casas–Alvero configuration over the residue field of degree \(n/q\), with quotient deficiency at most \(\lfloor\delta/q\rfloor\). The reduction preserves marked witnesses blockwise. In particular, the original witness at index \(q\) is forced into a unique quotient centroid block; for index \(\ell q\), all possible quotient blocks lie among the roots of an explicit degree-at-most-\(\ell\) polynomial when \(\binom{n/q}{\ell}\not\equiv0\pmod p\).
+
+The note also records the exact obstruction to the shortcut “prime-to-\(p\) quotient degree implies monomial”: \(X^3+X\) is a nonmonomial Hasse–CA polynomial over \(\mathbb F_2\), and \(X^{12}+X^4\) is a degree-12 Hasse–CA example whose deficiency is the largest prime power divisor \(4\). These are finite-characteristic examples, not characteristic-zero counterexamples. The new descent is a stronger cross-prime marked constraint, but the unrestricted characteristic-zero gap remains open; exact lift-level compatibility is still needed.
