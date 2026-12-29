@@ -6,6 +6,12 @@
 
 Let f be a nontrivial monic complex Casas–Alvero polynomial of degree n. Let M be its maximum root multiplicity and let δ=n−M. The derivative orders n−k, 1≤k≤δ, are all at least M. A root on the boundary of the convex hull cannot witness any of these derivatives: by the boundary form of Gauss–Lucas, if a derivative has a root at a supporting-line point, the preceding polynomial has a root there too; iterating would force the original root multiplicity to exceed the derivative order. Hence each such derivative has an interior root witness.
 
+**Boundary-witness justification.** Let L be a supporting line at a boundary point z₀, and first suppose the root hull is two-dimensional. After a rotation and translation, all roots lie in Re z≥0 and z₀ lies on Re z=0. If P′(z₀)=0 while P(z₀)≠0, then
+\[
+0=\frac{P'(z₀)}{P(z₀)}=\sum_j\frac{m_j}{z₀-a_j}.
+\]
+For every root a_j off L, Re(1/(z₀−a_j))<0; roots on L contribute purely imaginary terms. At least one root is off L, so the sum has strictly negative real part, a contradiction. If the root hull is one-dimensional, z₀ is an endpoint of the segment and all other roots lie strictly on the same side; after identifying the line with the real axis, all reciprocals have the same strict real sign. Thus a derivative root at a supporting boundary point must also be a root of the preceding polynomial. Gauss–Lucas keeps every successive derivative's roots in the original hull, so iteration shows that f^(q)(z₀)=0 forces f(z₀)=f′(z₀)=⋯=f^(q)(z₀)=0. Its multiplicity in f is therefore at least q+1. For q≥M this is impossible.
+
 Choose one witness for each k and partition {1,…,δ} into sets K_i indexed by the distinct interior roots c_i, where k∈K_i means c_i witnesses f^(n−k). Then for any two distinct interior labels a,b, with multiplicities u,v,
 
 \[
