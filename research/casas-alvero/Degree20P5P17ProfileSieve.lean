@@ -160,6 +160,35 @@ def p17MissingHasseOrders (polynomial : Polynomial (ZMod 17))
           (Polynomial.hasseDeriv (index + 1) polynomial).eval root == 0)))
     |>.map (fun index => index + 1)
 
+/-- With two nonzero block masses, the centroid equation determines
+    the ratio of their nonzero residue positions.  This is valid over any
+    field, so the classification does not assume the residue field is F_17. -/
+theorem two_block_centroid_position_ratio
+    {K : Type*} [Field K] {a b x y : K}
+    (ha : a ≠ 0) (hy : y ≠ 0)
+    (hcentroid : a * x + b * y = 0) :
+    x / y = -b / a := by
+  have hax : a * x = -b * y := by
+    linear_combination hcentroid
+  calc
+    x / y = (a * x) / (a * y) := by
+      field_simp [ha, hy]
+      ring
+    _ = (-b * y) / (a * y) := by rw [hax]
+    _ = -b / a := by
+      field_simp [ha, hy]
+      ring
+
+/-- The two two-active p=17 mass ratios, after setting the second
+    residue position to 1, are exactly 15 and 16. -/
+theorem p17_mass_1_to_2_ratio :
+    -(2 : ZMod 17) / (1 : ZMod 17) = 15 := by
+  decide +kernel
+
+theorem p17_mass_18_to_1_ratio :
+    -(1 : ZMod 17) / (18 : ZMod 17) = 16 := by
+  decide +kernel
+
 /-- The exact normalized residue polynomials determined by the three
     centroid-feasible block-mass patterns.  For one inactive block, scale
     its nonzero root to 1.  For two active blocks, the centroid equation
@@ -191,6 +220,18 @@ theorem p17_canonical_roots_distinct :
     (15 : ZMod 17) ≠ 1 ∧
     (1 : ZMod 17) ≠ 16 ∧
     (0 : ZMod 17) ≠ 16 := by
+  decide +kernel
+
+theorem p17_pattern_A_is_hasse_compatible :
+    p17PatternHasseCompatible ([3, 17], 3) = true := by
+  decide +kernel
+
+theorem p17_pattern_B_is_hasse_compatible :
+    p17PatternHasseCompatible ([1, 2, 17], 17) = true := by
+  decide +kernel
+
+theorem p17_pattern_C_is_rejected :
+    p17PatternHasseCompatible ([1, 1, 18], 1) = false := by
   decide +kernel
 
 def reconstructedP17SixRootProfiles : List (List Nat) :=
