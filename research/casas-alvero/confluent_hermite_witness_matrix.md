@@ -121,6 +121,20 @@ Because \(Q_k^{(j)}(a_i)=Q_{k-j}(a_i)\), the first nonzero derivative of \(Q_k\)
 \tag{8c}
 \]
 For \(1\le k\le\delta\), the zero-cover says at least one \(d_i(k)\) is positive; the inequality says that the total lengths of the consecutive zero-runs ending at \(k\), across all root labels, cannot exceed \(k\). This is an algebraic restriction on the positions of the missing indices which is invisible to a raw incidence count.
+
+There is also a cross-root Appell shift identity, which is the precise algebraic compatibility omitted by abstract support systems. For any two root labels \(a_i,a_\ell\) and \(0\le k\le n\),
+\[
+\boxed{\displaystyle
+Q_k(a_\ell)=\sum_{j=0}^k
+Q_j(a_i)\frac{(a_\ell-a_i)^{k-j}}{(k-j)!}.}
+\tag{8d}
+\]
+It is simply the Taylor expansion of \(Q_k\) at \(a_i\), using \(Q_k^{(h)}=Q_{k-h}\). Equivalently, for the truncated generating series
+\[
+A_i(z)=\sum_{k=0}^n Q_k(a_i)z^k,
+\]
+one has \(A_\ell(z)\equiv e^{(a_\ell-a_i)z}A_i(z)\pmod{z^{n+1}}\). Thus the support sets \(S_i\) are linked by binomial-free exponential convolution; they cannot be chosen independently. The zero-run budget and this convolution are two exact ways of retaining the algebraic dependence between root rows.
+
 By (4), the support of row \((i,j)\) is exactly the translate \(j+S_i\).
 
 Since (5) is nonzero, the bipartite graph of nonzero entries has a perfect matching. Hall's theorem therefore gives the following necessary inequalities, for every choice of subsets \(J_i\subseteq\{0,\ldots,m_i-1\}\):
