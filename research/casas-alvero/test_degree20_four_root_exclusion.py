@@ -28,6 +28,7 @@ class DegreeTwentyFourRootExclusionTests(unittest.TestCase):
         self.assertTrue(all(row["gcd_degree_mod_19"] == 0 for row in rows))
         self.assertTrue(all(row["leading_P2_mod_19"] != 0 for row in rows))
         self.assertTrue(all(row["leading_P3_mod_19"] != 0 for row in rows))
+        self.assertTrue(all(row["resultant_mod_19"] != 0 for row in rows))
 
     def test_degree_pairs(self):
         rows = certificate_rows()
