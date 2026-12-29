@@ -37,5 +37,8 @@ jobs:
       - uses: leanprover/lean-action@v1
         with:
           build: false
+      - name: Verify characteristic-three Hasse endpoint arithmetic
+        if: matrix.name == 'Full research library'
+        run: python3 research/casas-alvero/degree20_p3_endpoint_check.py
       - name: Run ${{ matrix.name }}
         run: ${{ matrix.command }}
