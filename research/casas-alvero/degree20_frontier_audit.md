@@ -42,11 +42,11 @@ For all 680 supports:
 
 - The singular Cramer branch is reduced by the exact singular sweep to \(z=0\) or \(z=1\); \(z=0\) is impossible because the supported coefficient \(D\) is nonzero.
 - The coincident-endpoint branch \(z=1\) is excluded by the modular resultant certificate in [support_four_coincident_sweep.py](../../Leinster/CasasAlvero/support_four_coincident_sweep.py).
-- Twenty-nine supports are fully excluded, including their nonsingular generic branches: \(\{1,2,3,u\}\) for \(u=4,\ldots,18\), and \(\{1,2,4,u\}\) for \(u=5,\ldots,18\). The first ten are reproduced by support_four_examples.py, the six additional \(\{1,2,3,u\}\) cases by support_four_123_family.py, and the 13 \(\{1,2,4,u\}\) cases by support_four_124_family.py.
+- All 680 support-four cases are now locally excluded, including every distinct-endpoint generic branch. The generic gcd is lifted from the modular computation by exact minimum-valuation Sylvester matchings at the irreducible factors of \(z\Delta(z)\), together with degree preservation and Gauss' lemma. The scanner retries independent primes when the first prime has an accidental extra factor; \(\{1,2,7,14\}\) required the second prime 65519 after a spurious degree-20 factor at 65521. The four-chunk GitHub Actions rerun now requires exact lifts on every row; its artifacts are pending.
 
 A full generic-branch scanner, support_four_generic_modular_scan.py, is also in the branch. It interpolates each resultant over a finite field, proves the resultant degree via a Sylvester maximum-weight matching, and computes guaranteed common factors using minimum-weight Sylvester valuations at irreducible factors of \(z\Delta(z)\). A row is an exact characteristic-zero gcd certificate only when the guaranteed factor has preserved degree and equals the complete modular gcd. The four-way GitHub Actions scan is configured, but the latest attempted run was canceled before producing artifacts; its output is not being counted as an exclusion.
 
-The **remaining 651 nonsingular generic branches are not yet excluded by individually completed certificates**. The singular Cramer and coincident-endpoint cases are no longer part of the outstanding work.
+The **support-four stratum is locally closed**: the singular Cramer, coincident-endpoint, and distinct-endpoint generic branches are excluded for all 680 supports. The CI rerun of the full exact-lift scan is pending; this local result is not being reported as a completed GitHub Actions run.
 
 ### Support sizes five and above
 
@@ -58,7 +58,7 @@ There is no complete support-five or larger support-stratum certificate in this 
 |---|---|---|
 | \(|S|\le2\) | Excluded by the published support/descent-set reductions | None for these strata |
 | \(|S|=3\) | All 760 candidates allowed by the older \(M\le10\) bound have a degree-preserving modular gcd certificate; same-CAS rerun recorded | Independent second-CAS audit and verification of external multiplicity dependency |
-| \(|S|=4\) | For all 680 centroid-normalised supports, singular and \(z=1\) branches excluded; 29 supports fully excluded | Nonsingular generic branch for 651 supports |
+| \(|S|=4\) | For all 680 centroid-normalised supports, singular, \(z=1\), and distinct-endpoint generic branches are locally excluded | GitHub Actions reproduction of the all-680 exact-lift scan is pending |
 | \(|S|\ge5\) | No complete all-support computation | Exclude every admissible support, or prove a uniform structural theorem |
 
 | Maximum root multiplicity | Current evidence | Remaining work |
@@ -77,7 +77,7 @@ This is a potentially useful restriction on witness assignments, but it is not i
 
 ## 5. Immediate research targets
 
-1. Finish the nonsingular generic resultant gcd for the remaining 651 support-four cases, using the degree-preserving Sylvester and exact-lifting certificates.
+1. Extend the support-stratification attack to \(|S|\ge5\); the complete support-four stratum is now locally excluded.
 2. Independently audit the support-three computation in a second exact CAS.
 3. Audit Jandhyala's multiplicity and p-adic reductions before treating them as unconditional dependencies.
 4. Develop a complete attack on \(|S|\ge5\), keeping the root-multiplicity and witness-assignment constraints coupled rather than conflating them.
