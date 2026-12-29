@@ -12,11 +12,13 @@ w\in\{1,2,9,10,11,18,19,20\}.
 \]
 There must be at least two residue blocks.
 
-The centroid is the root of the linear Hasse derivative \(F^{[19]}\). Since \(20\equiv2\pmod3\), this derivative has a unique root, and the centroid label must lie in one of the residue blocks. If that block has weight \(w_c\) and the other block roots are \(\alpha_j\), translating the centroid to zero gives the necessary linear relation
+The p=19 prime-plus-one reduction supplies a unique simple residue root, which is the reduction of the characteristic-zero centroid. In particular the distinguished centroid label has original multiplicity 1; relabel it as the first entry of each sorted profile. The centroid is the root of the linear Hasse derivative \\(F^{[19]}\\). Since \\(20\\equiv2\\pmod3\\), this derivative also has a unique root in characteristic 3, so the centroid label lies in its unique root block. If that block has weight \\(w_c\\) and the other block roots are \\(\\alpha_j\\), translating the centroid to zero gives the necessary linear relation
 \[
 \sum_{j\ne c} w_j\alpha_j=0\quad\text{in }\overline{\mathbb F}_3.
 \]
 The exact partition checker enumerates all set partitions of the six labelled multiplicities, applies the Lucas block-weight condition, and tests whether this linear relation can hold with distinct residue roots.
+
+For completeness, the feasibility test in the script has a short exact justification over the infinite field \\(\\overline{\\mathbb F}_3\\). Discard the non-centroid block weights divisible by 3, since their coefficients in the relation are zero. With no remaining nonzero coefficients the relation is automatic; with exactly one it forces that block root to equal the centroid root 0, which is forbidden. With exactly two nonzero coefficients, the coefficients are 1 or 2: if they differ they are negatives and the relation forces the two block roots to coincide; if they agree, the roots can be chosen as \\(a,-a\\) with \\(a\\ne0\\), hence distinct. With at least three nonzero coefficients, the solution hyperplane is not contained in any coordinate-zero or pairwise-equality hyperplane. An infinite field cannot be covered by finitely many proper linear subspaces, so one can choose all non-centroid block roots nonzero and pairwise distinct. Any additional zero-coefficient blocks can then be assigned further distinct nonzero values. This proves the exact centroid_linear_feasible predicate used by the exhaustive partition checker.
 
 For each of the six profiles
 \[
