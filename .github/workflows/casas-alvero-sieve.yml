@@ -1,0 +1,35 @@
+name: Casas-Alvero degree-20 sieve
+
+on:
+  push:
+    branches:
+      - research/casas-alvero-degree-20
+    paths:
+      - 'casas-alvero/degree20/**'
+      - '.github/workflows/casas-alvero-sieve.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-sieve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out research branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run exact finite-field sieve and published cross-checks
+        working-directory: casas-alvero/degree20
+        run: |
+          python -m py_compile sieve_m6.py witness_system.py
+          python sieve_m6.py --validate-published --write-json
+      - name: Preserve reproducible output
+        uses: actions/upload-artifact@v4
+        with:
+          name: casas-alvero-degree20-m6-sieve
+          path: casas-alvero/degree20/m6_sieve_results.json
