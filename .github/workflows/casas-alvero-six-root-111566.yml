@@ -19,6 +19,8 @@ on:
       - 'research/casas-alvero/verify_degree20_six_root_111566_bezout_certificates.py'
       - 'research/casas-alvero/test_degree20_six_root_111566_profile.py'
       - 'research/casas-alvero/attack-11-six-root-profile-1-1-1-5-6-6.md'
+      - 'Leinster/CasasAlvero.lean'
+      - 'Leinster/CasasAlvero/Degree20SixRoot111566Bezout.lean'
       - '.github/workflows/casas-alvero-six-root-111566.yml'
   workflow_dispatch:
 
