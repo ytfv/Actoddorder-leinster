@@ -7,6 +7,7 @@ or Delta. The unit witness b has b/pi=B+pi*B1+pi^2*B2+..., B^16=-1.
 """
 from __future__ import annotations
 
+from functools import lru_cache
 from math import comb
 
 P = 19
@@ -108,6 +109,7 @@ def centroid_divided_by_19(coefficients):
     return result
 
 
+@lru_cache(maxsize=1)
 def recurrence_jets():
     """Return C_j=c_j/19 for g(1+T), and G=f(1)/19, modulo 19."""
     coefficients = reconstruct_b_coefficients()
