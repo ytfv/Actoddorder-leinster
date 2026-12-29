@@ -6,6 +6,13 @@ The accompanying standard-library script derives the homogeneous terms from the 
 
 ## 1. The p=19 phase input
 
+Write
+\[
+f(X)=X^5(X-1)P(X),\qquad P(X)=\sum_{k=0}^{14}p_kX^k,\quad p_{14}=1.
+\tag{0}
+\]
+Here \(P\) contains the fourteen roots other than the exact multiplicity-five root \(0\) and the simple centroid root \(1\).
+
 For \(J=467\),
 \[
 J_0=\{5,6,9,11,12,13\},\qquad
@@ -32,7 +39,9 @@ It is squarefree, \(H_0(0)=13\), and \(H_0(1)=0,\ H'_0(1)=14\). The actual witne
 y_8=y_{10}=y_{18}=q.
 \tag{4}
 \]
-Let \(q\) be a nonzero root of \(P\) of minimum positive valuation, so all free witnesses become integral after division by \(q\); put \(\nu=v_{19}(q)>0\) and \(y_i=q\alpha_i\) for \(i\in F\). The Newton polygon of \(P\) gives \(\nu\le1/13\): its coefficient of \(X^{14}\) is a unit, its coefficient of \(X^{13}\) has valuation \(1\), its coefficients of \(X^2,\ldots,X^{12}\) have valuation at least \(1\), and its coefficient of \(X\) has valuation exactly \(1\). Thus the segment from \((1,1)\) to \((14,0)\) is a lower side of length \(13\); a further lower side from the constant coefficient can only produce a root of still smaller positive valuation. Since each \(y_i\) is an actual root of \(f\), its leading phase obeys the residual root equation
+Let \(q\) be a root of \(P\) of minimum valuation and put \(\nu=v_{19}(q)>0\). All fourteen roots of \(P\) are in the heavy residue class, so every free witness \(y_i\) is either the exact root \(0\) or a root of \(P\); consequently \(\alpha_i=y_i/q\) is integral.
+
+For completeness, the Newton polygon gives \(\nu\le1/13\). Write \(a_i=\binom{20}{i}b_i\). The \(r=6\) data say \(b_5\in\mathfrak m\) and \(b_6\) is a unit, so \(v(a_5)>1\) (and \(a_5\ne0\), since the exact multiplicity is five) while \(v(a_6)=1\). From \(f=X^5(X-1)P\), one has \(a_5=-p_0\), \(a_6=p_0-p_1\), and hence \(v(p_0)>1,\ v(p_1)=1\). For \(7\le i\le18\), \(v(a_i)\ge1\), and the coefficient identity \(a_i=p_{i-6}-p_{i-5}\) gives \(v(p_k)\ge1\) for \(2\le k\le13\). Finally \(a_{19}=p_{13}-1=-20\), so \(v(p_{13})=1\), and \(p_{14}=1\). If \(v(p_0)\le14/13\), the segment joining \((0,v(p_0))\) to \((14,0)\) is a lower side, giving fourteen roots of valuation \(v(p_0)/14\le1/13\). If \(v(p_0)\ge14/13\), the segment joining \((1,1)\) to \((14,0)\) is a lower side, giving thirteen roots of valuation \(1/13\). In either case the minimum root valuation satisfies \(\nu\le1/13\). Since each \(y_i\) is an actual root of \(f\), its leading phase obeys the residual root equation
 \[
 \alpha_iH_0(\alpha_i)=0.
 \tag{5}
