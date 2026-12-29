@@ -41,6 +41,7 @@ class CasasAlveroGridReductionTests(unittest.TestCase):
         for n in range(4, 9):
             for word in restricted_growth_words(n):
                 centres = list(distinguished_centres(n, word))
+                self.assertEqual(len(first_change_positions(n, word)), len(set(word[1:])) - 1)
                 self.assertEqual(len(centres), predicted_centre_count(n, word))
                 self.assertEqual(len(centres), len({point for _, _, point in centres}))
                 for _, indices, point in centres:
