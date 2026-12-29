@@ -1,0 +1,66 @@
+[
+  {
+    "id": 162867662922,
+    "lines": [
+      "2026-12-29T22:48:06.1914544Z Minimal discriminant prime support: 2,3,5,7,1193569301193481445371774499433361850976447502159841329006008655631724998274256217827374956220835455153894983",
+      "2026-12-29T22:48:18.9553377Z 22:48:18 Sieving for relations. This should take about 0.06 core-hours.",
+      "2026-12-29T22:49:19.6953885Z 22:49:19 Found 119,557 relations so far in 0.03 core-hours.",
+      "2026-12-29T22:49:19.6954468Z 22:49:19 Solving the linear system of 119,557 relations.",
+      "2026-12-29T22:49:36.2039537Z 22:49:36 Found 146,356 relations so far in 0.04 core-hours.",
+      "2026-12-29T22:49:36.2040263Z 22:49:36 Solving the linear system of 146,356 relations. This should take about 5 seconds.",
+      "2026-12-29T22:49:56.7409330Z 22:49:56 Found 177,465 relations so far in 0.05 core-hours.",
+      "2026-12-29T22:49:56.7409992Z 22:49:56 Solving the linear system of 177,465 relations. This should take about 10 seconds.",
+      "2026-12-29T22:50:29.2662388Z 22:50:29 Found 216,299 relations so far in 0.06 core-hours.",
+      "2026-12-29T22:50:29.2664072Z 22:50:29 Solving the linear system of 216,299 relations. This should take about 17 seconds.",
+      "2026-12-29T22:51:12.0156659Z 22:51:12 Found 262,308 relations so far in 0.07 core-hours.",
+      "2026-12-29T22:51:12.0159236Z 22:51:12 Solving the linear system of 262,308 relations. This should take about 30 seconds.",
+      "2026-12-29T22:51:44.8345492Z 22:51:44 Found 315,950 relations so far in 0.08 core-hours.",
+      "2026-12-29T22:51:44.8346860Z 22:51:44 Solving the linear system of 315,950 relations. This should take about 44 seconds.",
+      "2026-12-29T22:53:02.7038327Z 22:53:02 Sieving is finished with 326,482 relations in 0.08 core-hours.",
+      "2026-12-29T22:53:05.6163055Z 22:53:05 Writing the witness from the relations of the last check.",
+      "2026-12-29T22:53:35.4871058Z 22:53:35 Rank at most 20. Verification method: 2-Selmer group (assuming the GRH).",
+      "2026-12-29T22:58:39.3088532Z 22:58:39 The Cassels-Tate pairing did not finish in 299 seconds, so the bound stays at rank at most 20.",
+      "2026-12-29T22:59:40.2158832Z 22:59:40 Rank at most 20, assuming the GRH. Witness: rankbound_work/a6b17e93aa8a/a6b17e93aa8a.witness.json.gz (checked)",
+      "2026-12-29T22:59:41.4329693Z rankbound_work/a6b17e93aa8a/a6b17e93aa8a.witness.json.gz",
+      "2026-12-29T22:59:41.4388036Z c0914e0e72ec00cb9e7c1d9ed869ca05b8a6ef3214c5f16cc997a6b8d781d320  rankbound_work/a6b17e93aa8a/a6b17e93aa8a.witness.json.gz",
+      "2026-12-29T22:59:41.4508111Z   path: rankbound_work/**/*.witness.json.gz",
+      "2026-12-29T22:59:42.0513095Z (node:8263) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities."
+    ]
+  },
+  {
+    "id": 162867663228,
+    "lines": [
+      "2026-12-29T22:48:29.1725330Z Minimal discriminant prime support: 2,3,7,19,23,199,74203,174540105037982594243241366809804673634762717902332021915831074201430017211208234625603543418029466805982905218449901",
+      "2026-12-29T22:48:43.4130676Z 22:48:43 Sieving for relations. This should take about 0.2 core-hours.",
+      "2026-12-29T22:51:49.3074163Z 22:51:49 Found 223,277 relations so far in 0.10 core-hours.",
+      "2026-12-29T22:51:49.3074776Z 22:51:49 Solving the linear system of 223,277 relations.",
+      "2026-12-29T22:52:48.7233803Z 22:52:48 Found 273,614 relations so far in 0.1 core-hours.",
+      "2026-12-29T22:52:48.7234450Z 22:52:48 Solving the linear system of 273,614 relations. This should take about 22 seconds.",
+      "2026-12-29T22:54:10.9397509Z 22:54:10 Found 333,865 relations so far in 0.2 core-hours.",
+      "2026-12-29T22:54:10.9398174Z 22:54:10 Solving the linear system of 333,865 relations. This should take about 38 seconds.",
+      "2026-12-29T22:55:33.1312314Z 22:55:33 Found 402,987 relations so far in 0.2 core-hours.",
+      "2026-12-29T22:55:33.1313029Z 22:55:33 Solving the linear system of 402,987 relations. This should take about 56 seconds.",
+      "2026-12-29T22:57:05.9536914Z 22:57:05 Found 484,931 relations so far in 0.2 core-hours.",
+      "2026-12-29T22:57:05.9538307Z 22:57:05 Solving the linear system of 484,931 relations. This should take about 81 seconds.",
+      "2026-12-29T22:59:09.4190322Z 22:59:09 Found 583,030 relations so far in 0.3 core-hours.",
+      "2026-12-29T22:59:09.4190999Z 22:59:09 Solving the linear system of 583,030 relations. This should take about 2 minutes.",
+      "2026-12-29T23:11:49.6081188Z 23:11:49 Sieving is finished with 728,301 relations in 0.3 core-hours.",
+      "2026-12-29T23:12:00.9278188Z 23:12:00 Writing the witness from the relations of the last check.",
+      "2026-12-29T23:13:05.5342220Z 23:13:05 Rank at most 20. Verification method: 2-Selmer group and the root number (assuming the GRH).",
+      "2026-12-29T23:39:03.8559409Z 23:39:03 The Cassels-Tate pairing did not finish in 1423 seconds, so the bound stays at rank at most 20.",
+      "2026-12-29T23:40:49.8353418Z 23:40:49 Rank at most 20, assuming the GRH. Witness: rankbound_work/85b4c8970be3/85b4c8970be3.witness.json.gz (checked)",
+      "2026-12-29T23:40:52.8638336Z rankbound_work/85b4c8970be3/85b4c8970be3.witness.json.gz",
+      "2026-12-29T23:40:52.8740884Z d74a3323b225df8a340560f777eaf6115c2c760c07fbe8ee6dda9f29fd4582ff  rankbound_work/85b4c8970be3/85b4c8970be3.witness.json.gz",
+      "2026-12-29T23:40:52.8825498Z   path: rankbound_work/**/*.witness.json.gz",
+      "2026-12-29T23:40:53.4021059Z (node:19911) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities."
+    ]
+  },
+  {
+    "id": 162875527967,
+    "lines": [
+      "2026-12-29T23:03:00.4982058Z ICARM_RECORDS= 9207 J_MATCHES= [{\"id\": 430, \"rank_lower_bound\": 20}]",
+      "2026-12-29T23:03:00.4983521Z VERIFIED_RANK_LOWER_BOUND= 20",
+      "2026-12-29T23:03:00.6648764Z   path: rankbound_work/**/*.witness.json.gz"
+    ]
+  }
+]
