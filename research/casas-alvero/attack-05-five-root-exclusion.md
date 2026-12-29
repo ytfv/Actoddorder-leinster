@@ -62,3 +62,12 @@ The repository's Casas–Alvero CI discovers this test automatically and pins Sy
 Assuming Jandhyala's bound M ≤ 6, the four-root and five-root exclusions together imply that a degree-20 counterexample must have at least six distinct roots. There are 32 six-part multiplicity profiles under the same bound.
 
 This is a conditional, computer-assisted exclusion, not a Lean proof. The next target is the six-distinct-root case (and then larger root counts); the current computation uses only orders 16, 17 and 18 and does not control those cases.
+
+
+## Independent finite-field cross-check
+
+A second implementation now checks the same order-18/17/16 witness systems by exact resultant certificates over \(\mathbb F_{19}\), \(\mathbb F_{23}\) and \(\mathbb F_{17}\). Quotienting permutations of the three remaining non-centroid roots reduces the enumeration to 160 canonical multiplicity configurations and 20,000 witness assignments. The sequential reductions exclude 17,950, 1,961 and 89 systems, respectively.
+
+The sparse-polynomial/Bareiss implementation and a separate SymPy implementation agree on the selected prime and coprime resultant pair for every one of the 20,000 cases. See [the cross-check note](attack-05-five-root-modular-crosscheck.md) and the two scripts whose names begin with degree20_five_root_modular_screen.
+
+This is a computational cross-check, not a second independent characteristic-zero proof. In particular, translating a hypothetical characteristic-zero solution into an integral model for reduction modulo these primes uses the p-adic normalisation principle in Jandhyala's Lemma 2.1. The rational Gröbner calculation above does not use that modular transfer step and remains the primary certificate for this finite slice.
