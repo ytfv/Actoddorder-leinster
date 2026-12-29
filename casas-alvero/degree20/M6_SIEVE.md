@@ -140,3 +140,55 @@ The combined compatibility check is in check_p17_m6_extension.py. Its output is:
 
 The 71 sets compatible only with \(b_{18}=1\) are exactly the surviving sets containing both 17 and 18. All 86 sets containing 17 but not 18 survive at this first p-adic level (71 in both branches and 15 only in the \(b_{18}=0\) branch). Thus the full p=17 analysis still leaves 329 of the 340 sets; it introduces no further exclusions beyond the original 11, but it closes the residue-branch classification for all sets containing 17.
 
+
+
+## 5. A 19-adic cyclotomic/type obstruction when \(r=6\)
+
+After the p=17 analysis, 166 candidate sets have first unit index \(r=6\). In every such case \(6\in J\), so the centroid is the order-6 witness and every free witness \(y_k\), \(k\notin J\), reduces to 0 modulo 19.
+
+The Newton polygon at 19 gives valuation \(1/13\) for every nonzero root reducing to 0. With a uniformizer \(q\) of valuation \(1/13\), the scaled root polynomial is
+\[
+P(Z)=A_6 Z(1-Z^{13}),\qquad
+A_6=\binom{20}{6}/19\equiv7\pmod {19}.
+\]
+Thus every scaled free witness \(x_k=y_k/q\) is either 0 or a 13th root of unity, and these roots are simple.
+
+The degree-one homogeneous part of the centroid equation is a linear form
+\[
+\Lambda_J=\sum_{k\notin J}\lambda_k x_k=0
+\quad\text{over }\mathbb F_{19}.
+\]
+For these 166 patterns it is nonzero. Also
+\[
+\operatorname{ord}_{13}(19)=12,
+\]
+so \(\Phi_{13}(Z)=1+Z+\cdots+Z^{12}\) is irreducible over \(\mathbb F_{19}\). Any linear relation involving at most six distinct 13th roots must therefore cancel separately within each group of equal roots: for every nonzero label \(\rho\), the sum of the coefficients \(\lambda_k\) assigned to \(\rho\) is zero.
+
+Let \(g(J)\) be the maximum number of pairwise disjoint nonempty zero-sum subsets of the coefficient multiset \(\{\lambda_k\}\), and let \(e(J)\) be the number of free indices outside the support of \(\Lambda_J\). Then at most \(g(J)+e(J)\) distinct nonzero free-witness roots can occur. The chosen witnesses, together with the multiple root 0 and the centroid \(c\), form a recycling set of size at most
+\[
+2+g(J)+e(J).
+\]
+The degree-20 type bound \(\operatorname{type}(f)\ge3\) requires every recycling set to contain at least four roots. Hence \(g(J)+e(J)\ge2\) is necessary.
+
+Exactly nine of the 166 \(r=6\) patterns violate this condition. Their linear forms and counts are:
+
+| \(J\) | \(\Lambda_J\) | \(e(J)\) | \(g(J)\) |
+|---|---|---:|---:|
+| \(\{6,7,8,9,11,12,13,14,16\}\) | \(14x_{10}+18x_{15}+10x_{18}\) | 1 | 0 |
+| \(\{6,7,8,10,11,14,16,17\}\) | \(2x_9+2x_{13}+x_{15}+5x_{18}\) | 1 | 0 |
+| \(\{6,8,9,12,14,16,17\}\) | \(11x_7+7x_{11}+18x_{13}+14x_{15}+3x_{18}\) | 1 | 0 |
+| \(\{6,7,8,9,10,12,13,14,16,17\}\) | \(13x_{11}+18x_{15}+2x_{18}\) | 0 | 0 |
+| \(\{6,8,9,10,11,12,14,16,18\}\) | \(4x_7+17x_{13}+10x_{15}+6x_{17}\) | 0 | 0 |
+| \(\{6,8,9,11,13,14,16,18\}\) | \(11x_7+6x_{10}+2x_{12}+11x_{15}+5x_{17}\) | 0 | 1 |
+| \(\{6,7,8,10,11,13,14,16,18\}\) | \(7x_9+10x_{12}+5x_{15}+3x_{17}\) | 0 | 0 |
+| \(\{6,7,9,10,11,13,14,16,18\}\) | \(18x_{12}+3x_{15}+4x_{17}\) | 1 | 0 |
+| \(\{6,7,8,9,10,11,13,14,16,18\}\) | \(8x_{12}+5x_{15}+12x_{17}\) | 0 | 0 |
+
+In each row \(e(J)+g(J)\le1\), so the selected witness set has at most three roots, contradicting the type bound. This removes nine more patterns.
+
+The resulting total is **320 candidate centroid sets**, with distribution
+\[
+6:157,\quad 7:78,\quad 8:49,\quad 9:16,\quad
+10:11,\quad 11:4,\quad 12:3,\quad 13:1,\quad 14:1.
+\]
+The computation is implemented in lowest_form_m6.py. It is a rigorous exclusion of these nine witness patterns, not a proof of the degree-20 case.
