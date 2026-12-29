@@ -124,3 +124,14 @@ These pure powers certify zero-dimensionality. Each resultant is weighted-homoge
 - Exact Groebner calculation completed for degree 5: 26 basis elements; leading monomials include \(a_1^{10},a_2^7,a_3^5\).
 - Degree 6 Groebner computation was interrupted before completion; no degree-6 result is claimed.
 - The degree-4 hand proof and degree-5 computational result are new entries in this workspace, not a resolution of the general conjecture.
+
+
+## Current focused attack
+
+The first active attack is documented in [ATTACK-001.md](ATTACK-001.md).
+It reduces the three-support / two-distinct-witness case to two univariate
+polynomials and records an exact SymPy gcd scan through degree 24. The
+reproducible script is
+[`scripts/scan_three_support_two_witness.py`](scripts/scan_three_support_two_witness.py).
+This is bounded evidence only: the three-distinct-witness case, larger support,
+and all degrees beyond the tested range remain open.
