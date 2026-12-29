@@ -238,3 +238,9 @@ Further \(19\)-adic Taylor analysis eliminates all nine of the 14 size-six suppo
 (4,10,16,17,18,19).
 \]
 The degree-20 case is still open; these five require higher-order lifting.
+
+
+## Five-root multiplicity-pattern sieve (03:44 UTC)
+
+- With the simple centroid root and Jandhyala's bound (M\le6), an exactly five-root degree-20 counterexample can have only six multiplicity patterns. The joint (p=2,p=5) residue marginals, together with the (p=19) centroid singleton, exclude three of them.
+- [degree20_five_root_multiplicity_patterns.py](degree20_five_root_multiplicity_patterns.py) checks every assignment of the five root multiplicities to the six joint residue cells. The only surviving patterns are \((1,3,5,5,6)\), \((1,4,4,5,6)\), and \((1,4,5,5,5)\). Compatible residue-cell assignments exist for these three, so the result is a narrowing of the five-root case, not an exclusion.
