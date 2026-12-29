@@ -1,7 +1,7 @@
 name: Casas-Alvero Lean certificates
 on:
   push:
-    branches: [research/casas-alvero, research/casas-alvero-s1-lifting-final-20261229]
+    branches: [research/casas-alvero, research/casas-alvero-s1-lifting-final-20261229, assistant/casas-alvero-seven-h2unit-sieve-20261229]
     paths:
       - 'research/casas-alvero/**/*.lean'
       - 'research/casas-alvero/*.lean'
@@ -11,7 +11,7 @@ on:
       - 'research/casas-alvero/*.js'
       - '.github/workflows/casas-alvero-lean.yml'
   pull_request:
-    branches: [research/casas-alvero]
+    branches: [research/casas-alvero, research/casas-alvero-s1-lifting-final-20261229]
     paths:
       - 'research/casas-alvero/**/*.lean'
       - 'research/casas-alvero/*.lean'
@@ -78,6 +78,8 @@ jobs:
           python3 research/casas-alvero/size6_two_value.py
           python3 research/casas-alvero/size6_h2_unit_exclusion.py
           python3 research/casas-alvero/size5_first_order_audit.py
+          node research/casas-alvero/size7_h2_unit_independent.js
+          python3 research/casas-alvero/degree20_seven_h2_unit_two_value_audit.py
           node research/casas-alvero/degree20-six-support-frontier.js
           node research/casas-alvero/degree20_p13_three_support_exclusion.js
           # Verify every projective witness normalization chart over F_13.
