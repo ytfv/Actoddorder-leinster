@@ -102,6 +102,20 @@ This is an ideal-membership computation, not a search for points in the finite f
 
 ## Characteristic-zero transfer
 
+### Algebraic point with distinct roots
+
+The number-field step must retain the open condition that the six roots are distinct. Relabel the centroid root as \(\alpha_0\) and translate so that \(\alpha_0=0\). For a fixed four-tuple of Hasse-witness labels, use variables \(\alpha_1,\ldots,\alpha_5,u\) and impose the centroid relation
+\[
+\sum_{i=1}^{5}m_i\alpha_i=0,
+\]
+the four root-difference Hasse equations for the selected witnesses, and
+\[
+u\prod_{0\le i<j\le5}(\alpha_i-\alpha_j)-1=0.
+\]
+The last equation is the inverse-Vandermonde condition; it makes pairwise distinctness an affine equation rather than silently passing from an open set to its closure. A hypothetical solution over any characteristic-zero extension gives a point of this \(\mathbb Q\)-scheme, so its defining ideal is proper. After extension to \(\overline{\mathbb Q}\) it remains proper, and the weak Nullstellensatz supplies an algebraic point with the same nonvanishing Vandermonde product. Its coordinates lie in a finite number field \(L\).
+
+Only after this step do we choose a place of \(L\) above the fixed prime and normalize a nonzero root difference of minimum valuation to \(1\). The chosen root may depend on the place; the complete centroid/minimum-root chart list covers every possibility. The inverse-Vandermonde condition guarantees that the characteristic-zero roots are still distinct when the minimum is chosen. Reduction may subsequently make roots coincide, which is allowed because a unit ideal excludes all affine common zeros, including such residue-field degenerations.
+
 Suppose a characteristic-zero polynomial with this multiplicity profile existed. Fix its four witness labels; this selects one of the finite systems above. The equations and centroid normalization are defined over \(\mathbb Q\). A nonempty finite-type scheme over \(\mathbb Q\) has a closed point over a finite extension of \(\mathbb Q\), so we may take the normalized root coordinates to be algebraic.
 
 Choose a place of that number field above \(19\). Translate the centroid root to zero, choose a nonzero root difference of minimum valuation, and divide all five differences by it. All five normalized coordinates lie in the valuation ring and one equals \(1\). This is one of the seven charts, after permuting roots with equal multiplicity.

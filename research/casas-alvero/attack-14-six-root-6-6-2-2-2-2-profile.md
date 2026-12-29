@@ -78,6 +78,20 @@ Every ideal is the whole polynomial ring, so it remains the unit ideal over the 
 
 ## Characteristic-zero transfer
 
+### Algebraic point with distinct roots
+
+The number-field step must retain the open condition that the six roots are distinct. Relabel the centroid root as \(\alpha_0\) and translate so that \(\alpha_0=0\). For a fixed four-tuple of Hasse-witness labels, use variables \(\alpha_1,\ldots,\alpha_5,u\) and impose the centroid relation
+\[
+\sum_{i=1}^{5}m_i\alpha_i=0,
+\]
+the four root-difference Hasse equations for the selected witnesses, and
+\[
+u\prod_{0\le i<j\le5}(\alpha_i-\alpha_j)-1=0.
+\]
+The last equation is the inverse-Vandermonde condition; it makes pairwise distinctness an affine equation rather than silently passing from an open set to its closure. A hypothetical solution over any characteristic-zero extension gives a point of this \(\mathbb Q\)-scheme, so its defining ideal is proper. After extension to \(\overline{\mathbb Q}\) it remains proper, and the weak Nullstellensatz supplies an algebraic point with the same nonvanishing Vandermonde product. Its coordinates lie in a finite number field \(L\).
+
+Only after this step do we choose a place of \(L\) above the fixed prime and normalize a nonzero root difference of minimum valuation to \(1\). The chosen root may depend on the place; the complete centroid/minimum-root chart list covers every possibility. The inverse-Vandermonde condition guarantees that the characteristic-zero roots are still distinct when the minimum is chosen. Reduction may subsequently make roots coincide, which is allowed because a unit ideal excludes all affine common zeros, including such residue-field degenerations.
+
 Fix the four witness labels of a hypothetical characteristic-zero solution. The resulting system is defined over \(\mathbb Q\); a nonempty finite-type scheme over \(\mathbb Q\) has a closed point over a finite extension of \(\mathbb Q\). Extend a place above 19 to that number field. Translate the centroid to zero and normalize a root difference of minimum valuation to one. This gives one of the four charts above.
 
 All normalized coordinates are integral. Since 19 divides none of the multiplicities, the centroid equation remains valid after reduction. The four Hasse-witness polynomials are integral and vanish at the normalized characteristic-zero point, so reduction gives a common zero over the algebraic closure of \(\mathbb F_{19}\). This contradicts the corresponding unit ideal. Roots may merge after reduction; the unit ideal excludes all affine common zeros, whether or not the reduced coordinates are distinct.
