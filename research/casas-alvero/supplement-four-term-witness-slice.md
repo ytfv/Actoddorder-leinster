@@ -50,7 +50,25 @@ A common solution requires a common root of these two univariate polynomials. In
 
 The exact checker is support_scenario_degree20_four_term.py. The regression test is test_support_scenario_degree20_four_term.py.
 
-## 3. A projective modular criterion for four distinct witnesses
+## 3. Chart-complete finite-field exclusion for \(S=(2,3,4,5)\)
+
+The projective specialization lemma in [Audit 07](attack-07-specialization-audit.md)
+explains why all affine charts must be checked and why a prime \(p>20\)
+preserves a nonzero coefficient at the first minimum-valuation witness index.
+
+For \(p=23\) and \(S=(2,3,4,5)\), exact F5B Gröbner computations give the
+unit ideal in:
+- all three projective charts for each of the six partitions into three
+  witness blocks (18 charts);
+- all four projective charts for the all-distinct four-witness pattern
+  (4 charts).
+
+Thus all seven witness patterns for this one support are excluded in
+characteristic zero. The reproducible regression is
+[test_four_support_projective_chart.py](test_four_support_projective_chart.py).
+This is a supplementary cross-check, not a full support-size-four theorem.
+
+## 4. A projective modular criterion for four distinct witnesses
 
 The all-distinct case gives four homogeneous equations
 \[
@@ -65,13 +83,13 @@ in projective three-space. A modular unit-ideal calculation can rule out a chara
 
 The minimal-valuation choice is essential: one chart alone is not enough, because the other witness-root ratios need not be integral in that chart.
 
-## 4. First all-distinct test
+## 5. First all-distinct test
 
 For \(S=(2,3,4,5)\), the four normalized chart ideals were computed over \(\mathbb F_{1009}\) using exact F5B Gröbner bases. Each chart basis is \(\{1\}\). By the lemma, the all-distinct four-witness system has no characteristic-zero projective solution for this support.
 
 Consequently, all seven witness patterns (six three-root partitions and the all-distinct pattern) are excluded for \(S=(2,3,4,5)\).
 
-## 5. Next tasks
+## 6. Next tasks
 
 1. Extend the six three-witness resultant tests from the prefix \((2,3,4)\) to all 3,060 four-element supports.
 2. Apply the four-chart modular test to the all-distinct system for additional supports, choosing suitable primes when a chart is not a unit ideal.

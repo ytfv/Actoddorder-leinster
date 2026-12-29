@@ -1,8 +1,6 @@
 # Audit 07 — the characteristic-zero bridge for the four-support certificate
 
-**Status:** unresolved logical gap. The finite-field calculations in
-[Attack 07](attack-07-four-support-exclusion.md) are reproducible, but they
-do not yet establish the claimed characteristic-zero exclusion.
+**Status:** the fixed-prime sieve in the original four-support attack is still not a characteristic-zero proof. A corrected projective specialization lemma is now available, and it gives an unconditional exact exclusion for the single support \(S=(2,3,4,5)\); the other 3,059 support quadruples remain unresolved by this attack.
 
 ## 1. The required specialization argument
 
@@ -29,14 +27,20 @@ with \(b_m\) integral at the chosen valuation. This follows from
 Consequently, if \(p\mid\binom{20}{m}\), that coefficient vanishes in
 the reduction.
 
-**But the normalized witness index matters.** If the witness scaled to 1
-has support index \(r\), then
+**The coefficient statement is a congruence, not an exact equality.**
+Let \(r\) be the *least active index* whose assigned witness has minimum
+valuation. After scaling that witness to 1, every earlier witness has
+strictly positive valuation. The recurrence then gives
 \[
-a_r=-\binom{20}{r}.
+\nu(a_{m_i})>0\quad(i<r),\qquad
+a_{m_r}\equiv-\binom{20}{m_r}\pmod{\mathfrak p}.
 \]
-The reduction is guaranteed to remain nontrivial only when
-\(p\nmid\binom{20}{r}\). The index \(r\) can be any active support index;
-it is not automatically the largest support index or 19.
+The exact characteristic-zero coefficient generally contains the earlier
+terms and need not equal \(-\binom{20}{m_r}\). Choosing \(p>20\) makes
+\(\binom{20}{m_r}\) a unit, since every prime divisor of this binomial
+coefficient is at most 20. Thus the reduced polynomial is nontrivial.
+All normalized witnesses and all coefficients are integral by the
+triangular recurrence.
 
 ## 2. The current gap in the finite-field script
 
@@ -57,18 +61,19 @@ It means the implication from a hypothetical characteristic-zero
 solution to one of the checked finite-field systems has not yet been
 proved in full generality.
 
-## 3. A useful auxiliary verification
+## 3. Chart-complete verification for one support
 
-For the four residual triples tested modulo 13,
-\[
-(3,4,19),\ (3,16,19),\ (4,17,19),\ (16,17,19),
-\]
-an independent exact Gröbner calculation over \(\mathbb F_{13}\) gives
-the unit ideal in each of the three possible normalized-witness charts.
-This checks the final triple systems more thoroughly than the single
-chart used in the JavaScript certificate.
+For \(S=(2,3,4,5)\), use the good prime \(p=23\). The six partitions
+of the four active conditions into three witness blocks are checked in all
+three normalized charts, and the all-distinct pattern is checked in all
+four charts. Every one of the resulting 22 exact F5B Gröbner bases over
+\(\mathbb F_{23}\) is \(\{1\}\). The test is
+[test_four_support_projective_chart.py](test_four_support_projective_chart.py).
 
-It does not repair the earlier \(p=2,5,17,19\) pruning bridge.
+The chart-complete bridge in Section 1 therefore excludes every witness
+pattern for this one support in characteristic zero. It does not repair
+the original fixed-chart \(p=2,5,17,19\) pruning sieve for the other
+supports.
 
 ## 4. What is needed before claiming the four-support theorem
 
@@ -82,7 +87,7 @@ It does not repair the earlier \(p=2,5,17,19\) pruning bridge.
 5. Alternatively, replace the finite-field argument by exact
    characteristic-zero elimination for all four-support patterns.
 
-Until one of these is done, Attack 07 is an exploratory finite-field
-certificate, **not** a proof that four-support degree-20 counterexamples
-are impossible. Do not use it to claim that every degree-20 counterexample
+Until this complete chart audit is done, Attack 07 is an exploratory
+finite-field certificate, **not** a proof that four-support degree-20
+counterexamples are impossible. Do not use it to claim that every degree-20 counterexample
 has at least five nonleading terms.
