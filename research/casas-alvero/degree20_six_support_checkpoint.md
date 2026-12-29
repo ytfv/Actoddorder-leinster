@@ -99,3 +99,9 @@ The finite-field residue enumeration and second-order Hensel test for the first 
 It reproduces 49 and 289 total tuples for the two cases. After excluding the one-value patterns, there are 42 and 238 simple-root tuples, all rejected by the second-order compatibility equation. The double-root counts are 6 and 49: no signed first-order branch exists in the first case; in the second, exactly 15 survive first order, all with the double root only at the zero-weight second coordinate, and all 15 fail the second-order test. The verifier is now included in GitHub Actions.
 
 This independently checks the finite-field and Taylor arithmetic only. The Newton-polygon hypotheses, residue initial forms, and full characteristic-zero lifting argument remain separate proof obligations. The two higher-degeneracy supports \([2,4,10,17,18,19]\) and \([4,10,16,17,18,19]\) remain open.
+
+## Independent audit update — 29 December 2026
+
+The two H3-unit cases A and B above have now been independently reproduced in [degree20-six-support-hensel-audit.py](degree20-six-support-hensel-audit.py). The script constructs the splitting field explicitly, verifies all 17 roots of the initial polynomial, reproduces the 49 and 289 compatible residue tuples, checks the double-root sign condition, and finds no second-order survivors. The exact Taylor coefficients used in these tests are independently checked in [degree20-six-support-taylor-audit.py](degree20-six-support-taylor-audit.py).
+
+This closes the finite-arithmetic reproduction gap for A and B, conditional on the stated Newton-polygon/Hensel expansions. It does not independently establish those expansions from the original characteristic-zero witness equations. Cases C and D remain the active mathematical frontier; their higher-degeneracy residue branches and lifting conditions are not yet independently verified.
