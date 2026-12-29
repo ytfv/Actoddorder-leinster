@@ -43,7 +43,7 @@ a_{m_k}
 a_{m_i}\theta_{\sigma(k)}^{m_k-m_i},
 \qquad a_{m_0}=1,\quad m_0=0.
 \]
-The remaining root equations say that each distinct nonzero recycled root is itself a root of \(P\). <Cite ref="turn875123view1"/>
+The remaining root equations say that each distinct nonzero recycled root is itself a root of \(P\). ([Marashdeh, Theorem 4.1](https://arxiv.org/abs/2608.14726)).
 
 Suppose there are exactly two distinct nonzero witness roots, \(\theta_1,\theta_2\). Relabel them so that the witness for the first gap \(m_1\) is \(\theta_1\). The scenario is encoded by a positive even mask
 \[
@@ -73,7 +73,7 @@ P(z)=z^{20-m_s}G_2(z).
 \]
 A hypothetical polynomial in this scenario would force \(G_1\) and \(G_2\) to have a common root.
 
-The centroid itself is already a recycled root because the nineteenth derivative is linear. Earlier work establishes that a hypothetical degree-20 counterexample has at least three distinct recycled roots in total and excludes the case of only one nonzero recycled root. The two-nonzero-root case is therefore the next possible scenario after the centroid. <Cite ref="turn875123view0"/> <Cite ref="turn875123view3"/>
+The centroid itself is already a recycled root because the nineteenth derivative is linear. Earlier work establishes that a hypothetical degree-20 counterexample has at least three distinct recycled roots in total and excludes the case of only one nonzero recycled root. The two-nonzero-root case is therefore the next possible scenario after the centroid. (see [Marashdeh, Theorem 4.6 and the degree-20 discussion](https://arxiv.org/abs/2608.14726)).
 
 ## 3. Exhaustive exact gcd calculation
 
@@ -100,6 +100,6 @@ python Leinster/CasasAlvero/support_five_to_seven_two_root_sweep.py --support-si
 
 This result excludes exactly two distinct nonzero witness roots for support cardinalities five, six, and seven. It does not exclude scenarios with three or more distinct nonzero witness roots, does not settle supports of size eight or greater, and does not solve degree 20 or the unrestricted conjecture. The result does not rely on the December 2026 external multiplicity bound \(M\le6\).
 
-The general scenario with \(t\ge3\) nonzero recycled roots still has \(t-1\) root-ratio variables. This calculation only resolves \(t=2\) for the stated support sizes; it is not a global t=2 theorem across every support. <Cite ref="turn754363view0"/>
+The general scenario with \(t\ge3\) nonzero recycled roots still has \(t-1\) root-ratio variables. This calculation only resolves \(t=2\) for the stated support sizes; it is not a global t=2 theorem across every support. (Marashdeh, final discussion of scenarios with at least three nonzero recycled roots).
 
-The unrestricted Casas–Alvero conjecture remains open, and degree 20 remains the smallest unresolved degree in the literature currently recorded here. <Cite ref="turn192126view0"/>
+The unrestricted Casas–Alvero conjecture remains open, and degree 20 remains the smallest unresolved degree in the literature currently recorded here. ([Formal Conjectures catalogue](https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/Paper/CasasAlvero/)).
