@@ -57,3 +57,19 @@ which proves the bound.
 For fixed \(r\) the deficiency is uniformly bounded, without analytic multiscale arguments. In any unbounded sequence of fixed root-count counterexamples we can choose a subsequence with fixed positive deficiency. The Chevalley/prime-degree argument in Section 4 of [bounded_distinct_root_finiteness.md](bounded_distinct_root_finiteness.md) then excludes it. This yields a shorter candidate proof of Chellali's bounded-root finiteness surmise, with an explicit deficiency bound.
 
 To close unrestricted CA requires additional control uniform in the growing number of distinct roots or a transformation from a single counterexample to unbounded degree with bounded root count. The tensor dimension grows rapidly with \(r\), and simple power inflation does not preserve CA. No full solution is yet justified.
+
+
+## Effective finite algorithm for each fixed root-count bound
+
+The tensor proof has now been independently checked by another specialist, which verified the row-denominator and backward-specialization steps.
+
+Fix a bound \(R\) on distinct roots. For each \(2\le r\le R\), the proposition supplies an integer upper bound \(B_r\) on deficiency. For each \(1\le\delta\le B_r\), consider the parameterized polynomial \(x^{T-\delta}Q(x)\), where \(T\) is a degree parameter, \(Q(x)=x^\delta+q_1x^{\delta-1}+\cdots+q_\delta\), and \(q_\delta\ne0\). As algebraic equations, encode one witness \(w_j\) for each remaining degree-\(j\) normalized derivative (\(1\le j\le\delta\)):
+\[
+w_jQ(w_j)=0,\qquad
+\sum_{\ell=0}^j (j)_\ell q_\ell w_j^{j-\ell}\frac{(T)_\delta}{(T)_\ell}=0,\quad q_0=1.
+\]
+Each falling-factorial ratio is the explicit polynomial product of the remaining factors, so these equations are polynomial in \(T\) and the other variables. Include auxiliary inverse variables for \(q_\delta\) and \((T)_\delta\).
+
+Over \(\mathbb Q(T)\) the ideal must be the unit ideal: if the generic fiber were nonempty, its projection to the complex degree line would be dense constructible and hence cofinite. A sufficiently large prime value of \(T\) would then give a genuine nontrivial prime-degree CA polynomial, contradicting the established theorem. A terminating exact Gröbner-basis computation over \(\mathbb Q(T)\) thus yields a Nullstellensatz certificate \(1=\sum R_i E_i\). Clearing its finitely many denominators gives a nonzero polynomial \(D_\delta(T)\in\mathbb Q[T]\) that vanishes at every integer candidate degree \(n>\delta\).
+
+For each deficiency, enumerate those finitely many integer roots and solve the specialized equations by exact elimination. Every retained characteristic-zero witness system is a genuine counterexample (for the fixed root-count question, also check the count of distinct roots). Thus for any fixed root-count bound \(R\), there is a provably terminating procedure which either excludes all such counterexamples or finds a genuine example. This strengthens non-effective finiteness; it does not give a uniform algorithm that terminates in the no-counterexample case when \(R\) is unbounded.
