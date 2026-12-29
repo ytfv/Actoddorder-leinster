@@ -224,6 +224,35 @@ It is nonsingular over \(\mathbb Q\) but singular over \(\mathbb F_5\); the coef
 
 This is **not** a characteristic-zero Casas–Alvero counterexample. It is an exact counterexample to the proposed modular inference that the pairwise Pascal rank automatically remains full when \(p\) exceeds the polynomial degree. Therefore the characteristic-zero load inequality cannot simply be applied to the characteristic-\(p\) polynomial obtained from a p-adic cluster reduction. Any such descent needs a more refined valuation statement about the particular minors and their coefficient vectors, not just the positivity of the minors over \(\mathbb Z\).
 
+## Interaction with the near-critical p-adic two-cluster theorem
+
+Combine the assignment-free inequality (11) with the marked quotient theorem and the two-cluster result in
+\`frobenius_cluster_witness_descent.md\` and
+\`two_cluster_marked_descent_obstruction.md\`.
+
+Assume \(q=p^a\parallel n\) and \(q\le\delta<2q\). The quotient theorem says that the quotient has deficiency \(1\), hence exactly two residue roots of multiplicities \(N-1,1\), where \(N=n/q\equiv1\pmod p\). The two-cluster theorem identifies the corresponding original residue classes as a large cluster \(C_0\) of weight \(n-q\) and a small cluster \(C_1\) of weight \(q\). Let \(A\) be any original root of multiplicity \(M\) in \(C_0\). The full marked quotient statement says that **every** original root label in
+\[
+\mathcal W_q=\{j:f^{[n-q]}(a_j)=0\}
+\]
+reduces to the singleton-multiplicity quotient root, so \(\mathcal W_q\subseteq C_1\).
+
+Fix \(j\in\mathcal W_q\). Then \(A\ne j\), and \(q\in\mathcal C_{Aj}\). By (11),
+\[
+|\mathcal C_{Aj}|\le n-M-m_j=\delta-m_j.
+\]
+Consequently
+\[
+\boxed{
+\left|\left\{k\in\{1,\ldots,\delta\}\setminus\{q\}:
+\mathcal W_k\cap\{A,j\}=\varnothing\right\}\right|
+\ge m_j.}\tag{14}
+\]
+In words: every actual root witnessing the critical order-\((n-q)\) derivative forces at least its own multiplicity many *other* high-derivative orders to be witnessed away from both that root and the maximum root in the opposite p-adic cluster. This uses all possible witnesses \(\mathcal W_k\), not an arbitrarily selected assignment.
+
+For the endpoint \(\delta=q\), (14) implies \(m_j\le q-1\) for every \(j\in\mathcal W_q\). In particular, the small cluster of total weight \(q\) cannot consist of a single original root of multiplicity \(q\); it must contain at least two distinct original root labels. More generally, if the small cluster were a single root of multiplicity \(q\), then (14) would force \(q\) distinct indices other than \(q\), so \(\delta\ge q+1\).
+
+This is a genuine lift-level restriction on the marked \(q\)-cluster. It still does not contradict the near-critical range: the forced missing indices for different \(j\in\mathcal W_q\) can overlap, and their witnesses may all lie at other labels in the large cluster. A further argument must control that overlap or the interpolation rank of the remaining large-cluster labels.
+
 ## Why this does not close the unbounded-\(r\) gap
 
 The obstruction is visible already in the profile
