@@ -4,7 +4,7 @@ import unittest
 import sympy as sp
 
 from degree20_m15_six_root_slice import (
-    MULTIPLICITIES,
+    CONFIGURATIONS,
     VARIABLES,
     canonical_witness_orbits,
     elementary_difference_polynomial,
@@ -36,45 +36,47 @@ class DegreeTwentyM15SixRootSliceTests(unittest.TestCase):
             self.assertIn(canonicalise(assignment), reps)
 
     def test_centroid_and_hasse_difference_identity(self):
-        roots = root_coordinates()
-        zero = sp.Poly(0, *VARIABLES, domain=sp.QQ)
-        centroid = sum(
-            (m * root for m, root in zip(MULTIPLICITIES, roots)),
-            zero,
-        )
-        self.assertEqual(centroid, zero)
-
         T = sp.Symbol("T")
         coefficient_field = sp.QQ.frac_field(*VARIABLES)
-        for j, multiplicity in enumerate(MULTIPLICITIES):
-            # Multiply as univariate polynomials over QQ(x,y,z). This avoids
-            # expanding a large multivariate expression before extraction.
-            shifted = sp.Poly(T**multiplicity, T, domain=coefficient_field)
-            for ell, other_mult in enumerate(MULTIPLICITIES):
-                if ell != j:
-                    factor = sp.Poly(
-                        T + roots[j].as_expr() - roots[ell].as_expr(),
-                        T,
-                        domain=coefficient_field,
+        for _, multiplicities in CONFIGURATIONS:
+            roots = root_coordinates(multiplicities)
+            zero = sp.Poly(0, *VARIABLES, domain=sp.QQ)
+            centroid = sum(
+                (m * root for m, root in zip(multiplicities, roots)),
+                zero,
+            )
+            self.assertEqual(centroid, zero)
+
+            for j, multiplicity in enumerate(multiplicities):
+                # Multiply as univariate polynomials over QQ(x,y,z); this avoids
+                # expanding a large multivariate expression before extraction.
+                shifted = sp.Poly(T**multiplicity, T, domain=coefficient_field)
+                for ell, other_mult in enumerate(multiplicities):
+                    if ell != j:
+                        factor = sp.Poly(
+                            T + roots[j].as_expr() - roots[ell].as_expr(),
+                            T,
+                            domain=coefficient_field,
+                        )
+                        shifted *= factor**other_mult
+                for derivative_order in (15, 16, 17, 18):
+                    direct = shifted.nth(derivative_order)
+                    encoded = elementary_difference_polynomial(
+                        roots, multiplicities, j, 20 - derivative_order
                     )
-                    shifted *= factor**other_mult
-            for derivative_order in (15, 16, 17, 18):
-                direct = shifted.nth(derivative_order)
-                encoded = elementary_difference_polynomial(
-                    roots, j, 20 - derivative_order
-                )
-                self.assertEqual(
-                    sp.cancel(direct - encoded.as_expr()),
-                    0,
-                    (j, derivative_order),
-                )
+                    self.assertEqual(
+                        sp.cancel(direct - encoded.as_expr()),
+                        0,
+                        (multiplicities, j, derivative_order),
+                    )
 
     def test_every_exact_witness_ideal_is_unit(self):
         result = run_exact_exclusion()
-        self.assertEqual(result["labelled_witness_assignments"], 1296)
-        self.assertEqual(result["symmetry_orbits"], 151)
-        self.assertEqual(result["exact_QQ_groebner_checks"], 151)
-        self.assertEqual(result["unit_ideals"], 151)
+        self.assertEqual(result["centroid_placements"], 2)
+        self.assertEqual(result["labelled_witness_assignments"], 2592)
+        self.assertEqual(result["symmetry_orbits"], 302)
+        self.assertEqual(result["exact_QQ_groebner_checks"], 302)
+        self.assertEqual(result["unit_ideals"], 302)
         self.assertEqual(result["unresolved"], 0)
 
 
