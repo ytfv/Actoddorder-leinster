@@ -11,6 +11,8 @@ on:
       - 'research/casas-alvero/attack-12-six-root-444422.md'
       - 'research/casas-alvero/degree20_six_root_443333.py'
       - 'research/casas-alvero/test_degree20_six_root_443333.py'
+      - 'research/casas-alvero/degree20_six_root_profiles_independent_buchberger.py'
+      - 'research/casas-alvero/test_degree20_six_root_profiles_independent_buchberger.py'
       - 'research/casas-alvero/attack-13-six-root-443333.md'
       - '.github/workflows/casas-alvero-sixroot-p19-profiles.yml'
   workflow_dispatch:
@@ -21,7 +23,7 @@ permissions:
 jobs:
   exact-six-root-f19:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -34,12 +36,17 @@ jobs:
           python -m py_compile research/casas-alvero/degree20_six_root_662222.py
           python -m py_compile research/casas-alvero/degree20_six_root_444422.py
           python -m py_compile research/casas-alvero/degree20_six_root_443333.py
+          python -m py_compile research/casas-alvero/degree20_six_root_profiles_independent_buchberger.py
       - name: Verify the (6,6,2,2,2,2) chart and Hasse identities
         run: python -m unittest discover -s research/casas-alvero -p 'test_degree20_six_root_662222.py' -v
       - name: Verify the (4,4,4,4,2,2) chart and Hasse identities
         run: python -m unittest discover -s research/casas-alvero -p 'test_degree20_six_root_444422.py' -v
       - name: Verify the (4,4,3,3,3,3) chart and Hasse identities
         run: python -m unittest discover -s research/casas-alvero -p 'test_degree20_six_root_443333.py' -v
+      - name: Verify independent equation, orbit, and Buchberger regression tests
+        run: python -m unittest discover -s research/casas-alvero -p 'test_degree20_six_root_profiles_independent_buchberger.py' -v
+      - name: Independently run sparse Buchberger on all 4,047 profile systems (no CAS)
+        run: python research/casas-alvero/degree20_six_root_profiles_independent_buchberger.py
       - name: Run both exact Groebner algorithms on the first profile
         run: python research/casas-alvero/degree20_six_root_662222.py --method both --csv /tmp/degree20-six-root-662222.csv
       - name: Run both exact Groebner algorithms on the second profile
