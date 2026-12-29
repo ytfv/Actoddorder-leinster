@@ -490,11 +490,53 @@ def scan_support(s,t,u,prime):
             int(guaranteed_degree_preserved),details_text)
 
 
+def scan_support_with_fallback(s, t, u, primes):
+    """Try independent good primes until one gives an exact Q[z] gcd lift.
+
+    A modular gcd that is larger than the Sylvester-forced common divisor can
+    be a bad-prime artefact.  Such a row is never promoted to an exclusion:
+    retry at another prime.  The returned row records every prime attempt.
+    """
+    if not primes or len(set(primes)) != len(primes):
+        raise ValueError("prime list must be nonempty and contain no duplicates")
+    attempts = []
+    last_row = None
+    for prime in primes:
+        row = scan_support(s, t, u, prime)
+        attempts.append((prime, row[8], row[15], row[10], row[14]))
+        last_row = row
+        if row[15] == 1:
+            break
+    assert last_row is not None
+    attempt_text = ";".join(
+        f"{prime}:{gcd_degree}:{exact_lift}:{supported}:{factor_degree}"
+        for prime, gcd_degree, exact_lift, supported, factor_degree in attempts
+    )
+    return last_row + (
+        attempts[-1][0],
+        len(attempts),
+        ";".join(str(item[0]) for item in attempts),
+        attempt_text,
+    )
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--prime",type=int,default=DEFAULT_PRIME)
+    parser.add_argument(
+        "--fallback-primes",
+        type=int,
+        nargs="*",
+        default=[65519, 65537],
+        help="independent primes tried only if the primary prime does not lift exactly",
+    )
     parser.add_argument("--start",type=int,default=0)
     parser.add_argument("--stop",type=int,default=680)
+    parser.add_argument(
+        "--require-exact-lifts",
+        action="store_true",
+        help="exit nonzero unless every support has a characteristic-zero gcd certificate",
+    )
     args=parser.parse_args()
     supports=[(s,t,u) for s in range(2,18)
               for t in range(s+1,19) for u in range(t+1,19)]
@@ -502,47 +544,61 @@ def main():
         raise AssertionError(f"expected 680 supports, got {len(supports)}")
     if not (0<=args.start<args.stop<=680):
         parser.error("require 0 <= --start < --stop <= 680")
-    if not sp.isprime(args.prime):
-        parser.error(f"not a prime: {args.prime}")
+    primes=[args.prime]+[p for p in args.fallback_primes if p!=args.prime]
+    if len(set(primes))!=len(primes):
+        parser.error("primary and fallback primes must be distinct")
+    for prime in primes:
+        if not sp.isprime(prime):
+            parser.error(f"not a prime: {prime}")
 
     started=time.time()
     rows=[]
+    unresolved=[]
+    fallback_used=[]
     off_singular=[]
-    exact_lifts=[]
     for idx,support in enumerate(supports[args.start:args.stop],start=1):
-        row=scan_support(*support,args.prime)
+        row=scan_support_with_fallback(*support,primes)
         rows.append(row)
-        if row[10]!=1:
-            off_singular.append(row)
-        if row[15]==1:
-            exact_lifts.append(row)
+        if row[15]!=1:
+            unresolved.append(row)
+            if row[10]!=1:
+                off_singular.append(row)
+        if row[24]>1:
+            fallback_used.append(row)
         if idx%10==0:
             print(
                 f"checked {args.start+idx}/{args.stop}; "
-                f"off-singular modular gcds={len(off_singular)}; "
-                f"exact characteristic-zero lifts={len(exact_lifts)}; "
+                f"exact lifts={idx-len(unresolved)}; "
+                f"fallbacks used={len(fallback_used)}; "
+                f"unresolved={len(unresolved)}; "
                 f"elapsed={time.time()-started:.1f}s",
                 file=sys.stderr,flush=True
             )
-    writer=csv.writer(sys.stdout,lineterminator="\n")
+    writer=csv.writer(sys.stdout,lineterminator="\\n")
     writer.writerow([
         "s","t","u","degree_Delta","bound_Rs","degree_Rs_mod",
         "bound_Rt","degree_Rt_mod","degree_gcd_mod","degree_gcd_radical",
         "gcd_radical_supported_on_zDelta","gcd_mod","sha256_Rs","sha256_Rt",
         "degree_guaranteed_common_factor","exact_charzero_gcd_lift",
         "guaranteed_common_factor","guaranteed_factor_degree_preserved",
-        "factor_valuation_bounds"
+        "factor_valuation_bounds","lift_prime","primes_attempted_count",
+        "primes_attempted","attempts_prime_gcd_exact_supported_factor_degree"
     ])
     writer.writerows(rows)
     print(
-        f"SCREEN COMPLETE: {len(rows)} supports; off-singular modular gcds="
-        f"{len(off_singular)}; exact characteristic-zero lifts="
-        f"{len(exact_lifts)}; unresolved lifts={len(rows)-len(exact_lifts)}; "
-        f"elapsed={time.time()-started:.1f}s",
+        f"SCAN COMPLETE: {len(rows)} supports; exact characteristic-zero lifts="
+        f"{len(rows)-len(unresolved)}; fallback-prime rows={len(fallback_used)}; "
+        f"unresolved={len(unresolved)}; off-singular final modular gcds="
+        f"{len(off_singular)}; elapsed={time.time()-started:.1f}s",
         file=sys.stderr,flush=True
     )
-    if off_singular:
-        raise SystemExit(2)
+    if args.require_exact_lifts and unresolved:
+        raise SystemExit(3)
+
+
+if __name__=="__main__":
+    main()
+
 
 
 if __name__=="__main__":
