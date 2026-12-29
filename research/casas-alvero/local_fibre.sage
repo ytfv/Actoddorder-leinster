@@ -100,11 +100,22 @@ def local_dimension(ideal, R):
 
 
 def restricted_growth_words(n):
-    """All normalized words up to relabelling, with j_1=1 and unused label n."""
-    # This enumerates all words in {1,...,n-1}; callers may quotient further
-    # by canonical restricted-growth relabelling if they wish.
-    for tail in itertools.product(range(1, n), repeat=n - 2):
-        yield (1,) + tail
+    """Canonical word patterns modulo relabelling of selected labels.
+
+    The first label is 1; subsequent new labels appear in order 2,3,... .
+    The distinguished unused label is n. This enumerates set partitions of
+    the n-1 word positions, rather than all (n-1)^(n-2) raw words.
+    """
+    def extend(prefix, largest):
+        if len(prefix) == n - 1:
+            yield tuple(prefix)
+            return
+        for label in range(1, min(largest + 1, n - 1) + 1):
+            prefix.append(label)
+            yield from extend(prefix, max(largest, label))
+            prefix.pop()
+
+    yield from extend([1], 1)
 
 
 def run_case(n, word, grid_index):
