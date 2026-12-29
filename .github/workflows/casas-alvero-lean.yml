@@ -1,7 +1,7 @@
 name: Casas-Alvero Lean certificates
 on:
   push:
-    branches: [research/casas-alvero]
+    branches: [research/casas-alvero, research/casas-alvero-gpt-review]
     paths:
       - 'research/casas-alvero/**/*.lean'
       - 'research/casas-alvero/*.lean'
@@ -16,7 +16,7 @@ permissions:
 concurrency:
   # The newest branch state is the one that must compile; avoid a backlog of
   # duplicate certificate runs while the research branch is being updated.
-  group: casas-alvero-lean
+  group: casas-alvero-lean-gpt-review
   cancel-in-progress: true
 jobs:
   lean:
