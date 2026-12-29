@@ -63,6 +63,7 @@ def check(m, d):
 
 
 if __name__ == "__main__":
-    for d in (3, 4):
-        count = check(m=2, d=d)
-        print(f"m=2, d={d}: {count} assignments; all saturated minor ideals are unit")
+    for m in range(1, 6):
+        for d in (3, 4):
+            count = check(m=m, d=d)
+            print(f"m={m}, d={d}: {count} assignments; all saturated minor ideals are unit")
