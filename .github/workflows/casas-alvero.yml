@@ -7,10 +7,14 @@ on:
     paths:
       - "research/casas-alvero/**"
       - ".github/workflows/casas-alvero.yml"
+      - "lakefile.lean"
+      - "lean-toolchain"
   pull_request:
     paths:
       - "research/casas-alvero/**"
       - ".github/workflows/casas-alvero.yml"
+      - "lakefile.lean"
+      - "lean-toolchain"
   workflow_dispatch:
 
 permissions:
@@ -32,3 +36,22 @@ jobs:
             -v
       - name: Reproduce degree-20 profile counts
         run: python research/casas-alvero/degree20_profiles.py
+
+  lean-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify locked toolchain
+        run: lake --version
+      - name: Fetch Mathlib cache
+        run: lake exe cache get
+      - name: Build Leinster library
+        run: lake build Leinster
+      - name: Build ultracategory research library
+        run: lake build Ultracategories
+      - name: Build order-three centralizer library
+        run: lake build OrderThreeCentralizers
