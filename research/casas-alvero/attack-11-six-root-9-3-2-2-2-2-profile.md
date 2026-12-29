@@ -113,11 +113,11 @@ The reduction may cause distinct roots to merge in the residue field. That is ha
 ## Reproduction and audit boundary
 
 From the repository root, run:
-\`\`\`sh
+```sh
 python -m pip install "sympy==1.14.0"
 python -m unittest discover -s research/casas-alvero -p "test_attack_degree20_six_root_9_3_2_2_2_2.py" -v
 python research/casas-alvero/attack_degree20_six_root_9_3_2_2_2_2.py
-\`\`\`
+```
 
 The regression suite checks:
 - the exact seven-chart enumeration and all 2,562 symmetry orbits;
@@ -126,4 +126,4 @@ The regression suite checks:
 - the 2,562 exact unit-ideal calculations over the same fixed prime.
 
 This is a computer-assisted exclusion of one six-root multiplicity profile. It has not yet been formalized in Lean or independently reproduced by a second computer algebra system. The other six-root profiles and all cases with seven or more distinct roots remain open in this research track.
-\`\`\`
+```
