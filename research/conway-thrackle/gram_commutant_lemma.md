@@ -116,3 +116,17 @@ The interval-order information has not yet been used to show that this commutant
 5. $G+H=L^2+L$.
 
 Neither the commutant lemma nor the Fitting split alone proves that no such matrices exist. No counterexample or plane realization is produced here.
+
+## Immediate rank obstruction from the same identity
+
+The identity (G+H=F) gives a cheap exact filter for a proposed mixed crossing order:
+[
+\operatorname{rank}(L^2+L)
+=\operatorname{rank}(G+H)
+\leq \operatorname{rank}G+\operatorname{rank}H
+\leq \operatorname{rank}U+\operatorname{rank}V
+\leq \frac{p(p-3)}2+\frac{q(q-3)}2.
+]
+The last two terms count all self-crossing symbols in the two lobes, so the estimate uses the actual block dimensions, not a numerical approximation. Here L is the mixed block of B=A+D; for a fixed crossing order its diagonal is fixed by the root-kernel condition (L\mathbf 1=0). Thus a strict reverse inequality for one mixed order certifies that no choice of the self-crossing orders or remaining diagonal entries can complete that order to a plane figure-eight.
+
+This is a necessary filter only. It has not been proved that the reverse inequality holds for every legal mixed order, and no uniform lower bound for (operatorname{rank}(L^2+L)) is claimed. It should be used as a pruning test alongside, not instead of, the interval-order and signed-cycle constraints.
