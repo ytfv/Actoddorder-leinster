@@ -168,6 +168,16 @@ def nonzero_C_certificate():
     assert Rb.degree() == 5202 and len(Rb.terms()) == 313
     assert common.degree() == 0
 
+    # Do not silently assume b and f are both nonzero witnesses.
+    # If b=0 and f is a root, eliminate f from D,T|_{b=0}.
+    R_b0 = sp.Poly(sp.resultant(Pf, G2.subs(b, 0), f), a, modulus=P)
+    # If f=0 and b is a root, eliminate b from B,T|_{f=0}.
+    R_f0 = sp.Poly(sp.resultant(Pb, G2.subs(f, 0), b), a, modulus=P)
+    assert sp.gcd(A, R_b0).degree() == 0
+    assert sp.gcd(A, R_f0).degree() == 0
+    # If both are zero, T=6*a^2, which is nonzero because a != 0.
+    assert sp.Poly(G2.subs({b: 0, f: 0}), a, modulus=P) == sp.Poly(6*a**2, a, modulus=P)
+
     # The root a is simple in Z^17+Z+C:
     # repeatedness would give t=10, but 10*9^17 = 18 != 2 mod 19.
     assert (10 * pow(9, 17, P)) % P == 18
@@ -179,6 +189,37 @@ def nonzero_C_certificate():
         "resultant_f_degrees": (Rf.degree(a), Rf.degree(b)),
         "resultant_b_degree": Rb.degree(),
         "gcd_degree": common.degree(),
+        "b_zero_gcd_degree": sp.gcd(A, R_b0).degree(),
+        "f_zero_gcd_degree": sp.gcd(A, R_f0).degree(),
+    }
+
+
+def zero_e_certificate():
+    """Handle theta_14=1 separately; then use the Z^17+Z-2 audit."""
+    x, b, f = sp.symbols("x b f")
+    Qx = sp.Poly(x**17 + (2 - x)**17 - 2, x, modulus=P)
+    # With e=0, the C identity and P_C(a)=0 give t=-10-8*x.
+    t = -10 - 8*x
+    first_root = sp.Poly(sp.expand(t*(x**17 - 1) + (x - 1)), x, modulus=P)
+    u, v, h = sp.gcdex(Qx, first_root)
+    expected = sp.Poly(x - 1, x, modulus=P)
+    assert h == expected
+    assert u*Qx + v*first_root == expected
+
+    # Hence x=1 and t=a^16=1; the scaled residual polynomial is
+    # P_0(T)=T^17+T-2.  Include zero as an allowed witness value:
+    # b=0 or P_0(b)=0, and f=0 or P_0(f)=0.
+    P0b = b**17 + b - 2
+    P0f = f**17 + f - 2
+    H0 = 6 + 8*b**2 + 3*b + f**2
+    basis = sp.groebner(
+        [b*P0b, f*P0f, H0], b, f,
+        order="grevlex", modulus=P, method="f5b",
+    )
+    assert len(basis.polys) == 1 and basis.polys[0].as_expr() == 1
+    return {
+        "first_order_gcd_degree": h.degree(),
+        "second_order_unit_ideal": True,
     }
 
 
@@ -370,17 +411,19 @@ def zero_C_residue_certificate():
 def run():
     linear, quadratic = centroid_taylor_data()
     generic = nonzero_C_certificate()
+    zero_e = zero_e_certificate()
     zero = zero_C_residue_certificate()
     assert linear[(1, 0, 0, 0, 0, 0)] == 14
     assert zero["centroid_constant_quadruples"] == 1
     assert zero["quadratic_zero_pairs"] == 1
-    return {"generic_C_nonzero": generic, "C_zero": zero}
+    return {"generic_C_nonzero": generic, "C_nonzero_e_zero": zero_e, "C_zero": zero}
 
 
 def main():
     result = run()
     print("S1 centroid Taylor terms rebuilt from the exact recurrence: PASS")
-    print("C != 0 branch: collision Bezout and two-resultant gcd certificates: PASS")
+    print("C != 0, e != 0: collision Bezout and all four b/f zero-pattern resultant cases: PASS")
+    print("C != 0, e = 0: first-order gcd and second-order unit ideal over F_19: PASS")
     print("C = 0 branch: Rabin F_19^8, all 17 residue roots, exhaustive checks: PASS")
     print(result)
 
