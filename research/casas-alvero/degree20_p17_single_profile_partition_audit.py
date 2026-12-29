@@ -96,21 +96,35 @@ def audit():
 
     expected = {
         # C,B coalesce in the mass-3 centroid block; all other labels are at 1.
-        ((0, 2), (1, 3, 4, 5)): ("p17=(3,17)", (0, 1, 0, 1, 1, 1)),
+        ((0, 2), (1, 3, 4, 5)): (
+            "p17=(3,17)", (3, 17), 3, (), (0, 1, 0, 1, 1, 1)
+        ),
         # C,D,E,F form the mass-17 centroid block; A=15, B=1.
-        ((0, 3, 4, 5), (1,), (2,)): ("p17=(17,2,1)", (0, 15, 1, 0, 0, 0)),
+        ((0, 3, 4, 5), (1,), (2,)): (
+            "p17=(17,2,1)", (1, 2, 17), 17, (1, 2), (0, 15, 1, 0, 0, 0)
+        ),
         # C is alone at 0; A=1 and the mass-18 block is at 16.
-        ((0,), (1,), (2, 3, 4, 5)): ("p17=(1,1,18) rejected", (0, 1, 16, 16, 16, 16)),
+        ((0,), (1,), (2, 3, 4, 5)): (
+            "p17=(1,1,18) rejected", (1, 1, 18), 1, (1, 1),
+            (0, 1, 16, 16, 16, 16)
+        ),
     }
-    observed = {partition: (masses, centroid_mass, coeffs)
+    observed = {partition: (tuple(sorted(masses)), centroid_mass, coeffs)
                 for partition, masses, centroid_mass, coeffs in raw}
     assert set(observed) == set(expected), (
         f"unexpected centroid-feasible p=17 partitions: {observed}"
     )
+    for partition, (_, masses, centroid_mass, coeffs, _) in expected.items():
+        assert observed[partition] == (masses, centroid_mass, coeffs)
 
-    for partition, (name, residues) in expected.items():
+    for partition, (name, _, _, _, residues) in expected.items():
         assert residues[0] == 0
-        assert len(set(residues)) == len(partition)
+        block_residues = []
+        for block in partition:
+            root_residue = residues[block[0]]
+            assert all(residues[index] == root_residue for index in block)
+            block_residues.append(root_residue)
+        assert len(set(block_residues)) == len(partition)
         by_block = {block: residues[block[0]] for block in partition}
         assert sum(block_mass(block) * by_block[block] for block in partition) % PRIME == 0
 
@@ -127,7 +141,7 @@ def main() -> None:
     print(f"PASS: enumerated {total} distinct labelled set partitions.")
     print(f"PASS: exactly {raw_count} partitions have all cluster masses allowed by choose(20,s) mod 17.")
     print("PASS: exactly three satisfy the centroid equation with distinct block residues.")
-    for partition, (_, (name, residues)) in expected.items():
+    for partition, (name, _, _, _, residues) in expected.items():
         labels = tuple(tuple(LABELS[i] for i in block) for block in partition)
         print(f"  {name}: blocks={labels}, residues={residues}")
     print("PASS: every feasible normalized residue configuration is F_17-valued.")
