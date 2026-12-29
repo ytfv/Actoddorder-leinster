@@ -48,3 +48,10 @@ The reproducible verifier is [degree20_five_root_CA_exclusion.py](degree20_five_
 The joint residue-fibre argument already excludes degree-20 counterexamples with at most four distinct roots. The three remaining five-root profiles are excluded above. Hence any degree-20 counterexample must have **at least six distinct roots**.
 
 This is not yet a proof of the degree-20 case: six or more distinct roots remain. The Gröbner-basis verification is an exact SymPy computation; it is not yet formalized in Lean. The Lean files formalize separate finite arithmetic consequences of the residue-fibre reductions.
+
+
+## Independent high-order implementation cross-check
+
+The separate verifier `degree20_five_root_high_derivative_audit.py` independently reconstructs the polynomial and computes Hasse derivatives directly from the coefficient formula, rather than using the Taylor-coefficient convolution in the primary verifier. It uses the different derivative orders (18,17,16). All 125 witness assignments for each of the three profiles again have Gröbner basis ({1}), for 375 exact unit-ideal certificates in total.
+
+This is a computational cross-check of the five-root exclusion, not a replacement for its residue-fibre and multiplicity inputs. It uses exact SymPy arithmetic and is not yet a Lean formalisation.
