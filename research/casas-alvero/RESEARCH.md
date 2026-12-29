@@ -521,3 +521,5 @@ Added [prime_power_quotient_deficiency_two.md](prime_power_quotient_deficiency_t
 m\bmod p\in E_p=\{1,2,-1\}\cup\{x:x^2-2x-1=0\},
 \]
 where \(1\) is the already-classified deficiency-one branch; for \(p=2\), the deficiency-two branch forces \(m\equiv3\pmod4\). Hence, when \(p\) is odd and \(n/q\bmod p\notin E_p\), any characteristic-zero CA zero-cover must have \(\delta\ge3q\). In particular, all degrees \(n=3p^a\) with odd \(p\ne3\) are excluded by this argument, since \(3\notin E_p\). The note gives exact characteristic-\(p\) hostile models and explicitly does not claim that the exceptional quotients lift to characteristic zero or that the unrestricted conjecture is solved.
+
+The quotient note also records two infinite degree exclusions: \(n=2p^a\) for every odd prime \(p\), and \(n=3p^a\) for every odd prime \(p\ne3\). In the first case the quotient would be a nonmonomial degree-two Hasse–CA polynomial in odd characteristic, impossible by the deficiency-one centroid equation; in the second, the deficiency-one/two classifications both force \(p=2\).
