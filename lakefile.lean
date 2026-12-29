@@ -12,7 +12,8 @@ lean_lib Leinster where
 /- Dedicated, isolated library for the Casas–Alvero formalisation. -/
 lean_lib CasasAlvero where
   roots := #[`Leinster.CasasAlvero.Basic,
-             `Leinster.CasasAlvero.SupportReduction]
+             `Leinster.CasasAlvero.SupportReduction,
+             `Leinster.CasasAlvero.TwoWitness]
 
 /- Separate formalisation track; intentionally not imported by Leinster.lean. -/
 lean_lib Ultracategories where
