@@ -219,19 +219,7 @@ C\ne0\quad\Longrightarrow\quad a\ne0.
 \]
 This argument uses only the common root polynomial and the exact first-order equations; it does not identify different lifts merely from equal residues.
 
-The repeated-root census is retained as an independent cross-check of the Hensel collision. It shows that if \(\bar F\) has a repeated root \(\rho\), then
-\[
-17\rho^{16}+1=0,\qquad \rho^{16}=10,\qquad C=-11\rho.
-\]
-On setting \(x=a/\rho, y=c/\rho, z=d/\rho, w=e/\rho\), the residual equations reduce to roots (or zero) of
-\[
-R(T)=10T^{17}+T-11,qquad y+z=2x,quad w=11+9x+8y.
-\]
-The exact degree-ten field census in degree20_seven_S1_repeated_root_census.py exhausts all 272 possible \((x,y)\) choices and finds only
-\[
-(x,y,z,w)=(10,10,10,10).
-\]
-Consequently the four corresponding displacements share the simple residue \(10\rho\), so Hensel uniqueness again gives \(u_3=u_{10}=u_{12}=u_{14}\). This independent repeated-root calculation is supplementary; the complete \(C\ne0\) exclusion by the centroid resultant is given below.
+The repeated-root case is not merely a cross-check. Its exact first-order census gives \(a=c=d=e=10\rho\) over \(\mathbb F_{19^{10}}\), so Hensel uniqueness identifies \(U_3=U_{10}=U_{12}=U_{14}\). The same verifier also checks the remaining second-order equation for all 289 zero-or-root choices of the other two witness residues and finds no solution. This supplies a separate exclusion of the repeated-root branch, including the cases in which either of those two witnesses is exactly 1. Full details are given in the repeated-root Python audit and in the completed \(C\ne0\) analysis below.
 
 The intermediate root-cluster lemma alone is not enough to exclude S1: the residual analysis below is required to resolve both constant branches.
 
