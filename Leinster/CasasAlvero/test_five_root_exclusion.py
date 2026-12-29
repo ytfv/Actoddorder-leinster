@@ -21,7 +21,7 @@ class DegreeTwentyFiveRootExclusionTests(unittest.TestCase):
         cases = ordered_five_root_cases()
         self.assertEqual(len(cases), 885)
         self.assertEqual(
-            {tuple(sorted(case, reverse=True)) for case in cases},
+            {tuple(sorted(case)) for case in cases},
             set(five_root_profiles()),
         )
 
