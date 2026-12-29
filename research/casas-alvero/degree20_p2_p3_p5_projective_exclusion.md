@@ -109,7 +109,7 @@ The CSV records \((j_{18},j_{17},j_{16},j_{15})\), the selected prime, and the f
 
 Suppose, for contradiction, that a characteristic-zero polynomial in this fixed multiplicity and witness stratum existed. The fixed-pattern equations are defined over \(\mathbb Q\). A nonempty finite-type variety over \(\mathbb Q\) has a point over \(\overline{\mathbb Q}\), so the root coordinates and witnesses may be taken in a number field.
 
-For the prime \(p\) attached to this witness pattern, apply the p-adic normalization of Jandhyala's Lemma 2.1: translate the centroid root to zero and scale a nonzero root difference of least p-adic valuation to one. The roots and the actual derivative witnesses are then integral, and at least one nonzero root difference is a unit. The prime is greater than five, so the centroid equation still gives the displayed expression for \(\alpha_3\) after reduction.
+For the prime \(p\) attached to this witness pattern, apply the p-adic normalization of [Jandhyala's Lemma 2.1](https://hexagonmath.org/2612.04894v1): translate the centroid root to zero and scale a nonzero root difference of least p-adic valuation to one. The roots and the actual derivative witnesses are then integral, and at least one nonzero root difference is a unit. The prime is greater than five, so the centroid equation still gives the displayed expression for \(\alpha_3\) after reduction.
 
 If all four projective coordinates \(a,b,c,d\) reduced to zero, then \(\alpha_3\) would also reduce to zero. All root differences would reduce to zero, contradicting the normalized unit root difference. Thus the reduced coordinate vector is nonzero and defines a point in one of the four projective charts.
 
