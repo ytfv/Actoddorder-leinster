@@ -14,10 +14,10 @@ on:
 permissions:
   contents: read
 concurrency:
-  # Keep each commit's certificate run independently queued; newer pushes
-  # must not replace an unstarted proof check.
-  group: casas-alvero-lean-${{ github.run_id }}
-  cancel-in-progress: false
+  # The newest branch state is the one that must compile; avoid a backlog of
+  # duplicate certificate runs while the research branch is being updated.
+  group: casas-alvero-lean
+  cancel-in-progress: true
 jobs:
   lean:
     runs-on: ubuntu-latest
