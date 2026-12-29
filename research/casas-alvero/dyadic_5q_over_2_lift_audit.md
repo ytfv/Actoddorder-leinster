@@ -208,6 +208,7 @@ Choose the actual CA witness \(w=w_{2q}\) for \(H_{n-2q}f\). It is also a root o
 \bar w=0,\qquad v_2(w)>0.
 \tag{21}
 \]
+If \(w=0\) in characteristic zero, then \(F_{2q}(0)=b_{2q}=0\), contradicting (16). Thus \(w\ne0\), so it is a root of \(Q\) with positive valuation and the Newton-polygon argument applies.
 
 ## 4. Newton polygon forces \(v_2(w)\ge1/q\)
 
@@ -255,7 +256,7 @@ v_2\binom{2q}{\ell}+\frac{\ell}{q}\ge2.
 \tag{24}
 \]
 To verify (24), if \(\ell=q\), then
-\(v_2\binom{2q}{q}=1\), so equality holds. If \(1\le\ell<q\), use
+\(v_2\binom{2q}{q}=1\) by Kummer's theorem (adding \(q+q=2q\) creates exactly one binary carry), so equality holds. If \(1\le\ell<q\), use
 \[
 \binom{2q}{\ell}
 =\frac{2q}{\ell}\binom{2q-1}{\ell-1}
