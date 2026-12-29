@@ -19,5 +19,8 @@ Thus all non-leading coefficients of E have val≥e+1. Evaluate t=w2q actual uni
 ## Odd p, L≡1 mod p
 If δ<3q and reduction has a nonzero residue class of mass q, use w_q=1. Single-subtraction constant has exact val e=v_p(L−1), C(n,2q) val e, scaled ratio modulo p ≡L(L−1)/(2p^e), later tails val≥e+1. Thus b2q≡2 modp, while f2q reduction X^(2q)−2X^q+b2q must have witness residue0 or1, requiring b2q=0 or1. Contradiction. This conclusion compatible with published stronger tables.
 
-## Dyadic branch (provisional specialist result)
-p=2,L≡3 mod4, δ<5q/2, a_q unit (one-unit-residue class of mass q). Same subtraction forces v2(b2q)=1 because e=1, C(n,2q) unit, other tail j>2q with s<q/2 val≥2. Then w2q residue0. For Q of degree δ, unit coefficient index δ−q, a_j j=q+s (0<s<q) val≥2, a2q val1, a_(2q+s) val≥2; all nonzero roots in residue0 have v≥1/q by Newton slope. Normalized f2q recurrence at w2q then gives v(b2q)≥min_{1≤ℓ≤2q}[v2 C(2q,ℓ)+ℓ/q]≥2, contradiction. Requires independent detailed check of low-coefficient valuations. Remaining opposite a_q nonunit/a2q unit branch unresolved; near-CA binary patterns pass very high congruences despite f(1)≠0, so low-level congruences alone insufficient.
+## Dyadic branch: audited unit-\(a_q\) case
+
+The unit-coefficient branch is now proved in [dyadic_5q_over_2_lift_audit.md](dyadic_5q_over_2_lift_audit.md): if (p=2), (q=2^a), (L=n/qequiv3pmod4), (2qledelta<5q/2), and (a_q=inom nq b_q) is a unit, the actual witnesses at indices (q) and (2q), together with the Newton-polygon bound (v_2(w_{2q})ge1/q), force both (v_2(b_{2q})=1) and (v_2(b_{2q})ge2), a contradiction. This is an all-degree p-adic argument, independent of the number of distinct roots.
+
+The complementary branch in which (a_q) is nonunit and (a_{2q}) is the first unit coefficient remains unresolved. The proof also does not cover all (2qledelta<3q), nor the subsequent ranges (deltage3q). No unrestricted solution is claimed.
