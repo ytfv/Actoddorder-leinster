@@ -120,9 +120,9 @@ theorem p3_patterns_are_classified :
         p3ExpectedPattern profile pattern = true := by
   decide +kernel
 
-/-- Each of the first six p=17 profiles forces block masses (9,11),
+/-- Each of the six non-exceptional p=17 profiles forces block masses (9,11),
 with the centroid in the mass-11 block. -/
-theorem p3_first_six_force_9_11 :
+theorem p3_other_six_force_9_11 :
     ∀ profile ∈
       [ [1, 2, 2, 4, 5, 6],
         [1, 2, 2, 5, 5, 5],
