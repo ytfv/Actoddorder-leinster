@@ -20,10 +20,16 @@ script reconstructs them over F_p by evaluation/interpolation:
 * Newton interpolation therefore recovers the entire resultant polynomial.
 * If its degree reaches the matching bound, its degree is preserved from
   characteristic zero to F_p.
-* We compute the gcd of the two reconstructed resultants. Its squarefree
-  part must divide z(z-1)Delta(z). The already-certified singular branch
-  handles Delta=0; z=0 is impossible and z=1 is the coincident-witness
-  branch.
+* For each irreducible factor phi of Delta, a second minimum-weight matching
+  on the Sylvester matrix gives a rigorous lower bound for the phi-adic
+  valuation of the resultant. The product W of the common guaranteed powers
+  therefore divides both resultants over Q.
+* After dividing both modular resultants by W, their gcd must be 1. The
+  degree checks ensure that a nonconstant characteristic-zero common factor
+  would survive modulo p, so this proves that the characteristic-zero gcd
+  has no factor beyond the singular locus Delta=0.
+* The existing singular analysis handles Delta=0; its only possible
+  surviving endpoint is z=1, the coincident-witness branch.
 
 The CSV is a reproducible certificate index. This is not a proof of the
 unrestricted Casas-Alvero conjecture.
