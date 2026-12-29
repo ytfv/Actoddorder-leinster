@@ -183,3 +183,8 @@ E(0)=-8818498367\ne0,
 but this does not handle one or more genuinely deeper nonzero witnesses.
 
 Masks (1043,1555,10375,10907) also remain outside this certificate. Thus this file proves only the stated specialisation. Mask 467 remains open pending the mixed-phase analysis; no claim is made that (M=5), degree (20), or the Casas–Alvero conjecture is settled.
+
+
+## Subsequent full-branch result
+
+The restricted specialisation above is subsumed by the exact full nonzero-active phase exclusion in [degree20_m5_r6_mask467_nonzero_phase_E2_resultant_20261229.md](degree20_m5_r6_mask467_nonzero_phase_E2_resultant_20261229.md). That later certificate retains all possible phases of the inactive free witnesses and closes the entire c0=13 branch. The all-zero-active c0=0 branch remains open.
