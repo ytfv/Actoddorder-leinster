@@ -97,4 +97,4 @@ for U in V:
   F=[];J=[]
   for m,v in C.items():F=add1(F,v,comb(20,m));J=add1(J,v,comb(20,m),20-m)
   assert F and F[-1]%1009 and gcd(F,J,1009)==[1]
-print('All 5-support arithmetic/Taylor certificates verified')
+print('Restricted one-parameter gcd checks passed for all five supports (15 masks each); not an exhaustive Casas-Alvero witness certificate.')
