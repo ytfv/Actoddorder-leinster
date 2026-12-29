@@ -49,7 +49,7 @@ Now take the maximum over anchors. If \(\alpha,\beta\) realize the full root dia
 \]
 at every non-Archimedean place \(v\), for every complete selected witness set \(W=\{w_1,\ldots,w_{n-1}\}\).
 
-This is stronger than the centroid-normalized version in the existing cluster checkpoint: the anchor can be any root and need not be the centroid or a marked derivative-one witness.
+The branch already records the weaker diameter identity by translating to one selected witness (cross_prime_marked_witness_sieve.md). The additional statement here is the pointwise radius identity (3) for **every** root anchor, together with the explicit coefficient estimate (2). The finite-place diameter corollary itself should therefore be viewed as a strengthened proof and a bridge to the archimedean comparison, not as a first discovery of witness-diameter equality.
 
 ## 2. Only deficiency-many witness labels are needed
 
