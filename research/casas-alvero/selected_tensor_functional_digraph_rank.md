@@ -165,7 +165,7 @@ For the full-root case \(t=r\), the exact counts are:
 | 6 | 15,625 | 14,420 | 2 |
 | 7 | 279,936 | 253,896 | 2 |
 
-The theorem, not this bounded enumeration, proves the all-\(t\) bound.
+The complete 27-row census for all \(1\le t\le r\le7\) is saved in `selected_tensor_functional_digraph_rank_audit.csv`. The theorem, not this bounded enumeration, proves the all-\(t\) bound.
 
 ## Relation to the unrestricted conjecture and remaining obstacle
 
