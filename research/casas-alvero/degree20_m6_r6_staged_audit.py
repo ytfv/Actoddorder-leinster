@@ -315,16 +315,17 @@ def run_audit():
             base_nonzero = [k for k, v in assignment.items() if v is not None]
             new_variables = tuple(k for k in support if k not in base_nonzero)
             key_variables = sorted(set(assignment) | set(support))
-            patterns = {}
+            patterns = defaultdict(list)
 
             for c0, st in label_set:
                 label = {k: st[k - M] for k in range(M, 19)}
                 if not compatible_assignment(label, assignment):
                     continue
-                patterns[tuple(label[k] for k in key_variables)] = label
+                patterns[tuple(label[k] for k in key_variables)].append((c0, st, label))
 
             summary["label_patterns"] += len(patterns)
-            for label_pattern, label in patterns.items():
+            for label_pattern, entries in patterns.items():
+                c0, st, label = entries[0]
                 if len(support) > 4:
                     additions = special_high_support(J, label)
                 else:
@@ -341,19 +342,24 @@ def run_audit():
                         )
                     ]
 
+                additions = [
+                    addition for addition in additions
+                    if compatible_assignment(label, addition)
+                ]
                 if not additions:
                     summary["eliminated_patterns"] += 1
                     continue
 
                 summary["surviving_patterns"] += 1
                 summary["child_assignments"] += len(additions)
+                pattern_labels = {(c0, st) for c0, st, _ in entries}
                 for addition in additions:
                     child_assignment = normalize_assignment({**assignment, **addition})
                     if tuple(sorted(child_assignment.items())) == assignment_tuple:
                         summary["stalled"] += 1
                         unresolved.append((J, child_assignment, "stalled"))
                         continue
-                    children[(J, tuple(sorted(child_assignment.items())))].update(label_set)
+                    children[(J, tuple(sorted(child_assignment.items())))].update(pattern_labels)
 
         stage_log.append({
             "stage": stage,
