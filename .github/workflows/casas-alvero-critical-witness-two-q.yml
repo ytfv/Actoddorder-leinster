@@ -1,0 +1,32 @@
+name: Critical-witness two-q valuation audit
+
+on:
+  push:
+    branches:
+      - research/casas-alvero-critical-witness-two-q-upgrade-20261229
+    paths:
+      - 'research/casas-alvero/critical_witness_two_q_upgrade.md'
+      - 'research/casas-alvero/critical_witness_binomial_ratio_audit.py'
+      - '.github/workflows/casas-alvero-critical-witness-two-q.yml'
+  pull_request:
+    branches:
+      - research/casas-alvero
+    paths:
+      - 'research/casas-alvero/critical_witness_two_q_upgrade.md'
+      - 'research/casas-alvero/critical_witness_binomial_ratio_audit.py'
+      - '.github/workflows/casas-alvero-critical-witness-two-q.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  exact-integer-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify exact binomial identities and p-adic inequalities
+        run: python research/casas-alvero/critical_witness_binomial_ratio_audit.py
