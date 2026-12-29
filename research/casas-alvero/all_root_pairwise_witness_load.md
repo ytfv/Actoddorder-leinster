@@ -150,6 +150,39 @@ q_i\le\frac{3e_3(m)}{m_i(n-m_i)}
 \]
 for every label. This is a symmetric multiplicity-profile bound on the witness allocation. It is useful when the third elementary symmetric sum is small, but is weak for \((2,1,\ldots,1)\): there the right side is of order \(n^3\), while the left side is only of order \(n^2\). Consequently it does not supply the missing uniform control as \(r\) grows.
 
+## Exact modular obstruction: the Pascal rank need not survive reduction
+
+A natural attempted bridge to the p-adic cluster quotient is to reduce the two-node Pascal minor modulo \(p\), hoping that \(p\) larger than the quotient degree makes it a unit. This is false, even in degree \(4<p=5\).
+
+Over \(\mathbb F_5\), consider
+\[
+H(X)=X^4+X^3+3X=X(X-1)^2(X-2).
+\]
+Its Hasse derivatives are
+\[
+H^{[1]}=4X^3+3X^2+3,\qquad
+H^{[2]}=X^2+3X,\qquad
+H^{[3]}=4X+1.
+\]
+Thus \(H^{[1]}(1)=0\), \(H^{[2]}(0)=0\), and \(H^{[3]}(1)=0\). It is a nontrivial degree-four Casas–Alvero polynomial in characteristic \(5\), with multiplicities \(1,2,1\), so \(M=2\) and \(\delta=2\).
+
+Choose the pair of labels \(0,1\). The witness for derivative degree \(1\) (that is, \(k=1\)) is \(1\), and the witness for derivative degree \(2\) (\(k=2\)) is \(0\). Therefore
+\[
+u=1,\quad v=2,\quad K_0=\{2\},\quad K_1=\{1\}.
+\]
+The characteristic-zero inequality (1) would read \(1+2+1+1\le4\), which fails. The exact interpolation matrix on columns \(1,3,4\) and rows \(0,1,3\) is
+\[
+\begin{pmatrix}
+1&1&1\\
+1&3&4\\
+0&1&4
+\end{pmatrix},
+\qquad \det=5.
+\]
+It is nonsingular over \(\mathbb Q\) but singular over \(\mathbb F_5\); the coefficient vector \((3,1,1)\) is its nonzero kernel vector modulo \(5\), giving \(H=3X+X^3+X^4\).
+
+This is **not** a characteristic-zero Casas–Alvero counterexample. It is an exact counterexample to the proposed modular inference that the pairwise Pascal rank automatically remains full when \(p\) exceeds the polynomial degree. Therefore the characteristic-zero load inequality cannot simply be applied to the characteristic-\(p\) polynomial obtained from a p-adic cluster reduction. Any such descent needs a more refined valuation statement about the particular minors and their coefficient vectors, not just the positivity of the minors over \(\mathbb Z\).
+
 ## Why this does not close the unbounded-\(r\) gap
 
 The obstruction is visible already in the profile

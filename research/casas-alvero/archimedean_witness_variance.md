@@ -13,7 +13,7 @@ of degree \(d\ge2\), with roots repeated according to multiplicity, define its c
 c(P)=\frac1d\sum_{\nu=1}^d\lambda_\nu,\qquad
 V(P)=\sum_{\nu=1}^d|\lambda_\nu-c(P)|^2.
 \]
-For a nonconstant polynomial that is not monic, (c(P)) and (V(P)) mean the same quantities computed from its roots; multiplying a polynomial by a nonzero scalar does not change them. Thus (V(P')) is well-defined although (P') is not monic.
+For a nonconstant polynomial that is not monic, `c(P)` and `V(P)` mean the same quantities computed from its roots; multiplying a polynomial by a nonzero scalar does not change them. Thus `V(P')` is well-defined although (P') is not monic.
 
 **Theorem.**
 \[
@@ -96,12 +96,12 @@ Separating the maximum-multiplicity label \(\alpha\) from the remaining total we
 \[
 \begin{aligned}
 V(f)
-&\le\frac1n\left(M\delta+\frac{\delta^2}{2}\right)
+&\le\frac1n\left(M\delta+\frac{\delta(\delta-1)}{2}\right)
        D_{\rm roots}^2\\
-&=\delta\left(1-\frac{\delta}{2n}\right)D_{\rm roots}^2.
+&=\delta\left(1-\frac{\delta+1}{2n}\right)D_{\rm roots}^2.
 \end{aligned}\tag{3}
 \]
-Indeed, the pairs involving \(\alpha\) have total weight \(M\delta\), while the sum of pair weights among all other labels is at most \(\delta^2/2\).
+Indeed, the pairs involving \(\alpha\) have total weight \(M\delta\), while the sum of pair weights among all other labels is at most \(\delta(\delta-1)/2\), since \(\sum_{i\ne\alpha}m_i^2\ge\sum_{i\ne\alpha}m_i=\delta\).
 
 The centroid itself is close to \(\alpha\):
 \[
@@ -115,7 +115,7 @@ On the other hand, (2) and (3) give, uniformly for every \(1\le k\le\delta\),
 |w_k-c|^2
 &\le V(f^{(n-k)})\\
 &\le\frac{\delta(\delta-1)}{n(n-1)}
-       \,\delta\left(1-\frac{\delta}{2n}\right)
+       \,\delta\left(1-\frac{\delta+1}{2n}\right)
        D_{\rm roots}^2.
 \end{aligned}
 \]
@@ -123,7 +123,7 @@ Consequently, with
 \[
 s_{n,\delta}
 =\sqrt{\frac{\delta-1}{n-1}
-                 \left(1-\frac{\delta}{2n}\right)},
+                 \left(1-\frac{\delta+1}{2n}\right)},
 \]
 we have
 \[
@@ -158,7 +158,7 @@ Therefore
 \varepsilon_{n,\delta}
 =\frac{\delta}{n}\left(
 1+\sqrt{\frac{\delta-1}{n-1}
-                 \left(1-\frac{\delta}{2n}\right)}
+                 \left(1-\frac{\delta+1}{2n}\right)}
 \right).
 }\tag{6}
 \]
@@ -211,7 +211,13 @@ follows from \(\varepsilon_{n,\delta}\le2\delta/n\).
 
 ## 4. Why this does not close the unrestricted gap
 
-This supplies a rank-independent Archimedean contraction of the *same marked witness skeleton* whose non-Archimedean diameter is forced to equal the full root diameter. It is stronger than the \(6n\) Archimedean comparison in \`all_anchor_witness_diameter.md\` when \(\delta\ll n\).
+This supplies a rank-independent Archimedean contraction of the *same marked witness skeleton* whose non-Archimedean diameter is forced to equal the full root diameter. It complements, rather than replaces, the lower comparison in \`all_anchor_witness_diameter.md\`: together the two estimates give
+\[
+\frac{1}{6n}D_\infty(\mathrm{Roots}(f))
+\le D_\infty(W_\alpha)
+\le\varepsilon_{n,\delta}D_\infty(\mathrm{Roots}(f)).
+\]
+The new upper bound is especially informative when \(\delta\ll n\).
 
 However, (7) is a **lower** bound on the root-diameter height. The p-adic cluster-depth argument in \`padic_cluster_depths.md\` also supplies lower bounds. Neither currently supplies an upper bound for this height, and the Hasse recurrence does not bound the algebraic heights of the selected witnesses. Thus there is no contradiction yet.
 

@@ -177,6 +177,51 @@ S^{[1]}(X)=X^2+1,\quad S^{[2]}(X)=X.
 \]
 This exact example defeats the tempting but false step “every nontrivial characteristic-\(p\) quotient has deficiency at least \(2\).” The correct argument must retain the exceptional \(N\equiv1\pmod p\), deficiency-one branch.
 
+### Exact obstruction to a residue-only two-point witness argument
+
+The rigid two-cluster alternative still does not by itself contradict the original witness equations. In fact, its first-residue Appell data can satisfy every required marked-root condition through the entire interval \(1\le k<2q\).
+
+Assume \(N\equiv1\pmod p\), and use the residue model
+\[
+\bar f(X)=X^{q(N-1)}(X-1)^q
+        =X^n+(-1)^qX^{n-q}.
+\]
+In the binomial-normalized expansion
+\[
+f(X)=\sum_{i=0}^n\binom ni b_iX^{n-i},
+\]
+the residue conditions are consistent with
+\[
+\bar b_0=1,\qquad \bar b_q=(-1)^q,\qquad
+\bar b_i=0\quad(i\ne0,q).
+\]
+Indeed, Lucas gives \(\binom nq\equiv N\equiv1\pmod p\). Define the normalized derivative polynomials
+\[
+\Phi_k(X)=\sum_{i=0}^k\binom ki\bar b_iX^{k-i}.
+\]
+For this exact coefficient model,
+\[
+\Phi_k(X)=
+\begin{cases}
+X^k,&1\le k<q,\\[2mm]
+X^q+(-1)^q,&k=q,\\[2mm]
+X^{k-q}\bigl(X^q+\binom{k}{q}(-1)^q\bigr),&q<k<2q.
+\end{cases}
+\]
+Thus every \(\Phi_k\), \(1\le k<2q\), has a root in the two residue classes \(\{0,1\}\): use \(0\) for \(k\ne q\) and \(1\) for \(k=q\). These are exactly the residue classes of the roots of \(\bar f\). Hence the two-cluster partition plus the full list of first-residue normalized derivative-root conditions does not force a contradiction.
+
+This is not a characteristic-zero CA example. Its natural characteristic-zero lift is the two-term polynomial
+\[
+f_0(X)=X^n+\binom nq(-1)^qX^{n-q}.
+\]
+At the critical index \(k=q\), its normalized derivative is \(X^q+(-1)^q\), whereas its nonzero roots satisfy
+\[
+X^q=-\binom nq(-1)^q.
+\]
+A common nonzero root would force \(\binom nq=1\), impossible for \(1\le q<n\); zero is not a root of that normalized derivative. So \(f_0\) misses exactly the critical derivative condition, even though its reduction and all the residue-level endpoint conditions above fit the rigid two-cluster pattern.
+
+This exact near-miss forces the next step to use more than the residue field: it must detect the higher \(p\)-adic precision of the critical coefficient \(\binom nq\), or couple it to another prime/another lift equation. A proof based only on the two residue classes and the reduced Appell root cover cannot close the exceptional case.
+
 ## 4. A cross-prime marked-witness condition
 
 The quotient descent can be run separately for every prime power \(q_p=p^{v_p(n)}\parallel n\), using one fixed algebraic root/witness realization and then choosing a place above each prime.

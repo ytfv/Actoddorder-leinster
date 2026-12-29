@@ -469,7 +469,7 @@ V(f^{(n-k)})\le\frac{k(k-1)}{n(n-1)}V(f).
 For a maximum-multiplicity root of multiplicity \(n-\delta\), this puts every selected zero-cover witness \(w_k\), \(1\le k\le\delta\), within
 \[
 \frac{\delta}{n}
-\sqrt{\frac{\delta-1}{n-1}\left(1-\frac{\delta}{2n}\right)}
+\sqrt{\frac{\delta-1}{n-1}\left(1-\frac{\delta+1}{2n}\right)}
 \,\operatorname{diam}_\infty(\mathrm{Roots}(f))
 \]
 of the centroid. Including the maximum root gives the rank-independent skeleton estimate
@@ -479,11 +479,11 @@ of the centroid. Including the maximum root gives the rank-independent skeleton 
 \quad
 \varepsilon_{n,\delta}
 =\frac{\delta}{n}\left(1+
-\sqrt{\frac{\delta-1}{n-1}\left(1-\frac{\delta}{2n}\right)}\right).
+\sqrt{\frac{\delta-1}{n-1}\left(1-\frac{\delta+1}{2n}\right)}\right).
 \]
 Combined with the audited equality of root and complete-witness diameters at all non-Archimedean places, this proves the necessary height bound
 \[
 h_{\rm diam}(\mathrm{Roots}(f))\ge-\log\varepsilon_{n,\delta}.
 \]
 
-This is a new uniform Archimedean constraint on the same marked witness labels, and improves the previous \(6n\) comparison when \(\delta\ll n\). It does not close the unrestricted gap: it is a lower bound on root-diameter height, while neither the p-adic cluster theory nor the Hasse recurrence currently supplies a contradictory upper bound. No proof of \(\delta<q_{\max}\), and no solution of the unrestricted conjecture, is claimed.
+This is a new uniform Archimedean upper-concentration constraint on the same marked witness labels, complementary to the previous \\(6n\\) lower comparison. Together they give a two-sided diameter ratio. It does not close the unrestricted gap: it is a lower bound on root-diameter height, while neither the p-adic cluster theory nor the Hasse recurrence currently supplies a contradictory upper bound. No proof of \(\delta<q_{\max}\), and no solution of the unrestricted conjecture, is claimed.

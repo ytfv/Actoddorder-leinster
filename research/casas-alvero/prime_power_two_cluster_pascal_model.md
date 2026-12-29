@@ -100,7 +100,7 @@ This is an exact countermodel to the *inference* that the coarse p-adic two-bloc
 A successful continuation must use the actual lift-level equalities \(g_{q,\omega_q}=0\), and then couple them to further exact coefficients \(g_{k,\omega_k}=0\). Mod-\(p\) vanishing on a small block is not enough. This is consistent with the obstruction described in \`marked_dyadic_mod8_lift.md\`: residue marker constraints can persist while the next exact witness equations remain decisive.
 
 No claim about a realizable CA polynomial is made.
-\n## Reproducibility\n\nThe accompanying exact-integer script was executed at its recorded parameter values. It verifies the centroid, both residue partitions and their masses, the marked-witness locations, every pairwise Pascal inequality, and the coefficient rows above. It confirms \\(Y_1=0\\) but computes nonzero exact values for \\(Y_2,Y_3,Y_4,Y_5\\). This audit is a check of the hostile model, not a search over Casas--Alvero polynomials.\n
+
 
 ## Reproducibility
 
