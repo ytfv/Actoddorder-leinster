@@ -115,7 +115,8 @@ theorem prime_plus_one_interior_coeff_zero (P : Polynomial K) (p k : ℕ)
   have hpow : p + 1 < p ^ 2 := by
     nlinarith
   have hmod : (p + 1) % p = 1 := by
-    omega
+    have hp1 : 1 < p := by omega
+    simpa [Nat.mod_eq_of_lt hp1] using (Nat.add_mod p 1 p)
   have hdigit :
       (p + 1) / p ^ 0 % p < k / p ^ 0 % p := by
     simp only [pow_zero, Nat.div_one]
@@ -203,7 +204,16 @@ private theorem two_counts_le_card {α : Type*} [DecidableEq α]
     simp only [Multiset.count_cons, Multiset.card_cons]
     by_cases hx : x = z <;> by_cases hy : y = z
     · exact (hxy (hx.trans hy.symm)).elim
-    all_goals simp [hx, hy] <;> omega
+    · have hcount : Multiset.count y s ≤ s.card :=
+        Multiset.count_le_card y s
+      simp [hx, hy] at *
+      omega
+    · have hcount : Multiset.count x s ≤ s.card :=
+        Multiset.count_le_card x s
+      simp [hx, hy] at *
+      omega
+    · simp [hx, hy] at *
+      omega
 
 theorem rootMultiplicity_le_sub_prime_pow (P : Polynomial K) (n p a : ℕ)
     [Fact p.Prime] [CharP K p]
