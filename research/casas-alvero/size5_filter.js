@@ -1,4 +1,6 @@
 // Degree-20 support-size-five necessary modular filters.
+// Exact integer / finite-field arithmetic only; this is a necessary filter,
+// not a proof that the remaining supports occur or that degree 20 is solved.
 const choose=(n,k)=>{let x=1n;for(let j=1;j<=k;j++)x=x*BigInt(n-j+1)/BigInt(j);return Number(x)};
 function pairGcd(n,a,b,p){
  const mod=x=>((x%p)+p)%p,trim=f=>{while(f.length&&f.at(-1)===0)f.pop();return f},mono=(c,e)=>mod(c)===0?[]:[...Array(e).fill(0),mod(c)];
@@ -18,8 +20,34 @@ function anySupport(S,p){
  const T=S.filter(m=>m%q===0).map(m=>m/q).filter(m=>choose(n,m)%p!==0);
  return T.length>=3 || T.some(m=>choose(n,m)%p===1) || (T.length===2&&pairGcd(n,T[0],T[1],p));
 }
-const primes=[2,3,5,11,13,17,19];const first=all.filter(S=>primes.every(p=>anySupport(S,p)));
+const primes=[2,3,5,11,13,17,19];
+const first=all.filter(S=>primes.every(p=>anySupport(S,p)));
 const mod19=x=>((x%19)+19)%19;
-const second=first.filter(S=>{if(!S.includes(19))return false;const b=[];for(let m of S.filter(m=>m!==19)){let v=choose(20,m)/19;for(const [j,bj] of b)v+=choose(20-j,m-j)*bj;b.push([m,mod19(-v)]);}return mod19(b.reduce((t,[j,bj])=>t+j*bj,0))===1});
-console.log(JSON.stringify({total:all.length,first:first.length,second}));
-if(first.length!==54||second.length!==5)process.exitCode=1;
+
+// At p=19, the first-stage reduction has the form X^20 + a_19 X,
+// with a_19 a unit. After scaling its unique nonzero root to 1, this is
+// X(X-1)^19. Thus every witness r_m reduces to 0 or 1; the witness r_19
+// for f' must reduce to 1. Enumerate all 2^4 residue patterns for the
+// other four witnesses instead of assuming that all of them reduce to 1.
+// Write a_m=19*b_m for m<19. If r_m -> 0 then b_m -> 0; if r_m -> 1,
+// the divided recurrence gives b_m=-C(20,m)/19-sum_{j<m}C(20-j,m-j)b_j.
+// Finally f'(r_19)-f(r_19)/r_19=0 gives sum m*b_m=1 (mod 19).
+const second=[];
+for(const S of first){
+ if(!S.includes(19))continue;
+ const others=S.filter(m=>m!==19),patterns=[];
+ for(let mask=0;mask<(1<<others.length);mask++){
+  const unit=new Set(others.filter((m,i)=>(mask>>i)&1)),b=new Map();
+  for(const m of others){
+   if(!unit.has(m)){b.set(m,0);continue;}
+   let v=choose(20,m)/19;
+   for(const j of others)if(j<m)v+=choose(20-j,m-j)*b.get(j);
+   b.set(m,mod19(-v));
+  }
+  if(mod19(others.reduce((sum,m)=>sum+m*b.get(m),0))===1)
+   patterns.push(others.filter(m=>unit.has(m)));
+ }
+ if(patterns.length)second.push({support:S,unit_witness_indices:patterns});
+}
+console.log(JSON.stringify({total:all.length,first_stage_survivors:first.length,second_stage_survivors:second.length,second},null,2));
+if(first.length!==54||second.length!==28)process.exitCode=1;
