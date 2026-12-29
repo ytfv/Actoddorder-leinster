@@ -143,3 +143,5 @@ Primary source and provenance: V. Jandhyala, [Root multiplicities of hypothetica
 
 
 - [Attack 12: fixed-prime six-root descent](attack-12-common-prime-per-profile.md) makes the p-adic quantifiers explicit. For each fixed multiplicity profile, one prime must work across every chart and witness assignment in that profile; the prime may vary between the 90 profiles. This avoids treating per-assignment prime searches as a profile exclusion.
+
+- [Attack 13: balanced six-root profile exclusion](attack-13-balanced-six-root-profile.md) excludes multiplicity profile (5,3,3,3,3,3) by 673 exact unit-ideal checks over F_19, with a separate direct-Hasse/graded-lex audit. This is one profile only, not a degree-20 or unrestricted proof.
