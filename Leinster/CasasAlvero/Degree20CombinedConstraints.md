@@ -16,7 +16,7 @@ Assume a characteristic-zero Casas–Alvero counterexample of degree 20 exists.
 
 3. **Root multiplicities in degree 20.** Jandhyala's December 2026 preprint proves, by a computer-assisted argument with two independent implementations, that every root of a hypothetical degree-20 counterexample has multiplicity at most six. Combining this with (2), the multiplicity partition of 20 has at least five parts and every part is at most six.
 
-There is also a separate witness-count constraint. Marashdeh gives a general lower bound of three recycled roots, and Massri proves that a degree-20 counterexample cannot have exactly three recycled roots. Thus a degree-20 counterexample would require at least four recycled roots. This is distinct from the total number of distinct roots, which is at least five.
+There is also a separate witness-count constraint. A general characteristic-zero result requires at least three recycled roots; Massri's degree-20 theorem excludes counterexamples with three recycled roots, so a degree-20 counterexample would require at least four. This is a different invariant from the total number of distinct roots, which is at least five. See [Massri, *The Casas-Alvero conjecture for three recycled roots in degree 20*](https://arxiv.org/abs/1806.09561).
 
 ## 2. What the existing support-stratum program actually tests
 
@@ -56,8 +56,7 @@ A useful first target is not all of degree 20 at once: determine whether the sup
 ## 4. References and status
 
 - M. F. Marashdeh, A descent-set obstruction for the Casas–Alvero conjecture, arXiv:2608.14726 (2026), especially the support stratification, the one-recycled-root reduction, the two-element-support theorem, and the recalled root-count constraint: https://arxiv.org/abs/2608.14726
-- C. Massri, The Casas-Alvero conjecture for three recycled roots in degree 20, arXiv:1806.09561 (2018): https://arxiv.org/abs/1806.09561
-- V. Jandhyala, Root multiplicities of hypothetical Casas-Alvero counterexamples: degree twenty and the degrees 8p^a, arXiv:2612.04894 (December 2026): https://arxiv.org/abs/2612.04894
+- V. Jandhyala, Root multiplicities of hypothetical Casas-Alvero counterexamples: degree twenty and the degrees 8p^a, Hexagon preprint 2612.04894v1 (20 December 2026): https://hexagonmath.org/2612.04894v1
 
 Both references give constraints, not an unconditional resolution of the conjecture. The degree-20 multiplicity result is explicitly computer-assisted; this repository must not silently treat it as a Lean theorem.
 
@@ -109,19 +108,33 @@ Using the external multiplicity cap \(6\), the five-distinct-roots theorem, and 
 This is a stronger finite necessary-condition filter, not an exclusion. The witnesses for distinct derivative orders may reduce to the same residue without being the same characteristic-zero root. The remaining task is to retain the full witness-label incidence data and derive the local equations at 17 and 19 for the simple-centroid normalisation.
 
 
+## 7. Support-size and recycled-root results in draft PR #66
 
-## 7. Support-size and witness-pattern certificates in PR #66
+Massri's Theorem 7.10 proves that there is no degree-20 Casas–Alvero
+polynomial with exactly three recycled roots. In the centred normalisation,
+the translated root zero is one recycled root. Thus:
 
-The current draft [PR #66](https://github.com/ytfv/Actoddorder-leinster/pull/66) adds exact finite exclusions in the centred support formulation:
+- One distinct nonzero derivative witness gives at most two recycled roots
+  and is covered by the published one-recycled-root obstruction / the
+  general lower bound on recycled roots.
+- Two distinct nonzero derivative witnesses give three recycled roots and
+  are already excluded in degree 20 by Massri.
+- Three distinct nonzero derivative witnesses give four recycled roots and
+  are not covered by Massri's theorem.
 
-- For support size three in degree 20, all witness counts are covered: one nonzero witness by Marashdeh's published obstruction, two by univariate rational-polynomial gcd certificates, and three by quotient-field gcd certificates for all 816 supports.
-- For support size four with exactly two distinct nonzero witnesses, the standard-library scanner checks all 3,060 supports and seven onto witness assignments per support. All 21,420 cases have modular coprimality certificates; the largest prime used is 37.
-- These conclusions concern the stated support/witness strata only. Support size four with three or four distinct nonzero witnesses, and support sizes five through eighteen, remain open.
+The exact degree-20 computation in [Degree20ThreeWitnessScan.md](Degree20ThreeWitnessScan.md)
+excludes the three-nonzero-witness pattern for every one of the 816
+three-element coefficient supports. This is the genuinely new finite
+support-three case in the draft PR.
 
-The p=19 simple-centroid result and the p=5 marked residue-profile enumeration are independent necessary filters. The 3,724 residue-cluster profiles are not characteristic-zero solutions and have not yet been combined with the full derivative-witness incidence data.
+The [support-four/two-witness scan](Degree20FourSupportTwoWitness.md)
+certifies all 21,420 support/assignment pairs by modular gcds (largest
+certifying prime 37). This is an independent exact check of the two-witness
+case, but not an additional frontier reduction beyond Massri's theorem.
 
-PR #66 remains under CI and mathematical review; these finite computations are not a proof of degree 20 or of the general conjecture.
-
-## 8. Degree-20 recycled-root floor
-
-After centring at a root, the origin witnesses every derivative condition whose corresponding coefficient is zero. If the supported derivative conditions use t distinct nonzero witness roots, adjoining the origin gives a recycling set of size at most t+1. Marashdeh's general lower bound and Massri's degree-20 theorem therefore force t≥3 in degree 20. In particular, a support of size three must use three distinct nonzero witnesses; a support of size four can only use three or four. The exact two-nonzero-witness scans in this PR are independent certificate checks for a stratum already excluded in degree 20 by Massri's theorem; their all-degree support-three computations remain a separate finite result.
+Consequently, the immediate coefficient-support target is support size four
+with three or four distinct nonzero witnesses, followed by support sizes five
+through eighteen. The p=19 simple-centroid result and p=5 profile enumeration
+remain independent necessary filters and must be combined with the actual
+characteristic-zero witness labels. PR #66 remains in draft pending CI and
+mathematical review.

@@ -63,7 +63,7 @@ These are starting points for verification, not endorsements of any claimed solu
 - Schaub and Spivakovsky, *A note on the Casas-Alvero Conjecture*, arXiv:2312.08742. Studies a resultant-ideal/height approach.
 - Ghosh, *A conditional proof of the Casas-Alvero conjecture*, arXiv:2501.09272 (revised 2026). The result is conditional; it is not an unconditional resolution.
 - Marashdeh, *A descent-set obstruction for the Casas-Alvero conjecture*, arXiv:2608.14726 (2026). Develops constraints using centred forms, supports, and descent-set determinants.
-- *Root multiplicities of hypothetical Casas-Alvero counterexamples: degree twenty and the degrees 8p^a*, arXiv:2612.04894 (2026). Records recent multiplicity restrictions.
+- *Root multiplicities of hypothetical Casas-Alvero counterexamples: degree twenty and the degrees 8p^a*, Hexagon preprint 2612.04894v1 (20 December 2026). Records recent multiplicity restrictions.
 
 ## Research log
 
@@ -148,46 +148,36 @@ The note [Degree20CombinedConstraints.md](Degree20CombinedConstraints.md) combin
 - These are necessary reductions only. The full order-by-order characteristic-zero witness equations are still unaccounted for, and no degree-20 or general proof is claimed.
 
 
-## Focused support-size-three attack
+## Support and witness-pattern attack (draft PR #66)
 
-[ATTACK-001.md](ATTACK-001.md) treats the case of exactly two distinct
-nonzero derivative witnesses. It derives the triangular Hasse-derivative
-recurrence and reduces each support/assignment to two univariate equations.
-An exact SymPy scan for every support triple and all three assignments in
-degrees 5 through 24 tested 26,565 cases and found no positive-degree rational
-gcd. A second recurrence-based scanner
-[scripts/scan_three_support_two_witness_modular.py](scripts/scan_three_support_two_witness_modular.py)
-uses modular certificates: per-degree local runs through degree 70 cover
-2,593,503 cases with no uncertified case. The Gauss-lemma criterion and the
-pending full CI rerun are recorded in ATTACK-001.md.
+The exact calculations on [PR #66](https://github.com/ytfv/Actoddorder-leinster/pull/66)
+refine the degree-20 coefficient-support search. After centering, the root
+zero is one recycled root.
 
-The equal-witness assignment (1, lambda, lambda) also has an all-degree sign
-reduction: its second witness equation is binomial with positive leading
-coefficient and negative constant term, forcing lambda^a to be a positive
-rational. The remaining first-witness equation has not yet been eliminated;
-the abstract sign calculation is formalised in TwoWitness.lean.
+- With one distinct nonzero derivative witness, the published one-recycled-root
+  obstruction applies.
+- With two distinct nonzero derivative witnesses, there are three recycled
+  roots including zero. Massri's degree-20 Theorem 7.10 already excludes this
+  case. The repository's scripts nevertheless provide independent exact
+  modular checks: 26,565 support-three assignments by rational gcd through
+  degree 24, and 21,420 support-four/two-witness assignments with modular
+  coprimality certificates.
+- With three distinct nonzero derivative witnesses, there are four recycled
+  roots including zero. This is beyond Massri's three-recycled-root theorem.
+  The new finite-field calculation excludes this pattern for all 816
+  degree-20 support triples: 812 certificates at p=1009 and four at p=1013.
 
-For degree 20, the three-distinct-nonzero-witness case is now also excluded
-for every one of the 816 support triples. The proof of the finite-field
-certificate criterion and the complete prime count are in
-[Degree20ThreeWitnessScan.md](Degree20ThreeWitnessScan.md); the scanner is
-[scripts/scan_degree20_three_witness.py](scripts/scan_degree20_three_witness.py).
-It certifies 812 supports at prime 1009 and four at prime 1013.
+The standard-library two-witness scanner also records finite modular runs
+through degree 70 (2,593,503 cases). This is bounded evidence, not a
+uniform all-degree theorem.
 
-Combining the support-size-three computations with the published one-witness
-and support-size-one/two reductions eliminates every degree-20 support triple.
-A further exact scan, documented in
-[Degree20FourSupportTwoWitness.md](Degree20FourSupportTwoWitness.md), eliminates
-all 21,420 support-size-four assignments with exactly two distinct nonzero
-witness roots. Thus a degree-20 counterexample with support size four would
-need at least three distinct nonzero witnesses among its four supported
-derivative conditions. Support size four with three or four witnesses, and
-support sizes five through eighteen, remain open.
+For degree 20, the next coefficient-support target is support size four with
+three or four distinct nonzero derivative witnesses, followed by support
+sizes five through eighteen. The support-four/two-witness scan is an
+independent certificate check of a case already excluded by Massri.
 
-All exact witness-pattern scans are wired into
-[casas-alvero-exact-scans.yml](../../.github/workflows/casas-alvero-exact-scans.yml).
-
-
-## Three-block witness reduction
-
-The restricted three-consecutive-witness-block argument and its exact limitations are recorded in [attack-05-three-block-exclusion.md](../../research/casas-alvero/attack-05-three-block-exclusion.md). The auxiliary inequalities are compiled by the isolated target `lake build CasasAlvero`; this does not formalise the repeated-integration argument or prove the general conjecture.
+The p=19 simple-centroid theorem and the p=5 classification/profile count
+(3,724 necessary residue-cluster profiles) remain separate filters. They
+have not yet been combined with the full characteristic-zero witness-label
+incidence data. The PR is a draft and these computations do not prove degree
+20 or the unrestricted conjecture.

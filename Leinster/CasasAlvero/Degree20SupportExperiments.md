@@ -51,32 +51,24 @@ Vamshi Jandhyala's December 2026 preprint, [Root multiplicities of hypothetical 
 This multiplicity bound and the support-stratum elimination are different constraints. A future combined attack should encode both the derivative-witness assignment and the root-multiplicity partition, rather than treating the 816 support patterns as the only combinatorial state space.
 
 
-## Subsequent complete support-size-three elimination
+## Subsequent witness-pattern certificates (draft PR #66)
 
-The earlier Gröbner examples above were exploratory samples. A later
-witness-variable elimination now covers every support of size three, not
-merely those six samples:
+The later calculations use witness labels directly rather than the
+coefficient-resultant ideals described above.
 
-- The one-nonzero-witness scenario is excluded by the published descent-set
-  obstruction.
-- The two-nonzero-witness scenario is excluded in degree 20 by the exact
-  rational-polynomial gcd scan in [ATTACK-001.md](ATTACK-001.md).
-- The three-nonzero-witness scenario is excluded for all 816 supports by the
-  finite-field quotient-algebra certificates in
+- For support size three in degree 20, the one-nonzero-witness case is
+  covered by the published obstruction, and the two-nonzero-witness case
+  (three recycled roots including zero) is covered by Massri's Theorem 7.10.
+- The remaining three-nonzero-witness case (four recycled roots including
+  zero) is excluded for all 816 supports by exact finite-field
+  quotient-algebra gcd certificates in
   [Degree20ThreeWitnessScan.md](Degree20ThreeWitnessScan.md).
+- For support size four and exactly two distinct nonzero witnesses, all
+  21,420 assignments have independent modular polynomial-gcd certificates.
+  This corroborates the Massri exclusion rather than extending the
+  degree-20 frontier.
 
-For the third item, 812 supports are certified at (p=1009), and the remaining
-four at (p=1013). The script
-[scripts/scan_degree20_three_witness.py](scripts/scan_degree20_three_witness.py)
-reconstructs the certificate table.
-
-Thus the complete degree-20 support-size-three stratum is eliminated. The
-remaining degree-20 problem starts at support size four. Neither the old
-sample Gröbner calculations nor the new support-size-three elimination should
-be represented as a proof of the full degree-20 case.
-
-## Support-size-four two-witness follow-up
-
-The degree-20 support-size-four case has also been reduced for the pattern with exactly two distinct nonzero derivative witnesses. For each of the 3,060 four-element supports there are seven onto assignments to two witness roots after normalising the first witness to 1, giving 21,420 cases. The exact standard-library scanner and per-case modular certificates are documented in [Degree20FourSupportTwoWitness.md](Degree20FourSupportTwoWitness.md). All 21,420 cases are certified, with largest prime 37.
-
-Thus support size four remains open only for the three- and four-distinct-nonzero-witness patterns. Support sizes five through eighteen also remain open. The result is on draft PR #66 pending CI and mathematical review; it is not a proof of the degree-20 case.
+The remaining support-size-four patterns have three or four distinct
+nonzero witnesses. Support sizes five through eighteen remain open. The
+scripts and notes are in draft PR #66 and remain subject to CI and
+mathematical review.

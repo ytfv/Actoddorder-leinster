@@ -1,6 +1,6 @@
 # Degree 20: support size four with two nonzero witnesses
 
-**Status:** exact finite modular-certificate exclusion; all 21,420 support/assignment cases covered.
+**Status:** exact finite modular-certificate check; all 21,420 support/assignment cases covered. In degree 20 this witness pattern is already excluded by Massri's three-recycled-root theorem, so the computation is an independent certificate check rather than a new frontier exclusion.
 
 This note treats one next stratum after the support-size-three elimination: a centred degree-20 polynomial with exactly four nonzero lower coefficients, where exactly two distinct nonzero roots witness the four nonautomatic Hasse-derivative conditions.
 
@@ -120,7 +120,7 @@ python Leinster/CasasAlvero/scripts/scan_degree20_four_support_two_witness.py \
 
 As an independent implementation check, 120 randomly sampled cases were reconstructed separately and their gcds were computed directly over \(\mathbb Q[\lambda]\); all 120 gcds were \(1\). This spot-check does not replace the per-case modular certificates, which are the exhaustive argument.
 
-## 5. Consequence for the degree-20 frontier
+## 5. Relation to the degree-20 frontier
 
 Combining this calculation with the support-size-three work in
 [Degree20ThreeWitnessScan.md](Degree20ThreeWitnessScan.md) and
@@ -146,3 +146,21 @@ This is a genuine reduction of the next support stratum, but it does not settle 
 - Independently spot-checked 120 sampled cases by direct rational-polynomial gcds.
 - Added the complete per-case CSV certificate output and a CI step.
 - The \(t=3,4\) support-size-four cases and support sizes at least five remain open.
+
+
+## Relation to Massri's theorem
+
+After centering, the root zero is a recycled root. Exactly two distinct
+nonzero witnesses therefore give a total recycled-root set of size three.
+Massri's Theorem 7.10 already excludes this degree-20 case. The 21,420
+modular certificates in this note independently verify the same witness
+pattern on every four-element coefficient support; they are valuable as
+explicit reproducible checks, but they do not extend the published
+degree-20 frontier.
+
+The support-size-four patterns not covered by Massri are those with three
+or four distinct nonzero witnesses. Those, along with support sizes five
+through eighteen, remain unresolved.
+
+Reference: C. Massri, [*The Casas-Alvero conjecture for three recycled
+roots in degree 20*](https://arxiv.org/abs/1806.09561), Theorem 7.10.

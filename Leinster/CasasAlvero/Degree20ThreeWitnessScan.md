@@ -1,6 +1,6 @@
 # Degree 20: complete support-size-three, three-witness exclusion
 
-**Status:** exact finite-field elimination certificate, all 816 supports covered.
+**Status:** exact finite-field elimination certificate, all 816 supports covered. This is the three-distinct-nonzero-witness case: together with the translated root zero, it has four recycled roots and is beyond Massri's three-recycled-root theorem.
 
 This note completes the support-size-three analysis in degree 20 for the scenario with three distinct nonzero derivative witnesses. It complements [ATTACK-001.md](ATTACK-001.md), which handles two distinct nonzero witnesses by an exact rational-polynomial gcd scan. The one-nonzero-witness scenario and support sizes one and two are excluded by the published reductions cited below.
 
@@ -173,3 +173,17 @@ The degree-20 three-witness conclusion is only as reproducible as this implement
 - Certified all 816 support triples: 812 at \(p=1009\), four at \(p=1013\), none unresolved.
 - Checked the four alternate-prime supports independently by direct rational resultant gcd.
 - Together with the two-witness scan and published reductions, this eliminates all degree-20 support triples. Support size at least four remains open.
+
+
+## Relation to the three-recycled-root theorem
+
+Massri's Theorem 7.10 excludes degree-20 CA polynomials whose derivative
+witnesses all lie in a set of three recycled roots. In the present centred
+normalisation, zero is one such root. Therefore the two-nonzero-witness
+pattern is already covered by Massri. This note treats three distinct
+nonzero witness values, giving four recycled roots after zero is included;
+that is the first support-size-three witness pattern not covered by the
+three-recycled-root theorem.
+
+Reference: C. Massri, [*The Casas-Alvero conjecture for three recycled
+roots in degree 20*](https://arxiv.org/abs/1806.09561), Theorem 7.10.
