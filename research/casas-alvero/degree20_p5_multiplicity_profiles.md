@@ -100,3 +100,25 @@ The next substantive step is to derive and combine the witness equations appropr
 
 - V. Jandhyala, [*Root multiplicities of hypothetical Casas–Alvero counterexamples: degree twenty and the degrees \(8p^a\)*](https://hexagonmath.org/2612.04894v1), 20 December 2026, especially Lemmas 2.1–2.2 and the scope of Section 5.
 - M. F. Marashdeh, [*A descent-set obstruction for the Casas–Alvero conjecture*](https://arxiv.org/abs/2608.14726), August 2026.
+
+
+## 7. Labelled order-5, order-10, and order-15 witnesses
+
+The profile count above deliberately forgets which actual characteristic-zero root witnesses each of the three derivative orders. The residue gcd table nevertheless retains exact necessary classes. In every one of \(U_1,U_2,U_3\), the order-5 and order-15 witnesses reduce to the same residue, while the order-10 witness reduces to one of two different residues. Consequently the order-10 witness is always a different characteristic-zero root from both order-5 and order-15 witnesses. The latter two may coincide, but equality is not forced by equality of residues.
+
+The new standard-library enumerator degree20_p5_labelled_witness_profiles.py makes roots distinct by their position within each residue cluster, marks one simple root in the residue-zero cluster as the centroid, and enumerates every ordered witness choice compatible with the residue table. It does not identify distinct roots merely because they have the same residue or multiplicity.
+
+| Reduction | Profiles | Ordered \((w_5,w_{10},w_{15})\) choices | \(w_5=w_{15}\) | \(w_5\) has multiplicity 6 | Centroid used as an active witness |
+|---|---:|---:|---:|---:|---:|
+| \(U_1\) | 1,225 | 219,219 | 38,325 | 3,723 | 35,035 |
+| \(U_2\) | 1,225 | 219,219 | 38,325 | 3,723 | 35,035 |
+| \(U_3\) | 1,274 | 252,000 | 40,880 | 3,360 | 74,480 |
+| **Total** | **3,724** | **690,438** | **117,530** | **10,806** | **144,550** |
+
+The equality column counts assignments in which the order-5 and order-15 witnesses are the very same characteristic-zero root. In all remaining assignments they are distinct, so there are exactly three distinct roots among these three witnesses; otherwise there are exactly two. The order-10 witness is always distinct from both because its residue class is different.
+
+A multiplicity-six order-5 witness automatically annihilates the fifth Hasse derivative at that root: if \((X-r)^6\mid f\), then \((X-r)\mid D^{[5]}f\). This accounts for 10,806 of the ordered choices. Orders 10 and 15 are never automatic under the external multiplicity cap of six.
+
+This is a more faithful finite encoding of the p=5 witness information, but it is still only a necessary residue-level enumeration. It does not use higher 5-adic digits, the full remaining witness word, or the independent 17- and 19-adic constraints, and none of the 690,438 choices is claimed to lift.
+
+Run python research/casas-alvero/degree20_p5_labelled_witness_profiles.py --csv /tmp/degree20-p5-labelled-witness-profiles.csv to reproduce the counts and emit one row per profile. A dedicated GitHub Actions workflow runs its regression tests and uploads the CSV artifact.
