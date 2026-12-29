@@ -45,6 +45,48 @@ class DegreeTwentyFourSupportDescentTests(unittest.TestCase):
         self.assertFalse(pair_possible(5, 10, 5))
         self.assertFalse(pair_possible(10, 15, 5))
 
+    def test_pair_formula_against_direct_univariate_gcd(self):
+        # Independent formulation: a two-term support {a,b} admits a
+        # nonzero second witness y exactly when the root equation and the
+        # order-(20-b) Hasse equation have a common nonzero root over F_pbar.
+        # This direct polynomial-gcd check does not use the t,u power relation
+        # implemented by pair_possible.
+        z = sp.Symbol("z_pair")
+        checked = 0
+        for p in (2, 5, 13, 17, 19):
+            for a in range(2, 20):
+                for b in range(a + 1, 20):
+                    A = comb(20, a) % p
+                    B = comb(20, b) % p
+                    if A == 0 or B == 0:
+                        continue
+                    K = comb(b, a) % p
+                    if A == 1:
+                        # The coefficient of the b-term is A-1, hence zero:
+                        # this is not a genuine two-term support.
+                        direct = False
+                    else:
+                        root_equation = sp.Poly(
+                            z**b - A*z**(b-a) + A - 1,
+                            z, modulus=p,
+                        )
+                        derivative_equation = sp.Poly(
+                            B*z**b - B*K*z**(b-a) + A - 1,
+                            z, modulus=p,
+                        )
+                        # A != 1 makes the root equation nonzero at z=0,
+                        # so any common root is a valid nonzero witness.
+                        direct = sp.gcd(
+                            root_equation, derivative_equation
+                        ).degree() > 0
+                    self.assertEqual(
+                        pair_possible(a, b, p),
+                        direct,
+                        msg=f"pair mismatch for p={p}, a={a}, b={b}",
+                    )
+                    checked += 1
+        self.assertEqual(checked, 92)
+
     def test_all_final_mod_13_triples(self):
         result = run()
         self.assertEqual(result["status"], "all 3060 support quadruples excluded")
