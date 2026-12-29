@@ -2,7 +2,7 @@
 
 **Status: partial stratum exclusion. This does not exclude the full mask, all M=5 cases, or degree 20.**
 
-This is a new exact-algebra calculation for one of the five still-open \(r=6\), centroid-\(y_5\) masks in `degree20_m5_r6_centroid_special_checkpoint.md\). It is complementary to the branch's \(19\)-adic phase-lift work: it uses only the centroid-witness identities at four derivative orders and the exact multiplicity partitions.
+This is a new exact-algebra calculation for one of the five still-open \(r=6\), centroid-\(y_5\) masks in `degree20_m5_r6_centroid_special_checkpoint.md`. It is complementary to the branch's \(19\)-adic phase-lift work: it uses only the centroid-witness identities at four derivative orders and the exact multiplicity partitions.
 
 ## 1. Normalization and the simple-centroid input
 
