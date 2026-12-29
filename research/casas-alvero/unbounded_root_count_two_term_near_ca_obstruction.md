@@ -60,6 +60,32 @@ which again vanishes at zero (including the case where the derivative is the zer
 
 Therefore \(H_{p,b}\) is a nonmonomial Hasse–Casas–Alvero polynomial over \(\overline{\mathbb F}_p\), of degree prime to \(p\), with \(p^b+2\) distinct roots.
 
+### The quotient's high-order derivative data are extremely sparse
+
+For \(1\le k<d\), the complementary high-order derivative of \(H_{p,b}\) is
+\[
+H_{p,b}^{[m-k]}(X)=\binom mk X^k,
+\tag{3a}
+\]
+because \(m-k>a\), so the lower monomial \(X^a\) disappears. At \(k=d\), the derivative is the nonzero polynomial \(X^d-1\) from the critical computation above.
+
+The base-\(p\) digits of \(m\) are \(1\) at positions \(0,b,b+1\) and zero elsewhere. Since \(k<d=p^b+1\), Lucas's theorem gives
+\[
+\binom mk\not\equiv0\pmod p
+\quad\Longleftrightarrow\quad
+k\in\{1,p^b\}.
+\tag{3b}
+\]
+Indeed, every lower digit \(1,\ldots,b-1\) of \(k\) must be zero, its digit at position zero is at most one, and its digit at position \(b\) is at most one. Thus, among the \(d\) complementary high-order quotient derivatives,
+\[
+H^{[m-k]},\quad 1\le k\le d,
+\]
+only the three indices
+\[
+k=1,\qquad k=p^b,\qquad k=d
+\]
+give nonzero polynomials. At every other high-order index the derivative is identically zero and imposes no witness-location condition whatsoever. This is not merely a large root set: the quotient Hasse–CA property itself is mostly vacuous in the high-order range.
+
 ## 2. Exact characteristic-zero near-CA lift
 
 Fix \(e\ge1\), and put
