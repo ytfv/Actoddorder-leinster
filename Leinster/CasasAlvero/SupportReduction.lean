@@ -44,7 +44,7 @@ theorem hasCasasAlveroRootProp_iff_support
         ∃ a : K, eval a P = 0 ∧ eval a (hasseDeriv i P) = 0 := by
   constructor
   · intro h i hi
-    change i ∈ Finset.Icc 1 (n - 2) ∧ P.coeff i ≠ 0 at hi
+    simp only [CoefficientSupport, Finset.mem_filter] at hi
     have hi_le : i ≤ n - 2 := (Finset.mem_Icc.mp hi.1).2
     have hi_lt : i < P.natDegree := by
       rw [hcenter.2.1]
@@ -68,7 +68,7 @@ theorem hasCasasAlveroRootProp_iff_support
         exact hcoeff hcenter.2.2.2
       have hi_le : i ≤ n - 2 := by omega
       have hi_support : i ∈ CoefficientSupport P n := by
-        change i ∈ Finset.Icc 1 (n - 2) ∧ P.coeff i ≠ 0
+        simp only [CoefficientSupport, Finset.mem_filter]
         exact ⟨Finset.mem_Icc.mpr ⟨hi_pos, hi_le⟩, hcoeff⟩
       exact h i hi_support
 
