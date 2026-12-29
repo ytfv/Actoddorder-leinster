@@ -5,6 +5,7 @@ import sympy as sp
 from degree20_six_root_setup import (
     DERIVATIVE_ORDERS,
     canonical_configurations,
+    canonical_witness_assignments,
     enumeration_counts,
     hasse_witness_equation,
     hasse_witness_equation_moments,
@@ -16,11 +17,40 @@ from degree20_six_root_setup import (
 
 class SixRootSetupTests(unittest.TestCase):
     def test_exhaustive_multiplicity_and_witness_counts(self):
-        self.assertEqual(len(multiplicity_profiles()), 90)
-        self.assertEqual(len(canonical_configurations()), 1038)
-        self.assertEqual(enumeration_counts(), (90, 1038, 1_345_248))
+        profiles = multiplicity_profiles()
+        configurations = canonical_configurations()
+        self.assertEqual(len(profiles), 90)
+        self.assertEqual(len(configurations), 324)
+        self.assertEqual(enumeration_counts(), (90, 324, 419_904, 186_759))
         self.assertEqual(sum(1 for _ in witness_assignments()), 6**4)
-        self.assertTrue(all(max(p) <= 15 for p in multiplicity_profiles()))
+        self.assertTrue(all(max(p) <= 15 for p in profiles))
+        self.assertTrue(all(m[1] == max(m[1:]) for m in configurations))
+        self.assertTrue(all(tuple(sorted(m, reverse=True)) in profiles for m in configurations))
+
+    def test_equal_multiplicity_symmetry_quotient_covers_raw_assignments(self):
+        multiplicities = (1, 6, 4, 4, 4, 1)
+        representatives = set(canonical_witness_assignments(multiplicities))
+        self.assertEqual(len(representatives), 371)
+
+        from itertools import permutations
+        actions = [
+            (0, 1, *perm)
+            for perm in permutations(range(2, 6))
+            if all(multiplicities[i] == multiplicities[perm[i - 2]]
+                   for i in range(2, 6))
+        ]
+        self.assertEqual(len(actions), 6)
+        for assignment in witness_assignments():
+            representative = min(
+                tuple(action[j] for j in assignment)
+                for action in actions
+            )
+            self.assertIn(representative, representatives)
+        for representative in representatives:
+            self.assertEqual(
+                min(tuple(action[j] for j in representative) for action in actions),
+                representative,
+            )
 
     def test_centroid_relation_is_exact_after_elimination(self):
         x, y, z = sp.symbols("x y z")
