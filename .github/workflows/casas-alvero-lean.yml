@@ -88,7 +88,9 @@ jobs:
           python3 research/casas-alvero/degree20_caseD_remaining_affine_audit.py
           python3 research/casas-alvero/degree20_m6_r7_mask_audit.py
           python3 research/casas-alvero/degree20_three_support_rational_groebner.py
-          python3 research/c  degree20-six-root-groebner:
+          python3 research/casas-alvero/degree20-six-support-d-generic-audit.py
+
+  degree20-six-root-groebner:
     name: Exclude final six-root profile (cross-prime-pruned)
     runs-on: ubuntu-latest
     timeout-minutes: 30
