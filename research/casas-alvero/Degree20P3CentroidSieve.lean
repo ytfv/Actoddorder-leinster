@@ -84,6 +84,26 @@ def sortNats : List Nat → List Nat
   | [] => []
   | x :: xs => insertNatOrdered x (sortNats xs)
 
+/-- A generated object is a genuine set partition of the six labels. -/
+def p3PartitionValid (partition : List (List Nat)) : Bool :=
+  partition.all (fun block => decide (0 < block.length)) &&
+    (sortNats partition.flatten == List.range 6)
+
+/-- The recursive generator produces the Bell number B_6 = 203 objects. -/
+theorem p3_six_partition_count :
+    (allSetPartitions (List.range 6)).length = 203 := by
+  decide +kernel
+
+/-- No two objects produced by the recursive generator are the same. -/
+theorem p3_six_partitions_nodup :
+    (allSetPartitions (List.range 6)).Nodup := by
+  decide +kernel
+
+/-- Every generated object partitions the six labels exactly once. -/
+theorem p3_six_partitions_valid :
+    (allSetPartitions (List.range 6)).all p3PartitionValid = true := by
+  decide +kernel
+
 def p3Pattern (profile : List Nat) (partition : List (List Nat)) :
     List Nat × Nat :=
   (sortNats (p3BlockWeights profile partition), p3CentroidWeight profile partition)
