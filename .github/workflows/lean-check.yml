@@ -20,10 +20,12 @@ jobs:
       max-parallel: 6
       matrix:
         include:
+          - name: Casas-Alvero formalisation
+            command: lake build Leinster.CasasAlvero.Basic Leinster.CasasAlvero.SupportReduction
           - name: Core foundations
             command: lake build Leinster.Basic Leinster.ArithmeticObstruction
           - name: Divisibility obstruction
-            command: lake env lean Leinster/DivisibilityObstruction.lean
+            command: lake build Leinster.DivisibilityObstruction
           - name: Kernel tower
             command: lake env lean Leinster/KernelTower.lean
           - name: Correction search
