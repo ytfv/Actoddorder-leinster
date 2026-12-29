@@ -204,3 +204,18 @@ Degree8 u: \(K=\mathbb F_{19}[u]/[11,7,9,4,15,14,12,5,1]\) (ascending). H simple
 In first cubic field \(K[\theta]\), second cubic root coefficients [[13,2,6,10,11,8,8,11],[17,2,0,2,3,13,6,16],[15,7,9,10,11,9,18,6]].
 Quartic [[15,3,15,7,3,2,17,7],[0,7,12,18,18,2,14,5],[1,1,6,7,12,4,6,16],[11,6,4,16,18,8,8,7],[1,0,0,0,0,0,0,0]].
 Tensor field degree96 over F19. Enumerate conjugates under Frob19^8; simultaneous cubic orbits, independent quartic via CRT. Quadratic corrected E leaves exactly one each at masks676,1236,6300,7812. Cubic projected counts 6,1,7,6 all fail.
+
+
+## Independent re-audit complete (04:38 UTC)
+
+All 45 low-free r8 masks independently excluded. Independent census: 135254 p5 labels, 5877 compatible masks; p19 Econstant=0 leaves 494 masks, and compatible counts by r are 6=175,7=80,8=49,9=16,10=11,11=4,12=3,13=1,14=1. Low-free r8 gives 67 p19 masks, 45 after p5. The Newton bridge checked: \(\delta\ge1/11\); y6 cannot have v>v(y7) by coefficient dominance; \(\delta_0>1/11\) forces D=0⇒u16 and H(u)≠0, so actual bulk scale has v=1/11.
+
+- u0: irreducible sextic, two quadratic orbits with simultaneous Frobenius stabilizer. Strict y10,y16 nonzero drops earlier relaxed Q survivors6300/6956 and cubic972, indeed those used y16=0. Remaining cubic1172:2,1340:1,1412:1,3620:1; quartic projections2,1,7,1, all fail.
+- u1: tensor degree60 from irreducible cubic, quartic, quintic; all twenty reported Q counts reproduced; cubic projection counts as stated above, no survivors.
+- u4: irreducible quartic base, degree10 relative extension; Rabin \(X^{q^{10}}=X\) and gcd tests for exponents \(q^2,q^5\), all13 roots distinct. Q survivors676,1236,6300,7812; cubic projections4,1,5,4 with strict nonzero, all fail.
+- u6: quintic irreducibility and second orbit verified. Exact pivot and alternate label at residue1; divide exact G by z−1 giving residual derivative12 and ordinary simple correction. Coupled u6 derivative18. All thirteen Q counts above exactly reproduced; cubic four masks, quartic one, quintic none. Earlier coefficients checked zero per projected assignment.
+- degree8 u: irreducible nested degree8/3/4 fields; second cubic root and all14 labels verified distinct (0 plus 13 roots). Linear/p5 counts for 676=596/591,1236=6512/6469,6300=60/60,7812=60/60; one Q survivor each. Full cubic series solved y7 first via Jacobian unit then remaining roots via simple derivative; projections6,1,7,6 all fail.
+- p5 bridge: Jandhyala §5.2 label congruences apply at m=6, not only m≥7. p5 reduction \(x^{10}(x-1)^5(x+1)^5\), b10=−1,b15=0; y10 nonzero. Nonzero roots near0 have v≥1/4, N15 recurrence gives v(b15)>1. Not all y6..9 reduce0 by unit-index10 dominance. y16 nonzero by mod2 support. Each audited H(0) unit makes zero scaled label actual center. p5 equality projections only require equal actual roots to have equal residue, never the converse, which is a safe relaxation. Orders tested ≤5<11, so p-multiples do not contaminate truncations.
+
+No unsupported indexing/implicit corrections found. Forty masks left at this checkpoint, of which 6301,7285,6957 have since been specialist-eliminated but not independently audited, leaving 37 provisionally; 3094 sole r8 exception now has 27 provisional assignments at \(\tau=5\delta\).
+
