@@ -1,0 +1,67 @@
+# Casas–Alvero: active research checkpoint
+
+**Status: OPEN. No full proof or characteristic-zero counterexample has been established by this project.**
+This branch isolates conjecture research from the repository's existing main work.
+
+## Target
+For a monic polynomial (f) of degree (n\ge2) over a characteristic-zero field, if (f) has a common root with every proper nonzero-order derivative, prove (f=(x-a)^n), or produce an exact counterexample. Work over the algebraic closure; use ordinary or Hasse derivatives equivalently in characteristic zero.
+
+## Research queue (two rotating waves)
+These are research tracks, not a claim that fourteen separate agents are running simultaneously.
+
+Wave A: six specialist agents plus coordinator:
+1. Ghosh's uniform local hypothesis and unused-root obstruction.
+2. Algebraic elimination, resultants, projective witness schemes.
+3. Root geometry, Gauss–Lucas, moment and centroid inequalities.
+4. Valuations, ramification, characteristic-p reduction.
+5. Exact computation and counterexample/certificate search.
+6. Independent witness-support combinatorics and interpolation.
+7. Coordinator: proof audit, reproducible witness recurrence and synthesis.
+
+Wave B: queued/rotating as capacity opens:
+8. Local intersection multiplicity and flat degeneration (started).
+9. Newton polygons and finite-field liftability.
+10. Scenario partitions and descent-set obstructions.
+11. Higher derivative root geometry and inequalities.
+12. Apolarity/Abel–Goncharov interpolation.
+13. Lean formalization of verified reductions and finite certificates.
+14. Hostile counterexample and dependency audit; integrate only verified steps.
+
+## A verified algebraic reduction
+Let (f(x)=\sum_{j=0}^n\binom nj b_j x^{n-j}), (b_0=1). Translating to the centroid sets (b_1=0), and the CA condition forces (f(0)=0), hence (b_n=0). Put (S=\{j:1\le j<n,\ b_j\ne0\}). For each (m\in S), a nonzero witness (r_m) is a common root of (f) and its derivative of order (n-m). The normalized derivative is
+[
+F_m(x)=\sum_{j=0}^m\binom mj b_jx^{m-j}.
+]
+Thus
+[
+b_m=-\sum_{j\in\{0\}\cup S,\ j<m}\binom mj b_jr_m^{m-j}.
+]
+This is exact, triangular, and polynomial in the witnesses.
+
+### Collision/descent-set obstruction
+Consider any ring homomorphism from the witness/coefficient ring to a ring in which all chosen nonzero witnesses map to either zero or a common unit (w). Assume at least one maps to (w). Let (T=\{m\in S:r_m\mapsto w\}). The recurrence gives (b_m\mapsto0) for (m\notin T) and (b_m\mapsto z_m w^m) for (m\in T), with (z_0=1) and (z_m=-\sum_{j\in\{0\}\cup T, j<m}\binom mj z_j). Evaluation of (f) at the unit witness gives
+[
+0=\sum_{m\in\{0\}\cup T}\binom nm z_m=(-1)^{|T|}\beta_n(T).
+]
+Here (\beta_n(T)) counts permutations of (n) with descent set exactly (T). To see the identity, expand the recurrence as a sum over chains of indices in (T), yielding the alternating sum of multinomial coefficients for all subsets of (T). Inclusion–exclusion on the set of permitted descents gives the asserted sign and count.
+
+In particular, if the chosen nonzero witnesses comprise exactly two rational values proportional to coprime nonzero integers (u,v), with (u\ne v), partition (S=A\sqcup B) by witness (u) or (v). After scaling the roots by a common factor, the recurrence has integral coefficients (b_j). Reduction modulo (|u|), (|v|), and (|u-v|) respectively gives
+[
+ |u|\mid \beta_n(B),\qquad |v|\mid \beta_n(A),\qquad |u-v|\mid\beta_n(S).
+]
+In the first ring (v) is a unit; in the second (u) is a unit; in the third they are equal units. Modulus one gives a vacuous condition. Each descent count is a positive finite integer, so each fixed scenario admits a finite exact search of rational ratios. This is a necessary filter, not a proof for arbitrary algebraic witnesses. Novelty relative to existing literature is not claimed.
+
+## Ghosh route
+[Ghosh's November 2026 revision](https://arxiv.org/html/2501.09272v3) proves a conditional theorem; it must not be cited as an unconditional solution. Hypothesis L is equivalent, in the relevant slice, to exclusion of nonzero homogeneous solutions.
+
+A useful next attack is the sharp local intersection multiplicity equality at the specialization with all coefficient parameters equal to one. If the system (Q) has an isolated zero at zero, local Bezout gives multiplicity at least the product of its initial-form degrees, ((n-2)!); equality requires regularity of the initial forms. Proving equality uniformly for the required words is still open in this research. Verify the exact hypotheses before relying on the reformulation.
+
+A naive downward characteristic-p shortcut is false. For any prime (p\ge5), set (n=p-1) and work over characteristic (p). The polynomial (x^n-x^{n-2}) shares root zero with every derivative except the Hasse derivative of order (n-2), which vanishes at the root 1 because (\binom{p-1}{2}\equiv1\pmod p). It is not a power of a linear polynomial. This example does not refute the characteristic-zero conjecture.
+
+## Sources and open next steps
+- Ghosh, [A conditional proof of the Casas–Alvero conjecture, revision 3](https://arxiv.org/html/2501.09272v3).
+- Graf von Bothmer et al., [The Casas–Alvero conjecture for prime powers](https://arxiv.org/abs/math/0605090).
+- Castryck, Laterveer and Ounaïes, [Arithmetic exploration](https://arxiv.org/abs/1208.5404).
+- Marashdeh, [recent support/witness elimination approach](https://arxiv.org/abs/2608.14726).
+
+Next: independently audit the local multiplicity reformulation, pursue genuinely stronger constraints on multiple nonzero witnesses, reproduce exact modular census results, and test score-based witness selection without mistaking partial arithmetic obstructions for the complete theorem. All claims should be documented with proofs or exact reproducible certificates.
