@@ -127,3 +127,22 @@ non-1 witness values” premise. It does not close the \(a=0\) lifting
 problem: the current residue calculation for that branch still needs an
 exact proof that a zero first-order residue is the exact normalized root,
 rather than a different root with a higher-order displacement.
+
+
+## Exact two-value exclusion across all 12 reported H2-degenerate masks
+
+A single exact checker, \`degree20_seven_h2degenerate_two_value_audit.py\),
+now covers every one of the 12 H2-degenerate seven-support masks listed
+above. For each support it checks the all-\(1\) centroid obstruction and
+all 63 nonempty assignments of the six free witnesses to \(\{1,x\}\).
+Each assignment has a degree-preserving coprime reduction modulo 1009 or
+1013. Thus none of the 12 listed support systems has a characteristic-zero
+solution in which all six free witness roots lie in a two-value set
+\(\{1,x\}\).
+
+This is an exact finite support-pattern exclusion, not a proof of any
+of the 12 support cases: configurations with three or more distinct
+free witness values remain. It also does not address the 43 H2-unit
+supports. The detailed statement and checker are in
+\`degree20_seven_h2degenerate_two_value_audit.md\` and
+\`degree20_seven_h2degenerate_two_value_audit.py\`.
