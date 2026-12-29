@@ -40,13 +40,61 @@ The reduction forcing \(c=d=e=a\) and \(L=2\) is **not** independently
 derived by this program. It is an input from the specialist's p-adic
 argument, which still needs a line-by-line independent proof audit.
 
-## Corrected residual polynomial: finite algebra only
+## The common local root polynomial and its corrected reduction
 
-The specialist's terminal reduction supplies the proposed residual factor
+The specialist's p-adic reduction is an input here: a minimum-valuation
+witness displacement \(a\) has \(v(a)=1/16\), the normalized residues of
+the four selected displacements \(a,c,d,e\) are all \(1\), and the
+normalized parameter is \(L=2\). The recurrence audit independently
+gives
 \[
-P(Z)=LZ^{17}+Z-(L+1)=2Z^{17}+Z-3.
+q=\overline{A_2(U)/a}
+ =10+17+9+18=16=-3\pmod {19},
+\qquad \overline{A_3(U)}=1.
 \]
-The script checks its exact factorization:
+
+There is a common polynomial for the witness lifts. This uses the actual
+Casas--Alvero condition correctly: for each derivative order, its
+witness \(r_i\) is a common root of \(f\) and that derivative. Therefore
+**every** witness \(r_i=1+U_i\) is a root of the same original polynomial
+\(f\), not merely of its corresponding derivative.
+
+Since \(f(1)=f'(1)=0\), its Hasse--Taylor expansion at \(1\), divided by
+\(19a^3\), is
+\[
+F(Z):=\frac{f(1+aZ)}{19a^3}
+ =\frac{A_2(U)}{a}Z^2+A_3(U)Z^3
+  +\sum_{k=4}^{18}A_k(U)a^{k-3}Z^k
+  +\frac{20a^{16}}{19}Z^{19}
+  +\frac{a^{17}}{19}Z^{20}.
+\]
+Here \(H_k(f)(1)=19A_k(U)\) for \(2\le k\le18\). The support begins
+at index \(3\), so the two final Hasse coefficients are
+\(H_{19}(f)(1)=20\) and \(H_{20}(f)(1)=1\).
+
+Under \(v(19)=1\) and \(v(a)=1/16\), all displayed coefficients are
+integral. Modulo the maximal ideal, terms \(k=4,\ldots,18\) and the
+degree-20 term vanish. The pivot witness \(1+a\) is also a root of
+\(f\), so \(F(1)=0\); this fixes the residue of \(20a^{16}/19\) to
+\(-q-1=2\). Thus
+\[
+\overline F(Z)
+ =16Z^2+Z^3+2Z^{19}
+ =Z^2\underbrace{(2Z^{17}+Z-3)}_{P(Z)}.
+\]
+For any witness \(1+U_i\), \(F(U_i/a)=0\). Since \(P(1)=0\) and
+\(P'(1)=35=16\ne0\) in \(\mathbb F_{19}\), the root \(1\) of
+\(\overline F\) is simple. Hensel uniqueness therefore proves that
+any witness displacement whose normalized residue is \(1\) has
+\(U_i/a=1\) exactly. This supplies the common-root bridge identifying
+the actual \(a,c,d,e\) lifts, **conditional on** the preceding p-adic
+reduction placing those coordinates in the residue class \(1\).
+
+The script checks the resulting polynomial factor
+\[
+P(Z)=2Z^{17}+Z-3
+\]
+and its exact factorization:
 \[
 \begin{aligned}
 P(Z)=2&(Z-1)(Z-2)^2(Z^2+6Z-5)(Z^2+9Z-8)\\
@@ -56,9 +104,9 @@ P(Z)=2&(Z-1)(Z-2)^2(Z^2+6Z-5)(Z^2+9Z-8)\\
 \]
 The two quadratics and two quintics pass independent Rabin
 irreducibility checks over \(\mathbb F_{19}\). The root \(1\) is
-simple, since \(P'(1)=16\), and the root \(2\) is exactly double.
+simple; the root \(2\) is exactly double.
 
-This is a correction to an older exploratory calculation that used
+This corrects an older exploratory calculation that used
 \[
 P_{\rm old}(Z)=Z^{17}+Z-2.
 \]
@@ -69,16 +117,6 @@ The script verifies
 Thus their other roots are different; the earlier 99,144-value sweep
 over roots of \(P_{\rm old}\) is not evidence for the corrected
 terminal residual.
-
-**Important proof boundary:** the program treats \(P\) as the residual
-polynomial supplied by the specialist reduction. It does not derive an
-integral polynomial common to the roots of the different Hasse
-derivatives, and does not prove that the actual witness lifts are roots
-of this same \(P\). The fact that \(P'(1)\ne0\) would yield exact
-coincidence by Hensel uniqueness only after that common-polynomial
-bridge has been proved. The witness values are roots of different
-Hasse derivatives, not automatically roots of \(f\) itself; the
-shortcut \(f(1+aZ)\) is not a valid common-root argument.
 
 ## Conditional terminal quadratic/resultant check
 
