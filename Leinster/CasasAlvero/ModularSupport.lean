@@ -408,7 +408,14 @@ theorem degree20_simple_residue_root (P : Polynomial K) [CharP K 19]
     (hunit : Polynomial.eval 1 P = 0) :
     Polynomial.eval 1 (Polynomial.hasseDeriv 1 P) = 1 := by
   have hfac := degree20_multiple_root_factorization P hn hm h0 h1 hroot hunit
-  rw [hfac]
-  norm_num [Polynomial.hasseDeriv]
+  rw [Polynomial.hasseDeriv_one, hfac, Polynomial.derivative_mul,
+    Polynomial.derivative_X_pow]
+  have hlin : Polynomial.derivative
+      (Polynomial.X - Polynomial.C (1 : K)) = 1 := by
+    simp
+  rw [hlin]
+  have h19zero : (19 : K) = 0 := by
+    exact (CharP.cast_eq_zero_iff K 19 19).2 (dvd_refl 19)
+  simp [h19zero]
 
 end Leinster.CasasAlvero
