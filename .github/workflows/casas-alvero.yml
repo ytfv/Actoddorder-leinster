@@ -29,6 +29,7 @@ jobs:
   python-regressions:
     name: Exact algebraic and finite-field regression tests
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -42,6 +43,7 @@ jobs:
   lean-build:
     name: Lean formalisation and repository libraries
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: leanprover/lean-action@v1
