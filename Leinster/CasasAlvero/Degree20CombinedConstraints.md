@@ -115,3 +115,20 @@ The companion research note [degree20_witness_incidence.md](../../research/casas
 Across the three quartic reductions, the program checks 3,724 admissible residue-cluster profiles and 690,438 ordered partial witness assignments. Of these, 19,530 use exactly two distinct marked roots, 223,020 use exactly three, and 447,888 use four. Since a degree-20 counterexample would require at least four distinct recycled witness roots, the other fifteen derivative orders must add at least two, one, or zero new witness roots in these three cases, respectively.
 
 The calculation retains characteristic-zero root identities within residue classes and permits repeated witnesses across derivative orders. It is only an incidence count: it neither encodes the other fifteen Hasse equations nor excludes a profile. In particular, it is not a proof of the degree-20 case. The script is checked by the research-branch Python workflow; the Lean library itself is unchanged by this combinatorial addition.
+
+
+## 8. Centroid-centred p=19 residue cluster
+
+The extension to [degree20_p19_simple_root.md](../../research/casas-alvero/degree20_p19_simple_root.md) re-applies the valuation lemma with the now-known simple centroid at 0. In the resulting p=19 normalisation the reduction is exactly
+\[
+\bar f(X)=X(X-1)^{19}.
+\]
+Thus the centroid is the only root reducing to 0; all other 19 roots counted with multiplicity reduce to 1. Every derivative witness of orders 1 through 18 is therefore either the centroid (residue 0) or a non-centroid root (residue 1), and the order-1 witness must be non-centroid.
+
+Writing the non-centroid roots as \(1+19u_j\) gives the exact first-moment condition
+\[
+\sum_{j=1}^{19}u_j=-1,
+\]
+with one \(u_j=0\) from the normalized root 1. This gives local coordinates for a future higher-precision attack. It is a separate p-adic normalization from the p=5 transfer; the two sets of residue classes must be joined by characteristic-zero root identities, not by equating residue labels.
+
+This sharpening is a necessary local description, not an exclusion. The remaining task is to express all derivative-witness conditions in the \(u_j\) and combine them with the p=5 incidence data and the other prime reductions.
