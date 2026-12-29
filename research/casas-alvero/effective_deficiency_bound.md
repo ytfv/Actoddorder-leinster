@@ -1,6 +1,6 @@
 # Effective deficiency bound via tensor recurrences
 
-**Research status:** New candidate stronger structural theorem, independently reconstructed by the coordinator from the arithmetic research track. Not yet externally peer reviewed or Lean-formalized. It supplies a shorter route to bounded-distinct-root finiteness, but does not prove unrestricted CA.
+**Research status:** New candidate stronger structural theorem, independently reconstructed by the coordinator from the arithmetic research track. Not yet externally peer reviewed. The main deficiency bound is now Lean-formalized and locally kernel verified (07:12 UTC; see below). It supplies a shorter route to bounded-distinct-root finiteness, but does not prove unrestricted CA.
 
 **Proposition.** Let \(f\) be a nontrivial monic complex Casas–Alvero polynomial of degree \(n\) with \(r\ge2\) distinct roots of multiplicities \(m_i\). Put \(d=r-1\), \(D=d^r\). Then
 \[
@@ -133,3 +133,7 @@ Tensor just those t companion states; then D=d^t, generic rank s≤D, and the ou
 \le D-1+t d^{t-1}(D-1).
 \]
 (The inequality is immediate if \(\delta<s\).) For bounded interior root count t this is polynomial in total root count r, a genuine improvement over generic tensor rank. It does not control configurations with an increasing number of interior labels and is not a full solution.
+
+
+## Kernel verification, 29 December 2026 07:12 UTC
+[CACompanionStateBound.lean](CACompanionStateBound.lean), commit 880c25ffb3fac6069d9202a1a714fdebd14d29fb, contains the integrated 1,416-line formal proof. The final declaration CasasAlvero.CACompanionStateBound.factorized_CA_deficiency_bound takes only an injective finite family of roots over a characteristic-zero field, positive multiplicities, distinguished largest multiplicity, r>=2, and the actual Hasse derivative common-root hypotheses for the factorized monic polynomial. It proves n-M+(r-2)<=r D(D-1)/2, D=(r-1)^r. All product logarithmic derivative identities and leading coefficients are proved internally, as is the Taylor coefficient connection to Hasse derivatives and complete zero-cover. Local pinned Lean4.38.0-rc2 compilation exited 0; #print axioms for final theorem returned exactly propext, Classical.choice, Quot.sound. No sorry, user axioms, or native_decide. This is the main deficiency bound, not the stronger negative-Smith/interior refinements nor the full CA theorem. Uniform control as r grows remains open. GitHub Actions may be queued/cancelled due consecutive research commits; local kernel evidence is separate.
