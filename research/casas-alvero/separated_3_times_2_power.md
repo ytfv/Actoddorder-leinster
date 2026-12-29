@@ -1,0 +1,14 @@
+# Separated witness refinements for n=3·2^e
+
+**Status:** Specialist derivations, independent audit pending; not full Casas–Alvero.
+
+Let q=2^e, n=3q. Reduction under p=2 is F(X^q), where the contracted cubic F is Hasse-CA and centered; a nonmonomial such cubic in characteristic 2 has form X³+aX with a≠0. Thus at most two distinct residue classes. In a three-witness normalization 0,1,t with t unit, t reduces to1. For a separated witness t^m=R∈Q, m odd and v2(R)=0, all its algebraic conjugates preserve the witness equations, are units and reduce to1; X^m−R mod2 is separable, so the common irreducible factor degree≤1. Thus t rational, positive for m odd (R positive), and Rolle obstruction excludes it. Negative v2(R) excluded by the denominator criterion if m odd. A surviving odd-m case must have v2(R)>0 and t in the simple centroid class of weight q.
+
+In this positive branch F reduction equals X^{3q}+aX^q, so separated index set B excludes q and includes 2q. Refined cluster-depth comparison at first p-unit coefficient d implies p^b-divisible blocks at depth (a−b+1)/(d−p^{b−1}) for p^a|n. At d=q, b=e, v2(t)≥2/q. The same depth argument at b=e−1 and the rational Newton-polygon denominator d0=m/gcd(m,v2(R)) yields stronger lower thresholds when 2^b d0>q−1; number of roots of exact valuation v2(t) is divisible by d0 and by 2^b below the threshold.
+
+## Degree-family separated subclass
+For e≥2, odd m≥q/2, no such separated CA scenario. Since t reduces0, B excludes q, includes 2q, and every element of B exceeds m≥q/2. In MacMahon inclusion-exclusion for β_n(B), modulo4 only terms whose run lengths have total binary popcount≤3 matter (Kummer). Valuation0 cuts are empty,{q},{2q}; since q excluded and 2q included, surviving signed contribution is ±2 mod4, using binom(3q,q)≡3 mod4 (product (2q+j)/j, j=q factor3 and all j<q factors1 mod4). Valuation1 runs come from splitting {q,2q} into {q/2,q/2,2q} or {q,q,q}; possible singleton cuts {q/2},{5q/2}, pairs {q/2,q},{q/2,5q/2},{2q,5q/2},{q,2q}. Only {5q/2} and {2q,5q/2} can survive, together with opposite signs, cancel modulo4. So v2 β_n(B)=1. But m odd gives v2 binom(n,m)≥e≥2; v2 R≤1−e<0 contradicts positive branch. Same argument excludes positive branch with m≥q/2,v2(m)≤e−2 even; unit case for even m only bounds common-factor degree≤2^{v2(m)}. Other m remain unresolved.
+
+## General interleaved three-witness geometry
+For arbitrary interleaved assignments with witnesses 0,1,t, t is algebraic via triangular coefficient recurrence and nonzero f_t(1) polynomial (t=0 single-witness descent count nonzero). Every conjugate t' preserves same witness pattern. If t' integral at 2, t' reduces0 or1 by two residue classes; if nonintegral, projective reduction [t':1]=∞. Hence the primitive homogeneous minimal polynomial over Q, reduced mod2, has factors only X,Y,X−Y. Any nonlinear irreducible mod2 factor excludes the assignment. Again, not a universal contradiction.
+
