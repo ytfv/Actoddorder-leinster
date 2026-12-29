@@ -394,6 +394,40 @@ def audit_case(case, mu16, centroid, hasse):
     assert constant_term(hasse[4], dimension) == case["h4"]
     assert linear_vector(centroid, dimension) == case["E"]
     assert linear_vector(hasse[3], dimension) == case["A3_gradient"]
+
+    expected_quadratic = {
+        "A": {
+            "G": {
+                (2, 0, 0, 0, 0): 14, (1, 1, 0, 0, 0): 14,
+                (1, 0, 1, 0, 0): 14, (0, 1, 1, 0, 0): 6,
+                (1, 0, 0, 1, 0): 18, (0, 1, 0, 1, 0): 11,
+                (0, 0, 1, 1, 0): 6, (0, 0, 0, 0, 2): 4,
+                (1, 0, 0, 0, 1): 2, (0, 1, 0, 0, 1): 7,
+                (0, 0, 1, 0, 1): 12, (0, 0, 0, 1, 1): 3,
+            },
+            "A2": {
+                (0, 0, 0, 0, 2): 15, (1, 0, 0, 0, 1): 17,
+                (0, 1, 0, 0, 1): 12, (0, 0, 1, 0, 1): 7,
+                (0, 0, 0, 1, 1): 16,
+            },
+        },
+        "B": {
+            "G": {
+                (2, 0, 0, 0, 0): 9, (0, 2, 0, 0, 0): 14,
+                (1, 1, 0, 0, 0): 10, (0, 0, 2, 0, 0): 5,
+                (1, 0, 1, 0, 0): 17, (0, 0, 0, 2, 0): 14,
+                (1, 0, 0, 1, 0): 8, (0, 0, 1, 1, 0): 15,
+                (0, 0, 0, 0, 2): 18, (1, 0, 0, 0, 1): 4,
+                (0, 0, 1, 0, 1): 15, (0, 0, 0, 1, 1): 6,
+            },
+            "A2": {
+                (0, 0, 0, 0, 2): 1, (1, 0, 0, 0, 1): 15,
+                (0, 0, 1, 0, 1): 4, (0, 0, 0, 1, 1): 13,
+            },
+        },
+    }
+    assert homogeneous(centroid, 2) == expected_quadratic[name]["G"]
+    assert homogeneous(hasse[2], 2) == expected_quadratic[name]["A2"]
     assert linear_vector(hasse[2], dimension)[-1] == (
         16 if name == "A" else 2
     )
@@ -444,6 +478,7 @@ def audit_case(case, mu16, centroid, hasse):
                     ),
                 ),
             )
+            assert P1 == fscale(h4 + L, fsub(z, ONE))
             P0_prime = fscale(16 * L, fpow(z, 15))
             assert P0_prime != ZERO
             correction = fneg(fmul(P1, finv(P0_prime)))
