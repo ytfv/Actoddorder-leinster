@@ -113,11 +113,19 @@ This holds for \(U_1,U_2,U_3\): in each case the gcds for \(H_1,H_3\)
 are supported on the double-root residue, while the gcd for \(H_2\) is
 supported on the two simple-root residues.
 
-The next useful enumeration should therefore mark the p-adic residue
-cluster of the recycled roots and the witnesses for orders 5, 10, and 15,
-rather than only count unmarked integer partitions. This can be combined
-with the p=17 and p=19 constraints. No such combined exclusion is claimed
-yet.
+Massri's degree-20 theorem excludes recycling sets of at most three
+roots, so a hypothetical counterexample has a minimal recycling set
+\(R\) of exactly four roots. The p=5 reduction forces the witnesses for
+orders 5 and 15 to lie in the mass-10 cluster (possibly the same root,
+possibly different roots), and the witness for order 10 to lie in one of
+the mass-5 clusters. The order-1 witness must be a repeated root; the
+order-19 witness is the centroid of the roots.
+
+The next useful enumeration is therefore over *marked* residue-cluster
+assignments for these five distinguished witness positions, subject to
+\(|R|=4\), rather than over unmarked integer partitions. The marked cases
+can then be combined with the p=17 and p=19 constraints. No such combined
+exclusion is claimed yet.
 
 ## References
 
