@@ -4,16 +4,16 @@
 
 ## 1. General setup
 
-Use the centred normal form and write a support-four polynomial as
+Use the centroid-centred normal form. The centroid-simple-root reduction in [Degree20CentroidSimpleRoot.md](Degree20CentroidSimpleRoot.md), conditional on Jandhyala's valuation-integrality lemma, gives \(a_1\ne0\). Therefore every support-four polynomial has the form
 \[
-P(x)=x^{20}+A x^r+B x^s+C x^t+D x^u,
-\qquad 1\le r<s<t<u\le18,
+P(x)=x^{20}+A x+B x^s+C x^t+D x^u,
+\qquad 2\le s<t<u\le18,
 \]
-with \(ABCD\ne0\). The older degree-20 root-multiplicity bound \(M\le10\) implies \(r\le10\). There are
+with \(ABCD\ne0\). In the notation below put \(r=1\). Thus there are only
 \[
-\sum_{r=1}^{10}\binom{18-r}{3}=2990
+\binom{17}{3}=680
 \]
-such supports to consider.
+support quadruples to consider, rather than the 2,990 obtained from the older multiplicity-only restriction \(r\le10\). The three examples below are all in this reduced family.
 
 Only the four derivative orders \(r,s,t,u\) need nonzero witnesses. Normalize the witness for order \(r\) to \(1\), and call the witness for order \(u\) \(z\ne0\). The Hasse-derivative equation at order \(u\), multiplied by \(z^u\), gives
 \[
@@ -144,7 +144,7 @@ The resultants for derivative orders 2 and 4 have gcd 1 in \(\mathbb Q[c]\). Thu
 
 The three examples are reproducible with support_four_examples.py, which checks the Cramer determinants, both generic-branch resultants, the singular-consistency gcd, and the coincident-witness gcd using exact SymPy arithmetic.
 
-The same procedure can be applied to the remaining 2,987 support quadruples, with careful treatment of:
+The same procedure can be applied to the remaining 677 support quadruples, with careful treatment of:
 - roots of \(\Delta\) where the linear system is inconsistent;
 - consistent singular values other than \(z=1\);
 - the coincident-endpoint branch \(z=1\);
