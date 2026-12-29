@@ -231,3 +231,8 @@ After that, the three-distinct-witness case for \(|S|=3\) remains the next unres
 - Ran the exact bounded SymPy gcd scan through degree 24: 26,565 assignments, no positive-degree gcd.
 - Added a recurrence-based modular-certificate scanner; per-degree local runs through degree 70 gave 2,593,503 certificates and no uncertified cases. The repository CI rerun is pending.
 - No all-degree theorem has been proved. The uniform coprimality statement and the \(t=3\), \(|S|=3\) scenario remain open.
+
+
+## Degree-20 overlap with the three-recycled-root theorem
+
+The target of this note is two distinct **nonzero** witness roots, plus the translated root at zero. These form a recycling set of size at most three. Massri proves that degree 20 has no Casas–Alvero counterexample with three recycled roots ([arXiv:1806.09561](https://arxiv.org/abs/1806.09561)); Marashdeh's general lower bound rules out smaller recycling sets. Therefore the degree-20 portion of the two-nonzero-witness scan is already excluded by the literature. The exact scan remains an independent algebraic verification of that stratum, while its bounded all-degree results concern degrees other than 20 as well. In degree 20 the first support-three pattern not covered by this root-count theorem is three distinct nonzero witnesses, treated separately in [Degree20ThreeWitnessScan.md](Degree20ThreeWitnessScan.md).
