@@ -184,9 +184,10 @@ listed in sparse_five_support.md. The 28-support count from enumerating all
 cannot arise from actual nonzero roots; it must not replace the sharper
 five-support necessary filter.
 
-The updated size5_filter.js prints both counts (28 conservative patterns
-and 5 root-fibre-forced all-unit supports), and size5_residue_filter.py is an
-independent exact-arithmetic implementation of the five-support filter.
+The current size5_filter.js and size5_residue_filter.py both use the
+root-fibre-forced all-unit recurrence and independently return the same five
+supports. The temporary 28-pattern enumeration was an overinclusive audit
+variant and has been superseded.
 The separate Taylor/Newton exclusion of those five supports remains a
 candidate proof requiring hostile audit; this residue correction alone does
 not settle the degree-20 case.
