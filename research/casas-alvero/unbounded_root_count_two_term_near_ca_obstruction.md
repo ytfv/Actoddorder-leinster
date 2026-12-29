@@ -223,6 +223,40 @@ So the heavy residue class having total multiplicity \(n-D\) does not, by itself
 
 This distinction matters: at the critical index \(D\), \(P_D\) has no common root with \(F_{p,b,e}\) in characteristic zero, but its reduction does have common roots with \(H_{p,b}^q\). The residue quotient alone cannot see the failed lift equation.
 
+### The construction also realizes the first later quotient marker
+
+For this quotient,
+\[
+N=m=p^{b+1}+p^b+1,\qquad
+N-1=p^b(p+1),
+\]
+so
+\[
+v_p(N-1)=b,\qquad p^{v_p(N-1)}=p^b.
+\]
+This is exactly the first later index singled out by the branch's Lucas analysis of the exceptional quotient. More explicitly,
+\[
+H_{p,b}^{[m-1]}(X)=mX=X,\qquad
+H_{p,b}^{[m-p^b]}(X)=\binom m{p^b}X^{p^b}=X^{p^b},
+\]
+while
+\[
+H_{p,b}^{[m-d]}(X)=H_{p,b}^{[a]}(X)=X^d-1.
+\]
+Thus the quotient has two nonzero high-order derivative markers at the heavy root \(0\), namely \(\ell=1,p^b\), and its critical marker at \(\ell=d=p^b+1\) is supported on the nonzero root classes. All other high-order quotient derivatives vanish identically.
+
+The corresponding complementary indices in the degree-\(n\) lift are
+\[
+k=q,\qquad k=qp^b=D-q,\qquad k=D.
+\]
+For the explicit two-term lift (4), the normalized Appell polynomials at these indices are
+\[
+P_q=X^q,\qquad P_{qp^b}=X^{qp^b},\qquad P_D=X^D-1.
+\]
+So this near-CA model survives not only the first quotient marker but also the later \(p^{v_p(N-1)}\)-marker: the first two are witnessed at the heavy root, while the critical nonzero-residue marker is precisely the one failed in characteristic zero.
+
+This does not establish the same Appell formulas for an arbitrary lift. The binomial-kernel freedom above is why the general problem remains: the quotient forces the two marked witnesses to reduce to the heavy class, but the many coefficients invisible in \(\bar f\) can still alter the intervening Appell polynomials. A successful lift argument must control those coefficients together with the final nonzero-class witness.
+
 ## 4. An infinite family clearing the recorded prime-power deficiency tests
 
 Now specialize to \(p=2\), \(e=1\). Then
