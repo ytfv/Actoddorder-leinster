@@ -93,4 +93,4 @@ Consequently every hypothetical degree-20 counterexample has at least **five dis
 (1,1,6,6,6),\ (1,2,5,6,6),\ (1,3,4,6,6),\
 (1,3,5,5,6),\ (1,4,4,5,6),\ (1,4,5,5,5).
 \]
-This is a necessary multiplicity list only; it does not settle the five-root case or degree 20.
+This is a necessary multiplicity list only; it does not settle the five-root case or degree 20. The four-root arithmetic implication is kernel-checked in [Degree20RootCount.lean](Degree20RootCount.lean); the p-adic obstruction and multiplicity theorem remain separate mathematical inputs.
