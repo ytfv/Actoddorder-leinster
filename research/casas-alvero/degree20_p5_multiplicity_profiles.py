@@ -27,24 +27,9 @@ class Reduction:
 
 
 REDUCTIONS = (
-    Reduction(
-        "U1",
-        roots=(0, 1, 2),
-        multiplicities=(1, 2, 1),
-        witness_residues=((1,), (0, 2), (1,)),
-    ),
-    Reduction(
-        "U2",
-        roots=(0, 1, 3),
-        multiplicities=(1, 1, 2),
-        witness_residues=((3,), (0, 1), (3,)),
-    ),
-    Reduction(
-        "U3",
-        roots=(0, 1, 4),
-        multiplicities=(2, 1, 1),
-        witness_residues=((0,), (1, 4), (0,)),
-    ),
+    Reduction("U1", (0, 1, 2), (1, 2, 1), ((1,), (0, 2), (1,))),
+    Reduction("U2", (0, 1, 3), (1, 1, 2), ((3,), (0, 1), (3,))),
+    Reduction("U3", (0, 1, 4), (2, 1, 1), ((0,), (1, 4), (0,))),
 )
 
 
@@ -77,8 +62,7 @@ def compatible_profiles(
     C_r is the sorted multiset of multiplicities of characteristic-zero roots
     reducing to residue r. Each residue class has total multiplicity equal to
     five times the multiplicity of that root in U. The selected root reduces
-    to residue 0; it is chosen to have globally minimum multiplicity, hence
-    M <= floor(20 / 5) = 4.
+    to residue 0 and has globally minimum multiplicity, hence M <= 4.
     """
     if len(reduction.roots) != 3 or reduction.roots[0] != 0:
         raise ValueError("each recorded reduction must have three roots, beginning with 0")
@@ -100,23 +84,12 @@ def compatible_profiles(
         for chosen_multiplicity in set(origin_split):
             if chosen_multiplicity > CHOSEN_ROOT_CAP:
                 continue
-            # The selected root is globally of minimum multiplicity.
-            if any(
-                m < chosen_multiplicity
-                for m in origin_split + second_split + third_split
-            ):
-                continue
             for second_split in clusters[1]:
                 for third_split in clusters[2]:
-                    if any(
-                        m < chosen_multiplicity
-                        for m in origin_split + second_split + third_split
-                    ):
+                    all_multiplicities = origin_split + second_split + third_split
+                    if min(all_multiplicities) != chosen_multiplicity:
                         continue
-                    distinct_roots = (
-                        len(origin_split) + len(second_split) + len(third_split)
-                    )
-                    if distinct_roots < MIN_DISTINCT_ROOTS:
+                    if len(all_multiplicities) < MIN_DISTINCT_ROOTS:
                         continue
                     profiles.add(
                         (chosen_multiplicity, origin_split, second_split, third_split)
@@ -128,9 +101,9 @@ def validate() -> None:
     assert len(integer_partitions(5)) == 7
     assert len(integer_partitions(10)) == 35
     expected_counts = {
-        "U1": {1: 1225, 2: 735, 3: 490, 4: 245},
-        "U2": {1: 1225, 2: 735, 3: 490, 4: 245},
-        "U3": {1: 1274, 2: 980, 3: 686, 4: 538},
+        "U1": {1: 1225, 2: 18},
+        "U2": {1: 1225, 2: 18},
+        "U3": {1: 1274, 2: 24, 3: 1},
     }
     for reduction in REDUCTIONS:
         assert tuple(sorted(reduction.roots)) == reduction.roots
