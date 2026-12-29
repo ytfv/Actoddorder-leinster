@@ -4,7 +4,7 @@
 
 ## 1. Transfer to degree four
 
-Take a hypothetical characteristic-zero degree-20 CA polynomial, translate a chosen root to (0), and scale by a nonzero root of least (5)-adic valuation so that all roots are integral and one root reduces to (1). The transfer lemma in Jandhyala, arXiv:2612.04894v1, Lemma 2.2, gives
+Take a hypothetical characteristic-zero degree-20 CA polynomial, translate a chosen root to (0), and scale by a nonzero root of least (5)-adic valuation so that all roots are integral and one root reduces to (1). The transfer lemma in Jandhyala, Hexagon preprint 2612.04894v1, Lemma 2.2 (20 December 2026), gives
 [
 \bar f(X)=U(X^5),
 ]
