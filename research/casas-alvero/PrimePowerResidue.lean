@@ -1,4 +1,8 @@
 import Mathlib.Algebra.Polynomial.Expand
+import Mathlib.RingTheory.Valuation.LocalSubring
+import Mathlib.RingTheory.LocalRing.ResidueField.Basic
+import Mathlib.Algebra.Polynomial.Taylor
+import Mathlib.Algebra.Polynomial.Reverse
 import Mathlib.Algebra.Polynomial.HasseDeriv
 import Mathlib.Algebra.CharP.Lemmas
 import Mathlib.Tactic
@@ -349,4 +353,204 @@ theorem normalized_map_deficiency_bound {R : Type*} [CommRing R]
 
 #print axioms CA_power_factor_bound
 #print axioms normalized_map_deficiency_bound
+end CasasAlvero.PrimePowerResidue
+namespace CasasAlvero.PrimePowerResidue.TaylorAux
+variable {K : Type*} [Field K]
+
+noncomputable def reverseHom : K[X] →* K[X] where
+  toFun := Polynomial.reverse
+  map_one' := by simpa using (Polynomial.reverse_C (1 : K))
+  map_mul' := Polynomial.reverse_mul_of_domain
+
+private theorem reverse_taylor_linear (a b : K) :
+    Polynomial.reverse (Polynomial.taylor a (X-C b)) = 1+C (a-b)*X := by
+  rw [map_sub, Polynomial.taylor_X, Polynomial.taylor_C, add_sub_assoc, ← C_sub]
+  rw [Polynomial.reverse_add_C]
+  have hx : (X : K[X]).reverse = 1 := by
+    calc
+      _ = (X * (1 : K[X])).reverse := by rw [mul_one]
+      _ = (1 : K[X]).reverse := Polynomial.reverse_X_mul _
+      _ = 1 := by simpa using (Polynomial.reverse_C (1 : K))
+  simp [hx]
+
+/-- Reversal of the translated root factorization. -/
+theorem reverse_taylor_factors {ι : Type*} [Fintype ι]
+    (a : K) (roots : ι → K) (mult : ι → ℕ) :
+    Polynomial.reverse (Polynomial.taylor a (∏ i, (X-C (roots i))^(mult i))) =
+      ∏ i, (1+C (a-roots i)*X)^(mult i) := by
+  classical
+  change reverseHom ((Polynomial.taylorAlgHom a) (∏ i, (X-C (roots i))^(mult i))) = _
+  rw [map_prod, map_prod]
+  apply Finset.prod_congr rfl
+  intro i _
+  rw [map_pow, map_pow]
+  change (Polynomial.reverse (Polynomial.taylor a (X-C (roots i))))^(mult i) = _
+  rw [reverse_taylor_linear]
+
+/-- The reverse Taylor coefficient is precisely the complementary-order Hasse value. -/
+theorem complementary_hasse_coeff (P : K[X]) (a : K) (k : ℕ)
+    (hk : k ≤ P.natDegree) :
+    (Polynomial.reverse (Polynomial.taylor a P)).coeff k =
+      (Polynomial.hasseDeriv (P.natDegree-k) P).eval a := by
+  rw [Polynomial.coeff_reverse, Polynomial.natDegree_taylor, revAt_le hk, Polynomial.taylor_coeff]
+
+/-- Explicit equality for the factorized polynomial, the first tensor-recurrence bridge. -/
+theorem factor_coeff_eq_hasse {ι : Type*} [Fintype ι]
+    (a : K) (roots : ι → K) (mult : ι → ℕ) (k : ℕ)
+    (hk : k ≤ ∑ i, mult i) :
+    (∏ i, (1+C (a-roots i)*X)^(mult i)).coeff k =
+      (Polynomial.hasseDeriv ((∑ i, mult i)-k)
+        (∏ i, (X-C (roots i))^(mult i))).eval a := by
+  have hdeg : (∏ i, (X-C (roots i))^(mult i)).natDegree = ∑ i, mult i := by
+    rw [Polynomial.natDegree_prod_of_monic]
+    · simp
+    · intro i _
+      exact (Polynomial.monic_X_sub_C (roots i)).pow _
+  rw [← reverse_taylor_factors]
+  rw [complementary_hasse_coeff _ _ _ (hdeg.symm ▸ hk), hdeg]
+
+end CasasAlvero.PrimePowerResidue.TaylorAux
+
+namespace CasasAlvero.PrimePowerResidue
+open Polynomial
+open scoped BigOperators
+
+variable {K : Type*} [Field K] [CharZero K]
+
+/-- Extend the elementary nonunit condition on the prime integer to a
+valuation subring of an arbitrary characteristic-zero field. -/
+theorem exists_prime_nonunit_valuation (p : ℕ) (hp : p.Prime) :
+    ∃ V : ValuationSubring K, (p:K) ∈ V.nonunits := by
+  let A : Subring K := (Int.castRingHom K).range
+  let pa : A := ⟨(p:K),⟨(p:ℤ),by simp⟩⟩
+  let I : Ideal A := Ideal.span {pa}
+  have hP : ¬ IsUnit pa := by
+    intro hu
+    obtain ⟨b,hb⟩ := isUnit_iff_exists_inv.mp hu
+    obtain ⟨z,hz⟩ := b.property
+    have hK : (p:K)*(b:K)=1 := congrArg Subtype.val hb
+    change (z:K)=(b:K) at hz
+    rw [← hz] at hK
+    have hZ : (p:ℤ)*z=1 := by exact_mod_cast hK
+    have hdiv : (p:ℤ) ∣ 1 := ⟨z,hZ.symm⟩
+    have hn : p ∣ 1 := by exact_mod_cast hdiv
+    exact hp.not_dvd_one hn
+  have hI : I≠⊤ := fun he => hP (Ideal.span_singleton_eq_top.mp he)
+  obtain ⟨V,_,hV⟩ := Ideal.image_subset_nonunits_valuationSubring I hI
+  exact ⟨V,hV ⟨pa,Ideal.subset_span (by simp),rfl⟩⟩
+
+/-- Shift and scale all root differences; their elementary Taylor
+coefficient of index k acquires only the scalar c^(-k). -/
+theorem scaled_root_coeff {ι : Type*} [Fintype ι]
+    (a : ι→K) (m : ι→ℕ) (α c : K) (i : ι) (k : ℕ) :
+    (∏ j, (1+C ((a i-α)/c-(a j-α)/c)*X)^(m j)).coeff k =
+      (∏ j, (1+C (a i-a j)*X)^(m j)).coeff k * (c⁻¹)^k := by
+  classical
+  have hcomp :
+      (∏ j, (1+C ((a i-α)/c-(a j-α)/c)*X)^(m j)) =
+      (∏ j, (1+C (a i-a j)*X)^(m j)).comp (C c⁻¹*X) := by
+    rw [prod_comp]
+    apply Finset.prod_congr rfl
+    intro j _
+    rw [pow_comp, add_comp, one_comp, mul_comp, C_comp, X_comp]
+    have hscalar : (a i-α)/c-(a j-α)/c=(a i-a j)*c⁻¹ := by
+      rw [div_eq_mul_inv,div_eq_mul_inv]
+      ring
+    rw [hscalar,C_mul]
+    ring
+  rw [hcomp,comp_C_mul_X_coeff]
+
+/-- Actual mixed-characteristic prime-power deficiency bound for a
+factorized characteristic-zero CA polynomial, with one selected root
+as center. The valuation normalization is constructed internally. -/
+theorem factorized_CA_prime_power_bound {ι : Type*} [Fintype ι]
+    (a : ι→K) (m : ι→ℕ) (iMax : ι)
+    (hm : ∀ i, 0<m i) (hne : ∃ i, a i≠a iMax)
+    (p e : ℕ) (hp : p.Prime) (hdiv : p^e ∣ ∑ i, m i)
+    (hCA : ∀ j : ℕ, 0<j → j<(∑ i,m i) → ∃ i,
+      (hasseDeriv j (∏ k,(X-C (a k))^(m k))).eval (a i)=0) :
+    p^e≤(∑ i,m i)-m iMax := by
+  classical
+  letI : Fact p.Prime := ⟨hp⟩
+  obtain ⟨V,hpV⟩ := exists_prime_nonunit_valuation (K:=K) p hp
+  let d : ι→K := fun i => a i-a iMax
+  obtain ⟨j,_,hj⟩ := Finset.exists_max_image Finset.univ
+    (fun i => V.valuation (d i)) ⟨iMax,Finset.mem_univ _⟩
+  let c := d j
+  have hc : c≠0 := by
+    intro hc0
+    obtain ⟨i,hi⟩ := hne
+    have hh := hj i (Finset.mem_univ i)
+    change V.valuation (d i)≤V.valuation c at hh
+    rw [hc0,map_zero] at hh
+    have hd0 : d i≠0 := sub_ne_zero.mpr hi
+    exact ((_root_.map_ne_zero V.valuation).mpr hd0) (le_zero_iff.mp hh)
+  have hmem (i : ι) : d i/c ∈ V := by
+    apply V.mem_of_valuation_le_one
+    rw [map_div₀,div_le_one₀ (pos_iff_ne_zero.mpr ((_root_.map_ne_zero V.valuation).mpr hc))]
+    exact hj i (Finset.mem_univ i)
+  let b : ι→V := fun i => ⟨d i/c,hmem i⟩
+  let F : V[X] := ∏ i, (X-C (b i))^(m i)
+  have hb0 : b iMax=0 := by apply Subtype.ext; simp [b,d]
+  have hb1 : b j=1 := by apply Subtype.ext; change c/c=1; exact div_self hc
+  have hFmonic : F.Monic := monic_prod_of_monic _ _ (fun i _ => (monic_X_sub_C (b i)).pow _)
+  have hFn : F.natDegree=∑ i,m i := by
+    unfold F
+    rw [natDegree_prod_of_monic]
+    · simp
+    · intro i _
+      exact (monic_X_sub_C (b i)).pow _
+  have hFpow : (X:V[X])^m iMax ∣ F := by
+    have hh : (X-C (b iMax))^m iMax ∣ F :=
+      Finset.dvd_prod_of_mem (fun i => (X-C (b i))^m i) (Finset.mem_univ iMax)
+    simpa [hb0] using hh
+  have hFroot (i : ι) : F.eval (b i)=0 := by
+    unfold F
+    rw [eval_prod]
+    apply Finset.prod_eq_zero (Finset.mem_univ i)
+    simp [eval_pow,(hm i).ne']
+  let L := IsLocalRing.ResidueField V
+  let φ := IsLocalRing.residue V
+  have hpmax : (p:V) ∈ IsLocalRing.maximalIdeal V :=
+    V.coe_mem_nonunits_iff.mp hpV
+  have hpzero : (p:L)=0 := by
+    rw [← map_natCast φ p]
+    exact (IsLocalRing.residue_eq_zero_iff _).mpr hpmax
+  letI : CharP L p := (CharP.charP_iff_prime_eq_zero hp).mpr hpzero
+  have hFCA (k : ℕ) (hk : 0<k) (hkn : k<F.natDegree) :
+      ∃ w : V, F.eval w=0 ∧ (hasseDeriv k F).eval w=0 := by
+    let n := ∑ i,m i
+    have hkn' : k<n := by
+      change k<∑ i,m i
+      rwa [hFn] at hkn
+    obtain ⟨i,hi⟩ := hCA k hk hkn'
+    refine ⟨b i,hFroot i,?_⟩
+    have hkj : n-k≤n := Nat.sub_le _ _
+    have hzero : (∏ j, (1+C (a i-a j)*X)^(m j)).coeff (n-k)=0 := by
+      rw [TaylorAux.factor_coeff_eq_hasse _ _ _ _ hkj,
+        show n-(n-k)=k by omega]
+      exact hi
+    have hscaled : (∏ j, (1+C ((d i/c)-(d j/c))*X)^(m j)).coeff (n-k)=0 := by
+      rw [scaled_root_coeff a m (a iMax) c i (n-k), hzero,zero_mul]
+    have hder : (hasseDeriv k (∏ j,(X-C (d j/c))^(m j))).eval (d i/c)=0 := by
+      rw [TaylorAux.factor_coeff_eq_hasse _ _ _ _ hkj,
+        show n-(n-k)=k by omega] at hscaled
+      exact hscaled
+    have hmap : F.map V.toSubring.subtype = ∏ j,(X-C (d j/c))^(m j) := by
+      unfold F
+      rw [Polynomial.map_prod]
+      apply Finset.prod_congr rfl
+      intro j _
+      simp [b]
+    apply Subtype.ext
+    change (V.toSubring.subtype ((hasseDeriv k F).eval (b i)))=0
+    rw [← eval_map_apply, ← hasseDeriv_map, hmap]
+    exact hder
+  have H := normalized_map_deficiency_bound p φ F e (m iMax) hFmonic
+    (by rwa [hFn]) hFpow
+    ⟨b j,by rw [hb1,map_one]; exact one_ne_zero,hFroot j⟩ hFCA
+  rwa [hFn] at H
+
+#print axioms exists_prime_nonunit_valuation
+#print axioms factorized_CA_prime_power_bound
 end CasasAlvero.PrimePowerResidue
