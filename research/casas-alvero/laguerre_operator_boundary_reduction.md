@@ -23,7 +23,7 @@ This is always possible, by a two-case argument.
 - If some maximum-multiplicity root A (multiplicity M) lies on the boundary, choose B=A, so m=M. Then m+s≥M for every s, and the boundary-witness lemma says no boundary root can witness f^(m+s). Any CA witness lies strictly off the supporting line, hence in the open right half-plane and is a root of g.
 - If no maximum-multiplicity root lies on the boundary, choose any boundary B. Then m<M and choose a maximum root A in the interior. For 0≤s<M−m, the order m+s is less than M, so A itself is a common root of f and f^(m+s) by multiplicity. For M−m≤s≤d−1, the derivative order is at least M, so the boundary-witness lemma forces every CA witness off the supporting line and into the open right half-plane. Thus all selected c_s are roots of f in the open right half-plane, hence roots of g.
 
-So (1) is unconditional, including the case where every maximum-multiplicity root is interior. The argument does not assume that the chosen boundary root B has maximum multiplicity.
+So (1) is unconditional, including the case where every maximum-multiplicity root is interior. The argument does not assume that the chosen boundary root B has maximum multiplicity. In the second case, the existing [centroid-plus-one-witness obstruction](centroid_two_label_obstruction.md) further guarantees at least three distinct interior root labels; the initial marked block is the maximum root A, and the centroid is another interior label.
 
 The centroid c of f is a root of f because it is the unique root of f^(n−1), and it lies in the relative interior of the root hull. Hence c is a root of g in the open right half-plane.
 
