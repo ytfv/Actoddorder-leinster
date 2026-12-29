@@ -10,6 +10,16 @@ on:
       - 'research/casas-alvero/**/*.js'
       - 'research/casas-alvero/*.js'
       - '.github/workflows/casas-alvero-lean.yml'
+  pull_request:
+    branches: [research/casas-alvero]
+    paths:
+      - 'research/casas-alvero/**/*.lean'
+      - 'research/casas-alvero/*.lean'
+      - 'research/casas-alvero/**/*.py'
+      - 'research/casas-alvero/*.py'
+      - 'research/casas-alvero/**/*.js'
+      - 'research/casas-alvero/*.js'
+      - '.github/workflows/casas-alvero-lean.yml'
   workflow_dispatch:
 permissions:
   contents: read
