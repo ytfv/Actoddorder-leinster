@@ -54,6 +54,8 @@ e_5(\Delta_{j_{15}}).
 \]
 After substituting the centroid relation, these are four exact polynomials in \(\mathbb Q[x,y,z]\).
 
+There is a necessary algebraic-point step before using a 19-adic valuation. A hypothetical complex solution need not itself have algebraic coordinates. Fix one of the finitely many centroid/minimum-root labelings and one of the finitely many witness assignments; impose pairwise distinctness of the six roots as an open condition by adjoining an inverse for the product of their pairwise differences. The resulting parameter scheme is of finite type over \(\mathbb Q\). If a complex solution exists, one such scheme is nonempty, hence has a closed point whose residue field is a finite extension of \(\mathbb Q\) by Zariski's lemma. We may therefore work with a number-field solution. Extend the 19-adic valuation to that number field, choose a nonzero root of minimum valuation, and relabel it as root 1. All possible centroid/minimum-root labelings are among the three charts above, so the fixed-prime reduction applies without assuming the original complex coordinates were algebraic.
+
 ## 3. Exact modular certificate
 
 For each chart, permutations are used only among tail roots having equal multiplicity. This gives the complete canonical witness counts
