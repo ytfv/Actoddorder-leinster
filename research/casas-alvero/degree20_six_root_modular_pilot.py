@@ -6,9 +6,10 @@ m=(1,1,2,5,5,6), roots (0,1,x,y,z,w), with the centroid eliminating w,
 against every symmetry-reduced assignment of Hasse witnesses of orders
 18,17,16,15. It computes exact Groebner bases over F_17 and F_19.
 
-Expected regression counts from an independent direct moment-form run:
+Expected regression counts from an independent exact run:
   p=17: 156 proper witness ideals, 620 unit ideals.
   p=19: 776 proper witness ideals,   0 unit ideals.
+  p=23: assignment (0,0,1,1) has a common zero (x,y,z)=(13,21,21).
 
 A proper ideal here means only that this one modular chart does not provide
 a unit-ideal certificate for that assignment. It is not a CA counterexample.
@@ -70,7 +71,18 @@ def main() -> None:
             raise AssertionError(
                 f"p={prime}: expected {expected[prime]}, obtained {result}"
             )
-    print("PASS: both finite-field pilot regressions reproduced.")
+
+    # One exact positive-characteristic witness is enough to rule out p=23
+    # as the common prime for this chart.
+    x, y, z = sp.symbols("x y z")
+    assignment = (0, 0, 1, 1)
+    equations = equations_for_assignment(PROFILE, assignment, 23, (x, y, z))
+    point = {x: 13, y: 21, z: 21}
+    values = [int(equation.as_expr().subs(point)) % 23 for equation in equations]
+    if values != [0, 0, 0, 0]:
+        raise AssertionError(f"p=23 point check failed: {values}")
+    print("p=23: assignment (0,0,1,1) has exact F_23 point (13,21,21).")
+    print("PASS: finite-field pilot regressions reproduced.")
 
 
 if __name__ == "__main__":
