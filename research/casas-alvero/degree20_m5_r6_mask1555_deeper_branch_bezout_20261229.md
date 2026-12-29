@@ -17,7 +17,7 @@ H_0(Z)=Z(1-Z^{13}) .
 \]
 All fourteen roots of \(H_0\) are simple in characteristic 19: \(H'_0(0)=1\), and for \(\zeta^{13}=1\),
 \[
-H'_0(\zeta)=-13\zeta^{12}\ne0.
+H'_0(\zeta)=1-14\zeta^{13}=-13\ne0.
 \]
 Thus Hensel uniqueness gives exactly one root of the original residual factor in the phase-zero residue disk. Denote that root by \(t\). It is nonzero, because the root at zero has multiplicity exactly five, so after factoring \(X^5\) the residual factor does not vanish at zero.
 
