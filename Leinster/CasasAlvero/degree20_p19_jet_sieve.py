@@ -44,6 +44,8 @@ for _i in range(2, DEGREE - 1):
     C[_i] = (_binom // PRIME) % PRIME
 
 EXPECTED_SUPPORT_COUNTS = {
+    1: (0, 1),
+    2: (0, 17),
     3: (4, 136),
     4: (25, 680),
     5: (122, 2380),
