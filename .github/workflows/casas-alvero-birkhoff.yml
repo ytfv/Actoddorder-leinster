@@ -4,7 +4,7 @@ on:
     branches:
       - research/casas-alvero-birkhoff-interpolation
     paths:
-      - 'research/casas-alvero/two_interior_birkhoff_audit.py'
+      - 'research/casas-alvero/two_point_birkhoff_audit.py'
       - 'research/casas-alvero/two_point_low_deficiency_resultants.py'
       - 'research/casas-alvero/two_interior_birkhoff_reduction.md'
       - '.github/workflows/casas-alvero-birkhoff.yml'
@@ -12,7 +12,8 @@ on:
     branches:
       - research/casas-alvero
     paths:
-      - 'research/casas-alvero/two_interior_birkhoff_audit.py'
+      - 'research/casas-alvero/two_point_birkhoff_audit.py'
+      - 'research/casas-alvero/two_point_low_deficiency_resultants.py'
       - 'research/casas-alvero/two_interior_birkhoff_reduction.md'
       - '.github/workflows/casas-alvero-birkhoff.yml'
   workflow_dispatch:
