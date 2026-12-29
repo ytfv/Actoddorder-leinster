@@ -26,26 +26,39 @@ The fourteen remaining supports are:
 
 \[
 \begin{aligned}
-&(2,3,4,10,12,19),\
-&(2,4,10,12,18,19),\
-&(2,4,10,17,18,19),\
-&(3,4,5,10,13,19),\
-&(3,4,9,10,12,19),\
-&(3,4,10,12,15,19),\
-&(3,4,10,13,18,19),\
-&(3,6,10,16,17,19),\
-&(3,7,9,10,16,19),\
-&(4,10,16,17,18,19),\
-&(6,10,15,16,17,19),\
-&(7,8,10,16,17,19),\
-&(9,10,15,16,17,19),\
+&(2,3,4,10,12,19),\\
+&(2,4,10,12,18,19),\\
+&(2,4,10,17,18,19),\\
+&(3,4,5,10,13,19),\\
+&(3,4,9,10,12,19),\\
+&(3,4,10,12,15,19),\\
+&(3,4,10,13,18,19),\\
+&(3,6,10,16,17,19),\\
+&(3,7,9,10,16,19),\\
+&(4,10,16,17,18,19),\\
+&(6,10,15,16,17,19),\\
+&(7,8,10,16,17,19),\\
+&(9,10,15,16,17,19),\\
 &(10,12,13,16,17,19).
 \end{aligned}
 \]
 
+## Why the all-unit witness normalization is valid
+
+The p=19 Lucas filter forces 19 to belong to every surviving support: among indices 2 through 19, \(\binom{20}{m}\not\equiv0\pmod{19}\) only for \(m=19\). The singleton condition also forces the coefficient at index 19 to be a 19-adic unit. Thus the normalized reduction has the form
+\[
+\bar f(X)=X^{20}+\bar a_{19}X=X(X-\alpha)^{19},
+\qquad \alpha\ne0.
+\]
+In particular, zero is a simple root of the reduction, and there is exactly one nonzero residue root.
+
+For every support index \(m\), its witness \(w_m\) cannot be exactly zero: evaluating the Hasse derivative of order \(20-m\) at zero gives the nonzero coefficient \(a_m\). Hensel uniqueness at the simple reduced root zero therefore implies that \(w_m\) cannot reduce to zero. All support-index witnesses consequently reduce to the same nonzero residue \(\alpha\). The derivative-order-one witness \(w_{19}\) is nonzero as well, so scaling by it makes its residue 1 and makes every support-index witness reduce to 1. This is the same simple-root argument recorded in [the size-five filter audit](size5_filter_audit.md); it is not an assumption that the independent witnesses are equal in characteristic zero.
+
+The first-order recurrence in the checker is the specialization at these common residues. The higher-order deviations remain independent variables in the Taylor computation below.
+
 ## First and second Taylor data
 
-For each candidate (S\), let (U_m=w_m-1) for (m\in S\setminus\{19\}), where (w_m\) is the normalized witness for the corresponding derivative. Define (c_0=1) and recursively
+For each candidate (S), let (U_m=w_m-1) for (m\in S\setminus\{19\}), where (w_m) is the normalized witness for the corresponding derivative. Define (c_0=1) and recursively
 \[
 c_m=-\sum_{j<m}\binom mj c_j(1+U_m)^{m-j}
 \]
