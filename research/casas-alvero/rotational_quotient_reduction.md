@@ -160,3 +160,22 @@ Run the command:
     python3 research/casas-alvero/rotational_quotient_certificate.py
 
 The script checks the exact root-difference coefficient identity in a collection of integer-root quotient examples and verifies the binomial inequalities used in the two propositions over a broad finite parameter range. The proofs above are elementary symbolic arguments; the finite checker is a reproducibility aid, not a substitute for them.
+
+
+## 5. Geometric strengthening from the all-degree interior-root theorem
+
+The shared research branch also establishes that every nontrivial characteristic-zero Casas–Alvero polynomial has at least two distinct root labels in the relative interior of its root convex hull; see the file `at_least_two_interior_root_labels.md`. Combining that theorem with the rotational symmetry gives a stronger necessary condition in the present stratum.
+
+**Corollary.** If \(f(X)=X^sP(X^d)\), \(d\ge2\), \(s\ge1\), and \(P(0)\ne0\) were a nontrivial CA polynomial, then at least \(d\) nonzero root labels of \(f\) would lie in the relative interior of its convex hull. In particular, at least one complete nonzero \(d\)-th-root orbit would be strictly interior.
+
+**Proof.** The root set is invariant under multiplication by every \(d\)-th root of unity. It contains zero and at least one nonzero full orbit. For \(d\ge3\), that orbit is a regular \(d\)-gon around zero, so zero belongs to the relative interior of the root hull. For \(d=2\), the set is centrally symmetric and contains a pair \(\{\alpha,-\alpha\}\), so zero again lies in the relative interior of its affine hull. Thus zero is one interior root label. The cited all-degree theorem supplies a second interior label \(\rho\ne0\). Rotational invariance of the convex hull implies that all \(d\) distinct labels \(\zeta\rho\), \(\zeta^d=1\), are interior labels as well. \(\square\)
+
+A useful immediate exclusion is that **the roots of \(P\) cannot all have the same modulus**. If they did, every nonzero root of \(f\) would lie on one circle centered at zero. Each such point is an extreme point of the convex hull of the root set: its tangent line to that circle is a supporting line meeting the circle only at that point. The origin would then be the only interior root label, contradicting the corollary.
+
+This is a genuine all-degree geometric restriction, but not an exclusion of the remaining quotient systems: they may have root orbits at different radii, with at least one nonzero root orbit in the relative interior of the full root hull. It also relies on the separate all-degree interior-root theorem in the shared branch, not on the quotient calculation alone.
+
+## 6. What this does not prove
+
+The rotational quotient problem remains open for \(\deg P\ge3\) with at least two distinct nonzero roots, different root moduli, and at least one nonzero root orbit in the relative interior of the full root hull. The generic centered case, where the gcd of the supported exponents is \(1\), is untouched. No reduction of an arbitrary counterexample to this rotationally symmetric subfamily is claimed.
+
+In particular, the quotient reduction does not assume the witnesses for different derivative orders coincide. Any extension must preserve that freedom. A tempting but invalid shortcut is to use only the \(\ell=1\) equation to claim that its witness is a root of maximum modulus: it identifies a particular quotient root at the weighted centroid divided by \(\binom nd\), and other quotient roots can have larger modulus.
