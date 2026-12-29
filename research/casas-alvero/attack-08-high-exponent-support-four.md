@@ -1,6 +1,6 @@
 # Degree 20: exact support-four high-exponent families
 
-**Status:** exact characteristic-zero elimination of 65 four-element coefficient supports. No global root-multiplicity bound, p-adic hypothesis, or finite-field specialization is used. This is a finite family exclusion, not a theorem for all 3,060 support-four cases and not a proof of degree 20.
+**Status:** direct exact characteristic-zero elimination of 65 four-element coefficient supports. The repository's separate Attack 07 covers all 3,060 support-four cases by minimum-valuation descent and finite-field support sieves. Neither result settles degree 20.
 
 ## 1. Coordinate convention and support list
 
