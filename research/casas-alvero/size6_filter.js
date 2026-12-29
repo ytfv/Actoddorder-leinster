@@ -1,6 +1,6 @@
 // Degree-20 support-size-six necessary modular filters.
-// Exact integer / finite-field arithmetic only; the final five supports are
-// then excluded by the valuation/Taylor argument in sparse_five_support.md.
+// Exact integer / finite-field arithmetic only; the 14 survivors are a
+// necessary-condition frontier and are not excluded by the size-five proof.
 const choose=(n,k)=>{let x=1n;for(let j=1;j<=k;j++)x=x*BigInt(n-j+1)/BigInt(j);return Number(x)};
 function pairGcd(n,a,b,p){
  const mod=x=>((x%p)+p)%p,trim=f=>{while(f.length&&f.at(-1)===0)f.pop();return f},mono=(c,e)=>mod(c)===0?[]:[...Array(e).fill(0),mod(c)];
