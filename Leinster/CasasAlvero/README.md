@@ -140,8 +140,8 @@ An exact SymPy scan for every support triple and all three assignments in
 degrees 5 through 24 tested 26,565 cases and found no positive-degree rational
 gcd. A second recurrence-based scanner
 [scripts/scan_three_support_two_witness_modular.py](scripts/scan_three_support_two_witness_modular.py)
-uses modular certificates: per-degree local runs through degree 60 cover
-1,365,378 cases with no uncertified case. The Gauss-lemma criterion and the
+uses modular certificates: per-degree local runs through degree 70 cover
+2,593,503 cases with no uncertified case. The Gauss-lemma criterion and the
 pending full CI rerun are recorded in ATTACK-001.md.
 
 For degree 20, the three-distinct-nonzero-witness case is now also excluded
