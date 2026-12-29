@@ -156,3 +156,49 @@ For the marked order \(k=q\), the \(t=0,j=0\) term has valuation \(b=v_p(u)\). F
 because the lowest \(a\) base-\(p\) digits of \(qu-j\) are exactly those of \(q-j\). Thus the \(t=0,j\ge1\) terms are unit multiples of the elementary symmetric coefficients \(e_j\); the \(t\ge1\) terms are the within-\(B\) corrections, with \(v(h_t)>0\).
 
 For \(s=1\), there is only one extra-root coefficient \(e_1=\gamma\), which is why the order-\(q\) marker pins its valuation exactly. For \(s=2\), the marker can involve both \(e_1\) and \(e_2\) at the same valuation, as the displayed degree-30 example shows. Formula (2) is the appropriate starting point for a higher-order argument: it preserves the whole excess-root polynomial and the within-block corrections, rather than replacing them by individual root valuations.
+
+
+## A first symmetric-moment dichotomy
+
+The exact expansion gives a useful conditional strengthening for every \(s<q\), not just \(s=2\). Let
+\[
+x=\min_{1\le \ell\le s}v(\gamma_\ell),
+\qquad b=v_p(u)>0,
+\]
+and assume \(g_{q,\beta}=0\) at a root \(\beta\in B\), as above. If
+\[
+x>\frac b2,
+\]
+then
+\[
+\boxed{v(e_1)=b,\qquad
+\overline{e_1/p^b}=\overline{u/p^b}\,\bar\beta.}
+\tag{3}
+\]
+Here \(e_1=\sum_\ell\gamma_\ell\) is the first elementary symmetric coefficient of the excess-root multiset.
+
+**Proof.** For \(j\ge2\), every summand in \(e_j\) is a product of \(j\) excess roots, so
+\[
+v(e_j)\ge jx>b.
+\tag{4}
+\]
+In (2) at \(k=q\), the \(t=0,j=0\) term has valuation exactly \(b\). The \(t=0,j=1\) term is a unit times \(e_1\), because
+\(\binom{qu-1}{q-1}\equiv1\pmod p\). Every \(t=0,j\ge2\) term has valuation \(>b\) by (4).
+
+For \(t\ge1,j=0\), the binomial coefficient is \(\binom{qu}{q-t}\), whose valuation is at least \(b+1\), since \(1\le q-t<q\); also \(v(h_t)>0\). For \(t\ge1,j=1\), the term has valuation strictly greater than \(v(e_1)\), because \(h_t\) has positive valuation and the remaining factors are integral. For \(t\ge1,j\ge2\), (4) again makes the term's valuation \(>b\).
+
+If \(v(e_1)<b\), the \(t=0,j=1\) term is therefore the unique term of least valuation in \(g_{q,\beta}\). If \(v(e_1)>b\), the \(t=0,j=0\) term is uniquely least. Both contradict \(g_{q,\beta}=0\); hence \(v(e_1)=b\). Dividing (2) by \(p^b\) and reducing modulo the maximal ideal now leaves just the \(t=0,j=0,1\) terms. The exact binomial residues
+\[
+\overline{\binom{qu}{q}/p^b}=\overline{u/p^b},
+\qquad
+\overline{\binom{qu-1}{q-1}}=1
+\]
+give the second assertion of (3). \(\square\)
+
+Thus the excess-root problem has a genuine dichotomy:
+\[
+\boxed{\min_\ell v(\gamma_\ell)\le b/2
+\quad\text{or}\quad
+v(e_1)=b\text{ with the prescribed first-lift residue}.}
+\]
+The degree-30 shadow above lies exactly on the first branch: \(x=b/2\), and \(e_1,e_2\) both have valuation \(b\). The lemma does not control the low-depth branch, nor does the first symmetric moment alone imply a contradiction. To continue, one needs higher equations that control the successive \(e_j\) when several excess roots lie at depth at most \(b/2\).
