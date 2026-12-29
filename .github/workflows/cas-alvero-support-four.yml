@@ -65,3 +65,31 @@ jobs:
         with:
           name: casas-alvero-support-four-123-u${{ matrix.u }}
           path: artifacts/support-four-123-u${{ matrix.u }}.csv
+
+
+  support-four-124-family:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        u: [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install exact-algebra dependency
+        run: python -m pip install "sympy==1.14.0"
+      - name: Check support-four family script syntax
+        run: python -m py_compile Leinster/CasasAlvero/support_four_124_family.py Leinster/CasasAlvero/support_four_123_family.py
+      - name: Exclude support {1,2,4,u} in the generic branch
+        run: |
+          mkdir -p artifacts
+          python Leinster/CasasAlvero/support_four_124_family.py --case ${{ matrix.u }} > artifacts/support-four-124-u${{ matrix.u }}.csv
+      - name: Upload support certificate
+        uses: actions/upload-artifact@v4
+        with:
+          name: casas-alvero-support-four-124-u${{ matrix.u }}
+          path: artifacts/support-four-124-u${{ matrix.u }}.csv
