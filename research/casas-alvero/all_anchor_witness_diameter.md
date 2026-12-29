@@ -113,6 +113,8 @@ For the small skeleton \(W_\alpha\) above, \(\alpha\in W_\alpha\), so (6) applie
 
 ## 4. Product-formula consequence
 
+The number-field reduction is legitimate for a hypothetical complex counterexample. Fix its finite root-multiplicity list and one witness-root label for each derivative order. Write the roots as variables, define \(f(X)=\prod_i(X-a_i)^{m_i}\), impose the polynomial equations \(H_kf(a_{i(k)})=0\), and impose pairwise distinctness using inverse variables. This is a finite-type system over \(\mathbb Q\) with a complex point, hence its defining ideal is proper and has a point over \(\overline{\mathbb Q}\) by the weak Nullstellensatz. Thus a hypothetical counterexample yields an algebraic one with the same fixed incidence pattern.
+
 Let \(L\) be a number field containing the roots and witnesses. For a finite set \(S\subset L\) with at least two elements write \(D_S(v)=\operatorname{diam}_v(S)\), and define its homogeneous diameter height by
 \[
 h_{\rm diam}(S)=\sum_v\frac{n_v}{[L:\mathbb Q]}\log D_S(v),\quad n_v=[L_v:\mathbb Q_v],
