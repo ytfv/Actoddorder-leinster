@@ -411,3 +411,28 @@ For every assignment, the equations are homogeneous in \((a,b,s)\), and the grev
 **Conclusion:** the sole six-root profile \((1,1,2,5,5,6)\) is now excluded, conditional on the upstream profile classification, p-adic integral-model transfer, and multiplicity bound. The separate 776-orbit unrestricted witness-assignment Groebner job remains as an independent audit; do not report it as passed until its four shards complete.
 
 This does **not** solve the degree-20 Casas–Alvero case or the unrestricted conjecture. The broader support-size/valuation frontier and the applicability proofs recorded above remain open. The p=5/p=19 40-set census remains a reproducible intermediate checkpoint, not the current bottleneck for the six-root profile.
+
+
+## S1 C=0 valuation-two chart: next-order elimination (29 December 2026)
+
+The first mixed-lift census leaves four leading charts when the exceptional
+root has valuation \(v_\pi(\Delta)=2\). The new
+[next-order audit](degree20_seven_S1_C0_next_order_audit.md), with its
+standard-library recurrence verifier and unit tests, reconstructs \(h_2/19\)
+and \(f(1)/19\) through total degree three and the coefficient
+\(c_2/19\) of the common root factor. It then imposes the next \(\pi\)-adic
+digit of the residual-root equation and the centroid equation.
+
+This eliminates three of the four leading charts:
+- masks 1 and 6 fail for both possible ratios \(F/B=\pm1\);
+- mask 11 forces \(F/B=-1\), contradicting \((F/B)^2=-1\).
+
+Only mask 14 survives this order:
+\[
+u_3=0,\quad u_{10}=u_{12}=u_{14}=\Delta,\quad F=0,
+\quad \eta_0/B^2=6,\qquad \Delta=\pi^2\eta.
+\]
+This is only a next-order necessary-condition calculation. The remaining
+mask-14 chart, including the exact-zero versus higher-valuation choice for
+the \(F=0\) witness, still needs higher \(\pi\)-adic terms. Therefore S1,
+degree 20, and the unrestricted conjecture are not claimed solved.
