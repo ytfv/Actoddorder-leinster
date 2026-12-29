@@ -116,3 +116,8 @@ Reproduce with:
     python research/casas-alvero/degree20_p5_p17_Mge4_filter.py --csv /tmp/degree20-p5-p17-Mge4.csv
 
 The script is standard-library Python and checks the profile counts and table totals. Its assumptions are explicitly limited to the cited p-adic normalisation lemma, the maximum-multiplicity bound, and the simple-centroid result.
+
+
+## Literature inputs
+
+The p-adic integrality/normalisation used in Section 1 is Jandhyala's Lemma 2.1. The global degree-20 multiplicity cap M <= 6 used by the p=5 profile analysis is Theorem B of the same preprint: V. Jandhyala, *Root multiplicities of hypothetical Casas–Alvero counterexamples: degree twenty and the degrees 8p^a* (20 December 2026), https://hexagonmath.org/2612.04894v1. The simple-centroid input used in Section 4 is proved separately in research/casas-alvero/degree20_p19_simple_root.md.
