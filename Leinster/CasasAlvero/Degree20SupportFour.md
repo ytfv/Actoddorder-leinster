@@ -4,7 +4,7 @@
 
 ## 1. General setup
 
-Use the centroid-centred normal form. The centroid-simple-root reduction in [Degree20CentroidSimpleRoot.md](Degree20CentroidSimpleRoot.md), conditional on Jandhyala's valuation-integrality lemma, gives \(a_1\ne0\). Therefore every support-four polynomial has the form
+Use the centroid-centred normal form. The self-contained centroid-simple-root proof in [Degree20CentroidSimpleRoot.md](Degree20CentroidSimpleRoot.md), including its valuation-and-integrality lemma proved from the weak Nullstellensatz and coefficient recurrence, gives \(a_1\ne0\). Therefore every support-four polynomial has the form
 \[
 P(x)=x^{20}+A x+B x^s+C x^t+D x^u,
 \qquad 2\le s<t<u\le18,
