@@ -7,11 +7,25 @@ from degree20_m15_six_root_slice import (
     MULTIPLICITIES,
     VARIABLES,
     canonical_witness_orbits,
-    exact_generators,
+    elementary_difference_polynomial,
     root_coordinates,
     run_exact_exclusion,
-    elementary_difference_polynomial,
 )
+
+
+def canonicalise(assignment):
+    relabel = {}
+    next_label = 2
+    out = []
+    for root in assignment:
+        if root < 2:
+            out.append(root)
+        else:
+            if root not in relabel:
+                relabel[root] = next_label
+                next_label += 1
+            out.append(relabel[root])
+    return tuple(out)
 
 
 class DegreeTwentyM15SixRootSliceTests(unittest.TestCase):
@@ -19,46 +33,39 @@ class DegreeTwentyM15SixRootSliceTests(unittest.TestCase):
         reps = set(canonical_witness_orbits())
         self.assertEqual(len(reps), 151)
         for assignment in itertools.product(range(6), repeat=4):
-            # The canonical representative must be represented in the orbit set.
-            from degree20_m15_six_root_slice import canonical_witness_orbits
-            def canon(a):
-                relabel = {}
-                next_label = 2
-                out = []
-                for root in a:
-                    if root < 2:
-                        out.append(root)
-                    else:
-                        if root not in relabel:
-                            relabel[root] = next_label
-                            next_label += 1
-                        out.append(relabel[root])
-                return tuple(out)
-            self.assertIn(canon(assignment), reps)
+            self.assertIn(canonicalise(assignment), reps)
 
     def test_centroid_and_hasse_difference_identity(self):
-        x, y, z = VARIABLES
         roots = root_coordinates()
+        zero = sp.Poly(0, *VARIABLES, domain=sp.QQ)
         centroid = sum(
             (m * root for m, root in zip(MULTIPLICITIES, roots)),
-            sp.Poly(0, *VARIABLES, domain=sp.QQ),
+            zero,
         )
-        self.assertEqual(centroid, sp.Poly(0, *VARIABLES, domain=sp.QQ))
+        self.assertEqual(centroid, zero)
 
         T = sp.Symbol("T")
+        coefficient_field = sp.QQ.frac_field(*VARIABLES)
         for j, multiplicity in enumerate(MULTIPLICITIES):
-            shifted = T**multiplicity
+            # Multiply as univariate polynomials over QQ(x,y,z). This avoids
+            # expanding a large multivariate expression before extraction.
+            shifted = sp.Poly(T**multiplicity, T, domain=coefficient_field)
             for ell, other_mult in enumerate(MULTIPLICITIES):
                 if ell != j:
-                    shifted *= (roots[j].as_expr() - roots[ell].as_expr() + T) ** other_mult
-            shifted = sp.Poly(sp.expand(shifted), T, domain=sp.QQ.frac_field(x, y, z))
+                    factor = sp.Poly(
+                        T + roots[j].as_expr() - roots[ell].as_expr(),
+                        T,
+                        domain=coefficient_field,
+                    )
+                    shifted *= factor**other_mult
             for derivative_order in (15, 16, 17, 18):
-                direct = shifted.coeff_monomial(T**derivative_order)
+                direct = shifted.nth(derivative_order)
                 encoded = elementary_difference_polynomial(
                     roots, j, 20 - derivative_order
                 )
                 self.assertEqual(
-                    sp.cancel(direct - encoded.as_expr()), 0,
+                    sp.cancel(direct - encoded.as_expr()),
+                    0,
                     (j, derivative_order),
                 )
 
