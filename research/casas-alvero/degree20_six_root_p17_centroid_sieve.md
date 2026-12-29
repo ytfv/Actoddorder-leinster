@@ -17,46 +17,46 @@ Assume a hypothetical characteristic-zero Casas–Alvero polynomial of degree 20
 The p-adic realization used in the general modular root-profile sieve specializes the root labels and their Hasse-derivative incidences to an algebraic closure of `F_17`. Normalize two distinct root labels to have distinct residues. The reduction `F` is then a nontrivial degree-20 Hasse-CA polynomial. Each root of `F` corresponds to a nonempty block of the six original root labels; its multiplicity is the sum of the multiplicities in that block. There are at most six such residue blocks.
 
 The coefficient-vanishing lemma in `ModularSupport.lean`, applied after translating any residue root to zero, says that each residue-block weight `w` satisfies
-[
-inom{20}{w}
-otequiv0pmod {17}.
-]
+\[
+\binom{20}{w}
+\not\equiv 0\pmod{17}.
+\]
 Since `20 = 1\cdot17+3`, Lucas's theorem gives
-[
+\[
 w\in\{1,2,3,17,18,19,20\}.
-]
+\]
 There are at least two residue blocks, so weight 20 is impossible. If every block had weight at most 3, six blocks could carry total weight at most 18. Hence some block has weight 17, 18, or 19.
 
 ## The large block has weight exactly 17
 
 Write the large block as a root `alpha` of multiplicity `w > 3`. The Lucas support of a degree-`20` Hasse-CA polynomial in characteristic 17 gives
-[
+\[
 F(X)=X^{17}A(X)+B(X),qquad \deg A=3,\quad \deg B\le3
-]
+\]
 after the chosen normalization of coefficients. Translating `alpha` to zero, the degree-at-most-three term `alpha^{17}A+B` has a zero of order greater than three, hence is identically zero. Therefore
-[
+\[
 F(X)=(X-\alpha)^{17}A_\alpha(X),qquad \deg A_\alpha=3.
-]
+\]
 
 If `w > 17`, then `alpha` is also a root of `A_alpha`. In characteristic 17 the Hasse product rule gives
-[
+\[
 F^{[17+j]}=A_\alpha^{[j]},qquad j=1,2.
-]
+\]
 Every root of `F` is then a root of `A_alpha`. Since `F` is Hasse-CA, `A_alpha` would be a degree-three Hasse-CA polynomial with at least two distinct roots.
 
 That is impossible in characteristic 17. If a cubic has three distinct roots, its first Hasse derivative is nonzero at each of them. If it has exactly two distinct roots, its multiplicities are 2 and 1, and its second Hasse derivative is nonzero at both roots (the two values are nonzero multiples of their difference, since 2 and 3 are nonzero in characteristic 17). Thus a degree-three Hasse-CA polynomial has only one distinct root. This contradicts the two distinct residue roots of `F`.
 
 Consequently the large block cannot have weight 18 or 19. It has weight exactly 17, and the remaining blocks have total weight 3. Their only possible positive multiplicity patterns are
-[
+\[
 (3),\qquad(2,1),\qquad(1,1,1).
-]
+\]
 
 ## Track the distinguished centroid root
 
 The characteristic-zero centroid is the unique root of the Hasse derivative of order 19, and is itself a root of the polynomial. Its labelled root therefore reduces to a root of `F` which is the unique root of `F^{[19]}`: the leading coefficient of that linear derivative is
-[
-inom{20}{19}=20\equiv3\pmod {17}.
-]
+\[
+\binom{20}{19}=20\equiv3\pmod {17}.
+\]
 
 Writing `F=(X-alpha)^{17} A_alpha`, we have `F^{[19]}=A_alpha^{[2]}`. The three possible factorizations place its unique root as follows.
 
