@@ -1,0 +1,32 @@
+name: Casas-Alvero Lean certificates
+on:
+  push:
+    branches: [research/casas-alvero]
+    paths:
+      - 'research/casas-alvero/**/*.lean'
+      - 'research/casas-alvero/*.lean'
+      - '.github/workflows/casas-alvero-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: casas-alvero-lean
+  cancel-in-progress: true
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch Mathlib cache
+        run: lake exe cache get
+      - name: Compile exact certificates
+        run: |
+          set -e
+          find research/casas-alvero -name '*.lean' -print0 | while IFS= read -r -d '' file; do
+            lake env lean "$file"
+          done
