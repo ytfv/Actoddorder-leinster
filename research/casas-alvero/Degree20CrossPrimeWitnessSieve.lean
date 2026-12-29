@@ -277,4 +277,20 @@ theorem hasseDeriv_comp_affine_eval
     hTaylor, Polynomial.comp_C_mul_X_coeff, Polynomial.taylor_coeff]
   ring
 
+
+/-- Over a field, a nonzero affine scale preserves and reflects Hasse
+    derivative zeroes at corresponding points. -/
+theorem hasseDeriv_comp_affine_eval_eq_zero_iff
+    {K : Type*} [Field K] (f : K[X]) (a b x : K) (k : ℕ)
+    (ha : a ≠ 0) :
+    (Polynomial.hasseDeriv k
+      (f.comp (Polynomial.C a * Polynomial.X + Polynomial.C b))).eval x = 0
+      ↔
+    (Polynomial.hasseDeriv k f).eval (a * x + b) = 0 := by
+  rw [hasseDeriv_comp_affine_eval]
+  simp [ha]
+
+#print axioms hasseDeriv_comp_affine_eval
+#print axioms hasseDeriv_comp_affine_eval_eq_zero_iff
+
 end CasasAlvero
