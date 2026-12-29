@@ -689,3 +689,6 @@ Extended [critical_witness_lift_independent_audit.md](critical_witness_lift_inde
 At the first index \(\ell=p^s\), Lucas instead gives \(\binom N{p^s}=u\ne0\), forcing \(\bar b_{qp^s}=0\). Also \(P_{qp^s}(1)=1\) and \(P_{qp^s}(0)=0\) in the residue field, so the witness must reduce to the heavy class \(0\). The same argument yields the full family \(q r p^s\) for \(\binom ur\ne0\), as detailed in §6. The actual witnesses can still be different original labels; a cluster-level interpolation inequality is needed to combine them.
 
 This precisely explains the frontier between the already-proved \(\delta\ge2q\) and the unresolved higher range. It is a residue/Appell constraint, not a contradiction or a proof of the unrestricted conjecture.
+
+
+The all-light Appell branch below the first heavy marker is now proved unique: if all \(q\ell\) witnesses for \(1\le\ell<p^s\) reduce to the light residue \(1\), the triangular identities \(P_{q\ell}(1)=0\) force \(\bar b_{q\ell}=(-1)^\ell\). At \(\ell=p^s\), coefficient comparison forces \(\bar b_{qp^s}=0\), so \(P_{qp^s}(1)=1\); the light branch must end and the witness is heavy. Added to §7 of critical_witness_lift_independent_audit.md. Higher p-adic digits and simultaneous interpolation across the resulting heavy-class witnesses remain unresolved.
