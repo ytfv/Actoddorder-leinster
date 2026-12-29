@@ -82,7 +82,7 @@ A common solution \((u,v)\) of \(H=\Psi=\Omega=0\) forces
 
 ## 3. Finite-field certificate criterion
 
-Fix a prime \(p\) not dividing the leading coefficient in (3). Factor
+Fix a prime \(p\) not dividing the leading coefficient of \(\Psi\) in (3) or the leading coefficient \(-\binom{20}{c}\) of \(H\) as a polynomial in \(v\). The polynomial \(\Omega\) is monic of degree \(c\). These conditions preserve the declared degrees of both polynomials in the resultant after reduction modulo \(p\). Factor
 \[
 \overline{\Psi}(u)=\gamma\prod_i q_i(u)^{e_i}
 \quad\text{in }\mathbb F_p[u],
@@ -156,10 +156,10 @@ This is a meaningful narrowing of the degree-20 search, not a solution: support 
 - Software: SymPy 1.14.0; Python 3.11 or later.
 - Arithmetic: exact integer arithmetic, finite fields, and quotient finite fields only.
 - Search: every 3-element support in the reverse-indexed degree-20 range was visited.
-- Prime choice: the script skips any prime that makes the leading coefficient (3) vanish modulo \(p\); it tries a fixed documented list and records which prime succeeds.
-- Audit output: --csv certificates.csv prints one record per support, including the prime, factor degrees of \(\overline\Psi\), and gcd degrees in each extension field.
+- Prime choice: the script skips any prime that makes either the leading coefficient of \(\Psi\) or the leading coefficient of \(H\) vanish modulo \(p\); it tries a fixed documented list and records which prime succeeds.
+- Audit output: --csv certificates.csv prints one record per support, including the prime, both preserved leading-coefficient residues, factor degrees of \(\overline\Psi\), and gcd degrees in each extension field.
 
-The degree-20 three-witness conclusion is only as reproducible as this implementation. The mathematical criterion is stated above so that the quotient-field gcds can be independently checked or replaced by a computer-algebra certificate. A future formal proof should ideally turn the finite table into independently verifiable certificates (or a Lean formalisation of the resultant/gcd checks).
+The degree-20 three-witness conclusion is only as reproducible as this implementation. The mathematical criterion is stated above so that the quotient-field gcds can be independently checked or replaced by a computer-algebra certificate. The scanner rejects a prime dividing either leading coefficient, and the CSV records both residues. For the reported primes 1009 and 1013, the values \(-\binom{20}{c}\) are nonzero modulo the prime for every \(2\le c\le19\). A future formal proof should ideally turn the finite table into independently verifiable certificates (or a Lean formalisation of the resultant/gcd checks).
 
 ## 7. Literature provenance
 
