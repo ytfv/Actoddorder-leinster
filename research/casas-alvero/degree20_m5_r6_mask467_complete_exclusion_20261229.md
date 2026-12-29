@@ -29,7 +29,15 @@ For clarity, the two linear forms above can be recovered directly from the speci
 \[
 b_i(q)=b_i^{(0)}+q\,b_i^{(1)}+O(q^2).
 \]
-All coefficients in this expansion are integers. Descending the recurrence gives the following constant terms:
+All coefficients in this expansion are integers.
+
+First, this gives the outer Newton scale without assuming a proportional \(p=17\) reduction. For this mask the free witnesses reduce to zero modulo the maximal ideal, so \(b_5\equiv b_5^{(0)}\equiv0\pmod{19}\), while \(b_6\equiv b_6^{(0)}\equiv15\pmod{19}\). Exact multiplicity five gives \(b_5\ne0\). Write \(A_i=\binom{20}{i}/19\) and \(g(X)=f(X)/X^5\). Then
+\[
+g(X)=19\sum_{i=5}^{18}A_i b_i X^{i-5}+X^{14}(X-20).
+\]
+Its coefficient valuations have the following constraints: the constant coefficient \(19A_5b_5\) has valuation at least \(2\); the coefficient of \(X\), \(19A_6b_6\), has valuation exactly \(1\); coefficients of \(X^2,\ldots,X^{13}\) have valuation at least \(1\); and coefficients of \(X^{14},X^{15}\) are units. The Newton polygon therefore has an edge from \((1,1)\) to \((14,0)\) of horizontal length \(13\), giving thirteen roots of valuation \(1/13\). There is one additional root of valuation at least \(1\), from the possible edge between degrees \(0\) and \(1\), and one unit root reducing to \(20\equiv1\). Thus the outer roots used below have \(v_{19}(q)=1/13\), and at most one nonzero root can occur deeper in the zero-residue disc. This is the scale used in the phase/Hensel analysis.
+
+Descending the recurrence gives the following constant terms:
 \[
 \begin{array}{c|rrrrrrrrrrrrrr}
 i&5&6&7&8&9&10&11&12&13&14&15&16&17&18\\ \hline
