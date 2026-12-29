@@ -1,134 +1,70 @@
-# Archimedean witness-diameter bound (29 December 2026)
+# Independent exact audit of the archimedean witness-diameter estimate
 
-**Status:** Unconditional all-degree estimate for an arbitrary complex Casas–Alvero polynomial. It is a new comparison lemma for the global-height route, not a solution of the unrestricted conjecture. The accompanying exact-arithmetic audit checks the coefficient majorant in degrees through 120; the mathematical proof below is analytic and does not depend on that finite check.
+**Status:** The current base branch now contains the all-degree archimedean estimate in all_anchor_witness_diameter.md, Section 3, as well as its product-formula consequence in Section 4. This file is therefore **not a claim of a new theorem**. It records an independent coefficient normalization and exact arithmetic cross-check, added on an isolated branch after the parallel result appeared upstream.
 
-## 1. Statement
+## 1. Independent recurrence
 
-Let \(f\in\mathbb C[X]\) be monic and nontrivial Casas–Alvero of degree \(n\ge2\). Choose one root \(\alpha\) of \(f\), and, for each \(1\le k<n\), choose a root \(\beta_k\) common to \(f\) and its \(k\)-th derivative. (The chosen witnesses need not be distinct.) Put
+Translate a monic CA polynomial at an anchor root:
 \[
-\mathcal W=\{\alpha,\beta_1,\ldots,\beta_{n-1}\},\qquad
-D=\operatorname{diam}(\mathcal W)
- =\max_{u,v\in\mathcal W}|u-v|.
+P(Z)=Z^n+\sum_{j=1}^{n-1}c_jZ^j.
 \]
-Then \(D>0\), and every root \(\gamma\) of \(f\) satisfies
+Choose a common-root witness \(\beta_k\) for derivative order \(k\), put \(d_k=\beta_k-\alpha\), and let \(D\) be the diameter of the anchor and all chosen witnesses. The Hasse derivative equation gives
 \[
-\boxed{|\gamma-\alpha|\le 3nD.}
+c_k=-\sum_{j=k+1}^n\binom jk c_jd_k^{j-k},\qquad |d_k|\le D.
 \]
-In particular,
+With \(A=3nD/2\), descending induction gives
 \[
-\boxed{\operatorname{diam}(\operatorname{Roots}(f))\le6nD.}\tag{1}
+|c_k|\le A^{n-k}.
 \]
-
-The estimate is independent of the number of distinct roots, their multiplicities, and the chosen witness assignment.
-
-## 2. Proof
-
-Translate by \(\alpha\) and write
+The single-step contraction is
 \[
-P(Z)=f(\alpha+Z)=Z^n+\sum_{j=1}^{n-1}c_jZ^j.
+\sum_{s=1}^{n-k}\binom{k+s}{s}\left(\frac{D}{A}\right)^s
+\le\sum_{s=1}^{n-k}\frac{(2/3)^s}{s!}<1.
 \]
-For each \(k\), let \(d_k=\beta_k-\alpha\). Since \(\beta_k\) is a root of the \(k\)-th derivative, the \(k\)-th Hasse derivative vanishes at \(d_k\):
+The last inequality follows from
 \[
-0=P^{[k]}(d_k)=\sum_{j=k}^n\binom jk c_jd_k^{j-k}.
+\frac23+\frac29+\sum_{s=3}^\infty 2(1/3)^s=1
 \]
-Here Hasse and ordinary derivative vanishing are equivalent in characteristic zero. Isolating the \(j=k\) term gives the triangular recurrence
+and the strict inequality \(s!>2^{s-1}\) for \(s\ge3\).
+
+This gives the same root-radius estimate as the current base-branch proof: every root is within \(3nD\) of the anchor, and the full complex root diameter is at most \(6nD\).
+
+## 2. Exact equivalence with the base-branch normalization
+
+The current all-anchor note uses the binomially normalized reverse Taylor expansion
 \[
-c_k=-\sum_{j=k+1}^n\binom jk c_jd_k^{j-k},
-\qquad 1\le k<n. \tag{2}
+f(\alpha+Z)=\sum_{k=0}^n\binom nk b_kZ^{n-k}.
 \]
-By definition of \(\mathcal W\), \(|d_k|\le D\).
-
-First \(D\ne0\): if \(D=0\), all \(d_k=0\), and descending induction in (2) gives \(c_{n-1}=\cdots=c_1=0\). Then \(f=(X-\alpha)^n\), contrary to nontriviality.
-
-Set \(A=3nD/2\). We prove by descending induction that
+Its positive majorant is
 \[
-|c_k|\le A^{n-k}\qquad(1\le k\le n),
+A_0=1,\qquad A_k=\sum_{j=0}^{k-1}\binom kj A_j.
 \]
-where \(c_n=1\) is the base case. Suppose the estimate is known for \(j>k\), and put \(m=n-k\). From (2),
+If \(B_n=1\) and
 \[
-\begin{aligned}
-|c_k|
-&\le\sum_{s=1}^{m}\binom{k+s}{k}|c_{k+s}|D^s\\
-&\le A^m\sum_{s=1}^{m}\binom{k+s}{s}\left(\frac{D}{A}\right)^s\\
-&\le A^m\sum_{s=1}^{m}\frac{(2/3)^s}{s!}
- < A^m. \tag{3}
-\end{aligned}
+B_k=\sum_{j=k+1}^n\binom jk B_j,
 \]
-For the third line, \(k+s\le n\) gives
-\(\binom{k+s}{s}\le n^s/s!\), and \(D/A=2/(3n)\).
-For completeness, the strict numerical inequality is elementary:
+then the two recurrences are related exactly by
 \[
-\sum_{s=1}^{\infty}\frac{(2/3)^s}{s!}
-<
-\frac23+\frac29+\sum_{s=3}^{\infty}2\left(\frac13\right)^s
-=\frac23+\frac29+\frac19=1.
+B_{n-k}=\binom nk A_k\qquad(1\le k<n).
 \]
-Indeed \(s!\ge2^{s-1}\) for \(s\ge3\), with strict inequality, and the tail is bounded by the displayed geometric series. This proves (3) for every \(k\).
+Thus the two coefficient inductions are the same recurrence under index reversal and binomial rescaling. The accompanying script checks this identity, both majorant inequalities, and the finite one-step contractions using only integers and rational numbers.
 
-Now let \(z=\gamma-\alpha\) for any root \(\gamma\). If \(|z|>2A=3nD\), then \(q=A/|z|<1/2\). The root equation and (3) imply
-\[
-1
-=\left|\sum_{k=1}^{n-1}\frac{c_k}{z^{n-k}}\right|
-\le\sum_{m=1}^{n-1}q^m
-<\frac{q}{1-q}<1,
-\]
-a contradiction. Therefore every root lies in the closed disk of radius \(3nD\) about \(\alpha\), proving (1).
+## 3. Exact audit
 
-No root-count, multiplicity, geometric-convexity, or p-adic hypothesis is used.
-
-## 3. Global-height consequence
-
-Assume the roots of \(f\) and the selected witnesses are algebraic, and let \(K\) be a number field containing them. Write
-\[
-\Delta_v=\operatorname{diam}_v(\operatorname{Roots}(f)),\qquad
-D_v=\operatorname{diam}_v(\mathcal W)
-\]
-at each place \(v\) of \(K\), with the usual normalized local weights
-\(w_v=[K_v:\mathbb Q_v]/[K:\mathbb Q]\).
-
-At an archimedean place, (1) gives
-\[
-1\le\frac{\Delta_v}{D_v}\le6n.
-\]
-At a non-archimedean place, the already formalized all-anchor witness-radius recurrence in AllAnchorWitnessDiameter.lean gives the stronger equality
-\[
-\Delta_v=D_v.
-\]
-In fact, that recurrence puts every root in the \(D_v\)-ball about the anchor; the ultrametric inequality then puts all pairs of roots at distance at most \(D_v\), while \(\mathcal W\) is itself a subset of the root set.
-
-Consequently, for the corresponding homogeneous diameter heights,
-\[
-h_{\rm roots}=\sum_vw_v\log\Delta_v,\qquad
-h_{\mathcal W}=\sum_vw_v\log D_v,
-\]
-we obtain the degree-uniform comparison
-\[
-\boxed{0\le h_{\rm roots}-h_{\mathcal W}\le\log(6n).}\tag{4}
-\]
-The upper bound uses \(\sum_{v\mid\infty}w_v=1\). The two heights, and their difference, are invariant under a common affine scaling by the product formula.
-
-The algebraicity assumption is no extra restriction when applying this to a hypothetical fixed-degree counterexample: choose a finite root-label witness assignment, encode the common-root equations and the nonvanishing of all root differences as a finite polynomial system over \(\mathbb Q\), and use the weak Nullstellensatz to obtain an algebraic point whenever the system has a complex point.
-
-## 4. Interaction with the p-adic cluster lower bound
-
-The existing padic_cluster_depths.md gives a lower bound \(L(n;m_1,\ldots,m_r)\) for \(h_{\rm roots}\) from the nested prime-power clusters, where \(m_i\) are the distinct-root multiplicities. Combining it with (4) transfers that bound to the same marked witness set:
-\[
-h_{\mathcal W}\ge L(n;m_1,\ldots,m_r)-\log(6n). \tag{5}
-\]
-This is a useful strengthening of the old comparison, which had no archimedean control at all: the discrepancy between the full-root and marked-witness diameter heights is now at most logarithmic in the degree, uniformly in the distinct-root count.
-
-## 5. Exact remaining obstacle
-
-Equation (5) is still a lower bound, not a contradiction. The research checkpoint has no upper bound for \(h_{\mathcal W}\) in terms of \(n\) and the multiplicities. The product formula for each individual difference does not give such an upper bound for the height of the maximum over all marked witness differences: the pair attaining the maximum may vary from place to place. The archimedean estimate controls only the ratio of the two local diameters, not the absolute size of either one.
-
-Thus this argument closes one part of the global-height gap but does not close the unrestricted conjecture. The remaining task is to prove a degree-controlled upper bound for the marked witness-diameter height, or to derive a further coupled lift identity that contradicts the p-adic lower bound. Neither is established here.
-
-## 6. Reproducibility and formalization status
-
-Run the following command:
+Running
 
     python3 research/casas-alvero/archimedean_witness_diameter_audit.py
 
-The script uses only Python's standard library and exact integer/rational arithmetic. It checks the induction majorant and the finite normalized sums for all \(2\le n\le120\). This is a consistency audit, not the proof of the all-degree estimate; the all-degree proof is Section 2.
+checks all 7,140 pairs \((n,k)\) with \(2\le n\le120\). Every assertion is exact:
+- the ordinary-coefficient descending recurrence is bounded by \((3n/2)^{n-k}\);
+- the normalized recurrence is bounded by \((3/2)^k k!\);
+- the two recurrences agree under the displayed binomial transformation;
+- every finite contraction sum is strictly less than one.
 
-The current execution environment has no lean/lake executable, so I have not added an uncompiled Lean file or claimed a new Lean verification. The non-archimedean input cited above is the existing AllAnchorWitnessDiameter.lean; formalizing the archimedean induction in Lean remains open.
+The largest observed diagnostic value of \(B_k^{1/(n-k)}/n\) is approximately \(1.344565407404\), at \((n,k)=(120,111)\). This floating-point value is reported only as a diagnostic; it is not used in any assertion.
+
+## 4. Scope and outstanding global obstruction
+
+The p-adic equality of full-root and complete-witness diameters and the archimedean factor \(6n\) are already recorded in all_anchor_witness_diameter.md. The separate witness_diameter_height_scale_audit.md further proves that the currently recorded coarse cluster lower bound is below \(\log(6n)\), so that lower bound cannot overcome the archimedean loss. This audit does not improve that inequality and does not solve the height problem.
+
+The outstanding issue remains an upper bound for the absolute projective height of the marked witness skeleton, or a new algebraic relation forcing a contradiction. No such bound is proved here. No new Lean verification is claimed; the local environment used for this audit has no lean/lake executable.
