@@ -160,3 +160,10 @@ The boundary normalization and operator identity are unconditional. The missing 
 subject also to the centroid constraint inherited from f. The exact recurrence (4) and matrix (6) retain all witness labels; no residue-profile or row-count shortcut is being substituted for them.
 
 No general multipoint interpolation theorem has been proved, no Lean formalization has been completed, and no full Casas–Alvero proof or counterexample is claimed.
+
+
+When the chosen boundary root is itself a maximum-multiplicity root (m=M), the existing per-node load theorem [boundary_max_witness_load_bound.md](boundary_max_witness_load_bound.md) adds the exact restriction
+\[
+m_i+\#\{s:c_s=c_i\}\le d
+\]
+for every interior root c_i of multiplicity m_i. This is a useful extra constraint on (6), but its sum over nodes does not force a contradiction. When no maximum root is on the boundary, the first M−m entries of the marked sequence are all the same interior maximum root A; the remaining entries are high-order witnesses. Both cases are retained in the unconditional reduction above.
