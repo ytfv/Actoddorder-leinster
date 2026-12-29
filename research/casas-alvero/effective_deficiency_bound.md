@@ -73,3 +73,24 @@ Each falling-factorial ratio is the explicit polynomial product of the remaining
 Over \(\mathbb Q(T)\) the ideal must be the unit ideal: if the generic fiber were nonempty, its projection to the complex degree line would be dense constructible and hence cofinite. A sufficiently large prime value of \(T\) would then give a genuine nontrivial prime-degree CA polynomial, contradicting the established theorem. A terminating exact Gröbner-basis computation over \(\mathbb Q(T)\) thus yields a Nullstellensatz certificate \(1=\sum R_i E_i\). Clearing its finitely many denominators gives a nonzero polynomial \(D_\delta(T)\in\mathbb Q[T]\) that vanishes at every integer candidate degree \(n>\delta\).
 
 For each deficiency, enumerate those finitely many integer roots and solve the specialized equations by exact elimination. Every retained characteristic-zero witness system is a genuine counterexample (for the fixed root-count question, also check the count of distinct roots). Thus for any fixed root-count bound \(R\), there is a provably terminating procedure which either excludes all such counterexamples or finds a genuine example. This strengthens non-effective finiteness; it does not give a uniform algorithm that terminates in the no-counterexample case when \(R\) is unbounded.
+
+
+## Simpler explicit degree bound from prime-power divisors
+
+There is an elementary way to bound the degrees, avoiding even symbolic elimination. Let \(\delta=n-\max m_i\ge1\). After translating a root of maximal multiplicity to zero, write \(f=X^{n-\delta}Q(X)\), \(Q=X^\delta+a_1X^{\delta-1}+\cdots+a_\delta\), \(a_\delta\ne0\). Suppose a prime power \(p^e\) divides \(n\) and \(p^e>\delta\). Algebraize the finite system of roots, witnesses and nonvanishing constraints over \(\overline{\mathbb Q}\) by the weak Nullstellensatz, and scale by a nonzero root of maximal \(p\)-adic absolute value in an embedding into \(\overline{\mathbb Q}_p\), so every root/witness is integral and one nonzero root is a unit.
+
+For each \(1\le j\le\delta\), evaluate the Hasse derivative of order \(n-j\) at a chosen integral witness \(w_j\):
+\[
+0=\sum_{i=0}^j\binom{n-i}{j-i}a_i w_j^{j-i},\quad a_0=1.
+\]
+Lucas's theorem gives \(\binom nj\equiv0\pmod p\) for \(1\le j\le\delta<p^e\). Inducting on \(j\), all remaining summands except \(a_j\) vanish in the residue field, so every \(a_j\) reduces to zero. Then \(Q\) reduces to \(X^\delta\), contradicting the existence of a nonzero unit root.
+
+Hence every prime power dividing \(n\) is at most \(\delta\). In particular,
+\[
+n\mid\operatorname{lcm}(1,2,\ldots,\delta).
+\]
+Combining with the proven tensor recurrence deficiency bound \(B_r=\frac{rD(D-1)}2-r+2\), \(D=(r-1)^r\), gives the explicit bound
+\[
+\boxed{n\le\operatorname{lcm}(1,\ldots,B_r)}.
+\]
+If \(B_r=0\), no nontrivial example with \(r\) roots exists. The elementary prime-power multiplicity restriction may be established prior work, but its combination with the tensor recurrence supplies an effective resolution of the bounded-root finiteness problem in this argument. For growing degrees, \(B_r\le r^{2r+1}\) and \(\operatorname{lcm}(1,\ldots,B_r)\le B_r!\) imply \(r=\Omega(\log\log n/\log\log\log n)\) along any hypothetical unbounded sequence.
