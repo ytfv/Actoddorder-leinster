@@ -37,3 +37,20 @@ For each of the 14 supports, normalize \(r_{19}=1\). The other five support-inde
 The script [size6_two_value.py](size6_two_value.py) checks all \(14\cdot31=434\) nonempty assignments. For each it forms the integer polynomials \(F(x)=f(1)\) and \(J(x)=f(x)\), then finds a prime for which both degrees are preserved and their reductions are coprime. This proves no such assignment can occur over characteristic zero. The certificate primes are 1009 for 433 assignments and 1013 for the remaining one.
 
 Therefore the five remaining support-index witnesses cannot all lie in \(\{1,x\}\) for any single value \(x\). Equivalently, at least **two distinct values other than 1** must occur among those five witnesses. The argument does not prove three distinct non-1 values; that stronger statement would be an overcount. This is a stronger local restriction, but it does not yet eliminate the 14 supports.
+
+
+## Further reduction: five supports remain
+
+For each of the 14 supports, compute the constant \(H_2(1)/19\) and the linear gradient of \(G=f(1)/19\) in the five independent witness shifts. Nine supports have \(H_2(1)/19\ne0\). Their Newton polygon gives 17 shifted roots of valuation \(1/17\), whose leading residues are a common scalar times \(\mu_{17}\subset\mathbb F_{19^8}\).
+
+The exact linear equation from \(G=0\), combined with the already certified requirement of at least three distinct non-1 witnesses, eliminates three supports immediately. For the remaining six \(H_2\)-unit supports, the forced active-root patterns and the quadratic Taylor part of \(G\) give a contradiction in every case. The computations are in [size6_h2_unit_exclusion.py](size6_h2_unit_exclusion.py); it verifies the irreducible degree-eight field model, the root-of-unity enumeration, the Taylor gradients, and all quadratic evaluations.
+
+Thus all nine \(H_2\)-unit supports are excluded. The remaining five supports have \(H_2(1)/19=0\):
+\[
+\begin{aligned}
+&(2,4,10,12,18,19),\quad (2,4,10,17,18,19),\\
+&(3,4,9,10,12,19),\quad (3,4,10,13,18,19),\\
+&(4,10,16,17,18,19).
+\end{aligned}
+\]
+These five require higher-order Newton/Taylor analysis; no degree-20 conclusion follows yet.
