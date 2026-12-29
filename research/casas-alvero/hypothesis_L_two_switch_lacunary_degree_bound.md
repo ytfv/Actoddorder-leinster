@@ -17,3 +17,12 @@ m≤k−1+(4s/log2)[log2+(2k+d+1)log n]≤20d²log n.
 If m<20d² this last bound trivially holds. Therefore every hypothetical configuration in this family has
 n≤21d² log n≤21d³ log d.
 When m=L p^a,a≥3,d<p and p≥401, n/log n>p³/(3log p)>21p²>21d², impossible. More generally p^(a−2)/(a log p)>21 suffices. This excludes unbounded exponent families but not arbitrary two-switch words or full L. No novelty guarantee beyond independent derivation.
+
+## Sharper explicit n<1001 d² proof (06:36 UTC, audited)
+First B(α) is actually p-adic unit for every potential repeated root, independent of radius: B(t) modp =(-1)^(m+1)[1−(1−t)^d]/t by Lucas, t=α=1−v. If this vanishes, v̄^d=1; F_d(v̄)=0 yields v̄^(d−1)=1 hence v̄=1, excluded. Therefore B(α)≠0 always; no common factor issue. Previous radius bounds still useful for |B'/B|.
+
+Assume m≥1000d², k<d and write r0=k/(m−k+1)<1/2000. Let v=1−α. Every conjugate of v algebraic integer degree s≤d−2. Repeated-root relation α A'(α)/A(α)=m+1+α B'(α)/B(α) because A(α)=−α^(m+1)B(α)≠0. Suppose house R_α≤2. For any conjugate |v|≥1 with (k−1)log|v|≥100r0, the dominant a_k(v−v^k) term has relative magnitude≥1−exp(−100r0)≥50r0, while inferior terms <3r0, so |A|≥47r0 |a_k||v|^k. Further |A'|≤(k+1)/(1−r0)|a_k||v|^(k−1)<2k |a_k||v|^(k−1). Thus |α A'/A|≤4k/(47r0)<m/10. B coefficient ratios≥(m+2)/(d−1)>6 give |α B'/B|≤2 Σ_{j≥1}j(2/6)^j≤1.5, contradiction. Therefore all v conjugates have log max(1,|v|)<100r0/(k−1)≤210/m. If v noncyclotomic, Dimitrov house≥2^(1/(4s)) gives m≤840s/log2<1212d, impossible m≥1000d². If v cyclotomic, v=1 means α=0 simple endpoint, primitive sixth implies α primitive sixth excluded above; otherwise some |1−v|≥√2. Then Rα≥√2.
+
+If √2≤Rα≤ R_B/3 where R_B=(m+2)/(d−1) lower coefficient ratio, geometric tail |B(α)|≥B0/2. Root equation Rα^(m+1−k)≤2L_A ⇒ m≤k−1+[log2+(2k+d+1)log n]/(.5 log2) < d+2+(6/log2)d log(2m). This contradicts m≥1000d²: ratio RHS/m decreases in m, at threshold its maximum over d≥3 is <0.03 (log(2000d²)/d decreasing). This covers Rα≤2 cyclotomic v and Rα≥2 to R_B/3.
+If Rα>R_B/3≥m/(3d), log Rα≥.5 log m and log n≤1.5 log m. Integer norm bound from preceding proof gives m<d²+3(d²−1)<4d², contradiction.
+Thus m<1000d² and n<1001d². Equivalently d>sqrt(n/1001), an all-degree restriction within m=L p^a,d<p,k<d two-switch family. In particular sufficiently large exponent a≥3,p≥1001 impossible. Constants and actual characteristic-zero/p-adic assumptions independently audited. Still no general Hypothesis L or CA proof.
