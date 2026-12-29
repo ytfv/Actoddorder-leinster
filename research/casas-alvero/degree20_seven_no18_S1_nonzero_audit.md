@@ -1,6 +1,6 @@
-# Degree 20, seven-support S1: exclude the nonzero-a residue branch
+# Degree 20, seven-support S1: exact nonzero-a residue calculation
 
-**Status:** exact exclusion of the \(a\ne0\) first-order branch only. The \(a=0\) branch remains open; this is not an exclusion of S1 as a whole, and it does not prove the degree-20 case.
+**Status:** exact finite-field calculation for the \(a\ne0\) first-order branch. Its promotion to a characteristic-zero exclusion is conditional on a common-integral-root-polynomial Hensel bridge that is not established here. The \(a=0\) branch also remains open.
 
 Let
 \[
@@ -29,10 +29,13 @@ shows that its only solutions are
 a=c=d.
 \]
 In the branch under consideration \(a\ne0\), write this common residue as
-\(u\). Since \(u\) is a simple root of \(Q\), the simple-root Hensel
-uniqueness theorem implies that the **actual** witness shifts at the three
-support positions corresponding to \(a,c,d\) are equal, not merely equal
-modulo the uniformizer.
+\(u\). The finite calculation proves that \(u\) is a simple root of
+\(Q\). To conclude that the **actual** three witness shifts coincide, one
+still needs to prove that they are roots of one and the same integral local
+polynomial whose reduction is \(Q\). The script does not construct that
+polynomial or establish the required root-cluster correspondence; the
+simple-root Hensel uniqueness lemma alone does not supply those hypotheses.
+See [the Hensel-bridge audit](degree20_seven_no18_S1_hensel_bridge.md).
 
 ## Why the raw quadratic term is valid on this branch
 
@@ -48,14 +51,16 @@ G_2={}&14a^2+3ab+11ac+16ad+8b^2\\
 \end{aligned}
 \]
 The exact integer coefficients of the linear terms in \(b,e,f\) are
-divisible by 19. Once the actual \(a,c,d\) shifts are equal, their combined
-linear coefficient is also divisible by 19, because
-\(14+12+12=38\equiv0\pmod {19}\). Thus every linear contribution to \(G\)
-has valuation at least \(1+1/16=17/16\), whereas the quadratic term has
-valuation \(2/16\). Terms of degree at least three have valuation at least
-\(3/16\). Consequently the coefficient at order \(2/16\) is exactly
-\(G_2\) evaluated on the first-order residues: no omitted first Hensel
-correction can cancel it on the \(a\ne0\) branch.
+divisible by 19. **Conditional valuation step.** If the common-polynomial Hensel bridge
+holds, the actual \(a,c,d\) shifts are equal, and their combined linear
+coefficient is divisible by 19 because
+\(14+12+12=38\equiv0\pmod {19}\). The coefficients of the linear terms
+in \(b,e,f\) are already divisible by 19. Under that hypothesis, linear
+contributions have valuation at least \(1+1/16=17/16\), while the
+quadratic term has valuation \(2/16\) and higher terms have valuation at
+least \(3/16\). Then the order-\(2/16\) coefficient is exactly \(G_2\).
+Without the common-polynomial bridge this valuation comparison is not
+justified for the actual lifts.
 
 Substituting \(a=c=d=u\) gives
 \[
@@ -69,12 +74,15 @@ equations and no two-distinct-residue restriction. Exact arithmetic in
 17\cdot18^3=99\,144
 \]
 assignments with \(u\ne0\), and the displayed expression is nonzero in
-every case. This contradicts \(G=0\).
+every case. This proves nonvanishing of the **finite-field quadratic residual** on
+all 99,144 assignments. It yields a characteristic-zero contradiction
+only after the conditional valuation step above is established.
 
 The reproducible checker is
 [degree20_seven_no18_S1_nonzero_audit.py](degree20_seven_no18_S1_nonzero_audit.py);
-it independently checks the finite field, the complete residue set, the
-centroid fibre, the recurrence-derived \(G_1,G_2\), and all 99,144 values.
+it checks the finite field, the complete residue set, the centroid fibre,
+the recurrence-derived \(G_1,G_2\), and all 99,144 values. It does not
+construct the shared local polynomial required by the Hensel argument.
 
 ## Remaining branch
 
