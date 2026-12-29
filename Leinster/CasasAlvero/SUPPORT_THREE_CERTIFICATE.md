@@ -113,7 +113,7 @@ From the repository root, run:
     python -m pip install sympy==1.14.0
     python run_support_three_certificate.py
 
-The runner launches one generator process for each \(r=1,\ldots,16\), writes the CSV, and runs the independent verifier. The GitHub Actions job uploads the CSV as a build artifact. SymPy is required for the exact generator; the CSV verifier itself uses only the Python standard library.
+The generator is run independently for each minimum support index r=1,...,16. In GitHub Actions these are sixteen separate matrix jobs, and the assembly job downloads the sixteen block CSVs, combines them, and runs the independent verifier. For a local reproduction, run the generator once for each r in a fresh Python process, writing support_three_r1.csv through support_three_r16.csv, then run: `python run_support_three_certificate.py --input-dir . --output degree20_support_three_certificates.csv`. SymPy is required for the exact generator; the assembly and CSV verifier use only the Python standard library.
 
 ## What this does not prove
 
