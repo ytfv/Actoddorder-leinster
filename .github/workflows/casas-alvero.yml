@@ -27,14 +27,16 @@ concurrency:
 
 jobs:
   python-regressions:
-    name: Exact finite-field regression tests
+    name: Exact algebraic and finite-field regression tests
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run exact Hasse-derivative tests
+      - name: Install exact algebra dependency
+        run: python -m pip install "sympy==1.14.0"
+      - name: Run exact algebraic and Hasse-derivative tests
         run: python -m unittest discover -s research/casas-alvero -p "test_*.py" -v
 
   lean-build:
