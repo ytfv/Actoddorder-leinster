@@ -14,10 +14,11 @@ class DegreeTwentyMultiplicityProfileTests(unittest.TestCase):
             self.assertEqual(sum(profile), 20)
             self.assertGreaterEqual(len(profile), 4)
             self.assertLessEqual(max(profile), 6)
+            self.assertGreaterEqual(max(profile), 2)
             self.assertEqual(tuple(sorted(profile, reverse=True)), profile)
 
     def test_exact_count_from_the_multiplicity_bound(self):
-        # Theorem B of Jandhyala gives max multiplicity <= 6.
+        # Theorem B gives max multiplicity <= 6; order one forces a repeated root.
         # Degree 20 then forces at least ceil(20/6) = 4 distinct roots.
         self.assertEqual(len(list(multiplicity_profiles())), 281)
         self.assertEqual(
