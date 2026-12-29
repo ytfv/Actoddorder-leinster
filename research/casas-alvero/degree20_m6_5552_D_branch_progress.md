@@ -1,2 +1,16 @@
 # Mask5552 D branch progress 07:47 UTC
 Specialist exact first-digit exclusion of D(a)=0 branch a=1,b=14 nontrivial high tuples. All14 candidates used roots simple, zero exact, Jacobian full column rank and augmented inconsistent. Tuples (u,p,r): (14,15,0),(14,0,0),(14,1,15),(14,1,3),(14,14,3),(14,3,0),(1,8,14),(1,1,14),(1,0,11),(1,0,8),(1,8,17),(1,1,11),(1,8,root471),(1,8,root e81). Ranks equal variable counts [2,2,2,2,2,2,3,2,3,2,3,3,4,4], all augmented rank+1. Exact AD recurrence G0 gradient,G1 value + E1 gradient,E2 value; full rank rules out fractional correction. Need independent replay including extension polynomial encoding. /root/ghosh handles other D tuples; anchored norm high scan ongoing. No whole-mask closure, 11 provisional masks overall.
+
+## Other ten nontrivial D-branch tuples, exact first-digit replay by Ghosh specialist
+All H0 nonzero, used phases simple, zero exact and same labels exact. Tuple (a,b,u;p,r;s), variables other phases, Jacobian G rows then E/q, RHS mod19:
+(1,0,0;0,13;1), J[[6],[3]],rhs[5,15];
+(1,0,0;13,1;0) J[[6],[10]],rhs[5,1];
+(1,0,0;1,1;13) J[[6],[18]],rhs[5,18];
+(1,0,15;15,1;1) J[[13],[10]],rhs[0,16];
+(1,0,1;2,0;1) J[[13],[10]],rhs[15,0];
+(0,1,1;0,4;0), J[[17],[3]],rhs[10,0];
+(1,1,11;18,1;0), J[[1,0],[8,2],[0,10]],rhs[12,6,3];
+(1,1,11;18,11;11) J[[1,0],[8,2],[2,10]],rhs[12,6,0];
+(1,1,11;11,18;0) J[[1,0],[8,2],[10,3]],rhs[12,6,5];
+(1,1,5;5,0;0),J[[13],[10]],rhs[16,0].
+All inconsistent, full rank; recurrence E=-1+sum A_i b_i; P=sum A_i b_i q^(i-10) z^(i-6); G=(q−20)P−P(1)z^13(qz−20). Need trivial high/degenerate D enumeration and generic big block before whole mask closure. 
