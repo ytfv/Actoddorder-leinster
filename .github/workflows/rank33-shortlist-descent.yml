@@ -1,0 +1,57 @@
+name: Rank 33 shortlist descent
+on:
+  push:
+    branches: ["research/elliptic-rank-33"]
+    paths: [".github/workflows/rank33-shortlist-descent.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bound:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - family: "3897"
+            parameter: "310/209"
+            ainvs: "16019477752,850085031617033263380,9234355561153850577349624027500,175675507870203807475936928002541214700500,0"
+          - family: "3897"
+            parameter: "603/17"
+            ainvs: "97547342245,-863152179445010235186,-4264563347938564741831944193632,47783107377516848505867509363785450866240,0"
+          - family: "4239"
+            parameter: "462/685"
+            ainvs: "-147265778108,19000876087295518017312,-447768669243524742193384564752384,23965346190343823462289102868726357751562240,0"
+          - family: "4239"
+            parameter: "35/169"
+            ainvs: "-3400655714,-13174587658282247172,39186937489876893222228675648,32667890545051001897290153921663735392,0"
+          - family: "3900"
+            parameter: "237/730"
+            ainvs: "60441106996,-991406826396476918763,-9912061350784275577954192010784,190048520857762282186801558795308922387872,0"
+          - family: "3900"
+            parameter: "-5/12"
+            ainvs: "22740704,177192705821231,1750263913495970471012,7752970931222722289505168684,0"
+          - family: "848"
+            parameter: "-708/395"
+            ainvs: "5099137315,28748075312949257416272,912745393765018653780616157125440,144814588821904844497835434302780602221034496,0"
+          - family: "848"
+            parameter: "-234/17"
+            ainvs: "960710215,387538211407843122216,1223499032633949399078447385560,22502636210634623070306451020391307996160,0"
+    steps:
+      - name: Install pinned arithmetic tool
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends pari-gp libgmp-dev gmp-ecm
+          python -m venv /tmp/rankbound-env
+          /tmp/rankbound-env/bin/pip install 'git+https://github.com/rjain2470/rankbound@529546a4d003b8c81e3c2318f3a112cc3afb1db6'
+          gp --version
+      - name: Timed rank upper-bound computation
+        env:
+          CURVE: ${{ matrix.ainvs }}
+        run: |
+          /tmp/rankbound-env/bin/rankbound bound "$CURVE" --estimate
+          timeout 15m /tmp/rankbound-env/bin/rankbound bound "$CURVE"
+      - name: Report witness metadata
+        if: always()
+        run: find rankbound_work -name '*.witness.json.gz' -print -exec sha256sum {} \; 2>/dev/null || true
