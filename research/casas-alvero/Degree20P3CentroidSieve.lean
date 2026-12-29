@@ -17,6 +17,8 @@ namespace CasasAlvero
 
 open Polynomial
 
+open Polynomial
+
 /-- All set partitions of a list, with blocks ordered by their least element. -/
 def insertIntoOneBlock (x : Nat) : List (List Nat) → List (List (List Nat))
   | [] => []
@@ -57,7 +59,7 @@ def p3CentroidWeight (profile : List Nat) (partition : List (List Nat)) : Nat :=
   | some block => p3BlockMass profile block
 
 def p3RawAdmissible (profile : List Nat) (partition : List (List Nat)) : Bool :=
-  2 ≤ partition.length &&
+  decide (2 ≤ partition.length) &&
     (p3BlockWeights profile partition).all p3AllowedWeight
 
 /-- Nonzero coefficients in the centroid relation
@@ -154,13 +156,13 @@ theorem p3_two_block_11_9_fails :
 vanishes modulo 3 exactly when j < a or choose(b, j-a) is divisible by 3.
 This is the value of the j-th Hasse derivative at the root 0. -/
 def p3TwoBlockAtZeroHasseVanishing (a b j : Nat) : Bool :=
-  j < a || Nat.choose b (j - a) % 3 == 0
+  decide (j < a) || Nat.choose b (j - a) % 3 == 0
 
 /-- The coefficient of T^j in P(1 + T) = (1 + T)^a T^b
 vanishes modulo 3 exactly when j < b or choose(a, j-b) is divisible by 3.
 This is the value of the j-th Hasse derivative at the root 1. -/
 def p3TwoBlockAtOneHasseVanishing (a b j : Nat) : Bool :=
-  j < b || Nat.choose a (j - b) % 3 == 0
+  decide (j < b) || Nat.choose a (j - b) % 3 == 0
 
 /-- Every proper Hasse derivative of X^a (X - 1)^b has a common root
 among 0 and 1 exactly when one of the two endpoint coefficients vanishes
@@ -237,10 +239,67 @@ theorem p3_three_block_is_hasseCA :
   · exact ⟨1, p3_three_block_roots.2.1, h1⟩
   · exact ⟨2, p3_three_block_roots.2.2, h2⟩
 
+
+/-- Direct order-11 check for the two endpoints of X^11(X-1)^9. -/
+theorem p3_two_block_11_9_order_11_no_endpoint :
+    p3TwoBlockAtZeroHasseVanishing 11 9 11 = false ∧
+    p3TwoBlockAtOneHasseVanishing 11 9 11 = false := by
+  decide +kernel
+
+/-- The exact coefficient of T^j in T^a(T-1)^b, reduced modulo 3. -/
+def p3TwoBlockAtZeroHasseValue (a b j : Nat) : Nat :=
+  if j < a then 0 else
+    ((if (b - (j - a)) % 2 = 0 then 1 else 2) *
+      Nat.choose b (j - a)) % 3
+
+/-- The exact coefficient of T^j in (1+T)^a T^b, reduced modulo 3. -/
+def p3TwoBlockAtOneHasseValue (a b j : Nat) : Nat :=
+  if j < b then 0 else Nat.choose a (j - b) % 3
+
+theorem p3_two_block_11_9_order_11_values :
+    p3TwoBlockAtZeroHasseValue 11 9 11 = 2 ∧
+    p3TwoBlockAtOneHasseValue 11 9 11 = 1 := by
+  norm_num [p3TwoBlockAtZeroHasseValue, p3TwoBlockAtOneHasseValue]
+
+/-- The three-block residue survivor with centroid multiplicity 9. -/
+def p3ThreeBlockPolynomial : Polynomial (ZMod 3) :=
+  X ^ 9 * (X - C 1) * (X - C 2) ^ 10
+
+theorem p3_three_block_roots :
+    eval 0 p3ThreeBlockPolynomial = 0 ∧
+    eval 1 p3ThreeBlockPolynomial = 0 ∧
+    eval 2 p3ThreeBlockPolynomial = 0 := by
+  norm_num [p3ThreeBlockPolynomial]
+
+/-- Every proper Hasse derivative of X^9(X-1)(X-2)^10 vanishes
+at at least one of its three roots over F_3. -/
+theorem p3_three_block_endpoint_hasseCA :
+    ∀ k ∈ Finset.range 19,
+      eval 0 (hasseDeriv (k + 1) p3ThreeBlockPolynomial) = 0 ∨
+      eval 1 (hasseDeriv (k + 1) p3ThreeBlockPolynomial) = 0 ∨
+      eval 2 (hasseDeriv (k + 1) p3ThreeBlockPolynomial) = 0 := by
+  decide +kernel
+
+theorem p3_three_block_is_hasseCA :
+    ∀ k ∈ Finset.range 19,
+      ∃ r : ZMod 3,
+        eval r p3ThreeBlockPolynomial = 0 ∧
+        eval r (hasseDeriv (k + 1) p3ThreeBlockPolynomial) = 0 := by
+  intro k hk
+  rcases p3_three_block_endpoint_hasseCA k hk with h0 | h1 | h2
+  · exact ⟨0, p3_three_block_roots.1, h0⟩
+  · exact ⟨1, p3_three_block_roots.2.1, h1⟩
+  · exact ⟨2, p3_three_block_roots.2.2, h2⟩
+
 #print axioms p3_no_three_nonzero_coefficients
 #print axioms p3_patterns_are_classified
 #print axioms p3_first_six_force_9_11
 #print axioms p3_last_profile_patterns
+#print axioms p3_three_block_roots
+#print axioms p3_three_block_endpoint_hasseCA
+#print axioms p3_three_block_is_hasseCA
+#print axioms p3_two_block_11_9_order_11_no_endpoint
+#print axioms p3_two_block_11_9_order_11_values
 #print axioms p3_two_block_11_9_fails
 #print axioms p3_two_block_2_18_is_hasseCA_at_endpoints
 
