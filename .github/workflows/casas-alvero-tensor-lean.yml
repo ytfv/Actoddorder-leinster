@@ -1,7 +1,7 @@
 name: Casas-Alvero formalization suite
 on:
   push:
-    branches: [research/casas-alvero]
+    branches: [research/casas-alvero, assistant/casas-alvero-validation-20261229b]
     paths:
       - 'research/casas-alvero/*.lean'
       - '.github/workflows/casas-alvero-tensor-lean.yml'
@@ -9,7 +9,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: casas-alvero-formalization
+  group: casas-alvero-formalization-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   compile:
