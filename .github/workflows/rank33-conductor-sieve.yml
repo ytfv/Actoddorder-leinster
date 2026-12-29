@@ -1,0 +1,56 @@
+name: Rank 33 conductor-aware search
+on:
+  push:
+    branches: ["research/elliptic-rank-33"]
+    paths: [".github/workflows/rank33-conductor-sieve.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sieve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        include:
+          - family: "4239"
+            height: 30000
+            seed: 4501
+          - family: "3897"
+            height: 30000
+            seed: 4502
+          - family: "3900"
+            height: 30000
+            seed: 4503
+          - family: "848"
+            height: 30000
+            seed: 4504
+          - family: "8762"
+            height: 30000
+            seed: 4505
+          - family: "8838"
+            height: 10000
+            seed: 4506
+          - family: "8766"
+            height: 3000
+            seed: 4507
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install numeric packages
+        run: python -m pip install numpy sympy
+      - name: Calibrated conductor-aware sieve
+        working-directory: research/elliptic-rank-33
+        env:
+          F: ${{ matrix.family }}
+          H: ${{ matrix.height }}
+          S: ${{ matrix.seed }}
+        run: python conductor_sieve.py --family "$F" --height "$H" --seed "$S" --out "conductor-$F-$S.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: conductor-${{ matrix.family }}-${{ matrix.seed }}
+          path: research/elliptic-rank-33/conductor-*.json
+          retention-days: 5
