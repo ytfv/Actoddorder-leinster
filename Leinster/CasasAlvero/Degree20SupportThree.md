@@ -128,3 +128,72 @@ There are 596 systems after the multiplicity reduction. Symmetries or common eli
 This is a focused first attack on the \(|S|=3\) stratum in degree 20. It does **not** handle support sizes four and above, and it does not prove the multiplicity bound quoted above. A full degree-20 proof would still need to exclude every support size allowed by the established constraints, or derive a structural argument covering them uniformly.
 
 The key opportunity is that the degree-20 recycled-root theorem forces three distinct nonzero witnesses in this support-three case. That is additional information beyond the bare resultant equations and should be used rather than discarded.
+
+
+## 6. Triangular elimination: reduce each case to one univariate gcd
+
+The six-equation system has more structure than a generic five-variable system. The first two equations (the witness at 1) are linear in (A,B,C), and the last derivative equation (the witness at (w)) is linear in (C). This eliminates three coefficient variables explicitly.
+
+Put
+\[
+\alpha=\binom{s}{r},\quad
+\beta=\binom{20}{r},\quad
+\gamma=\binom{t}{r},\quad
+T=\binom{20}{t},\quad
+\delta=\binom{t}{s},\quad
+E=\binom{20}{s}.
+\]
+Since (s>r), we have (alpha-1\ne0). The equations at (u=1) are
+\[
+A+B+C=-1,\qquad A+\alpha B+\gamma C=-\beta.
+\]
+The derivative equation of order (t) at (w\ne0) is
+\[
+E_t(w):=\binom{20}{t}w^{20}+Cw^t=0,
+\]
+so
+\[
+C(w)=-T w^{20-t}.
+\]
+Substitution gives
+\[
+B(w)=\frac{1-\beta+(\gamma-1)C(w)}{\alpha-1},
+\qquad
+A(w)=-1-B(w)-C(w).
+\]
+Now (P(w)=0), after division by (w^r\ne0), becomes the single univariate equation
+\[
+F(w):=(1-T)w^{20-r}+A(w)+B(w)w^{s-r}=0.
+\]
+
+For the witness (v\) of derivative order (s), define
+\[
+\begin{aligned}
+G_0(v,w)&=v^{20}+A(w)v^r+B(w)v^s+C(w)v^t,\\
+G_1(v,w)&=\binom{20}{s}v^{20-s}+B(w)+\binom{t}{s}C(w)v^{t-s}.
+\end{aligned}
+\]
+The remaining two equations are exactly (G_0(v,w)=G_1(v,w)=0). Therefore every support-three counterexample with this ordered support gives
+\[
+F(w)=0,\qquad
+G(w):=\operatorname{Res}_v(G_0(v,w),G_1(v,w))=0.
+\]
+This is now a univariate common-root problem in (w). If
+\[
+\gcd_{\mathbb Q[w]}(F,G)=1,
+\]
+the support triple is excluded immediately, with an exact rational certificate.
+
+If the gcd is nonconstant, its roots are only candidates: one must still impose (w\ne0,1), (A(w)B(w)C(w)\ne0), and check that the common (v)-root is distinct from both (1) and (w). These exclusions can be handled by saturating the original two-variable ideal by
+\[
+w(w-1)A(w)B(w)C(w)(v-1)(v-w).
+\]
+In particular, do not count the already-used witnesses (1,w) as a third distinct active witness.
+
+**This is the preferred first implementation.** It replaces a five-variable saturated Gröbner computation by:
+1. explicit rational univariate polynomials (A(w),B(w),C(w),F(w));
+2. one resultant (G(w)) in the variable (v);
+3. an exact polynomial gcd in (mathbb Q[w]);
+4. a smaller saturation/check only for the exceptional triples where the gcd is nonconstant.
+
+The derivation uses no genericity assumption and is valid for every (1\le r<s<t\le18). It is an exact reduction, not yet a completed exclusion of the 596 triples.
