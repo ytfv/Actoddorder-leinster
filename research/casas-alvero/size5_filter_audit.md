@@ -45,3 +45,23 @@ Therefore the five outputs of the second stage are **not currently established a
 5. Re-run the exact enumeration only after the algebraic necessity proof is complete; independently check the resulting finite list.
 
 Until these steps are supplied, retain the reproducible first-stage count of 54 as a computational checkpoint, mark the second-stage count of five as exploratory only, and continue attacking the full five-support witness system without assuming a common witness residue.
+
+
+## Additional audit: the Taylor checker is also restricted
+
+The script `size5_taylor.py` is not an exhaustive verification of the five supports.
+
+After reduction modulo 19, the prime-plus-one coefficient obstruction leaves
+\[
+\bar f(X)=X^{20}+\bar a_{19}X.
+\]
+The unit-root normalization forces \(\bar a_{19}=-1\), so
+\[
+\bar f(X)=X^{20}-X=X(X-1)^{19},\qquad
+\overline{f^{[1]}}(X)=X^{19}-1=(X-1)^{19}.
+\]
+Consequently the common-root witness for derivative order 1 (the index \(m=19\)) must reduce to \(1\), not \(0\). In the one-variable gcd loop, however, `S=U+(19,)` and `range(1,16)` leave the fifth mask bit unset, so that loop assigns witness (0) to (m=19). It therefore checks a pattern that cannot be the normalized reduction of a CA polynomial.
+
+There is a second limitation: the gcd loop uses one common indeterminate for every selected nonzero witness. The reduction only says that these witnesses have residue (1); their higher-order (19)-adic lifts need not coincide. The multivariate Taylor section covers only the first three of the five supports and a small selection of witness-label patterns. Neither computation currently excludes the full five-support case.
+
+The Python file has been relabelled accordingly: its successful output is a restricted one-parameter computation, not an exhaustive CA certificate. A valid continuation must keep (r_{19}\equiv1\pmod{19}), allow independent lifts for all unit-residue witnesses, and handle all five support candidates and all 16 patterns for the other four witnesses.
