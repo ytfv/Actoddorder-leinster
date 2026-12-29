@@ -31,12 +31,12 @@ const prem=(f,g)=>{let r=f.slice(),iv=inv(g.at(-1));while(r.length>=g.length){le
 const pgcd=(f,g)=>{f=ptrim(f.slice());g=ptrim(g.slice());while(g.length){let r=prem(f,g);f=g;g=r}if(!f.length)return[];return ptrim(f.map(x=>x*inv(f.at(-1))))};
 const ppowmod=(f,e,g)=>{let r=[1];f=prem(f,g);while(e){if(e%2)r=prem(pmul(r,f),g);f=prem(pmul(f,f),g);e=Math.floor(e/2)}return r};
 const X=[0,1];
+const inv=x=>{for(let i=1;i<p;i++)if(mod(i*x)===1)return i;throw Error("inv")};
 if(ppowmod(X,19**8,h).join(",")!==X.join(",")||pgcd(h,psub(ppowmod(X,19**4,h),X)).length!==1)throw Error("Rabin irreducibility of h");
 const mu=[Array(8).fill(0)];mu[0][0]=1;
 for(let i=1;i<=17;i++){const prev=mu[i-1],a=[0,...prev],c=a[8];for(let j=0;j<8;j++)a[j]=mod(a[j]-c*h[j]);mu.push(a.slice(0,8))}
 if(mu[17].some((x,i)=>x!==(i===0?1:0)))throw Error("primitive17");
 if(new Set(mu.map(v=>v.join(","))).size!==17)throw Error("mu17 roots are not all distinct");
-const inv=x=>{for(let i=1;i<p;i++)if(mod(i*x)===1)return i;throw Error("inv")};
 let ranks=0;
 function rankCheck(idx){const A=mu.slice(0,17);let B=idx.map(i=>A[i].slice()),row=0;for(let j=0;j<8&&row<6;j++){const q=B.findIndex((v,k)=>k>=row&&v[j]);if(q<0)continue;[B[q],B[row]]=[B[row],B[q]];const z=inv(B[row][j]);for(let k=j;k<8;k++)B[row][k]=mod(B[row][k]*z);for(let i=row+1;i<6;i++)if(B[i][j]){const s=B[i][j];for(let k=j;k<8;k++)B[i][k]=mod(B[i][k]-s*B[row][k]);}row++}if(row!==6)throw Error("dependent");ranks++}
 function subsets(start,idx){if(idx.length===6){rankCheck(idx);return}for(let i=start;i<=17-(6-idx.length);i++)subsets(i+1,[...idx,i])}
