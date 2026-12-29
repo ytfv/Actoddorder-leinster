@@ -38,7 +38,9 @@ The witness restrictions leave exactly
 \]
 assignments for the four orders \(18,17,16,15\). For each assignment, the verifier constructs the four Hasse evaluation polynomials exactly, clears only nonzero rational denominators and integer contents, and computes a Gröbner basis over \(\mathbb Q[u,v,w]\) using SymPy's exact F5B implementation with graded reverse lexicographic order. Every reduced basis is \(\{1\}\).
 
-A uniform local replay using the same graded reverse lexicographic order checked all 24 ideals and returned {1} in every case. The four-shard Actions job repeats that exact check on pushes to the research branch.\n\nA unit ideal rules out a common complex solution for that witness assignment. Since a Casas–Alvero polynomial would have to realize one of the 24 assignments, the profile is excluded under the stated residue and transfer inputs.
+A uniform local replay using the same graded reverse lexicographic order checked all 24 ideals and returned {1} in every case. The four-shard Actions job repeats that exact check on pushes to the research branch.
+
+A unit ideal rules out a common complex solution for that witness assignment. Since a Casas–Alvero polynomial would have to realize one of the 24 assignments, the profile is excluded under the stated residue and transfer inputs.
 
 ## Scope and reproducibility
 
