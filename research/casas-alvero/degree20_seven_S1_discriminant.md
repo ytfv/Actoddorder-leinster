@@ -129,6 +129,15 @@ the converse repeated-root criterion, the exact second-derivative factor,
 the factorization and quintic irreducibility tests, the multiplicative
 orders, and the residue-degree divisibility.
 
-This is a refinement of the S1 local bridge, **not** an exclusion of S1 or a
-proof of degree 20 or of the unrestricted Casas–Alvero conjecture. The
-exceptional case \(C^{16}=15\) remains open.
+The companion [second-order exceptional-branch audit](degree20_seven_S1_exceptional_quadratic_audit.md)
+now excludes the case \(C^{16}=15\) under the root-cluster hypotheses: the
+additional first-order equation from \(f(1)=0\) forces four labels to the
+same simple residual root, and the corrected quadratic equation then has no
+solution for the two remaining labels. Thus the residual polynomial is
+squarefree in every remaining realizable local case covered by the bridge,
+and simple-root Hensel uniqueness applies.
+
+This still is **not** an exclusion of all S1 configurations or a proof of
+degree 20 or of the unrestricted Casas–Alvero conjecture. The remaining S1
+witness-residue configurations and their characteristic-zero applicability
+must still be audited.
