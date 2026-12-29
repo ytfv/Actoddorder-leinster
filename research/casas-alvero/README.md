@@ -9,9 +9,10 @@ The unrestricted characteristic-zero Casas–Alvero conjecture remains open. Thi
 
 ## Degree-20 p=5 branch
 
+- [degree20_p19_simple_root.md](degree20_p19_simple_root.md) derives that a hypothetical degree-20 counterexample has a simple root using the p=19 reduction and Jandhyala's integrality lemma.
 - [degree20_p5_low_multiplicity.md](degree20_p5_low_multiplicity.md) records the exact quartic resultant calculation and its three survivors.
 - [degree20_p5_low_multiplicity.py](degree20_p5_low_multiplicity.py) reproduces the finite-field calculation.
-- [degree20_p5_multiplicity_profiles.md](degree20_p5_multiplicity_profiles.md) derives the residue-cluster multiplicity constraints and records the 3,785 unordered marked profile types remaining after choosing a globally minimum-multiplicity root.
+- [degree20_p5_multiplicity_profiles.md](degree20_p5_multiplicity_profiles.md) derives the simple-root residue-cluster multiplicity constraints and records the 3,724 unordered marked profile types remaining.
 - [degree20_p5_multiplicity_profiles.py](degree20_p5_multiplicity_profiles.py) enumerates and checks those profiles using only the Python standard library.
 - [degree20_combined_constraints.md](degree20_combined_constraints.md) records the combined support, distinct-root, and multiplicity constraints.
 
@@ -32,7 +33,7 @@ python -m py_compile research/casas-alvero/degree20_p5_multiplicity_profiles.py
 python research/casas-alvero/degree20_p5_multiplicity_profiles.py
 ~~~
 
-The p=5 profile enumerator checks necessary residue-class constraints only. It does not establish that any profile lifts to characteristic zero, and it does not eliminate all profiles. The outstanding mathematical task is to couple the residue-class and witness constraints to the p=17 and p=19 local equations, or obtain a different rigorous exclusion.
+The p=5 profile enumerator checks necessary residue-class constraints only. It does not establish that any profile lifts to characteristic zero, and it does not eliminate all profiles. A new local witness analysis for the simple-root branch is still required; the high-multiplicity p=17/p=19 tables from Jandhyala's proof do not apply unchanged.
 
 ## External inputs and status
 
