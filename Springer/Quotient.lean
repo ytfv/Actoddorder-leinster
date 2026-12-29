@@ -1622,7 +1622,7 @@ lemma tower_den (s : ℚ) (k : ℕ) : (tower s k).den = s.den ^ (2^k) := by
   induction k with
   | zero => simp [tower]
   | succ k ih =>
-    rw [tower, Rat.sub_ofNat_den, Rat.den_pow, ih, pow_succ, pow_mul]
+    rw [tower, Rat.sub_ofNat_den, Rat.den_pow, ih, pow_succ (2 : ℕ) k, pow_mul]
 
 lemma tower_above {s : ℚ} (hs : 3 ≤ s) (k : ℕ) : (k : ℚ) + 3 ≤ tower s k := by
   induction k with
@@ -1639,7 +1639,7 @@ lemma tower_fixed (k : ℕ) : tower 2 k = 2 := by
 lemma tower_shift (s : ℚ) (k : ℕ) : tower s (k+1) = tower (s^2 - 2) k := by
   induction k with
   | zero => rfl
-  | succ k ih => rw [tower, ih, tower (s^2 - 2) (k+1)]
+  | succ k ih => rw [tower, ih]; rfl
 
 lemma cubic_integral (r : ℚ) (h : (r^3 - 3*r).den = 1) : r.den = 1 := by
   have d := Rat.add_den_dvd (r^3-3*r) (3*r)
@@ -1720,7 +1720,7 @@ lemma trace_tower (h : SpringerProperty G) (ρ : G →* CM 2) (g : G)
   induction k with
   | zero => simpa [tower] using hs
   | succ k ih =>
-    rw [tower, Rat.cast_sub, Rat.cast_pow, Rat.cast_ofNat, ih, pow_succ, pow_mul,
+    rw [tower, Rat.cast_sub, Rat.cast_pow, Rat.cast_ofNat, ih, pow_succ (2 : ℕ) k, pow_mul,
       map_pow ρ _ 2, pow_trace_two _ (det_one h ρ _)]
 
 /-- One exact power equation and two explicit height bounds. -/
@@ -1739,5 +1739,155 @@ theorem deep_root_trace (h : SpringerProperty G) {ρ : G →* CM 2} (hi : Irred 
 
 #print axioms deep_root_trace
 end RootTest
+end
+end Springer
+
+namespace Springer
+open Matrix
+noncomputable section
+namespace IntegralShears
+
+def J : S := ⟨!![0,-1;1,0], by simp [Matrix.det_fin_two]⟩
+
+variable {H : Subgroup S}
+
+lemma neg_one_mem (h : U 1 ∈ H) : U (-1) ∈ H := by
+  simpa using U_int_mem h (-1)
+
+lemma joint (hu : U 1 ∈ H) {a : S} (ha : a ∈ H)
+    (ha₀ : a 0 0 = 0) (ha₁ : a 1 0 = 1) : J ∈ H := by
+  have hd := determinant a
+  rw [ha₀, ha₁] at hd
+  have hb : a 0 1 = -1 := by linarith
+  have h : a * U (-1) = L * a := by
+    apply Subtype.ext
+    ext i j
+    simp only [coord]
+    fin_cases i <;> fin_cases j <;> simp [L,U,ha₀,ha₁,hb] <;> ring
+  have hl := H.mul_mem (H.mul_mem ha (neg_one_mem hu)) (H.inv_mem ha)
+  rw [h, mul_inv_cancel_right] at hl
+  have he : U (-1) * L * U (-1) = J := by
+    apply Subtype.ext
+    ext i j
+    simp only [coord]
+    fin_cases i <;> fin_cases j <;> norm_num [J, L, U]
+  rw [← he]
+  exact H.mul_mem (H.mul_mem (neg_one_mem hu) hl) (neg_one_mem hu)
+
+lemma int_mem (h : U 1 ∈ H) (m : ℤ) : U (m : ℚ) ∈ H := by
+  simpa using U_int_mem h m
+
+lemma reciprocal_mem (hu : U 1 ∈ H) {q : ℚ} (hq : U q ∈ H) :
+    U (1 / (q.den : ℚ)) ∈ H := by
+  have hg : Int.gcd q.num (q.den : ℤ) = 1 := by
+    simpa [Int.gcd_def] using q.reduced.gcd_eq_one
+  let r := Int.gcdA q.num (q.den : ℤ)
+  let s := Int.gcdB q.num (q.den : ℤ)
+  have e : (1 : ℤ) = q.num * r + (q.den : ℤ) * s := by
+    simpa [hg, r, s] using Int.gcd_eq_gcd_ab q.num (q.den : ℤ)
+  have eq : (1 : ℚ) = q.num * (r : ℚ) + q.den * (s : ℚ) := by exact_mod_cast e
+  have hd : (q.den : ℚ) ≠ 0 := by exact_mod_cast q.den_ne_zero
+  have hx : 1 / (q.den : ℚ) = (r : ℚ) * q + s := by
+    conv_rhs => rw [← Rat.num_div_den q]
+    field_simp
+    linear_combination eq
+  rw [hx, U_add]
+  exact H.mul_mem (U_int_mem hq r) (int_mem hu s)
+
+lemma root_mem (hu : U 1 ∈ H) (q : ℚ) (hq : U (q^2) ∈ H) : U q ∈ H := by
+  have h := reciprocal_mem hu hq
+  rw [Rat.den_pow, Nat.cast_pow] at h
+  have hd : (q.den : ℚ) ≠ 0 := by exact_mod_cast q.den_ne_zero
+  have he : ((q.num * (q.den : ℤ) : ℤ) : ℚ) * (1 / (q.den : ℚ)^2) = q := by
+    push_cast
+    calc
+      _ = (q.num : ℚ) / q.den := by field_simp
+      _ = q := Rat.num_div_den q
+  simpa only [he] using U_int_mem h (q.num * (q.den : ℤ))
+
+lemma upper (hu : U 1 ∈ H) (g : S) (hg : g ∈ H) (hc : g 1 0 = 0) :
+    U (g 0 0) ∈ H := by
+  have hd : g 0 0 * g 1 1 = 1 := by simpa [hc] using determinant g
+  have he : g * U 1 = U (g 0 0 ^ 2) * g := by
+    apply Subtype.ext
+    ext i j
+    simp only [coord]
+    fin_cases i <;> fin_cases j <;> simp [U, hc] <;>
+      first | ring1 | linear_combination -g 0 0 * hd
+  have hx := H.mul_mem (H.mul_mem hg hu) (H.inv_mem hg)
+  rw [he, mul_inv_cancel_right] at hx
+  exact root_mem hu _ hx
+
+/-- Integer row operations make the lower entry zero. Running the
+    Euclidean algorithm backwards recovers translations by both entries. -/
+lemma first_col_aux (hu : U 1 ∈ H) (hj : J ∈ H) (d : ℚ)
+    (n : ℕ) (a b : ℤ) (hb : b.natAbs = n) (g : S) (hg : g ∈ H)
+    (h₀ : g 0 0 = a / d) (h₁ : g 1 0 = b / d) :
+    U (g 0 0) ∈ H ∧ U (g 1 0) ∈ H := by
+  induction n using Nat.strong_induction_on generalizing a b g with
+  | h n ih =>
+    by_cases e : b = 0
+    · have hz : g 1 0 = 0 := by simp [h₁, e]
+      exact ⟨upper hu g hg hz, by rw [hz, U_zero]; exact H.one_mem⟩
+    let z := a / b
+    let f := J * (U ((-z : ℤ) : ℚ) * g)
+    have hf := H.mul_mem hj (H.mul_mem (int_mem hu (-z)) hg)
+    have f₀ : f 0 0 = (-b : ℤ) / d := by
+      simp only [f, coord]
+      simp [J, U, h₁]
+    have f₁ : f 1 0 = ((a % b : ℤ) : ℚ) / d := by
+      simp only [f, coord]
+      rw [Int.emod_def]
+      simp [J, U, h₀, h₁, z]
+      ring
+    have lt : (a % b).natAbs < n := by
+      have hp := Int.emod_nonneg a e
+      have hl := Int.emod_lt a e
+      omega
+    obtain ⟨hx,hy⟩ := ih _ lt (-b) (a%b) rfl f hf f₀ f₁
+    rw [f₀] at hx
+    rw [f₁] at hy
+    have hby : U (g 1 0) ∈ H := by simpa [h₁] using U_int_mem hx (-1)
+    refine ⟨?_, hby⟩
+    have eq : g 0 0 = ((a%b : ℤ) : ℚ) / d + (z : ℚ) * g 1 0 := by
+      rw [h₀, h₁, Int.emod_def]
+      simp only [z, Int.cast_sub, Int.cast_mul]
+      ring
+    rw [eq, U_add]
+    exact H.mul_mem hy (U_int_mem hby z)
+
+lemma first_col (hu : U 1 ∈ H) (hj : J ∈ H) (g : S) (hg : g ∈ H) :
+    U (g 0 0) ∈ H ∧ U (g 1 0) ∈ H := by
+  let x := g 0 0
+  let y := g 1 0
+  have hx : (x.den : ℚ) ≠ 0 := by exact_mod_cast x.den_ne_zero
+  have hy : (y.den : ℚ) ≠ 0 := by exact_mod_cast y.den_ne_zero
+  apply first_col_aux hu hj ((x.den : ℚ) * y.den) _
+    (x.num * (y.den : ℤ)) (y.num * (x.den : ℤ)) rfl g hg
+  · change x = _
+    push_cast
+    symm
+    calc
+      _ = (x.num : ℚ) / x.den := by field_simp
+      _ = x := Rat.num_div_den x
+  · change y = _
+    push_cast
+    symm
+    calc
+      _ = (y.num : ℚ) / y.den := by field_simp
+      _ = y := Rat.num_div_den y
+
+lemma entries (hu : U 1 ∈ H) (hj : J ∈ H) (g : S) (hg : g ∈ H)
+    (i j : Fin 2) : U (g i j) ∈ H := by
+  have fc (a : S) (ha : a ∈ H) : U (a i 0) ∈ H := by
+    fin_cases i
+    · exact (first_col hu hj a ha).1
+    · exact (first_col hu hj a ha).2
+  fin_cases j
+  · exact fc g hg
+  · simpa [coord, J] using fc (g * J) (H.mul_mem hg hj)
+
+#print axioms entries
+end IntegralShears
 end
 end Springer
