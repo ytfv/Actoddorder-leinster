@@ -36,7 +36,6 @@ EXPECTED_LABELS = {
     15: {"A", "B", "C", "F"},
 }
 
-# The p=5 partition has two interchangeable weight-five blocks.
 P5_SWAPPED = [
     (0, ["C", "A", "B", "F"]),
     (1, ["E"]),
@@ -48,14 +47,8 @@ def forced_witness_labels() -> dict[int, set[str]]:
     """Read the surviving five-prime label intersections and check the swap."""
     ordinary = intersections(P3_A, P17_A)
     swapped = intersections(P3_A, P17_A, P5_SWAPPED)
-    result = {
-        order: {LABELS[index] for index in ordinary[order]}
-        for order in ORDERS
-    }
-    swapped_result = {
-        order: {LABELS[index] for index in swapped[order]}
-        for order in ORDERS
-    }
+    result = {order: set(ordinary[order]) for order in ORDERS}
+    swapped_result = {order: set(swapped[order]) for order in ORDERS}
     assert result == EXPECTED_LABELS, (result, EXPECTED_LABELS)
     assert swapped_result == EXPECTED_LABELS, (swapped_result, EXPECTED_LABELS)
     return result
