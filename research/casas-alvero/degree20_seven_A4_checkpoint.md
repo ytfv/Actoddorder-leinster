@@ -21,3 +21,12 @@ P=3X17+X²−4X squarefree; factors X(X−1)(X4+6X3+6X2+4X+9)(X5+6X4−X3−X2�
 If any exceptional nonzero root exists, local residual quadratic Q=X²−4EX+12EF−6F² with E,F terminal local residues. If E≠0 normalize1: Q(E)=0 requires F≠0, Q(F)=0 then F=13, fails Q(1). E=0,F≠0 gives Q(F)=−5F²≠0, E=F=0 pure square cannot have local unit root. Thus e=f actual center, H2,H3 exact0. Normalize first earlier nonzero witness t; μ15 simple in F19[i]/(i²−2), R=0+μ15. First correction v=(D−1)r(r−1)/15. E·r=0 counts12,17,10,33; ≥2 distinct nonzero roots. Corrected G2+E·v zero only S2 r=(0,1,0,11,0,0), active a,c,e,f actual center. Then v=(0,0,0,2,0,0), G3=8,∇G2·v=16, sum5≠0.
 
 All four exact specialist branches reported complete. Independent audits required before count changes; in particular verify generic nonbase field orbit arguments and every repeated-root correction.
+
+
+## Independent audit completed at 05:00 UTC
+
+All four A4 exclusions pass. Generic degree17 branch: DDF gcd degree4, degree13 quotient \(X^{q^{13}}=X\) and no linear factor, hence irreducible; E relation base/nonbase canonical assignments counts1,37,1,68, all base Gquad fail except S4 [1,1,z,z], whose exact cubic independently reproduced \(8+14z+2z²+13z³\ne0\).
+
+e=0,f1 tensor K4×K5 independently checked 18 roots, E counts1,324,1,630, no nontrivial quadratic survivor. z0,e1 roots independently extracted K12×K5 via DDF/EDF, 17 roots, counts1,289,1,561, no nontrivials; exceptional zero residual treated by actual f/H2 equations. z1 GF19^6 root split exact, E counts67,256,73,496, simple-only55,196,61,378; corrected quadratic survivors0,12,0,12, every surviving E group cancels exactly and cubic nonzero. Repeated S1 quadratic corrections on all12 patterns checked over GF19² and no survivors; S3 all12 fail sign balance; S2/S4 sign-balanced patterns60,118, every actual root E weights cancel. Gquad zeros exactly reported three S2 and two S4; S2 gradients at repeated coords nonzero with independent amplitudes; S4 a=c exact, b same/opposite gives G3=8 or15/7. Terminal e=f=0 local Q argument independently checked, μ15 GF19² enumeration counts12,17,10,33, sole S2 nontrivial quadratic survivor, V=(0,0,0,2), cubic5.
+
+All four A4 masks therefore excluded by independent reconstruction under the established p19 normalization and type assumptions. **63 of 68 initial masks independently excluded, five remain** (three A5, one A6 and S4 pending independent exclusion). The full conjecture remains open.
