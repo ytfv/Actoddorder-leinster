@@ -19,13 +19,14 @@ f(X) = X^20 + sum_{m in S} a_m X^(20-m).
 
 Thus exponent support {r,s,t,u} corresponds to centred support {20-u,20-t,20-s,20-r}.
 
-The exact calculation covers five families:
+The exact calculation covers six families:
 
 - {r,s,t,u} = {1,2,3,u}, for u=4,...,18: 15 supports;
 - {r,s,t,u} = {1,2,4,u}, for u=5,...,18: 14 supports;
 - {r,s,t,u} = {1,2,5,u}, for u=6,...,18: 13 supports;
 - {r,s,t,u} = {1,2,6,u}, for u=7,...,18: 12 supports;
-- {r,s,t,u} = {1,2,7,u}, for u=8,...,18: 11 supports.
+- {r,s,t,u} = {1,2,7,u}, for u=8,...,18: 11 supports;
+- {r,s,t,u} = {1,2,8,u}, for u=9,...,18: 10 supports.
 
 In centred-support notation these are respectively:
 
@@ -33,9 +34,10 @@ In centred-support notation these are respectively:
 - S = {20-u,16,18,19}, with 20-u in {2,...,15};
 - S = {20-u,15,18,19}, with 20-u in {2,...,14};
 - S = {20-u,14,18,19}, with 20-u in {2,...,13};
-- S = {20-u,13,18,19}, with 20-u in {2,...,12}.
+- S = {20-u,13,18,19}, with 20-u in {2,...,12};
+- S = {20-u,12,18,19}, with 20-u in {2,...,11}.
 
-They are 65 of the binomial(18,4)=3,060 possible support-four sets.
+They are 75 of the binomial(18,4)=3,060 possible support-four sets.
 
 ## 2. Why the elimination covers every witness pattern
 
@@ -175,9 +177,31 @@ B = -6*c - 19 + (u-1)*T.
 
 For u=8 and u=18, direct exact rational resultants in orders 2 and 7 have degrees 25 and 20 and gcd 1. The full 11-case CI scan checks the same identities, degree data, and coincident-branch gcd for every u=8,...,18. A separate second-CAS audit remains desirable.
 
-## 8. Reproduction and scope
+## 8. Family {1,2,8,u}, 9 <= u <= 18
 
-Run the full 65-support scan from the repository root:
+For every one of these 10 supports, the exact calculation gives
+
+```
+Delta(z) = z*(z-1)^2*(z^5+2*z^4+3*z^3+4*z^2+5*z+6)
+gcd(Delta,A0,B0,C0) = z*(z-1)^2
+degree(R_2) = 616
+degree(R_8) = 496
+gcd(R_2,R_8) = z^32*(z-1)^64*(z^5+2*z^4+3*z^3+4*z^2+5*z+6)^12
+```
+
+At z=1, with T=binomial(20,u) and c=C, the equations give
+
+```
+D = -T
+A = 6*c + 18 - (u-2)*T
+B = -7*c - 19 + (u-1)*T
+```
+
+For each u=9,...,18, the remaining order-2 and order-8 resultants in QQ[c] have degrees 26 and 20 and gcd 1. The local exact-arithmetic audit recomputed both generic resultants, their gcd, the singular-consistency gcd, and the coincident-branch gcd for all ten exponents.
+
+## 9. Reproduction and scope
+
+Run the full 75-support scan from the repository root:
 
 ```sh
 python research/casas-alvero/degree20_support_four_high_exponent_families.py
@@ -198,4 +222,4 @@ python research/casas-alvero/degree20_support_four_high_exponent_families.py --j
 
 The implementation uses exact SymPy polynomial resultants and gcds over ZZ and QQ, and checks the Cramer identities and coincident-branch equations symbolically. The original 42-case calculation was separately rerun with direct rational resultants and gcds. The added 12-case and 11-case families are included in the exhaustive symbolic regression and CI run; a second computer-algebra system audit of these new families remains desirable.
 
-This direct characteristic-zero elimination excludes all witness patterns for these 65 support sets, including the three- and four-distinct-nonzero-witness cases. It is not conditional on Jandhyala's claimed multiplicity bound M<=6, and it does not rely on finite-field specialization. The other 2,995 support-four sets are addressed separately by the all-roots valuation descent and residual-support sieve in Attack 07 / Audit 07; support sizes five and above remain open in this research line, as does the unrestricted Casas-Alvero conjecture.
+This direct characteristic-zero elimination excludes all witness patterns for these 75 support sets, including the three- and four-distinct-nonzero-witness cases. It is not conditional on Jandhyala's claimed multiplicity bound M<=6, and it does not rely on finite-field specialization. The other 2,985 support-four sets are addressed separately by the all-roots valuation descent and residual-support sieve in Attack 07 / Audit 07; support sizes five and above remain open in this research line, as does the unrestricted Casas-Alvero conjecture.
