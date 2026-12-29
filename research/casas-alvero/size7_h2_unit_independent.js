@@ -22,11 +22,20 @@ const H2=S=>{let c=[[0,1]];for(let m of S.filter(x=>x!==19)) c.push([m,mod(-c.re
 const Ss=second.filter(S=>H2(S)!==0),zero=second.filter(S=>H2(S)===0);
 if(all.length!==31824||first.length!==1381||second.length!==68||Ss.length!==43||zero.length!==25)throw Error("census");
 const h=[1,7,9,10,15,10,9,7,1];
-// h irreducible: it divides Phi17, its degree is ord_17(19)=8.
+// Rabin certificate that h is irreducible of degree 8 over F_19.
+const ptrim=f=>{while(f.length&&mod(f.at(-1))===0)f.pop();return f.map(mod)};
+const padd=(f,g)=>ptrim(Array.from({length:Math.max(f.length,g.length)},(_,i)=>mod((f[i]||0)+(g[i]||0))));
+const psub=(f,g)=>ptrim(Array.from({length:Math.max(f.length,g.length)},(_,i)=>mod((f[i]||0)-(g[i]||0))));
+const pmul=(f,g)=>{if(!f.length||!g.length)return[];let r=Array(f.length+g.length-1).fill(0);for(let i=0;i<f.length;i++)for(let j=0;j<g.length;j++)r[i+j]=mod(r[i+j]+f[i]*g[j]);return ptrim(r)};
+const prem=(f,g)=>{let r=f.slice(),iv=inv(g.at(-1));while(r.length>=g.length){let k=r.length-g.length,t=mod(r.at(-1)*iv);for(let j=0;j<g.length;j++)r[j+k]=mod(r[j+k]-t*g[j]);ptrim(r)}return r};
+const pgcd=(f,g)=>{f=ptrim(f.slice());g=ptrim(g.slice());while(g.length){let r=prem(f,g);f=g;g=r}if(!f.length)return[];return ptrim(f.map(x=>x*inv(f.at(-1))))};
+const ppowmod=(f,e,g)=>{let r=[1];f=prem(f,g);while(e){if(e%2)r=prem(pmul(r,f),g);f=prem(pmul(f,f),g);e=Math.floor(e/2)}return r};
+const X=[0,1];
+if(ppowmod(X,19**8,h).join(",")!==X.join(",")||pgcd(h,psub(ppowmod(X,19**4,h),X)).length!==1)throw Error("Rabin irreducibility of h");
 const mu=[Array(8).fill(0)];mu[0][0]=1;
 for(let i=1;i<=17;i++){const prev=mu[i-1],a=[0,...prev],c=a[8];for(let j=0;j<8;j++)a[j]=mod(a[j]-c*h[j]);mu.push(a.slice(0,8))}
 if(mu[17].some((x,i)=>x!==(i===0?1:0)))throw Error("primitive17");
-if(mu.slice(1,17).some(v=>v.every((x,i)=>x===mu[0][i])))throw Error("not primitive");
+if(new Set(mu.map(v=>v.join(","))).size!==17)throw Error("mu17 roots are not all distinct");
 const inv=x=>{for(let i=1;i<p;i++)if(mod(i*x)===1)return i;throw Error("inv")};
 let ranks=0;
 function rankCheck(idx){const A=mu.slice(0,17);let B=idx.map(i=>A[i].slice()),row=0;for(let j=0;j<8&&row<6;j++){const q=B.findIndex((v,k)=>k>=row&&v[j]);if(q<0)continue;[B[q],B[row]]=[B[row],B[q]];const z=inv(B[row][j]);for(let k=j;k<8;k++)B[row][k]=mod(B[row][k]*z);for(let i=row+1;i<6;i++)if(B[i][j]){const s=B[i][j];for(let k=j;k<8;k++)B[i][k]=mod(B[i][k]-s*B[row][k]);}row++}if(row!==6)throw Error("dependent");ranks++}
