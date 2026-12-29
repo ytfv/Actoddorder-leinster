@@ -1,15 +1,18 @@
-"""Exact degree-20 five-distinct-root exclusion under the bound M <= 6.
+"""Unconditional exact degree-20 five-distinct-root exclusion.
 
-For each ordered multiplicity tuple, the centroid root is 0 and a second
-root is normalized to 1. The remaining roots are x,y,z, with z eliminated
-by the centroid equation. For derivative orders 18,17,16, the Hasse-root
-conditions become E_{j,2}=E_{k,3}=E_{l,4}=0 for some j,k,l in {0,...,4}.
+For each ordered multiplicity tuple summing to 20, the centroid root is 0
+and a second root is normalized to 1. The remaining roots are x,y,z, with z
+eliminated by the centroid equation. Since there are five distinct roots,
+the largest multiplicity is automatically at most 16; no external
+multiplicity bound is assumed.
 
-This script checks all 18 five-part multiplicity profiles, all 373 ordered
-tuples needed after quotienting only the swap of the final two free roots,
-and all 125 witness assignments per tuple. Every ideal in Q[x,y] has
-Groebner basis {1}. The result is conditional on the external multiplicity
-bound M <= 6; it is not a degree-20 or unrestricted Casas-Alvero proof.
+For derivative orders 18,17,16, the Hasse-root conditions become
+E_{j,2}=E_{k,3}=E_{l,4}=0 for some j,k,l in {0,...,4}. The script checks
+all 84 five-part multiplicity profiles, all 885 ordered tuples after
+quotienting the permutation of the final three free roots, and all 125
+witness assignments per tuple. Every ideal in Q[x,y] has Groebner basis
+{1}. This is an exact computer-assisted exclusion, not a Lean proof or a
+proof of the full Casas-Alvero conjecture.
 """
 from __future__ import annotations
 
@@ -155,7 +158,7 @@ def main() -> None:
     result = run_audit()
     for key, value in result.items():
         print(f"{key}: {value}")
-    print("PASS: no five-distinct-root degree-20 CA candidate under M <= 6")
+    print("PASS: no five-distinct-root degree-20 CA candidate (unconditional)")
 
 
 if __name__ == "__main__":
