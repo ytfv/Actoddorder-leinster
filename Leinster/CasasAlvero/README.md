@@ -146,3 +146,8 @@ The note [Degree20CombinedConstraints.md](Degree20CombinedConstraints.md) combin
 - Added an exact Lean finite-field classification in Leinster/CasasAlvero/P5Quartic.lean, asserting the three Hasse-resultant-zero quartics over ZMod 5. The aggregate module Leinster.CasasAlvero imports the basic interface, this p=5 classification, and the three-block auxiliary lemmas; Leinster.lean imports the aggregate module so the library build checks all three.
 - CI now runs both the exact SymPy p=5 resultant verifier and the pure-Python residue-profile enumerator before the Lean build.
 - These are necessary reductions only. The full order-by-order characteristic-zero witness equations are still unaccounted for, and no degree-20 or general proof is claimed.
+
+
+### 2026-12-29 — degree-20 support-three witness sweep
+
+A separate branch, casas20-support3-witness-sweep, records a complete finite-field sweep of the 816 support triples using the triangular witness-root recurrence. For each support, all six bijective witness assignments are excluded modulo one of five small primes. The script is checked with both SymPy f5b and buchberger; the data table, p-adic descent argument, and dedicated CI workflow are in SupportThreeWitnessSweep.md. This is a partial computational result only: explicit Bézout certificates and Lean formalisation remain open.
