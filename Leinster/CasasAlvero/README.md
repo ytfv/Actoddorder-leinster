@@ -129,3 +129,11 @@ These pure powers certify zero-dimensionality. Each resultant is weighted-homoge
 ### Degree-20 combined constraints
 
 The note [Degree20CombinedConstraints.md](Degree20CombinedConstraints.md) combines the support-size reduction, the lower bound of five distinct roots, the three-recycled-root obstruction, and the December 2026 root-multiplicity bound of six. It records a concrete route for coupling the root-witness assignments with the exact support-stratum equations. This is a reduction programme, not a proof of degree 20.
+
+
+### 2026-12-29 — Degree-20 characteristic-five branches and three-block formalisation
+
+- Classified the degree-four Hasse-CA reductions at (p=5) when a selected root has multiplicity at most five. The exact candidates are (T(T-1)^2(T-2)), (T(T-1)(T-3)^2), and (T^2(T-1)(T+1)); for multiplicity at least six the reduction is forced to the third candidate. This is a necessary modular reduction, not an exclusion of degree-20 counterexamples. The SymPy verification is now run in the Lean build workflow.
+- Added `research/casas-alvero/attack-05-three-block-exclusion.md` to record the precise scope of the characteristic-zero three-consecutive-block theorem and the gap between its written proof and the auxiliary Lean lemmas.
+- Imported `Leinster.CasasAlvero.ThreeBlockAuxiliary` into `Leinster.lean`, so the library build checks the analytic lemmas rather than silently leaving the file uncompiled.
+- Current limitation: the full Casas–Alvero conjecture and the remaining degree-20 witness patterns are still open.
