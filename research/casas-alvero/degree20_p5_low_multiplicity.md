@@ -122,3 +122,19 @@ This is a necessary compatibility condition on the joint residue fibres. It does
 
 
 There is one immediate consequence of the joint matrix. It has three positive column sums, so it has at least three nonzero cells. If it had exactly three, each column would have exactly one nonzero cell, and the first row sum would be a sum of whole column sums, hence divisible by five. But the first row sum is either four or sixteen, a contradiction. Thus at least four joint residue fibres are nonempty, giving at least four distinct characteristic-zero roots. This independently recovers the (r\ge4) consequence of Jandhyala's multiplicity bound (M\le6); it is not a stronger degree-20 exclusion.
+
+
+## 6. The four-root case is forced to multiplicities (4,5,5,6)
+
+The joint residue-fibre matrix from Section 5 gives a sharper consequence when the original polynomial has exactly four distinct roots. There are at least four nonempty cells, so exactly four cells are nonempty and each contains exactly one original root. Its positive entry is therefore that root's multiplicity.
+
+Up to swapping the two rows and permuting the two columns of sum five, the row sums are (4,16) and the column sums are (5,10,5). Four positive cells across three nonempty columns means exactly one column is split between the two rows.
+
+- If a column of sum five is split, the row of sum four must receive four from that column and the other row receives one; the whole columns of sums five and ten must both lie in the row of sum sixteen. This gives cell entries (4,1,5,10), which is impossible under Jandhyala's maximum-multiplicity bound M≤6.
+- Therefore the column of sum ten must be split. The two whole columns of sum five lie in the row of sum sixteen, and the split column contributes four to the row of sum four and six to the row of sum sixteen. The four cell entries are exactly (4,6,5,5).
+
+Thus a degree-20 CA counterexample with exactly four distinct roots, if one exists under the known M≤6 bound, must have root multiplicity multiset
+\[
+\boxed{\{4,5,5,6\}.}
+\]
+In particular the M≤5 branch cannot have exactly four roots, recovering the elementary Hasse-derivative argument in [degree20_frontier_audit.md](degree20_frontier_audit.md). This does not exclude the four-root multiplicity pattern (4,5,5,6), nor does it show that a counterexample with four roots exists.
