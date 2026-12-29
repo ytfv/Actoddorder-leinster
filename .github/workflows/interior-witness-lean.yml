@@ -1,0 +1,29 @@
+name: Interior-witness tensor certificate
+on:
+  push:
+    branches:
+      - research/casas-alvero-interior-witness-bound-20261229-0526
+    paths:
+      - 'research/casas-alvero/InteriorTensorCertificate.lean'
+      - 'research/casas-alvero/interior_tensor_rank_certificate.py'
+      - '.github/workflows/interior-witness-lean.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch Mathlib cache
+        run: lake exe cache get
+      - name: Compile selected-witness Lean certificate
+        run: lake env lean research/casas-alvero/InteriorTensorCertificate.lean
+      - name: Install pinned exact algebra dependency
+        run: python3 -m pip install "sympy==1.14.0"
+      - name: Verify exact-rational tensor recurrence and determinant
+        run: python3 research/casas-alvero/interior_tensor_rank_certificate.py
