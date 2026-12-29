@@ -110,7 +110,7 @@ r=\dim Q\ge M-n_A-n_B-1
 =\frac{-(p-q)^2+3(p+q)-10}{2}.
 \tag{4}
 \]
-For balanced lobes \(p=q=n\), this reads \(r\ge 3n-5\); in particular, for \(p=q=6\), the final equation can be tested on a quotient of dimension at least \(13\), rather than on all \(32\) mixed coordinates.
+For balanced lobes \(p=q=n\), this reads \(r\ge 3n-5\); in particular, for \(p=q=6\), the quotient has dimension at least \(13\). Thus the argument guarantees elimination of at most \(19\) of the \(32\) mixed coordinates; it does not assert that the residual quotient has dimension exactly \(13\).
 
 For highly unbalanced \(p,q\), the lower bound in (4) can be nonpositive and then gives no information. Even in the balanced case, (3) is a reduction of the remaining equation, not a contradiction: no claim is made that the induced form is necessarily nonzero.
 
