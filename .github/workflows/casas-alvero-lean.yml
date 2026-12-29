@@ -1,7 +1,7 @@
 name: Casas-Alvero Lean certificates
 on:
   push:
-    branches: [research/casas-alvero]
+    branches: [research/casas-alvero, research/casas-alvero-s1-lifting-latest-20261229]
     paths:
       - 'research/casas-alvero/**/*.lean'
       - 'research/casas-alvero/*.lean'
@@ -56,6 +56,9 @@ jobs:
           python3 research/casas-alvero/degree20_six_root_m6_p5_p19_label_census.py
           python3 research/casas-alvero/degree20_six_root_crossprime_groebner_exclusion.py
           python3 research/casas-alvero/degree20_seven_no18_initial_audit.py
+          python3 research/casas-alvero/degree20_seven_no18_S1_nonzero_audit.py
+          python3 research/casas-alvero/degree20_seven_S1_two_value_audit.py
+          python3 research/casas-alvero/degree20_seven_h2degenerate_two_value_audit.py
           python3 research/casas-alvero/degree20_seven_h3unit_third_order_audit.py
           python3 research/casas-alvero/degree20_five_root_multiplicity_patterns.py
           python3 research/casas-alvero/degree20_five_root_CA_exclusion.py
