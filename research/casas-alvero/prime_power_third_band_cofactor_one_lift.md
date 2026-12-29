@@ -10,7 +10,7 @@ where \(p\) is odd, and assume
 \[
 N\equiv1\pmod p.
 \]
-Then
+The case \(N=1\) is already impossible by the prime-power lower bound \(\delta\ge q=n\), so a hypothetical counterexample has \(N>1\) and hence \(N\ge p+1\). Then
 \[
 \boxed{\delta\ge3q.}\tag{1}
 \]
