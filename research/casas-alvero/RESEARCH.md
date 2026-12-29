@@ -469,7 +469,7 @@ V(f^{(n-k)})\le\frac{k(k-1)}{n(n-1)}V(f).
 For a maximum-multiplicity root of multiplicity \(n-\delta\), this puts every selected zero-cover witness \(w_k\), \(1\le k\le\delta\), within
 \[
 \frac{\delta}{n}
-\sqrt{\frac{\delta-1}{n-1}\left(1-\frac{\delta}{2n}\right)}
+\sqrt{\frac{\delta-1}{n-1}\left(1-\frac{\delta+1}{2n}\right)}
 \,\operatorname{diam}_\infty(\mathrm{Roots}(f))
 \]
 of the centroid. Including the maximum root gives the rank-independent skeleton estimate
@@ -479,7 +479,7 @@ of the centroid. Including the maximum root gives the rank-independent skeleton 
 \quad
 \varepsilon_{n,\delta}
 =\frac{\delta}{n}\left(1+
-\sqrt{\frac{\delta-1}{n-1}\left(1-\frac{\delta}{2n}\right)}\right).
+\sqrt{\frac{\delta-1}{n-1}\left(1-\frac{\delta+1}{2n}\right)}\right).
 \]
 Combined with the audited equality of root and complete-witness diameters at all non-Archimedean places, this proves the necessary height bound
 \[
