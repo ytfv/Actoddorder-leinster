@@ -1,6 +1,6 @@
-# The first-moment obstruction at deficiency \(q+2\)
+# Redundant subcritical audit: the moment dichotomy at deficiency \(q+2\)
 
-**Status (29 December 2026).** This is a root-count-independent p-adic necessary condition for the next layer after the critical-witness theorem \(\delta\ge 2q\). It is a partial lift lemma, not an exclusion of \(\delta=q+2\) and not a proof of the unrestricted Casas--Alvero conjecture.
+**Status (29 December 2026): redundant audit, not new progress.** For (q\ge3), the hypothesis \(\delta=q+2\) lies strictly inside \(\delta<2q\), which is already ruled out by [`critical_witness_coefficient_lift.md`](critical_witness_coefficient_lift.md). Consequently this calculation does **not** advance the known deficiency bound. It records what the order-\(q\) coefficient equation would force in that already-excluded subcritical branch, as a local consistency audit of the cluster expansion. It is not an exclusion of a new case and not a proof of the unrestricted conjecture.
 
 ## Theorem
 
@@ -188,6 +188,6 @@ give respectively
 \]
 With \(b=3\) in the first case, or \(b=2\) in the second, condition (1) holds without either root deviation having valuation \(b\) in the first case. These are examples of admissible *valuation patterns*, not root configurations satisfying the full Casas--Alvero equations.
 
-The exact remaining task at this layer is to combine (1) with the marked equations \(Y_{q+1}=0\) and \(Y_{q+2}=0\), which may distinguish the sum-cancellation and product-cancellation branches. A proof must keep both \(S\) and \(P\); replacing the two extra roots by a single deviation would lose a genuine possibility.
+The local calculation is subordinate to the already-proved \(\delta\ge2q\) lift theorem, so it is **not** the next frontier. The genuinely open range begins at \(\delta\ge2q\). Any attempt to extend this cluster calculation there must first replace the two-block assumption: at \(\delta=2q\), the cluster containing the maximum root need not have weight \(n-q\), and the above factorization cannot simply be reused. The displayed valuation patterns explain why a one-root pinning ansatz would be unsafe, but they do not occur in a characteristic-zero CA counterexample under the stated subcritical hypotheses.
 
-The theorem supplies no upper bound for \(\delta\), no contradiction for \(\delta=q+2\), and no control uniform in the growing number of residue blocks once \(\delta\ge2q\). It is a precise next-step constraint, not a solution of the unrestricted conjecture.
+This audit supplies no new deficiency bound, no contradiction beyond the cited theorem, and no control uniform in the growing number of residue blocks once \(\delta\ge2q\). Do not count it as progress toward closing the unrestricted gap.
