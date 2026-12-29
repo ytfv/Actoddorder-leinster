@@ -16,10 +16,12 @@ on:
       - "research/casas-alvero/attack-13-profile14-second-chart.md"
       - "research/casas-alvero/attack-14-profile14-third-chart.md"
       - "research/casas-alvero/attack-15-profile14-fourth-chart.md"
+      - "research/casas-alvero/attack-15-profile14-fourth-chart.md"
       - "research/casas-alvero/degree20_six_root_profile14_chart.py"
       - "research/casas-alvero/attack-12-profile14-first-chart.md"
       - "research/casas-alvero/attack-13-profile14-second-chart.md"
       - "research/casas-alvero/attack-14-profile14-third-chart.md"
+      - "research/casas-alvero/attack-15-profile14-fourth-chart.md"
       - "research/casas-alvero/attack-15-profile14-fourth-chart.md"
       - ".github/workflows/casas-alvero-six-root-profile-sweep.yml"
   pull_request:
@@ -34,6 +36,7 @@ on:
       - "research/casas-alvero/attack-12-profile14-first-chart.md"
       - "research/casas-alvero/attack-13-profile14-second-chart.md"
       - "research/casas-alvero/attack-14-profile14-third-chart.md"
+      - "research/casas-alvero/attack-15-profile14-fourth-chart.md"
       - "research/casas-alvero/attack-15-profile14-fourth-chart.md"
       - ".github/workflows/casas-alvero-six-root-profile-sweep.yml"
   workflow_dispatch:
