@@ -4,7 +4,7 @@ import unittest
 from degree20_six_root_crossprime_witness_sieve_independent import (
     ALLOWED_MODELS, P3_A, P3_B, P3_REJECTED, P17_A, P17_B, P17_REJECTED, P5,
     check_sieve, intersections as independent_intersections,
-    missing_orders as independent_missing_orders, reduced_coefficients,
+    missing_orders as independent_missing_orders, MULT, reduced_coefficients,
     taylor_coefficients_at, witness_labels as independent_witness_labels,
 )
 from degree20_six_root_crossprime_witness_sieve import (
@@ -34,6 +34,13 @@ class IndependentResidueSieveTests(unittest.TestCase):
         self.assertEqual(independent_missing_orders(17, P17_REJECTED), [18])
 
     def test_p17_rejected_profile_is_centroid_compatible_and_fails_order_18(self):
+        # Its block masses are 1, 1, 18 at residues 0, 1, 16, so the
+        # weighted centroid is 1 + 18*16 = 0 modulo 17.
+        self.assertEqual(
+            sum(root * sum(MULT[label] for label in block)
+                for root, block in P17_REJECTED) % 17,
+            0,
+        )
         # The order-19 Hasse derivative has the unique root C; the rejection
         # is genuinely at order 18, not a spurious centroid failure.
         self.assertEqual(P17_REJECTED, REFERENCE_P17_REJECTED)
