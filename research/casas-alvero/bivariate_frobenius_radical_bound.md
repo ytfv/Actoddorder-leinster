@@ -49,5 +49,5 @@ The right side has degree at most \((d-e)a+d(a-1)+ea=d(2a-1)\). Therefore \(\deg
 \[
 \boxed{r_F\ge d(p-2a+2)+a.}
 \]
-For \(p\ge2u-2\) and \(m_0>0\), this implies \(r_F\ge \lceil m_0/u\rceil(p-2u+2)+1\). In particular if \(R<p-2u+3\) in a characteristic-zero profile, the entire normalized residue must be \(A(X)Q(X^p)\). For \(a=1\) the bound is the exact degree of \(G\), so it is squarefree. One can also remove pure-\(X\) factors before defining \(J\), which can lower \(a\) further and increase the bound.
+For \(p\ge2u-2\) and \(m_0>0\), the expression is decreasing in a since d≥1, so \(r_F\ge \lceil m_0/u\rceil(p-2u+2)+u\). In particular if \(R<p-u+2\) in a characteristic-zero profile, the entire normalized residue must be \(A(X)Q(X^p)\). For \(a=1\) the bound is the exact degree of \(G\), so it is squarefree. One can also remove pure-\(X\) factors before defining \(J\), which can lower \(a\) further and increase the bound.
 
