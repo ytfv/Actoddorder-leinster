@@ -91,6 +91,7 @@ def h2_over_19_taylor_degree_two():
 
 def exact_chart_census():
     h2 = h2_over_19_taylor_degree_two()
+    assert h2.get(ZERO_EXP, 0) == 0
     expected_linear = (10, 0, 17, 9, 18, 0)
     observed_linear = tuple(
         h2.get(tuple(1 if i == j else 0 for i in range(DIM)), 0)
