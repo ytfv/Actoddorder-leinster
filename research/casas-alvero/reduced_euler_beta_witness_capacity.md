@@ -259,3 +259,54 @@ v_p(H_{j_k}R(\alpha))-v_p(H_\delta R(\alpha))
 \tag{17}
 \]
 No valuation inequality sufficient for the exceptional \(N\equiv1\pmod p\) branch has yet been extracted from (15)–(17). The value of this reformulation is that it turns the local root-multiplicity obstruction into explicit hook-content factors, which can be compared with the nested p-adic cluster depths rather than only with the number of witness labels.
+
+
+## 6. P-adic cluster jets and the exact index-shift obstruction
+
+The beta transform also gives a direct bridge to the nested cluster theorem.
+
+Let \(v\) be a finite-place valuation in the normalization of padic_cluster_depths.md, with all roots integral. Fix a nonzero residue cluster \(C\) at depth \(t>0\), and let its total root multiplicity be \(W\). Choose an actual root \(\alpha\in C\). Since \(C\) is a cluster, every root \(\beta\in C\) satisfies
+\[
+v(\alpha-\beta)\ge t.
+\]
+Because \(C\) is a nonzero residue class, the factorization of \(Q\) can be written
+\[
+Q(X)=U_C(X)V_C(X),\qquad
+U_C(X)=\prod_{\beta\in C}(X-\beta)^{m_\beta},
+\]
+where \(\deg U_C=W\) and \(V_C\) has integral Taylor coefficients at \(\alpha\). For \(0\le k\le W\), every summand in \(H_kU_C(\alpha)\) is a product of \(W-k\) differences \(\alpha-\beta\), so
+\[
+v(H_kU_C(\alpha))\ge (W-k)t.
+\]
+The Hasse product rule and integrality of the Taylor coefficients of \(V_C\) therefore imply
+\[
+\boxed{
+v(H_iQ(\alpha))\ge (W-i)t
+\qquad(0\le i<W).
+}
+\tag{18}
+\]
+This is a coefficientwise cluster estimate, not merely a statement about the cluster's total mass. If the cluster is one of the p-adic blocks from the Frobenius quotient theorem, then \(W=q\mu_C\) for the corresponding quotient-root multiplicity \(\mu_C\).
+
+On the other hand, the inverse Euler–beta transform gives the exact identities
+\[
+H_iQ(\alpha)
+=\sum_{j=i}^{\delta}
+(-1)^{j-i}\alpha^{j-i}
+\frac{\binom{M+j-i-1}{M-1}}{\binom{M+j}{M}}
+H_jR(\alpha).
+\tag{19}
+\]
+Thus (18) is a family of growing valuation constraints on a Pascal-weighted tail of the same jet vector that appears in the rootwise capacity theorem. Equations (18)–(19), together with the Schur-minor valuations (15)–(17), are a concrete candidate system for a cluster-level interpolation inequality.
+
+There is an exact reason the first critical-witness lift uses these constraints and the next one does not. For the light cluster in the exceptional quotient, \(W=q\), and the marked witness for \(H_{n-q}f\) is a zero of
+\[
+H_{\delta-q}R(\alpha).
+\]
+When \(\delta<2q\), its jet index \(\delta-q\) lies in the initial block \(0,\ldots,q-1\) of the \(q\) equations (18)–(19). The simultaneous root and derivative equations then give the coefficient identity (9) in critical_witness_coefficient_lift.md, with a strict valuation gap. Once \(\delta\ge2q\), the marked jet index \(\delta-q\) lies in the tail \(j\ge q\). The first \(q\) cluster equations do not eliminate that tail, and the quotient has no useful second marked class at \(2q\) in the cases covered by (3) of critical_witness_lift_independent_audit.md.
+
+The unresolved step can now be stated precisely:
+
+> Prove a valuation-sensitive, block-level analogue of the rootwise Pascal-minor lemma for all original labels in a residue cluster of total weight \(q\mu_C\), retaining the actual marked zeros \(H_{\delta-q\ell}R(\alpha)=0\) and the Schur factors in (15)–(17).
+
+The existing rootwise theorem controls one exact root of multiplicity \(m\). It does not automatically replace \(m\) by the total p-adic cluster weight \(W\): distinct roots in the same residue class are not equal in characteristic zero. Making that replacement without a proved block argument would be invalid. No such block-level inequality is established here.
