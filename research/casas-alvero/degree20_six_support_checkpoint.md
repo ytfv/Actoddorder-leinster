@@ -168,3 +168,15 @@ Added `degree20_six_support_small_degree_audit.py` and wired it into the Casasâ€
 - Degree 5, support {2,3,4}: the eliminated (y)-polynomial is (F_y=1+5y+4y^2+5y^3+10y^4+13y^5). Its squarefree radical is (3+2y+13y^2+y^3=(y-1)(y^2-5y-3)). The quadratic factor is irreducible over (mathbb F_{19}), since its discriminant is (-1), a nonsquare. The remaining (x)-gcd is 1 over both (mathbb F_{19}) and (mathbb F_{19}[y]/(y^2-5y-3)).
 
 This independently verifies the finite-field algebra in those local reductions. It does not by itself prove that the characteristic-zero exceptional-shift hypotheses reduce to these degree-4/5 systems, nor does it establish the unrestricted degree-20 conjecture.
+
+
+## Reproducible independent audit of the generic D branch
+
+Added `degree20-six-support-d-generic-audit.py`, a standard-library-only implementation using coefficient arrays over \\(\\mathbb F_{19}\\) and the quotient ring \\(\\mathbb F_{19}[d]/(M)\\). It independently reproduces the generic \\(e\\ne0, c,d\\ne0, B\\ne0\\) branch:
+
+- elimination polynomial degree 327; squarefree radical degree 306; removal of the \\(d-1\\) factor leaves squarefree \\(M\\) of degree 305;
+- all recorded denominator and root nonvanishing gcds are constant, while \\(P(c)\\) is zero in the quotient;
+- after synthetic division by \\(X-c\\), the quotient-ring Euclidean algorithm makes one split, by \\(3+17d+d^2\\), into components of degrees 2 and 303; the gcd is 1 in both components;
+- the quadratic obstruction has the recorded degree-17 factor \\(F\\), forces \\(c=d\\), and the final cubic gcd with \\(F\\) is 1.
+
+The script is wired into `.github/workflows/casas-alvero-lean.yml`. This is an independent check of the finite-algebra portion of the generic branch, not a replacement for the p-adic initial-form derivation and not a verification of the other exceptional branches.
