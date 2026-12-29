@@ -158,3 +158,15 @@ for **all 680** supports. Thus the singular Cramer branch is uniformly reduced t
 [TwoWitness.lean](TwoWitness.lean) formalises an all-degree sign reduction for the assignment \((\theta_a,\theta_b,\theta_c)=(1,\lambda,\lambda)\), deriving the binomial identities directly from Nat.choose. It forces a positive rational power of \(\lambda\), but the first-witness equation remains to be eliminated. The three-block exclusion has compiled auxiliary lemmas, while its full characteristic-zero argument remains outside Lean.
 
 These are conditional and partial reductions, not a proof of degree 20. The unrestricted Casas–Alvero conjecture remains open.
+
+## Attack 15: two distinct nonzero witness roots for support sizes five to seven
+
+The exact recurrence sweep excludes every scenario with exactly two distinct nonzero active-derivative witnesses for all centred degree-20 gap supports of sizes 5, 6 and 7. It checks 1,007,216 support/scenario pairs in Q[z], each with gcd 1; the script also tests the recurrence against the Hasse derivative identity. This does not exclude three or more nonzero witness roots, does not cover support sizes 8 and above, and is not a proof of degree 20.
+
+See [Attack15TwoRootSupportFiveToSeven.md](Attack15TwoRootSupportFiveToSeven.md) and [the sweep script](support_five_to_seven_two_root_sweep.py).
+
+## Attack 16: three nonzero witness roots for one five-term support
+
+For the single gap support {2,3,4,5,19}, all 50 surjective assignments of the five active Hasse derivatives to exactly three distinct nonzero witness roots are excluded by exact resultant gcds over Q[z]. The audit eliminates one ratio variable and checks that Res_y(G1,G2) and Res_y(G1,G3) are coprime for every assignment. This is support-specific and does not cover the other five-term supports or scenarios with four or more nonzero witness roots.
+
+See [Attack16ThreeRootsSingleSupport.md](Attack16ThreeRootsSingleSupport.md) and [the exact resultant checker](support_2_3_4_5_19_three_root.py).
