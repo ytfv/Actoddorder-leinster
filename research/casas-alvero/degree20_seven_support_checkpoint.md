@@ -62,3 +62,20 @@ For \(P_0(Z)=Z^{17}+Z-2\), the verifier constructs \(\mathbb F_{19^{14}}\), prov
 The all-zero triple is incompatible with the two-distinct-witness obstruction, since then only \(e\) could be nonzero. Thus \(a=c=d=u\ne0\) and \(e=v\ne u\). The exact quadratic homogeneous part of \(G=f(1)/19\), derived from the normalized recurrence, is nonzero for all \(17\cdot16=272\) ordered pairs \((u,v)\). This eliminates S1 at second order.
 
 The earlier specialist list of twelve unresolved size-seven masks is therefore reduced by one independent case audit. The other eleven masks remain open; in particular, no seven-support theorem or full degree-20 conclusion is claimed.
+
+## Independent Taylor-data audit for the first two no-index-18 masks — 29 December 2026
+
+The normalized recurrence has now been independently recomputed through total degree three for
+\[
+S_1=(3,4,10,12,14,15,19),\qquad
+S_2=(3,5,6,10,13,16,19).
+\]
+See [degree20_seven_no18_initial_audit.py](degree20_seven_no18_initial_audit.py) and its note.
+
+With variables ordered increasingly in each support, the exact verified data are:
+- (S_1): (G_1=14a+12c+12d), ((H_2(1)/19)_1=10a+17c+9d+18e), (H_3(1)/19) constant (1), (H_4(1)/19) constant (11).
+- (S_2): (G_1=11a+8b+5d+e+13f), ((H_2(1)/19)_1=9a+15b+4d+5e+12f), (H_3(1)/19) constant (4), (H_4(1)/19) constant (0).
+
+Both are in the (H_2)-degenerate, (H_3)-unit class. The checker also records the quadratic parts of (G) and (H_2(1)/19), and the linear part of (H_3(1)/19), for the next lift.
+
+This is coefficient-data verification only, not an exclusion. In particular, the support-index derivative-root equations are already built into the normalized recurrence; truncated versions must not be treated as additional independent constraints. The unresolved task is to carry the (m=19) root/normalization condition and the centroid value through the correct higher-order Newton/Hensel lift.
