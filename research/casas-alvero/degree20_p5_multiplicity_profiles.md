@@ -10,7 +10,7 @@ Assume a characteristic-zero Casas–Alvero counterexample of degree 20 and choo
 \bar f(X)=U(X^5),
 \]
 
-where \(U\in\overline{\mathbb F}_5[T]\) is monic of degree four, Hasse–Casas–Alvero, and has roots \(0\) and \(1\).
+where \(U\in\mathbb F_5[T]\) is monic of degree four, Hasse–Casas–Alvero, and has roots \(0\) and \(1\).
 
 The exact resultant/Gröbner calculation in [degree20_p5_low_multiplicity.md](degree20_p5_low_multiplicity.md) gives only
 
