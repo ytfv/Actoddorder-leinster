@@ -203,7 +203,29 @@ Comparing with the exact determinant (5) yields the necessary inequality
 -\Lambda_p(S).}
 \tag{14}
 \]
-This couples the actual zero pattern of the marked CA witnesses to the weighted p-adic root-separation sum. Unlike the tensor observability bound, it has no factor \((r-1)^r\) and is expressed by a finite weighted matching problem on the full witness allocation.
+This couples the actual zero pattern of the marked CA witnesses to the weighted p-adic root-separation sum. There is a more transparent form of the same inequality. Let \(s_p(x)\) denote the sum of the base-\(p\) digits of \(x\), and define the total carry count in the addition \(u+v\) by
+\[
+c_p(u,v)=\frac{s_p(u)+s_p(v)-s_p(u+v)}{p-1}\in\mathbb N.
+\]
+For any support matching \(\sigma\), write \(\ell_{i,j}=\sigma(i,j)-j\). Legendre's formula and \(j+\ell_{i,j}=\sigma(i,j)\) give the exact identity
+\[
+\sum_{k=0}^{n-1}v_p(k!)
+-\sum_i\sum_{j<m_i}v_p(j!)
+-\sum_i\sum_{j<m_i}v_p(\ell_{i,j}!)
+=
+\sum_i\sum_{j<m_i}c_p(j,\ell_{i,j}).
+\tag{15}
+\]
+The linear terms cancel because a matching uses every column exactly once. Taking the minimum over matchings shows that (14) is precisely
+\[
+\boxed{\displaystyle
+\sum_{i<\ell}m_im_\ell\,v_p(a_\ell-a_i)
+\ge
+\min_{\sigma\in\mathscr M(S)}
+\sum_i\sum_{j<m_i}c_p\bigl(j,\sigma(i,j)-j\bigr).}
+\tag{16}
+\]
+Thus the p-adic root-separation sum dominates the *minimum total number of base-\(p\) carries* over all perfect matchings of the shifted nonzero-entry support. This is a rank-independent integer invariant of the complete witness cover, not a bound involving \((r-1)^r$.
 
 ### Cluster-refined version
 
@@ -241,7 +263,17 @@ The same determinant-expansion argument as above proves the cluster-refined ineq
 -\Lambda_{p,t}(S,\mathcal B_t).}
 \tag{17}
 \]
-Since \(\eta_{i,\ell}(t)\ge0\), this is at least as strong as (14). It uses the actual zero support and the p-adic cluster partition in a single assignment statistic. The additional penalty is effective exactly for entries with \(\ell>e_i\) and \((\ell-e_i)t>v_p\binom n\ell\).
+Since \(\eta_{i,\ell}(t)\ge0\), this is at least as strong as (14). Using the carry identity (15), the same bound can be written without factorials:
+\[
+\boxed{\displaystyle
+\sum_{i<\ell}m_im_\ell\,v_p(a_\ell-a_i)
+\ge
+\min_{\sigma\in\mathscr M(S)}
+\sum_{i=1}^r\sum_{j=0}^{m_i-1}
+\left(c_p(j,\ell_{i,j})+\eta_{i,\ell_{i,j}}(t)\right).}
+\tag{18}
+\]
+It uses the actual zero support and the p-adic cluster partition in a single assignment statistic. The additional penalty is effective exactly for entries with \(\ell>e_i\) and \((\ell-e_i)t>v_p\binom n\ell.
 
 For the near-critical range \(\delta<2q\), the latest critical-witness lift note already excludes the entire range by proving \(\delta\ge2q\). Thus (17) should be applied to the remaining multi-block configurations with \(\delta\ge2q\), not presented as a replacement for that lift argument. The unresolved step is to show that the marked zero cover forces enough matching edges into the penalized region to make (17), after a product-formula/archimedean comparison, incompatible with the explicit root-separation upper control. That matching-loss estimate is not established here.
 
