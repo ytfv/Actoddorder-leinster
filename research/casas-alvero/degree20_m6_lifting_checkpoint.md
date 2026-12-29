@@ -118,3 +118,16 @@ Added `degree20_m6_r7_mask_audit.py` and wired it into CI. The standard-library 
 - Independently, `H(z)=6z^13+z-7` factors as `6(z-1)(z-9)(z-14)h_10(z)`, where h_10 is irreducible over F_19 by the degree-10 Rabin test.
 
 Scope: this verifies the mask census and the residual-field factorization only. It does not yet reproduce the q^2 root correction or the later reported 31/43/76-mask exclusions. Those remain separate proof obligations.
+
+## Independent case-C branch audits — 29 December 2026
+
+All four case-C valuation branches now have independent exact finite-field audits, conditional on the Newton-polygon/exceptional-shift reductions recorded above:
+
+1. (d=0,e\ne0): [degree20_caseC_d0e1_audit.py](degree20_caseC_d0e1_audit.py).
+2. (e=0,d\ne0): [degree20_caseC_e0d1_audit.py](degree20_caseC_e0d1_audit.py).
+3. (d=e=0): [degree20_caseC_d0e0_audit.py](degree20_caseC_d0e0_audit.py). The only nontrivial first-order family is ((x,11x,x)), (x\in\mu_{15}), and its second-order residual is (3x^2\ne0).
+4. (d,e\ne0): the ratio (r=d/e) splits into:
+   - (r=1): [degree20_caseC_r1_audit.py](degree20_caseC_r1_audit.py), which checks all 12 nontrivial simple-root tuples and all three repeated-root correction patterns;
+   - ([\mathbb F_{19}(r):\mathbb F_{19}]=17): [degree20_caseC_degree17_audit.py](degree20_caseC_degree17_audit.py), which verifies the degree-17 parameter factor, the degree-13 residual factor, the Frobenius sparse-relation obstruction, and the final quadratic obstruction.
+
+These scripts independently reproduce the finite-field root, tuple, and correction arithmetic. They do not replace a consolidated proof of the preceding valuation/Newton-polygon reductions or of the Taylor/Hensel expansions that feed the residue systems.
