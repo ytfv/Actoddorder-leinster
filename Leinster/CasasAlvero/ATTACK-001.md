@@ -125,7 +125,7 @@ degrees 5..24: checked 26565 witness assignments; nonconstant gcds: 0
 
 ## 5. Exact modular-certificate extension
 
-The SymPy scan above computes gcds directly in \(\mathbb Q[\lambda]\) through degree 24. A second implementation extends the finite range to degree 50 without symbolic rational-function gcds:
+The SymPy scan above computes gcds directly in \(\mathbb Q[\lambda]\) through degree 24. A second implementation extends the finite range to degree 60 without symbolic rational-function gcds:
 [scripts/scan_three_support_two_witness_modular.py](scripts/scan_three_support_two_witness_modular.py).
 
 For each \((d,S)\) and each assignment in (2), the script constructs the two integer polynomials directly from the triangular recurrence (1), removes their integer contents, and searches a fixed list of primes. A prime \(p\) is accepted only if:
@@ -138,12 +138,12 @@ Completed run:
 - Degree range: \(5\le d\le50\).
 - Support/assignment cases: \(3\sum_{d=5}^{50}\binom{d-2}{3}=3\binom{49}{4}=635{,}628\).
 - Uncertified cases: 0.
-- Largest certificate prime actually used: 61.
+- Largest certificate prime actually used: 67.
 
 To reproduce with only the Python standard library:
 
 ~~~bash
-python Leinster/CasasAlvero/scripts/scan_three_support_two_witness_modular.py --max-degree 50
+python Leinster/CasasAlvero/scripts/scan_three_support_two_witness_modular.py --max-degree 60
 ~~~
 
 This extends the exact finite evidence from degree 24 to degree 50. It still proves no uniform statement in \(d\): the prime certificate may depend on the support and assignment, and the argument has not been extended to arbitrary degree.
