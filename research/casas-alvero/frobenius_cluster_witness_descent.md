@@ -222,6 +222,75 @@ A common nonzero root would force \(\binom nq=1\), impossible for \(1\le q<n\); 
 
 This exact near-miss is the residue-level form of the descent-word obstruction in [two_cluster_marked_descent_obstruction.md](two_cluster_marked_descent_obstruction.md): for \(T=\{q\}\), \(\beta_n(T)=\binom nq-1\), which need only be divisible by \(p\), not by \(p^a\). It forces the next step to use more than the residue field: it must detect the higher \(p\)-adic precision of the critical coefficient \(\binom nq\), or couple it to another prime/another lift equation. A proof based only on the two residue classes and the reduced Appell root cover cannot close the exceptional case.
 
+### Exact valuation of every binary word when \(\delta=q\)
+
+The obstruction is not confined to \(T=\{q\}\). Suppose
+\[
+q=p^a,\qquad n=qN,\qquad p\nmid N,\qquad N\equiv1\pmod p,
+\]
+and let \(T\subseteq\{1,\ldots,q\}\) be **any** set containing \(q\). Then
+\[
+\boxed{v_p(\beta_{qN}(T))=v_p(N-1).}\tag{7}
+\]
+In particular, for \(N=1+p\), the valuation is exactly \(1\), independently of \(a\) and independently of every other binary witness choice in \(T\). This is the full binary-word obstruction in the endpoint case \(\delta=q\), not just the one-marker example.
+
+Here is an exact proof. Put \(U=T\setminus\{q\}\subseteq\{1,\ldots,q-1\}\). For a permutation \(\sigma\in S_q\) with descent set exactly \(U\), write \(r=\sigma(q)\) for its last value. Choose the set of \(q\) values \(A=\{a_1<\cdots<a_q\}\) appearing in the first \(q\) positions of a permutation of \(\{1,\ldots,qN\}\), and arrange them in the relative order \(\sigma\). The remaining values have to appear in increasing order, since there are no descents after position \(q\). The required descent at position \(q\) occurs exactly when \(a_r\) exceeds the smallest value outside \(A\). Among the \(\binom{qN}{q}\) choices of \(A\), the ones for which \(a_r=r\) are precisely those containing \(1,\ldots,r\), of which there are \(\binom{qN-r}{q-r}\). Consequently
+\[
+\beta_{qN}(T)
+=\sum_{\substack{\sigma\in S_q\\ \operatorname{Des}(\sigma)=U}}
+\left(\binom{qN}{q}-\binom{qN-r}{q-r}\right),
+\qquad r=\sigma(q).
+\tag{8}
+\]
+
+Set \(s=v_p(N-1)\). For \(1\le r\le q\), put
+\[
+C=\binom{qN}{q},\qquad
+P_r=\prod_{j=0}^{r-1}\frac{qN-j}{q-j}.
+\]
+The factorial identity
+\[
+\binom{qN-r}{q-r}=\frac{C}{P_r}
+\]
+is exact. The \(j=0\) factor of \(P_r\) is \(N\). For \(1\le j<q=p^a\),
+\[
+\frac{qN-j}{q-j}
+=1+\frac{q(N-1)}{q-j},
+\qquad
+v_p(q-j)=v_p(j)\le a-1.
+\]
+Thus every correction term has valuation at least \(a+s-v_p(j)\ge s+1\). The same product calculation for \(C=P_q\) gives
+\[
+P_r\equiv C\equiv N\pmod{p^{s+1}}
+\]
+in \(\mathbb Z_p\). Since \(N\) is a unit,
+\[
+\binom{qN}{q}-\binom{qN-r}{q-r}
+=C(1-P_r^{-1})
+\equiv N(1-N^{-1})
+=N-1
+\pmod{p^{s+1}},
+\]
+uniformly for every \(1\le r\le q\).
+
+Substituting this into (8) yields
+\[
+\beta_{qN}(T)\equiv (N-1)\beta_q(U)\pmod{p^{s+1}}.
+\]
+Finally, inclusion–exclusion for the exact descent set gives
+\[
+\beta_q(U)=
+\sum_{V\subseteq U}(-1)^{|U|-|V|}
+\frac{q!}{\alpha_1(V)!\cdots\alpha_{|V|+1}(V)!},
+\]
+where the \(\alpha_i(V)\) are the positive run lengths cut out by \(V\). If \(V\ne\varnothing\), there are at least two positive parts, each strictly less than \(q=p^a\); Kummer's digit-sum formula therefore makes this multinomial coefficient divisible by \(p\). Only \(V=\varnothing\) survives modulo \(p\), so
+\[
+\beta_q(U)\equiv(-1)^{|U|}\not\equiv0\pmod p.
+\]
+It follows that \(\beta_{qN}(T)\) is congruent to a \(p\)-adic unit times \(N-1\) modulo \(p^{s+1}\), proving (7).
+
+**Interpretation.** In the extremal deficiency case \(\delta=q\), even the entire binary witness word only records the single valuation \(v_p(N-1)\). If \(N=1+p\), it can never force \(p^a\mid\beta_n(T)\) for \(a>1\). The next invariant must therefore retain nonbinary information: actual witness deviations within the two \(p\)-adic clusters, the suffix factors in the one-witness influence identity of [witness_multinomial_perturbation.md](witness_multinomial_perturbation.md), or higher-order lift equations. This exact result is a limitation of the proposed binary strategy, not a counterexample to the Casas–Alvero conjecture.
+
 ## 4. A cross-prime marked-witness condition
 
 The quotient descent can be run separately for every prime power \(q_p=p^{v_p(n)}\parallel n\), using one fixed algebraic root/witness realization and then choosing a place above each prime.
