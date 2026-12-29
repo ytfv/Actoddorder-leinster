@@ -1,6 +1,6 @@
 # Degree 20, maximum multiplicity five, r=6: mask 467 nonzero-phase branch
 
-**Status (restricted subcase only):** the certificate excludes the specialisation [0my_8=y_{10}=y_{18}=q[0m with all five other free witnesses exactly zero. It does **not** exclude the entire nonzero-active phase branch: the five inactive free witnesses may take nonzero roots of the residual phase polynomial. See `degree20_m5_r6_mask467_phase_coverage_audit_20261229.md`.
+**Status (restricted subcase only):** the certificate excludes the specialisation in which y8=y10=y18=q and all five other free witnesses are exactly zero. It does **not** exclude the entire nonzero-active phase branch: the five inactive free witnesses may take nonzero roots of the residual phase polynomial. See `degree20_m5_r6_mask467_phase_coverage_audit_20261229.md`.
 
 ## 1. Position in the existing census
 
