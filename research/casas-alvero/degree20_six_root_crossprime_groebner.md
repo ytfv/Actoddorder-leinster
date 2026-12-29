@@ -21,7 +21,7 @@ f(X)=X(X-1)(X-u)^2(X-v)^5(X-w)^5(X-z)^6.
 
 ## 2. Cross-prime witness intersections
 
-The exact residue-label checker \`degree20_six_root_crossprime_witness_sieve.py\` computes the common-root labels of all Hasse orders \(1,\ldots,19\) in the \(p=2,5,19,3,17\) reductions. It checks the four possible combinations of the two \(p=3\) and two \(p=17\) centroid-compatible block patterns. Three combinations have an empty witness-label intersection (at order 18 or at orders 10 and 18).
+The exact residue-label checker `degree20_six_root_crossprime_witness_sieve.py` computes the common-root labels of all Hasse orders \(1,\ldots,19\) in the \(p=2,5,19,3,17\) reductions. It checks the four possible combinations of the two \(p=3\) and two \(p=17\) centroid-compatible block patterns. Three combinations have an empty witness-label intersection (at order 18 or at orders 10 and 18).
 
 For the unique compatible pair of block patterns, the intersection table is:
 
@@ -50,15 +50,15 @@ The development run checked all 24 systems: 22 returned \(\{1\}\) in graded lexi
 
 Reproduce locally with:
 
-\`\`\`bash
+```bash
 python -m pip install "sympy==1.14.0"
 python research/casas-alvero/degree20_six_root_crossprime_groebner.py
-\`\`\`
+```
 
-For the same partition used by CI, add \`--shard 0 --shards 4\` (or shard 1, 2, or 3).
+For the same partition used by CI, add `--shard 0 --shards 4` (or shard 1, 2, or 3).
 
 ## 4. Dependencies and scope
 
-The argument from a characteristic-zero six-root polynomial to the listed residue-block configurations uses the p-adic integral-model transfer and the upstream root-multiplicity-six input recorded in \`degree20_six_root_crossprime_witness_sieve.md\` and \`degree20_six_root_groebner_exclusion.md\`. The repository's literature audit explicitly marks the December 2026 Jandhyala multiplicity-six preprint as AI-generated and not independently verified. Those inputs must be audited before treating this as an unconditional exclusion.
+The argument from a characteristic-zero six-root polynomial to the listed residue-block configurations uses the p-adic integral-model transfer and the upstream root-multiplicity-six input recorded in `degree20_six_root_crossprime_witness_sieve.md` and `degree20_six_root_groebner_exclusion.md`. The repository's literature audit explicitly marks the December 2026 Jandhyala multiplicity-six preprint as AI-generated and not independently verified. Those inputs must be audited before treating this as an unconditional exclusion.
 
 This calculation addresses only the profile \((1,1,2,5,5,6)\). It does not exclude all six-root profiles without those upstream reductions, does not treat seven-or-more-root cases, and does not solve degree 20 or the unrestricted Casas–Alvero conjecture. No Lean theorem is added here.
