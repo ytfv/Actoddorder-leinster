@@ -13,11 +13,6 @@ on:
       - "research/casas-alvero/degree20_six_root_profile14_centroid14_chart.py"
       - "research/casas-alvero/test_degree20_six_root_profile14_centroid14_chart.py"
       - "research/casas-alvero/attack-13-profile14-centroid14-chart.md"
-      - "research/casas-alvero/degree20_six_root_profile14_chart.py"
-      - "research/casas-alvero/attack-12-profile14-first-chart.md"
-      - "research/casas-alvero/degree20_six_root_profile14_centroid14_chart.py"
-      - "research/casas-alvero/test_degree20_six_root_profile14_centroid14_chart.py"
-      - "research/casas-alvero/attack-13-profile14-centroid14-chart.md"
       - ".github/workflows/casas-alvero-six-root-profile-sweep.yml"
   pull_request:
     paths:
@@ -26,6 +21,9 @@ on:
       - "research/casas-alvero/degree20_six_root_profile15.py"
       - "research/casas-alvero/degree20_six_root_profile14_chart.py"
       - "research/casas-alvero/attack-12-profile14-first-chart.md"
+      - "research/casas-alvero/degree20_six_root_profile14_centroid14_chart.py"
+      - "research/casas-alvero/test_degree20_six_root_profile14_centroid14_chart.py"
+      - "research/casas-alvero/attack-13-profile14-centroid14-chart.md"
       - ".github/workflows/casas-alvero-six-root-profile-sweep.yml"
   workflow_dispatch:
 
@@ -47,7 +45,6 @@ jobs:
         run: python research/casas-alvero/degree20_six_root_profile_sweep.py --summary-only
       - name: Test chart completeness and exact system counts
         run: python -m unittest discover -s research/casas-alvero -p "test_degree20_six_root_profile_sweep.py" -v
-
 
   profile14-chart:
     runs-on: ubuntu-latest
