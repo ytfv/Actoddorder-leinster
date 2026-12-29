@@ -190,6 +190,47 @@ It follows that
 \]
 When p≡1 mod4 this gives a degree-(p−1) nonmonomial CA polynomial with \((p+1)/2\) distinct roots and multiplicity profile \(((p-1)/2,1^{(p-1)/2})\). For example, \(X^6+X^{12}\) is a degree-12 CA polynomial over \(F_{13}\), even though 12 is not a prime power. This shows that the hostile modular phenomenon is not confined to prime-power degrees.
 
+
+## Marked Appell witness profile of the two-term family
+
+For a monic degree-\(n\) polynomial written in binomial-normalized form
+\[
+f(X)=\sum_{j=0}^n\binom nj b_jX^{n-j},
+\]
+define its monic normalized Appell polynomials
+\[
+P_k(X)=\frac{H_{n-k}f(X)}{\binom nk}
+      =\sum_{j=0}^k\binom kj b_jX^{k-j}
+      \qquad(0\le k<n).
+\]
+For \(G=X^{2d}+X^d\), with \(n=2d=p-1\) and \(d\) even, the only nonzero normalized coefficients are \(b_0=1\) and
+\[
+b_d=\binom{2d}{d}^{-1}=1\quad\text{in }F_p.
+\]
+The last equality is Wilson/Lucas: \(\binom{p-1}{d}\equiv(-1)^d=1\). Therefore
+\[
+\boxed{
+P_k(X)=
+\begin{cases}
+X^k,&k<d,\\
+X^k+\binom{k}{d}X^{k-d},&d\le k\le 2d-1.
+\end{cases}}
+\tag{7}
+\]
+
+This gives the exact residue witness-label sets:
+- At zero, \(P_k(0)=0\) for every \(k\ne d\), and \(P_d(0)=1\).
+- At a nonzero root \(x\) of \(G\), so \(x^d=-1\), one has \(P_k(x)\ne0\) for \(k<d\), \(P_d(x)=0\), and for \(k>d\),
+  \[
+  P_k(x)=x^{k-d}\left(\binom{k}{d}-1\right).
+  \]
+Thus a nonzero root can witness index \(k>d\) exactly when
+\(\binom{k}{d}\equiv1\pmod p\).
+
+For p=13, d=6, the values \(\binom{k}{6}\bmod13\), for k=7,...,11, are \(7,2,6,2,7\). None equals 1. Hence, among all proper complementary indices k=1,...,11, the *only* common-root labels at k=6 are the six nonzero roots; at every other k the unique common-root residue label is zero.
+
+Consequently, any characteristic-zero CA lift whose normalized reduction at 13 is exactly \(X^6+X^{12}\) would have to use original root labels reducing to zero for every chosen witness \(w_k\) with k≠6, and a label reducing to a nonzero root for \(w_6\). This is a precise same-label-across-primes constraint, stronger than merely knowing the reduction is Hasse–CA. It does not say that the witnesses for different k are the same original root: labels in the zero residue block may split in characteristic zero. That moving-label issue is exactly where the cluster-level interpolation problem remains.
+
 The unrestricted guess that every divisor quotient \(G_{p,d}\) is CA is false. For p=13 and d=4,
 \[
 G_{13,4}(X)=X^4+X^8+X^{12}.
