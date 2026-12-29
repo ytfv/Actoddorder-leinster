@@ -1,36 +1,29 @@
-# Degree 20: an exact six-root slice with one root of multiplicity 15
+# Degree 20: exact exclusion of the six-root multiplicity-15 profile
 
-**Status:** a complete exact-algebra exclusion of one normalized multiplicity stratum. This is not a proof of the six-root case or of the degree-20 Casas–Alvero case.
+**Status:** a complete exact-algebra exclusion of the degree-20 multiplicity profile \((15,1,1,1,1,1)\) when there are exactly six distinct roots. This is not a proof of the full six-root case or of the degree-20 Casas–Alvero case.
 
 ## Statement proved by this computation
 
-Let a hypothetical degree-20 Casas–Alvero polynomial have exactly six distinct roots, with multiplicity profile
+A degree-20 Casas–Alvero polynomial cannot have exactly six distinct roots with multiplicities
 
 \[
 (15,1,1,1,1,1).
 \]
 
-Assume that the root selected by the order-19 Hasse derivative (the weighted centroid) is simple. Then this configuration is impossible.
+No global root-multiplicity theorem is used. Six distinct roots alone imply that every root multiplicity is at most \(20-5=15\). In the profile under consideration, exactly one root has multiplicity 15 and the other five roots are simple.
 
-No global root-multiplicity theorem is used. Six distinct roots alone imply that every root multiplicity is at most \(20-5=15\).
+The order-19 Hasse derivative has degree one. Its unique root is the weighted centroid, and the Casas–Alvero property forces that centroid to be one of the six roots. There are exactly two possibilities: the centroid root is simple, or it is the unique root of multiplicity 15. Both possibilities are checked below.
 
-## Normal form and equations
+## Normal forms and equations
 
-The order-19 Hasse derivative is linear. Its unique root is the weighted centroid, and the Casas–Alvero property forces that centroid to be a root. Translate it to zero. Under the hypothesis that this root is simple, scale the unique root of multiplicity 15 to one. The six roots, with multiplicities attached, are
+In either case translate the centroid to zero and scale a non-centroid root to one.
 
-\[
-(0,1,x,y,z,w),\qquad (1,15,1,1,1,1).
-\]
+- If the centroid root is simple, scale the unique multiplicity-15 root to one. The multiplicities at \((0,1,x,y,z,w)\) are \((1,15,1,1,1,1)\), and the centroid equation gives \(w=-15-x-y-z\).
+- If the centroid root has multiplicity 15, scale any one of the five simple roots to one. The multiplicities are \((15,1,1,1,1,1)\), and the centroid equation gives \(w=-1-x-y-z\).
 
-The centroid equation gives
+Thus both configurations have three free variables over \(\mathbb Q\).
 
-\[
-15+x+y+z+w=0,\qquad w=-15-x-y-z.
-\]
-
-Thus there are three free variables over \(\mathbb Q\).
-
-For the root \(\alpha_j\), let \(\Delta_j\) be the multiset containing \(m_\ell\) copies of \(\alpha_j-\alpha_\ell\) for every \(\ell\ne j\). Expanding at that root gives
+For a root \(\alpha_j\), let \(\Delta_j\) be the multiset containing \(m_\ell\) copies of \(\alpha_j-\alpha_\ell\) for every \(\ell\ne j\). Expanding at that root gives
 
 \[
 f(\alpha_j+T)
@@ -53,15 +46,23 @@ e_5(\Delta_{j_{15}})
 =e_2(\Delta_{j_{18}})=0.
 \]
 
-The witnesses may be different; all \(6^4=1,296\) labelled assignments are included.
+The four witnesses may be different; no equality or distinctness assumption is imposed.
 
 ## Exact symmetry reduction and computation
 
-The four roots \(x,y,z,w\) are all simple. Their labels may be permuted, so the 1,296 witness assignments fall into 151 orbits under \(S_4\). The script uses first-occurrence relabelling to select one representative from each orbit.
+In each normal form, roots \(x,y,z,w\) are all simple. Their labels may be permuted, so the \(1,296=6^4\) labelled witness assignments fall into 151 orbits under \(S_4\). First-occurrence relabelling selects one representative from each orbit.
 
-For each of the 151 representatives, it constructs the four elementary-symmetric polynomials in \(\mathbb Q[x,y,z]\) by exact integer/rational arithmetic and computes a Gröbner basis over \(\mathbb Q\). Every one of the 151 ideals has reduced Gröbner basis \(\{1\}\). Hence none of the 1,296 witness assignments has a common zero, even before imposing the inequalities that the six roots be distinct.
+For each of the 151 representatives in each centroid placement, the script constructs the four elementary-symmetric polynomials in \(\mathbb Q[x,y,z]\) and computes a Gröbner basis exactly over \(\mathbb Q\).
 
-A unit ideal over \(\mathbb Q\) remains the unit ideal over \(\mathbb C\), so this excludes complex as well as algebraic-root configurations. No finite-field point search or specialization argument is involved.
+| Centroid root | Multiplicities at \((0,1,x,y,z,w)\) | Unit ideals |
+|---|---|---:|
+| Simple | \((1,15,1,1,1,1)\) | 151 / 151 |
+| Multiplicity 15 | \((15,1,1,1,1,1)\) | 151 / 151 |
+| **Total** | Both possibilities | **302 / 302** |
+
+Hence all 2,592 labelled witness systems are excluded. A unit ideal over \(\mathbb Q\) remains the unit ideal over \(\mathbb C\), so none of these systems has a common zero even before imposing the inequalities that the six roots be distinct.
+
+No finite-field point search, specialization, or disputed multiplicity-six theorem is involved.
 
 Reproduce with:
 
@@ -73,6 +74,6 @@ python research/casas-alvero/degree20_m15_six_root_slice.py
 
 ## Precise limitation
 
-The centroid root could instead be the unique root of multiplicity 15. That is a different normalized configuration and is **not** covered here. Nor does this result address any other six-root multiplicity profile, or any case with seven or more distinct roots. The external December 2026 multiplicity-six preprint is not used.
+This excludes one six-root multiplicity profile only. Six-root profiles with all multiplicities at most 14 remain open, as do all cases with seven or more distinct roots. It does not prove the degree-20 case or the unrestricted Casas–Alvero conjecture.
 
-The local exact scan was carried out with SymPy's F5 Gröbner implementation over \(\mathbb Q\). A second-CAS audit and a Lean formalization of the elimination certificate remain desirable. The result is a genuine partial exclusion, not a solution of degree 20 or of the unrestricted Casas–Alvero conjecture.
+The computation uses SymPy's exact F5 Gröbner implementation over \(\mathbb Q\). An independent second-CAS audit and Lean formalization of the elimination certificates remain desirable.
