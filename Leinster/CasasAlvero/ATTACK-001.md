@@ -132,7 +132,7 @@ it does not run or independently validate a degree-50 extension. Accordingly,
 the degree-50 figure is not part of the evidence claimed by this PR.
 
 The reproducible two-witness result in this branch is the exact
-\(\mathbb Q[\\lambda]\)-gcd scan of all 26,565 support/assignment cases
+\(\mathbb Q[\lambda]\)-gcd scan of all 26,565 support/assignment cases
 through degree 24. The all-degree Bézout/resultant argument described in
 Section 6 remains open.
 
