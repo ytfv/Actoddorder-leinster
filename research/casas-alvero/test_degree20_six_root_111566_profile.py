@@ -14,6 +14,9 @@ from degree20_six_root_111566_profile import (
     root_difference_equations,
     verify_centroid_hasse_identity,
 )
+from verify_degree20_six_root_111566_bezout_certificates import (
+    verify_certificate_file,
+)
 
 
 class Degree20SixRoot111566Tests(unittest.TestCase):
@@ -60,6 +63,12 @@ class Degree20SixRoot111566Tests(unittest.TestCase):
         for multiplicities in MULTIPLICITY_CHARTS:
             roots, equations = root_difference_equations(multiplicities)
             verify_centroid_hasse_identity(multiplicities, roots, equations)
+
+    def test_all_2848_explicit_bezout_certificates(self):
+        result = verify_certificate_file(verbose=False)
+        self.assertEqual(result["certificates"], 2848)
+        self.assertEqual(result["sparse_terms"], 25735)
+        self.assertEqual(result["max_terms_per_certificate"], 32)
 
 
 if __name__ == "__main__":
