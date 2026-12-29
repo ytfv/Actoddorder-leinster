@@ -378,3 +378,20 @@ Starting from the seven profiles left by the p=17 centroid-fibre sieve, I added 
 - The remaining profile admits a centroid block of weight 2 and a block of weight 18; \(X^2(X-1)^{18}\) is Hasse-CA in characteristic 3 by the exact two-block digit criterion, so p=3 does not eliminate it.
 
 Artifacts: degree20_six_root_p3_centroid_sieve.py and degree20_six_root_p3_centroid_sieve.md. The checker is added to the Casas–Alvero research workflow. This is a necessary-condition sieve only; it leaves one six-root multiplicity profile, and it still depends on the provisional degree-20 multiplicity cap M≤6 and the p-adic integral-model transfer. The next mathematical target is to attack the surviving profile (1,1,2,5,5,6) at another prime or with a higher-order local condition.
+
+## 2026-12-29: cross-prime witness labels and the 40-set p=5/p=19 frontier
+
+For the sole remaining six-root profile \((1,1,2,5,5,6)\), I added a cross-prime witness-label sieve. It uses the fixed p=2,5,19 block partitions and the two remaining p=3 and p=17 patterns. For each derivative order it computes the exact Hasse derivative in each residue field, records which original root labels can witness that order, and intersects those label sets across primes.
+
+Only one p=3/p=17 pattern pair remains compatible:
+- p=3: centroid and the other simple root form the weight-2 block; the other four roots form weight 18.
+- p=17: centroid and the double root form the weight-3 block; the other four roots form weight 17.
+
+The other three pattern pairs have an empty cross-prime witness-label intersection (at orders 18, or 10 and 18). In the surviving pair, order 18 is forced to be witnessed by the centroid root; orders 10 and 11 cannot be witnessed by the centroid. Thus \(18\in J\) and \(10,11\notin J\), and the p=5 witness residues at orders 16,17,18 are forced to zero.
+
+I then specialized the degree-20 preprint's p=5 label equation and p=19 \(E_0(J)\) test to \(m=6,c_0=0\). Exact enumeration leaves:
+- 2,368 valid p=5 labels (144 distinct zero masks);
+- 53 p=19 sets satisfying the forced positions and \(E_0(J)=0\);
+- 40 compatible centroid-witness sets \(J\), of which 22 contain 17.
+
+Artifacts: degree20_six_root_crossprime_witness_sieve.py/.md and degree20_six_root_m6_p5_p19_label_census.py/.md. Both checkers are in the research workflow. The remaining 40-set frontier is not a proof of impossibility; the next target is the higher-order p=17 lift on these cases.
