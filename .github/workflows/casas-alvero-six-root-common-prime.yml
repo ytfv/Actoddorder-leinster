@@ -14,6 +14,8 @@ on:
       - ".github/workflows/casas-alvero-six-root-common-prime.yml"
   pull_request:
     paths:
+      - "research/casas-alvero/degree20_six_root_balanced_333335.py"
+      - "research/casas-alvero/test_degree20_six_root_balanced_333335.py"
       - "research/casas-alvero/degree20_six_root_common_prime.py"
       - "research/casas-alvero/test_degree20_six_root_common_prime.py"
       - "research/casas-alvero/degree20_six_root_profile15.py"
