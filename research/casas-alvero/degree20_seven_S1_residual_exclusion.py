@@ -473,7 +473,7 @@ def main():
     print("S1 centroid Taylor terms rebuilt from the exact recurrence: PASS")
     print("C != 0, e != 0: collision Bezout and all four b/f zero-pattern resultant cases: PASS")
     print("C != 0, e = 0: first-order gcd and second-order unit ideal over F_19: PASS")
-    print("C = 0 branch: Rabin F_19^8, all 17 residue roots, exhaustive checks: PASS")
+    print("C = 0 first-residue census: Rabin F_19^8, all 17 roots checked; higher lifts are audited separately: PASS")
     print(result)
 
 
