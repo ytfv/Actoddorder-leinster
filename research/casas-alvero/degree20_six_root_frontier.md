@@ -160,7 +160,7 @@ A Gröbner basis equal to \(\{1\}\) over \(\mathbb F_p\) is a sufficient certifi
 
 **Important distinction.** The 324 maximal-multiplicity charts cover all complex configurations for direct characteristic-zero calculations, but they do not support the fixed-prime valuation argument above: the maximal-multiplicity root need not have minimal (p)-adic valuation. The 1,038-chart family is the required family for this lemma.
 
-## 7. Reproducibility and scope
+## 8. Reproducibility and scope
 
 The module constructs each Hasse equation using the elementary-symmetric recurrence. The regression test independently computes the relevant coefficient in the shifted polynomial product and checks agreement for all six possible witness roots and all four derivative orders in a sample multiplicity configuration. It also checks the centroid identity, both chart counts, the order-18 witness split, and symmetry-orbit coverage.
 
