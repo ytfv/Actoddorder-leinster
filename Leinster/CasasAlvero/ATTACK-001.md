@@ -134,15 +134,15 @@ A prime \(p\) is accepted only if:
 
 This is an exact certificate of coprimality over \(\mathbb Q\). If the primitive integer polynomials had a common nonconstant factor over \(\mathbb Q\), Gauss's lemma would give a primitive common factor in \(\mathbb Z[\lambda]\). Since \(p\) divides neither leading coefficient, that common factor retains its positive degree modulo \(p\), contradicting the computed modular gcd of 1. A case with no such prime is reported as *uncertified* and makes the scan fail.
 
-Per-degree local runs of the recurrence-based implementation completed for \(5\le d\le60\):
-- Support/assignment cases: \(3\sum_{d=5}^{60}\binom{d-2}{3}=3\binom{59}{4}=1{,}365{,}378\).
+Per-degree local runs of the recurrence-based implementation completed for \(5\le d\le70\):
+- Support/assignment cases: \(3\sum_{d=5}^{70}\binom{d-2}{3}=3\binom{69}{4}=2{,}593{,}503\).
 - Uncertified cases: 0.
-- Largest certificate prime used: 67.
+- Largest certificate prime used: 73.
 
 The exact repository driver and its new GitHub Actions step are included in this PR; the full CI rerun is pending. Reproduce with only the Python standard library:
 
 ~~~bash
-python Leinster/CasasAlvero/scripts/scan_three_support_two_witness_modular.py --max-degree 60
+python Leinster/CasasAlvero/scripts/scan_three_support_two_witness_modular.py --max-degree 70
 ~~~
 
 This is still finite evidence, not a uniform statement in \(d\): the certifying prime may depend on the degree, support, and assignment.
