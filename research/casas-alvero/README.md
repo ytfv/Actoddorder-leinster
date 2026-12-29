@@ -31,12 +31,14 @@ Do not state that the full conjecture is solved. Do not repeat the inaccurate cl
 - [Audit 01: homogeneous obstruction equivalence](attack-01-equivalence-audit.md) records Ghosh's Theorem 5.2: the uniform estimate is equivalent to the absence of a nonzero common zero of the lowest homogeneous forms.
 - [Attack 02: local grid fibres](attack-02-local-grid-fibres.md) gives an exact local-algebra formulation at rational grid points, but now explicitly records that this is not automatically an easier problem than the homogeneous obstruction.
 - [Attack 03: first-change grid compression](attack-03-first-change-compression.md) implements Ghosh's Theorem 7.1 and Corollary 7.2: for each word, only the disjoint slices F_nu indexed by its first-change set need be tested; words with empty first-change set are disposed of by that corollary.
+- [Attack 03: residual degree-20 equations](attack-03-residual-degree20.md) converts the multiplicity-six bound into exact elementary-symmetric witness equations and enumerates the 282 remaining multiplicity profiles.
+- [Attack 04: four-root exclusion](attack-04-four-root-exclusion.md) proves, conditional on that multiplicity bound, that a degree-20 counterexample cannot have exactly four distinct roots. It uses only the order-19 centroid and the order-18 and order-17 witness equations, with 22 modular coprimality certificates.
 - [Exact finite-field checker](finite_field_ca.py) and its tests support separate reduction/descent investigations. Positive-characteristic CA polynomials are not characteristic-zero counterexamples.
 - [Degree-20 multiplicity-six sieve](degree20_multiplicity_sieve.py) extends the published 5-adic/19-adic witness-pattern sieve from multiplicities 7 and 8 to exact multiplicity 6. It leaves 347 compatible patterns; this is a necessary-condition reduction, not an exclusion.
 - [Attack 04: support/scenario elimination](attack-04-support-scenario-degree20.md) uses triangular witness equations to exclude 136 degree-20 support triples \(S=\{2,m_2,m_3\}\) in the three-distinct-nonzero-witness scenario by exact resultant gcds. It does not cover the other support triples or larger support/witness sets; reproducible code is [here](support_scenario_degree20_m1_2.py).
 - [Degree-five exact grid scan](degree-5-local-grid-scan.md), implemented in [local_grid_fibres.py](local_grid_fibres.py), checks all 15 normalized witness patterns, the 15 premise fibres at c=1, and all 90 grid fibres over Q. Every checked global fibre is zero-dimensional, so the origin is isolated. This is a known-degree regression check, not new progress on the conjecture.
 
-The immediate computational task is to use the first-change reduction to enumerate only genuinely relevant grid centres, then study the first-change forms structurally. Theorem 5.2 still makes the local-fibre and homogeneous obstructions equivalent, so fewer specializations alone are not a proof strategy.
+The immediate degree-20 task is now to exclude the 18 five-root multiplicity profiles left after the four-root exclusion, using the same root-difference equations before expanding to larger root counts. In parallel, the general-degree Ghosh track should use the first-change reduction to study the first-change forms structurally; Theorem 5.2 still makes local-fibre and homogeneous obstructions equivalent, so fewer specializations alone are not a proof strategy.
 
 The central opportunity is to turn Ghosh's analytic hypothesis into a finite algebraic membership problem at the explicitly defined grid points. The paper already gives an exact algebraic description of the maximal admissible coefficient open set. Our first task is to understand, compute and exploit its obstruction ideals, not to re-prove the generic estimate.
 
@@ -113,3 +115,10 @@ Jandhyala's December 2026 preprint proves that every root of a hypothetical degr
 The bound leaves exactly 282 unordered multiplicity profiles; only five have four distinct roots. The enumeration is implemented in [degree20_multiplicity_profiles.py](degree20_multiplicity_profiles.py) and regression-tested. The immediate target is to exclude the five four-root profiles, then the five-root profiles. These are reductions, not exclusions.
 
 Primary reference: V. Jandhyala, [Root multiplicities of hypothetical Casas-Alvero counterexamples: degree twenty and the degrees 8p^a](https://hexagonmath.org/2612.04894v1), arXiv:2612.04894v1 (13 December 2026). The degree-20 bound is computer-assisted and not formalised in a proof assistant.
+
+
+## Degree-20 residual-profile computations
+
+- `degree20_multiplicity_profiles.py` enumerates the 282 profiles with all parts at most 6.
+- `degree20_multiplicity_sieve.py` implements the 5-adic/19-adic necessary-condition sieve for multiplicities 6, 7 and 8. It is a filter only; surviving sets are not counterexamples.
+- `degree20_four_root_exclusion.py` gives exact rational polynomials and independent mod-19 coprimality checks for all 22 normalized four-root assignments. Run `python3 degree20_four_root_exclusion.py` and `python3 -m unittest -v test_degree20_four_root_exclusion.py`.
