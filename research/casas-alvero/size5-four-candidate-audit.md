@@ -55,3 +55,8 @@ The only five-support candidate not covered by this argument is
 U=(3,4,10,18),\qquad S=U\cup\{19\}.
 \]
 Its H0 vanishes modulo 19, so the 1/17 Newton polygon and the preceding μ17 argument do not apply. It requires the separate higher-order valuation analysis. No exclusion of this last case is claimed here.
+
+
+## Final audit addendum (29 December 2026)
+
+The exceptional candidate U=(3,4,10,18) is now excluded by the complete valuation case split in [size5-exceptional-case.md](size5-exceptional-case.md), with exact symbolic and finite-field checks in [size5_exceptional_case.py](size5_exceptional_case.py). The four other candidates are excluded by [size5-four-candidate-audit.md](size5-four-candidate-audit.md) and its exact leading-residue checker. Thus the earlier statement that this exceptional case remained open is superseded: all five support-size-five candidates are excluded. This still does not exclude support size six or larger.

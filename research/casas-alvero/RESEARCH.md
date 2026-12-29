@@ -244,3 +244,13 @@ The degree-20 case is still open; these five require higher-order lifting.
 
 - With the simple centroid root and Jandhyala's bound (M\le6), an exactly five-root degree-20 counterexample can have only six multiplicity patterns. The joint (p=2,p=5) residue marginals, together with the (p=19) centroid singleton, exclude three of them.
 - [degree20_five_root_multiplicity_patterns.py](degree20_five_root_multiplicity_patterns.py) checks every assignment of the five root multiplicities to the six joint residue cells. The only surviving patterns are \((1,3,5,5,6)\), \((1,4,4,5,6)\), and \((1,4,5,5,5)\). Compatible residue-cell assignments exist for these three, so the result is a narrowing of the five-root case, not an exclusion.
+
+
+## Independent coordinator audit: degree-20 support size five (03:47 UTC)
+
+- Independently checked the p=19 all-active witness normalization: the reduction is X(X−1)^19; zero is a simple residue root already occupied by the exact root zero, so every nonzero support-index witness reduces to 1. The exact first-order sieve leaves the five sets listed above.
+- Reproduced the restricted two-value gcd certificates: all 75 nonempty assignments of the four lower-index witnesses to {1,1+t} fail (74 modulo 1009, one modulo 101); the all-1 assignment fails by its exact nonzero G0 value. This supplies the required at-least-three-witness-root condition for the four ordinary Newton cases.
+- Independently recomputed the μ17 leading-residue enumeration. It eliminates (4,10,12,17) and (8,10,16,17) at first order, and forces the unique partitions for (3,10,16,17) and (4,5,10,17). Their second-order forms, respectively 12+14ζ+12ζ² and 2, exclude both.
+- Independently derived the exceptional U=(3,4,10,18) case split and checked its exact polynomial identities. The key identities are H=tH1 with H1≡2, J≡12, G linear part 4u+17w+17t, and the two finite-field gcds for P(X)=5X^17+12X+2. The t=0 and t≠0 cases both contradict the exact parent-root equation. See [size5-exceptional-case.md](size5-exceptional-case.md) and [size5_exceptional_case.py](size5_exceptional_case.py).
+- **Conclusion:** all degree-20 supports of size at most five are excluded. Together with the four-support result, a hypothetical degree-20 counterexample must have at least six nonleading nonzero binomial coefficients. The existing exact size-six frontier has 14 candidates; it remains unresolved.
+- This is not a degree-20 proof or a solution of the unrestricted conjecture. The p-adic algebraic-realization bridge and the finite certificates still need Lean formalization and independent external review. No novelty claim is made.
