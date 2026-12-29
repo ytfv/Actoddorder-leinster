@@ -32,6 +32,7 @@ Do not state that the full conjecture is solved. Do not repeat the inaccurate cl
 - [Attack 02: local grid fibres](attack-02-local-grid-fibres.md) gives an exact local-algebra formulation at rational grid points, but now explicitly records that this is not automatically an easier problem than the homogeneous obstruction.
 - [Attack 03: first-change grid compression](attack-03-first-change-compression.md) implements Ghosh's Theorem 7.1 and Corollary 7.2: for each word, only the disjoint slices F_nu indexed by its first-change set need be tested; words with empty first-change set are disposed of by that corollary.
 - [Exact finite-field checker](finite_field_ca.py) and its tests support separate reduction/descent investigations. Positive-characteristic CA polynomials are not characteristic-zero counterexamples.
+- [Degree-five exact grid scan](degree-5-local-grid-scan.md), implemented in [local_grid_fibres.py](local_grid_fibres.py), checks all 15 normalized witness patterns, the 15 premise fibres at c=1, and all 90 grid fibres over Q. Every checked global fibre is zero-dimensional, so the origin is isolated. This is a known-degree regression check, not new progress on the conjecture.
 
 The immediate computational task is to use the first-change reduction to enumerate only genuinely relevant grid centres, then study the first-change forms structurally. Theorem 5.2 still makes the local-fibre and homogeneous obstructions equivalent, so fewer specializations alone are not a proof strategy.
 
@@ -74,6 +75,19 @@ The word is normalised by \(j_1=1\), with unused label \(u=n\). Grid indices are
 
 **Execution status:** the harness has been committed, but SageMath/Singular is not installed in the current execution environment, so no primary-decomposition output is being reported as computed. The degree-four defining-polynomial formulas were independently cross-checked by exact symbolic expansion. Before treating any higher-degree result as evidence, run the harness under SageMath and independently verify its primary-decomposition certificates.
 
+
+## Degree-five exact algebraic regression
+
+The SymPy-based `local_grid_fibres.py` is a conservative exact screen. It computes a Gröbner basis over \(\mathbb Q\) and certifies origin-isolation whenever the *whole affine fibre* is zero-dimensional. If a global fibre is positive-dimensional, it reports the case as inconclusive; it does not confuse components away from the origin with local obstructions.
+
+The recorded degree-five run checks 15 normalized set-partition patterns, all 6 grid points per pattern, and the \(\mathbf c=\mathbf 1\) premise for each pattern: 90/90 grid fibres and 15/15 premise fibres are globally zero-dimensional. Reproduce with:
+
+```sh
+cd research/casas-alvero && python -m unittest -v test_local_grid_fibres.py
+python local_grid_fibres.py 5
+```
+
+Degree five is already covered by known results. This scan validates the equation builder and provides a regression case for the local-fibre machinery; it is not evidence for a new degree.
 
 ## Reduced-grid enumerator
 
