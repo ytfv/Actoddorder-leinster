@@ -114,6 +114,7 @@ def main():
   c=(0,1)+(0,)*(d-2) if d>1 else O
   A=add((2,)+(0,)*(d-1),scale(c,3))
   B=add((2,)+(0,)*(d-1),scale(c,15))
+  assert c!=Z and A!=Z and B!=Z
   Qpoly=[B,c,(15,)+(0,)*(d-1)]+[Z]*13+[A]  # (2+3c)X^16+15X^2+cX+2+15c
   assert len(Qpoly)==17 and evalp(Qpoly,c)==Z
   assert evalp(Qpoly,neg(c))!=Z
