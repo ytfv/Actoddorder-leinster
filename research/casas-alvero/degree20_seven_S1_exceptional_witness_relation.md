@@ -71,9 +71,18 @@ over the odd-degree extension \(\mathbb F_{19^5}\).
 
 ## Exact tuple census
 
-There are \(16^4=65\,536\) possible ordered values for
-\((w_3,w_{10},w_{12},w_{14})\). Exhausting them in the explicit field
-representation gives exactly **44** solutions of the boxed \(H_2\) relation.
+For nonzero witness displacements alone there are
+\(16^4=65\,536\) ordered values of
+\((w_3,w_{10},w_{12},w_{14})\); the \(H_2\)-constant relation has 44
+solutions in this nonzero-only subscan.
+
+A support witness may instead equal the normalized root \(1\), producing
+the exact-zero displacement. The full label set is therefore
+\[
+\mathcal R_0=\{0\}\cup\mathcal R,\qquad |\mathcal R_0|=17.
+\]
+Exhausting the \(H_2\) relation over the full
+\(\mathcal R_0^4\) gives **49** solutions out of \(17^4=83\,521\).
 
 There is a second independent relation from the root condition \(f(1)=0\).
 The order-one witness at \(1\) gives
@@ -90,15 +99,16 @@ order \((u_3,u_4,u_{10},u_{12},u_{14},u_{15})\),
 \overline{f(1)/19}
 =14u_3+12u_{10}+12u_{12}+O(u^2,19).
 \]
-The constant term is zero modulo 19. Since \(u_m=\pi z_m+O(\pi^2)\),
-the exact equation \(f(1)=0\), divided by \(19\pi=\pi^{17}\), therefore
-forces
+Every nonzero displacement has valuation \(1/16\); an exact-zero
+displacement contributes zero. The exact equation \(f(1)=0\), divided by
+\(19\pi=\pi^{17}\), therefore forces
 \[
 \boxed{14w_3+12w_{10}+12w_{12}=0.}
 \]
 
-Intersecting this relation with the \(H_2\) relation leaves exactly **one**
-of the 65,536 four-label assignments:
+Intersecting this relation with the \(H_2\) relation over the complete
+17-element set \(\mathcal R_0\) leaves exactly **one** of the 83,521
+four-label assignments:
 \[
 (w_3,w_{10},w_{12},w_{14})=(10,10,10,10).
 \]
@@ -112,22 +122,16 @@ Hensel uniqueness then implies that the four actual support witnesses
 \(\theta_3,\theta_{10},\theta_{12},\theta_{14}\) are the same root of \(f\),
 not merely roots with the same residue.
 
-A support witness may be exactly \(1\), in which case its displacement
-is exactly zero. A displacement is otherwise nonzero and is a root of the
-common factor \(g\), so its scaled residue is one of the 16 elements of
-\(\mathcal R\). The complete label set is therefore
-\(\mathcal R_0=\{0\}\cup\mathcal R\), of size 17. The count of 44 above is
-the nonzero-only count; with zero labels, the \(H_2\)-relation has 49
-solutions in \(\mathcal R_0^4\). Intersecting with the additional
-\(f(1)=0\) equation leaves the single tuple
-\((10,10,10,10)\). The two remaining labels \(w_4,w_{15}\) may independently
-be any of the 17 choices, so the second-order check must exhaust 289 pairs.
+The other two witness labels \(w_4,w_{15}\) can independently be any of
+the 17 values in \(\mathcal R_0\), so the second-order check examines all
+\(17^2=289\) pairs. The companion quadratic audit proves that none satisfies
+its required second-order equation.
 
 The computation is exact finite-field arithmetic, not a point search in an
-unbounded field: the splitting field and its complete 16-element root set
-are explicitly constructed. The checker imports the first-order recurrence
-verifier from the preceding S1 bridge and asserts both exact coefficient
-vectors used above.
+unbounded field: the splitting field and its complete 16-element nonzero
+residual root set are explicitly constructed. The checker imports the
+first-order recurrence verifier from the preceding S1 bridge and asserts
+both exact coefficient vectors used above.
 
 ## Reproduction and scope
 
