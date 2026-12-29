@@ -254,7 +254,7 @@ In particular, if \(q\) is the largest prime-power divisor of \(n\), then a hypo
 
 The decisive new information is not just the two residue blocks: the order-\(q\) marked zero forces the *single extra root* \(\gamma\) in the large block to have the exact valuation \(v_p(m-1)\). That makes the order-\((q+1)\) coefficient have a unique lowest-valuation term at every possible witness label.
 
-This argument does **not** handle \(\delta=q+s\) for \(s\ge2\). In that range the large block has \(s\) extra root occurrences rather than one, and their contributions can interact. The main next target is to find a higher-order analogue of (6) that controls the elementary symmetric coefficients of those \(s\) extra roots using the marked equations \(Y_q,\ldots,Y_{q+s}\). No uniform upper bound on \(\delta\), rank-independent tensor estimate, or proof of the unrestricted conjecture follows yet.
+This argument does **not** handle \(\delta=q+s\) for \(s\ge2\). In that range the large block has \(s\) extra root occurrences rather than one, and their contributions can interact. The rootwise valuation inference is already false for \(s=2\): the exact rational model in `prime_power_deficiency_q_plus_two_marker_shadow.md` has the same two-block masses, (Y_1=0), and a marked zero (g_{q,\beta}=0), but its two extra roots each have valuation (b/2). The main next target is to find a higher-order analogue of (6) that controls the elementary symmetric coefficients of those \(s\) extra roots using the marked equations \(Y_q,\ldots,Y_{q+s}\). No uniform upper bound on \(\delta\), rank-independent tensor estimate, or proof of the unrestricted conjecture follows yet.
 
 ## Repository dependencies
 
