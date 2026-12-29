@@ -1,0 +1,105 @@
+# The labelled-root bridge for the degree-20 cross-prime sieve
+
+**Purpose.** Isolate the exact algebraic statement needed to pass from one hypothetical characteristic-zero CA polynomial to the five residue models used by the cross-prime witness sieve. This note is a proof audit and a formalisation target; it is not a claim that the \(p\)-adic transfer has already been proved in Lean.
+
+## 1. The characteristic-zero incidence point
+
+Fix the multiplicity profile
+\[
+(m_C,m_A,m_B,m_D,m_E,m_F)=(1,1,2,5,5,6).
+\]
+Write the six distinct roots of a hypothetical monic degree-20 counterexample as
+\[
+\alpha_C,\alpha_A,\alpha_B,\alpha_D,\alpha_E,\alpha_F.
+\]
+For every \(1\le k\le19\), choose one original root label \(i_k\) for which
+\[
+f^{[k]}(\alpha_{i_k})=0.
+\]
+Here \(f^{[k]}(X)=[T^k]f(X+T)\) is the \(k\)-th Hasse derivative. The label \(i_k\) is selected once in characteristic zero and is not reselected when the polynomial is reduced at a prime.
+
+The existence of an algebraic incidence point is justified as follows. For a fixed witness-label tuple \((i_1,\ldots,i_{19})\), form the equations
+\[
+f(X)=\prod_{i\in\{C,A,B,D,E,F\}}(X-\alpha_i)^{m_i},
+\qquad f^{[k]}(\alpha_{i_k})=0\quad(1\le k\le19),
+\]
+together with an inverse-variable equation
+\[
+z\prod_{i<j}(\alpha_i-\alpha_j)-1=0.
+\]
+All equations have rational coefficients. A complex counterexample supplies a complex solution, so the ideal they generate in the polynomial ring over \(\mathbb Q\) is proper. Extension of scalars to \(\overline{\mathbb Q}\) remains proper; the weak Nullstellensatz then supplies a solution with all \(\alpha_i,z\) algebraic over \(\mathbb Q\). Thus the coordinates lie in a number field \(L\).
+
+This step is why it is important to fix the witness labels before choosing a prime. There are finitely many possible tuples, but for the actual hypothetical counterexample one such tuple works simultaneously at every prime.
+
+## 2. A separate integral model at each prime
+
+Let \(p\) be one of \(2,3,5,17,19\). Choose a field embedding
+\[
+\iota_p:L\hookrightarrow\overline{\mathbb Q}_p
+\]
+and a finite extension \(K_p/\mathbb Q_p\) containing all image coordinates. Let \(|\cdot|_p\) be its non-archimedean absolute value. Since the six roots are distinct, the finite set
+\[
+\{|\iota_p(\alpha_i)-\iota_p(\alpha_j)|_p:i\ne j\}
+\]
+has a positive maximum. Choose a pair of labels \(a_p,b_p\) attaining it and put
+\[
+\lambda_p=\iota_p(\alpha_{b_p})-\iota_p(\alpha_{a_p}),\qquad
+x_{i,p}=\frac{\iota_p(\alpha_i)-\iota_p(\alpha_{a_p})}{\lambda_p}.
+\]
+Then \(x_{a_p,p}=0\), \(x_{b_p,p}=1\), and
+\[
+|x_{i,p}|_p\le1
+\]
+for every label \(i\). Thus all six normalized roots are integral and at least two of their residues are distinct. The maximizing pair may depend on \(p\); this does not change any of the six original labels.
+
+Set
+\[
+g_p(X)=\prod_i(X-x_{i,p})^{m_i}\in\mathcal O_{K_p}[X].
+\]
+This polynomial is monic of degree 20. Let \(\overline g_p\) be its reduction over the residue field \(k_p\). If \(\beta\) runs over the distinct residues of the \(x_{i,p}\), then
+\[
+\overline g_p(X)=\prod_\beta (X-\beta)^{w_\beta},
+\qquad
+w_\beta=\sum_{i:\,\overline{x}_{i,p}=\beta}m_i.
+\]
+The blocks \(B_\beta=\{i:\overline{x}_{i,p}=\beta\}\) partition the six original labels, and there are at least two blocks.
+
+## 3. Hasse incidences survive reduction
+
+For an affine change \(g(X)=c\,f(aX+b)\), with \(a,c\ne0\), coefficient extraction from
+\[
+g(X+T)=c\,f(aX+b+aT)
+\]
+gives
+\[
+g^{[k]}(X)=c\,a^k f^{[k]}(aX+b).
+\]
+Hence the property \(f^{[k]}(\alpha_{i_k})=0\) is preserved by the \(p\)-dependent translation and scaling above.
+
+The Hasse derivative is defined by coefficient extraction in \(f(X+T)\), so it commutes with the ring homomorphism
+\(\mathcal O_{K_p}\to k_p\). Consequently
+\[
+\overline g_p^{[k]}(\overline{x}_{i_k,p})=0
+\qquad(1\le k\le19).
+\]
+If label \(i_k\) lies in block \(B_\beta\), then \(\beta\) is a root of \(\overline g_p^{[k]}\). Therefore the **same original label** \(i_k\) belongs to the witness-label set computed from the residue model at every prime.
+
+This is the required cross-prime intersection principle:
+\[
+i_k\in\bigcap_{p\in\{2,3,5,17,19\}} W_{p,k}.
+\]
+The residue coordinates and even the maximizing pair can vary with \(p\); only the original label \(i_k\) is held fixed.
+
+## 4. What the finite certificates do and do not prove
+
+The Lean module \`Degree20CrossPrimeWitnessSieve.lean\` checks the Hasse evaluations and the resulting label intersections for the residue models specified in the research branch. The independent SymPy program then checks the 24 characteristic-zero witness systems left by those intersections.
+
+The finite computations do **not** prove the preceding existence/transfer argument. The precise formal theorem still needed is:
+
+> **Labelled p-adic reduction lemma.** Given a monic degree-\(n\) polynomial over an algebraic closure of \(\mathbb Q\), a labelled factorisation into distinct roots with positive multiplicities, and a fixed choice of a labelled root witnessing every proper Hasse derivative, then for every prime \(p\) there is a finite extension of \(\mathbb Q_p\), an integral affine normalisation with two distinct residue roots, and a partition of the original labels into residue blocks such that every chosen Hasse incidence survives at the block containing its original label.
+
+The proof above gives a route to this lemma. A formalisation should make explicit: (i) the Nullstellensatz/algebraic-point step, (ii) the embedding into a finite \(p\)-adic extension, (iii) the maximal-distance normalisation, (iv) commutation of Hasse derivatives with reduction, and (v) preservation of the original label map. In particular, it must not silently assume that one normalising pair works for all five primes.
+
+## 5. Scope
+
+Even after this bridge is fully verified, the current six-root exclusion also depends on the degree-20 multiplicity cap \(M\le6\) and on the upstream p=2,3,5,17,19 residue-profile classifications. The cap is supplied by a recent computer-assisted preprint, not by this PR. No claim is made here that the unrestricted Casas–Alvero conjecture is solved.
