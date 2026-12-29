@@ -1414,3 +1414,63 @@ theorem factorized_CA_deficiency_bound {ι : Type*} [Fintype ι] [DecidableEq ι
 
 #print axioms factorized_CA_deficiency_bound
 end CasasAlvero.CACompanionStateBound
+
+namespace CasasAlvero.CACompanionStateBound
+open scoped BigOperators
+open Polynomial
+variable {K : Type*} [Field K] [CharZero K]
+
+/-- A coordinate-free formulation for a split monic polynomial. The
+only assumptions beyond splitting and at least two roots are the actual
+Casas–Alvero common-root condition and choice of a largest-multiplicity root. -/
+theorem split_CA_deficiency_bound (f : K[X]) (hm : f.Monic) (hs : f.Splits)
+    (aMax : K) (haMax : aMax ∈ f.roots)
+    (hmax : ∀ a ∈ f.roots, rootMultiplicity a f ≤ rootMultiplicity aMax f)
+    [DecidableEq K]
+    (hr : 2 ≤ f.roots.toFinset.card)
+    (hCA : ∀ j : ℕ, 0 < j → j < f.natDegree → ∃ a : K,
+      f.eval a=0 ∧ (Polynomial.hasseDeriv j f).eval a=0) :
+    f.natDegree - rootMultiplicity aMax f + (f.roots.toFinset.card-2) ≤
+      f.roots.toFinset.card *
+        (((f.roots.toFinset.card-1)^f.roots.toFinset.card)*
+         ((f.roots.toFinset.card-1)^f.roots.toFinset.card-1)/2) := by
+  let s := f.roots.toFinset
+  let ι := ↥s
+  let a : ι → K := fun i => i.val
+  let m : ι → ℕ := fun i => rootMultiplicity (a i) f
+  have hmem (i : ι) : a i ∈ f.roots := Multiset.mem_toFinset.mp i.property
+  let imax : ι := ⟨aMax, Multiset.mem_toFinset.mpr haMax⟩
+  have hprod : (∏ i : ι, (X-C (a i))^(m i))=f := by
+    change (∏ i : ↥s, (X-C (i:K))^(rootMultiplicity (i:K) f))=f
+    calc
+      _ = ∏ i ∈ s, (X-C i)^(rootMultiplicity i f) :=
+        Finset.prod_coe_sort s (fun i : K => (X-C i)^(rootMultiplicity i f))
+      _ = f := ((hs.eq_prod_roots_of_monic hm).trans
+        (Polynomial.prod_multiset_root_eq_finset_root (p := f))).symm
+  have hn : (∑ i : ι, m i)=f.natDegree := by
+    have hd : (∏ i : ι, (X-C (a i))^(m i)).natDegree=∑ i : ι, m i := by
+      rw [natDegree_prod_of_monic]
+      · simp
+      · intro i _
+        exact (monic_X_sub_C (a i)).pow _
+    rw [hprod] at hd
+    exact hd.symm
+  have hcard : Fintype.card ι = s.card := Fintype.card_coe _
+  have h := factorized_CA_deficiency_bound a m imax
+      (fun i j hij => Subtype.ext hij)
+      (fun i => by
+        change 0 < rootMultiplicity (a i) f
+        rw [← count_roots]
+        exact Multiset.count_pos.mpr (hmem i))
+      (by rw [hcard]; exact hr)
+      (fun i => hmax (a i) (hmem i))
+      (fun j hj hjn => by
+        rw [hprod]
+        obtain ⟨b,hb,hder⟩ := hCA j hj (hn ▸ hjn)
+        have hbr : b ∈ f.roots := (mem_roots hm.ne_zero).mpr hb
+        exact ⟨⟨b, Multiset.mem_toFinset.mpr hbr⟩,hder⟩)
+  rw [hn,hcard] at h
+  exact h
+
+#print axioms split_CA_deficiency_bound
+end CasasAlvero.CACompanionStateBound
