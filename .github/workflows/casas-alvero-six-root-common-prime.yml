@@ -1,0 +1,47 @@
+name: Casas-Alvero six-root fixed-prime profile audit
+
+on:
+  push:
+    branches:
+      - "assistant/casas-alvero-common-prime-per-profile-20261229"
+    paths:
+      - "research/casas-alvero/degree20_six_root_common_prime.py"
+      - "research/casas-alvero/test_degree20_six_root_common_prime.py"
+      - "research/casas-alvero/degree20_six_root_profile15.py"
+      - "research/casas-alvero/degree20_six_root_profile_sweep.py"
+      - ".github/workflows/casas-alvero-six-root-common-prime.yml"
+  pull_request:
+    paths:
+      - "research/casas-alvero/degree20_six_root_common_prime.py"
+      - "research/casas-alvero/test_degree20_six_root_common_prime.py"
+      - "research/casas-alvero/degree20_six_root_profile15.py"
+      - "research/casas-alvero/degree20_six_root_profile_sweep.py"
+      - ".github/workflows/casas-alvero-six-root-common-prime.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fixed-prime-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned SymPy
+        run: python -m pip install "sympy==1.14.0"
+      - name: Test prime and chart validation
+        run: python -m unittest discover -s research/casas-alvero -p "test_degree20_six_root_common_prime.py" -v
+      - name: Reproduce the fixed-prime 19-adic positive control
+        run: >-
+          python research/casas-alvero/degree20_six_root_common_prime.py
+          --partition 2,2,2,2,2,10 --primes 19
+          --output fixed_prime_10_2_profile.json
+      - name: Upload the reproducible profile certificate summary
+        uses: actions/upload-artifact@v4
+        with:
+          name: casas-alvero-fixed-prime-10-2-profile
+          path: fixed_prime_10_2_profile.json
