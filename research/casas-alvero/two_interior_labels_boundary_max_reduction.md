@@ -7,6 +7,7 @@ Assume, for contradiction or classification, that a nontrivial CA polynomial f o
 m_a+m_b\le M.
 \tag{1}
 \]
+Since both interior multiplicities are positive, neither can equal M. Thus a maximum-multiplicity root A necessarily lies on the convex-hull boundary; the boundary-maximum assumption is automatic in the exactly-two-interior-label case.
 The centroid c of f is the unique root of f^(n−1). Boundary roots cannot witness this high derivative, so c is one of a,b. Relabel so c=a and translate a to 0; write b=w≠0.
 
 ## The M-th derivative
@@ -171,3 +172,17 @@ The exact symbolic certificate [two_interior_delta_four_resultant.py](two_interi
 For T={2},{3},{2,3},{4},{3,4}, after substituting M=t+2, every coefficient of the resultant numerator has one strict sign, so it is nonzero for every integer t≥0. For T={2,4}, the exact Sturm variation counts of the shifted resultant numerator at t=0,1,2,+∞ are 3,3,2,2. Hence it has no root in [0,1], exactly one root in (1,2), and no root in [2,+∞); in particular it has no nonnegative integer root. Thus all six resultants are nonzero for every integer M≥2. No complex A can satisfy both f(0)=0 and f(1)=0.
 
 Consequently the exactly-two-interior-label case is excluded for δ=2,3,4 in all degrees. This is a general deficiency restriction, not a finite-degree search. The argument still does not control δ≥5, nor does it handle three or more interior labels.
+
+
+## Analytic elimination when δ=5 and δ=6
+
+The same symbolic method extends to deficiencies five and six. The exact script [two_interior_delta_five_six_resultant.py](two_interior_delta_five_six_resultant.py) generates all witness sets permitted by the two branches and the two-endpoint obstruction, constructs P_M and Q_M above, and computes their resultants over Q(M).
+
+- For δ=5 it checks all 14 permitted T. Thirteen shifted resultant numerators have coefficients all strictly of one sign. The sole exceptional pattern is T={3,5}; its Sturm variations at t=0,1,2,3,4,+∞ are 8,7,7,7,7,7. It has one positive root, lying in (0,1), and no other positive roots. Hence it has no nonnegative integer root t=M−2.
+- For δ=6 it checks all 30 permitted T. Twenty-nine shifted resultant numerators have coefficients all strictly of one sign. The sole exceptional pattern is T={4,6}; its Sturm variations at t=0,1,2,3,4,+∞ are 12,11,11,10,10,10. Its positive roots lie one each in (0,1) and (2,3), with no others. Again it has no nonnegative integer root.
+
+Thus the resultant is nonzero for every integer M≥2 in every permitted pattern. The exactly-two-interior-label case is now excluded for every deficiency
+\[
+\boxed{2\le\delta\le6.}
+\]
+This is still not a uniform bound on δ, and it says nothing yet about three or more interior labels. The next exact target on this route is the general resultant nonvanishing statement for arbitrary δ, or at least δ=7.
