@@ -153,6 +153,20 @@ More importantly, [support_four_singular_sweep.py](support_four_singular_sweep.p
 \]
 for **all 680** supports. Thus the singular Cramer branch is uniformly reduced to the impossible \(z=0\) case or the coincident-witness case \(z=1\). The coincident-witness branch at z=1 is excluded for all 680 supports by [support_four_coincident_sweep.py](support_four_coincident_sweep.py). The distinct-endpoint generic branch is now locally excluded for all 680 as well by [support_four_generic_modular_scan.py](support_four_generic_modular_scan.py), which uses independent-prime fallback and exact characteristic-zero lift checks. The four-chunk GitHub Actions rerun requires every row to have an exact lift; its certificate artifacts are pending. Support sizes five and above remain open.
 
+### 19-adic first-jet support sieve
+
+[Degree20P19JetSieve.md](Degree20P19JetSieve.md) derives a necessary
+support condition by retaining the first-order coefficient data in the
+self-contained p=19 centroid normalization. The exact triangular sieve
+reduces the 2,380 possible support-five sets containing exponent 1 to 122,
+and the 6,188 support-six sets to 302. Across all support sizes, 6,680 of
+131,072 sets survive. The calculation also records the maximum possible
+multiplicity of the repeated order-one witness for each surviving support.
+This is a necessary-condition filter only; none of the surviving supports is
+claimed to occur. The enumerator is
+[degree20_p19_jet_sieve.py](degree20_p19_jet_sieve.py), and the dedicated
+workflow uploads its 6,680-row survivor table.
+
 ### Witness-assignment reductions
 
 [TwoWitness.lean](TwoWitness.lean) formalises an all-degree sign reduction for the assignment \((\theta_a,\theta_b,\theta_c)=(1,\lambda,\lambda)\), deriving the binomial identities directly from Nat.choose. It forces a positive rational power of \(\lambda\), but the first-witness equation remains to be eliminated. The three-block exclusion has compiled auxiliary lemmas, while its full characteristic-zero argument remains outside Lean.
