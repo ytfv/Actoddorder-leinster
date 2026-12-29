@@ -1,16 +1,16 @@
-name: Casas-Alvero tensor proof components
+name: Casas-Alvero formalization suite
 on:
   push:
     branches: [research/casas-alvero]
     paths:
-      - 'research/casas-alvero/TensorCertificate.lean'
+      - 'research/casas-alvero/*.lean'
       - '.github/workflows/casas-alvero-tensor-lean.yml'
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: casas-alvero-tensor-lean
-  cancel-in-progress: true
+  group: casas-alvero-formalization
+  cancel-in-progress: false
 jobs:
   compile:
     runs-on: ubuntu-latest
@@ -23,5 +23,11 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Fetch Mathlib cache
         run: lake exe cache get
-      - name: Compile tensor proof components
-        run: lake env lean research/casas-alvero/TensorCertificate.lean
+      - name: Compile every Casas-Alvero Lean file
+        run: |
+          set -euo pipefail
+          while IFS= read -r -d '' file; do
+            echo "::group::Compiling $file"
+            lake env lean "$file"
+            echo "::endgroup::"
+          done < <(find research/casas-alvero -maxdepth 1 -name '*.lean' -print0 | sort -z)
