@@ -64,8 +64,8 @@ No lower-order Casas–Alvero condition is needed for these exclusions.
 For the profile \((15,1,1,1,1,1)\), if \(m_{j_{15}}=15\), the final
 equation is the product of the five nonzero differences from that root to
 the other five roots. It cannot vanish when the roots are distinct. Those
-assignments are discarded before Gröbner computation. This degeneracy
-does not occur for the other four profiles.
+assignments are discarded before Gröbner computation. This degeneracy does
+not occur for the other four profiles.
 
 ## 2. Complete witness and multiplicity normalization
 
