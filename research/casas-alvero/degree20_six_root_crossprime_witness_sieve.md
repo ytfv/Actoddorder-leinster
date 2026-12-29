@@ -17,6 +17,8 @@ The p=3 sieve leaves two centroid-compatible labelled patterns for this profile:
 1. \(\{C,A\}\) of weight 2 at 0 and \(\{B,D,E,F\}\) of weight 18 at 1.
 2. \(\{C,B,F\}\) of weight 9 at 0, \(A\) of weight 1 at 1, and \(\{D,E\}\) of weight 10 at 2.
 
+The raw centroid-linear partition census has one additional p=3 pattern, \((11,9)\) with the centroid in the 11-block. It is discarded before intersecting witness labels: its reduction \(X^{11}(X-1)^9\) has no root of its 11th Hasse derivative, as shown in the p=3 sieve. For p=17, the small-block pattern \((1,1,1)\) cannot be labelled by this multiplicity profile: after accounting for the centroid, it would require two non-centroid labels of multiplicity 1, but only \(A\) has multiplicity 1. A nominal \((1,1,18)\) partition is also impossible by the p=17 large-block theorem (and directly fails Hasse order 18). The two patterns below are therefore the complete surviving Hasse-CA labelled partitions for this profile.
+
 The p=17 analysis leaves two possible patterns:
 1. \(\{C,B\}\) of weight 3 at 0 and \(\{A,D,E,F\}\) of weight 17 at 1.
 2. \(\{C,D,E,F\}\) of weight 17 at 0, \(B\) of weight 2 at 1, and \(A\) of weight 1 at 15. The last coordinate is forced by the centroid relation \(2\cdot1+1\cdot15=0\pmod {17}\).
