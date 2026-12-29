@@ -59,3 +59,17 @@ A useful first target is not all of degree 20 at once: determine whether the sup
 - V. Jandhyala, Root multiplicities of hypothetical Casas-Alvero counterexamples: degree twenty and the degrees 8p^a, arXiv:2612.04894 (December 2026): https://arxiv.org/abs/2612.04894
 
 Both references give constraints, not an unconditional resolution of the conjecture. The degree-20 multiplicity result is explicitly computer-assisted; this repository must not silently treat it as a Lean theorem.
+
+
+## 5. Additional characteristic-five filter from the degree-20 root multiplicity
+
+The exact reduction recorded in [degree20_p5_low_multiplicity.md](../../research/casas-alvero/degree20_p5_low_multiplicity.md) sharpens the degree-20 search state when a chosen root is moved to zero. In characteristic five, the transfer has the form \(\bar f(X)=U(X^5)\), where \(U\) is a monic quartic with roots 0 and 1 and is Hasse-CA.
+
+- If the chosen characteristic-zero root has multiplicity at least six, then the reduced quartic is divisible by \(T^2\), and the Hasse-CA conditions force \(U=T^2(T-1)(T+1)\).
+- If its multiplicity is at most five, exact elimination over \(\mathbb F_5\) leaves three possibilities:
+  \[
+  U=T(T-1)^2(T-2),\quad T(T-1)(T-3)^2,\quad T^2(T-1)(T+1).
+  \]
+  All three really are Hasse-CA over \(\mathbb F_5\), so none can be discarded using this residue calculation alone.
+
+Because the degree-20 multiplicity bound is at most six, this means the maximal-multiplicity case six has a single (p=5) residue shape, while a counterexample whose root multiplicities are all at most five must be treated across all three shapes. The accompanying script verifies the Groebner basis and the three Hasse-CA gcd checks exactly. These are necessary reductions only; lifting/excluding the remaining branches in characteristic zero is still required.
