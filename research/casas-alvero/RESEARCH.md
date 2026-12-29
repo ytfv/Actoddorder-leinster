@@ -732,3 +732,14 @@ Exact three-node rank diagnostics for the associated generalized confluent-Vande
 The previously live p19 witness mask \(J=16269\) is excluded in [degree20_m5_J16269_p19_phase_exclusion_20261229.md](degree20_m5_J16269_p19_phase_exclusion_20261229.md), with a standard-library exact verifier [degree20_m5_J16269_p19_phase_exclusion_20261229.py](degree20_m5_J16269_p19_phase_exclusion_20261229.py). The key local fact is that, for this mask, \(b_5\equiv16\pmod {19}\); every nonzero root in the zero-residue cluster consequently has valuation \(1/14\) and normalized leading unit with 14th power \(3\). The exact \(E\)-expansion begins \(E_1=12x_6+3x_{11}\); its vanishing would force the ratio of two such root phases to be \(-4\), whose 14th power is \(17\ne1\). The quadratic and cubic initial forms then force \(x_{10}=x_9=0\), contradicting the exact constant \(E(0)=-76919220\).
 
 This closes only the individual mask \(J=16269\), not the whole \(M=5\) case. The remaining \(M=5\) masks, including the \(b_5\equiv0\pmod {19}\) / higher-residue-order branches, remain open; no claim is made for \(M=4,3,2\) or degree 20 as a whole.
+
+
+## Hostile audit correction: M=5, r=6, mask 467 phase coverage (29 December 2026)
+
+The file degree20_m5_r6_mask467_complete_exclusion_20261229.md claims to cover both the nonzero-active and all-zero-active branches. A coverage audit found that the two accompanying scripts do not enumerate all allowed leading phases of the five inactive free witnesses \(7,14,15,16,17\).
+
+For the nonzero-active phase \((\alpha_8,\alpha_{10},\alpha_{18})=(1,1,1)\), the first-order equation and outer coefficient give \(L=0,c_0=13\), and \(H_0(z)=z-6+5z^{14}\). The five inactive phases do not occur in either \(L\) or \(c_0\), and the recorded individual phase condition \(\alpha_iH_0(\alpha_i)=0\) allows any root of \(H_0\), not only zero. For example, taking \(\alpha_7\) to be a root of the cubic factor \(z^3+18z^2+8z+7\) gives an exact solution of the displayed leading-phase equations which is not among the nonzero-phase recurrence specialisations.
+
+In the all-zero-active branch, \(H_0(z)=z(1-z^{13})\), so thirteen nonzero root phases are also available. The deeper-branch script enumerates only assignments \(y_i\in\{0,t\}\) and does not include those phases. The current Bézout certificates are valid for their specialised assignments, but they do not exclude the omitted mixed-phase branches. See degree20_m5_r6_mask467_phase_coverage_audit_20261229.md and its exact F19 audit script.
+
+**Status correction:** keep \(J=467\) OPEN pending a complete mixed-phase enumeration with the \(p=17,p=5,p=2\) actual witness-root identities retained. The audit does not exhibit a characteristic-zero CA polynomial and is not a counterexample.
