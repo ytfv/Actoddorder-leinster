@@ -1,0 +1,63 @@
+name: Rank 33 high-height descent
+on:
+  push:
+    branches: ["research/elliptic-rank-33"]
+    paths: [".github/workflows/rank33-high-height-descent.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bound:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        include:
+          - id: "4239-1"
+            parameter: "-4462150/513621"
+            ainvs: "11195693692436384556,-31296057986600698723303598801366235872,-75151390532297706930450100321386062067568877340115740672,161021166456325741905839961151397526738070453860965602170040102066039406592,0"
+          - id: "848-2"
+            parameter: "-22700/509557"
+            ainvs: "-29549967543689021,-50229889035864773871653293989072,-602992655951620209552024642242287052752864804512,-1721418340545439702663623011463247192067398323186207014352760320,0"
+          - id: "4239-3"
+            parameter: "-64711/48635"
+            ainvs: "4636457122563118,-5363823393585130036797472886788,-4667878018818189782596077669267876163389509696,5095129359646177354808509870371195169900463754227996571220320,0"
+          - id: "4239-4"
+            parameter: "793345/10993"
+            ainvs: "286425733563235474,-29207206121685588405625523223011632,-3481590842608653088828115213938193612773360587147008,200734714278027901065171819357649475557495507354221623205510910989312,0"
+          - id: "3897-5"
+            parameter: "-178112/291587"
+            ainvs: "-24935546976691100,-242523391787519884613601820992936,-1502448608730513310546590153328062463494613274592,-27128200569432772720034923139296427784855573935705455649333381760,0"
+          - id: "3900-6"
+            parameter: "-441916/544025"
+            ainvs: "137863885104733109,14979158215858049143069761770024052,706120975510011074942864559902545252387625767705344,45371199518149109510381420377842761254713148077025983362363959748352,0"
+          - id: "4239-7"
+            parameter: "4321599/4774385"
+            ainvs: "-7633200296532152042,53449957771492527701605837441754491932,-48205679783175397595161489078521645146641256761718855136,361288322430144106034270083517235483761106263116417461956810803894083397920,0"
+    steps:
+      - name: Install pinned arithmetic tool
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends pari-gp libgmp-dev gmp-ecm
+          python -m venv /tmp/rankbound-env
+          /tmp/rankbound-env/bin/pip install 'git+https://github.com/rjain2470/rankbound@529546a4d003b8c81e3c2318f3a112cc3afb1db6'
+          gp --version
+      - name: Timed rank upper-bound screen
+        env:
+          CURVE: ${{ matrix.ainvs }}
+        run: |
+          /tmp/rankbound-env/bin/rankbound bound "$CURVE" --estimate
+          timeout 35m /tmp/rankbound-env/bin/rankbound bound "$CURVE"
+      - name: Report witness metadata
+        if: always()
+        run: find rankbound_work -name '*.witness.json.gz' -print -exec sha256sum {} \; 2>/dev/null || true
+      - name: Preserve any bound witness
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bound-${{ matrix.id }}
+          path: rankbound_work/**/*.witness.json.gz
+          if-no-files-found: ignore
+          retention-days: 2
