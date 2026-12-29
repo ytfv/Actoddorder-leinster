@@ -88,34 +88,43 @@ Let \(A_0=1\) and \(A_k=\sum_{j<k}{k\choose j}A_j\). With
 \[
 |b_k|\leq A_kD_\alpha^k.
 \]
-A sharper second induction gives \(A_k\leq (3/2)^kk!\). Indeed, assuming the bound for smaller indices,
+A sharper exponential majorant is
 \[
-\frac{A_k}{k!}\leq (3/2)^k\sum_{h=1}^k\frac{(2/3)^h}{h!}
-\leq (3/2)^k.
+\boxed{A_k\leq \frac{k!}{(\log 2)^k}.}
+\tag{5}
 \]
-For the last inequality, use \(h!\geq2^{h-1}\) to bound the sum by
+To prove it, put \(a_k=A_k/k!\) and \(c=1/\log2\). The recurrence becomes
 \[
-\frac23+2\sum_{h=2}^{\infty}3^{-h}=1.
+a_k=\sum_{h=1}^k\frac{a_{k-h}}{h!}.
 \]
-It follows that
+If \(a_j\leq c^j\) for \(j<k\), then
+\[
+a_k\leq c^k\sum_{h=1}^k\frac{(\log2)^h}{h!}
+<c^k(e^{\log2}-1)=c^k.
+\]
+The base \(a_0=1\) is immediate. Consequently
 \[
 \left|{n\choose k}b_k\right|
-\leq {n\choose k}(3/2)^kk!D_\alpha^k
-\leq ((3/2)nD_\alpha)^k. \tag{5}
+\leq {n\choose k}\frac{k!}{(\log2)^k}D_\alpha^k
+\leq \left(\frac{nD_\alpha}{\log2}\right)^k.
+\tag{6}
 \]
 For a root \(z\ne0\), divide \(f(\alpha+z)=0\) by \(z^n\). If
-\(|z|>3nD_\alpha\), then \(q=(3/2)nD_\alpha/|z|<1/2\), and (5) yields
+\(|z|\geq 2nD_\alpha/\log2\), then
+\(q=nD_\alpha/(\log2\,|z|)\leq1/2\), and (6) yields
 \[
-1\leq\sum_{k=1}^{n-1}q^k<\frac{q}{1-q}<1,
+1\leq\sum_{k=1}^{n-1}q^k
+<\frac{q}{1-q}\leq1,
 \]
-a contradiction. Hence every root is within \(3nD_\alpha\) of \(\alpha\).
+a contradiction. Hence every root is within \(2nD_\alpha/\log2\) of \(\alpha\).
 
 If \(\alpha\in W\), then \(D_\alpha\leq\operatorname{diam}(W)\), so the triangle inequality gives
 \[
 \boxed{\operatorname{diam}_{\infty}(\mathrm{Roots}(f))
-\leq 6n\,\operatorname{diam}_{\infty}(W).} \tag{6}
+\leq \frac{4n}{\log2}\operatorname{diam}_{\infty}(W).}
+\tag{7}
 \]
-For the small skeleton \(W_\alpha\) above, \(\alpha\in W_\alpha\), so (6) applies.
+For the small skeleton \(W_\alpha\) above, \(\alpha\in W_\alpha\), so (7) applies.
 
 This is a **lower** comparison for the witness skeleton. The independent branch theorem in archimedean_witness_variance.md supplies the complementary **upper** comparison
 \[
@@ -144,9 +153,9 @@ h_{\rm diam}(S)=\sum_v\frac{n_v}{[L:\mathbb Q]}\log D_S(v),\quad n_v=[L_v:\mathb
 Here the local base field is \(\mathbb Q_p\) at a finite place and \(\mathbb R\) at an archimedean place (so a complex place has \(n_v=2\)). The diameter is positive at every place when \(S\) contains two distinct algebraic numbers. The finite-place equality and archimedean estimate (6), whose archimedean weights sum to one, imply
 \[
 \boxed{0\leq h_{\rm diam}(\mathrm{Roots}(f))
--h_{\rm diam}(W_\alpha)\leq\log(6n).} \tag{7}
+-h_{\rm diam}(W_\alpha)\leq\log(4n/\log2).} \tag{7}
 \]
-Thus the p-adic lower bounds in padic_cluster_depths.md transfer, up to an additive \(\log(6n)\), to the height of at most \(\delta+1\) explicitly selected derivative witnesses.
+Thus the p-adic lower bounds in padic_cluster_depths.md transfer, up to an additive \(\log(4n/\log2)\), to the height of at most \(\delta+1\) explicitly selected derivative witnesses.
 
 For example, if \(m_i\) are the distinct-root multiplicities and
 \(B=\sum_{i<j}m_im_j\), the single-threshold cluster term in the checkpoint is
@@ -168,7 +177,7 @@ L_{\rm one}\le
 =\frac{2\log\operatorname{rad}(n)}n
 \leq\frac{2\log n}{n}.
 \]
-This estimate concerns only the displayed single-threshold term. The stronger layered cluster-depth estimate is audited separately in witness_diameter_height_scale_audit.md, where it is shown to remain below \(\log(6n)\), the full loss allowed by (7). Neither lower bound supplies the missing upper bound for the root-diameter height. A successful height argument needs stronger local information that interacts with the marked witnesses, not just a better constant in (6).
+This estimate concerns only the displayed single-threshold term. The stronger layered cluster-depth estimate is audited separately in witness_diameter_height_scale_audit.md, where it is shown to remain below \(\log(4n/\log2)\), the full loss allowed by (7). Neither lower bound supplies the missing upper bound for the root-diameter height. A successful height argument needs stronger local information that interacts with the marked witnesses, not just a better constant in (6).
 
 ## 5. Ideal-theoretic reformulation
 
@@ -198,7 +207,7 @@ This packages all finite-prime root-diameter data into at most \(\delta\) centro
 
 ## 7. Exact remaining obstacle
 
-The new theorem reduces all finite-place root-diameter information to at most \(\delta+1\) marked roots, where \(\delta=n-M\) is the deficiency of a maximum-multiplicity root, and controls the archimedean loss by \(\log(6n)\). It does **not** bound the projective height of those witnesses from above. Their algebraic heights can still grow, and the existing Hasse recurrence gives no contradiction with the p-adic lower bound.
+The new theorem reduces all finite-place root-diameter information to at most \(\delta+1\) marked roots, where \(\delta=n-M\) is the deficiency of a maximum-multiplicity root, and controls the archimedean loss by \(\log(4n/\log2)\). It does **not** bound the projective height of those witnesses from above. Their algebraic heights can still grow, and the existing Hasse recurrence gives no contradiction with the p-adic lower bound.
 
 A full proof by this route now needs a new global estimate on the witness skeleton—e.g. an upper bound for \(h_{\rm diam}(W_\alpha)\) in terms of \(n\) and the multiplicity profile that beats the p-adic lower bound, or an additional algebraic relation forcing the selected witnesses to collide at some place. Neither has been proved here. No full proof or counterexample is claimed.
 
