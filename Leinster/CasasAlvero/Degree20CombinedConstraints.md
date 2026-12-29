@@ -73,3 +73,25 @@ The exact reduction recorded in [degree20_p5_low_multiplicity.md](../../research
   All three really are Hasse-CA over \(\mathbb F_5\), so none can be discarded using this residue calculation alone.
 
 Because the degree-20 multiplicity bound is at most six, this means the maximal-multiplicity case six has a single (p=5) residue shape, while a counterexample whose root multiplicities are all at most five must be treated across all three shapes. The accompanying script verifies the Groebner basis and the three Hasse-CA gcd checks exactly. These are necessary reductions only; lifting/excluding the remaining branches in characteristic zero is still required.
+
+## 6. Support-size-three and support-four witness reductions
+
+The newer finite computations on [PR #66](https://github.com/ytfv/Actoddorder-leinster/pull/66)
+refine the coefficient-support frontier:
+
+- All 816 degree-20 support triples are covered across the one-, two-, and
+  three-nonzero-witness cases. The one-witness case uses Marashdeh's theorem,
+  the two-witness case uses exact univariate gcd certificates, and the
+  three-witness case uses finite-field quotient-algebra certificates.
+- For support size four, all 3,060 supports and seven exactly-two-witness
+  assignments per support (21,420 cases) have exact modular coprimality
+  certificates. The largest certifying prime is 37.
+- Consequently, any degree-20 counterexample with support size exactly four
+  would have to use at least three distinct nonzero witnesses for its four
+  supported derivative conditions.
+
+These computations are finite and remain under review in PR #66. They do not
+exclude support size four with three or four witnesses, nor support sizes five
+through eighteen. The root-multiplicity and p=5 residue constraints above are
+independent filters and must be combined without assuming that one subsumes
+the other.
