@@ -19,6 +19,8 @@ checks the two irreducible quintic factors by Frobenius, and exhausts all
 """
 from __future__ import annotations
 
+from math import comb
+
 P = 19
 ZERO5 = (0, 0, 0, 0, 0)
 ONE5 = (1, 0, 0, 0, 0)
@@ -246,16 +248,71 @@ def verify_s1_recurrence_relation():
     return h2
 
 
+
+
+def verify_f1_relation():
+    """Return the linear part of f(1)/19 forced by the order-one witness.
+
+    Since H_1 f(1)=0, the recurrence for b_19 gives
+        f(1) = sum_{m<19} (m-19) binom(20,m) b_m.
+    The m=0 term is -19; all active m in S1 have 19 | binom(20,m).
+    Dividing by 19 and reducing the first-order polynomial modulo 19 gives
+        14*u_3 + 12*u_10 + 12*u_12 + O(u^2),
+    with zero constant term. The CA root condition f(1)=0 and u=pi*z
+    therefore imply 14*z_3 + 12*z_10 + 12*z_12 = 0.
+    """
+    from degree20_seven_S1_root_cluster_bridge import (
+        reconstruct_coefficients,
+    )
+
+    coefficients = reconstruct_coefficients()
+    result = (0,) * 7
+    for m, coefficient in coefficients.items():
+        numerator = (m - 19) * comb(20, m)
+        assert numerator % 19 == 0
+        result = tuple(
+            (result[i] + (numerator // 19) * coefficient[i]) % P
+            for i in range(7)
+        )
+    assert result == (0, 14, 0, 12, 12, 0, 0), result
+    return result
+
+
+def enumerate_combined_relation_solutions(roots):
+    """Intersect the H_2 and f(1) first-order relations."""
+    candidates = enumerate_relation_solutions(roots)
+    survivors = []
+    for i, j, k, ell in candidates:
+        # f(1)=0 gives 14*w3 + 12*w10 + 12*w12 = 0.
+        value = add10(
+            add10(scale10(roots[i], 14), scale10(roots[j], 12)),
+            scale10(roots[k], 12),
+        )
+        if value == (ZERO5, ZERO5):
+            survivors.append((i, j, k, ell))
+
+    # The unique surviving tuple consists of the simple root W=10.
+    assert survivors == [(0, 0, 0, 0)], survivors
+    assert roots[0] == ((10, 0, 0, 0, 0), ZERO5)
+    # Q'(10) = 170*10^16+1 = 16 in F_19.
+    assert (170 * pow(10, 16, P) + 1) % P == 16
+    return survivors
+
+
 def main():
     verify_s1_recurrence_relation()
+    f1 = verify_f1_relation()
     roots = construct_roots()
     solutions = enumerate_relation_solutions(roots)
+    combined = enumerate_combined_relation_solutions(roots)
     print("S1 exceptional witness compatibility audit: PASS")
     print("distinct roots of scaled residual Q:", len(roots))
-    print("four-label tuples satisfying the necessary linear relation:", len(solutions))
-    print("total four-label tuples:", len(roots) ** 4)
-    print("six-label tuples after leaving w4 and w15 unrestricted:", len(solutions) * len(roots) ** 2)
+    print("H_2-only four-label tuples:", len(solutions), "of", len(roots) ** 4)
+    print("f(1)/19 first-order vector:", f1)
+    print("four-label tuples satisfying both necessary relations:", len(combined))
+    print("six-label tuples after leaving w4 and w15 unrestricted:", len(combined) * len(roots) ** 2)
     print("all six-label tuples:", len(roots) ** 6)
+    print("the four constrained witnesses all reduce to the simple root W=10")
     print("This is a necessary-condition filter, not an S1 exclusion.")
 
 
