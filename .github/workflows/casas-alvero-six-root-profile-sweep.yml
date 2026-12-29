@@ -8,6 +8,9 @@ on:
       - "research/casas-alvero/degree20_six_root_profile_sweep.py"
       - "research/casas-alvero/test_degree20_six_root_profile_sweep.py"
       - "research/casas-alvero/degree20_six_root_profile15.py"
+      - "research/casas-alvero/degree20_six_root_2_2_2_2_4_8.py"
+      - "research/casas-alvero/test_degree20_six_root_2_2_2_2_4_8.py"
+      - "research/casas-alvero/attack-16-six-root-2-2-2-2-4-8.md"
       - "research/casas-alvero/degree20_six_root_four_plus_two_profiles.py"
       - "research/casas-alvero/test_degree20_six_root_four_plus_two_profiles.py"
       - "research/casas-alvero/attack-15-six-root-four-plus-two-profiles.md"
@@ -40,6 +43,9 @@ on:
       - "research/casas-alvero/degree20_six_root_profile_sweep.py"
       - "research/casas-alvero/test_degree20_six_root_profile_sweep.py"
       - "research/casas-alvero/degree20_six_root_profile15.py"
+      - "research/casas-alvero/degree20_six_root_2_2_2_2_4_8.py"
+      - "research/casas-alvero/test_degree20_six_root_2_2_2_2_4_8.py"
+      - "research/casas-alvero/attack-16-six-root-2-2-2-2-4-8.md"
       - "research/casas-alvero/degree20_six_root_four_plus_two_profiles.py"
       - "research/casas-alvero/test_degree20_six_root_four_plus_two_profiles.py"
       - "research/casas-alvero/attack-15-six-root-four-plus-two-profiles.md"
@@ -171,3 +177,27 @@ jobs:
         with:
           name: degree20-four-plus-two-profile-certificates
           path: degree20_four_plus_two_profile_certificates.json
+
+  profile222248:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned SymPy
+        run: python -m pip install "sympy==1.14.0"
+      - name: Certify all 2,562 systems for profile (2,2,2,2,4,8)
+        run: >-
+          python research/casas-alvero/degree20_six_root_2_2_2_2_4_8.py
+          --output degree20_profile_222248_certificates.json
+      - name: Test chart and witness-orbit completeness
+        run: >-
+          python -m unittest discover -s research/casas-alvero
+          -p "test_degree20_six_root_2_2_2_2_4_8.py" -v
+      - name: Upload exact finite-field certificate summary
+        uses: actions/upload-artifact@v4
+        with:
+          name: degree20-profile-222248-certificates
+          path: degree20_profile_222248_certificates.json
