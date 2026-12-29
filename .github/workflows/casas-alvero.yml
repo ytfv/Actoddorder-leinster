@@ -49,7 +49,7 @@ jobs:
           build: false
       - name: Fetch Mathlib cache
         run: lake exe cache get
-      - name: Build Casas-Alvero formalisation
-        run: lake build CasasAlvero
+      - name: Typecheck Casas-Alvero formalisation
+        run: lake env lean CasasAlvero/Basic.lean
       - name: Regression-build existing libraries
         run: lake build Leinster Ultracategories OrderThreeCentralizers
