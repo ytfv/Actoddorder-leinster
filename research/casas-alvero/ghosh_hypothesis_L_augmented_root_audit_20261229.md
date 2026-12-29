@@ -232,8 +232,8 @@ For this equivalence, cover the projective base locus by the finitely many coord
 The all-degree implication sought in Hypothesis L can therefore be stated as the following special-family radical assertion:
 \[
 \left[
-t\in\sqrt{(E_i(v,1)+t\Gamma_i(v,1))_{i=2}^{n-1},\,(t,v-v_0)}
-\text{ at every projective base point }v_0
+t\in\sqrt{(\,E_i(v,1)+t\Gamma_i(v,1)\,)_{i=2}^{n-1}}
+\text{ in the local ring at every projective base point }v_0
 \right]
 \Longrightarrow
 V_{\mathbb P^{q-1}}(E_2,\ldots,E_{n-1})=\varnothing.
@@ -241,4 +241,4 @@ V_{\mathbb P^{q-1}}(E_2,\ldots,E_{n-1})=\varnothing.
 \]
 In (8), the radical is taken in the corresponding convergent local ring at (0,v_0), as in (6). A counterexample to Hypothesis L would require a nonempty projective base locus for the special elementary-symmetric forms for which this radical condition holds at every base point. The toy system in Section 3 has exactly this phenomenon for its single projective base point, but is not a special elementary-symmetric system.
 
-This formulation turns the remaining problem into a concrete deformation-theoretic question about whether the exceptional parameter t is nilpotent in every local blow-up algebra. It does not solve that question.
+Equivalently, failure of this radical membership at some base point gives a local analytic component on which t is not identically zero; by analytic curve selection it yields a nonzero convergent arc. This is the exact local-algebra form of the arc criterion in the question. This formulation turns the remaining problem into a concrete deformation-theoretic question about whether the exceptional parameter t is nilpotent in every local blow-up algebra. It does not solve that question.
