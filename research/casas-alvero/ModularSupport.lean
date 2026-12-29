@@ -97,5 +97,33 @@ theorem eq_X_pow_of_all_choose_zero (P : Polynomial K) (n : ℕ)
 #print axioms coeff_zero_of_digit_lt
 #print axioms eq_X_pow_of_all_choose_zero
 
-end CasasAlvero
 
+/-- In degree p+1 and characteristic p, every interior coefficient with
+index 2 ≤ k < p vanishes for a Hasse-CA polynomial.  This is the
+prime-plus-one Lucas obstruction used in the degree-20 attack (p = 19).
+It is only a characteristic-p statement; the valuation/realisation bridge
+from characteristic zero is a separate argument. -/
+theorem prime_plus_one_interior_coeff_zero (P : Polynomial K) (p k : ℕ)
+    [Fact p.Prime] [CharP K p]
+    (hn : P.natDegree ≤ p + 1)
+    (hroot : ∀ j : ℕ, 0 < j → j < p + 1 →
+      ∃ x : K, (Polynomial.hasseDeriv j P).eval x = 0)
+    (hk : 2 ≤ k) (hkp : k < p) :
+    P.coeff k = 0 := by
+  have hp2 : 2 ≤ p := Nat.Prime.two_le (Fact.out : p.Prime)
+  have hp_mul : 2 * p ≤ p * p := Nat.mul_le_mul_right p hp2
+  have hpow : p + 1 < p ^ 2 := by
+    nlinarith
+  have hmod : (p + 1) % p = 1 := by
+    omega
+  have hdigit :
+      (p + 1) / p ^ 0 % p < k / p ^ 0 % p := by
+    simp only [pow_zero, Nat.div_one]
+    rw [hmod, Nat.mod_eq_of_lt hkp]
+    exact hk
+  exact coeff_zero_of_digit_lt P (p + 1) p 2 0 k hn hroot
+    (by omega) hpow (by omega) hdigit
+
+#print axioms prime_plus_one_interior_coeff_zero
+
+end CasasAlvero
