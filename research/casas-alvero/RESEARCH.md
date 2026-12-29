@@ -205,3 +205,10 @@ not settle the degree-20 case.
 After the support-size-five candidate proof, the exact necessary-condition sieve for six-element supports starts with \(\binom{18}{6}=18,564\) possibilities. The universal prime filters leave 348; the \(p=19\) Hensel-justified all-unit first-order condition leaves **14**. The JavaScript and independent Python enumerations, with exact expected lists and CI checks, are in [size6_frontier.md](size6_frontier.md).
 
 The 14 supports are a new frontier, not excluded cases. Next investigate their reductions at 13 and 17 and develop higher-order \(19\)-adic compatibility equations with independent witness lifts. No degree-20 proof is claimed.
+
+
+## Joint low-multiplicity reductions at 2 and 5 (03:36 UTC)
+
+- [degree20_p5_low_multiplicity.md](degree20_p5_low_multiplicity.md) classifies the degree-four Hasse-CA reduction at 5: exactly \(U_1=T(T-1)^2(T-2)\), \(U_2=T(T-1)(T-3)^2\), and \(U_3=T^2(T-1)(T+1)\).
+- [degree20_p2_low_multiplicity.py](degree20_p2_low_multiplicity.py) exhaustively classifies the degree-five Hasse-CA reduction at 2: exactly \(V_0=T(T+1)^4\) and \(V_1=T^4(T+1)\). For chosen root multiplicity \(m\ge5\), only \(V_1\) is compatible with divisibility by \(X^m\).
+- The joint residue fibres of the twenty roots must therefore satisfy a \(2\times3\) contingency-matrix constraint with p=2 row sums \((4,16)\) or \((16,4)\), p=5 column sums \((5,10,5)\), \((5,5,10)\), or \((10,5,5)\), and the \\(0,0\\) cell at least \(m\). This is a necessary condition only; it does not yet align derivative witnesses across the two primes or exclude any remaining case.
