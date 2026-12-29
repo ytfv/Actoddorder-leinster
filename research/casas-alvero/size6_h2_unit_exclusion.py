@@ -282,10 +282,12 @@ def active_solutions(g):
 # the indicated opposite-coefficient pair to the same root and the third
 # active witness to 1 (zero shift).
 active, solutions = active_solutions(EXPECTED[(2, 3, 4, 10, 12, 19)][1])
+solutions = [choice for choice in solutions if any(choice)]
 assert len(solutions) == 17
 assert all(choice[0] == choice[2] != 0 and choice[1] == 0
            for choice in solutions)
 active, solutions = active_solutions(EXPECTED[(10, 12, 13, 16, 17, 19)][1])
+solutions = [choice for choice in solutions if any(choice)]
 assert len(solutions) == 17
 assert all(choice[1] == choice[2] != 0 and choice[0] == 0
            for choice in solutions)
@@ -301,6 +303,8 @@ for support, coeffs in [
     ((9, 10, 15, 16, 17, 19), (7, 6)),
 ]:
     assert sum(coeffs) % P != 0
+    _, active_solutions_here = active_solutions(EXPECTED[support][1])
+    assert active_solutions_here == [(0,) * len(coeffs)]
 
 def evaluate_quadratic(G, values):
     out = ZERO
