@@ -1,0 +1,5 @@
+# Literature audit 2026-12-29
+
+Full conjecture not established. Ghosh arXiv:2501.09272 v3 (Nov 10 2026) is explicitly conditional on a uniform local Lojasiewicz estimate, Hypothesis L. See https://arxiv.org/abs/2501.09272. Next task: inspect exact quantifiers and test degeneration of coefficient parameters; compact generic estimates do not automatically extend to exceptional parameters.
+
+Other routes: Ghosh dimension bounds https://arxiv.org/abs/2402.18717; Marashdeh descent-set obstruction https://arxiv.org/abs/2608.14726; established prime-power and twice-prime-power cases https://arxiv.org/abs/math/0605090. Recent multiplicity preprint https://hexagonmath.org/pdf/2612.04894v1 reports degree 20 multiplicity at most 6; not independently audited. Sources disagree about smallest open degree, so verify before making a claim. Prior local notes reproduce elementary reductions, not verified novel advances. No claim of solution.
