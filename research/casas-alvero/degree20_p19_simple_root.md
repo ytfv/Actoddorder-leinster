@@ -135,3 +135,59 @@ where every \(u_j\) is 19-adically integral. Since the centroid is zero, the sum
 One of the \(u_j\) is \(0\), corresponding to the normalized root \(1\).
 
 This is a second, independently scaled p-adic normalization of the same characteristic-zero roots. Its residue labels must not be identified with the p=5 residue labels: the roots are the same, but the two valuations and normalizing scales are different. The reduction gives a useful local coordinate system for the next step—derive the Hasse-witness equations in the \(u_j\), while retaining which characteristic-zero root each witness selects. It does not, by itself, eliminate any of the three p=5 quartics or prove degree 20.
+
+
+## The p=5 and p=19 normalisations can use the same scale
+
+The preceding p=19 reduction also supplies a bridge to the p=5 quartic reduction. Let \(r_5\) be the non-centroid characteristic-zero root used as the p=5 scale, so that it is exactly \(1\) in the p=5-normalised coordinate. In the p=19 normalisation, every non-centroid root divided by a p=19-minimal root is a unit congruent to \(1\). Consequently **all non-centroid roots have the same 19-adic valuation**. Thus \(r_5\) is also p=19-minimal, and we may use \(r_5\) as the scale at both primes. The two reductions are now reductions of the same coordinate-normalised characteristic-zero polynomial.
+
+Write the 19 non-centroid roots, counted with multiplicity, as
+\[
+x_j=1+19u_j,\qquad
+P(U)=\prod_{j=1}^{19}(U-u_j).
+\]
+Then
+\[
+f(1+19U)=19^{19}(1+19U)P(U).
+\]
+The variables \(u_j\) are integral at 19 by construction and at 5 because 19 is a 5-adic unit and the \(x_j\) are integral at 5. Hence \(P\) has a well-defined reduction at both primes.
+
+If the p=5 quartic reduction is \(V_\ell\), so that \(\bar f(X)=V_\ell(X^5)\), then \(19\equiv4\pmod5\), \(19^{19}\equiv4\pmod5\), and Frobenius gives
+\[
+(1+4U)^5=1+4U^5.
+\]
+It follows that
+\[
+\bar P(U)=\frac{V_\ell(1+4U^5)}{4(1+4U)}.
+\]
+Evaluating this identity for the three quartics gives the following explicit p=5 reductions of the p=19 deviation polynomial:
+\[
+\begin{array}{c|c}
+V_\ell(T)&\bar P(U)\\ \hline
+T(T-1)^2(T-2)&U^{10}(U-1)^4(U-4)^5\\
+T(T-1)(T-3)^2&U^5(U-1)^4(U-3)^{10}\\
+T^2(T-1)(T+1)&U^5(U-1)^9(U-2)^5.
+\end{array}
+\]
+The exponents are the non-centroid multiplicity masses: in the p=5 residue-zero class subtract the centroid's multiplicity one; the other two classes are unchanged. The root \(U=0\) includes the p=5-normalising root \(x=1\), and the coefficient of \(U^{18}\) in each \(\bar P\) is \(1\), as required by \(\sum u_j=-1\).
+
+## Exact form of the remaining witness equations
+
+Put \(F(U)=(1+19U)P(U)\). The Hasse-derivative change of variables is
+\[
+D_X^{[i]}f(1+19U)=19^{19-i}D_U^{[i]}F(U).
+\]
+Thus each order \(1\le i\le18\) has one of two exact characteristic-zero forms.
+
+If its witness is the centroid \(X=0\), corresponding to \(U=-1/19\), then
+\[
+D_U^{[i-1]}P(-1/19)=0.
+\]
+If its witness is a non-centroid root \(X=1+19u_j\), then
+\[
+(1+19u_j)D_U^{[i]}P(u_j)
++19D_U^{[i-1]}P(u_j)=0.
+\]
+These equations retain the identity of the selected characteristic-zero root. They are the concrete system to combine with the three explicit reductions of \(\bar P\) above. For order 19, the centroid condition is already encoded by the coefficient of \(U^{18}\): \(D_U^{[18]}P(U)=19U+1\), which vanishes at \(U=-1/19\).
+
+This is a reformulation of the necessary conditions, not yet an elimination. In particular, the explicit p=5 reduction of \(P\) does not by itself determine its higher 19-adic coefficients.
