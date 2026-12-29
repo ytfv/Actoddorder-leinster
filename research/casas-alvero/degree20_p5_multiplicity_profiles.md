@@ -59,7 +59,7 @@ The resulting numbers of unordered profile types are:
 | \(U_3\) | **1,274** |
 | **Total** | **3,724** |
 
-Equal-multiplicity roots within each residue class are treated as indistinguishable. These are necessary combinatorial profiles, not known lifts and not excluded cases.
+Equal-multiplicity roots within each residue class are treated as indistinguishable. These are necessary combinatorial profiles, not known lifts and not excluded cases. The profile filter uses the five-distinct-root lower bound, but it does not yet encode the separate recycled-root constraint: in degree 20, Marashdeh's general lower bound of three together with Massri's exclusion of exactly three forces at least four distinct roots to occur among the derivative witnesses.
 
 ## 4. Reduced witness residues
 
@@ -90,10 +90,11 @@ The script checks the partition counts, cluster sums, multiplicity cap, selected
 
 The profile sieve does not yet encode the complete labelled witness assignment or derive the local equations for the simple-centroid branch. Jandhyala's detailed degree-20 witness tables in Sections 5–9 are for a selected root of multiplicity at least seven, so they cannot be applied verbatim to the centroid branch with multiplicity one.
 
-A genuine continuation must derive the witness equations for the simple-centroid normalisation, preserve all derivative-order labels, and avoid identifying distinct roots merely because their reductions agree.
+A genuine continuation must derive the witness equations for the simple-centroid normalisation, preserve all derivative-order labels, enforce that at least four distinct polynomial roots occur among the 19 derivative witnesses, and avoid identifying distinct roots merely because their reductions agree.
 
 ## References
 
 - V. Jandhyala, *Root multiplicities of hypothetical Casas–Alvero counterexamples: degree twenty and the degrees \(8p^a\)*, December 2026.
 - D. Laterveer and A. Ounaïes, *Constraints on hypothetical counterexamples to the Casas–Alvero conjecture*, for the five-distinct-root lower bound.
-- M. F. Marashdeh, *A descent-set obstruction for the Casas–Alvero conjecture*, for recycled-root and support restrictions.
+- M. F. Marashdeh, *A descent-set obstruction for the Casas–Alvero conjecture*, for the general lower bound on recycled roots and support restrictions.
+- C. Massri, *The Casas-Alvero conjecture for three recycled roots in degree 20*, arXiv:1806.09561, excluding the three-recycled-root case in degree 20.
