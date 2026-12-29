@@ -1,0 +1,60 @@
+name: Casas-Alvero six-root fixed-prime profile audit
+
+on:
+  push:
+    branches:
+      - "assistant/casas-alvero-common-prime-per-profile-20261229"
+    paths:
+      - "research/casas-alvero/degree20_six_root_common_prime.py"
+      - "research/casas-alvero/test_degree20_six_root_common_prime.py"
+      - "research/casas-alvero/degree20_six_root_profile15.py"
+      - "research/casas-alvero/degree20_six_root_profile_sweep.py"
+      - "research/casas-alvero/degree20_six_root_balanced_333335.py"
+      - "research/casas-alvero/test_degree20_six_root_balanced_333335.py"
+      - ".github/workflows/casas-alvero-six-root-common-prime.yml"
+  pull_request:
+    paths:
+      - "research/casas-alvero/degree20_six_root_balanced_333335.py"
+      - "research/casas-alvero/test_degree20_six_root_balanced_333335.py"
+      - "research/casas-alvero/degree20_six_root_common_prime.py"
+      - "research/casas-alvero/test_degree20_six_root_common_prime.py"
+      - "research/casas-alvero/degree20_six_root_profile15.py"
+      - "research/casas-alvero/degree20_six_root_profile_sweep.py"
+      - ".github/workflows/casas-alvero-six-root-common-prime.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fixed-prime-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned SymPy
+        run: python -m pip install "sympy==1.14.0"
+      - name: Test prime and chart validation
+        run: python -m unittest discover -s research/casas-alvero -p "test_degree20_six_root_common_prime.py" -v
+      - name: Independently test the balanced six-root profile
+        run: python -m unittest discover -s research/casas-alvero -p "test_degree20_six_root_balanced_333335.py" -v
+      - name: Reproduce the fixed-prime 19-adic positive control
+        run: >-
+          python research/casas-alvero/degree20_six_root_common_prime.py
+          --partition 2,2,2,2,2,10 --primes 19
+          --output fixed_prime_10_2_profile.json
+      - name: Reproduce the independent 5-3 profile exclusion
+        run: >-
+          python research/casas-alvero/degree20_six_root_common_prime.py
+          --partition 3,3,3,3,3,5 --primes 19
+          --output fixed_prime_5_3_profile.json
+      - name: Upload the reproducible profile certificate summaries
+        uses: actions/upload-artifact@v4
+        with:
+          name: casas-alvero-fixed-prime-profile-certificates
+          path: |
+            fixed_prime_10_2_profile.json
+            fixed_prime_5_3_profile.json
