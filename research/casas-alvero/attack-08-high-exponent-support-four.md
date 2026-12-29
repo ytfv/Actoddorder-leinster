@@ -121,7 +121,7 @@ A = 3*c + 18 - (u-2)*T
 B = -4*c - 19 + (u-1)*T.
 ```
 
-For each u=6,...,11, the remaining order-2 and order-5 resultants in QQ[c] have gcd 1. Thus the coincident-witness branch is impossible too.
+For each u=6,...,18, the remaining order-2 and order-5 resultants in QQ[c] have gcd 1. Thus the coincident-witness branch is impossible too.
 
 ## 6. Reproduction and scope
 
