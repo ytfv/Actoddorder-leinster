@@ -4,16 +4,24 @@ on:
   push:
     branches:
       - "assistant/casas-alvero-crossprime-groebner-20261229"
+      - "audit/casas-alvero-independent-residue-evaluation-v2-20261229"
     paths:
       - "research/casas-alvero/degree20_six_root_crossprime_groebner_independent.py"
       - "research/casas-alvero/Degree20CrossPrimeWitnessSieve.lean"
       - "research/casas-alvero/degree20_six_root_crossprime_witness_sieve.py"
+      - "research/casas-alvero/degree20_six_root_crossprime_witness_sieve_independent.py"
+      - "research/casas-alvero/test_degree20_six_root_crossprime_sieve_independent.py"
+      - "research/casas-alvero/degree20_p17_single_profile_partition_audit.py"
       - "research/casas-alvero/Degree20CrossPrimeWitnessSieve.lean"
       - ".github/workflows/casas-alvero-crossprime-independent-audit.yml"
   pull_request:
     paths:
+      - "research/casas-alvero/Degree20CrossPrimeWitnessSieve.lean"
       - "research/casas-alvero/degree20_six_root_crossprime_groebner_independent.py"
       - "research/casas-alvero/degree20_six_root_crossprime_witness_sieve.py"
+      - "research/casas-alvero/degree20_six_root_crossprime_witness_sieve_independent.py"
+      - "research/casas-alvero/test_degree20_six_root_crossprime_sieve_independent.py"
+      - "research/casas-alvero/degree20_p17_single_profile_partition_audit.py"
       - ".github/workflows/casas-alvero-crossprime-independent-audit.yml"
   workflow_dispatch:
 
@@ -40,5 +48,13 @@ jobs:
         run: lake env lean research/casas-alvero/Degree20CrossPrimeWitnessSieve.lean
       - name: Install pinned SymPy
         run: python -m pip install "sympy==1.14.0"
+      - name: Exhaustively classify the p=17 single-profile centroid partitions over extensions
+        run: python research/casas-alvero/degree20_p17_single_profile_partition_audit.py
+      - name: Recompute five-prime label sieve by independent Taylor-shift Horner evaluation
+        run: python research/casas-alvero/degree20_six_root_crossprime_witness_sieve_independent.py
+      - name: Cross-check independent labels against the binomial-form implementation
+        run: >-
+          python -m unittest discover -s research/casas-alvero
+          -p "test_degree20_six_root_crossprime_sieve_independent.py" -v
       - name: Verify all 24 direct-normalization witness systems
         run: python research/casas-alvero/degree20_six_root_crossprime_groebner_independent.py

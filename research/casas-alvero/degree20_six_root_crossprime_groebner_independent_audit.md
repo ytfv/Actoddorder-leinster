@@ -1,6 +1,6 @@
 # Independent direct-normalization audit of the final six-root profile
 
-**Independent check:** the profile \((1,1,2,5,5,6)\) is excluded by 24 exact rational witness systems, conditional on the upstream residue-profile reductions and the characteristic-zero-to-p-adic transfer. This is an independent direct-normalization Gröbner computation, distinct from the compact homogeneous-ideal certificate in `degree20_six_root_crossprime_groebner_exclusion.py`. It is not a proof of the unrestricted Casas–Alvero conjecture.
+**Independent check:** the profile \\(1,1,2,5,5,6\\) is excluded by 24 exact rational witness systems, conditional on the upstream residue-profile reductions and the characteristic-zero-to-p-adic transfer. The direct-normalization Gröbner computation is separate from the compact homogeneous-ideal certificate in `degree20_six_root_crossprime_groebner_exclusion.py`. Its residue-label table is now recomputed by a second implementation using Taylor-shift Horner evaluation, without importing the primary binomial-form sieve; regression tests compare both implementations. It is not a proof of the unrestricted Casas–Alvero conjecture.
 
 ## Cross-prime witness restrictions
 
@@ -15,7 +15,7 @@ A common root of a Hasse derivative has one fixed original root label. Under eac
 | 16 | A, B, C |
 | 15 | A, B, C, F |
 
-The raw p=3 centroid census has an additional (11,9) pattern, excluded at Hasse order 11; the raw p=17 census has an additional (1,1,18) pattern, excluded at orders 18 and 19. Among the two remaining p=3 and two remaining p=17 patterns, three of the four combinations have an empty common label set (at order 18, or at orders 10 and 18). The script recomputes these finite-field intersections rather than taking the table as an unchecked input.
+The raw p=3 centroid census has an additional (11,9) pattern, excluded at Hasse order 11; the raw p=17 census has an additional (1,1,18) pattern, which retains the centroid label C as an order-19 witness but has no order-18 witness. Among the two remaining p=3 and two remaining p=17 patterns, three of the four combinations have an empty common label set (at order 18, or at orders 10 and 18). The script recomputes these finite-field intersections rather than taking the table as an unchecked input.
 
 The order-15 set is **A, B, C, F**; omitting F would incorrectly discard a possible witness. The correct Cartesian product therefore has \(1\cdot2\cdot3\cdot4=24\) assignments.
 
