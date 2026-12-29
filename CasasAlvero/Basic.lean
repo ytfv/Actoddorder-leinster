@@ -53,6 +53,7 @@ theorem hasseDerivative_eval_zero (f : Polynomial K) (k : ℕ)
     Polynomial.eval 0 (hasseDerivative k f) = f.coeff k := by
   classical
   unfold hasseDerivative
+  rw [Polynomial.eval_finsetSum]
   rw [Finset.sum_eq_single k]
   · simp
   · intro i hi hik
@@ -60,7 +61,8 @@ theorem hasseDerivative_eval_zero (f : Polynomial K) (k : ℕ)
     · have hpos : 0 < i - k := by omega
       simp [hki, Nat.ne_of_gt hpos]
     · simp [hki]
-  · exact Finset.mem_range.mpr (Nat.lt_succ_of_le hk)
+  · intro hnot
+    exact (hnot (Finset.mem_range.mpr (Nat.lt_succ_of_le hk))).elim
 
 /-- If zero is a common root of f and its k-th Hasse derivative, then the
 coefficient of X^k vanishes. -/
