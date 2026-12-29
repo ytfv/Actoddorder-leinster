@@ -109,6 +109,47 @@ m_i+m_j+q_i+q_j=n,
 \]
 the two-label conditions determine a unique polynomial up to scalar. This describes the tight cases precisely: every remaining root/multiplicity condition and every witness assigned to a third label must cut that one-dimensional space. The rank calculation does **not** assert that those additional conditions are independent; the multipoint Pascal counterexample in multipoint_pascal_extension_counterexample.md is a warning against assuming that they are.
 
+## Set-valued witness cover (independent of a chosen assignment)
+
+The pairwise theorem can be stated without choosing a witness for each index. For \(1\le k\le\delta\), let
+\[
+\mathcal W_k=\{i\in\{1,\ldots,r\}:g_{k,i}=0\}.
+\]
+The zero-cover hypothesis says exactly that every \(\mathcal W_k\) is nonempty. For two distinct labels \(i,j\), put
+\[
+\mathcal C_{ij}
+=\{k\in\{1,\ldots,\delta\}:
+\mathcal W_k\cap\{i,j\}\ne\varnothing\}.
+\]
+Then the pairwise Pascal theorem implies the assignment-free inequality
+\[
+\boxed{|\mathcal C_{ij}|\le n-m_i-m_j.}\tag{11}
+\]
+
+**Proof.** For each \(k\in\mathcal C_{ij}\), choose a witness in \(\mathcal W_k\cap\{i,j\}\). For each remaining \(k\), nonemptiness of \(\mathcal W_k\) supplies a witness outside \(\{i,j\}\). This is a legitimate global witness assignment with \(q_i+q_j=|\mathcal C_{ij}|\). Apply (1). \(\square\)
+
+Since \(\delta=n-M\), (11) is equivalently
+\[
+\boxed{|\{k\le\delta:\mathcal W_k\cap\{i,j\}=\varnothing\}|
+       \ge m_i+m_j-M.}\tag{12}
+\]
+For a maximum-multiplicity label \(i\), this says that **every other label \(j\) is jointly absent with \(i\) from at least \(m_j\) of the high-derivative witness sets**:
+\[
+|\{k\le\delta:i,j\notin\mathcal W_k\}|\ge m_j.
+\]
+This is strictly stronger data than a bound on one arbitrarily chosen witness allocation: it controls the union of all orders that either member of the pair could witness.
+
+Summing (12), weighted by \(m_j\), over \(j\ne i\) gives the exact aggregate missing-incidence inequality
+\[
+\boxed{
+\sum_{\substack{1\le k\le\delta\\i\notin\mathcal W_k}}
+\ \sum_{\substack{j\ne i\\j\notin\mathcal W_k}}m_j
+\ \ge\ \sum_{j\ne i}m_j^2.}\tag{13}
+\]
+The left side counts, for each high derivative not witnessed at the maximum root \(i\), the total multiplicity of all other root labels which also fail to witness it. Formula (13) follows by interchanging the two finite sums in the weighted sum of (12); it does not assume uniqueness of any witness.
+
+For the profile \((2,1,\ldots,1)\), the right side of (13) is \(\delta\), so this aggregate alone is still weak: one derivative index not witnessed at the double root can contribute as much as \(\delta\). To strengthen it, one must bound the total multiplicity of the *nonwitness set* \(\{j:j\notin\mathcal W_k\}\) from above or exploit its p-adic cluster structure. Neither follows from the zero-cover condition alone.
+
 ## Consequences
 
 For \(r\ge3\), summing (1) over all \(j\ne i\) gives
