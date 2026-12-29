@@ -109,7 +109,7 @@ This improves on the earlier Gröbner-basis-only record: the result no longer de
 ### 2026-12-29 — First computation log
 
 - Exact resultants computed for degrees 3 through 6. Degree 6 produces substantially larger expressions; no conclusion is claimed from its factorisation alone.
-- Exact Groebner calculation completed for degree 5: 26 basis elements; leading monomials include \(a_1^{10},a_2^7,a_3^5\).
+- Exact Groebner calculation completed for degree 5: 26 basis elements; its pure-power leading monomials remain as independent computational corroboration of the written elimination proof in `Degree5ExactProof.md`.
 - Degree 6 Groebner computation was interrupted before completion; no degree-6 result is claimed.
 - The degree-4 and degree-5 proofs are low-degree results only, not a resolution of the general conjecture.
 
