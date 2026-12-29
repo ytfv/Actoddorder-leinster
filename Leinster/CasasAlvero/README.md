@@ -133,4 +133,4 @@ The support-size-three stratum has been reduced to univariate gcd tests and excl
 This is a computer-assisted partial result, not a proof of the full degree-20 case. Support sizes four and above remain open in this workspace, and the support-three computation still needs an independent second-CAS audit.
 
 
-A first support-four elimination is also recorded in [Degree20SupportFour.md](Degree20SupportFour.md). It excludes the supports \(\{1,2,3,4\}\), \(\{1,2,3,5\}\), and \(\{1,2,4,5\}\) by treating both the nonsingular and coincident-witness branches exactly. This is exploratory progress on \(|S|=4\), not a classification of all 2,990 support-four cases allowed by \(M\le10\).
+The support-four elimination in [Degree20SupportFour.md](Degree20SupportFour.md) excludes all 15 supports {1,2,3,u} for 4 <= u <= 18, plus {1,2,4,5}, by treating nonsingular, singular-consistency, and coincident-witness branches exactly. This excludes 16 of the 2,990 support-four cases allowed by M <= 10; 2,974 remain.
