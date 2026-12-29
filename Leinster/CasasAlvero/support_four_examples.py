@@ -82,7 +82,10 @@ def coincident_branch(r, s, t, u):
     )
     if len(solution) != 1:
         raise AssertionError(f"unexpected rank in coincident branch {(r,s,t,u)}")
-    P = sp.expand(P.subs(solution[0]))
+    coeff = {power: sp.expand(value.subs(solution[0]))
+             for power, value in coeff.items()}
+    P = x**20 + sum(value * x**power for power, value in coeff.items())
+    P = sp.expand(P)
 
     def hasse(order):
         return sp.binomial(20, order) * x**(20 - order) + sum(
