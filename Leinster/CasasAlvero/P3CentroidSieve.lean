@@ -175,6 +175,43 @@ theorem p3_two_block_2_18_is_hasseCA_at_endpoints :
     p3TwoBlockEndpointOK 2 18 = true := by
   decide +kernel
 
+
+/-- The three-block residue survivor with centroid multiplicity 9. -/
+def p3ThreeBlockPolynomial : Polynomial (ZMod 3) :=
+  X ^ 9 * (X - C 1) * (X - C 2) ^ 10
+
+theorem p3_three_block_roots :
+    eval 0 p3ThreeBlockPolynomial = 0 ∧
+    eval 1 p3ThreeBlockPolynomial = 0 ∧
+    eval 2 p3ThreeBlockPolynomial = 0 := by
+  norm_num [p3ThreeBlockPolynomial]
+
+/-- Every proper Hasse derivative of X^9(X-1)(X-2)^10 vanishes
+at at least one of its three roots over F_3. -/
+theorem p3_three_block_endpoint_hasseCA :
+    ∀ k ∈ Finset.range 19,
+      eval 0 (hasseDeriv (k + 1) p3ThreeBlockPolynomial) = 0 ∨
+      eval 1 (hasseDeriv (k + 1) p3ThreeBlockPolynomial) = 0 ∨
+      eval 2 (hasseDeriv (k + 1) p3ThreeBlockPolynomial) = 0 := by
+  decide +kernel
+
+/-- Thus this three-block reduction is itself a finite-field
+Casas-Alvero polynomial. -/
+theorem p3_three_block_is_hasseCA :
+    ∀ k ∈ Finset.range 19,
+      ∃ r : ZMod 3,
+        eval r p3ThreeBlockPolynomial = 0 ∧
+        eval r (hasseDeriv (k + 1) p3ThreeBlockPolynomial) = 0 := by
+  intro k hk
+  rcases p3_three_block_endpoint_hasseCA k hk with h0 | h1 | h2
+  · exact ⟨0, p3_three_block_roots.1, h0⟩
+  · exact ⟨1, p3_three_block_roots.2.1, h1⟩
+  · exact ⟨2, p3_three_block_roots.2.2, h2⟩
+
+#print axioms p3_three_block_roots
+#print axioms p3_three_block_endpoint_hasseCA
+#print axioms p3_three_block_is_hasseCA
+
 #print axioms p3_no_three_nonzero_coefficients
 #print axioms p3_patterns_are_classified
 #print axioms p3_first_six_force_9_11
