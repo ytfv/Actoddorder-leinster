@@ -86,3 +86,20 @@ The regression suite checks all restricted-growth words for \(4\leq n\leq8\), ve
 - **Not claimed:** Hypothesis L in any new degree, or the unrestricted Casas–Alvero conjecture.
 
 The next substantive step is to combine the reduced-grid enumeration with a structural analysis of the first-change forms \(\bar\gamma_{n-h}\), rather than merely running the same primary decomposition on fewer parameter points.
+
+
+## 6. Aggregate size of the reduced test set
+
+Summing over all normalized restricted-growth words (one per set-partition pattern), the exact enumerator gives:
+
+| Degree n | Word patterns | Empty first-change set | Full-grid specializations | Reduced specializations | Reduced/full |
+|---:|---:|---:|---:|---:|---:|
+| 4 | 5 | 2 | 10 | 3 | 30.0% |
+| 5 | 15 | 2 | 90 | 27 | 30.0% |
+| 6 | 52 | 2 | 1,248 | 296 | 23.7% |
+| 7 | 203 | 2 | 24,360 | 4,549 | 18.7% |
+| 8 | 877 | 2 | 631,440 | 96,785 | 15.3% |
+| 9 | 4,140 | 2 | 20,865,600 | 2,723,316 | 13.1% |
+| 10 | 21,147 | 2 | 852,647,040 | 97,229,499 | 11.4% |
+
+These are exact counts of coefficient specializations over normalized word patterns, not counts of geometrically distinct obstruction systems after all possible automorphisms. The two empty-first-change words are precisely the patterns with all entries \(j_2,\ldots,j_{n-1}\) equal; they are the one- and two-selected-root cases. The table measures the size of the input reduction only and makes no claim about Gröbner or primary-decomposition runtime.
