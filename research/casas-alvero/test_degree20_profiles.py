@@ -1,7 +1,10 @@
 import unittest
 
 from degree20_profiles import (
+    has_5_10_5_residue_partition,
     multiplicity_profiles,
+    p5_profile_counts_by_maximum,
+    p5_residue_compatible_profiles,
     profile_counts_by_maximum,
 )
 
@@ -38,6 +41,27 @@ class DegreeTwentyMultiplicityProfileTests(unittest.TestCase):
             profile_counts_by_maximum(min_roots=5),
             {2: 10, 3: 33, 4: 64, 5: 83, 6: 86},
         )
+
+    def test_p5_residue_cluster_partition_reduces_276_to_236(self):
+        # The exact p=5 reduction gives residue-root multiplicities 5, 10, 5.
+        profiles = p5_residue_compatible_profiles()
+        self.assertEqual(len(profiles), 236)
+        self.assertEqual(
+            p5_profile_counts_by_maximum(),
+            {2: 9, 3: 31, 4: 55, 5: 81, 6: 60},
+        )
+        self.assertEqual(len(set(profiles)), 236)
+        for profile in profiles:
+            self.assertEqual(sum(profile), 20)
+            self.assertGreaterEqual(len(profile), 5)
+            self.assertLessEqual(max(profile), 6)
+            self.assertTrue(has_5_10_5_residue_partition(profile))
+
+    def test_cluster_partition_is_a_disjoint_subset_sum_condition(self):
+        self.assertTrue(has_5_10_5_residue_partition((6, 5, 5, 3, 1)))
+        self.assertFalse(has_5_10_5_residue_partition((6, 6, 6, 1, 1)))
+        self.assertFalse(has_5_10_5_residue_partition((5, 5, 5, 5)))
+        self.assertFalse(has_5_10_5_residue_partition((6, 5, 5, 3)))
 
     def test_invalid_parameters_are_rejected(self):
         with self.assertRaises(ValueError):
