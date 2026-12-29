@@ -80,6 +80,8 @@ For a fixed A,a:
 6. Test the only possible global flip against Ba=0; reject if the off-support coordinates or mixed-coordinate consistency fail.
 7. Directly verify B²=B and Ba=0.
 
+Choose a mixed crossing r as root. The equation Ba=0 pins dᵣ=(Aa)ᵣ. If r=v₀,v₁,…,vₜ=v is any path in G(A), every solution must satisfy dᵥ=(Aa)ᵣ ⊕ [1+(A²)ᵥ₀ᵥ₁] ⊕ ⋯ ⊕ [1+(A²)ᵥₜ₋₁ᵥₜ]. Thus path-independence is exactly the signed-cycle consistency condition; every other mixed vertex must agree with its own root pin (Aa)ᵥ, and every self-crossing must have (Aa)ᵥ=0. This is an explicit order-only expression for the entire diagonal, with no diagonal search.
+
 The companion JavaScript implements these steps and directly verifies the returned matrix. Its self-test compares the propagation against brute-force diagonal enumeration on every connected symmetric zero-diagonal matrix through order five and every nonzero even root vector. It also runs BFS checks on the mixed-grid comparability subgraph.
 
 This removes the diagonal search for each fixed crossing order, but **does not** rule out all legal crossing orders. The unresolved uniform problem is to show that every legal order fails one of the resulting order-only parity constraints (or to find a length-reducing operation). No drawing or counterexample is claimed.
