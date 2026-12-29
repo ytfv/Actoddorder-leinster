@@ -192,7 +192,19 @@ with \(q_0q_1\cdots q_{\delta-1}\ne0\), modulo affine scaling.
 
 For \(\delta=3\), the geometry fixes \(Q\) to the one-parameter family in (1), and the four resultants in (5) exclude all witness choices. For \(\delta\ge4\), (9) is a new compact target: the same coefficient-multiplier transform links all the consecutive high derivatives, so one should not treat their witness equations as unrelated prime-by-prime conditions. The system (9) is not yet proved empty in general.
 
-If the maximum-multiplicity root is interior instead, the present residual nonvanishing argument does not apply: that root can itself witness some of the high derivatives. The geometric checkpoint already forces at least three interior labels in that branch, and therefore \(\delta\ge4\), but no general contradiction is known there either.
+If the maximum-multiplicity root is interior instead, the present residual nonvanishing argument does not apply: that root can itself witness some of the high derivatives. The geometric checkpoint already forces at least three interior labels in that branch, and therefore \(\delta\ge4\), but no general contradiction is known.
+
+### Alignment with the current prime-power marked-witness obstruction
+
+The latest base-branch file prime_power_deficiency_two_cluster_obstruction.md supplies a useful local marking for the same chain. If \(q=p^a\parallel n\) and \(q\le\delta<2q\), its two-cluster theorem forces the selected witness for derivative order \(n-q\) into the p-adic block \(B\) of total multiplicity \(q\), and requires \(p\mid(n/q-1)\); it also excludes \(\delta=q\).
+
+In the residual coordinates (6)–(9), derivative order \(n-q\) is precisely
+\[
+M+s=n-q\quad\Longleftrightarrow\quad s=\delta-q.
+\]
+Thus, for every prime power in this near-critical range, one of the common roots of \(Q\) and \(T_M(Q)^{(\delta-q)}\) is marked as lying in the corresponding p-adic light block \(B\). This is not merely an unmarked resultant condition: it identifies a particular derivative slot in the same coefficient-multiplier chain.
+
+When several prime powers satisfy \(q\le\delta<2q\), they impose marked constraints on different slots \(s=\delta-q\) of the same chain. The open cross-prime problem is to show that those slot/block requirements, together with the exact equations in (9), cannot all be realized by one algebraic root configuration. The current two-cluster theorem alone does not prove that incompatibility.
 
 ## 6. Reproducible exact computation
 
