@@ -25,7 +25,7 @@ The p-adic normalisation used to apply the characteristic-19 lemma to characteri
 
 The support-three computation excludes all 816 three-element supports using primes 2, 3, 5, 11, and 13. The results are reproduced by SymPy 1.14.0 and the CI workflow uploads the generated CSV table. This is computer-assisted evidence, not yet a Lean-checked Buchberger certificate.
 
-The support-three exclusion is conditional on established literature inputs: the lower bound on coefficient-support size and the degree-20 four-recycled-root theorem. It does not settle supports of size at least four.
+For each fixed support, the support-three projective exclusion does not use a recycled-root theorem: the selected witnesses form a nonzero vector because each supported coefficient satisfies `D^[i]f(0)=a_i≠0`. The broader claim that support size three is the first possible stratum still uses the established coefficient-support lower bound. Supports of size at least four remain.
 
 ## Reproducible checks
 
