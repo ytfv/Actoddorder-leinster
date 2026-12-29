@@ -2,8 +2,10 @@ name: Casas-Alvero exact support scans
 
 on:
   push:
-    branches:
-      - "casas-alvero/**"
+    branches: [main]
+    paths:
+      - "Leinster/CasasAlvero/**"
+      - ".github/workflows/casas-alvero-exact-scans.yml"
   pull_request:
     paths:
       - "Leinster/CasasAlvero/**"
