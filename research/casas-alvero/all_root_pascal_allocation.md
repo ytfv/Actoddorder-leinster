@@ -28,7 +28,7 @@ Here is the boundary form of Gauss–Lucas needed for this statement. If a nonco
 \[
 \frac{P'(0)}{P(0)}=-\sum_{P(z)=0}\frac1z
 \]
-has strictly positive real part, counted with multiplicity, and so cannot vanish. In affine dimension one, a boundary point is an endpoint; take the coordinate along the line, and all other roots lie strictly on the same side, giving the same non-cancellation. Once \(\alpha\) is a root of multiplicity \(m\) of \(P\), it is a root of \(P'\) with multiplicity exactly \(m-1\).
+has strictly positive real part, counted with multiplicity, and so cannot vanish. In affine dimension one, the relative boundary consists of the two endpoints, each of which is itself among the roots, so the implication is immediate. Once \(\alpha\) is a root of multiplicity \(m\) of \(P\), it is a root of \(P'\) with multiplicity exactly \(m-1\).
 
 Every derivative's roots remain in \(H\) by Gauss–Lucas. Iterating the preceding boundary statement down the derivative chain shows that if \(f^{(j)}(\alpha)=0\) at a boundary point, then \(\alpha\) was a root of \(f\) of multiplicity at least \(j+1\). Since every root multiplicity is at most \(M\), no boundary root can witness an order \(j\ge M\).
 
@@ -66,7 +66,7 @@ Let
 Q_b=\{n-k:k\in K_b\},\qquad Q_R=\{n-k:k\in K_R\},\qquad
 H=Q_b\cup Q_R\cup\{n\}.
 \]
-All elements of \(Q_b\cup Q_R\) lie in \(\{M,\ldots,n-1\}\). Because (3) eliminates exactly the indices belonging to \(K_a\), every possibly nonzero coefficient of \(f\) has exponent in
+All elements of \(Q_b\cup Q_R\) lie in \(\{M,\ldots,n-1\}\). The equations (3) eliminate the high indices belonging to \(K_a\); any additional accidental zero coefficients only shrink the support. Thus every possibly nonzero coefficient of \(f\) has exponent in
 \[
 C=\{u,u+1,\ldots,M-1\}\cup H.\tag{4}
 \]
