@@ -1,7 +1,7 @@
 name: Casas-Alvero Lean certificates
 on:
   push:
-    branches: [research/casas-alvero]
+    branches: [research/casas-alvero, research/casas-alvero-lean-check]
     paths:
       - 'research/casas-alvero/**/*.lean'
       - 'research/casas-alvero/*.lean'
@@ -14,7 +14,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: casas-alvero-lean
+  group: casas-alvero-lean-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   lean:
