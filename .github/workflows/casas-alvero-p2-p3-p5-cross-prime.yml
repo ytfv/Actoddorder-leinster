@@ -1,0 +1,25 @@
+name: Casas-Alvero p2-p3-p5 cross-prime sieve
+
+on:
+  push:
+    branches:
+      - assistant/degree20-p2-p3-p5-cross-prime-sieve-20261229
+  pull_request:
+    paths:
+      - research/casas-alvero/degree20_p2_p3_p5_cross_prime_sieve.py
+      - research/casas-alvero/degree20_p2_p3_p5_cross_prime_sieve.md
+      - .github/workflows/casas-alvero-p2-p3-p5-cross-prime.yml
+
+jobs:
+  exact-cross-prime-sieve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check Python syntax
+        run: python -m py_compile research/casas-alvero/degree20_p2_p3_p5_cross_prime_sieve.py
+      - name: Recompute exact residue and witness compatibility
+        run: python research/casas-alvero/degree20_p2_p3_p5_cross_prime_sieve.py
