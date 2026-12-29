@@ -104,42 +104,6 @@ For each u=4,...,18, the two remaining resultants (orders 2 and 3) in c have gcd
 
 These 15 cases are checked by the parameterised exact script [support_four_examples.py](support_four_examples.py); run it once for the full family, or use `--u k` to reproduce one value of u.
 
-### Support \(S=\{1,2,3,4\}\)
-
-The determinant is
-\[
-\Delta(z)=z(z-1)^2.
-\]
-The common gcd of the three singular-consistency polynomials is also \(z(z-1)^2\). Thus the only singular values are \(z=0,1\); \(z=0\) is impossible because the order-4 witness is nonzero.
-
-For the nonsingular branch, the two resultants have degrees 471 and 451, and
-\[
-\gcd(R_2,R_3)=z^{37}(z-1)^{74}.
-\]
-There is no common root with \(z\ne0,1\).
-
-At \(z=1\), the equations at \(1\) give, with \(c=C\),
-\[
-D=-4845,\qquad A=c-9672,\qquad B=14516-2c.
-\]
-The resultants for the remaining derivative orders 2 and 3, viewed as polynomials in \(c\), have gcd 1. Hence this support is excluded in both branches.
-
-### Support \(S=\{1,2,3,5\}\)
-
-Here
-\[
-\Delta(z)=z(z-1)^2.
-\]
-The singular-consistency gcd is \(z(z-1)^2\), so the only consistent singular values are \(z=0,1\); \(z=0\) is impossible because the order-5 witness is nonzero.
-
-The nonsingular-branch resultants again have degrees 471 and 451, with
-\[
-\gcd(R_2,R_3)=z^{37}(z-1)^{74}.
-\]
-Thus they have no common root with \(z\ne0,1\).
-
-At \(z=1\), the remaining coefficient parameter gives two resultants for derivative orders 2 and 3 whose gcd is 1. This excludes the coincident-witness branch as well.
-
 ### Support \(S=\{1,2,4,5\}\)
 
 Here
