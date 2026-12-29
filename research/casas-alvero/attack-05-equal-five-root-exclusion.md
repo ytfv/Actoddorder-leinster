@@ -1,9 +1,10 @@
 # Attack 05 — exclude the equal five-root degree-20 profile
 
-**Status:** exact algebraic exclusion for the single multiplicity profile
-\((4,4,4,4,4)\), conditional on the degree-20 multiplicity bound
-\(M\leq 6\). This is not an exclusion of all five-root profiles and does
-not prove the degree-20 case.
+**Status:** unconditional exact algebraic exclusion of the single degree-20
+multiplicity profile \((4,4,4,4,4)\). This argument does not use the claimed
+global multiplicity bound \(M\leq6\); it uses only the stated profile and
+the corresponding Casas–Alvero conditions. It does not exclude all
+five-root profiles or prove the degree-20 case.
 
 ## Reduction
 
@@ -56,7 +57,9 @@ The resultant gcd and Groebner calculations are separate elimination checks.
 ## Scope
 
 This removes exactly one of the 18 five-root multiplicity profiles left
-after the four-root exclusion: \((4,4,4,4,4)\). The other 17 profiles and
-all larger root counts remain open in this attack. The imported
-multiplicity-six bound is a December 2026 computer-assisted preprint result,
-not a formal Lean theorem in this repository.
+after the four-root exclusion under the claimed \(M\leq6\) bound:
+\((4,4,4,4,4)\). The exclusion of this one profile is unconditional and
+does not depend on that bound. The other 17 profiles in the \(M\leq6\)
+list, and all larger root counts, remain open in this attack. The global
+multiplicity-six bound is an unverified AI-generated preprint claim, not a
+formal Lean theorem in this repository.
