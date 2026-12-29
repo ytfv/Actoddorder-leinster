@@ -327,6 +327,8 @@ def run_audit():
             for label_pattern, entries in patterns.items():
                 c0, st, label = entries[0]
                 if len(support) > 4:
+                    if stage != 1:
+                        raise AssertionError("large-support exception occurred after first stage")
                     additions = special_high_support(J, label)
                 else:
                     additions = [
