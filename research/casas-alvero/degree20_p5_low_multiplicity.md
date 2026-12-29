@@ -78,3 +78,44 @@ If the chosen characteristic-zero root has multiplicity at least six, its coeffi
 For multiplicity at most five, the reduction need only be divisible by (T). The two additional branches (U_1,U_2) are therefore possible and must be included in any complete low-multiplicity attack. The existing multiplicity-six label alphabet ({0,1,-1}) does not cover these branches: their nonzero residue roots include (2) or (3).
 
 This identifies a concrete first step for the (M\le5) cases: enumerate witness assignments over the three exact residue polynomials above, with all original nonvanishing and centroid conditions retained, then combine the resulting necessary conditions with the independent (17)- and (19)-adic equations. A modular assignment is not a characteristic-zero example, and no exclusion of (M\le5) is claimed here.
+
+
+## 4. Companion characteristic-two reduction
+
+The same transfer lemma at (p=2), with (20=5\cdot4), gives
+[
+\bar f(X)=V(X^4),
+]
+where (V\in\overline{\mathbb F}_2[T]) is monic of degree five, Hasse-CA, and has roots (0,1). Write
+[
+V(T)=T^5+AT^4+BT^3+CT^2+DT,\qquad D=1+A+B+C.
+]
+Its Hasse derivatives are
+[
+H_1=T^4+BT^2+D,\
+H_2=BT+C,\
+H_3=B,\
+H_4=T+A.
+]
+Since (H_3) is a constant and must share a root with (V), (B=0). Then (H_2=C) forces (C=0). The unique root of (H_4) is (T=A), and
+[
+V(A)=A^5+A\cdot A^4+(1+A)A=A(A+1),
+]
+so (A=0) or (A=1). Both cases satisfy the (H_1) condition:
+[
+V_0=T^5+T=T(T+1)^4,\
+V_1=T^5+T^4=T^4(T+1).
+]
+The exhaustive eight-coefficient check is in [degree20_p2_low_multiplicity.py](degree20_p2_low_multiplicity.py).
+
+Consequently the two possible reductions of (f) modulo two have root multiplicities
+[
+(4,16)\quad\text{or}\quad(16,4)
+]
+at the residue roots (0,1), respectively. If the chosen characteristic-zero root at zero has multiplicity (m\ge5), the first option is impossible because (\bar f) must be divisible by (X^m); only (V_1) remains. For (m\le4), both options remain.
+
+## 5. Joint residue-fibre constraint
+
+The (p=2) and (p=5) reductions give independent residue partitions of the same twenty roots (after choosing the corresponding prime ideals and normalizations in a common splitting field). For (p=2), the row sums are ((4,16)) or ((16,4)). For (p=5), the column sums are one of ((5,10,5)), ((5,5,10)), or ((10,5,5)). The joint counts therefore form a nonnegative (2\times3) integer matrix with those row and column sums. The cell corresponding to residue zero at both primes contains at least the chosen root's multiplicity (m).
+
+This is a necessary compatibility condition on the joint residue fibres. It does not yet determine which actual root witnesses each derivative, and it does not by itself eliminate any of the low-multiplicity cases. A future combined sieve must retain root identities across the two prime ideals rather than merely intersecting the separate marginal counts.
