@@ -1,0 +1,12 @@
+# Scheduled wave handoff — 29 December 2026, 03:58 UTC
+
+Full Casas–Alvero conjecture and degree20 remain unresolved.
+
+- Completed independent six-support proof audit: see [degree20_six_support_full_audit.md](degree20_six_support_full_audit.md). Any centered degree20 counterexample requires at least eight total terms. No claim of external novelty or full Lean proof.
+- Independently reproduced size7 census and all 43 H2-unit support exclusions: [size7_h2_unit_independent.js](size7_h2_unit_independent.js), 31,824 original supports, 1,381 modular survivors, 68 after first19, 43 unit H2 and 25 degenerate; 12,376 independence checks, 599 viable group patterns, 85,760 exact residue assignments, none survive unit H2. Other specialist lifts reportedly leave 11 size7 supports; independently audit the higher-order cases.
+- Multiplicity-six checkpoint: specialist reports 85 masks remain of initial 340 after r6 and r7 closures. Next r8 49 masks, 45 low-free; r9 16 (13 low-free), r10 11 (8), r11 4 (4), r12 3 (2), r13 1, r14 1. Do not treat these latest large computations as independently reproduced.
+- The general deficiency result now extracts forced negative roots, reduces dimension to interior root labels, and uses [modular_root_profile_sieve.md](modular_root_profile_sieve.md) for arbitrary-prime partition obstructions. These are general mathematical advances but do not control unbounded degree/root count. Further finite certification of separated-witness denominator test reached r≤28 (all n), with monotone descent probabilities producing alternating signs. The universal denominator obstruction is unproved.
+- TensorCertificate.lean implements component-wise tensor matrix/vector steps, backward observation span specialization and no-initial-zero-run lemma. [Separate GitHub run](https://github.com/ytfv/Actoddorder-leinster/actions/runs/52444168982) was canceled before execution, then rerun; latest job 162236180514 queued. Inspect and repair before claiming compile. Five earlier Lean theorems had verified success; the new multiplicity/tensor declarations must be checked separately.
+- Other research sessions are simultaneously committing to this branch/repo; preserve their changes, avoid broad overwrites, use separate files and inspect current GitHub Actions logs.
+
+Next: finish actual unrestricted theorem attack, prioritizing genuinely stronger constraints, six-support formal consolidation, remaining support/multiplicity exceptional lifts, and tensor recurrence formalization. Continue at highest supported 30-minute recurring cadence.
