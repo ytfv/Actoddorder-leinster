@@ -453,3 +453,37 @@ For the reversed Hasse derivatives \(P_k=f^{[n-k]}\), the exact chain identity i
 The note also gives a sharp *coarse constraint model* with \(\delta=q=p^e\), where \(q\) is the largest prime-power divisor of \(n\): an abstract two-block residue profile of masses \((n-q,q)\), three convex-hull boundary labels, all high-order witness labels interior, a witness set meeting both residue blocks (hence the coarse full-diameter condition), and an allocation satisfying every all-label Pascal budget, but with maximum consecutive witness-label run equal to one. The residue-block profile is stipulated abstractly; no algebraic realization of the combined complex geometry and p-adic partition is claimed. This is not a CA polynomial or a counterexample to the conjecture. It shows that the p-adic block mass, diameter, boundary, and Pascal-count constraints alone cannot force a long run at one original label. The proposed run/pigeonhole bridge must therefore be redesigned to use the exact lift-level equations \(P_k(a_{i_k})=0\) for changing labels inside a cluster, for example via a divided-difference/Hensel invariant.
 
 No unrestricted proof, degree-\(n\) exclusion, or characteristic-zero counterexample is claimed.
+
+
+## Rank-independent Archimedean variance contraction (29 December 2026)
+
+Added [archimedean_witness_variance.md](archimedean_witness_variance.md). Its central all-degree lemma is
+\[
+V(P')\le\frac{d-2}{d}V(P)
+\]
+for the squared variance of the roots of any monic complex degree-\(d\) polynomial. The proof identifies the derivative roots as eigenvalues of the compression of the diagonal root matrix to the orthogonal complement of the constant vector, then bounds their squared moduli by the Frobenius norm of that compression. Iteration gives
+\[
+V(f^{(n-k)})\le\frac{k(k-1)}{n(n-1)}V(f).
+\]
+
+For a maximum-multiplicity root of multiplicity \(n-\delta\), this puts every selected zero-cover witness \(w_k\), \(1\le k\le\delta\), within
+\[
+\frac{\delta}{n}
+\sqrt{\frac{\delta-1}{n-1}\left(1-\frac{\delta}{2n}\right)}
+\,\operatorname{diam}_\infty(\mathrm{Roots}(f))
+\]
+of the centroid. Including the maximum root gives the rank-independent skeleton estimate
+\[
+\operatorname{diam}_\infty(W_\alpha)
+\le\varepsilon_{n,\delta}\operatorname{diam}_\infty(\mathrm{Roots}(f)),
+\quad
+\varepsilon_{n,\delta}
+=\frac{\delta}{n}\left(1+
+\sqrt{\frac{\delta-1}{n-1}\left(1-\frac{\delta}{2n}\right)}\right).
+\]
+Combined with the audited equality of root and complete-witness diameters at all non-Archimedean places, this proves the necessary height bound
+\[
+h_{\rm diam}(\mathrm{Roots}(f))\ge-\log\varepsilon_{n,\delta}.
+\]
+
+This is a new uniform Archimedean constraint on the same marked witness labels, and improves the previous \(6n\) comparison when \(\delta\ll n\). It does not close the unrestricted gap: it is a lower bound on root-diameter height, while neither the p-adic cluster theory nor the Hasse recurrence currently supplies a contradictory upper bound. No proof of \(\delta<q_{\max}\), and no solution of the unrestricted conjecture, is claimed.
