@@ -118,3 +118,17 @@ This gives seven witness patterns per support before further algebraic reduction
 1. M. F. Marashdeh, [A descent-set obstruction for the Casas–Alvero conjecture](https://arxiv.org/abs/2608.14726), 12 August 2026: centred support bound, recycled-root lower bound, and triangularity theorem (Theorems 3.1, 4.1 and 5.9).
 2. C. Massri, [The Casas–Alvero conjecture for three recycled roots in degree 20](https://arxiv.org/abs/1806.09561), 2018.
 3. S. Ghosh, [A conditional proof of the Casas–Alvero conjecture](https://arxiv.org/abs/2501.09272), v3, Theorem 5.2 (background on the homogeneous obstruction; not used in this elimination).
+
+## 6. Independent monomial-reduced cross-check
+
+A second implementation, [support_scenario_degree20.py](support_scenario_degree20.py), independently reruns the full 816-support family. Before taking resultants it removes the largest common coordinate monomial \(x^a y^b\) from each witness equation. This is legitimate because the normalized witness ratios satisfy \(x,y\ne0\); on \((\mathbb C^\times)^2\), the zero set is unchanged.
+
+The second implementation again found, for **all 816/816 supports**, two nonzero resultants with gcd of degree zero in \(\mathbb Q[x]\). Its scan was run in deterministic batches and every support was checked. As a separate elimination check on the smallest support \((2,3,4)\), a direct Gröbner-basis computation over \(\mathbb Q[x,y]\) returned the unit ideal \((1)\).
+
+Run the independent checker with:
+
+```sh
+python3 research/casas-alvero/support_scenario_degree20.py
+```
+
+This is an independent arithmetic/resultant cross-check of the first scanner, not a proof-assistant formalisation. The two implementations share the same mathematically derived triangular recurrence, so the theorem-to-equations reduction remains a separate item for human review.
