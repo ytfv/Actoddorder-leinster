@@ -229,7 +229,7 @@ Thus a nonzero root can witness index \(k>d\) exactly when
 
 For p=13, d=6, the values \(\binom{k}{6}\bmod13\), for k=7,...,11, are \(7,2,6,2,7\). None equals 1. Hence, among all proper complementary indices k=1,...,11, the *only* common-root labels at k=6 are the six nonzero roots; at every other k the unique common-root residue label is zero.
 
-Consequently, any characteristic-zero CA lift whose normalized reduction at 13 is exactly \(X^6+X^{12}\) would have to use original root labels reducing to zero for every chosen witness \(w_k\) with k≠6, and a label reducing to a nonzero root for \(w_6\). This is a precise same-label-across-primes constraint, stronger than merely knowing the reduction is Hasse–CA. It does not say that the witnesses for different k are the same original root: labels in the zero residue block may split in characteristic zero. That moving-label issue is exactly where the cluster-level interpolation problem remains.
+Consequently, any characteristic-zero CA lift whose normalized reduction at 13 is exactly \(X^6+X^{12}\) would have to use original root labels reducing to zero for every chosen witness \(w_k\) with k≠6, and a label reducing to a nonzero root for \(w_6\). This is a precise marked-witness restriction that can be combined with other primes' restrictions on the same original root labels; it is stronger than merely knowing the reduction is Hasse–CA. It does not say that the witnesses for different k are the same original root: labels in the zero residue block may split in characteristic zero. That moving-label issue is exactly where the cluster-level interpolation problem remains.
 
 The unrestricted guess that every divisor quotient \(G_{p,d}\) is CA is false. For p=13 and d=4,
 \[
