@@ -122,3 +122,10 @@ A multiplicity-six order-5 witness automatically annihilates the fifth Hasse der
 This is a more faithful finite encoding of the p=5 witness information, but it is still only a necessary residue-level enumeration. It does not use higher 5-adic digits, the full remaining witness word, or the independent 17- and 19-adic constraints, and none of the 690,438 choices is claimed to lift.
 
 Run python research/casas-alvero/degree20_p5_labelled_witness_profiles.py --csv /tmp/degree20-p5-labelled-witness-profiles.csv to reproduce the counts and emit one row per profile. A dedicated GitHub Actions workflow runs its regression tests and uploads the CSV artifact.
+
+
+### Why the five-root filter is valid
+
+The condition MIN_DISTINCT_ROOTS = 5 is justified by a short combination of two structural results, rather than assumed independently. The centroid is a simple root by the p=19 argument in degree20_p19_simple_root.md. Jandhyala's degree-20 theorem bounds every root multiplicity by six. If there were at most four distinct roots, the simple centroid would contribute multiplicity one and the other at most three roots would contribute at most six each, giving degree at most \(1+3\cdot6=19\), impossible for a degree-20 polynomial. Hence at least five distinct roots are necessary.
+
+This filter is conditional on the cited multiplicity theorem and the centroid-simple proposition. It does not assert that every profile in the enumeration lifts to a counterexample.
