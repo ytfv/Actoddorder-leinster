@@ -150,7 +150,7 @@ Let \(L\) be a number field containing the roots and witnesses. For a finite set
 \[
 h_{\rm diam}(S)=\sum_v\frac{n_v}{[L:\mathbb Q]}\log D_S(v),\quad n_v=[L_v:\mathbb Q_v],
 \]
-Here the local base field is \(\mathbb Q_p\) at a finite place and \(\mathbb R\) at an archimedean place (so a complex place has \(n_v=2\)). The diameter is positive at every place when \(S\) contains two distinct algebraic numbers. The finite-place equality and archimedean estimate (6), whose archimedean weights sum to one, imply
+Here the local base field is \(\mathbb Q_p\) at a finite place and \(\mathbb R\) at an archimedean place (so a complex place has \(n_v=2\)). The diameter is positive at every place when \(S\) contains two distinct algebraic numbers. The finite-place equality and archimedean estimate (7), whose archimedean weights sum to one, imply
 \[
 \boxed{0\leq h_{\rm diam}(\mathrm{Roots}(f))
 -h_{\rm diam}(W_\alpha)\leq\log(4n/\log2).} \tag{8}
