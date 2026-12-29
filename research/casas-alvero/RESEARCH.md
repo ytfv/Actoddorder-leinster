@@ -411,3 +411,10 @@ For every assignment, the equations are homogeneous in \((a,b,s)\), and the grev
 **Conclusion:** the sole six-root profile \((1,1,2,5,5,6)\) is now excluded, conditional on the upstream profile classification, p-adic integral-model transfer, and multiplicity bound. The separate 776-orbit unrestricted witness-assignment Groebner job remains as an independent audit; do not report it as passed until its four shards complete.
 
 This does **not** solve the degree-20 Casas–Alvero case or the unrestricted conjecture. The broader support-size/valuation frontier and the applicability proofs recorded above remain open. The p=5/p=19 40-set census remains a reproducible intermediate checkpoint, not the current bottleneck for the six-root profile.
+
+
+## S1 exceptional double-root branch closed (29 December 2026)
+
+The PR #148 residual-polynomial calculation identifies \(C^{16}=15\) as the only possible non-squarefree locus of \(\bar F(Z)=Z^{17}+Z+C\). The new [second-order exceptional-branch audit](degree20_seven_S1_exceptional_quadratic_audit.md), with its standard-library verifier [degree20_seven_S1_exceptional_quadratic_audit.py](degree20_seven_S1_exceptional_quadratic_audit.py), excludes that locus under the root-cluster hypotheses. The additional first-order equation from \(f(1)=0\) intersects the existing \(H_2\)-constant relation in exactly one four-label tuple, \(A=C_1=D=E=10\). Since this is a simple residual root, the corresponding actual witnesses coincide. The exact quadratic jet of \(f(1)/19\) then reduces to \(8B^2+11B+F^2+18F+11=0\), which has no solution for any of the \(16^2\) remaining ordered residue pairs in \(\mathbb F_{19^{10}}\).
+
+This closes the exceptional non-squarefree S1 branch and supplies simple-root Hensel uniqueness throughout the local root-cluster cases covered by the bridge. It does not eliminate the full S1 support configuration, close all degree-20 cases, or solve the unrestricted conjecture. The verifier and unit tests are included in the Casas-Alvero Lean workflow; the current Actions result must be checked before calling CI green.
