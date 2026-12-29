@@ -51,8 +51,7 @@ def check(m, d):
         basis = sp.groebner(
             minors + [u * COLLISION - 1],
             u, z, w,
-            order="grevlex",
-            method="f5b",
+            order="lex",
         )
         if not (len(basis.polys) == 1 and basis.polys[0].as_expr() == 1):
             raise AssertionError(
