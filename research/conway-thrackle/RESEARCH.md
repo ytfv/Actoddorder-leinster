@@ -108,17 +108,15 @@ The companion JavaScript performs parity propagation and direct matrix verificat
 This is only a diagonal-elimination improvement. It does not rule out every legal crossing order and does not prove Conway's conjecture. The remaining target is to show that the resulting order-only parity constraints are inconsistent for every legal crossing order, or to prove a length-reducing operation.
 
 
-## Independent C6 core-face audit and restriction (29 December 2026)
+## Independent C6 full-face audit (29 December 2026)
 
-The original `c6_core_face_cover_exact_census.cpp` did not certify its claimed zero count: its compressed face permutation incorrectly applied `rot` before reversing an endpoint dart, and it did not mark both face sides incident to each original vertex. The independent audit is saved in:
-- `cofacial_cover_independent_audit.md`
-- `c6_core_face_cover_two_sided_audit.cpp`
-
-The corrected checker uses the full dart face permutation and marks each original vertex in both incident face masks. C++17 run output:
+The two-sided full-dart checker `c6_core_face_cover_two_sided_audit.cpp` fixes the face-incidence convention and checks whether a vertex cover lies in one **full face of the original cycle drawing**. It reports:
 ```
 planar=16 two_sided_core_face_vertex_covers=0
 ```
-Thus the exact (C_6) crossing-core face-cover subproblem has no witness among all (6^6) edge crossing orders and (2^9) crossing rotations. This supports the restricted exclusion (C_6\vee C_q) when, on every (C_6)-edge, all mixed crossings lie in a single contiguous endpoint block separated from its self-crossings. It does not cover interleaved mixed/self crossings.
+This is not a crossing-core face certificate: deleting a crossing-free terminal arc can merge two full faces. Do not use this result by itself to infer absence of a vertex cover in a core face. The distinction and correction are recorded in `cofacial_cover_independent_audit.md`.
+
+The valid C6 crossing-core base certificate is the separate direct rotation-system program `c6_core_face_direct_ribbon_audit.cpp`, which merges full faces across all six deleted terminal arcs before checking vertex covers. Its independently replayed output appears in the section “Independent direct C6 crossing-core face audit” below.
 
 ## Hostile audit of the proposed general crossing-core face theorem
 
