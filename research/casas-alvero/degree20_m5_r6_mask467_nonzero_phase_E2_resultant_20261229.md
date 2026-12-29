@@ -32,7 +32,7 @@ It is squarefree, \(H_0(0)=13\), and \(H_0(1)=0,\ H'_0(1)=14\). The actual witne
 y_8=y_{10}=y_{18}=q.
 \tag{4}
 \]
-The outer scale in this r=6 branch has \(v_{19}(q)=1/13\), with all free witnesses integral after division by \(q\). Write \(y_i=q\alpha_i\) for every \(i\in F\). Since each \(y_i\) is an actual root of \(f\), its leading phase obeys the residual root equation
+Let \(q\) be a nonzero root of \(P\) of minimum positive valuation, so all free witnesses become integral after division by \(q\); put \(\nu=v_{19}(q)>0\) and \(y_i=q\alpha_i\) for \(i\in F\). The Newton polygon of \(P\) gives \(\nu\le1/13\): its coefficient of \(X^{14}\) is a unit, its coefficient of \(X^{13}\) has valuation \(1\), its coefficients of \(X^2,\ldots,X^{12}\) have valuation at least \(1\), and its coefficient of \(X\) has valuation exactly \(1\). Thus the segment from \((1,1)\) to \((14,0)\) is a lower side of length \(13\); a further lower side from the constant coefficient can only produce a root of still smaller positive valuation. Since each \(y_i\) is an actual root of \(f\), its leading phase obeys the residual root equation
 \[
 \alpha_iH_0(\alpha_i)=0.
 \tag{5}
@@ -98,9 +98,13 @@ S(a,c)=7a^2+5a+18c^2+2c+8,
 
 ### Why \(S(a,c)=0\) is necessary
 
-Substitute the actual witness values \(y_i=q\alpha_i\) into the exact integer polynomial \(E\). Its constant term has valuation \(1=13/13\) by (8). Its linear homogeneous term has coefficients reducing to (9); because the three corresponding actual witnesses are equal to \(q\), its value is divisible by \(19q\), and therefore has valuation at least \(1+1/13\). Every homogeneous term of degree at least three has valuation at least \(3/13\), since all \(\alpha_i\) are integral. The quadratic term is \(q^2(E_2(\alpha)+19u)\) for an integral \(u\), and has valuation \(2/13\) precisely when \(E_2(\alpha)\ne0\) in the residue field.
+Substitute the actual witness values \(y_i=q\alpha_i\) into the exact integer polynomial \(E\). Its constant term has valuation \(1\) by (8). Its linear homogeneous term has coefficients reducing to (9); because the three corresponding actual witnesses are equal to \(q\), and \(2+4+13=0\) in \(\mathbb F_{19}\), its value is divisible by \(19q\), with valuation at least \(1+\nu\). Every homogeneous term of degree at least three has valuation at least \(3\nu\), since all \(\alpha_i\) are integral. The quadratic term is \(q^2(E_2(\alpha)+19u)\) for an integral \(u\), and has valuation \(2\nu\) precisely when \(E_2(\alpha)\ne0\) in the residue field.
 
-Thus, if \(E=0\), the unique lowest-valuation term \(q^2E_2(\alpha)\) must vanish:
+Since \(0<\nu\le1/13\), we have
+\[
+2\nu<3\nu,\qquad 2\nu<1,\qquad 2\nu<1+\nu.
+\]
+Consequently a nonzero \(E_2(\alpha)\) would give the unique lowest-valuation term in \(E\), which cannot occur when \(E=0\). Therefore
 \[
 S(a,c)=0\quad\text{in the residue field}.
 \tag{12}
