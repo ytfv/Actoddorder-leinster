@@ -1,4 +1,12 @@
-"""Exploratory raw Taylor checks for the nine H_2-unit size-six supports.\n\nThis script enumerates leading residues and evaluates raw quadratic/cubic\nhomogeneous pieces of G=f(1)/19. It does NOT include the first Hensel\ncorrections to those residues, which contribute at the same order through\nthe linear part of G. Therefore its nonzero evaluations are not exclusion\ncertificates and must not be cited as a proof.\n"""
+"""Exact group-restricted Taylor exclusion for the nine H_2-unit size-six supports.
+
+The group-diagonal Hensel lemma in size6_group_diagonal_hensel_lemma.md
+shows that equal nonzero leading residues have identical full lifts and
+zero leading residues are exact zero. Hence all corrections stay inside
+the residue-group subspace. The first nonzero homogeneous component of G
+restricted to that subspace is therefore a valid obstruction; the script
+checks it exhaustively over F_19^8.
+"""
 from itertools import product
 from math import comb
 
@@ -381,6 +389,10 @@ restricted1 = {
     if e[0] == e[3] == e[4] == 0 and sum(e) == 3
 }
 assert restricted1 == {(0, 0, 3, 0, 0): 1, (0, 2, 1, 0, 0): 16}
+assert not any(
+    sum(exponent) == 2 and exponent[0] == exponent[3] == exponent[4] == 0
+    for exponent in G1
+), "S1 all-zero-active quadratic restriction must vanish identically"
 assert (-16) % P == 3 and 3 != 1
 # In the all-zero active case, if x_2=0 there is at most one non-1 root;
 # otherwise x_2 is nonzero and the displayed cubic is nonzero.
@@ -474,6 +486,6 @@ for i, z in enumerate(vals):
         ) != ZERO
 
 
-print("Exploratory raw Taylor evaluation only; Hensel corrections are not included.")
-print("H_2-constant-zero supports in the original census:",
+print("PASS: all nine H_2-unit supports are excluded by their first nonzero group-restricted Taylor term.")
+print("The five H_2-degenerate supports remain:",
       [s for s in SUPPORTS if EXPECTED[s][0] == 0])
