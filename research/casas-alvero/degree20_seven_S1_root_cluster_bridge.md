@@ -337,116 +337,165 @@ condition.
 
 ### The case \(C\ne0\)
 
-Every one of the six scaled witness residues is a nonzero root of
-\(P_C(Z)=Z^{17}+Z+C\), because a witness equal to 1 would force the
-constant coefficient of \(F\) to vanish. In particular \(a,c,d,e\) are
-roots. From (20),
+The zero-\(a\) argument above gives \(a\ne0\). Every nonzero scaled witness
+coordinate is a root of \(P_C(T)=T^{17}+T+C\); a coordinate equal to zero
+corresponds to a witness exactly equal to \(1\), and must be treated
+separately. If \(c=0\), equation (20) gives \(d=2a\); if \(d=0\), it gives
+\(c=2a\). In either case \(a\) and \(2a\) are nonzero roots of \(P_C\), so
 \[
-d=2a-c.
+(2^{17}-1)a^{16}+1=0,\qquad a^{16}=2.
 \]
-Also \(a\ne0\), since \(P_C(0)=C\ne0\). Put \(x=c/a\) and \(t=a^{16}\).
-Subtracting \(P_C(a)=0\) from \(P_C(c)=P_C(d)=0\) gives
+It follows that \(P_C'(2a)=17(2a)^{16}+1=0\): the residual polynomial has a
+repeated root. The repeated-root branch is excluded below, so in the
+squarefree branch we may assume \(c,d\ne0\).
+
+Put \(x=c/a\) and \(t=a^{16}\). Subtracting \(P_C(a)=0\) from
+\(P_C(c)=P_C(d)=0\), with \(d=2a-c\), gives
 \[
 t(x^{17}-1)+(x-1)=0,\qquad
 t((2-x)^{17}-1)+(1-x)=0.
 \]
-Adding these equations and using \(t\ne0\) yields
+Adding these equations yields
 \[
 Q(x)=x^{17}+(2-x)^{17}-2=0.
 \tag{23}
 \]
-If \(x\ne1\), then \(D=x^{17}-1\ne0\) and
-\[
-t=\frac{1-x}{D}.
-\]
-Equation (22), together with \(C=-a^{17}-a\), gives
+
+**Subcase \(e\ne0\).** Then \(e\) is also a root of \(P_C\). From (22) and
+\(C=-a^{17}-a\),
 \[
 \frac ea=t+10+8x.
 \]
-Set
+For \(x\ne1\), the first root equation gives \(D=x^{17}-1\ne0\) and
+\(t=(1-x)/D\). Set
 \[
 E=1-x+(10+8x)D,\qquad
 N=(1-x)E^{17}+(E-(1-x))D^{17}-D^{18}.
 \]
 The equation \(P_C(e)=0\), after clearing \(D^{18}\), gives \(N(x)=0\).
-For \(R=N\bmod Q\), the following exact identity holds in
-\(\mathbb F_{19}[x]\):
+The exact Euclidean certificate over \(\mathbb F_{19}\) in the checker
+verifies
 \[
-U(x)Q(x)+V(x)R(x)=(x-1)^2,
+\gcd\bigl(Q,N\bmod Q\bigr)=(x-1)^2.
 \tag{24}
-\]
-where coefficients are listed in ascending order:
-\[
-\begin{aligned}
-U={}&(0,13,9,17,2,4,16,1,0,13,14,1,12),\\
-V={}&(10,7,8,11,4,15,3,7,15,15,17,8,8,6).
-\end{aligned}
 \]
 Thus \(Q(x)=N(x)=0\) forces \(x=1\). Consequently
 \[
 a=c=d.
 \]
-The derivative of \(P_C\) at \(a\) is nonzero. Indeed, if
-\(17a^{16}+1=0\), then \(t=10\), whereas
+The equation for \(e\) becomes \(e=a(t-1)\), and \(P_C(e)=0\) gives
 \[
-10\cdot9^{17}=18\ne2\pmod{19}.
-\]
-The equation \(P_C(e)=0\) with \(x=1\) gives
-\[
-e=a(t-1),\qquad t(t-1)^{17}=2.
+t(t-1)^{17}=2.
 \tag{25}
 \]
-Since \(a,c,d\) are roots of the same integral polynomial \(F\), and their
-common residue is a simple root of \(\bar F\), Hensel uniqueness now proves
-that their actual lifts coincide exactly. This is the step that allows the
-linear centroid term to be controlled: after setting the actual
-\(U_3=U_{10}=U_{12}\), its coefficient is divisible by 19 because
-\(14+12+12=38\equiv0\pmod{19}\); the other three linear coefficients are
-also divisible by 19.
+The derivative at \(a\) is nonzero: if \(17t+1=0\), then \(t=10\), but
+\(10\cdot9^{17}=18\ne2\pmod{19}\). Since \(a,c,d\) are roots of the same
+integral polynomial \(F\) and reduce to a simple root, Hensel uniqueness
+identifies the exact lifts \(U_3=U_{10}=U_{12}\).
 
-It remains to show that the quadratic centroid residual cannot vanish.
-After the exact equality \(a=c=d\), (19) becomes
+After this equality, the quadratic centroid form (19) is
 \[
-G_2=6a^2+8b^2+3ab+f^2+17ef.
-\]
-Using \(e=a(t-1)\), (25), and \(C=-a^{17}-a\), any hypothetical residue
-solution would satisfy the following four polynomial equations over
-\(\mathbb F_{19}\):
-\[
-\begin{aligned}
-A(a)&=a^{16}(a^{16}-1)^{17}-2=0,\\
-B(a,b)&=b^{17}+b-a^{17}-a=0,\\
-D(a,f)&=f^{17}+f-a^{17}-a=0,\\
-T(a,b,f)&=6a^2+8b^2+3ab+f^2
-          +17a(a^{16}-1)f=0.
-\end{aligned}
+T=6a^2+8b^2+3ab+f^2+17a(t-1)f.
 \tag{26}
 \]
-Eliminate \(f\), then \(b\):
+Let
 \[
-R_f(a,b)=\operatorname{Res}_f(D,T),\qquad
-R_b(a)=\operatorname{Res}_b(B,R_f).
+A(a)=a^{16}(a^{16}-1)^{17}-2,\quad
+B(a,b)=b^{17}+b-a^{17}-a,\quad
+D_f(a,f)=f^{17}+f-a^{17}-a.
 \]
-The exact checker verifies
+The common-root condition and (25) give \(A=B=D_f=0\) whenever the
+corresponding witness coordinate is nonzero. The audit treats all four
+possibilities for \(b,f\), rather than silently assuming they are nonzero.
+
+When \(b,f\ne0\), it forms
+\[
+R_f=\operatorname{Res}_f(D_f,T),\qquad
+R_b=\operatorname{Res}_b(B,R_f)
+\]
+and checks exactly that \(\gcd(A,R_b)=1\) in
+\(\mathbb F_{19}[a]\). The recorded degrees are
 \[
 \deg A=288,\quad
 (\deg_aR_f,\deg_bR_f)=(306,34),\quad
-\deg R_b=5202,
+\deg R_b=5202.
 \]
-and, crucially,
+When \(b=0,f\ne0\), it checks
 \[
-\gcd_{\mathbb F_{19}[a]}(A,R_b)=1.
-\tag{27}
+\gcd\!\left(A,\operatorname{Res}_f(D_f,T|_{b=0})\right)=1.
 \]
-The resultant chain is a necessary condition for a common solution of
-(26), so (27) proves that no such residue tuple exists.
+When \(f=0,b\ne0\), it checks
+\[
+\gcd\!\left(A,\operatorname{Res}_b(B,T|_{f=0})\right)=1.
+\]
+If \(b=f=0\), then \(T=6a^2\ne0\). These exact resultant assertions are
+all performed by degree20_seven_S1_residual_exclusion.py. Hence the
+\(e\ne0\) subcase is excluded for every zero/nonzero pattern of \(b,f\).
 
-Finally, this nonzero quadratic residue really is the leading term of
-\(G\). The linear contribution has valuation at least \(1+1/16\), because
-of the exact equality \(U_3=U_{10}=U_{12}\) and the coefficient sum
-\(14+12+12\equiv0\). Terms of degree at least three have valuation at least
-\(3/16\). A nonzero value of \(G_2\) has valuation exactly \(2/16\), so it
-cannot be cancelled. This contradicts \(G=0\), excluding \(C\ne0\).
+**Subcase \(e=0\).** Now (22) reads \(C=9a+8c\), so \(P_C(a)=0\) gives
+\(t=-10-8x\). Since \(c,d\ne0\), their root equations imply
+\[
+Q(x)=0,\qquad
+(-10-8x)(x^{17}-1)+(x-1)=0.
+\]
+The exact gcd of these two polynomials in \(\mathbb F_{19}[x]\) is \(x-1\).
+Thus \(x=1\), \(t=1\), and \(a=c=d\). In particular \(C=-2a\), and
+\[
+P_C(aX)=a(X^{17}+X-2).
+\]
+Again \(a\) is a simple residual root, so Hensel uniqueness gives
+\(U_3=U_{10}=U_{12}\).
+
+Set \(X=b/a\) and \(Y=f/a\). Each is either zero or a root of
+\(P_0(T)=T^{17}+T-2\). With \(e=0\), the quadratic form (19), divided by
+\(a^2\), is
+\[
+H_0(X,Y)=6+8X^2+3X+Y^2.
+\]
+The exact Gröbner basis over \(\mathbb F_{19}\) of
+\[
+\left\langle XP_0(X),\;YP_0(Y),\;H_0(X,Y)\right\rangle
+\]
+is \(\{1\}\). This treats zero as well as nonzero values of both \(b\) and
+\(f\), and excludes the \(e=0\) subcase.
+
+**Repeated-root subcase.** The independent algebraic-closure census in
+degree20_seven_S1_repeated_root_census.py treats zero coordinates
+explicitly. If \(\bar F\) has a repeated root \(\rho\), then
+\[
+\rho^{16}=10,\qquad C=-11\rho.
+\]
+After setting \(x=a/\rho,\ y=c/\rho,\ z=d/\rho,\ w=e/\rho\), every
+nonzero coordinate is a root of \(R(T)=10T^{17}+T-11\), while \(y,z,w\)
+may also be zero. The equations become
+\[
+y+z=2x,\qquad w=11+9x+8y.
+\]
+All roots of \(R\) lie in \(\mathbb F_{19^{10}}\). The script splits its
+squarefree part and checks all \(16\cdot17=272\) possible \((x,y)\);
+the only compatible tuple is
+\[
+(x,y,z,w)=(10,10,10,10).
+\]
+Hence \(a=c=d=e=10\rho\), which is a simple root of \(\bar F\), and
+Hensel uniqueness identifies the four corresponding actual lifts.
+
+For this tuple \(a^{16}=2\), \(C=16a\). The remaining normalized
+coordinates \(X=b/a,\ Y=f/a\) are each zero or roots of
+\(Q_0(T)=2T^{17}+T+16\), and
+\[
+G_2/a^2=6+3X+8X^2+Y^2+17Y.
+\]
+The same script checks all \(17^2=289\) pairs in
+\(\mathbb F_{19^{10}}\) and finds no zero. This excludes the repeated-root
+subcase, including \(b=0\) and \(f=0\).
+
+Combining the repeated-root, \(e\ne0\), and \(e=0\) subcases excludes
+\(C\ne0\). The leading-term argument is valid because the exact equality
+\(U_3=U_{10}=U_{12}\) makes the linear contribution divisible by \(19\);
+it has valuation at least \(1+1/16\), while a nonzero \(G_2\) has valuation
+\(2/16\), and all terms of degree at least three have valuation at least
+\(3/16\). Thus \(G=0\) is impossible.
 
 ### The case \(C=0\)
 
