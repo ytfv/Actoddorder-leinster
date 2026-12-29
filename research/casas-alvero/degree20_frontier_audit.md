@@ -14,7 +14,18 @@ The existing exact support work excludes (|S|\le5), so any degree-20 counterexam
 
 ## 2. What the December 2026 multiplicity theorem gives
 
-Jandhyala, *Root multiplicities of hypothetical Casas–Alvero counterexamples: degree twenty and the degrees (8p^a)*, arXiv:2612.04894v1 (December 2026), proves that every root of a hypothetical degree-20 counterexample has multiplicity at most six. The paper's degree-20 computation handles multiplicities (7,8,9,10); it leaves the possibility (M\le6).
+Jandhyala, *Root multiplicities of hypothetical Casas–Alvero counterexamples: degree twenty and the degrees (8p^a)*, arXiv:2612.04894v1 (December 2026), states Theorem B: every root of a hypothetical degree-20 counterexample has multiplicity at most six (as a computer-assisted theorem). The paper's degree-20 computation handles multiplicities (7,8,9,10); it leaves the possibility (M\le6).
+
+### Source and verification status of Theorem B
+
+The author's project page (https://vamshij.com/research/casas-alvero-degree-twenty/) describes the collaboration explicitly: Codex found the proof and first implementation; Claude wrote a second implementation with no shared code, re-derived the hand arguments, and added mutation tests; the author directed the work and accepts responsibility for the content. The page reports 19 mutation suites and 36 deliberately incorrect variants rejected. The public archive is https://github.com/jvvk/mathematics/tree/main/casas-alvero-degree-twenty, with the paper, both implementations, the 26-check manifest, and recorded outputs.
+
+This is materially stronger than a single opaque AI-generated computation: there are two differently organised implementations, mutation testing, and a public reproduction archive. However, the author labels the December 2026 preprint **not peer reviewed**, and the result is **not formalised in a proof assistant**. The archive's manifest also records historical errata, superseded working logs, and some command lines reconstructed from source rather than preserved verbatim. Accordingly, this project should treat Theorem B as a serious, reproducible external computer-assisted theorem whose proof chain still deserves hostile mathematical and computational audit—not as a peer-reviewed or kernel-checked dependency, and not as something to dismiss solely because AI tools were used.
+
+The relevant distinctions are:
+- The existence of the two codebases, their no-shared-code claim, the mutation suites, and the archived outputs are inspectable facts.
+- The mathematical correctness of all 26 checks and the p-adic lifting arguments remains an external proof obligation for our project.
+- Our six-root profile calculation is conditional on Theorem B and on the characteristic-zero-to-p-adic transfer; it does not independently prove the multiplicity bound.
 
 Thus the residual degree-20 problem includes all possible maximum-multiplicity cases (M=2,3,4,5,6) (a nontrivial polynomial has at least two distinct roots). Excluding the (M=6) case alone would not settle degree 20: one must still exclude (M\le5), unless a separate argument proves that every counterexample has a root of multiplicity six.
 
