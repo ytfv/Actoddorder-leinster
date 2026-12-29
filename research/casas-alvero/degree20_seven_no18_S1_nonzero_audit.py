@@ -248,13 +248,12 @@ assert G1 == {
 }
 assert (14 + 12 + 12) % P == 0
 
-# For a nonzero first coordinate, the centroid fibre above forces
-# a=c=d=u.  The corresponding nonzero root u of Z^17+Z-2 is simple,
-# so Hensel uniqueness makes the three actual witness shifts exactly
-# equal, not merely equal modulo the uniformizer.  Hence their linear
-# G-contribution has coefficient divisible by 19; the other linear
-# coefficients (b,e,f) are also divisible by 19.  No first Hensel
-# correction can contribute at order pi^2 on this branch.
+# For a nonzero first coordinate, the finite centroid fibre forces
+# a=c=d=u.  The residue u is a simple root of Z^17+Z-2.  The equality
+# of actual lifts, and hence cancellation of the combined linear term,
+# is conditional on the shared integral local-root-polynomial bridge
+# documented in degree20_seven_no18_S1_hensel_bridge.md.  The script
+# verifies the finite-field quadratic residual, not that bridge.
 #
 # No two-distinct-residue condition is imposed: b,e,f may each be any
 # of the 18 possible residues.  This keeps possible zero-residue lifts in
