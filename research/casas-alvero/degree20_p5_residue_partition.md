@@ -122,10 +122,15 @@ the mass-5 clusters. The order-1 witness must be a repeated root; the
 order-19 witness is the centroid of the roots.
 
 The next useful enumeration is therefore over *marked* residue-cluster
-assignments for these five distinguished witness positions, subject to
-\(|R|=4\), rather than over unmarked integer partitions. The marked cases
-can then be combined with the p=17 and p=19 constraints. No such combined
-exclusion is claimed yet.
+incidence patterns for these five distinguished witness positions, subject
+to \(|R|=4\), rather than over unmarked integer partitions. Minimality is
+stronger than merely choosing one witness per order: each of the four roots
+in \(R\) must be the unique member of \(R\) witnessing at least one
+derivative order. A search that only chooses one label per order and uses
+all four labels is a necessary overcount, not a minimality certificate; the
+actual common-root incidence sets or an explicit essentiality certificate
+must be retained. The marked cases can then be combined with the p=17 and
+p=19 constraints. No such combined exclusion is claimed yet.
 
 ## References
 
