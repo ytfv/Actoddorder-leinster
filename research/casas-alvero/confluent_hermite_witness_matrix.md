@@ -1,0 +1,218 @@
+# Confluent Hermite matrix for the complete Casas–Alvero witness cover
+
+**Status (29 December 2026).** This is an all-degree, rank-independent reformulation of the zero-cover hypothesis. The confluent determinant and the support/Hall consequences below are exact. A p-adic matching inequality is also proved from the branch's integral Taylor-coefficient lemma. None of these statements yet contradicts the zero-cover hypothesis; this is a new structural route, not a proof of Casas–Alvero.
+
+## 1. One Appell chain contains all the \(Y_k\)
+
+Let
+\[
+f(X)=\prod_{i=1}^r(X-a_i)^{m_i}
+\]
+be monic of degree \(n=\sum_i m_i\), with distinct \(a_i\), and put
+\[
+\delta_i=n-m_i,\qquad M=\max_i m_i,\qquad \delta=n-M.
+\]
+For \(0\le k\le n\), define
+\[
+P_k(X)=H_{n-k}f(X)=\frac{f^{(n-k)}(X)}{(n-k)!},
+\qquad
+Q_k(X)=\frac{P_k(X)}{(n)_k},
+\]
+where \((n)_k=n(n-1)\cdots(n-k+1)\) and \((n)_0=1\). Then
+\[
+\deg Q_k=k,\quad [X^k]Q_k=\frac1{k!},\quad
+Q_0=1,\quad Q_k'=Q_{k-1}\quad(k\ge1).
+\tag{1}
+\]
+Thus \((Q_k)\) is an Appell sequence in the derivative-normalized convention.
+
+The factorization at a root \(a_i\) gives
+\[
+f(a_i+X)=X^nG_i(1/X),\qquad
+G_i(t)=\prod_{j\ne i}(1+(a_i-a_j)t)^{m_j}.
+\]
+Comparing the coefficient of \(X^{n-k}\) yields
+\[
+P_k(a_i)=[t^k]G_i(t)=:g_{k,i},
+\qquad
+Q_k(a_i)=\frac{g_{k,i}}{(n)_k}.
+\tag{2}
+\]
+In particular \(Y_k=\prod_i g_{k,i}\). The CA condition is exactly the assertion that, for each \(1\le k\le\delta\), at least one of the \(r\) values \(Q_k(a_i)\) vanishes. Since \(m_i\le M\), we have \(\delta_i\ge\delta\) for every \(i\).
+
+The exact endpoint facts are
+\[
+Q_0(a_i)=1,\qquad Q_\ell(a_i)=0\ \ (\ell>\delta_i),\qquad
+Q_{\delta_i}(a_i)\ne0.
+\tag{3}
+\]
+The last inequality is the nonzero coefficient of \(X^{m_i}\) in the local expansion of \(f(a_i+X)\).
+
+## 2. The confluent Hermite matrix has an explicit nonzero determinant
+
+Index \(n\) rows by pairs \((i,j)\), where \(1\le i\le r\) and \(0\le j<m_i\), and \(n\) columns by \(k=0,\ldots,n-1\). Define
+\[
+\mathcal H_{(i,j),k}=Q_k^{(j)}(a_i).
+\]
+By (1),
+\[
+\mathcal H_{(i,j),k}=
+\begin{cases}
+Q_{k-j}(a_i),&k\ge j,\\
+0,&k<j.
+\end{cases}
+\tag{4}
+\]
+This is the confluent evaluation matrix for the basis \(Q_0,\ldots,Q_{n-1}\). Its determinant is
+\[
+\boxed{\displaystyle
+\det\mathcal H=
+\frac{\prod_{i=1}^r\prod_{j=0}^{m_i-1}j!}
+     {\prod_{k=0}^{n-1}k!}
+\prod_{1\le i<\ell\le r}(a_\ell-a_i)^{m_im_\ell}\ne0.}
+\tag{5}
+\]
+Indeed, in the monomial basis \(1,X,\ldots,X^{n-1}\), the confluent Vandermonde determinant is
+\[
+\left(\prod_i\prod_{j=0}^{m_i-1}j!\right)
+\prod_{i<\ell}(a_\ell-a_i)^{m_im_\ell}.
+\]
+Changing to \(Q_k=X^k/k!+\) lower-degree terms divides the determinant by \(\prod_{k=0}^{n-1}k!\). Distinctness of the \(a_i\) proves nonvanishing.
+
+This matrix is independent of the tensor state dimension \((r-1)^r\): it has exactly \(n\) rows and columns, and its determinant is known in closed form.
+
+## 3. Every witness creates a whole diagonal of zero entries
+
+Choose one witness label for each \(k=1,\ldots,\delta\), and let \(K_i\) be the set of indices assigned to root \(a_i\). Then
+\[
+\bigsqcup_{i=1}^rK_i=\{1,\ldots,\delta\},\qquad
+K_i\subseteq\{\ell:Q_\ell(a_i)=0\}.
+\tag{6}
+\]
+For every \(k\in K_i\) and every \(0\le j<m_i\), equation (4) gives the \(m_i\) zero entries
+\[
+\mathcal H_{(i,j),\,k+j}=Q_k(a_i)=0.
+\tag{7}
+\]
+All these columns are in range: \(k+j\le\delta+M-1=n-1\).
+
+Define the nonzero coefficient support at root \(a_i\) by
+\[
+S_i=\{\ell\in\{0,\ldots,\delta_i\}:Q_\ell(a_i)\ne0\}.
+\tag{8}
+\]
+Then \(0,\delta_i\in S_i\), while every assigned witness index \(k\in K_i\) is absent from \(S_i\). By (4), the support of row \((i,j)\) is exactly the translate \(j+S_i\).
+
+Since (5) is nonzero, the bipartite graph of nonzero entries has a perfect matching. Hall's theorem therefore gives the following necessary inequalities, for every choice of subsets \(J_i\subseteq\{0,\ldots,m_i-1\}\):
+\[
+\boxed{\displaystyle
+\left|\bigcup_{i=1}^r\bigcup_{j\in J_i}(j+S_i)\right|
+\ge\sum_{i=1}^r|J_i|.}
+\tag{9}
+\]
+In particular, for arbitrary integers \(0\le u_i\le m_i\),
+\[
+\boxed{\displaystyle
+\left|\bigcup_{i=1}^r\bigl(S_i+\{0,\ldots,u_i-1\}\bigr)\right|
+\ge\sum_i u_i.}
+\tag{10}
+\]
+For \(u_i=m_i\) for all \(i\), the union is a subset of \(\{0,\ldots,n-1\}\) with cardinality at least \(n\), so it is the entire column interval:
+\[
+\bigcup_i\bigl(S_i+\{0,\ldots,m_i-1\}\bigr)=\{0,\ldots,n-1\}.
+\tag{11}
+\]
+
+Equations (6)–(11) are a rank-independent restriction on the complete witness allocation. They retain which root witnesses which derivative order and how that zero propagates through all jets at the root. They are stronger data than the bare statement “each column \(k\) has at least one zero”.
+
+### Why Hall alone does not close the gap
+
+The set conditions \(0,\delta_i\in S_i\), \(K_i\cap S_i=\varnothing\), \(\bigsqcup K_i=\{1,\ldots,\delta\}\), and the Hall inequalities are not contradictory as abstract finite-set conditions. For example, with \(n=r=5\), all \(m_i=1\), and \(\delta_i=4\), take
+\[
+S_1=\{0,4\},\quad S_2=\{0,2,4\},\quad
+S_3=\{0,1,4\},\quad S_4=\{0,3,4\},\quad S_5=\{0,1,2,3,4\}.
+\]
+Every \(k=1,2,3,4\) is omitted by at least one \(S_i\), while the union of all \(S_i\) is the full column set, so the sole Hall condition for \(m_i=1\) holds. This is only an abstract support pattern; it is not asserted to come from a polynomial. A successful argument must use the algebraic relations between the \(S_i\), not just Hall's theorem.
+
+## 4. Exact hostile test: total zero-incidence bounds fail
+
+A tempting shortcut is to bound the total number
+\[
+Z=\sum_{i=1}^r\#\{1\le k\le\delta:g_{k,i}=0\}
+\]
+by \(\delta-1\), or to assert that each column \(k\) has at most one zero. Both statements are false even for a simple-rooted polynomial with integer roots.
+
+Take
+\[
+f(X)=X(X^2-1)(X^2-9)=X^5-10X^3+9X.
+\]
+Its five distinct roots are \(0,1,-1,3,-3\), with \(n=5\), \(M=1\), and \(\delta=4\). Directly expanding \(G_i\) gives
+\[
+\begin{array}{c|rrrr}
+a_i&g_{1,i}&g_{2,i}&g_{3,i}&g_{4,i}\\ \hline
+0&0&-10&0&9\\
+1&5&0&-20&-16\\
+-1&-5&0&20&-16\\
+3&15&80&180&144\\
+-3&-15&80&-180&144
+\end{array}
+\]
+There are exactly four zero incidences, so \(Z=4=\delta\), and column \(k=2\) has two distinct zero entries. The example is **not** a Casas–Alvero polynomial: column \(k=4\) has no zero. It is an exact obstruction to the proposed incidence-count and unique-zero-per-column lemmas, not a counterexample to the conjecture.
+
+The redesign is therefore to retain the full shifted support sets \(j+S_i\) and the determinant, rather than to count zeros without their positions.
+
+## 5. A p-adic valuation inequality from the support matching
+
+This subsection uses the integral Taylor-coefficient lemma in padic_cluster_depths.md (and the corresponding normalized recurrence in RESEARCH.md). Algebraize a hypothetical CA configuration and choose a finite place above \(p\), normalized by \(v_p(p)=1\), after translating/scaling so all roots and witnesses are integral.
+
+At any root \(a_i\), write the binomial-normalized Taylor expansion
+\[
+f(a_i+X)=\sum_{\ell=0}^n\binom n\ell b_{\ell,i}X^{n-\ell}.
+\]
+The repository's triangular Hasse-witness recurrence gives \(b_{\ell,i}\) integral. From (2),
+\[
+g_{\ell,i}=\binom n\ell b_{\ell,i},\qquad
+Q_\ell(a_i)=\frac{g_{\ell,i}}{(n)_\ell}=\frac{b_{\ell,i}}{\ell!},
+\]
+and consequently
+\[
+v_p(Q_\ell(a_i))\ge-v_p(\ell!)
+\quad\text{whenever }Q_\ell(a_i)\ne0.
+\tag{12}
+\]
+
+Let \(\mathscr M(S)\) be the set of perfect matchings of the nonzero-entry support graph of \(\mathcal H\). It is nonempty by (5). Define the finite assignment statistic
+\[
+\Lambda_p(S)=
+\max_{\sigma\in\mathscr M(S)}
+\sum_{i=1}^r\sum_{j=0}^{m_i-1}
+v_p\bigl((\sigma(i,j)-j)!\bigr),
+\tag{13}
+\]
+where \(\sigma(i,j)\) is the column assigned to row \((i,j)\); a support edge ensures \(\sigma(i,j)-j\in S_i\subseteq\mathbb N\). Each nonzero term in the determinant expansion is indexed by such a matching. By (12), its valuation is at least the negative of the corresponding sum in (13), and the non-Archimedean triangle inequality gives
+\[
+v_p(\det\mathcal H)\ge-\Lambda_p(S).
+\]
+Comparing with the exact determinant (5) yields the necessary inequality
+\[
+\boxed{\displaystyle
+\sum_{i<\ell}m_im_\ell\,v_p(a_\ell-a_i)
+\ge
+\sum_{k=0}^{n-1}v_p(k!)
+-\sum_i\sum_{j=0}^{m_i-1}v_p(j!)
+-\Lambda_p(S).}
+\tag{14}
+\]
+This couples the actual zero pattern of the marked CA witnesses to the weighted p-adic root-separation sum. Unlike the tensor observability bound, it has no factor \((r-1)^r\) and is expressed by a finite weighted matching problem on the full witness allocation.
+
+**Limitation.** Inequality (14) is a lower bound on p-adic root separation. The current cluster theorem also gives lower bounds on that same quantity. Without an upper bound or a product-formula argument that makes (14) incompatible at some place, these two lower bounds do not contradict one another. The remaining research task is to prove a uniform loss in \(\Lambda_p(S)\) forced by the full CA zero cover, then couple it to the archimedean witness-diameter estimate or to cross-prime marked-witness restrictions. No such loss has yet been proved.
+
+## 6. Precise next lemma
+
+A concrete sufficient target for this route is a bound, uniform in \(r\), on
+\[
+\Lambda_p(S)
+\]
+for support sets arising from a CA witness allocation, stronger than the unconstrained maximum over all \(S_i\) with \(0,\delta_i\in S_i\). It must use the fact that each \(k=1,\ldots,\delta\) is omitted from at least one \(S_i\), together with the common Appell-chain identities \(Q_k'=Q_{k-1}\) and the p-adic cluster/marked-witness equations. The abstract support pattern above shows that the omission condition and Hall inequalities alone are insufficient.
+
+No claim is made that (14) proves \(\delta<q\), where \(q\) is the largest prime power dividing \(n\). No characteristic-zero counterexample is known. The unrestricted Casas–Alvero conjecture remains open in this repository.
