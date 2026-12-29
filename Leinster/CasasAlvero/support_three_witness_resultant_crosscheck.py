@@ -134,7 +134,7 @@ def check_table(table_path: Path, progress_every: int = 50) -> int:
             checked += 1
         if progress_every and row_number % progress_every == 0:
             # Emit bounded progress without depending on a terminal/UI.
-                print(f"checked {checked}/{len(rows) * len(ASSIGNMENTS)} systems")
+            print(f"checked {checked}/{len(rows) * len(ASSIGNMENTS)} systems")
 
     print(f"PASS: resultant/gcd cross-check excluded all {checked} systems.")
     print(
