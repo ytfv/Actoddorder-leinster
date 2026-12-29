@@ -63,3 +63,16 @@ Choose any of the three distinct selected labels as affine origin and use comple
 If final zero run has length L>=1 in word length q=r+1, recurrence U_j=-(a+b)U_(j-1)-ab U_(j-2) throughout that run. Axis nonvanishing makes gcd(U_j,U_(j-1)) equal gcd(U_(j-1),U_(j-2)) up to scalar. Thus gcd(U_q,U_r)=gcd(U_(r+1-L),U_(r-L)); for r-L>=1 its degree <=r-L-1 by adjacent nondivisibility, while r-L=0 gives gcd1. This is a genuine bound for trailing repeated-zero blocks, not all words.
 
 Specialist exact irreducibility census extended through n12 (57002 words, 182 U_r reducible, none both reducible); all lower n also no both-reducible. Independent ratio replay through n12 recorded above. No proof of general disjoint reducibility: possible common proper factors still need exclusion.
+
+
+## Hostile example: both reducible really can occur
+Specialist structured search at n16, q14 word (0,0,0,0,0,1,0,0,0,0,0,2,0,0), produces dehomogenized
+```
+U_r=(z+1)(1819z^12-z^10-z^8-1673673z^6+8007z^4+8007z²+8007)
+U_q=-(z²+z+1)(1819z^12-z^9-1673673z^6+8007z³+8007).
+```
+Exact gcd=1. Thus blanket disjoint reducibility is FALSE, although both-reducible remains necessary and not sufficient for a common root. Census through n13 no both-reducible (n13 all 173052 words U_r irreducible). This is not a CA counterexample; trailing zero-run propagation also applies.
+
+For the complete derivative word, full forced polynomial f_0 having f_0(0)=0 can be divided by S=X(X-a)(X-b): f_0=S Q + A X²+B X. Then U_(n-2)=(-1)^(n-2) A, U_(n-1)=(-1)^(n-1)[B+(a+b)A]. Translating origin to c in {a,b}, subtract f_0(c), remainder has quadratic coefficient unchanged, linear coefficient B+2cA, and new selected-root sum a+b-3c. Thus higher form becomes (-1)^(n-1)[B+(a+b-c)A] and lower form invariant up to GL2 variable change. Common factor divides every pencil member U_(n-1)+ell(a,b)U_(n-2) for homogeneous linear ell. Consequently a single irreducible pencil member rules out common roots even if both original forms reducible. No proof of universal existence of such a member; that would require substantive new coprimality proof.
+
+Rotational special case: if f(omega X)=omega^n f(X) and every nonzero witness is in a single primitive omega-orbit, rotate them to1; coefficient support contains only degrees congruent n mod ord(omega), and every remaining nonzero support derivative order must be witnessed at1 (cannot be witnessed0 because its coefficient nonzero). f(1)=0 together with precisely those Hasse constraints gives square strictly positive Pascal minor, contradiction. For n even and all odd complementary-order centers0, U_r(1,-1)=0 as D_odd=0 and denominator1-T², but z+1 cannot be a common factor when full word forces evenness. This explains some symmetry-induced reducibility.
