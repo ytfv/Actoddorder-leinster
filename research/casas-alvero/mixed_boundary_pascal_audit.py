@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Exact finite audit of the mixed interior-boundary Pascal bound.
+"""Exact finite audit of the two-root Pascal witness cap.
 
-For n <= 12, enumerate every cutoff M, root multiplicities u,v <= M,
-and every S subset of {M,...,n-1}. Whenever u+v+|S| > n, construct
-the square Pascal minor in the proof and check its determinant exactly
-with Bareiss elimination. The all-degree proof is in the companion note.
+For n <= 14, enumerate every feasible pair of root multiplicities u,v
+(u+v <= n) and every S subset of {u,...,n-1}. Whenever
+u+v+|S| > n, construct the square Pascal minor in the proof and check
+its determinant exactly with Bareiss elimination. The all-degree proof
+is in mixed_boundary_pascal_witness_bound.md.
 
 This is a polynomial interpolation certificate audit, not a search for
 Casas-Alvero polynomials.
@@ -50,41 +51,39 @@ def audit(max_degree=14):
     totals = {}
     for n in range(2, max_degree + 1):
         checked = violations = 0
-        for M in range(1, n):
-            high_orders = tuple(range(M, n))
-            for u in range(1, M + 1):
-                for v in range(1, M + 1):
-                    for S in all_subsets(high_orders):
-                        checked += 1
-                        if u + v + len(S) <= n:
-                            continue
-                        remaining = [q for q in high_orders if q not in S]
-                        columns = list(range(u, M)) + remaining + [n]
-                        columns.sort()
-                        size = len(columns)
-                        assert size == n - u - len(S) + 1
-                        rows = list(range(size))
-                        assert all(rows[i] <= columns[i] for i in range(size))
-                        matrix = [
-                            [comb(columns[j], rows[i]) for j in range(size)]
-                            for i in range(size)
-                        ]
-                        determinant = det_bareiss(matrix)
-                        assert determinant > 0, (
-                            n, M, u, v, S, columns, determinant
-                        )
-                        violations += 1
+        for u in range(1, n):
+            possible_orders = tuple(range(u, n))
+            for v in range(1, n - u + 1):
+                for S in all_subsets(possible_orders):
+                    checked += 1
+                    if u + v + len(S) <= n:
+                        continue
+                    remaining = [q for q in possible_orders if q not in S]
+                    columns = sorted(remaining + [n])
+                    size = len(columns)
+                    assert size == n - u - len(S) + 1
+                    rows = list(range(size))
+                    assert all(rows[i] <= columns[i] for i in range(size))
+                    matrix = [
+                        [comb(columns[j], rows[i]) for j in range(size)]
+                        for i in range(size)
+                    ]
+                    determinant = det_bareiss(matrix)
+                    assert determinant > 0, (
+                        n, u, v, S, columns, determinant
+                    )
+                    violations += 1
         totals[n] = (checked, violations)
     return totals
 
 
 def check_sharp_examples(max_degree=20):
-    """X^n-X^M attains equality for every 1 <= M < n."""
+    """X^n-X^u attains equality for every 1 <= u < n."""
     checked = 0
     for n in range(2, max_degree + 1):
-        for M in range(1, n):
-            S = tuple(range(M + 1, n))
-            assert M + 1 + len(S) == n
+        for u in range(1, n):
+            S = tuple(range(u + 1, n))
+            assert u + 1 + len(S) == n
             checked += 1
     return checked
 
@@ -100,7 +99,7 @@ def main():
     print(f"total patterns: {sum(v[0] for v in result.values())}")
     print(f"total positive-minor certificates: "
           f"{sum(v[1] for v in result.values())}")
-    print(f"sharp X^n-X^M examples: {check_sharp_examples()}")
+    print(f"sharp X^n-X^u examples: {check_sharp_examples()}")
 
 
 if __name__ == "__main__":
