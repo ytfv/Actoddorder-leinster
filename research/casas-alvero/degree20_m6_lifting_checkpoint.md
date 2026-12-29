@@ -67,3 +67,21 @@ For each listed mask, \(E(Y)\) denotes the exact integer centroid polynomial def
 **1121 (J={6,11,12,16}):** full finite-label enumeration yielded only three assignments: y10 only nonzero; y7=y10 nonzero; y7 and y10 distinct nonzero, all other free witnesses zero. First two contradict local ≤3 recycled-root restriction. Third yields leading degree4 y7³(5y10+13y7), forcing ratio5∉μ13∩F19. Contradiction.
 
 Verify each homogeneous term and exact constant via coefficient recurrence in the first section, each μ13 test by constant-vector representation, and all other mask enumeration counts with independent source. The r≥7 and m≤5 classes remain open.
+
+
+## r7 quadratic lift (specialist report, independent execution pending)
+
+Among 80 p5-compatible r=7 masks, 76 have 6 outside J and satisfy q=y6 with v(q)=1/12. Four with 6 in J remain untreated. Residual polynomial \(H(z)=6z^{13}+z-7\) has rational roots 1,9,14 and ten Frobenius conjugates of an irreducible degree-10 factor. For the quadratic lift let \(A_i=\binom{20}i/19\bmod19\), B7 unit,
+\[
+A_0(z)=B_7(-14A_6+A_7 z),\quad
+G_0(z)=20(A_0(z)-z^{13}A_0(1)).
+\]
+At roots of H, root correction \(u(z)=-G_1(z)/G_0'(z)\) with
+\[
+G_1(z)=(z-1)A_0(z)+20B_8[-91A_6+A_8z^2-z^{13}(-91A_6+A_8)].
+\]
+The b7' term cancels; actual zero has u(0)=0. The E coefficient at q² is \(Q(\xi)+\sum L_i u(\xi_i)\). Enumerate projected support of L,Q, with pivot y6=1, roots among zero,1,9,14,ten conjugates. First conjugate fixed by Frobenius. Work in GF19[z]/h from r7 residue polynomial. Enforce p5 compatibility, zero linear sums per conjugate and rational weighted sum (at most nine conjugate labels occur); then demand the quadratic term zero. Reported 1980 DFS nodes and 31 exclusions, leaving 45/76 in this subclass.
+
+Excluded masks: 26,126,134,442,510,1506,2090,2138,3022,3118,3194,3286,3318,3542,3574,3582,3694,3758,4110,4158,4542,5774,6030,6178,6222,6330,6362,6422,7022,7318,7590.
+
+Updated specialist mask total: 134 of 340 remain (175 r6 plus 31 r7 exclusions). Multiplicity six and degree20 remain unresolved; no claim of independent reproduction of this latest lift yet.
