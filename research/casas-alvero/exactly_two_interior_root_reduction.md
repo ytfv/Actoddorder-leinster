@@ -17,9 +17,17 @@ The derivative of order \(n-1\) has the unique root zero, and the Casas–Alvero
 \]
 Let \(M\) be the maximum root multiplicity and put \(\delta=n-M\). For every \(1\le m\le\delta\), the derivative order \(n-m\) is at least \(M\). The convex-hull witness lemma already proved in the branch says that a boundary root cannot witness such a derivative. Thus the witness for (1) must be one of the two interior labels, say \(0\) and \(z\), with \(z\ne0\).
 
-We first eliminate the possibility that a maximum-multiplicity root is one of these two interior labels. If zero has multiplicity \(M\), then it witnesses every order \(n-m<M\), so \(b_m=F_m(0)=0\) for \(m>\delta\). For \(m\le\delta\), every nonzero \(b_m\) forces the witness to be \(z\), since \(F_m(0)=b_m\ne0\). If instead \(z\) has multiplicity \(M\), then \(z\) witnesses every order \(n-m<M\), and for \(m\le\delta\), again every nonzero \(b_m\) forces the witness to be \(z\). In either case all nonzero coefficient indices have the same nonzero witness. The exact descent-set obstruction in RESEARCH.md rules this out: evaluation at that witness gives, up to sign, the positive number of permutations with the specified descent set.
+The all-root pairwise Pascal inequality in the shared research branch says that for any two distinct root labels \(a_i,a_j\), if \(q_i,q_j\) count their assigned high-order witnesses, then
+\[
+m_i+m_j+q_i+q_j\le n.
+\]
+Here the boundary-witness lemma forces every one of the \(\delta\) high-order witnesses to be one of the two interior labels \(0,z\). Thus \(q_0+q_z=\delta\), and the inequality gives
+\[
+m_0+m_z+\delta\le n,\qquad\text{hence}\qquad m_0+m_z\le M.
+\]
+In particular, neither \(0\) nor \(z\) can have multiplicity \(M\), because the other is a distinct root of positive multiplicity. Therefore a maximum-multiplicity root is a third, boundary label \(c\ne0,z\). Scale by \(c\), so that the three distinguished labels are \(0,z,1\), with \(z\ne0,1\).
 
-Consequently, a maximum-multiplicity root is a third, boundary label \(c\ne0,z\). Scale by \(c\), so that the three distinguished labels are \(0,z,1\). In particular \(z\ne0,1\). Also \(\delta\ge2\): if \(\delta=1\), the multiplicities are \(n-1\) and \(1\) at only two labels, whose weighted centroid is not either label, contradicting the already-established fact that the centroid is a root.
+Also \(\delta\ge2\): if \(\delta=1\), the multiplicities are \(n-1\) and \(1\) at only two labels, whose weighted centroid is not either label, contradicting the already-established fact that the centroid is a root.
 
 ## 2. The triangular witness data
 
