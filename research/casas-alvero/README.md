@@ -33,12 +33,13 @@ Do not state that the full conjecture is solved. Do not repeat the inaccurate cl
 - [Attack 03: first-change grid compression](attack-03-first-change-compression.md) implements Ghosh's Theorem 7.1 and Corollary 7.2: for each word, only the disjoint slices F_nu indexed by its first-change set need be tested; words with empty first-change set are disposed of by that corollary.
 - [Attack 03: residual degree-20 equations](attack-03-residual-degree20.md) converts the multiplicity-six bound into exact elementary-symmetric witness equations and enumerates the 282 remaining multiplicity profiles.
 - [Attack 04: four-root exclusion](attack-04-four-root-exclusion.md) proves, conditional on that multiplicity bound, that a degree-20 counterexample cannot have exactly four distinct roots. It uses only the order-19 centroid and the order-18 and order-17 witness equations, with 22 modular coprimality certificates.
+- [Attack 04B: support/scenario elimination](attack-04-support-scenario-degree20.md) independently excludes all 136 degree-20 supports of the form \(\{2,m_2,m_3\}\) when the three active derivative conditions have three distinct nonzero witnesses; it uses exact resultants and gcds over \(\mathbb Q[x]\).
 - [Exact finite-field checker](finite_field_ca.py) and its tests support separate reduction/descent investigations. Positive-characteristic CA polynomials are not characteristic-zero counterexamples.
 - [Degree-20 multiplicity-six sieve](degree20_multiplicity_sieve.py) extends the published 5-adic/19-adic witness-pattern sieve from multiplicities 7 and 8 to exact multiplicity 6. It leaves 347 compatible patterns; this is a necessary-condition reduction, not an exclusion.
 - [Attack 04: support/scenario elimination](attack-04-support-scenario-degree20.md) uses triangular witness equations to exclude 136 degree-20 support triples \(S=\{2,m_2,m_3\}\) in the three-distinct-nonzero-witness scenario by exact resultant gcds. It does not cover the other support triples or larger support/witness sets; reproducible code is [here](support_scenario_degree20_m1_2.py).
 - [Degree-five exact grid scan](degree-5-local-grid-scan.md), implemented in [local_grid_fibres.py](local_grid_fibres.py), checks all 15 normalized witness patterns, the 15 premise fibres at c=1, and all 90 grid fibres over Q. Every checked global fibre is zero-dimensional, so the origin is isolated. This is a known-degree regression check, not new progress on the conjecture.
 
-The immediate degree-20 task is now to exclude the 18 five-root multiplicity profiles left after the four-root exclusion, using the same root-difference equations before expanding to larger root counts. In parallel, the general-degree Ghosh track should use the first-change reduction to study the first-change forms structurally; Theorem 5.2 still makes local-fibre and homogeneous obstructions equivalent, so fewer specializations alone are not a proof strategy.
+The immediate degree-20 tasks are to extend the support/scenario elimination to support triples with smallest exponent at least 3, and to attack the 18 five-root multiplicity profiles left after the four-root exclusion. The multiplicity-six branch has also eliminated 75 of the 182 first-unit-index-six patterns at the first homogeneous order, leaving 107 for higher-order lifting. In parallel, the general-degree Ghosh track should use the first-change reduction to study the first-change forms structurally; Theorem 5.2 still makes local-fibre and homogeneous obstructions equivalent, so fewer specializations alone are not a proof strategy.
 
 The central opportunity is to turn Ghosh's analytic hypothesis into a finite algebraic membership problem at the explicitly defined grid points. The paper already gives an exact algebraic description of the maximal admissible coefficient open set. Our first task is to understand, compute and exploit its obstruction ideals, not to re-prove the generic estimate.
 
@@ -122,3 +123,11 @@ Primary reference: V. Jandhyala, [Root multiplicities of hypothetical Casas-Alve
 - `degree20_multiplicity_profiles.py` enumerates the 282 profiles with all parts at most 6.
 - `degree20_multiplicity_sieve.py` implements the 5-adic/19-adic necessary-condition sieve for multiplicities 6, 7 and 8. It is a filter only; surviving sets are not counterexamples.
 - `degree20_four_root_exclusion.py` gives exact rational polynomials and independent mod-19 coprimality checks for all 22 normalized four-root assignments. Run `python3 degree20_four_root_exclusion.py` and `python3 -m unittest -v test_degree20_four_root_exclusion.py`.
+
+
+## Additional degree-20 computations
+
+- `degree20-m6-sieve.md` records the exact 19-adic/5-adic sieve: 347 of 494 multiplicity-six witness subsets survive.
+- `degree20-m6-linear-obstruction.md` records the cyclotomic first-order test: 75 of 182 first-unit-index-six patterns are eliminated; 107 remain.
+- `support_scenario_degree20_m1_2.py` runs the exact resultant/gcd calculation for all 136 support triples with smallest exponent 2 and three distinct nonzero witnesses.
+- `degree20_four_root_exclusion.py` is the independent four-root profile exclusion. Its exact modular resultant certificates are listed in Attack 04.
