@@ -36,6 +36,53 @@ theorem tensor_mul (M N : ι → Matrix α α K) :
   intro z _
   rw [Finset.prod_mul_distrib]
 
+/-- The tensor product of identity matrices is the identity matrix. -/
+theorem tensorMatrix_one :
+    tensorMatrix (fun _ : ι => (1 : Matrix α α K)) = 1 := by
+  classical
+  ext a b
+  change (∏ i, (1 : Matrix α α K) (a i) (b i)) =
+    (1 : Matrix (ι → α) (ι → α) K) a b
+  by_cases hab : a = b
+  · subst b
+    simp
+  · have hdiff : ∃ i, a i ≠ b i := by
+      by_contra hn
+      apply hab
+      funext i
+      exact not_exists.mp hn i
+    rcases hdiff with ⟨i, hi⟩
+    have hzero : (1 : Matrix α α K) (a i) (b i) = 0 := by
+      simp [hi]
+    rw [Finset.prod_eq_zero (Finset.mem_univ i) hzero]
+    simp [hab]
+
+/-- A coordinatewise left inverse induces a left inverse of the tensor matrix. -/
+theorem tensor_mul_left_inverse
+    (M N : ι → Matrix α α K)
+    (h : ∀ i, N i * M i = 1) :
+    tensorMatrix N * tensorMatrix M = 1 := by
+  rw [tensor_mul]
+  have hfun : (fun i => N i * M i) =
+      (fun _ : ι => (1 : Matrix α α K)) := by
+    funext i
+    exact h i
+  rw [hfun]
+  exact tensorMatrix_one
+
+/-- A coordinatewise right inverse induces a right inverse of the tensor matrix. -/
+theorem tensor_mul_right_inverse
+    (M N : ι → Matrix α α K)
+    (h : ∀ i, M i * N i = 1) :
+    tensorMatrix M * tensorMatrix N = 1 := by
+  rw [tensor_mul]
+  have hfun : (fun i => M i * N i) =
+      (fun _ : ι => (1 : Matrix α α K)) := by
+    funext i
+    exact h i
+  rw [hfun]
+  exact tensorMatrix_one
+
 theorem tensor_mulVec_common_scalar (M : ι → Matrix α α K)
     (v w : ι → α → K) (scl : K)
     (h : ∀ i, (M i).mulVec (v i) = scl • w i) :
