@@ -11,9 +11,9 @@ from dataclasses import dataclass
 
 ROOT_MULTIPLICITY_CAP = 6
 MIN_DISTINCT_ROOTS = 5
-# Choose a root of minimum multiplicity. Since the degree is 20 and there
-# are at least five distinct roots, this minimum is at most floor(20/5)=4.
-CHOSEN_ROOT_CAP = 4
+# The p=19 centred reduction proves that the order-19 centre is simple.
+# Use that same root as the selected root in the p=5 transfer.
+CHOSEN_ROOT_MULTIPLICITY = 1
 
 
 @dataclass(frozen=True)
@@ -57,12 +57,12 @@ def integer_partitions(
 def compatible_profiles(
     reduction: Reduction,
 ) -> tuple[tuple[int, tuple[int, ...], tuple[int, ...], tuple[int, ...]], ...]:
-    """Enumerate (M, C0, C1, C2), with M the minimum-multiplicity root.
+    """Enumerate (M, C0, C1, C2), with M=1 the centred order-19 witness root.
 
     C_r is the sorted multiset of multiplicities of characteristic-zero roots
     reducing to residue r. Each residue class has total multiplicity equal to
-    five times the multiplicity of that root in U. The selected root reduces
-    to residue 0 and has globally minimum multiplicity, hence M <= 4.
+    five times the multiplicity of that root in U. The selected simple root
+    reduces to residue 0; it is automatically globally minimum.
     """
     if len(reduction.roots) != 3 or reduction.roots[0] != 0:
         raise ValueError("each recorded reduction must have three roots, beginning with 0")
@@ -82,7 +82,7 @@ def compatible_profiles(
     ] = set()
     for origin_split in clusters[0]:
         for chosen_multiplicity in set(origin_split):
-            if chosen_multiplicity > CHOSEN_ROOT_CAP:
+            if chosen_multiplicity != CHOSEN_ROOT_MULTIPLICITY:
                 continue
             for second_split in clusters[1]:
                 for third_split in clusters[2]:
@@ -101,9 +101,9 @@ def validate() -> None:
     assert len(integer_partitions(5)) == 7
     assert len(integer_partitions(10)) == 35
     expected_counts = {
-        "U1": {1: 1225, 2: 18},
-        "U2": {1: 1225, 2: 18},
-        "U3": {1: 1274, 2: 24, 3: 1},
+        "U1": {1: 1225},
+        "U2": {1: 1225},
+        "U3": {1: 1274},
     }
     for reduction in REDUCTIONS:
         assert tuple(sorted(reduction.roots)) == reduction.roots
@@ -119,7 +119,7 @@ def validate() -> None:
         assert dict(sorted(counts.items())) == expected_counts[reduction.name]
         for chosen, c0, c1, c2 in profiles:
             all_multiplicities = c0 + c1 + c2
-            assert chosen in c0 and chosen <= CHOSEN_ROOT_CAP
+            assert chosen in c0 and chosen == CHOSEN_ROOT_MULTIPLICITY
             assert chosen == min(all_multiplicities)
             assert sum(c0) == 5 * reduction.multiplicities[0]
             assert sum(c1) == 5 * reduction.multiplicities[1]
@@ -132,7 +132,7 @@ def main() -> None:
     validate()
     print("Degree-20 p=5 minimum-root multiplicity-profile filter")
     print("Assumptions: root multiplicities <= 6; at least 5 distinct roots;")
-    print("the selected residue-zero root has globally minimum multiplicity.\n")
+    print("the order-19 centre is a simple root (selected multiplicity M=1).\n")
     for reduction in REDUCTIONS:
         profiles = compatible_profiles(reduction)
         by_chosen_multiplicity = Counter(profile[0] for profile in profiles)
@@ -146,7 +146,7 @@ def main() -> None:
         )
         print(f"  compatible marked profiles = {len(profiles)}")
         print(
-            "  by minimum-root multiplicity = "
+            "  by centred-root multiplicity = "
             f"{dict(sorted(by_chosen_multiplicity.items()))}"
         )
     print("\nAll generated profiles satisfy the stated necessary constraints.")
