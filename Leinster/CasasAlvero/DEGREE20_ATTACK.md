@@ -92,5 +92,5 @@ Every Q_i is weighted-homogeneous for wt(a_j)=20-j. Hence if the common zero loc
 Subsequent work on this branch has advanced beyond the original plan above:
 
 - **Support size three:** using the older degree-20 multiplicity bound \(M\le10\) (so this does not depend on the newer \(M\le6\) preprint result), the 760 possible supports with \(r=\min S\le10\) have all been excluded by the exact triangular reduction. For each support, the univariate polynomials \(F(w)\) and \(\operatorname{Res}_v(G_0,G_1)\) have gcd 1 over \(\mathbb Q[w]\). A degree-preserving modular check at \(p=65521\) certifies this: exact degrees are preserved and every modular gcd is 1. See `Degree20SupportThree.md` and `support_three_modular_certificate.py`. A second-CAS audit remains outstanding.
-- **Support size four:** exact eliminations exclude all 15 supports {1,2,3,u}, 4 <= u <= 18, plus {1,2,4,5}, including nonsingular, singular-consistency, and coincident-endpoint branches. See `Degree20SupportFour.md` and `support_four_examples.py`.
-- **Remaining target:** the other 2,974 support-four cases, then support sizes |S| >= 5. No full degree-20 proof is claimed.
+- **Support size four:** exact eliminations exclude the 15 supports {1,2,3,u}, 4 <= u <= 18, and the five supports {1,2,4,u}, 5 <= u <= 9. See `Degree20SupportFour.md` and `support_four_examples.py`.
+- **Remaining target:** the other 2,970 support-four cases, then support sizes |S| >= 5. No full degree-20 proof is claimed.
