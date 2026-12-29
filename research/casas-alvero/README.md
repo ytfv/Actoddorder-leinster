@@ -17,9 +17,11 @@ The aggregate module is Leinster.CasasAlvero:
 - degree20_p5_multiplicity_profiles.md describes the three p=5 residue quartics and the resulting finite profile filter.
 - degree20_p5_multiplicity_profiles.py enumerates the compatible p=5 multiplicity profiles using only the Python standard library.
 - degree20_p5_low_multiplicity.md records the finite-field quartic calculation.
+- degree20_support3_projective_sieve.md documents the finite-field exclusion of every one of the 816 degree-20 support-three strata.
+- degree20_support3_projective_sieve.py reproduces all 816 homogeneous Gröbner computations and writes the certificate CSV.
 - Degree20CombinedConstraints.md now derives that, in a support-three stratum, the three supported derivative orders must be witnessed by three distinct non-centroid roots, using the four-recycled-root bound.
 
-The p=5 enumerator leaves 3,724 necessary residue-cluster profiles after imposing the simple-centroid condition, the per-root multiplicity cap six, and at least five distinct roots. Those profiles are not known to lift to characteristic zero, but they are not excluded by the present filter either.
+The p=5 enumerator leaves 3,724 necessary residue-cluster profiles after imposing the simple-centroid condition, the per-root multiplicity cap six, and at least five distinct roots. Separately, the support-three projective sieve now finds finite-field Gröbner certificates for all 816 three-element coefficient supports. This excludes that support stratum, conditional on the published support and four-recycled-root reductions. Supports of size at least four remain.
 
 ## Provenance of external inputs
 
@@ -31,7 +33,7 @@ These are external results, not theorems proved by this repository. In particula
 
 ## Immediate proof gap
 
-The p=5 profile sieve does not couple the 3,724 partitions to the full labelled witness assignment or enforce the independent requirement that at least four distinct roots occur among the derivative witnesses. Jandhyala's detailed degree-20 witness tables in Sections 5–9 concern a selected root of multiplicity at least seven, so those tables cannot simply be applied to the centroid branch, whose selected root has multiplicity one. A new simple-centroid witness analysis, or a different global obstruction, is still required.
+The p=5 profile sieve does not couple the 3,724 partitions to the full labelled witness assignment. The support-three exclusion is separate and computer-assisted: it has not yet been converted into a Lean-checked Gröbner certificate. The main remaining degree-20 task is to treat supports of size at least four. Jandhyala's detailed degree-20 witness tables in Sections 5–9 concern a selected root of multiplicity at least seven, so those tables cannot simply be applied to the centroid branch, whose selected root has multiplicity one. A new simple-centroid witness analysis, or a different global obstruction, is still required.
 
 ## Reproducible checks
 
