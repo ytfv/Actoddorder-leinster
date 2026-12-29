@@ -1,7 +1,7 @@
 # S1 residual discriminant: an explicit characteristic-19 refinement
 
 **Status:** this sharpens the local cluster-polynomial lemma for the support
-\((3,4,10,12,14,15,19)\). It does not eliminate the exceptional S1 branch.
+\((3,4,10,12,14,15,19)\). Its former exceptional double-root branch is now excluded by [the second-order (f(1)/19) audit](degree20_seven_S1_exceptional_quadratic_audit.md).
 
 The common-factor bridge constructs a monic residual polynomial
 \[
