@@ -14,7 +14,7 @@ from degree20_five_root_exclusion import (
 
 
 class DegreeTwentyFiveRootExclusionTests(unittest.TestCase):
-    def test_all_eighteen_profiles_are_covered(self):
+    def test_all_five_root_profiles_are_covered(self):
         self.assertEqual(len(five_root_profiles()), 84)
         cases = ordered_five_root_cases()
         self.assertEqual(len(cases), 885)
