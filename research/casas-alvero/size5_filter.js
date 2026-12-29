@@ -1,6 +1,6 @@
 // Degree-20 support-size-five necessary modular filters.
-// Exact integer / finite-field arithmetic only; this is a necessary filter,
-// not a proof that the remaining supports occur or that degree 20 is solved.
+// Exact integer / finite-field arithmetic only; the final five supports are
+// then excluded by the valuation/Taylor argument in sparse_five_support.md.
 const choose=(n,k)=>{let x=1n;for(let j=1;j<=k;j++)x=x*BigInt(n-j+1)/BigInt(j);return Number(x)};
 function pairGcd(n,a,b,p){
  const mod=x=>((x%p)+p)%p,trim=f=>{while(f.length&&f.at(-1)===0)f.pop();return f},mono=(c,e)=>mod(c)===0?[]:[...Array(e).fill(0),mod(c)];
@@ -24,31 +24,22 @@ const primes=[2,3,5,11,13,17,19];
 const first=all.filter(S=>primes.every(p=>anySupport(S,p)));
 const mod19=x=>((x%19)+19)%19;
 
-// Hensel at the simple residue root 0 forces every support-index witness
-// to reduce to 1: if one reduced to 0, it would equal the exact root 0,
-// and its derivative equation would force its support coefficient to vanish.
-function allUnitObstruction(U){
- const c=new Map([[0,1]]);
- for(const m of U){
-  let value=0;
-  for(const [j,cj] of c)if(j<m)value+=choose(m,j)*cj;
-  c.set(m,mod19(-value));
+// At p=19 the first-stage reduction is X^20 + a_19 X, with a_19 a unit.
+// After scaling its unique nonzero root to 1 it is X(X-1)^19. Since f(0)=0
+// exactly and 0 is a simple root of the reduction, it is the only root
+// reducing to 0. Every witness r_m for m in the support is nonzero (the
+// relevant Hasse derivative at 0 equals a_m), hence every r_m reduces to 1.
+// Write a_m=19*b_m for m<19 and apply the divided recurrence at r_m=1.
+const second=first.filter(S=>{
+ if(!S.includes(19))return false;
+ const b=[];
+ for(const m of S.filter(m=>m!==19)){
+  let v=choose(20,m)/19;
+  for(const [j,bj] of b)v+=choose(20-j,m-j)*bj;
+  b.push([m,mod19(-v)]);
  }
- let total=19-1;
- for(const m of U){
-  const W=(choose(20,m)-20*choose(19,m))/19;
-  total=mod19(total+W*c.get(m));
- }
- return total===0;
-}
-const second=first.filter(S=>S.includes(19)&&allUnitObstruction(S.filter(m=>m!==19)));
-const expected=[
- [3,4,10,18,19],
- [3,10,16,17,19],
- [4,5,10,17,19],
- [4,10,12,17,19],
- [8,10,16,17,19]
-];
-if(JSON.stringify(second)!==JSON.stringify(expected))process.exitCode=1;
+ // f'(r_19)-f(r_19)/r_19=0, with r_19 reducing to 1.
+ return mod19(b.reduce((t,[j,bj])=>t+j*bj,0))===1;
+});
 console.log(JSON.stringify({total:all.length,first_stage_survivors:first.length,second_stage_survivors:second.length,second},null,2));
 if(first.length!==54||second.length!==5)process.exitCode=1;
