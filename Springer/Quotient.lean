@@ -150,9 +150,19 @@ def transport (A B : S) : M →ₗ[ℚ] M where
 
 lemma transport_id (X : M) : transport (U 1) L X = X := by
   have hh : (U 1 * L).val = (U 1).val * L.val := rfl
+  have hb : (U 1 * L).val = !![(2 : ℚ), 1; 1, 1] := by
+    rw [hh]
+    ext i j
+    fin_cases i <;> fin_cases j <;>
+      norm_num [Matrix.mul_apply, Fin.sum_univ_two, U, L]
+  change (X 0 0 - X 0 1 - X 1 0) • (1 : M) +
+    (X 0 1 - X 0 0 + X 1 1) • (U 1).val +
+    (X 1 0 - X 0 0 + X 1 1) • L.val +
+    (X 0 0 - X 1 1) • (U 1 * L).val = X
+  rw [hb]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [transport, hh, Matrix.mul_apply, Fin.sum_univ_two, U, L, Matrix.one_apply] <;> ring
+    simp [U, L] <;> ring
 
 lemma transport_trace (A B : S) (X Y : M) :
     (transport A B X * Y).trace =
@@ -160,7 +170,7 @@ lemma transport_trace (A B : S) (X Y : M) :
       (X 0 1 - X 0 0 + X 1 1) * (A.val * Y).trace +
       (X 1 0 - X 0 0 + X 1 1) * (B.val * Y).trace +
       (X 0 0 - X 1 1) * ((A * B).val * Y).trace := by
-  simp [transport, add_mul, smul_mul_assoc, Matrix.trace_add, Matrix.trace_smul]
+  simp [transport, add_mul, Matrix.trace_add, Matrix.trace_smul]
 
 lemma trace_determinant (X : M) :
     2 * X.det = X.trace ^ 2 - (X * X).trace := by
@@ -247,4 +257,23 @@ theorem quotient_iff_surjective (ρ : G →* S)
     exact ⟨ρ.ker, inferInstance, ⟨QuotientGroup.quotientKerEquivOfSurjective ρ hs⟩⟩
 
 #print axioms quotient_iff_surjective
+
+/-- A trace-two element other than the identity is necessary for *any*
+    such quotient when the degree-two character is unique. -/
+theorem trace_two_necessary (ρ : G →* S)
+    (rigid : ∀ φ : G →* S, Function.Surjective φ →
+      ∀ g : G, (ρ g).val.trace = (φ g).val.trace)
+    (hq : ∃ N : Subgroup G, ∃ _ : N.Normal, Nonempty (G ⧸ N ≃* S)) :
+    ∃ g : G, ρ g ≠ 1 ∧ (ρ g).val.trace = 2 := by
+  obtain ⟨g, hg⟩ := (quotient_iff_surjective ρ rigid).mp hq (U 1)
+  refine ⟨g, ?_, ?_⟩
+  · rw [hg]
+    intro h
+    have he := congrArg (fun X : S => X.val 0 1) h
+    change (1 : ℚ) = 0 at he
+    exact one_ne_zero he
+  · rw [hg]
+    norm_num [Matrix.trace, Matrix.diag, Fin.sum_univ_two, U]
+
+#print axioms trace_two_necessary
 end Springer
