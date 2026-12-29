@@ -180,4 +180,21 @@ The first audit checks every square minor of the degree-\(d\) Pascal rectangle a
 
 This result does **not** exclude the exactly-two-interior-label case: it makes its high-order witness word unique, but does not prove the two-root equations and recurrence inconsistent for arbitrary \(M,\delta\). The current witness-word note still identifies the all-degree polynomial-gcd assertion as conjectural; it must remain conjectural until proved. The argument also does not control configurations with three or more interior root labels. In that setting (4) constrains each pair of labels but does not force pairwise-disjoint witness sets or bound the number of labels independently of the degree.
 
+**Hostile test of a tempting uniform-cover lemma.** A natural but false strengthening would say that if \(F\) has \(r\) distinct roots and maximum multiplicity \(M\), then at most \(r-2\) of the derivative orders \(M,\ldots,d-1\) have a common root with \(F\). The exact counterexample
+\[
+F(X)=(X-1)^2(X-4)^3(X+2)^3
+\]
+has \(d=8\), \(r=3\), and \(M=3\). Its derivative values at the three roots for the high orders are
+\[
+\begin{array}{c|rrr}
+q&F^{(q)}(1)&F^{(q)}(4)&F^{(q)}(-2)\\\hline
+3&0&11664&-11664\\
+4&5832&54432&54432\\
+5&0&123120&-123120\\
+6&-19440&162000&162000\\
+7&0&120960&-120960
+\end{array}
+\]
+so three of the five high orders have a common root, all at \(1\), whereas \(r-2=1\). The polynomial is not a CA counterexample because orders \(4\) and \(6\) have no root among its three labels. This exact test rules out that shortcut; it does not weaken the proved two-point budget.
+
 No new Lean theorem is claimed in this checkpoint. The local execution environment used for this audit did not have a Lean/Lake executable, so I have not added uncompiled Lean code or represented the rank lemma as machine-checked. The neighboring Lean formalizations of the Hasse coefficient recurrence and all-anchor coefficient bounds remain separate results.
