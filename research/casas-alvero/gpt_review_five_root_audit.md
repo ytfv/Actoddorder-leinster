@@ -47,3 +47,20 @@ This closes the *five-distinct-root* stratum, conditional on the multiplicity bo
 
 It does **not** exclude six or more distinct roots, establish the full degree-20 case, verify every p-adic/Newton-polygon bridge used elsewhere in the research branch, or prove the unrestricted Casas–Alvero conjecture. The Gröbner calculations are exact rational computations, but they remain computer certificates that should be retained in CI and subjected to independent review.
 
+
+
+## Independent high-order Hasse-derivative cross-check
+
+A second implementation was run independently using the full polynomial
+\[
+f(X)=\prod_{i=0}^4 (X-a_i)^{m_i}
+\]
+and the coefficient identity
+\[
+f^{[k]}(X)=\sum_{j\ge k}\binom{j}{k}c_jX^{j-k}.
+\]
+Instead of the orders \(6,12,18\), it used the distinct orders \(18,17,16\), again enumerating all five possible witness roots at each order. This gives a second set of 125 systems for each profile, 375 total.
+
+All 375 exact Gröbner bases over \(\mathbb Q[u,v]\) were again the unit ideal. The independent run used SymPy 1.14.0 and completed in 5.6 seconds. Thus the same three five-root profiles are excluded using two different triples of derivative orders and two different ways of constructing the Hasse evaluations.
+
+This is still a finite-stratum exclusion conditional on the stated multiplicity and residue-fibre inputs. It does not handle six or more distinct roots.
