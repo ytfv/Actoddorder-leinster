@@ -140,8 +140,9 @@ recurrence reduces each witness assignment to two univariate equations; an exact
 SymPy gcd scan through degree 24 found no common complex witness ratio in 26,565
 cases. The reproducible script is
 [`scripts/scan_three_support_two_witness.py`](scripts/scan_three_support_two_witness.py).
-This is bounded evidence only: (t=3) for (|S|=3), larger support, and degrees
-beyond the tested range remain open.
+This is bounded evidence only: the t=2 exclusion has been computed through degree 24;
+the t=3 case in degree 20 has a separate exhaustive finite-field certificate (see
+below); other degrees and larger supports remain open.
 
 
 ## Degree-20 support-size-three result
@@ -159,3 +160,23 @@ Consequently, a degree-20 counterexample would need support size at least
 four. This is not a degree-20 proof: supports of size four and above remain
 unresolved. The finite-field certificate uses exact quotient-field gcds;
 the note states the characteristic-zero lifting argument and audit limits.
+
+
+## Degree-20 support-size-three result
+
+The three-witness case is now also excluded in degree 20. See
+[Degree20ThreeWitnessScan.md](Degree20ThreeWitnessScan.md) and the exact
+finite-field scanner
+[scripts/scan_degree20_three_witness.py](scripts/scan_degree20_three_witness.py).
+All 816 reverse-indexed support triples were certified: 812 at prime 1009
+and four at prime 1013. The two-witness case is covered by ATTACK-001.md,
+and the one-witness case plus support sizes one and two are excluded by the
+published support reductions.
+
+Consequently, a degree-20 counterexample would need support size at least
+four. This is not a degree-20 proof: supports of size four and above remain
+unresolved. The finite-field certificate uses exact quotient-field gcds;
+the note states the characteristic-zero lifting argument and audit limits.
+
+The two-witness and three-witness scans are run in
+[casas-alvero-exact-scans.yml](../../.github/workflows/casas-alvero-exact-scans.yml).
