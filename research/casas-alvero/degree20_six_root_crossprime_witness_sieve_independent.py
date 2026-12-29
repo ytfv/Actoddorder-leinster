@@ -20,7 +20,7 @@ P19 = [(0, ["A", "B", "D", "E", "F"]), (1, ["C"])]
 P3_REJECTED = [(0, ["C", "D", "E"]), (1, ["A", "B", "F"])]
 P3_A = [(0, ["C", "A"]), (1, ["B", "D", "E", "F"])]
 P3_B = [(0, ["C", "B", "F"]), (1, ["A"]), (2, ["D", "E"])]
-P17_REJECTED = [(0, ["C"]), (1, ["A"]), (15, ["B", "D", "E", "F"])]
+P17_REJECTED = [(0, ["C"]), (1, ["A"]), (16, ["B", "D", "E", "F"])]
 P17_A = [(0, ["C", "B"]), (1, ["A", "D", "E", "F"])]
 P17_B = [(0, ["C", "D", "E", "F"]), (1, ["B"]), (15, ["A"])]
 
@@ -122,8 +122,10 @@ def check_sieve() -> dict[tuple[str, str], tuple[dict[int, set[str]], list[int]]
     """Recompute rejected patterns and the complete 2x2 p=3/p=17 table."""
     if missing_orders(3, P3_REJECTED) != [11]:
         raise AssertionError("the p=3 (11,9) block pattern must fail at order 11")
-    if missing_orders(17, P17_REJECTED) != [18, 19]:
-        raise AssertionError("the p=17 (1,1,18) block pattern must fail at orders 18,19")
+    if witness_labels(17, P17_REJECTED)[19] != {"C"}:
+        raise AssertionError("the p=17 (1,1,18) block pattern must retain the centroid witness C at order 19")
+    if missing_orders(17, P17_REJECTED) != [18]:
+        raise AssertionError("the centroid-compatible p=17 (1,1,18) block pattern must fail at order 18 only")
 
     for prime, blocks in ALLOWED_MODELS:
         if missing_orders(prime, blocks):
