@@ -55,3 +55,46 @@ The earlier five-support output came from imposing the all-unit pattern on the f
 ## Next mathematical task
 
 For each of the 28 supports and each of its admissible 0/1 residue patterns, retain independent \(19\)-adic lifts for every unit-residue witness and derive higher-order compatibility equations. Do not collapse distinct witness lifts to a common variable. Any further pruning must be justified as a necessary condition before it is encoded as a finite certificate.
+
+
+## Correction and reconciliation — 2026-12-29
+
+The earlier warning above was correct that valuation normalization *alone* does
+not force all derivative witnesses to be units. There is, however, an
+additional degree-20 root-fibre argument in sparse_five_support.md which
+supplies the missing step.
+
+After the p=19 reduction and scaling by the unique nonzero residue root, the
+reduced polynomial is
+\[
+\bar f(X)=X(X-1)^{19}.
+\]
+Write the integral polynomial as f=XQ. Its reduction satisfies
+\[
+\bar Q(X)=(X-1)^{19},\qquad Q(0)\in\mathcal O^\times.
+\]
+If a nonzero root r of f reduced to 0, then Q(r)=0 but
+Q(r)\equiv Q(0)\not\equiv0\pmod{\mathfrak m}, a contradiction.
+Therefore every nonzero root of f is a unit and reduces to 1. For each
+supported index m, the witness r_m is nonzero: the constant term of
+D^[20-m]f is the nonzero coefficient a_m. Thus every actual witness reduces
+to 1. This is stronger than the valuation normalization by itself and
+justifies the all-unit recurrence used in sparse_five_support.md.
+
+The updated size5_filter.js now reports both:
+- the conservative census allowing each of the four non-r19 witnesses to
+  reduce to either 0 or 1 (28 support sets have at least one compatible
+  pattern); and
+- the Hensel/root-fibre-forced all-unit subcensus, which imposes the
+  all-1 pattern and leaves exactly five supports:
+  (3,4,10,18,19), (3,10,16,17,19), (4,5,10,17,19),
+  (4,10,12,17,19), (8,10,16,17,19).
+
+The 28-set result is a deliberately weaker superset, not a contradiction to
+the five-support reduction. The all-unit count is valid only together with
+the root-fibre argument above. The five remaining supports still require the
+separate Taylor/Newton exclusions in sparse_five_support.md; the script
+size5_taylor.py is not an exhaustive verifier of those exclusions, as already
+noted above. Treat the five-support theorem as a proof candidate pending a
+hostile audit of every Newton-polygon, root-of-unity, gcd, and valuation step,
+and eventual Lean formalisation.
