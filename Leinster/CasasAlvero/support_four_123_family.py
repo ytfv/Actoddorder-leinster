@@ -190,6 +190,17 @@ def sylvester_initial_determinant(f_expr, g_expr, g_degree, modulus):
 
     cost = [[big if d is None else -d for d in row] for row in degree_matrix]
     match, dual_u, dual_v = hungarian_min_cost(cost)
+    # Check the entire dual certificate, not merely the matched edges:
+    # every nonzero Sylvester entry must satisfy the Hungarian dual inequality.
+    for i in range(size):
+        for j in range(size):
+            if degree_matrix[i][j] is not None:
+                reduced_cost = cost[i][j] - dual_u[i+1] - dual_v[j+1]
+                if reduced_cost < 0:
+                    raise ArithmeticError(
+                        f"Hungarian dual infeasible at Sylvester entry {(i,j)}"
+                    )
+
     for i, j in enumerate(match):
         if degree_matrix[i][j] is None:
             raise ArithmeticError("maximum-degree matching used a zero entry")
