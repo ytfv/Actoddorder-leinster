@@ -1,0 +1,36 @@
+# Frobenius first-digit obstruction to repeated factors
+
+**Proved for integral polynomials of all degrees whose residue is a Frobenius power.** Not unrestricted Hypothesis L; general algebraic witness labels need not be over an unramified base.
+
+Let P in Z_p[X] be monic, Pbar=Fbar^q, q=p^a>=p. Choose a monic integral lift F and set T=(P-F^q)/p. Changing F by pG changes F^q only by a multiple of p^2, so Tbar is independent of the lift. If r is an algebraic root of P of multiplicity t>=2, beta=r mod p, m=mult_beta(Fbar), and d=min(t,q), then mult_beta(Tbar)>=d. In particular gcd(Fbar,Tbar,Tbar')=1 certifies P squarefree, even though Pbar is inseparable.
+
+Proof: r is integral. Let K=Q_p(r), K0 its maximal unramified subfield, e=[K:K0]. The e embeddings of K over K0 give e distinct conjugates of r, all reducing to beta (the residue fields of K and K0 agree), each with multiplicity t in P. Reduction of the corresponding monic product and the remaining integral linear factors gives qm>=et. Choose b in O_K0 lifting beta. Since v(p)=1 and v_K has value group (1/e)Z, v(r-b)>=1/e (also valid when r=b). The Hasse Taylor coefficients H_j F(b) are integral, and those with j<m have valuation >=1, since they lie in the unramified field and reduce to zero. Hence v(F(r))>=min(1,m/e)>=d/q.
+
+For 0<=k<d expand H_k(F^q)(r) using (F(r)+sum_{j>=1}H_jF(r)z^j)^q. The term with l=0 positive-order factors occurs only for k=0 and has valuation >=d>=2. For 1<=l<=k<q group contributions by the choice of l factors; binom(q,l) is divisible by p, and the q-l constant factors give valuation >=(q-l)d/q>=1, because d(q-d+1)>=q. Every contribution has valuation >=2. Since H_kP(r)=0 for k<t, H_kT(r) has valuation >=1, so H_k Tbar(beta)=0 for every k<d. This proves the claim. Same argument works over a finite unramified extension of Q_p.
+
+## Application to arbitrary binary higher-witness words
+For witness labels 0,1 at derivative orders 2..n-1, normalize b_0=1, b_j=-sum_{i<j}binom(j,i)b_i for j in support T, zero otherwise, and P=sum binom(n,j)b_j X^(n-j)-B X, B=sum binom(n,j)b_j. Earlier integral-root filter gives n|B if a repeated root exists. For q=p^a exactly dividing n, Lucas makes Pbar a qth power Fbar^q. The above yields a noncircular higher-lift obstruction.
+
+Independent exact SymPy reproduction: at n55,T={22,33,50}, earlier integrality-hostile example, p=5 and11 each give gcd(Fbar,Tbar,Tbar')=1. At n12,T={2,3,8}, p2 gcd=X^3+X, p3 gcd=1. At n20,T={2,4,10}, p2 gcd=X^5+X^4, p5 gcd=X^2. All three P are squarefree over Q. Thus the filter is not universal.
+
+Specialist exact modular p² census (awaiting independent full replay): degree20, 10240 n|B binary words; p2 eliminates none, p5 eliminates6718, leaving3522. Degree24,39936 n|B words; p2 eliminates none, p3 eliminates14212, leaving25724.
+
+Replay:
+```python
+import sympy as S
+from math import comb
+x=S.symbols("X")
+for n,T in [(55,[22,33,50]),(12,[2,3,8]),(20,[2,4,10])]:
+    b={0:1}
+    for j in T: b[j]=-sum(comb(j,i)*v for i,v in b.items())
+    B=sum(comb(n,j)*v for j,v in b.items())
+    P=S.Poly(sum(comb(n,j)*v*x**(n-j) for j,v in b.items())-B*x,x)
+    assert B%n==0
+    for p,a in S.factorint(n).items():
+        q=p**a
+        assert all(int(P.nth(i))%p==0 for i in range(n+1) if i%q)
+        F=S.Poly(sum((int(P.nth(i))%p)*x**(i//q) for i in range(0,n+1,q)),x)
+        Tbar=S.Poly((P-F**q).exquo_ground(p),x,modulus=p)
+        print(n,p,S.gcd(S.gcd(S.Poly(F,x,modulus=p),Tbar),Tbar.diff()).as_expr())
+```
+No claim of novelty relative to all p-adic literature. First-digit obstruction only, not full CA.
