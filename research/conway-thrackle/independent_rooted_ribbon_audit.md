@@ -33,7 +33,7 @@ The exact output is reproducible with:
 python3 research/conway-thrackle/independent_rooted_ribbon_audit.py
 ```
 
-Every one of the (sum_{c=0}^5 2^c(2c+1)!!=365{,}? ) word/rotation pairs was compared individually by the two tests; the table reports the per-(c) counts. (The per-row counts, rather than the aggregate, are the canonical result.)
+Every one of the (sum_{c=0}^5 2^c(2c+1)!!=348{,}667 ) word/rotation pairs was compared individually by the two tests; the table reports the per-(c) counts. (The per-row counts, rather than the aggregate, are the canonical result.)
 
 ## Root scalar guard
 
