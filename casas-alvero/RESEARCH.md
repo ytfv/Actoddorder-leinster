@@ -110,8 +110,8 @@ Once the multiplicity bound (M\leq6) is independently established, enumerate all
 
 ## 7. New multiplicity-six computation
 
-The independent extension of the published p=5/p=19 sieve to a root of multiplicity 6 yields 137,522 admissible 5-adic labels, 494 sets satisfying the 19-adic centroid congruence, and 340 compatible centroid sets after the necessary low-witness restriction. The two-branch p=17 companion analysis classifies all 168 sets containing 17: 157 are compatible with at least one residue branch and 11 are excluded (all 11 contain both 17 and 18). Thus 329 candidate sets remain overall.
+The independent extension of the published p=5/p=19 sieve to a root of multiplicity 6 yields 137,522 admissible 5-adic labels, 494 sets satisfying the 19-adic centroid congruence, and 340 compatible centroid sets after the necessary low-witness restriction. The two-branch p=17 companion analysis classifies all 168 sets containing 17: 157 are compatible with at least one residue branch and 11 are excluded (all 11 contain both 17 and 18). Then a 19-adic cyclotomic lowest-form argument excludes nine of the 166 patterns with first unit index 6, using the degree-20 type bound. The current list has 320 candidate centroid sets.
 
-The computation reproduces the published multiplicity-7, 8, 9 and 10 sieve tables as regression checks. It is a necessary-condition reduction, not an exclusion of multiplicity six. Details and the exact eliminated sets are in [degree20/M6_SIEVE.md](degree20/M6_SIEVE.md); code is in [degree20/sieve_m6.py](degree20/sieve_m6.py).
+The computation reproduces the published multiplicity-7, 8, 9 and 10 sieve tables as regression checks. It is a necessary-condition reduction, not an exclusion of multiplicity six. Details and the exact eliminated sets are in [degree20/M6_SIEVE.md](degree20/M6_SIEVE.md); code is in [degree20/sieve_m6.py](degree20/sieve_m6.py) and [degree20/lowest_form_m6.py](degree20/lowest_form_m6.py).
 
 No claim of a completed proof is made in this initial dossier.
