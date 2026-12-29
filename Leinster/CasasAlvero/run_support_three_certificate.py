@@ -1,65 +1,58 @@
 #!/usr/bin/env python3
-"""Rebuild all 816 support-three certificates in memory-isolated blocks."""
+"""Assemble and verify the 16 independently generated support-three blocks."""
 from __future__ import annotations
 
 import argparse
 import csv
-import io
+import math
+from pathlib import Path
 import subprocess
 import sys
-import tempfile
-from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-GENERATOR = HERE / "support_three_univariate.py"
 VERIFIER = HERE / "verify_support_three_certificate.py"
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
+    parser.add_argument("--input-dir", type=Path, default=Path("."))
     parser.add_argument(
         "--output",
         type=Path,
-        default=HERE / "degree20_support_three_certificates.csv",
+        default=Path("degree20_support_three_certificates.csv"),
     )
     args = parser.parse_args()
 
     rows: list[dict[str, str]] = []
     fields: list[str] | None = None
-    with tempfile.TemporaryDirectory(prefix="casas-alvero-support3-") as tmp:
-        tmpdir = Path(tmp)
-        for r in range(1, 17):
-            part = tmpdir / f"r{r}.csv"
-            subprocess.run(
-                [
-                    sys.executable,
-                    str(GENERATOR),
-                    "--r-min", str(r),
-                    "--r-max", str(r),
-                    "--output", str(part),
-                ],
-                cwd=HERE,
-                check=True,
+    for r in range(1, 17):
+        part = args.input_dir / f"support_three_r{r}.csv"
+        if not part.is_file():
+            raise FileNotFoundError(f"missing support block r={r}: {part}")
+        with part.open(newline="", encoding="utf-8") as stream:
+            reader = csv.DictReader(stream)
+            if fields is None:
+                fields = reader.fieldnames
+            elif fields != reader.fieldnames:
+                raise AssertionError("certificate schema changed between blocks")
+            block = list(reader)
+        expected_block = math.comb(18 - r, 2)
+        if len(block) != expected_block:
+            raise AssertionError(
+                f"r={r}: expected {expected_block} rows, found {len(block)}"
             )
-            with part.open(newline="", encoding="utf-8") as stream:
-                reader = csv.DictReader(stream)
-                if fields is None:
-                    fields = reader.fieldnames
-                elif fields != reader.fieldnames:
-                    raise AssertionError("certificate schema changed between blocks")
-                rows.extend(reader)
+        if any(int(row["r"]) != r for row in block):
+            raise AssertionError(f"r={r}: block contains a different support index")
+        rows.extend(block)
 
     if len(rows) != 816 or fields is None:
-        raise AssertionError(f"expected 816 rows, generated {len(rows)}")
-
-    buffer = io.StringIO(newline="")
-    writer = csv.DictWriter(buffer, fieldnames=fields, lineterminator="\n")
-    writer.writeheader()
-    writer.writerows(rows)
-    payload = buffer.getvalue()
+        raise AssertionError(f"expected 816 rows, assembled {len(rows)}")
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(payload, encoding="utf-8")
+    with args.output.open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.DictWriter(stream, fieldnames=fields, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
     print(f"Wrote {len(rows)} rows to {args.output}")
 
     subprocess.run(
