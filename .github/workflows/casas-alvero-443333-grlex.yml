@@ -1,0 +1,38 @@
+name: Casas-Alvero profile 4-4-3-3-3-3 independent grlex audit
+
+on:
+  push:
+    branches:
+      - "assistant/casas-alvero-six-root-4-4-3-3-3-3-20261229"
+    paths:
+      - "research/casas-alvero/degree20_six_root_4_4_3_3_3_3_grlex.py"
+      - "research/casas-alvero/test_degree20_six_root_4_4_3_3_3_3_grlex.py"
+      - ".github/workflows/casas-alvero-443333-grlex.yml"
+  pull_request:
+    paths:
+      - "research/casas-alvero/degree20_six_root_4_4_3_3_3_3_grlex.py"
+      - "research/casas-alvero/test_degree20_six_root_4_4_3_3_3_3_grlex.py"
+      - ".github/workflows/casas-alvero-443333-grlex.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  independent-grlex-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned SymPy
+        run: python -m pip install "sympy==1.14.0"
+      - name: Run independent orbit, Hasse and Groebner audit
+        run: >-
+          python -m unittest discover
+          -s research/casas-alvero
+          -p "test_degree20_six_root_4_4_3_3_3_3_grlex.py"
+          -v
+      - name: Print reproducible certificate summary
+        run: python research/casas-alvero/degree20_six_root_4_4_3_3_3_3_grlex.py
