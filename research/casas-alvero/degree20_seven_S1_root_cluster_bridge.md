@@ -635,27 +635,38 @@ been imposed. The present computation is specifically the
 higher valuation of \(\Delta\).
 
 
-Accordingly, the \(C=0\) branch is **not closed** by the current
-finite-field certificate. The next proof obligation is to expand the
-constant-root equation \(F(\Delta)=0\) and the centroid equation \(G=0\)
-one further \(\pi\)-adic order in each exact-zero pattern, beginning with
-the displayed mixed chart. The older nonzero-\(a\) second-order audit is
-conditional on the common-root lift hypothesis and cannot substitute for
-this chart analysis.
+**Update (29 December 2026):** the remaining valuation-two mixed charts are
+now excluded by [the exact higher-lift audit](degree20_seven_S1_C0_higher_lift_audit.md).
+It reconstructs \(G=f(1)/19\) and \(H_2,\ldots,H_5\) from the triangular
+recurrence through degree four, then checks the corrected root and centroid
+equations in all four charts. Charts 1--3 fail at order \(\pi^3\). Chart 4
+is split into \(U_{15}=0\) (exact centre) and \(U_{15}=\Delta\) (exceptional
+root); their order-\(\pi^4\) centroid coefficients are respectively
+\(B^4\) and \(12B^4\), both nonzero.
+
+The earlier valuation comparisons already exclude \(s\ne1\), and the
+\(\Delta=0\) case reduces to the exact two-value configuration. Hence the
+\(C=0\) branch is closed under the root-cluster and two-value hypotheses
+recorded above. The older leading-chart census remains the source of the
+four candidate masks; the new higher-lift audit supplies the missing
+characteristic-zero contradiction in each one.
 
 
-The present rigorous conclusion is partial:
+The current conditional conclusion is now stronger:
 
-- The \(C\ne0\) branch is reduced to exact finite-field and resultant
-  certificates, including all zero/nonzero patterns of the six witness
-  coordinates.
-- The \(C=0\) residue census forces \(a=c=d=e=0\), and the quadratic
-  residue equation has only \(b=f=0\). But the lift from these residue facts
-  to the required characteristic-zero two-value configuration still has
-  an unresolved mixed zero/\(\Delta\) chart.
-- Therefore \(S_1=(3,4,10,12,14,15,19)\) is **not yet excluded**. The next
-  task is the exact \(\pi\)-adic lift analysis in the \(C=0\) branch; other
-  degree-20 support masks and the unrestricted conjecture also remain open.
+- The \(C\ne0\) branch is excluded by the exact finite-field, resultant,
+  repeated-root, and Groebner certificates described above, including all
+  centre/non-centre patterns.
+- The \(C=0\) residue census forces \(a=c=d=e=0\). The earlier valuation
+  comparison reduces this to four valuation-two mixed charts, all of which
+  are now excluded by
+  [degree20_seven_S1_C0_higher_lift_audit.py](degree20_seven_S1_C0_higher_lift_audit.py).
+  Both possible lifts of the zero \(F\)-residue in chart 4 are treated.
+- Therefore the S1 seven-support profile
+  \(S_1=(3,4,10,12,14,15,19)\) is excluded, conditional on the common
+  root-factor construction, valuation reductions, and exact two-value
+  certificate. Other degree-20 support profiles and the unrestricted
+  Casas--Alvero conjecture remain open.
 
 The Python verifier certifies the finite-field and resultant statements.
 It does not certify the missing \(C=0\) lift.
