@@ -125,7 +125,7 @@ def main():
         (0,0,0,1,1):16,
     }
     value=sum(v*(1**e[0])*(11**e[1])*(1**e[2])
-              for e,v in quadratic.items())%19
+              for e,v in quadratic.items() if e[3]==0 and e[4]==0)%19
     assert value==14
 
     # The low-degree Taylor data defining the higher-scale initial form.
