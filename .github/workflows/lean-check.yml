@@ -34,6 +34,10 @@ jobs:
             command: lake build Leinster
           - name: Degree-20 p=3 centroid sieve
             command: lake env lean research/casas-alvero/Degree20P3CentroidSieve.lean
+          - name: Degree-20 p=3 two-block certificate
+            command: lake env lean research/casas-alvero/Degree20P3TwoBlock.lean
+          - name: Near-prime mixed-root lemma
+            command: lake env lean research/casas-alvero/NearPrime.lean
     steps:
       - uses: actions/checkout@v4
       - uses: leanprover/lean-action@v1
