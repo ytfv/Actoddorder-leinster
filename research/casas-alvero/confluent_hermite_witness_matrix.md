@@ -110,6 +110,17 @@ is the weighted centroid, then \(P_1(X)=n(X-c)\) and \(Q_1(X)=X-c\). The CA cond
 1\notin S_{i_0},\qquad 1\in S_i\ (i\ne i_0),\qquad 1\in K_{i_0}.
 \tag{8a}
 \]
+There is a further root-multiplicity budget encoded by the gaps in \(S_i\). For \(0\le k<n\), define
+\[
+d_i(k)=\min\{s\in\{0,\ldots,k\}:k-s\in S_i\}.
+\tag{8b}
+\]
+Because \(Q_k^{(j)}(a_i)=Q_{k-j}(a_i)\), the first nonzero derivative of \(Q_k\) at \(a_i\) has order exactly \(d_i(k)\). Thus \(d_i(k)\) is the multiplicity of \(a_i\) as a root of \(Q_k\), with multiplicity zero when \(d_i(k)=0\). Since the \(a_i\) are distinct and \(\deg Q_k=k\),
+\[
+\boxed{\displaystyle\sum_{i=1}^r d_i(k)\le k.}
+\tag{8c}
+\]
+For \(1\le k\le\delta\), the zero-cover says at least one \(d_i(k)\) is positive; the inequality says that the total lengths of the consecutive zero-runs ending at \(k\), across all root labels, cannot exceed \(k\). This is an algebraic restriction on the positions of the missing indices which is invisible to a raw incidence count.
 By (4), the support of row \((i,j)\) is exactly the translate \(j+S_i\).
 
 Since (5) is nonzero, the bipartite graph of nonzero entries has a perfect matching. Hall's theorem therefore gives the following necessary inequalities, for every choice of subsets \(J_i\subseteq\{0,\ldots,m_i-1\}\):
