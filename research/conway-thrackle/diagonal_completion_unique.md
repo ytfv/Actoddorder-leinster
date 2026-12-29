@@ -68,6 +68,7 @@ This is an *at-most-one* statement: some crossing orders have no compatible diag
 
 For a fixed $A,a$:
 
+0. Reject if $a$ has odd weight; the figure-eight target has $|a|=pq-4$, which is even.
 1. Reject an odd row sum of $A$.
 2. Reject a nonedge with odd common-neighbour parity.
 3. Fix one diagonal bit and propagate $d_i+d_j=1+(A^2)_{ij}$ along the connected interlacement graph.
