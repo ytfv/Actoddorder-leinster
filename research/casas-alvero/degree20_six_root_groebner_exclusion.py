@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Exact QQ Groebner exclusion of the sole six-root degree-20 profile.
 
-The p=2,5,19 fibre census and p=17 centroid sieve leave the sorted profile
-(1,1,2,5,5,6). Put the simple centroid root at 0, scale the other simple
+The p=2,5,19 fibre census, p=17 centroid sieve, and p=3 centroid-fibre
+refinement reduce the six-root case to the sorted profile (1,1,2,5,5,6). Put the simple centroid root at 0, scale the other simple
 root to 1, and write the remaining roots u,v,w,z. The centroid condition
 gives z=-(1+2u+5v+5w)/6.
 
