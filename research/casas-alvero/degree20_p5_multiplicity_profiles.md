@@ -98,5 +98,5 @@ The next substantive step is to derive and combine the witness equations appropr
 
 ## References
 
-- V. Jandhyala, [*Root multiplicities of hypothetical Casas–Alvero counterexamples: degree twenty and the degrees \(8p^a\)*](https://arxiv.org/abs/2612.04894), December 2026, especially Lemmas 2.1–2.2 and the scope of Section 5.
+- V. Jandhyala, [*Root multiplicities of hypothetical Casas–Alvero counterexamples: degree twenty and the degrees \(8p^a\)*](https://hexagonmath.org/2612.04894v1), 20 December 2026, especially Lemmas 2.1–2.2 and the scope of Section 5.
 - M. F. Marashdeh, [*A descent-set obstruction for the Casas–Alvero conjecture*](https://arxiv.org/abs/2608.14726), August 2026.
