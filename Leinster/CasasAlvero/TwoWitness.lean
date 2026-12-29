@@ -27,6 +27,29 @@ theorem choose_mul_choose_identity (d a b : ℕ)
   field_simp [Nat.factorial_ne_zero]
   ring
 
+/-- The four binomial product identities used in the equal-witness sign
+reduction. -/
+theorem choose_quadruple_identities (d a b c : ℕ)
+    (hab : a ≤ b) (hbc : b ≤ c) (hcd : c ≤ d) :
+    (Nat.choose d b : ℚ) * Nat.choose b a =
+        (Nat.choose d a : ℚ) * Nat.choose (d - a) (b - a) ∧
+      (Nat.choose d c : ℚ) * Nat.choose c a =
+        (Nat.choose d a : ℚ) * Nat.choose (d - a) (c - a) ∧
+      (Nat.choose d c : ℚ) * Nat.choose c b =
+        (Nat.choose d b : ℚ) * Nat.choose (d - b) (c - b) ∧
+      (Nat.choose (d - a) (c - a) : ℚ) * Nat.choose (c - a) (b - a) =
+        (Nat.choose (d - a) (b - a) : ℚ) * Nat.choose (d - b) (c - b) := by
+  have hbd : b ≤ d := hab.trans (hbc.trans hcd)
+  have hca : c - a ≤ d - a := by omega
+  have hba : b - a ≤ c - a := by omega
+  have hsub₁ : d - a - (b - a) = d - b := by omega
+  have hsub₂ : c - a - (b - a) = c - b := by omega
+  refine ⟨choose_mul_choose_identity d a b hab hbd, ?_, ?_, ?_⟩
+  · exact choose_mul_choose_identity d a c (hab.trans hbc) hcd
+  · exact choose_mul_choose_identity d b c hbc hcd
+  · simpa [hsub₁, hsub₂] using
+      (choose_mul_choose_identity (d - a) (b - a) (c - a) hba hca)
+
 /-- In the equal-two-witness assignment, the binomial coefficients in the
 second witness equation have opposite signs.  The hypotheses record the
 standard binomial identities
