@@ -12,23 +12,6 @@ Only the Python standard library is required.
 P = 19
 
 
-def add(a, b):
-    out = [0] * max(len(a), len(b))
-    for i in range(len(out)):
-        out[i] = ((a[i] if i < len(a) else 0)
-                  + (b[i] if i < len(b) else 0)) % P
-    while out and out[-1] == 0:
-        out.pop()
-    return out
-
-
-def scale(a, c):
-    out = [(c * x) % P for x in a]
-    while out and out[-1] == 0:
-        out.pop()
-    return out
-
-
 def mul(a, b):
     if not a or not b:
         return []
@@ -36,6 +19,13 @@ def mul(a, b):
     for i, x in enumerate(a):
         for j, y in enumerate(b):
             out[i + j] = (out[i + j] + x * y) % P
+    while out and out[-1] == 0:
+        out.pop()
+    return out
+
+
+def scale(a, c):
+    out = [(c * x) % P for x in a]
     while out and out[-1] == 0:
         out.pop()
     return out
@@ -52,6 +42,7 @@ def evaluate(a, x):
     return ans
 
 
+# H0(z)=13+z+5*z^14.
 H0 = [13, 1] + [0] * 12 + [5]
 factors = [
     [18, 1],                  # z - 1
@@ -69,15 +60,16 @@ assert evaluate(H0, 0) == 13
 assert evaluate(H0, 1) == 0
 assert evaluate(derivative(H0), 1) == 14
 
-cubic = factors[1]
-assert cubic == [7, 8, 18, 1]
-
+# Active phase equations for J=467.
 a8 = a10 = a18 = 1
 L = (2 * a8 + 4 * a10 + 13 * a18) % P
 c0 = (16 * a8 + 15 * a10 + a18) % P
 assert L == 0
 assert c0 == 13
 
+# A root r of the cubic factor is a root of H0 by the factorization.
+cubic = factors[1]
+assert cubic == [7, 8, 18, 1]
 inactive = [7, 14, 15, 16, 17]
 mixed_assignment = {
     7: "r, where r^3+18r^2+8r+7=0",
@@ -88,9 +80,10 @@ mixed_assignment = {
 }
 assert set(mixed_assignment) == set(inactive)
 
-Hzero = [0, 1] + [0] * 11 + [P - 1]
-assert len(Hzero) == 14
-assert Hzero[0] == 0 and Hzero[13] == P - 1
+# With all three active phases zero, H0(z)=z-z^14=z(1-z^13).
+Hzero = [0, 1] + [0] * 12 + [P - 1]
+assert len(Hzero) == 15 and Hzero[14] == P - 1
+assert evaluate(Hzero, 0) == 0
 assert evaluate(Hzero, 1) == 0
 assert evaluate(derivative(Hzero), 1) == (-13) % P
 
@@ -104,7 +97,7 @@ print({
     "active_E1": L,
     "active_c0": c0,
     "mixed_assignment": mixed_assignment,
-    "all_zero_active_nonzero_phase_equation": "rho^13 = 1",
+    "all_zero_active_equation": "rho^13 = 1",
     "all_zero_active_nonzero_phases": 13,
     "result": "PASS: the two existing scripts omit allowed leading-phase branches",
 })
