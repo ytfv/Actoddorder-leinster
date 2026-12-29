@@ -1,16 +1,54 @@
 name: Lean build (research libraries)
 
 concurrency:
-  group: lean-${{ github.ref }}
+  group: lean-\${{ github.ref }}
   cancel-in-progress: false
 
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 jobs:
+  casas-alvero:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python for exact modular checks
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned symbolic algebra dependency
+        run: python -m pip install --disable-pip-version-check sympy==1.14.0
+      - name: Verify the 816 support-three projective exclusions
+        run: python research/casas-alvero/degree20_support3_projective_sieve.py
+      - name: Verify p=5 multiplicity profiles
+        run: |
+          python -m py_compile research/casas-alvero/degree20_p5_multiplicity_profiles.py
+          python research/casas-alvero/degree20_p5_multiplicity_profiles.py
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify locked toolchain
+        run: lake --version
+      - name: Fetch Mathlib cache
+        run: lake exe cache get
+      - name: Build Casas-Alvero Lean library
+        run: lake build Leinster.CasasAlvero
+      - name: Compile p=3 centroid-fibre Lean sieve
+        run: lake env lean research/casas-alvero/Degree20P3CentroidSieve.lean
+      - name: Upload support-three certificate table
+        uses: actions/upload-artifact@v4
+        with:
+          name: degree20-support3-projective-certificates
+          path: research/casas-alvero/degree20_support3_projective_certificates.csv
+
   build:
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
