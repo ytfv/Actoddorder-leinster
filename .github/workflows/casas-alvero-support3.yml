@@ -8,12 +8,14 @@ on:
       - 'Leinster/CasasAlvero/support_three_witness_sweep.py'
       - 'Leinster/CasasAlvero/support_three_witness_prime_table.csv'
       - 'Leinster/CasasAlvero/test_support_three_witness_sweep.py'
+      - 'Leinster/CasasAlvero/test_support_three_witness_sweep.py'
       - '.github/workflows/casas-alvero-support3.yml'
   pull_request:
     paths:
       - 'Leinster/CasasAlvero/SupportThreeWitnessSweep.md'
       - 'Leinster/CasasAlvero/support_three_witness_sweep.py'
       - 'Leinster/CasasAlvero/support_three_witness_prime_table.csv'
+      - 'Leinster/CasasAlvero/test_support_three_witness_sweep.py'
       - '.github/workflows/casas-alvero-support3.yml'
   workflow_dispatch:
 
