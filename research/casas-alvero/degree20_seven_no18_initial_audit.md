@@ -1,39 +1,22 @@
-# Degree 20: first-order initial forms for two unresolved seven-support masks
+# Degree 20: Taylor data for two unresolved seven-support masks
 
-This audit independently reconstructs the weighted initial forms from the normalized coefficient recurrence for
+This checker independently reconstructs the normalized coefficient recurrence, then computes the Taylor data at \(X=1\) for
 \[
 S_1=(3,4,10,12,14,15,19),\qquad
 S_2=(3,5,6,10,13,16,19).
 \]
-Both have \(H_2(1)/19\) constant term zero and \(H_3(1)/19\) a unit. The root scale is \(v(t)=1/16\), obtained by balancing the \(H_3(1)t^3\) term against the unit \(H_{19}(1)t^{19}\) term.
+The support variables are ordered increasingly. It verifies the linear part of \(G=f(1)/19\), the linear part of \(H_2(1)/19\), and the constant terms of \(H_3(1)/19\) and \(H_4(1)/19\):
 
-Writing the six scaled witness residues in increasing support order as \((a,b,c,d,e,f)\), the initial polynomial for the normalized root equation is
-\[
-Z^{19}+gZ^3+L_2(a,b,c,d,e,f)Z^2,
-\]
-where \(g=1\) for \(S_1\), \(g=4\) for \(S_2\), and evaluating at the normalized root \(Z=1\) gives \(L_2=-(1+g)\).
+| Quantity | \(S_1\) | \(S_2\) |
+|---|---|---|
+| \(G_1\) | \(14a+12c+12d\) | \(11a+8b+5d+e+13f\) |
+| \((H_2(1)/19)_1\) | \(10a+17c+9d+18e\) | \(9a+15b+4d+5e+12f\) |
+| \(H_3(1)/19\) constant | \(1\) | \(4\) |
+| \(H_4(1)/19\) constant | \(11\) | \(0\) |
 
-For \(S_1\), the support-index derivative equations give
-\[
-b(18a+10b)=0,\qquad f(9e+5f)=0,
-\]
-while the other four derivative initial forms are identities after substituting their own witness residue. The linear centroid equation is
-\[
-14a+12c+12d=0.
-\]
-Thus \(b\in\{0,2a\}\) and \(f\in\{0,2e\}\).
+Both masks are therefore in the \(H_2\)-degenerate, \(H_3\)-unit class. The script also prints the quadratic parts of \(G\) and \(H_2(1)/19\), and the linear part of \(H_3(1)/19\), which are needed for the next lift.
 
-For \(S_2\), the only nontrivial support-index derivative initial equation is
-\[
-c(3b+8c)=0,
-\]
-and the linear centroid equation is
-\[
-11a+8b+5d+e+13f=0.
-\]
-Thus \(c\in\{0,2b\}\).
-
-The checker derives and asserts every displayed initial form directly from the recurrence, including the binomial coefficients and the \(H_{19},H_{20}\) contributions. This is only the first residue layer: it does not assert that zero residues are exact zero shifts, and it does not eliminate either support. Higher-order Hensel lifts remain necessary.
+**Important correction to the earlier draft of this note:** the recurrence already enforces the derivative-root equations for the support indices. Truncated expansions of those equations must not be reintroduced as independent residue constraints. This artifact records only the Taylor data; it does not claim either support is eliminated.
 
 Run:
 ```bash
