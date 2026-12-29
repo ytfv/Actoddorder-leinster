@@ -1,8 +1,10 @@
-"""Exact exclusion of the nonzero-a first-order branch for seven-support S1.
+"""Exact finite-field check for the nonzero-a first-order branch of S1.
 
-The a=0 branch has a multiple zero residue and is deliberately left open.
-For a!=0, simple-root Hensel uniqueness identifies the actual a,c,d roots,
-so their combined linear contribution to G is 19-divisible.
+The script verifies the residue field, simple roots, centroid fibre, and
+all 99,144 quadratic residuals. It does NOT itself construct the common
+integral local root polynomial needed to identify actual Hensel lifts.
+Thus the characteristic-zero exclusion remains conditional on the bridge
+documented in degree20_seven_no18_S1_hensel_bridge.md.
 """
 from itertools import product
 import random
@@ -308,7 +310,9 @@ assert zero_branch_checked == 5712
 
 print("GF(19^14) is a field; Z^17+Z-2 has 17 distinct simple nonzero roots.")
 print("The full first-order centroid fibre is a=c=d; the a!=0 part has 99,144 assignments.")
-print("For a!=0, Hensel uniqueness identifies the actual a,c,d witness roots.")
-print("Their combined linear G-term is 19-divisible; all 99,144 quadratic G2 values are nonzero.")
+print("Conditional only: if a,c,d are roots of one integral local polynomial")
+print("reducing to Z^17+Z-2, simple-root Hensel uniqueness identifies their lifts.")
+print("Under that missing bridge, the combined linear term is 19-divisible;")
+print("all 99,144 quadratic G2 values are nonzero.")
 print("Conditional a=0 G2 check: all 5,712 assignments with two distinct nonzero b,e,f have nonzero G2.")
 print("The zero-residue lifting lemma is still required before this conditional check excludes a=0.")
