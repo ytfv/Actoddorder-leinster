@@ -43,10 +43,10 @@ f^{[k]}(X)=\sum_{j\ge k}\binom jk c_jX^{j-k}
 
 The verifier degree20_six_root_groebner_exclusion.py clears denominators, removes integer content, and computes a reduced Gröbner basis over \(\mathbb Q[u,v,w]\) with SymPy's exact F5B implementation. The two multiplicity-5 roots may be interchanged, so simultaneous swapping of witness labels 3 and 4 identifies equivalent assignments. This leaves 776 exact systems, partitioned deterministically into four CI shards of 194 systems each. Each system must have reduced Gröbner basis exactly \(\{1\}\).
 
-A unit ideal proves that the corresponding four Hasse equations have no common zero over the algebraic closure of \(\mathbb Q\), hence over \(\mathbb C\). If all 776 systems pass, no degree-20 CA polynomial with profile (1,1,2,5,5,6) exists. This excludes only that one of the seven profiles. The other six p=17 survivors require separate witness-system analyses, with a different normalisation because they have only one simple root.
+A unit ideal proves that the corresponding four Hasse equations have no common zero over the algebraic closure of \\(\\mathbb Q\\), hence over \\(\\mathbb C\\). If all 776 systems pass, no degree-20 CA polynomial with profile (1,1,2,5,5,6) exists. The p=3 centroid-fibre sieve has already excluded the other six profiles from the p=17 list, conditional on the same p-adic transfer and the modular coefficient-vanishing lemma. Thus this exact witness-system calculation is the remaining six-distinct-root profile calculation, but the upstream transfer and multiplicity-bound inputs remain separate proof obligations.
 
 ## Verification status and scope
 
 The 42 preliminary systems sampled during development all returned the unit ideal; the full 776-system run is delegated to the four independent Actions shards. The result must not be marked complete until all four shards for the same workflow commit succeed. The check is exact computer algebra, but the new calculation is not yet Lean-formalized and the characteristic-zero/p-adic transfer is a separate proof obligation.
 
-Even if this one profile is excluded, six-distinct-root degree-20 cases remain open until the other six profiles are handled. This does not settle the unrestricted Casas–Alvero conjecture in all degrees.
+Even if this one profile is excluded, the degree-20 conclusion remains conditional on the upstream multiplicity bound and characteristic-zero-to-p-adic transfer, and on the success of all four exact-arithmetic shards. This does not settle the unrestricted Casas–Alvero conjecture in all degrees.
