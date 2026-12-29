@@ -1,12 +1,4 @@
-"""Exact F_19^8 first- and second-order residue checks for size-six supports.
-
-For the nine supports with H_2(1)/19 nonzero, the Newton polygon gives
-17 shifted roots of valuation 1/17. Their leading residues are a common
-scalar times mu_17. The exact linear Taylor equation for G=f(1)/19 is
-checked in F_19^8; the quadratic and cubic Taylor equations eliminate the remaining
-six cases. Together with the exclusion of assignments in {1,x}, this uses at least two distinct non-1 witnesses and removes all nine
-H_2-unit supports. Five H_2-constant-zero supports remain.
-"""
+"""Exploratory raw Taylor checks for the nine H_2-unit size-six supports.\n\nThis script enumerates leading residues and evaluates raw quadratic/cubic\nhomogeneous pieces of G=f(1)/19. It does NOT include the first Hensel\ncorrections to those residues, which contribute at the same order through\nthe linear part of G. Therefore its nonzero evaluations are not exclusion\ncertificates and must not be cited as a proof.\n"""
 from itertools import product
 from math import comb
 
@@ -482,6 +474,6 @@ for i, z in enumerate(vals):
         ) != ZERO
 
 
-print("All nine H_2-unit size-six supports are excluded using at least two distinct non-1 witnesses.")
-print("Five H_2-constant-zero supports remain for higher-order Newton analysis:",
+print("Exploratory raw Taylor evaluation only; Hensel corrections are not included.")
+print("H_2-constant-zero supports in the original census:",
       [s for s in SUPPORTS if EXPECTED[s][0] == 0])
