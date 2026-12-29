@@ -143,13 +143,13 @@ cases. The reproducible SymPy script
 checks degrees 5–24 by exact gcds over \(\mathbb Q[\lambda]\). A second,
 independent recurrence-based scanner
 [`scripts/scan_three_support_two_witness_modular.py`](scripts/scan_three_support_two_witness_modular.py)
-checks degrees 5–50 using exact modular coprimality certificates: 635,628
+checks degrees 5–60 using exact modular coprimality certificates: 1,365,378
 support/assignment cases, with no uncertified case. The modular certificate
 argument is recorded in ATTACK-001.md and is run by
 [`cas-alvero-two-witness.yml`](../../.github/workflows/cas-alvero-two-witness.yml).
 
 This is bounded evidence only: the t=2 exclusion has been computed through
-degree 50, not proved uniformly in the degree; the t=3 case in degree 20 has
+degree 60, not proved uniformly in the degree; the t=3 case in degree 20 has
 a separate exhaustive finite-field certificate (see below); other degrees
 and larger supports remain open.
 
