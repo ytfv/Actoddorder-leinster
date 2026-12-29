@@ -15,11 +15,17 @@ Here \(m=20-j\) is the deficiency index, where \(j\) is the exponent of a nonzer
 
 ## Why there are six witness assignments
 
-For \(r=1,\ldots,19\), the constant term of the Hasse derivative \(D^{[r]}f\) is the coefficient of \(X^r\) in \(f\). Thus \(0\) witnesses every order except the three active orders \(r_k=20-m_k\). At an active order, \(D^{[r_k]}f(0)=a_{m_k}\ne0\), so its witness is nonzero.
+For \(r=1,\ldots,19\), the constant term of the Hasse derivative \(D^{[r]}f\) is the coefficient of \(X^r\) in \(f\). Thus \(0\) witnesses every order except the three active orders \(r_k=20-m_k\). At an active order, \(D^{[r_k]}f(0)=a_{m_k}\ne0\), so any witness for that order is nonzero.
 
-In characteristic zero, a degree-20 counterexample cannot have at most three recycled roots: the general type-one obstruction and Massri's degree-20 exclusion of type two rule this out. Since \(0\) is already one recycled root, the three active orders must therefore use three distinct nonzero roots. Their assignments are the six bijections.
+We use the recycling-set definition: the type is one less than the minimum cardinality of a set of roots of \(f\) meeting every Hasse derivative. In characteristic zero the type is at least two, and Massri's degree-20 theorem excludes type two. Hence any degree-20 Casas–Alvero polynomial has type at least three, so every recycling set has at least four elements.
 
-This step uses the cited recycled-root results as input; it is not reproved by the computation.
+Choose one common root \(\theta_k\) of \(f\) and the \(k\)-th active Hasse derivative. The set
+\[
+R=\{0,\theta_1,\theta_2,\theta_3\}
+\]
+meets every Hasse derivative: zero handles all inactive orders, and \(\theta_k\) handles active order \(r_k\). Thus \(|R|\le4\). The lower bound on recycling-set size forces \(|R|=4\). Consequently the three active-order witnesses are pairwise distinct and nonzero. Assigning them to the three active orders therefore gives exactly the six bijections.
+
+This is the precise use of the type-one obstruction and Massri's type-two exclusion. Those results are inputs; they are not reproved by the computation.
 
 ## Triangular equations
 
