@@ -40,8 +40,15 @@ jobs:
           python research/casas-alvero/degree20_six_root_common_prime.py
           --partition 2,2,2,2,2,10 --primes 19
           --output fixed_prime_10_2_profile.json
-      - name: Upload the reproducible profile certificate summary
+      - name: Reproduce the independent 5-3 profile exclusion
+        run: >-
+          python research/casas-alvero/degree20_six_root_common_prime.py
+          --partition 3,3,3,3,3,5 --primes 19
+          --output fixed_prime_5_3_profile.json
+      - name: Upload the reproducible profile certificate summaries
         uses: actions/upload-artifact@v4
         with:
-          name: casas-alvero-fixed-prime-10-2-profile
-          path: fixed_prime_10_2_profile.json
+          name: casas-alvero-fixed-prime-profile-certificates
+          path: |
+            fixed_prime_10_2_profile.json
+            fixed_prime_5_3_profile.json
