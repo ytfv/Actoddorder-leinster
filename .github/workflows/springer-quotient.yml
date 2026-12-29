@@ -1,0 +1,29 @@
+name: Springer quotient check
+on:
+  push:
+    branches: [research/springer-1979-quotient]
+    paths:
+      - 'Springer/**'
+      - '.github/workflows/springer-quotient.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  quotient:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Load the repository toolchain and Mathlib
+        run: |
+          lake --version
+          lake exe cache get
+      - name: Check only the Springer reduction
+        run: lake env lean Springer/Quotient.lean
