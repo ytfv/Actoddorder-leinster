@@ -373,3 +373,10 @@ The two previously outstanding case-C branches have now been independently close
 - The one-zero branches remain covered by [degree20_caseC_d0e1_audit.md](degree20_caseC_d0e1_audit.md) and [degree20_caseC_e0d1_audit.md](degree20_caseC_e0d1_audit.md).
 
 Thus all four case-C branches are now excluded, conditional on the common case-C Newton-polygon/valuation reduction and the cited two-value certificate. This removes support (2,4,10,17,18,19) from the five-support-size-six residual list. Four other supports remain in the support-size-six audit, and the broader degree-20 multiplicity/valuation applicability chain remains open. Do not claim degree 20 or the unrestricted conjecture solved.
+
+
+### Six-root degree-20 exact witness-system elimination — 29 December 2026
+
+The p=17 centroid-fibre sieve leaves only the sorted six-root multiplicity profile \((1,1,2,5,5,6)\), conditional on the preceding p=2, p=5, p=19 residue-fibre bounds and the degree-20 multiplicity cap. Added degree20_six_root_groebner_exclusion.py: normalize the simple centroid root to 0 and the other simple root to 1, eliminate the final root using the centroid relation, and test the four necessary Hasse orders 18, 17, 16, and 15. There are 1296 witness assignments; swapping the two multiplicity-5 roots identifies them in 776 orbits. The verifier computes exact reduced Groebner bases over \(\mathbb Q\), using F5B, for all orbit representatives.
+
+The first 42 sampled systems all returned the unit ideal. A dedicated four-shard Actions matrix (194 systems per shard) now performs the complete calculation. **Do not count the six-root case as excluded until all four shards for the same workflow head finish successfully.** The result is exact computer algebra, not yet a Lean formalization; the characteristic-zero/p-adic profile transfer remains a separate proof obligation. See degree20_six_root_groebner_exclusion.md.
