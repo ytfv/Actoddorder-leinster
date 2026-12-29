@@ -46,7 +46,22 @@ a hypothetical six-root CA polynomial must satisfy
 
 after substituting the centroid equation for w. Thus every fixed multiplicity/witness pattern gives four explicit polynomials in F_p[x,y,z] for any prime p > 15.
 
-## 3. Moment compression of the four equations
+## 3. Normalize the order-18 witness
+
+The order-18 Hasse derivative is quadratic. The moment identity below gives, at any root t,
+
+    2 H^[18]f(t) = 380 t^2 - mu_2.
+
+Thus the order-18 witness has two exhaustive cases.
+
+- If its witness is the centroid root 0, then mu_2=0. Normalize a maximal-multiplicity root among the other five to one; this uses the 324 maximal-multiplicity charts.
+- If its witness is not the centroid, scale that witness itself to one. Then mu_2=380. The multiplicity of this normalized root may be arbitrary, so this uses all 1,038 root charts.
+
+In either case the order-18 witness label is now fixed (0 or 1), and only the witnesses for orders 17, 16 and 15 remain to be assigned. After quotienting by the equal-multiplicity permutations of roots 2,...,5, the non-centroid case has 134,814 systems and the centroid case has 34,937 systems, for 169,751 in total. There are 294,192 raw assignments before the symmetry quotient.
+
+This gives a useful direct characteristic-zero elimination interface: the first equation is the quadratic moment constraint mu_2=0 or mu_2=380, leaving three further Hasse equations. The normalization does not by itself show that any of these systems is empty.
+
+## 4. Moment compression of the four equations
 
 The elementary-symmetric equations admit a substantially smaller representation. Put
 
@@ -77,9 +92,9 @@ Consequently the four witness equations can be written using only the first five
 
 The factors 2, 3, 24 and 30 are invertible in each proposed screening characteristic p > 15. The order-18 condition is especially simple: its witness root must satisfy 380 t^2 = mu_2. This may help classify witness assignments before any three-variable Gröbner computation.
 
-The implementation now contains two equation builders: a repeated-factor elementary-symmetric recurrence and a weighted-moment / Newton-identity recurrence. The regression test compares both builders and a direct shifted-polynomial coefficient expansion for every one of the six possible witness roots and all four derivative orders in a sample six-root configuration. The moment form is an algebraic compression, not an exclusion by itself.
+The implementation now contains two equation builders: a repeated-factor elementary-symmetric recurrence and a weighted-moment / Newton-identity recurrence. The regression test compares both builders and a direct shifted-polynomial coefficient expansion for every one of the six possible witness roots and all four derivative orders in a sample six-root configuration. The moment form is an algebraic compression, not an exclusion by itself. The order-18 relation is particularly simple: if its witness is the normalized root 1, then mu_2=380; if it is the centroid 0, then mu_2=0.
 
-## 4. Exhaustive index counts
+## 5. Exhaustive index counts
 
 The script degree20_six_root_setup.py keeps two different chart families, because the best normalization for a characteristic-zero computation is not necessarily the one needed for reduction modulo a prime.
 
@@ -107,7 +122,9 @@ and projection omitting any one coordinate is an isomorphism because every m_j i
 
 The 324-chart family is sufficient for direct Gröbner calculations over Q. It must **not** be substituted for the 1,038-chart family in the valuation-transfer route: the root of minimal p-adic valuation need not be the root of maximal multiplicity.
 
-## 5. Characteristic-zero transfer route
+**Fixing the order-18 witness.** For direct characteristic-zero elimination, one can instead split according to whether the order-18 witness is the centroid. If it is non-centroid, normalize that witness to 1 and use the 1,038 charts; if it is the centroid, use the 324 maximal-multiplicity charts. This fixes the first witness label and leaves only three witness labels. The corresponding counts are 224,208 raw / 134,814 symmetry-reduced systems in the non-centroid case, and 69,984 raw / 34,937 reduced systems in the centroid case, totaling 294,192 raw / 169,751 reduced systems. The resulting first equation is the moment condition mu_2=380 or mu_2=0.
+
+## 6. Characteristic-zero transfer route
 
 A possible exact modular strategy is to show, for every one of the 745,578 inequivalent systems in the valuation-normalized charts, that its four equations generate the unit ideal over the algebraic closure of some prime field of characteristic p>15. Such a certificate would exclude the corresponding characteristic-zero system:
 
@@ -121,9 +138,9 @@ Alternatively, one could avoid chart selection by proving the corresponding proj
 
 This is a proof strategy, not a completed certificate. The unresolved task is to find an efficient exact three-variable elimination method and run it exhaustively. A finite-field point search is not enough: the certificate must exclude solutions over the algebraic closure, for example by a verified Gröbner basis equal to {1} or another exact elimination identity.
 
-## 6. Reproducibility and scope
+## 7. Reproducibility and scope
 
-The module constructs each Hasse equation using the elementary-symmetric recurrence. The regression test independently computes the relevant coefficient in the shifted polynomial product and checks agreement for all six possible witness roots and all four derivative orders in a sample multiplicity configuration. It also checks the centroid identity, both chart counts, and the symmetry-orbit coverage.
+The module constructs each Hasse equation using the elementary-symmetric recurrence. The regression test independently computes the relevant coefficient in the shifted polynomial product and checks agreement for all six possible witness roots and all four derivative orders in a sample multiplicity configuration. It also checks the centroid identity, both chart counts, the order-18 witness split, and symmetry-orbit coverage.
 
 Run:
 
