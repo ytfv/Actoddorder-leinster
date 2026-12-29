@@ -287,7 +287,7 @@ def main() -> None:
         )
         assert sp.expand(test_p - (x - test_c) ** k) == 0
     assert test_phi.subs(x, test_c) == -4
-    assert test_f == x ** 2 * (x ** 3 - 5 * x ** 2 + 10 * x - 10)
+    assert sp.expand(test_f - x ** 2 * (x ** 3 - 5 * x ** 2 + 10 * x - 10)) == 0
 
     shifted_centroid = sp.cancel(
         sum(
