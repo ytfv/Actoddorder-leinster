@@ -1,0 +1,4 @@
+function bPowMod(a,e,m){let K=field(m),v=[1];while(e){if(e&1n)v=K.mul(v,a);a=K.mul(a,a);e>>=1n}return v}
+function ddf(f){let x=[0,1],v=x,out=[];for(let k=1;f.length>1&&2*k<=f.length-1;k++){let K=field(f);v=K.pow(K.red(v),17);let g=bgcd(f,base.sub(v,x));if(g.length>1){out.push([k,g]);f=bdiv(f,g)[0];if(f.length>1)v=bdiv(v,f)[1]}}if(f.length>1)out.push([f.length-1,f]);return out}
+function edf(f,d){let out=[],stack=[f],seed=1729;function rnd(){seed=(1664525*seed+1013904223)>>>0;return seed%17}let e=(17n**BigInt(d)-1n)/2n;while(stack.length){let m=stack.pop();if(m.length-1===d){out.push(m);continue}let h=trim(Array.from({length:m.length-1},rnd)),g=bgcd(m,base.sub(bPowMod(h,e,m),[1]));if(g.length<=1||g.length===m.length){stack.push(m);continue}stack.push(g,bdiv(m,g)[0])}return out}
+function factorRad(f){return ddf(rad(f)).flatMap(([d,g])=>edf(g,d))}
