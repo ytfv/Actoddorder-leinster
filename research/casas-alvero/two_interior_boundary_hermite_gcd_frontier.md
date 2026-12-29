@@ -102,3 +102,19 @@ The run checks all 45,034 cases. It found 45,034 degree-preserving finite-field 
 ## 4. Scope and exact remaining obstacle
 
 This calculation does not bound \(M\) or \(\delta\), and therefore does not establish (8). It also does not handle configurations with three or more interior root labels. The next mathematical step is to prove a uniform resultant/coprimality theorem for the explicit structured pair (6)–(7), or find a counterexample to (8) and understand whether it satisfies the geometric convex-hull hypotheses. Until then, this is only a finite certificate frontier and a precise reduction, not a proof of the full Casas–Alvero conjecture.
+
+## Relation to the centered witness-word formulation
+
+This Hermite parameterization is an affine reparameterization of the centered two-interior witness-word system in \`two_interior_witness_word_obstruction.md\`, not a separate exclusion of that geometric case.
+
+In the centered-word coordinates, the maximum-multiplicity root is \(x=0\), the centroid root is \(x=1\), and the other interior root is \(x=t\). Change coordinates by
+\[
+y=\frac{x-1}{t-1}.
+\]
+Then the centroid and second interior labels become \(y=0\) and \(y=1\), while the boundary maximum root becomes
+\[
+A=-\frac1{t-1},\qquad t=1-\frac1A.
+\]
+The high-derivative witness word is unchanged as a binary assignment: its letters \(1,t\) become \(0,1\). The polynomial obtained by the Hermite construction is therefore the same centered-word polynomial after this affine substitution and a nonzero monic rescaling. In particular, the two root conditions \(\Phi(1)=\Phi(t)=0\) are precisely \(F_A(0)=F_A(1)=0\) in the new coordinates.
+
+Thus the two gcd conjectures encode the same forbidden common-root configuration under a fractional-linear change of parameter. The contribution here is an alternative antiderivative/resultant presentation and independent modular certificates, not a new theorem that bypasses the two-interior witness-word obstacle. The wider \(r\ge3\) interior-label case remains untouched.
