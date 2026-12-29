@@ -40,8 +40,18 @@ Jandhyala, arXiv:2612.04894v1, Lemma 2.2 and the degree-20 p=5 reduction.
 ## 2. Why the original multiplicities partition into 5, 10, 5
 
 The transfer setup chooses a p-adic place and a normalization in which all
-roots are integral. Write the characteristic-zero roots, counted with
-multiplicity, as \(\alpha_1,\ldots,\alpha_{20}\). Their reductions satisfy
+roots are integral. To justify using a p-adic place, first reduce a
+hypothetical counterexample to algebraic coefficients: the polynomial and
+its chosen derivative-witness equations are a finite system of polynomial
+equations over \(\mathbb Q\). On a chart where a specified non-leading
+coefficient is nonzero, encode that nonvanishing by an inverse variable.
+Nonemptiness over an algebraically closed characteristic-zero field then
+implies nonemptiness over \(\overline{\mathbb Q}\), by faithful flatness and
+the Nullstellensatz. Thus a counterexample, if one exists, may be taken over
+\(\overline{\mathbb Q}\), and a place above 5 can be chosen.
+
+Write the characteristic-zero roots, counted with multiplicity, as
+\(\alpha_1,\ldots,\alpha_{20}\). Their reductions satisfy
 \[
 \bar f(X)=\prod_{i=1}^{20}(X-\bar\alpha_i).
 \]
