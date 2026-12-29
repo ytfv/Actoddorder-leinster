@@ -331,7 +331,7 @@ def audit_assignmentwise_profile(
         "cases_certified": len(certificates) - len(unresolved),
         "cases_unresolved": len(unresolved),
         "chart_witness_systems": total_systems,
-        "systems_per_common_prime": prime_counts,
+        "cases_per_common_prime": prime_counts,
         "unresolved_cases": unresolved,
         "case_certificates": certificates,
     }
