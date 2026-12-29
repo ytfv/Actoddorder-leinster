@@ -23,6 +23,7 @@ import csv
 import itertools
 import json
 from collections import Counter
+from math import comb
 from pathlib import Path
 
 DEGREE = 20
@@ -188,7 +189,6 @@ def scenario_generators(
 
 
 def _binomial_mod(n: int, k: int, prime: int) -> int:
-    from math import comb
     return comb(n, k) % prime
 
 
@@ -393,7 +393,7 @@ def main() -> int:
     args.output.parent.mkdir(parents=True, exist_ok=True)
     certificate_count = 0
     with args.output.open("w", encoding="utf-8", newline="") as handle:
-        for support in supports:
+        for support_index, support in enumerate(supports, start=1):
             prime = table[support]
             for assignment in PERMUTATIONS:
                 generators = scenario_generators(support, assignment, prime)
@@ -422,9 +422,9 @@ def main() -> int:
                 handle.write(json.dumps(record, separators=(",", ":")) + "\n")
                 certificate_count += 1
 
-            if len(supports) > 1 and len(supports) % 100 == 0:
+            if support_index % 100 == 0 or support_index == len(supports):
                 print(
-                    f"processed support {len(supports)} / {len(table)}",
+                    f"processed support {support_index} / {len(supports)}",
                     flush=True,
                 )
 
