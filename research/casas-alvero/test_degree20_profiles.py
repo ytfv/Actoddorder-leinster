@@ -7,7 +7,7 @@ from degree20_profiles import (
 
 
 class DegreeTwentyMultiplicityProfileTests(unittest.TestCase):
-    def test_every_profile_has_degree_twenty_and_four_roots(self):
+    def test_every_weak_profile_has_degree_twenty_and_four_roots(self):
         profiles = list(multiplicity_profiles())
         self.assertTrue(profiles)
         for profile in profiles:
@@ -17,18 +17,19 @@ class DegreeTwentyMultiplicityProfileTests(unittest.TestCase):
             self.assertGreaterEqual(max(profile), 2)
             self.assertEqual(tuple(sorted(profile, reverse=True)), profile)
 
-    def test_exact_count_from_the_multiplicity_bound(self):
-        # Theorem B gives max multiplicity <= 6; order one forces a repeated root.
-        # Degree 20 then forces at least ceil(20/6) = 4 distinct roots.
+    def test_exact_count_from_the_multiplicity_bound_alone(self):
+        # Jandhyala's Theorem B gives max multiplicity <= 6; degree 20
+        # therefore forces at least ceil(20/6) = 4 distinct roots.
+        # The order-one condition excludes the all-ones profile.
         self.assertEqual(len(list(multiplicity_profiles())), 281)
         self.assertEqual(
             profile_counts_by_maximum(),
             {2: 10, 3: 33, 4: 64, 5: 84, 6: 90},
         )
 
-    def test_five_roots_is_a_stricter_and_unjustified_cut(self):
-        # 276 is the count after imposing at least five distinct roots;
-        # the multiplicity bound alone only forces four.
+    def test_five_root_theorem_gives_the_actual_necessary_profile_count(self):
+        # Laterveer–Ounaies, Theorem 13, proves every characteristic-zero
+        # counterexample has at least five distinct roots.
         self.assertEqual(
             len(list(multiplicity_profiles(min_roots=5))),
             276,
