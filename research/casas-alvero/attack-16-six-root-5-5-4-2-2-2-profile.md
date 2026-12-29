@@ -84,6 +84,20 @@ Every ideal is the unit ideal over \(\mathbb F_{19}\), hence remains the unit id
 
 ## Characteristic-zero transfer
 
+### Algebraic point with distinct roots
+
+The number-field step must retain the open condition that the six roots are distinct. Relabel the centroid root as \(\alpha_0\) and translate so that \(\alpha_0=0\). For a fixed four-tuple of Hasse-witness labels, use variables \(\alpha_1,\ldots,\alpha_5,u\) and impose the centroid relation
+\[
+\sum_{i=1}^{5}m_i\alpha_i=0,
+\]
+the four root-difference Hasse equations for the selected witnesses, and
+\[
+u\prod_{0\le i<j\le5}(\alpha_i-\alpha_j)-1=0.
+\]
+The last equation is the inverse-Vandermonde condition; it makes pairwise distinctness an affine equation rather than silently passing from an open set to its closure. A hypothetical solution over any characteristic-zero extension gives a point of this \(\mathbb Q\)-scheme, so its defining ideal is proper. After extension to \(\overline{\mathbb Q}\) it remains proper, and the weak Nullstellensatz supplies an algebraic point with the same nonvanishing Vandermonde product. Its coordinates lie in a finite number field \(L\).
+
+Only after this step do we choose a place of \(L\) above the fixed prime and normalize a nonzero root difference of minimum valuation to \(1\). The chosen root may depend on the place; the complete centroid/minimum-root chart list covers every possibility. The inverse-Vandermonde condition guarantees that the characteristic-zero roots are still distinct when the minimum is chosen. Reduction may subsequently make roots coincide, which is allowed because a unit ideal excludes all affine common zeros, including such residue-field degenerations.
+
 Fix the four witness labels of a hypothetical solution. Their equations define a finite-type scheme over \(\mathbb Q\); if nonempty it has a closed point over a finite extension of \(\mathbb Q\). Extend a place above 19 to this number field. The minimum-valuation normalization places all five nonzero root coordinates in the valuation ring and one equals 1, so the point lies in one of the eight charts.
 
 The centroid equation remains eliminable because \(19\nmid m_5=2\). The four witness equations are integral in the normalized coordinates and reduce to a common zero over the algebraic closure of \(\mathbb F_{19}\). This contradicts the corresponding unit ideal. Distinct roots may merge after reduction; the unit ideal excludes all affine common zeros, including these degenerations. Therefore this multiplicity profile is excluded in characteristic zero.
