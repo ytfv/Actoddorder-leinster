@@ -52,7 +52,7 @@ Reproduce with:
 python3 research/casas-alvero/degree20_six_root_crossprime_groebner_exclusion.py
 ```
 
-The independent script has its own Actions workflow, so its characteristic-zero calculation is checked separately. It is an exact computer-algebra certificate, not a Lean proof.
+The independent scripts run in a separate 45-minute CI job in `.github/workflows/casas-alvero-lean.yml`, so their characteristic-zero calculation is checked separately from the primary 24-system job. It is an exact computer-algebra certificate, not a Lean proof.
 
 ## Scope and remaining hypotheses
 
