@@ -1,0 +1,11 @@
+{
+  "degree": 5,
+  "symmetry_representatives": 15,
+  "grid_size": 6,
+  "premise_c1_zero_dimensional": 15,
+  "premise_c1_total": 15,
+  "grid_zero_dimensional": 90,
+  "grid_total": 90,
+  "grid_inconclusive": [],
+  "interpretation": "Every listed fibre is globally zero-dimensional, hence the origin is isolated."
+}
