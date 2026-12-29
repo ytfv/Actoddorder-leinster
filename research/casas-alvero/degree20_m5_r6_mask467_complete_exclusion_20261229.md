@@ -1,6 +1,6 @@
 # Degree 20, M=5, mask 467: restricted certificates and open phase-coverage gap
 
-**Result:** mask \(J=467\) is completely excluded, conditional only on the exact \(p=19\) phase/outer-scale reductions recorded in degree20_m5_r6_centroid_special_checkpoint.md. Both branches of that reduction are covered:
+**Current status: NOT EXCLUDED.** The prior complete-exclusion claim is withdrawn after the phase-coverage audit. The following computations certify only the stated specialisations and do not cover mixed nonzero phases of the five inactive free witnesses; see degree20_m5_r6_mask467_phase_coverage_audit_20261229.md.
 1. nonzero-active outer phase, by degree20_m5_r6_mask467_nonzero_phase_bezout_20261229.md and the independent phase classifier degree20_m5_r6_mask467_phase_classifier_20261229.js;
 2. all-zero outer phase with its possible deeper root, by the exhaustive exact verifier degree20_m5_r6_mask467_deeper_branch_bezout_20261229.js.
 
@@ -141,7 +141,7 @@ The selected-prime counts are:
 | 29 | 4 |
 | **Total** | **255** |
 
-For every nonempty \(S\), the common-root requirement \(E_S(t)=F_S(t)=0\) is impossible in characteristic zero. Together with the empty subset, this excludes the entire all-zero-active branch.
+The 255 Bézout certificates exclude only the nonempty specialisations with every free witness in {0,t}; they do not cover the thirteen nonzero outer phases of H0(z)=z(1-z^13).
 
 ## 4. Reproduction
 
@@ -155,7 +155,7 @@ The phase verifier checks the \(\mathbb F_{19}[b]\) identity and boundary residu
 
 ## 5. Conclusion and remaining degree-20 frontier
 
-Combining the nonzero-active and all-zero-active exclusions, **the \(M=5,\ r=6,\ J=467\) mask is completely excluded** under the stated phase/Hensel reductions.
+The restricted specialisations recorded here do not exclude the full (M=5, r=6, J=467) mask. The mixed-phase branches identified in the audit note remain open.
 
 The other four centroid-\(y_5\) exceptional masks
 \[
