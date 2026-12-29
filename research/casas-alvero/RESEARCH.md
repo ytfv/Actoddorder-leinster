@@ -673,3 +673,10 @@ The newest branch commits add two useful diagnostics to the remaining general ca
 - [prime_power_third_band_residue_two_lift.md](prime_power_third_band_residue_two_lift.md) and [prime_power_third_band_residue_two_lift_audit.py](prime_power_third_band_residue_two_lift_audit.py) leave a precisely stated family of possible residues after the cofactor-one and cofactor-two lifts. The first-digit audit in [prime_power_third_band_residue_two_lift.md](prime_power_third_band_residue_two_lift.md) shows the mod-\(p\) equation is tautological in both remaining odd-prime branches: \(N\equiv-1\pmod p\) with split-light witness, and \(N^2-2N-1=0\pmod p\) with nonzero linear quotient. Those cases need a higher \(p\)-adic digit or a different derivative index; the first digit gives no further contradiction.
 
 These do not close the root-count gap. In the p-adic route, exceptional residue classes and higher deficiency remain; in the word route, arbitrary multiple switches remain. Both are exact explanations of why the current reductions do not yet yield a uniform contradiction.
+
+
+## Verification snapshot — 29 December 2026, 06:25 UTC
+
+The isolated workflow [casas-alvero-all-anchor-lean.yml](../../.github/workflows/casas-alvero-all-anchor-lean.yml) now compiles only the AllAnchorWitnessDiameter.lean file, avoiding the unrelated large degree-20 matrix of jobs. Its GitHub Actions run **52464414575** is queued, not complete. The full Lean-certificate run **52464148022** is pending, the formalization suite **52464147968** is queued, and the independent exact-audit run **52463614985** is queued. Earlier branch runs were cancelled before the compiler/audit jobs completed. Therefore no successful CI result is claimed yet.
+
+A source scan of AllAnchorWitnessDiameter.lean finds no sorry, admit, or declared axiom; it includes #print axioms commands for the four proved abstract lemmas. This is only a source inspection, not a compilation result. The file's abstract hypotheses and the remaining mathematical-to-Lean bridge are described above.
