@@ -173,6 +173,9 @@ def nonzero_C_certificate():
     D = x**17 - 1
     En = sp.expand(1 - x + (10 + 8*x)*D)
     Qx = sp.Poly(sp.expand(x**17 + (2 - x)**17 - 2), x, modulus=P)
+    Dx = sp.Poly(D, x, modulus=P)
+    D_collision = sp.gcd(Qx, Dx)
+    assert D_collision == sp.Poly(x - 1, x, modulus=P)
     Nx = sp.Poly(
         sp.expand(
             (1 - x)*En**17
@@ -225,6 +228,7 @@ def nonzero_C_certificate():
     return {
         "c_d_zero_cases": cd_zero_cases,
         "Q_degree": Qx.degree(),
+        "D_collision_gcd_degree": D_collision.degree(),
         "N_degree": Nx.degree(),
         "collision_bezout": True,
         "A_degree": A.degree(),
