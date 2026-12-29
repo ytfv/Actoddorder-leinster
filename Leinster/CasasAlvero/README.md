@@ -100,30 +100,18 @@ If \(a_1=0\), then \(R_2=25a_2^4\), so \(a_2=0\). If \(a_1\ne0\), the equation \
 \]
 so \(A=B=0\), contradicting \(a_1\ne0\). Therefore the only common zero is the origin. This proves degree 4.
 
-### Degree 5 — exact computational certificate of zero-dimensionality
+### Degree 5 — exact elimination proof
 
-For \(P=x^5+a_3x^3+a_2x^2+a_1x\), the three resultants factor as
-\[
-\begin{aligned}
-R_1={}&a_1^2(256a_1^3-128a_1^2a_3^2+144a_1a_2^2a_3+16a_1a_3^4\\
-&\qquad-27a_2^4-4a_2^2a_3^3),\\
-R_2={}&a_2(10000a_1^3-4200a_1^2a_3^2+4320a_1a_2^2a_3+441a_1a_3^4\\
-&\qquad-729a_2^4-98a_2^2a_3^3),\\
-R_3={}&a_3(10000a_1^2-1800a_1a_3^2+1000a_2^2a_3+81a_3^4).
-\end{aligned}
-\]
-A rational Groebner-basis computation in graded reverse lexicographic order returns a zero-dimensional ideal; its leading-monomial ideal contains
-\[
-a_1^{10},\qquad a_2^7,\qquad a_3^5.
-\]
-These pure powers certify zero-dimensionality. Each resultant is weighted-homogeneous for weights \(\mathrm{wt}(a_j)=5-j\). Hence any nonzero common zero would yield a nonconstant one-parameter scaling orbit of common zeros, contradicting zero-dimensionality. Therefore the common zero set is just the origin. This establishes degree 5 provided the exact Groebner computation is reproduced; the script records the computation and prints the full list of leading monomials. Unlike the degree-3 and degree-4 arguments, this is currently recorded as computer-assisted evidence pending an independently checkable certificate (for example, the explicit Groebner basis or a compact Buchberger certificate).
+For \(P=x^5+a_3x^3+a_2x^2+a_1x\), the three resultant factorisations and a characteristic-zero case elimination now give a written proof that their only common zero is the origin. The proof splits according to which coefficients vanish; in the all-nonzero case it reduces to two univariate polynomials with an explicit Bézout identity. The complete equations and certificate are recorded in [Degree5ExactProof.md](Degree5ExactProof.md).
+
+This improves on the earlier Gröbner-basis-only record: the result no longer depends on trusting a software declaration of zero-dimensionality. The proof is not yet formalised in Lean. It proves only the degree-five case and does not resolve degree 20 or the general conjecture.
 
 ### 2026-12-29 — First computation log
 
 - Exact resultants computed for degrees 3 through 6. Degree 6 produces substantially larger expressions; no conclusion is claimed from its factorisation alone.
 - Exact Groebner calculation completed for degree 5: 26 basis elements; leading monomials include \(a_1^{10},a_2^7,a_3^5\).
 - Degree 6 Groebner computation was interrupted before completion; no degree-6 result is claimed.
-- The degree-4 hand proof and degree-5 computational result are new entries in this workspace, not a resolution of the general conjecture.
+- The degree-4 and degree-5 proofs are low-degree results only, not a resolution of the general conjecture.
 
 
 ### Degree-20 combined constraints
