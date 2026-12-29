@@ -18,5 +18,15 @@ A potential rigorous approach is sign/crossing-order constraints (T triangles, K
 6. Hostile auditor: verify each proposed lemma, construct countermodels to inadequate conditions and ensure realization checks.
 7. Coordinator: unify proofs, independently replay finite tests, maintain this checkpoint and coordinate with existing ChatGPT session.
 
+## New full-block algebra consequence (29 December 2026)
+For the exact block system
+\[
+B=\begin{pmatrix}X&0&U\\0&Y&V\\U^T&V^T&L\end{pmatrix},\quad B^2=B,
+\]
+put G=U^TU and H=V^TV. The cross equations, symmetry, and mixed block equation imply the separate commutant constraints GL=LG and HL=LH, as well as GH=0 and G+H=L²+L. On the stable invertible part of L²+L, these split into complementary idempotents. This is a new necessary algebraic organization, not a closing lemma. It has been saved with a dependency-free exact finite algebra audit:
+- `gram_commutant_lemma.md`
+- `gram_commutant_block_audit.py`
+The next unresolved step is to combine the commutant/Fitting structure with the actual interval-order form of U and V. It does not currently exclude all even p,q.
+
 ## Coordination
-Existing user ChatGPT conversation https://chatgpt.com/c/6b32651e-59c0-83ed-9bd5-3730a3f053ea asks thrackle full proof and is currently marked working. At 10:14 it had no visible new result and did not support send_message. This branch serves shared checkpoint; read its latest results and coordinate when authorized idle/chat messaging available; don't invent direct communication. User can paste this branch link. Do not start new separate Work/Codex sessions. 
+Existing user ChatGPT conversation https://chatgpt.com/c/6b32651e-59c0-83ed-9bd5-3730a3f053ea asks thrackle full proof and is currently marked working. At 10:14 it had no visible new result and did not support send_message. This branch serves shared checkpoint; read its latest results and coordinate when authorized idle/chat messaging available; don't invent direct communication. User can paste this branch link. Do not start new separate Work/Codex sessions.
