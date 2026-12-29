@@ -1,93 +1,77 @@
-# Audit 07 — the characteristic-zero bridge for the four-support certificate
+# Audit 07 — the characteristic-zero bridge for four-support certificates
 
-**Status:** the fixed-prime sieve in the original four-support attack is still not a characteristic-zero proof. A corrected projective specialization lemma is now available, and it gives an unconditional exact exclusion for the single support \(S=(2,3,4,5)\); the other 3,059 support quadruples remain unresolved by this attack.
+**Status:** the original fixed-prime sieve is not a characteristic-zero proof. A corrected projective specialization lemma now gives an exact exclusion for the single support (S=(2,3,4,5)). The other 3,059 four-element supports remain unresolved by this attack.
 
-## 1. The required specialization argument
+## 1. Witness patterns and the recycled-root input
 
-Suppose a hypothetical characteristic-zero counterexample has support
-\(S=\{a,b,c,d\}\) and three distinct nonzero witnesses
-\(\theta_a,\theta_b,\theta_c,\theta_d\) for its four active derivative
-orders (with one repeated witness in the three-witness scenario).
+Translate a hypothetical degree-20 counterexample so that (0) is a root, and write its centred support as
+[
+f(X)=X^{20}+sum_{min S}a_mX^{20-m},
+qquad S={m_1<m_2<m_3<m_4}subseteq{2,ldots,19}.
+]
+The four nonzero coefficients correspond to four active Hasse-derivative orders. At (0), all inactive orders already vanish. The characteristic-zero descent-set bound gives at least three recycled roots, and Massri excludes type (2) in degree (20); hence a degree-20 counterexample would require at least four recycled roots. In particular, the four active conditions must be assigned to either three or four distinct nonzero witnesses. The three-block assignments are the six partitions
+[
+0012,;0102,;0112,;0120,;0121,;0122,
+]
+and the remaining case is the all-distinct four-block assignment.
 
-For a rational prime \(p\), choose a prime valuation on a number field
-containing the algebraic witness data. Choose a witness of minimum
-valuation among the distinct active witnesses and scale it to 1. All
-other witness ratios are then \(p\)-integral. The triangular Hasse
-recurrence makes the normalized coefficients \(p\)-integral as well.
+References: [Marashdeh, *A descent-set obstruction*](https://arxiv.org/abs/2608.14726); [Massri, *The Casas-Alvero conjecture for three recycled roots in degree 20*](https://arxiv.org/abs/1806.09561).
 
-Inductively, the coefficient at support index \(m\) has the form
-\[
-a_m=\binom{20}{m}b_m
-\]
-with \(b_m\) integral at the chosen valuation. This follows from
-\[
-\binom{20-i}{m-i}\binom{20}{i}
-=\binom{20}{m}\binom{m}{i}.
-\]
-Consequently, if \(p\mid\binom{20}{m}\), that coefficient vanishes in
-the reduction.
+## 2. Correct projective specialization lemma
 
-**The coefficient statement is a congruence, not an exact equality.**
-Let \(r\) be the *least active index* whose assigned witness has minimum
-valuation. After scaling that witness to 1, every earlier witness has
-strictly positive valuation. The recurrence then gives
-\[
-\nu(a_{m_i})>0\quad(i<r),\qquad
-a_{m_r}\equiv-\binom{20}{m_r}\pmod{\mathfrak p}.
-\]
-The exact characteristic-zero coefficient generally contains the earlier
-terms and need not equal \(-\binom{20}{m_r}\). Choosing \(p>20\) makes
-\(\binom{20}{m_r}\) a unit, since every prime divisor of this binomial
-coefficient is at most 20. Thus the reduced polynomial is nontrivial.
-All normalized witnesses and all coefficients are integral by the
-triangular recurrence.
+Fix one support (S) and one assignment pattern with (q=3) or (q=4) distinct witnesses. Denote the witnesses by (	heta_1,ldots,	heta_q), and let (eta(k)) indicate which witness is assigned to active order (m_k). The triangular Hasse recurrence is
+[
+a_{m_k}=-sum_{i=0}^{k-1}
+inom{20-m_i}{m_k-m_i}a_{m_i}
+	heta_{eta(k)}^{m_k-m_i},
+qquad m_0=0,quad a_{m_0}=1.
+]
+For each witness (	heta_j), the root equation is equivalent, before reduction, to the homogeneous polynomial equation
+[
+F_j:=	heta_j^{m_4}+
+sum_{k=1}^4a_{m_k}	heta_j^{m_4-m_k}=0.
+]
+Each (F_j) has integer coefficients and is homogeneous of degree (m_4) in the (q) witness coordinates.
 
-## 2. The current gap in the finite-field script
+**Lemma.** Let (p>20) be prime. If, for this support and assignment pattern, every affine chart ideal obtained by setting one of (	heta_1,ldots,	heta_q) equal to (1) is the unit ideal over (mathbb F_p), then this assignment pattern has no characteristic-zero solution.
 
-The current [sparse_four_support.js](sparse_four_support.js) hard-codes
-Lucas-pruning conditions including \(19\in S\), then tests a normalized
-finite-field system in a fixed witness chart. The reduction argument
-above does not justify those conditions for every possible minimal-
-valuation witness.
+**Proof.** If a complex solution existed, include inverse variables for the nonzero support coefficients and distinct nonzero witnesses. The resulting polynomial system is defined over (mathbb Q) and nonempty over (mathbb C), so it has a point over (overline{mathbb Q}). Put its coordinates in a number field (L), choose a prime ideal (mathfrak p) above (p), and let (
+u) be the corresponding valuation.
 
-In particular, if the normalized witness index is not 19, reduction
-modulo 19 may kill every nonleading coefficient. The reduced polynomial
-is then \(X^{20}\), which is a trivial Casas–Alvero polynomial and gives
-no contradiction. A fixed affine chart can also miss a reduction whose
-normalized witness lies in a different chart.
+Choose the least active index (r) whose assigned witness has minimum valuation among the distinct witnesses. Scale every witness by the inverse of that witness, so that (	heta_{eta(r)}=1). All normalized witnesses are (mathfrak p)-integral, and the witnesses assigned to every earlier index (i<r) have strictly positive valuation.
 
-This does **not** invalidate the finite-field computations themselves.
-It means the implication from a hypothetical characteristic-zero
-solution to one of the checked finite-field systems has not yet been
-proved in full generality.
+The recurrence now shows inductively that every normalized coefficient is integral. For (i<r), each term defining (a_{m_i}) contains a positive power of the witness assigned at index (i), so
+[
 
-## 3. Chart-complete verification for one support
+u(a_{m_i})>0qquad(i<r).
+]
+At the first minimum-valuation index (r), the recurrence gives
+[
+a_{m_r}equiv-inom{20}{m_r}pmod{mathfrak p}.
+]
+This is a **congruence**, not an exact equality in characteristic zero: earlier terms in the recurrence need only vanish after reduction. Every prime divisor of (inom{20}{m_r}) is at most (20), so (p>20) makes this residue nonzero. The reduced coefficient vector is therefore nontrivial.
 
-For \(S=(2,3,4,5)\), use the good prime \(p=23\). The six partitions
-of the four active conditions into three witness blocks are checked in all
-three normalized charts, and the all-distinct pattern is checked in all
-four charts. Every one of the resulting 22 exact F5B Gröbner bases over
-\(\mathbb F_{23}\) is \(\{1\}\). The test is
-[test_four_support_projective_chart.py](test_four_support_projective_chart.py).
+The normalized witnesses give a point in one of the (q) affine charts. The integral homogeneous equations (F_j=0) reduce to a common zero in that chart over the residue-field algebraic closure. This contradicts the unit-ideal hypothesis. All charts are required because the minimum-valuation witness can be any of the (q) distinct witnesses. (square)
 
-The chart-complete bridge in Section 1 therefore excludes every witness
-pattern for this one support in characteristic zero. It does not repair
-the original fixed-chart \(p=2,5,17,19\) pruning sieve for the other
-supports.
+The recurrence also implies the exact divisibility (a_m=inom{20}{m}b_m), with (b_m) an integer polynomial in the normalized witnesses, by
+[
+inom{20-m_i}{m_k-m_i}inom{20}{m_i}
+=inom{20}{m_k}inom{m_k}{m_i}.
+]
+This guarantees integrality; the first-minimum-index argument above is what guarantees that at least one coefficient survives reduction.
 
-## 4. What is needed before claiming the four-support theorem
+## 3. Exact chart-complete check for (S=(2,3,4,5))
 
-1. Enumerate the possible normalized witness index \(r\in S\).
-2. For each prime \(p\), use the Lucas reduction only when
-   \(p\nmid\binom{20}{r}\).
-3. Enumerate every possible reduced support
-   \(T\subseteq S\cap\{m:p\nmid\binom{20}{m}\}\) containing \(r\).
-4. Check the reduced CA system for every possible witness chart, including
-   cases where some other witness reduces to 0 or where witnesses collide.
-5. Alternatively, replace the finite-field argument by exact
-   characteristic-zero elimination for all four-support patterns.
+For (p=23), all six three-witness partitions were checked in all three projective charts, and the all-distinct assignment was checked in all four charts. All (6cdot3+4=22) exact F5B Gröbner bases over (mathbb F_{23}) are ({1}). The reproducible regression is [test_four_support_projective_chart.py](test_four_support_projective_chart.py).
 
-Until this complete chart audit is done, Attack 07 is an exploratory
-finite-field certificate, **not** a proof that four-support degree-20
-counterexamples are impossible. Do not use it to claim that every degree-20 counterexample
-has at least five nonleading terms.
+By the lemma, all seven witness patterns for this one support are excluded in characteristic zero.
+
+## 4. Why the original fixed-prime sieve remains exploratory
+
+The original [sparse_four_support.js](sparse_four_support.js) uses Lucas pruning at (p=2,5,17,19) and fixed normalized charts. Those calculations do not check every possible minimum-valuation witness chart, and some of those primes divide (inom{20}{m}) for possible first-minimum indices. Thus the old eight-support to four-support sieve is not a valid characteristic-zero deduction as currently written. Its finite-field arithmetic remains reproducible, but no general four-support exclusion follows from it.
+
+## 5. Remaining work
+
+For each of the 3,060 supports, test all six three-witness assignments in all three charts and the all-distinct assignment in all four charts. A prime (p>20) for which all chart ideals are unit gives a characteristic-zero exclusion by the lemma. A non-unit chart at one prime is inconclusive: try another prime or use exact characteristic-zero elimination.
+
+Until this full chart audit is complete, no general degree-20 four-support exclusion is claimed.
