@@ -28,10 +28,13 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Fetch Mathlib cache
         run: lake exe cache get
+      - name: Install exact algebra dependency
+        run: python3 -m pip install sympy
       - name: Verify exact degree-20 support arithmetic
         run: |
           node research/casas-alvero/size5_filter.js
           python3 research/casas-alvero/size5_taylor.py
+          python3 research/casas-alvero/degree20_p5_low_multiplicity.py
           python3 research/casas-alvero/size5_residue_filter.py
           python3 research/casas-alvero/size5_first_order_audit.py
           node research/casas-alvero/degree20-six-support-frontier.js
