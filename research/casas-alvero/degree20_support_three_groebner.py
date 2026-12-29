@@ -23,8 +23,8 @@ def normalized_polynomial(j: int, k: int) -> sp.Expr:
     X -> tX with t^19 equal to the original X coefficient makes that
     coefficient 1.  The remaining two nonzero coefficients are B and C.
     """
-    if not (1 < j < k < 20):
-        raise ValueError("support exponents must satisfy 1 < j < k < 20")
+    if not (1 < j < 20 and 1 < k < 20 and j != k):
+        raise ValueError("support exponents must be distinct and lie in 2..19")
     return X**20 + X + B * X**j + C * X**k
 
 
