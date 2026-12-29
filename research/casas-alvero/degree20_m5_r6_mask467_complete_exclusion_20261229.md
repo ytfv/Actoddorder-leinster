@@ -1,4 +1,4 @@
-# Complete characteristic-zero exclusion of degree-20 M=5 mask 467
+# Degree 20, M=5, mask 467: restricted certificates and open phase-coverage gap
 
 **Result:** mask \(J=467\) is completely excluded, conditional only on the exact \(p=19\) phase/outer-scale reductions recorded in degree20_m5_r6_centroid_special_checkpoint.md. Both branches of that reduction are covered:
 1. nonzero-active outer phase, by degree20_m5_r6_mask467_nonzero_phase_bezout_20261229.md and the independent phase classifier degree20_m5_r6_mask467_phase_classifier_20261229.js;
@@ -162,3 +162,8 @@ The other four centroid-\(y_5\) exceptional masks
 1043,\quad1555,\quad10375,\quad10907
 \]
 are not covered here. The \(r=5\) stratum and the 167 non-special \(r=6\) masks have their separate branch certificates in the research directory. No conclusion is claimed here for those four specials, the higher \(r\) strata, all of \(M=5\), \(M=2,3,4\), or the full degree-20 Casas–Alvero conjecture.
+
+
+## 6. Audit correction: omitted inactive-witness phases
+
+The active variables are only \(8,10,18\); the free indices \(7,14,15,16,17\) do not occur in the first-order form \(L\) or in \(c_0\). In the nonzero-active case the residual polynomial \(H_0=z-6+5z^{14}\) has thirteen additional nonzero roots, so an inactive witness need not have phase zero. In the all-zero-active case \(H_0=z(1-z^{13})\) has thirteen nonzero phases as well. The previously listed specialisations do not cover these choices. See [degree20_m5_r6_mask467_phase_coverage_audit_20261229.md](degree20_m5_r6_mask467_phase_coverage_audit_20261229.md) and run its standard-library verifier. The complete mask remains OPEN.
