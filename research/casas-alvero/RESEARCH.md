@@ -231,14 +231,7 @@ The 14 size-six survivors also pass a further exact local exclusion: all 434 ass
 - This uses the prime-plus-one reduction as well as the two residue classifications. It is a sharp bound for the three-prime marginal constraints only, not a realization or a contradiction.
 
 
-Further \(19\)-adic Taylor analysis eliminates all nine of the 14 size-six supports for which \(H_2(1)/19\ne0\). The exact \( \mathbb F_{19^8}\) root-of-unity and quadratic/cubic checks are in [size6_h2_unit_exclusion.py](size6_h2_unit_exclusion.py). Only five \(H_2\)-degenerate size-six supports remain:
-\[
-(2,4,10,12,18,19),\ (2,4,10,17,18,19),\
-(3,4,9,10,12,19),\ (3,4,10,13,18,19),\
-(4,10,16,17,18,19).
-\]
-The degree-20 case is still open; these five require higher-order lifting.
-
+The file [size6_h2_unit_exclusion.py](size6_h2_unit_exclusion.py) contains an **exploratory** raw Taylor calculation for the nine supports with \(H_2(1)/19\ne0\). It evaluates quadratic/cubic homogeneous pieces on leading residues but omits the first Hensel corrections to those residues. Since the linear part of \(G=f(1)/19\) can contribute through those corrections at the same order, the raw nonzero evaluations do not prove an exclusion. The script has been removed from proof CI. The certified support-size-six census therefore remains at 14 candidates, subject to the separately documented case-specific exclusions; no reduction to five follows from this calculation.
 
 ## Five-root multiplicity-pattern sieve (03:44 UTC)
 
@@ -266,11 +259,7 @@ The 14-support frontier has been sharpened as follows:
 - Case C with (d=0,e\ne0) has a separate exact audit in [degree20_caseC_d0e1_audit.py](degree20_caseC_d0e1_audit.py). Case C with (d=e=0) and (d,e\ne0) remains to be independently closed.
 - The final case-D checkpoint reports exclusions of all its valuation branches, and the generic quotient-ring calculation has been independently reproduced by the coordinator. The earlier branch calculations and the full applicability bridge still need a consolidated hostile audit; do not yet promote this to a completed formal exclusion.
 
-The nine H2-unit supports are separately eliminated by [size6_h2_unit_exclusion.py](size6_h2_unit_exclusion.py). Thus the active size-six work is now concentrated in the four supports
-[
-(2,4,10,12,18,19), (2,4,10,17,18,19),(3,4,10,13,18,19), (4,10,16,17,18,19),
-]
-with the first and third having independently checked finite-field Hensel arithmetic, the second having the two remaining case-C branches, and the fourth awaiting consolidated audit of its reported branch exclusions.
+The earlier statement that the nine \(H_2\)-unit supports are eliminated by [size6_h2_unit_exclusion.py](size6_h2_unit_exclusion.py) is withdrawn: that script omits the first Hensel corrections and is exploratory only. The named Hensel/case-C/case-D audits address particular supports, but they do not by themselves reduce the full 14-support census to the four displayed cases. The global size-six frontier remains open until the \(H_2\)-unit cases are treated with the required correction terms.
 
 The CI workflow has been extended to execute the new direct-p13, Taylor, Hensel, and case-C factor-field audit scripts. The unrestricted Casas–Alvero conjecture remains open; no degree-20 proof is claimed.
 
@@ -318,11 +307,7 @@ The earlier handoff paragraph saying case-C branches remained open is now supers
 - (d,e\ne0,r=1): degree20_caseC_r1_audit.py;
 - (d,e\ne0), degree-17 parameter factor: degree20_caseC_degree17_audit.py.
 
-Together with the independent Hensel arithmetic for the two H3-unit supports A/B, the direct characteristic-13 exclusion, and the nine H2-unit exclusions, this leaves only support D
-\[
-(4,10,16,17,18,19)
-\]
-as the remaining six-support audit bottleneck. The specialist checkpoint reports all D valuation branches excluded; the generic quotient-ring branch now has an independent verifier (degree20-six-support-d-generic-audit.py), and the small-degree reductions have an exact checker (degree20_six_support_small_degree_audit.py). The other D branch calculations and, crucially, the full applicability/valuation bridge still need one consolidated hostile proof audit.
+The independent Hensel arithmetic for the two H3-unit supports A/B, the direct characteristic-13 exclusion, and the Case-C/Case-D audits address several named six-support configurations. However, the former nine \(H_2\)-unit exclusions are not established: the raw Taylor script omitted Hensel corrections. Consequently support D is not the sole remaining six-support bottleneck, and the global 14-support frontier is still open. The D generic quotient-ring branch has an independent verifier (degree20-six-support-d-generic-audit.py), and the small-degree reductions have an exact checker (degree20_six_support_small_degree_audit.py); the other D branch calculations and, crucially, the full applicability/valuation bridge still need one consolidated hostile proof audit.
 
 Do not claim the degree-20 case solved yet. The next task is to finish the independent D branch audit, then formalize the shared Newton-polygon, exceptional-shift, integrality, and Hensel-expansion lemmas so the finite-field scripts are actually connected to every characteristic-zero hypothetical CA polynomial. The unrestricted Casas–Alvero conjecture remains open.
 
