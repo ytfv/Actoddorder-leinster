@@ -563,7 +563,7 @@ def main():
             unresolved.append(row)
             if row[10]!=1:
                 off_singular.append(row)
-        if row[24]>1:
+        if row[20]>1:
             fallback_used.append(row)
         if idx%10==0:
             print(
@@ -594,11 +594,6 @@ def main():
     )
     if args.require_exact_lifts and unresolved:
         raise SystemExit(3)
-
-
-if __name__=="__main__":
-    main()
-
 
 
 if __name__=="__main__":
