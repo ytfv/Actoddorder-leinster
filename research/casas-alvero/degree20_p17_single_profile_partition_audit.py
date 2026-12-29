@@ -9,7 +9,6 @@ coefficients can occur, so every feasible residue ratio is forced into F_17.
 """
 from __future__ import annotations
 
-from itertools import combinations
 from math import comb
 
 PRIME = 17
@@ -70,6 +69,7 @@ def audit():
     assert len(partitions) == 203
     assert len(set(canonical)) == 203
 
+    admissible = []
     raw = []
     for partition in canonical:
         if len(partition) < 2:
@@ -85,9 +85,14 @@ def audit():
             if block != centroid_block and mass % PRIME != 0
         )
         assert len(other_coefficients) <= 2
+        entry = (partition, masses, sum(MULTIPLICITIES[i] for i in centroid_block),
+                 other_coefficients)
+        admissible.append(entry)
         if centroid_feasible(other_coefficients):
-            raw.append((partition, masses, sum(MULTIPLICITIES[i] for i in centroid_block),
-                        other_coefficients))
+            raw.append(entry)
+
+    assert len(admissible) == 9
+    assert len(raw) == 3
 
     expected = {
         # C,B coalesce in the mass-3 centroid block; all other labels are at 1.
@@ -114,7 +119,7 @@ def audit():
     assert (1 + 18 * 16) % PRIME == 0      # A + 18R = 0, with A=1.
     assert 17 % PRIME == 0                # The p17A non-centroid block has mass 17.
 
-    return len(partitions), 9, raw, expected
+    return len(partitions), len(admissible), raw, expected
 
 
 def main() -> None:
