@@ -18,6 +18,7 @@ function fail(message) {
 }
 
 function parity(x) {
+  if (Array.isArray(x)) x = x.reduce((sum, bit) => sum ^ bit, 0);
   let p = 0;
   while (x) {
     p ^= (x & 1);
