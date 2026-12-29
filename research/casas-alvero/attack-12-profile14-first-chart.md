@@ -1,6 +1,6 @@
 # Attack 12 — exact six-root chart exclusion for \(14+2+1+1+1+1\)
 
-**Result:** one of the seven valuation/centroid charts for the unordered multiplicity profile \(14+2+1+1+1+1\) is excluded by 776 exact modular unit-ideal certificates. The other six charts of this profile are not covered by this note. This is not a complete six-root exclusion, a degree-20 proof, or a solution of the unrestricted Casas–Alvero conjecture.
+**Result:** the chart \\(1,1,1,1,2,14\\) is excluded by 776 exact modular unit-ideal certificates. A second chart, \\(14,2,1,1,1,1\\), is excluded separately in [Attack 13](attack-13-profile14-centroid14-chart.md). The remaining five charts of this profile are not covered here. This is not a complete six-root exclusion, a degree-20 proof, or a solution of the unrestricted Casas–Alvero conjecture.
 
 ## 1. The chart
 
@@ -53,4 +53,4 @@ The JSON output records the witness assignment and chosen certificate prime for 
 
 ## 4. Scope
 
-This excludes only the chart \((1,1,1,1,2,14)\) within the unordered profile \(14+2+1+1+1+1\). A complete profile exclusion still requires its other six charts. The all-profile reduction is tracked separately in attack-11-six-root-all-profiles.md; it enumerates 90 profiles and 1,038 charts but does not certify all of them. Seven-or-more-root degree-20 cases remain open, and this work does not solve the unrestricted conjecture.
+This excludes only the chart \((1,1,1,1,2,14)\) within the unordered profile \(14+2+1+1+1+1\). Together with Attack 13, two of the seven charts are excluded; five remain. The all-profile reduction is tracked separately in attack-11-six-root-all-profiles.md; it enumerates 90 profiles and 1,038 charts but does not certify all of them. Seven-or-more-root degree-20 cases remain open, and this work does not solve the unrestricted conjecture.
