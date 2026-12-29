@@ -263,6 +263,45 @@ assert eliminated_linear == [
 ]
 
 
+def active_solutions(g):
+    active = [i for i, coeff in enumerate(g) if coeff % P]
+    coeffs = [g[i] % P for i in active]
+    terms = [[ZERO] + [scale_field(z, c) for z in roots]
+             for c in coeffs]
+    found = []
+    for choice in product(range(18), repeat=len(coeffs)):
+        total = ZERO
+        for i, exponent in enumerate(choice):
+            total = add(total, terms[i][exponent])
+        if total == ZERO:
+            found.append(choice)
+    return active, found
+
+
+# The two q=2 cases have exactly 17 nonzero active solutions, each forcing
+# the indicated opposite-coefficient pair to the same root and the third
+# active witness to 1 (zero shift).
+active, solutions = active_solutions(EXPECTED[(2, 3, 4, 10, 12, 19)][1])
+assert len(solutions) == 17
+assert all(choice[0] == choice[2] != 0 and choice[1] == 0
+           for choice in solutions)
+active, solutions = active_solutions(EXPECTED[(10, 12, 13, 16, 17, 19)][1])
+assert len(solutions) == 17
+assert all(choice[1] == choice[2] != 0 and choice[0] == 0
+           for choice in solutions)
+
+# In the four q=3 cases the two active coefficients do not sum to zero.
+# Since mu_17 intersects F_19^* only in 1, their only zero-sum assignment
+# is that both active shifts vanish.
+assert [r for r in roots if r[1:] == (0,) * 7] == [ONE]
+for support, coeffs in [
+    ((3, 7, 9, 10, 16, 19), (16, 1)),
+    ((6, 10, 15, 16, 17, 19), (11, 6)),
+    ((7, 8, 10, 16, 17, 19), (2, 1)),
+    ((9, 10, 15, 16, 17, 19), (7, 6)),
+]:
+    assert sum(coeffs) % P != 0
+
 def evaluate_quadratic(G, values):
     out = ZERO
     for exponent, coeff in G.items():
