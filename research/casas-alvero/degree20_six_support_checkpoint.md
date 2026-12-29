@@ -158,3 +158,13 @@ Independent finite-field Euclid and Rabin checks reproduced the prior D affine b
 - For D, local two-nonzero-witness exclusion (independent of Massri) verified by exact integer recurrence: all 31 nonempty masks assigning first five \(w_m\in\{1,t\},w_{19}=1\) have leading coefficient of f(1) a unit modulo1009 and gcd(f(1),f(t))=1 over F1009. All witnesses1 gives f(1)=4858754955≠0.
 
 No hidden lifting gap found in these D checks. P(0) nonzero rules out exceptional zero-residue roots when e≠0; for e=0,d≠0 the actual H2=0 gives the same conclusion. Simple roots force equality of actual witnesses upon equal residues; the identified coincidence patterns have vanishing G-linear terms modulo19 exactly so unknown higher corrections cannot cancel quadratic/cubic leading terms. Generic D degree305 computation was independently reproduced as above. This confirms D's arithmetic and valuation argument internally; a complete independent six-index audit must still check all earlier classes and maintain distinction from the unrestricted problem.
+
+
+## Independent standard-library audit of the local degree-4/5 reductions
+
+Added `degree20_six_support_small_degree_audit.py` and wired it into the Casas–Alvero CI workflow. This is a separate, dependency-free reconstruction of the two small-characteristic exclusions used in the exceptional-shift branches:
+
+- Degree 4, support {2,3}: normalizing the order-one witness to 1 gives (f=X^4-3X^2+2X) and (f^{[2]}=6X^2-3); their gcd over (mathbb F_{19}) is 1.
+- Degree 5, support {2,3,4}: the eliminated (y)-polynomial is (F_y=1+5y+4y^2+5y^3+10y^4+13y^5). Its squarefree radical is (3+2y+13y^2+y^3=(y-1)(y^2-5y-3)). The quadratic factor is irreducible over (mathbb F_{19}), since its discriminant is (-1), a nonsquare. The remaining (x)-gcd is 1 over both (mathbb F_{19}) and (mathbb F_{19}[y]/(y^2-5y-3)).
+
+This independently verifies the finite-field algebra in those local reductions. It does not by itself prove that the characteristic-zero exceptional-shift hypotheses reduce to these degree-4/5 systems, nor does it establish the unrestricted degree-20 conjecture.
