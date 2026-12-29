@@ -15,7 +15,7 @@ A common root of a Hasse derivative has one fixed original root label. Under eac
 | 16 | A, B, C |
 | 15 | A, B, C, F |
 
-The raw p=3 centroid census has an additional (11,9) pattern, excluded at Hasse order 11; the raw p=17 census has an additional (1,1,18) pattern, with its weight-18 block at residue 16, excluded at Hasse order 18. Among the two remaining p=3 and two remaining p=17 patterns, three of the four combinations have an empty common label set (at order 18, or at orders 10 and 18). The script recomputes these finite-field intersections rather than taking the table as an unchecked input.
+The raw p=3 centroid census has an additional (11,9) pattern, excluded at Hasse order 11; the raw p=17 census has an additional (1,1,18) pattern, with its weight-18 block at residue 16, excluded at Hasse order 18. Among the two remaining p=3 and two remaining p=17 patterns, three of the four combinations have an empty common label set (at order 18, or at orders 10 and 18). The script recomputes and checks all 19 finite-field witness-label intersections, and also verifies exact invariance of the full table under the p=5 swap of D and E; it does not take the table as an unchecked input.
 
 The order-15 set is **A, B, C, F**; omitting F would incorrectly discard a possible witness. The correct Cartesian product therefore has \(1\cdot2\cdot3\cdot4=24\) assignments.
 
@@ -49,7 +49,7 @@ The script computes the Hasse derivatives from their coefficient formula, clears
 Reproduce with:
 
 ```bash
-python3 research/casas-alvero/degree20_six_root_crossprime_groebner_exclusion.py
+python3 research/casas-alvero/degree20_six_root_crossprime_groebner_independent.py
 ```
 
 The independent script has its own Actions workflow, so its characteristic-zero calculation is checked separately. It is an exact computer-algebra certificate, not a Lean proof.
