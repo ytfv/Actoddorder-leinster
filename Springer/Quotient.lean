@@ -949,7 +949,8 @@ lemma scale_one (n : ℕ) (hn : 0 < n) :
   apply Subtype.ext
   ext i j
   simp only [coord]
-  fin_cases i <;> fin_cases j <;> simp [b, U] <;> field_simp
+  fin_cases i <;> fin_cases j <;> simp [b, U]
+  field_simp
 
 theorem powers_of_quotient (h : SpringerProperty G)
     {ρ : G →* CM 2} (hi : Irred ρ)
@@ -1000,5 +1001,160 @@ theorem quotient_iff_square_powers (h : SpringerProperty G)
   exact ⟨φ.ker, inferInstance, ⟨QuotientGroup.quotientKerEquivOfSurjective φ hs⟩⟩
 
 #print axioms quotient_iff_square_powers
+end
+end Springer
+
+namespace Springer
+noncomputable section
+
+/-! ## An obstruction from rapid growth along a shear
+
+A relation d u = u^q d compresses powers of u into short words. In an
+action where u acts freely, summing the overlaps of a nonnegative function
+with these translates bounds its mass on every finite set.
+-/
+
+variable {L : Type*} [Group L]
+
+lemma short_powers (u d : L) (q : ℕ) (hq : 1 < q) (hd : d * u = u ^ q * d)
+    (len : L → ℝ) (h₀ : len 1 = 0)
+    (hprod : ∀ x y, len (x * y) ≤ len x + len y) (hinv : ∀ x, len x⁻¹ = len x)
+    (ε : ℝ) (hε : 0 ≤ ε) (hu : len u ≤ ε) (hd' : len d ≤ ε)
+    (m i : ℕ) (hi : i < q ^ m) :
+    len (u ^ i) ≤ m * ((q : ℝ) + 2) * ε := by
+  have base (r : ℕ) : len (u ^ r) ≤ r * ε := by
+    induction r with
+    | zero => simp [h₀]
+    | succ r ih =>
+      rw [pow_succ, Nat.cast_succ, add_mul, one_mul]
+      exact (hprod _ _).trans (add_le_add ih hu)
+  have sc (k : ℕ) : d * u ^ k = u ^ (q * k) * d := by
+    induction k with
+    | zero => simp
+    | succ k ih =>
+      rw [pow_succ, ← mul_assoc, ih, mul_assoc, hd, ← mul_assoc,
+        Nat.mul_succ, pow_add]
+  induction m generalizing i with
+  | zero =>
+    have : i = 0 := by simpa using hi
+    simp [this, h₀]
+  | succ m ih =>
+    have hq' : 0 < q := by omega
+    have hk : i / q < q ^ m := by
+      rw [Nat.div_lt_iff_lt_mul hq']
+      simpa [pow_succ] using hi
+    have hr : (↑(i % q) : ℝ) ≤ q := by exact_mod_cast (Nat.mod_lt i hq').le
+    have rep : u ^ i = d * u ^ (i / q) * d⁻¹ * u ^ (i % q) := by
+      rw [sc, mul_inv_cancel_right, ← pow_add, Nat.div_add_mod]
+    rw [rep, Nat.cast_succ]
+    calc
+      _ ≤ len (d * u ^ (i / q) * d⁻¹) + len (u ^ (i % q)) := hprod _ _
+      _ ≤ (len d + len (u ^ (i / q)) + len d⁻¹) + q * ε := by
+        exact add_le_add ((hprod _ _).trans (add_le_add (hprod _ _) le_rfl))
+          ((base _).trans (mul_le_mul_of_nonneg_right hr hε))
+      _ ≤ _ := by rw [hinv]; linarith [ih _ hk]
+
+variable {Y : Type*}
+
+/-- Finite form of the overlap estimate. A uniform bound for every finite
+    partial sum also handles functions with infinite support. -/
+theorem free_orbit_bound (u d : L) (q : ℕ) (hq : 1 < q)
+    (hd : d * u = u ^ q * d) (act : L → Y → Y)
+    (free : ∀ x, Function.Injective (fun i : ℕ => act (u ^ i) x))
+    (len : L → ℝ) (h₀ : len 1 = 0) (hn : ∀ x, 0 ≤ len x)
+    (hprod : ∀ x y, len (x * y) ≤ len x + len y) (hinv : ∀ x, len x⁻¹ = len x)
+    (ε : ℝ) (hu : len u ≤ ε) (hd' : len d ≤ ε)
+    (f : Y → ℝ) (hf : ∀ x, 0 ≤ f x)
+    (M : ℝ) (hm : 0 ≤ M) (mass : ∀ F : Finset Y, ∑ x ∈ F, f x ≤ M)
+    (F : Finset Y) (overlap : ∀ g : L,
+      (∑ x ∈ F, f x ^ 2) ≤ (∑ x ∈ F, f x * f (act g x)) + len g ^ 2)
+    (m : ℕ) :
+    (∑ x ∈ F, f x ^ 2) ≤ M ^ 2 / (q : ℝ) ^ m + (m * ((q : ℝ) + 2) * ε) ^ 2 := by
+  classical
+  let N := q ^ m
+  let B := m * ((q : ℝ) + 2) * ε
+  have per (i : ℕ) (hi : i ∈ Finset.range N) :
+      (∑ x ∈ F, f x ^ 2) - B ^ 2 ≤ ∑ x ∈ F, f x * f (act (u ^ i) x) := by
+    have hi' := short_powers u d q hq hd len h₀ hprod hinv ε ((hn _).trans hu)
+      hu hd' m i (Finset.mem_range.mp hi)
+    apply sub_le_iff_le_add.mpr
+    exact (overlap _).trans (add_le_add le_rfl (pow_le_pow_left₀ (hn _) hi' 2))
+  have bound (x : Y) : (∑ i ∈ Finset.range N, f (act (u ^ i) x)) ≤ M := by
+    have ht := mass ((Finset.range N).image (fun i : ℕ => act (u ^ i) x))
+    rw [Finset.sum_image (free x).injOn] at ht
+    exact ht
+  have total := Finset.sum_le_sum per
+  rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul, Finset.sum_comm] at total
+  have he : (N : ℝ) * ((∑ x ∈ F, f x ^ 2) - B ^ 2) ≤ M ^ 2 := by
+    refine total.trans ?_
+    calc
+      _ ≤ ∑ x ∈ F, f x * M := by
+        apply Finset.sum_le_sum
+        intro x _
+        rw [← Finset.mul_sum]
+        exact mul_le_mul_of_nonneg_left (bound x) (hf x)
+      _ ≤ M ^ 2 := by rw [← Finset.sum_mul, sq]; exact mul_le_mul_of_nonneg_right (mass F) hm
+  have hq' : (0 : ℝ) < q := by exact_mod_cast (show 0 < q by omega)
+  apply sub_le_iff_le_add.mp
+  apply (le_div_iff₀ (pow_pos hq' m)).mpr
+  rw [mul_comm]
+  simpa [N, B] using he
+
+#print axioms free_orbit_bound
+end
+end Springer
+
+namespace Springer
+open Matrix
+noncomputable section
+
+def NoUnipotents (H : Subgroup S) : Prop :=
+  ∀ x ∈ H, x.val.trace = 2 → x = 1
+
+lemma shear_cosets_free {H : Subgroup S} (h : NoUnipotents H) (y : S ⧸ H) :
+    Function.Injective (fun i : ℕ => (U 1) ^ i • y) := by
+  obtain ⟨g, rfl⟩ := QuotientGroup.mk_surjective y
+  intro i j hij
+  change (((U 1) ^ i * g : S) : S ⧸ H) = (((U 1) ^ j * g : S) : S ⧸ H) at hij
+  rw [QuotientGroup.eq, U_nat, U_nat, mul_one, mul_one, mul_inv_rev,
+    mul_assoc, ← mul_assoc (U (i : ℚ))⁻¹] at hij
+  have hu (t : ℚ) : (U t)⁻¹ = U (-t) := by
+    symm
+    apply eq_inv_of_mul_eq_one_left
+    rw [← U_add, neg_add_cancel, U_zero]
+  rw [hu, ← U_add, ← mul_assoc] at hij
+  have tr (t : ℚ) : (g⁻¹ * U t * g).val.trace = 2 := by
+    rw [Matrix.SpecialLinearGroup.coe_mul, Matrix.trace_mul_comm,
+      ← Matrix.SpecialLinearGroup.coe_mul, mul_inv_cancel_left]
+    norm_num [U, Matrix.trace, Matrix.diag, Fin.sum_univ_two]
+  have hx := h _ hij (tr _)
+  have eq := congrArg (fun z : S => g * z * g⁻¹) hx
+  dsimp only at eq
+  rw [← mul_assoc, ← mul_assoc, mul_inv_cancel, one_mul, mul_inv_cancel_right,
+    mul_one, mul_inv_cancel] at eq
+  have hz := congrArg (fun z : S => z 0 1) eq
+  change -(i : ℚ) + j = 0 at hz
+  have he : (i : ℚ) = (j : ℚ) := by linarith
+  exact_mod_cast he
+
+/-- On the coset space of a unipotent-free subgroup, the shear and one
+    diagonal element suffice for the finite overlap bound. -/
+theorem shear_bound {H : Subgroup S} (h : NoUnipotents H)
+    (p : ℕ) (hp : 1 < p) :
+    ∃ d : S, ∀ (len : S → ℝ) (_ : len 1 = 0) (_ : ∀ x, 0 ≤ len x)
+      (_ : ∀ x y, len (x * y) ≤ len x + len y) (_ : ∀ x, len x⁻¹ = len x)
+      (ε : ℝ) (_ : len (U 1) ≤ ε) (_ : len d ≤ ε)
+      (f : S ⧸ H → ℝ) (_ : ∀ x, 0 ≤ f x)
+      (M : ℝ) (_ : 0 ≤ M) (_ : ∀ F : Finset (S ⧸ H), ∑ x ∈ F, f x ≤ M)
+      (F : Finset (S ⧸ H))
+      (_ : ∀ g : S, (∑ x ∈ F, f x ^ 2) ≤ (∑ x ∈ F, f x * f (g • x)) + len g ^ 2)
+      (m : ℕ),
+      (∑ x ∈ F, f x ^ 2) ≤ M ^ 2 / ((↑(p ^ 2 : ℕ) : ℝ) ^ m) +
+        (m * ((↑(p ^ 2 : ℕ) : ℝ) + 2) * ε) ^ 2 := by
+  obtain ⟨d, hd⟩ := scale_one p (by omega)
+  exact ⟨d, free_orbit_bound (U 1) d (p ^ 2) (by nlinarith) hd
+    (fun g x => g • x) (shear_cosets_free h)⟩
+
+#print axioms shear_bound
 end
 end Springer
