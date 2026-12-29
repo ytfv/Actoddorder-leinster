@@ -61,6 +61,12 @@ The preceding theorem applies to this complete witness list. Thus, at every fini
 
 This is a genuine root-count-independent reduction when the maximum multiplicity is large. It does **not** assert that the number of distinct roots is at most \(\delta+1\); the other roots can lie inside the same local disks.
 
+There is an independent geometric strengthening already established elsewhere on this branch. The centroid \(c\) is the unique witness for derivative order \(n-1\), and the centroid-plus-one-witness theorem rules out a complete witness set with only two labels. Consequently
+\[
+3\leq |W_\alpha|\leq\delta+1.
+\]
+Moreover, every \(w_k\) with \(k\geq M\) is an interior root of the root convex hull (the boundary-witness lemma). Thus, if \(\alpha\) is interior, \(W_\alpha\) contains at least three distinct interior labels; if \(\alpha\) is on the boundary, it contains at least two distinct interior witness labels, including the centroid. See centroid_two_label_obstruction.md, at_least_two_interior_root_labels.md and pairwise_pascal_witness_obstruction.md for the independent proofs.
+
 ## 3. Archimedean comparison
 
 There is also a weaker but uniform comparison at a complex embedding. Keep the same arbitrary anchor \(\alpha\), and write the binomially normalized Taylor expansion
