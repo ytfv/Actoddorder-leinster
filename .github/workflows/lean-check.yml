@@ -32,6 +32,8 @@ jobs:
             command: lake build Leinster.CandidateProductSplit
           - name: Full research library
             command: lake build Leinster
+          - name: Degree-20 p=3 centroid sieve
+            command: lake env lean research/casas-alvero/Degree20P3CentroidSieve.lean
     steps:
       - uses: actions/checkout@v4
       - uses: leanprover/lean-action@v1
