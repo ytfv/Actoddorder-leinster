@@ -1,0 +1,36 @@
+name: Casas-Alvero focused verification
+
+on:
+  push:
+    branches:
+      - gpt/casas-alvero-binomial-bridge-verify-20261229
+  workflow_dispatch:
+
+concurrency:
+  group: casas-alvero-focused-verification
+  cancel-in-progress: false
+
+jobs:
+  isolated-casas-alvero:
+    name: Build isolated Casas-Alvero Lean library
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+      - name: Compile CasasAlvero
+        run: lake build CasasAlvero
+
+  full-leinster:
+    name: Build full Leinster library
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+      - name: Compile Leinster
+        run: lake build Leinster
