@@ -1,30 +1,32 @@
-# Two additional exact consequences of the full figure-eight system
+# Four-edge window clause for the figure-eight order system
 
-**Status: proved necessary conditions / research direction only. This does not prove that any \(C_p\vee C_q\) is impossible.** Everything in this note concerns the branch's exact order/ribbon formulation. No bounded-length conclusion is promoted to a uniform theorem.
+**Status: a uniformly valid local necessary condition, independently checked; not a proof of Conway's conjecture and not a counterexample.**
 
 ## 1. Four-consecutive-edge window lemma
 
-Take four consecutive directed edges \(e_0,e_1,e_2,e_3\) of one lobe of length at least six. In the complete-strand blow-up, every pair among these four strands crosses once. The adjacent pairs \(01,12,23\) are the three degree-two endpoint gadgets; the other three pairs are ordinary independent-edge crossings.
+Take four consecutive directed edges \(e_0,e_1,e_2,e_3\) of one lobe of a figure-eight \(C_p\vee C_q\), with \(p,q\ge6\) even. These four strands have all six pairwise crossings in the complete-strand blow-up: \(01,12,23\) are endpoint-gadget crossings at three degree-two vertices, and \(02,03,13\) are ordinary independent-edge crossings.
 
-At a degree-two vertex, the auxiliary endpoint gadget has one crossing between the two outward germs. Either crossing sign collapses to the same original valence-two vertex when the gadget disk is contracted, so we may choose the three gadget signs independently. Choose them so that the adjacent-pair signs \(01,12,23\) are all \(1\) (negative in the ordered-pair convention).
+At each degree-two vertex, the endpoint gadget has one crossing between the two outward germs. Either sign contracts to the same original valence-two vertex: choose the two auxiliary free ends in either order inside the small disk, while keeping the two original edge attachments fixed. The three disks are disjoint, so choose the three gadget signs independently. Fix the adjacent-pair sign bits \(01,12,23\) to be \(1\) (negative in the ordered-pair convention). The signs for \(02,03,13\) remain free.
 
-The endpoint positions force the restricted crossing orders to
+Because the adjacent pairs occur at endpoints of the corresponding strands, the crossing orders restricted to these four strands must be
 \[
-e_1:(e_0,e_3,e_2),\qquad e_2:(e_1,e_0,e_3),
+e_1:(e_0,e_3,e_2),\qquad e_2:(e_1,e_0,e_3).
+\]
+The two end strands have the choices
+\[
+e_0:(e_2,e_3,e_1)\ \text{or }(e_3,e_2,e_1),
 \]
 \[
-e_0:(e_2,e_3,e_1)\ \text{or }(e_3,e_2,e_1),\qquad
 e_3:(e_2,e_0,e_1)\ \text{or }(e_2,e_1,e_0).
 \]
-Only the two end-edge orders are free; the three remaining sign bits (for pairs \(02,03,13\)) are unrestricted.
 
 **Lemma.** The combination
 \[
 e_0:(e_3,e_2,e_1),\qquad e_3:(e_2,e_1,e_0)
 \]
-has no planar four-strand realization, for any choices of the three ordinary-crossing signs. For each of the other three combinations there are exactly two planar sign assignments.
+has no planar four-strand realization, regardless of the three ordinary-crossing signs. Each of the other three combinations has exactly two planar sign assignments.
 
-The full exact table, in pair order \((01,02,03,12,13,23)\), is:
+The complete exact table, with sign bits ordered as \((01,02,03,12,13,23)\), is:
 
 | Order on \(e_0\) | Order on \(e_3\) | Planar sign bits |
 |---|---|---|
@@ -33,52 +35,33 @@ The full exact table, in pair order \((01,02,03,12,13,23)\), is:
 | \((3,2,1)\) | \((2,0,1)\) | \((1,1,0,1,0,1)\), \((1,0,1,1,1,1)\) |
 | \((3,2,1)\) | \((2,1,0)\) | none |
 
-**Independent exact verification.** The Python checker four_edge_window_exact_check.py builds the four-strand dart rotation system and computes face-boundary vectors over GF(2). The planar condition is that the face boundaries span the full graph cycle space (dimension \(E-V+1=3\)). This is a different implementation from the branch's C++ genus census. It exhausts all \(4\cdot 2^3=32\) admissible order/sign cases and asserts the complete table above.
+## 2. Independent exact certificate
 
-**Limitation.** This is a uniform local restriction on every four-edge window of either lobe, but it does not exclude an even cycle: the other three order combinations remain available, and the constraints on overlapping windows have not been shown to force the forbidden combination. Nor does the lemma alone control the mixed-lobe crossing orders. It is a local clause, not a closing lemma.
+Run from this directory:
 
-## 2. Invariant-subspace consequence of the full block equations
+    python3 four_edge_window_exact_check.py
 
-Retain the block notation
+The checker constructs the four-strand dart rotation system. It then computes every face-boundary vector over \(\mathbb F_2\) and checks that the face boundaries span the full graph cycle space. The graph is connected with \(E=16\), \(V=14\), and cycle rank \(E-V+1=3\). For the capped orientable ribbon surface, the first homology has dimension
 \[
-B=\begin{bmatrix}X&0&U\\0&Y&V\\U^T&V^T&L\end{bmatrix}
+\dim H_1=E-V+1-\operatorname{rank}(\text{face-boundary map}),
 \]
-and the full identities
-\[
-UV^T=0,\quad XU+UL=U,\quad YV+VL=V,\quad
-U^TU+V^TV=L^2+L.
-\]
-All matrices are over \(\mathbb F_2\), with \(X,Y,L\) symmetric.
+so this dimension is zero exactly when the realization is on the sphere.
 
-Put \(P=U^TU\), \(Q=V^TV\), and
-\[
-S=\operatorname{im}(U^T)+\operatorname{im}(V^T)\subseteq\mathbb F_2^M,
-\]
-where \(M=pq-4\).
+The script checks all \(4\cdot2^3=32\) admissible order/sign cases and asserts the complete table. This is a different planarity test from the branch's C++ face-count/genus census. The output ends:
 
-Then:
+    PASS: all 32 admissible order/sign cases independently checked.
 
-1. \(PQ=QP=0\), since \(PQ=U^T(UV^T)V=0\), and transposing gives \(QP=0\).
-2. \(P\) and \(Q\) commute with \(L\). For example, left-multiplying \(XU+UL=U\) by \(U^T\) gives
-   \[
-   U^TXU+PL=P.
-   \]
-   Transposing gives \(U^TXU+LP=P\), hence \(PL=LP\). The \(V,Y\) calculation is identical.
-3. \(S\) is \(L\)-invariant. Indeed the transpose cross-equations give
-   \[
-   LU^T=U^T(I+X),\qquad LV^T=V^T(I+Y).
-   \]
-4. Since \(L\) is symmetric, \(S^\perp\) is also \(L\)-invariant. For \(z\in S^\perp\), we have \(Uz=Vz=0\); the mixed diagonal-block equation therefore gives
-   \[
-   (L^2+L)z=0,\qquad L^2z=Lz.
-   \]
+## 3. How this fits the all-length attack
 
-Thus **all failure of \(L\) to be idempotent is supported on the \(L\)-invariant interval-generated subspace \(S\)**, while \(L\) acts idempotently on its orthogonal complement. Also \(P,Q\) commute with \(L\) and annihilate one another.
+The lemma applies to every four-consecutive-edge window whose three internal vertices are degree two. There are \(p-3\) such windows on the first lobe and \(q-3\) on the second. It supplies a uniform clause on the crossing orders of the two end edges in each window.
 
-This is a rearrangement of the full system, not an additional assumption. In characteristic two, \(S\) need not be nondegenerate, so do not infer a direct orthogonal splitting \(S\oplus S^\perp\). Any use of this observation must account for \(S\cap S^\perp\), especially in the all-chunk constructions where interval row spaces can be isotropic.
+It does **not** by itself exclude an even lobe: three of the four end-order combinations remain locally possible, and no argument has been proved that overlapping windows force the forbidden combination. Nor does this clause control four-strand restrictions involving both lobes or the degree-four touching vertex.
 
-## 3. Precise next algebraic target
+The branch's existing complete-four-strand locality theorem says that a full complete-strand arrangement is planar exactly when all of its four-strand restrictions are planar. Thus the present result is one explicit family of local clauses inside that global criterion; the remaining task is to combine it with the mixed-lobe four-strand clauses and the full rooted matrix conditions. The exact diagonal obstruction and mixed-defect quotient tools are already documented in:
 
-The mixed-order matrix \(L\) is the symmetric agreement matrix of the two total orders of the \(M=pq-4\) mixed crossings, with its diagonal fixed by \(L\mathbf1=0\). The interval rows of \(U,V\) generate \(S\). A uniform proof could follow from a theorem that this specific permutation-agreement operator cannot have its non-idempotent part \(L^2+L\) supported on \(S\) while simultaneously satisfying the two intertwining equations and \(UV^T=0\).
+- idempotent_diagonal_elimination.md
+- mixed_defect_quotient_reduction.md
+- gram_commutant_lemma.md
+- complete_four_strand_locality.md
 
-No such theorem is proved here. In particular, the local window lemma is not being extrapolated to all four-edge subsets without a global consistency argument, and the invariant-subspace statement is not claimed to force \(L^2=L\) on the whole mixed space.
+No implication from this one family of window clauses to a global contradiction is claimed. No bounded-length exclusion is being presented as a uniform proof.
