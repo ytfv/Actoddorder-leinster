@@ -100,3 +100,36 @@ It reproduces the four reported residues exactly:
 - \((2,5,10,14,16,18)\), pattern \((1,1,9,9,0,0)\): \(3\).
 
 All four are nonzero modulo 19, so these four specific leading-residue tuples cannot lift. The verifier is now in CI. This independently checks the final four tuple calculations, but it does **not** independently reproduce the earlier specialist reductions of the other branches among the thirteen \(H_3\)-unit supports; those remain conditional on their separate proofs.
+
+
+## S1 corrected terminal-residual audit — 29 December 2026
+
+A new exact finite-field verifier, degree20_seven_S1_corrected_resultant_audit.py,
+checks the specialist-reported nonzero-chart terminal arithmetic using
+\[
+P(Z)=2Z^{17}+Z-3.
+\]
+This is not the older \(Z^{17}+Z-2\) polynomial: their gcd over
+\(\mathbb F_{19}\) is \(Z-1\). The verifier reconstructs the recurrence
+Taylor data, checks the factorization and multiplicities of \(P\), and
+computes a degree-34 resultant coprime to \(P\) for the specialized
+quadratic centroid condition. It includes the zero leading-residue cases
+in the finite residue-pair check.
+
+**Proof boundary:** this independently verifies only the conditional
+finite arithmetic. The program takes the proposed residual polynomial
+and the reduction \(c=d=e=a,\ L=2\) as inputs; it does not derive a
+common integral local polynomial for the roots of the different Hasse
+derivatives, nor prove the root-lifting/correction argument needed to
+promote the residue calculation to characteristic zero. A simple root
+of a proposed residual polynomial gives exact coincidence only after
+the common-polynomial bridge is established. The earlier shortcut
+\(f(1+aZ)\) is invalid for this purpose because the witness values are
+roots of different Hasse derivatives, not automatically roots of \(f\).
+
+The specialist-reported \(a=0\) branch (eight exceptional patterns,
+higher-order correction elimination, and the prime-17 endpoint) also
+still lacks a self-contained executable reproduction. Accordingly,
+**S1 remains unresolved**; this update does not increase the number of
+support masks certified as eliminated, and it does not establish a
+degree-20 or full Casas–Alvero theorem.
