@@ -145,6 +145,20 @@ def check_identity(
     return total == {(0, 0): 1}
 
 
+def is_prime(value: int) -> bool:
+    """Check primality using trial division; the verifier needs a field modulus."""
+    if value < 2:
+        return False
+    if value % 2 == 0:
+        return value == 2
+    divisor = 3
+    while divisor * divisor <= value:
+        if value % divisor == 0:
+            return False
+        divisor += 2
+    return True
+
+
 def read_table(path: Path) -> dict[tuple[int, int, int], int]:
     with path.open(newline="", encoding="utf-8") as handle:
         rows = list(csv.DictReader(handle))
@@ -154,10 +168,17 @@ def read_table(path: Path) -> dict[tuple[int, int, int], int]:
     ]
     if actual != supports:
         raise ValueError("prime table must contain every support once in order")
-    return {
+    table = {
         (int(row["m1"]), int(row["m2"]), int(row["m3"])): int(row["prime"])
         for row in rows
     }
+    for support, prime in table.items():
+        if not is_prime(prime):
+            raise ValueError(
+                f"modulus {prime} for support {support} is not prime; "
+                "the certificate must be checked over a finite field"
+            )
+    return table
 
 
 def verify_all(table_path: Path, certificate_path: Path) -> int:
