@@ -13,6 +13,114 @@ sign calculation showing K > 0 and L < 0 in every degree.
 
 namespace Leinster.CasasAlvero
 
+/-- A binomial coefficient is at least its upper index whenever the
+lower index is strictly between zero and the upper index. -/
+theorem choose_ge_n_of_le_half (n k : ℕ)
+    (hk1 : 1 ≤ k) (hkhalf : k ≤ n / 2) :
+    n ≤ Nat.choose n k := by
+  revert hk1 hkhalf
+  induction k with
+  | zero =>
+      intro hk1 _
+      omega
+  | succ k ih =>
+      intro hk1 hkhalf
+      by_cases hk0 : k = 0
+      · subst k
+        simpa using (le_rfl n)
+      · have hprev : n ≤ Nat.choose n k :=
+          ih (by omega) (by omega)
+        have hstep : Nat.choose n k ≤ Nat.choose n (k + 1) :=
+          Nat.choose_le_succ_of_lt_half_left (by omega)
+        exact hprev.trans hstep
+
+/-- For every interior binomial coefficient, choose n k is at least n. -/
+theorem choose_ge_n_of_between (n k : ℕ)
+    (hk1 : 1 ≤ k) (hkn : k < n) :
+    n ≤ Nat.choose n k := by
+  by_cases hhalf : k ≤ n / 2
+  · exact choose_ge_n_of_le_half n k hk1 hhalf
+  · have hnk1 : 1 ≤ n - k := by omega
+    have hnkhalf : n - k ≤ n / 2 := by omega
+    rw [Nat.choose_symm (Nat.le_of_lt hkn)]
+    exact choose_ge_n_of_le_half n (n - k) hnk1 hnkhalf
+
+/-- Cast of a natural binomial coefficient into the rationals. -/
+def chooseQ (n k : ℕ) : ℚ := Nat.choose n k
+
+/-- The actual binomial data from a support triple satisfies all four
+multiplicative identities and the three lower bounds needed by the
+equal-witness sign lemma. -/
+theorem equalWitnessBinomialSignReduction (d a b c : ℕ)
+    (ha : 2 ≤ a) (hab : a < b) (hbc : b < c) (hcd : c < d) :
+    0 < 1 - chooseQ d b + chooseQ d c * (chooseQ c b - 1) ∧
+      -chooseQ d a + chooseQ d b * chooseQ b a +
+        chooseQ d c * (chooseQ c a - chooseQ c b * chooseQ b a) < 0 := by
+  let A : ℚ := chooseQ d a
+  let B : ℚ := chooseQ d b
+  let C : ℚ := chooseQ d c
+  let p : ℚ := chooseQ b a
+  let q : ℚ := chooseQ c a
+  let r : ℚ := chooseQ c b
+  let U : ℚ := chooseQ (d - a) (b - a)
+  let V : ℚ := chooseQ (d - a) (c - a)
+  let W : ℚ := chooseQ (d - b) (c - b)
+  let S : ℚ := chooseQ (c - a) (b - a)
+  change 0 < 1 - B + C * (r - 1) ∧
+    -A + B * p + C * (q - r * p) < 0
+
+  have hIds := choose_quadruple_identities d a b c
+    (Nat.le_of_lt hab) (Nat.le_of_lt hbc) (Nat.le_of_lt hcd)
+  rcases hIds with ⟨hBp0, hCq0, hCr0, hVS0⟩
+  have hBp : B * p = A * U := by
+    simpa [A, B, p, U, chooseQ] using hBp0
+  have hCq : C * q = A * V := by
+    simpa [A, C, q, V, chooseQ] using hCq0
+  have hCr : C * r = B * W := by
+    simpa [B, C, r, W, chooseQ] using hCr0
+  have hVS : V * S = U * W := by
+    simpa [U, V, W, S, chooseQ] using hVS0
+
+  have hA : 0 < A := by
+    dsimp [A, chooseQ]
+    exact_mod_cast (Nat.choose_pos (show a ≤ d by omega))
+  have hB : 0 < B := by
+    dsimp [B, chooseQ]
+    exact_mod_cast (Nat.choose_pos (show b ≤ d by omega))
+  have hU : 0 < U := by
+    dsimp [U, chooseQ]
+    exact_mod_cast (Nat.choose_pos (show b - a ≤ d - a by omega))
+
+  have hWnat : 2 ≤ Nat.choose (d - b) (c - b) := by
+    have hlow : 2 ≤ d - b := by omega
+    have hchoose : d - b ≤ Nat.choose (d - b) (c - b) :=
+      choose_ge_n_of_between (d - b) (c - b) (by omega) (by omega)
+    exact hlow.trans hchoose
+  have hW : 2 ≤ W := by
+    dsimp [W, chooseQ]
+    exact_mod_cast hWnat
+
+  have hrnat : 4 ≤ Nat.choose c b := by
+    have hlow : 4 ≤ c := by omega
+    have hchoose : c ≤ Nat.choose c b :=
+      choose_ge_n_of_between c b (by omega) (by omega)
+    exact hlow.trans hchoose
+  have hr : 4 ≤ r := by
+    dsimp [r, chooseQ]
+    exact_mod_cast hrnat
+
+  have hSnat : 2 ≤ Nat.choose (c - a) (b - a) := by
+    have hlow : 2 ≤ c - a := by omega
+    have hchoose : c - a ≤ Nat.choose (c - a) (b - a) :=
+      choose_ge_n_of_between (c - a) (b - a) (by omega) (by omega)
+    exact hlow.trans hchoose
+  have hS : 2 ≤ S := by
+    dsimp [S, chooseQ]
+    exact_mod_cast hSnat
+
+  exact equalWitnessCoefficientSigns A B C p q r U V W S
+    hA hB hU hW hr hS hBp hCq hCr hVS
+
 /-- Multiplicativity of binomial coefficients:
 \(\binom d b\binom b a=\binom d a\binom{d-a}{b-a}\). -/
 theorem choose_mul_choose_identity (d a b : ℕ)
