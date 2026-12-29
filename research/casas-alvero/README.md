@@ -23,13 +23,13 @@ The p=5 enumerator leaves 3,724 necessary residue-cluster profiles after imposin
 
 - Jandhyala's December 2026 preprint gives the degree-20 per-root multiplicity bound six by a computer-assisted analysis and supplies the p-adic integral normalisation used in the centroid argument.
 - Laterveer and Ounaïes prove that any hypothetical Casas–Alvero counterexample has at least five distinct roots.
-- Marashdeh's 2026 preprint proves, among other structural restrictions, that a hypothetical counterexample has at least three recycled roots.
+- Marashdeh's 2026 preprint gives a general lower bound of three recycled roots. Massri's degree-20 result excludes the case of exactly three, so any degree-20 counterexample would require at least four recycled roots.
 
 These are external results, not theorems proved by this repository. In particular, the Jandhyala multiplicity cap and valuation normalisation have not yet been formalised here.
 
 ## Immediate proof gap
 
-The p=5 profile sieve does not couple the 3,724 partitions to the full labelled witness assignment. Jandhyala's detailed degree-20 witness tables in Sections 5–9 concern a selected root of multiplicity at least seven, so those tables cannot simply be applied to the centroid branch, whose selected root has multiplicity one. A new simple-centroid witness analysis, or a different global obstruction, is still required.
+The p=5 profile sieve does not couple the 3,724 partitions to the full labelled witness assignment or enforce the independent requirement that at least four distinct roots occur among the derivative witnesses. Jandhyala's detailed degree-20 witness tables in Sections 5–9 concern a selected root of multiplicity at least seven, so those tables cannot simply be applied to the centroid branch, whose selected root has multiplicity one. A new simple-centroid witness analysis, or a different global obstruction, is still required.
 
 ## Reproducible checks
 
