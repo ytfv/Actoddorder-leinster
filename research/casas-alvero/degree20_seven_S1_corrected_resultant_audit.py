@@ -12,7 +12,6 @@ import degree20_seven_no18_initial_audit as initial
 
 P = 19
 SUPPORT = (3, 4, 10, 12, 14, 15, 19)
-L = 2  # From the nonzero-branch residual reduction in the companion note.
 
 
 def trim(a):
