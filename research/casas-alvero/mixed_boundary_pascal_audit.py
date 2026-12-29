@@ -46,7 +46,7 @@ def all_subsets(items):
         yield from combinations(items, size)
 
 
-def audit(max_degree=12):
+def audit(max_degree=14):
     totals = {}
     for n in range(2, max_degree + 1):
         checked = violations = 0
@@ -91,7 +91,7 @@ def check_sharp_examples(max_degree=20):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--max-degree", type=int, default=12)
+    parser.add_argument("--max-degree", type=int, default=14)
     args = parser.parse_args()
     result = audit(args.max_degree)
     for n, (checked, violations) in result.items():
