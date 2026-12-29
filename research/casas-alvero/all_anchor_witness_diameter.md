@@ -136,11 +136,11 @@ D_\infty(W_\alpha)\le
 \]
 Thus, at each complex embedding,
 \[
-\frac{1}{6n}D_\infty(\mathrm{Roots}(f))
+\frac{\log2}{4n}D_\infty(\mathrm{Roots}(f))
 \le D_\infty(W_\alpha)
 \le\varepsilon_{n,\delta}D_\infty(\mathrm{Roots}(f)).
 \]
-The variance estimate is stronger as an upper concentration bound when \(\delta\ll n\). It is complementary to (6), not a height upper bound.
+The variance estimate is stronger as an upper concentration bound when \(\delta\ll n\). It is complementary to (7), not a height upper bound.
 
 ## 4. Product-formula consequence
 
@@ -153,7 +153,7 @@ h_{\rm diam}(S)=\sum_v\frac{n_v}{[L:\mathbb Q]}\log D_S(v),\quad n_v=[L_v:\mathb
 Here the local base field is \(\mathbb Q_p\) at a finite place and \(\mathbb R\) at an archimedean place (so a complex place has \(n_v=2\)). The diameter is positive at every place when \(S\) contains two distinct algebraic numbers. The finite-place equality and archimedean estimate (6), whose archimedean weights sum to one, imply
 \[
 \boxed{0\leq h_{\rm diam}(\mathrm{Roots}(f))
--h_{\rm diam}(W_\alpha)\leq\log(4n/\log2).} \tag{7}
+-h_{\rm diam}(W_\alpha)\leq\log(4n/\log2).} \tag{8}
 \]
 Thus the p-adic lower bounds in padic_cluster_depths.md transfer, up to an additive \(\log(4n/\log2)\), to the height of at most \(\delta+1\) explicitly selected derivative witnesses.
 
@@ -177,7 +177,7 @@ L_{\rm one}\le
 =\frac{2\log\operatorname{rad}(n)}n
 \leq\frac{2\log n}{n}.
 \]
-This estimate concerns only the displayed single-threshold term. The stronger layered cluster-depth estimate is audited separately in witness_diameter_height_scale_audit.md, where it is shown to remain below \(\log(4n/\log2)\), the full loss allowed by (7). Neither lower bound supplies the missing upper bound for the root-diameter height. A successful height argument needs stronger local information that interacts with the marked witnesses, not just a better constant in (6).
+This estimate concerns only the displayed single-threshold term. The stronger layered cluster-depth estimate is audited separately in witness_diameter_height_scale_audit.md, where it is shown to remain below \(\log(4n/\log2)\), the full loss allowed by (8). Neither lower bound supplies the missing upper bound for the root-diameter height. A successful height argument needs stronger local information that interacts with the marked witnesses, not just a better constant in (6).
 
 ## 5. Ideal-theoretic reformulation
 
