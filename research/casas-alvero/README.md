@@ -5,7 +5,8 @@ The unrestricted characteristic-zero Casas–Alvero conjecture remains open. Thi
 ## Current formal interface
 
 - [Basic.lean](../../Leinster/CasasAlvero/Basic.lean) defines the characteristic-zero root-witness property and the conjecture statement.
-- [P5Quartic.lean](../../Leinster/CasasAlvero/P5Quartic.lean) formalises the degree-20 p=5 quartic classification over `ZMod 5`, using exact resultants to encode common factors over the algebraic closure.\n- [ModularSupport.lean](../../Leinster/CasasAlvero/ModularSupport.lean) formalises Lucas-based coefficient vanishing and the degree-20 characteristic-19 centred shape; it also proves that the centred order-19 witness is simple when the reduction has a nonzero root.
+- [P5Quartic.lean](../../Leinster/CasasAlvero/P5Quartic.lean) formalises the degree-20 p=5 quartic classification over `ZMod 5`, using exact resultants to encode common factors over the algebraic closure.
+- [ModularSupport.lean](../../Leinster/CasasAlvero/ModularSupport.lean) formalises Lucas-based coefficient vanishing and the degree-20 characteristic-19 centred shape; it also proves that the centred order-19 witness is simple when the reduction has a nonzero root.
 
 ## Degree-20 p=5 branch
 
@@ -27,7 +28,8 @@ From the repository root:
 
 ~~~sh
 lake env lean Leinster/CasasAlvero/Basic.lean
-lake env lean Leinster/CasasAlvero/P5Quartic.lean\nlake build Leinster.CasasAlvero.ModularSupport
+lake env lean Leinster/CasasAlvero/P5Quartic.lean
+lake build Leinster.CasasAlvero.ModularSupport
 python -m py_compile research/casas-alvero/degree20_p5_multiplicity_profiles.py
 python research/casas-alvero/degree20_p5_multiplicity_profiles.py
 ~~~
