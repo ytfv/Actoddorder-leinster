@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Exact local audit of the exceptional m=6, r=7 centroid branch.
+"""Audit the exceptional m=6, r=7 first-slope centroid equation.
 
-This is a necessary-condition reduction, not a characteristic-zero exclusion.
-It uses the repository's exact p=19 centroid polynomial and p=5 label sieve.
+This records exact finite-field data and a valid first-slope consequence. It
+does not claim a higher-scale lift or exclude any p=5 label pattern.
 """
 from __future__ import annotations
 
@@ -24,12 +24,6 @@ EXPECTED_LABELS = {
     (0, -1, 0, 0),
     (0, -1, 1, 1),
 }
-EXPECTED_SURVIVORS = {
-    (0, 0, 0, 0),
-    (0, 0, 1, 1),
-    (0, 1, 0, -1),
-    (0, -1, 0, 0),
-}
 
 
 def homogeneous_part(polynomial, degree: int):
@@ -41,7 +35,7 @@ def homogeneous_part(polynomial, degree: int):
 
 
 def set_variable_zero(polynomial, position: int):
-    """Specialise one variable to zero, retaining the original exponent tuple."""
+    """Formal specialization only; this does not assert an actual root is 0."""
     return {
         monomial: coefficient
         for monomial, coefficient in polynomial.items()
@@ -70,23 +64,30 @@ def analyse() -> dict:
     if variables != [15, 16, 17, 18]:
         raise AssertionError(f"unexpected free variables: {variables}")
 
+    # The actual first nonzero homogeneous part is
+    # Q2 = y17^2 + 17*y17*y18.
     Q2 = homogeneous_part(E, 2)
     expected_Q2 = {(0, 0, 1, 1): 17, (0, 0, 2, 0): 1}
     if Q2 != expected_Q2:
         raise AssertionError(f"wrong quadratic initial form: {Q2}")
 
-    E_y17_zero = set_variable_zero(E, 2)
-    Q3 = homogeneous_part(E_y17_zero, 3)
+    # These are exact coefficients after formal specialisation. They are
+    # recorded for future lifting work, but cannot be used as implications
+    # until the positive-valuation inner root is treated.
+    E_y17_formally_zero = set_variable_zero(E, 2)
+    Q3_formal = homogeneous_part(E_y17_formally_zero, 3)
     expected_Q3 = {(0, 2, 0, 1): 16, (0, 3, 0, 0): 1}
-    if Q3 != expected_Q3:
-        raise AssertionError(f"wrong cubic initial form: {Q3}")
+    if Q3_formal != expected_Q3:
+        raise AssertionError(f"wrong formal cubic: {Q3_formal}")
 
-    E_y16_y17_zero = set_variable_zero(E_y17_zero, 1)
-    Q4 = homogeneous_part(E_y16_y17_zero, 4)
+    E_y16_y17_formally_zero = set_variable_zero(E_y17_formally_zero, 1)
+    Q4_formal = homogeneous_part(E_y16_y17_formally_zero, 4)
     expected_Q4 = {(3, 0, 0, 1): 12, (4, 0, 0, 0): 16}
-    if Q4 != expected_Q4:
-        raise AssertionError(f"wrong quartic initial form: {Q4}")
+    if Q4_formal != expected_Q4:
+        raise AssertionError(f"wrong formal quartic: {Q4_formal}")
 
+    # First-scale residues are 0 or in mu_12. If y17 were nonzero, Q2=0
+    # would force y17/y18=2, but 2 is not a 12th root of unity.
     forbidden_ratio_powers = {a: pow(a, 12, P) for a in (2, 3, 4)}
     if forbidden_ratio_powers != {2: 11, 3: 11, 4: 7}:
         raise AssertionError(forbidden_ratio_powers)
@@ -99,44 +100,34 @@ def analyse() -> dict:
     if len(p5_labels) != 8 or set(p5_labels) != EXPECTED_LABELS:
         raise AssertionError(f"unexpected p=5 label census: {p5_labels}")
 
-    survivors = {
-        labels for labels in p5_labels if len(set(labels[:3])) <= 2
-    }
-    eliminated = set(p5_labels) - survivors
-    if survivors != EXPECTED_SURVIVORS or len(eliminated) != 4:
-        raise AssertionError(
-            f"unexpected cluster-filter result: survivors={survivors}, "
-            f"eliminated={eliminated}"
-        )
-
     return {
         "multiplicity": M,
         "first_unit_index": R,
         "r7_patterns_in_two_prime_sieve": len(r7_rows),
         "unique_nonlinear_pattern": list(EXCEPTIONAL_J),
-        "p5_label_patterns_before_cluster_filter": len(p5_labels),
-        "p5_label_patterns_after_cluster_filter": len(survivors),
-        "p5_label_patterns_excluded": len(eliminated),
-        "surviving_witness_labels_15_to_18": [
-            list(x) for x in sorted(survivors)
+        "first_scale_conclusion": "the order-17 witness has zero first-scale residue",
+        "p5_label_patterns": len(p5_labels),
+        "p5_label_patterns_excluded": 0,
+        "p5_witness_labels_15_to_18": [
+            list(x) for x in sorted(set(p5_labels))
         ],
-        "excluded_witness_labels_15_to_18": [
-            list(x) for x in sorted(eliminated)
-        ],
+        "formal_Q3_after_setting_y17_zero": Q3_formal,
+        "formal_Q4_after_setting_y17_y16_zero": Q4_formal,
         "forbidden_ratio_twelfth_powers_mod_19": forbidden_ratio_powers,
+        "warning": "Formal specialisations Q3 and Q4 are not higher-scale implications.",
     }
 
 
 def main() -> None:
     result = analyse()
     print("Degree-20 multiplicity-six r=7 exceptional quadratic audit")
-    print("Exact finite computation; the Newton-cluster transfer is a separate hypothesis.")
+    print("Exact finite computation; no p=5 labels are excluded by this first-slope test.")
     print(f"r=7 cases in the two-prime sieve: {result['r7_patterns_in_two_prime_sieve']}")
-    print(f"p=5 label patterns: {result['p5_label_patterns_before_cluster_filter']}")
-    print(f"patterns left by the two-root cluster condition: {result['p5_label_patterns_after_cluster_filter']}")
-    print(f"patterns excluded: {result['p5_label_patterns_excluded']}")
-    for labels in result["surviving_witness_labels_15_to_18"]:
-        print("surviving (s15,s16,s17,s18):", tuple(labels))
+    print(f"p=5 label patterns retained: {result['p5_label_patterns']}")
+    print("valid first-slope conclusion:", result["first_scale_conclusion"])
+    print(result["warning"])
+    for labels in result["p5_witness_labels_15_to_18"]:
+        print("compatible (s15,s16,s17,s18):", tuple(labels))
 
 
 if __name__ == "__main__":
