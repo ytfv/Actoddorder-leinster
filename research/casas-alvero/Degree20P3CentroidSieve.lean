@@ -161,12 +161,6 @@ theorem p3_last_profile_patterns :
     ([9, 11], 11) ∈ p3Patterns [1, 1, 2, 5, 5, 6] := by
   decide +kernel
 
-/-- For X^11 (X-1)^9, the order-11 Hasse derivative is nonzero at both
-roots: the endpoint coefficients are binom(9,9) and binom(11,9). -/
-theorem p3_two_block_11_9_fails :
-    Nat.choose 9 9 % 3 ≠ 0 ∧ Nat.choose 11 9 % 3 ≠ 0 := by
-  norm_num
-
 /-- Exact endpoint test for f(X) = X^a (X - 1)^b in characteristic 3.
 
 For Hasse order k, the coefficient at the root 0 is zero exactly when
@@ -177,9 +171,23 @@ indices come directly from
 def p3TwoBlockEndpointOK (a b : Nat) : Bool :=
   (List.range (a + b - 1)).all (fun i =>
     let k := i + 1
-    (k < a || Nat.choose b (k - a) % 3 == 0) ||
-      (k < b || Nat.choose a (k - b) % 3 == 0))
+    (decide (k < a) || Nat.choose b (k - a) % 3 == 0) ||
+      (decide (k < b) || Nat.choose a (k - b) % 3 == 0))
 
+/-- At Hasse order 11 for X^11 (X-1)^9, the endpoint coefficients
+are (-1)^9 * choose(9,0) at 0 and choose(11,2) at 1; both are
+nonzero modulo 3. -/
+theorem p3_two_block_11_9_order11_nonzero :
+    Nat.choose 9 0 % 3 ≠ 0 ∧ Nat.choose 11 2 % 3 ≠ 0 := by
+  norm_num
+
+/-- The exact endpoint test rejects X^11 (X-1)^9. -/
+theorem p3_two_block_11_9_fails :
+    p3TwoBlockEndpointOK 11 9 = false := by
+  decide +kernel
+
+/-- The surviving reduction X^2 (X-1)^18 really is Hasse-CA at its
+two endpoints in characteristic 3. -/
 theorem p3_two_block_2_18_is_hasseCA_at_endpoints :
     p3TwoBlockEndpointOK 2 18 = true := by
   decide +kernel
@@ -188,6 +196,7 @@ theorem p3_two_block_2_18_is_hasseCA_at_endpoints :
 #print axioms p3_patterns_are_classified
 #print axioms p3_first_six_force_9_11
 #print axioms p3_last_profile_patterns
+#print axioms p3_two_block_11_9_order11_nonzero
 #print axioms p3_two_block_11_9_fails
 #print axioms p3_two_block_2_18_is_hasseCA_at_endpoints
 
