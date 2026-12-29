@@ -59,3 +59,26 @@ F(u,v)=\frac{(p-3)(p-4)}{30(p+1)}
 \]
 At \(u=v=1\), \(F(1,1)=p(p-1)/(3(p+1))\), valuation 1. The \(u\)-partial at (1,1) is \(2p-4\), a p-unit, while the \(v\)-partial vanishes exactly. If \(u\ne1\), its linear term has unique minimum valuation \(1/5\), contradiction, since all remaining terms have valuation at least \(2/5\). Thus \(u=1\). If \(v\ne1\), the quadratic coefficient in \(v-1\) is \(-2(p-3)\), a unit, giving unique minimum valuation \(2/5\), contradiction. So \(u=v=1\), but the exact \(F(1,1)\ne0\). This verifies a nontrivial higher-lift obstruction in the maximal-M1 branch. Other multiplicities below \(p-5\) remain open for this support.
 
+
+
+## Exact first-scale structure and deeper residual descent
+
+For holes \(\{2,3,6\}\), let \(Q(y)=\prod_{p\text{ unit roots}}\bigl(y-(\beta_i-1)\bigr)\), so \(f(1+y)=(1+y)Q(y)\). Write \(a_k=(-1)^k E_k\) for Q coefficients, \(b_m=\binom nm D_m(1)=a_m+a_{m-1}\) for f coefficients, with outside indices set to zero. Root 1 is repeated, so \(a_p=a_{p-1}=0\). For \(m\ge7\), integral recurrence around the witness at \(w_m\) gives
+\[
+v(D_m(1))\ge(m-6)\delta,\quad
+a_k=\sum_{m=k+1}^{p-1}(-1)^{m-k-1}b_m,\quad
+v(a_k)\ge1+(k-5)\delta\quad(6\le k\le p-2).
+\]
+For \(k\le5\), \(v(a_k)\ge1\), and \(v(a_5)=1\) by the prefix identity. If \(\delta<1/5\), all \(a_k\) have valuation strictly greater than \(k\delta\), contradicting the existence of a root at that minimum valuation by rescaling. Hence \(\delta=1/5\). The Newton face has horizontal length exactly 5 (coefficients beyond 5 have valuation above their first-face comparison: the strict version follows because \(v(a_k)>k/5\), see terminal-witness argument and Newton residual); five minimal roots are simple and have scaled \(\mu_5\) directions. This step requires the prefix coefficients beyond 5 to have \(v(a_k)>1\), and the exact maximal face must be checked: the prior nonstrict lower bound alone allows equality \(v(a_k)=k/5\) for \(k>5\). Retain this caution until the full strict-face argument is independently reconstructed.
+
+If exactly five minimal roots are established, then \(v(D_m(1))>(m-6)/5\) for m≥7. In the Taylor identity for \(D_m(w_m)=0\), if \(w_m-1\) attained \(1/5\), the \(j=6\) term \(\binom m6D_6(1)(w_m-1)^{m-6}\) is the sole minimum, contradiction. Therefore every terminal witness is deeper.
+
+In that case write \(Q=P_5 R\), five minimal factors and degree \(d=p-5\) deeper factors. If \(R\ne y^d\), choose \(\alpha\) the minimum finite valuation of deeper roots and a scale \(\pi\) of valuation \(\alpha\). Then
+\[
+S(z)=f(1+\pi z)/(P_5(0)\pi^d)
+=(1+\pi z)\frac{P_5(\pi z)}{P_5(0)}\frac{R(\pi z)}{\pi^d}
+\]
+is integral and reduces to the monic degree-d deeper factor. The first two factors reduce to 1. For each derivative order \(j=1,\ldots,d-1\), its original common witness \(w_{n-j}\) is deeper, so affine scaling and reduction preserve the Hasse incidence. The reduction is nonmonomial (root0 from the repeated witness1, and a nonzero unit root from the minimal deeper distance). Thus \(p\) is a bad characteristic for degree \(p-5\). This does not give a contradiction on its own: e.g. in characteristic 19, degree14 \(X^{14}-X^8\) is Hasse-CA since \(\binom{14}{6}=1\) mod19, and similarly other bad primes exist.
+
+Conditional on the strict-face step, this argument generalizes to largest hole h<p with \(L=h-1\), nonzero prefix at h−1 and zero prefix at h. The terminal run gives the same backward valuation estimate; the small cluster degree becomes p−L. If no deeper distinct root remains, the total root-label count is bounded by L+2, and effective bounded-root finiteness excludes all sufficiently large p with fixed L. Otherwise the deeper reduction supplies a nonmonomial degree p−L model in characteristic p. These are structural reductions, not an unrestricted proof.
+
