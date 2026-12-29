@@ -99,6 +99,8 @@ Thus this f has a double boundary root at 0, three simple positive roots of g (a
 
 It is not a Casas–Alvero counterexample: the middle derivative order is missing. It is an exact counterexample to the shortcut “one high derivative sharing a root with g is impossible,” and shows why the *entire consecutive witness family* in (3) must be used.
 
+It also defeats a centroid-only shortcut. The two roots of h' are \(1\pm\sqrt{(6-s_0)/10}\), both positive. Choose c_0 to be the positive common root of g and h, c_1 to be either root of h', and c_2=1. Then h^(s)(c_s)=0 for s=0,1,2 and all three marked nodes are positive, while g(c_2)=0; nevertheless g(c_1)\ne0. Thus even the full Abel–Goncharov derivative sequence plus the centroid root equation alone is insufficient: the root-value equations g(c_s)=0 at *every* marked node are essential.
+
 ## 4. Exact marked-witness recurrence
 
 The boundary normalization gives a triangular system with no conjectural step. Write
