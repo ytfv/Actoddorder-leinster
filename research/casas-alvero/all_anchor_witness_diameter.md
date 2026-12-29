@@ -6,7 +6,7 @@
 
 Let \(K\) be a characteristic-zero splitting field with a non-Archimedean absolute value satisfying \(|m|\leq1\) for every integer \(m\). Let \(f\in K[X]\) be monic of degree \(n\), and choose a complete labelled witness list
 \[
-w_k\in K,\qquad H_k f(w_k)=0\quad(1\leq k<n),
+w_k\in K,\qquad f(w_k)=H_k f(w_k)=0\quad(1\leq k<n),
 \]
 where \(H_k\) is the \(k\)-th Hasse derivative. Since \(f(w_k)=0\), every \(w_k\) is a root of \(f\).
 
@@ -105,9 +105,9 @@ For the small skeleton \(W_\alpha\) above, \(\alpha\in W_\alpha\), so (6) applie
 
 Let \(L\) be a number field containing the roots and witnesses. For a finite set \(S\subset L\) with at least two elements write \(D_S(v)=\operatorname{diam}_v(S)\), and define its homogeneous diameter height by
 \[
-h_{\rm diam}(S)=\sum_v\frac{[L_v:\mathbb Q_v]}{[L:\mathbb Q]}\log D_S(v).
+h_{\rm diam}(S)=\sum_v\frac{n_v}{[L:\mathbb Q]}\log D_S(v),\quad n_v=[L_v:\mathbb Q_v],
 \]
-The diameter is positive at every place when \(S\) contains two distinct algebraic numbers. The finite-place equality and archimedean estimate (6), whose archimedean weights sum to one, imply
+Here the local base field is \(\mathbb Q_p\) at a finite place and \(\mathbb R\) at an archimedean place (so a complex place has \(n_v=2\)). The diameter is positive at every place when \(S\) contains two distinct algebraic numbers. The finite-place equality and archimedean estimate (6), whose archimedean weights sum to one, imply
 \[
 \boxed{0\leq h_{\rm diam}(\mathrm{Roots}(f))
 -h_{\rm diam}(W_\alpha)\leq\log(8n).} \tag{7}
