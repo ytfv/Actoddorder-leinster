@@ -1,0 +1,16 @@
+n=2: 2 patterns; 1 violating patterns have positive Pascal minors
+n=3: 10 patterns; 5 violating patterns have positive Pascal minors
+n=4: 34 patterns; 17 violating patterns have positive Pascal minors
+n=5: 98 patterns; 49 violating patterns have positive Pascal minors
+n=6: 258 patterns; 129 violating patterns have positive Pascal minors
+n=7: 642 patterns; 321 violating patterns have positive Pascal minors
+n=8: 1538 patterns; 769 violating patterns have positive Pascal minors
+n=9: 3586 patterns; 1793 violating patterns have positive Pascal minors
+n=10: 8194 patterns; 4097 violating patterns have positive Pascal minors
+n=11: 18434 patterns; 9217 violating patterns have positive Pascal minors
+n=12: 40962 patterns; 20481 violating patterns have positive Pascal minors
+n=13: 90114 patterns; 45057 violating patterns have positive Pascal minors
+n=14: 196610 patterns; 98305 violating patterns have positive Pascal minors
+total patterns: 360482
+total positive-minor certificates: 180241
+sharp X^n-X^u examples: 190
