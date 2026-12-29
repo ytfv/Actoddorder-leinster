@@ -49,10 +49,13 @@ class Degree20SixRootProfileSweepTests(unittest.TestCase):
     def test_profile14_chart_assignment_counts(self):
         chart_one = (1, 1, 1, 1, 2, 14)
         chart_two = (1, 2, 1, 1, 1, 14)
+        chart_three = (1, 14, 1, 1, 1, 2)
         self.assertEqual(len(canonical_witness_assignments(chart_one)), 776)
         self.assertEqual(len(valid_witness_assignments(chart_one)), 776)
         self.assertEqual(len(canonical_witness_assignments(chart_two)), 371)
         self.assertEqual(len(valid_witness_assignments(chart_two)), 371)
+        self.assertEqual(len(canonical_witness_assignments(chart_three)), 371)
+        self.assertEqual(len(valid_witness_assignments(chart_three)), 371)
 
     def test_full_frontier_count_is_exact(self):
         summary = enumeration_summary()
