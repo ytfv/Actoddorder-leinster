@@ -8,6 +8,7 @@ on:
       - "Leinster/CasasAlvero/support_three_witness_bezout_certificates.py"
       - "Leinster/CasasAlvero/verify_support_three_witness_bezout_certificates.py"
       - "Leinster/CasasAlvero/test_support_three_witness_bezout_certificates.py"
+      - ".github/workflows/casas-alvero-support-three-bezout.yml"
   pull_request:
     branches:
       - main
@@ -16,6 +17,7 @@ on:
       - "Leinster/CasasAlvero/support_three_witness_bezout_certificates.py"
       - "Leinster/CasasAlvero/verify_support_three_witness_bezout_certificates.py"
       - "Leinster/CasasAlvero/test_support_three_witness_bezout_certificates.py"
+      - ".github/workflows/casas-alvero-support-three-bezout.yml"
 
 jobs:
   support-three-bezout:
