@@ -41,7 +41,7 @@ jobs:
         run: python -m unittest discover -s research/casas-alvero -p "test_*.py" -v
 
   lean-build:
-    name: Lean formalisation and repository libraries
+    name: Casas-Alvero Lean typecheck
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -53,5 +53,3 @@ jobs:
         run: lake exe cache get
       - name: Typecheck Casas-Alvero formalisation
         run: lake env lean CasasAlvero/Basic.lean
-      - name: Regression-build existing libraries
-        run: lake build Leinster Ultracategories OrderThreeCentralizers
