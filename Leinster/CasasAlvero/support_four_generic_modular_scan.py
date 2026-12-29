@@ -6,11 +6,15 @@ A maximum-weight matching in each Sylvester matrix bounds the z-degree.
 Interpolate over GF(p) at points where Delta(z) != 0, then inspect the
 modular gcd away from z*Delta.
 
-IMPORTANT: this is a screening computation, NOT by itself a
-characteristic-zero exclusion. A common characteristic-zero factor could
-exceptionally collapse onto a factor of z*Delta modulo this prime. Any
-positive conclusion still needs an exact Bezout/lifting argument or a
-rigorous bad-prime bound.
+IMPORTANT: a modular gcd supported on z*Delta is only a screen by itself:
+a characteristic-zero factor could exceptionally reduce onto the singular
+locus modulo this prime.  The scan now also computes an exact lifting test.
+For each irreducible q | z*Delta, a minimum-weight Sylvester matching gives
+a rigorous lower bound on ord_q of each resultant.  Their common product is
+an exact characteristic-zero divisor of both resultants.  If its degree is
+preserved modulo p and it equals the complete modular gcd, the row is
+upgraded to an exact Q[z] gcd certificate by degree preservation and Gauss'
+lemma.  Rows without that flag remain screening data, not exclusions.
 """
 from __future__ import annotations
 
