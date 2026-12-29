@@ -61,6 +61,41 @@ def two_block_is_CA(a,b):
             return False
     return True
 
+
+def poly_mul_mod3(a, b):
+    out = [0] * (len(a) + len(b) - 1)
+    for i, x in enumerate(a):
+        for j, y in enumerate(b):
+            out[i + j] = (out[i + j] + x * y) % P
+    return out
+
+
+def poly_pow_mod3(a, n):
+    out = [1]
+    for _ in range(n):
+        out = poly_mul_mod3(out, a)
+    return out
+
+
+def hasse_eval_mod3(coeffs, k, root):
+    """Evaluate the kth Hasse derivative using coefficient extraction."""
+    return sum(
+        c * comb(j, k) * pow(root, j - k, P)
+        for j, c in enumerate(coeffs) if j >= k
+    ) % P
+
+
+def three_block_1_9_10_is_CA():
+    """Check X^9 (X-1) (X+1)^10 at roots 0, 1, -1 in F_3."""
+    f = poly_mul_mod3(
+        poly_mul_mod3([0] * 9 + [1], [-1 % P, 1]),
+        poly_pow_mod3([1, 1], 10),
+    )
+    return all(
+        any(hasse_eval_mod3(f, k, root) == 0 for root in (0, 1, 2))
+        for k in range(1, 20)
+    )
+
 def main():
     assert ALLOWED=={1,2,9,10,11,18,19,20}
     assert len(PROFILES)==7
@@ -78,6 +113,10 @@ def main():
     # The remaining profile can realize a centroid block of weight 2 and
     # another block of weight 18; the two-block reduction is Hasse-CA.
     assert two_block_is_CA(2,18)
+    # The (1,9,10) partition also survives: its explicit three-root
+    # polynomial is Hasse-CA in F_3, so this profile cannot be removed
+    # using only the characteristic-three reduction.
+    assert three_block_1_9_10_is_CA()
     print("p=3 Lucas-allowed block weights:",sorted(ALLOWED))
     print("Centroid-compatible block patterns:")
     for p in sorted(PROFILES):
@@ -85,7 +124,8 @@ def main():
     print("Six profiles force X^11(X-1)^9, which fails Hasse-CA at order 11:")
     print("  H_11(0)=(-1)^9=2 mod 3; H_11(1)=binom(11,2)=1 mod 3.")
     print("The remaining profile (1,1,2,5,5,6) admits block weights (2,18);")
-    print("X^2(X-1)^18 is Hasse-CA by the disjoint base-3 digit criterion.")
+    print("X^2(X-1)^18 is Hasse-CA at both endpoints.")
+    print("The (1,9,10) three-block polynomial X^9(X-1)(X+1)^10 also passes all 19 Hasse orders in F_3.")
     print("The p=3 sieve reduces the seven p=17 survivors to one necessary profile.")
 
 if __name__=="__main__":main()
