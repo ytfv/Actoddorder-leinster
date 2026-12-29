@@ -1,42 +1,91 @@
-# Degree-20 frontier audit: support size versus root multiplicity
+# Degree-20 frontier audit: coefficient support versus root multiplicity
 
-**Status:** research planning correction based on the current branch and Jandhyala's December 2026 multiplicity paper. No new exclusion theorem is claimed.
+**Status:** corrected repository-wide coverage audit, 29 December 2026. This note separates proved reductions, computer-assisted exclusions, conditional external inputs, and open strata. It is not a proof of degree 20.
 
 ## 1. Two different parameters
 
-The support size in the centered form
-[
-f(X)=X^{20}+\sum_{m\in S}a_mX^{20-m}
-]
-is (|S|), the number of nonzero nonleading coefficients. A root multiplicity (M) is the multiplicity of one particular root of (f). These parameters are not interchangeable.
+In the centred normal form
+\[
+f(X)=X^{20}+\sum_{j\in S}a_jX^j,
+\]
+the coefficient support size is \(|S|\). A root multiplicity \(M\) is the multiplicity of one particular root. These parameters are not interchangeable.
 
-The existing exact support work excludes (|S|\le5), so any degree-20 counterexample would have at least six nonleading nonzero coefficients. This does **not** imply that a root has multiplicity at least six, or that a root-multiplicity case has been eliminated.
+In particular, excluding some coefficient supports does not imply a lower bound on root multiplicity, and a bound on root multiplicity does not exclude every coefficient support of a given size.
 
-## 2. What the December 2026 multiplicity theorem gives
+## 2. What the current branch actually establishes
 
-Jandhyala, *Root multiplicities of hypothetical Casas–Alvero counterexamples: degree twenty and the degrees (8p^a)*, arXiv:2612.04894v1 (December 2026), proves that every root of a hypothetical degree-20 counterexample has multiplicity at most six. The paper's degree-20 computation handles multiplicities (7,8,9,10); it leaves the possibility (M\le6).
+### Root multiplicities
 
-Thus the residual degree-20 problem includes all possible maximum-multiplicity cases (M=2,3,4,5,6) (a nontrivial polynomial has at least two distinct roots). Excluding the (M=6) case alone would not settle degree 20: one must still exclude (M\le5), unless a separate argument proves that every counterexample has a root of multiplicity six.
+The December 2026 Jandhyala preprint claims, with a computer-assisted proof, that every root of a hypothetical degree-20 counterexample has multiplicity at most six. It treats the cases \(M=7,8,9,10\) and leaves \(M\le6\). The source reports two implementations and mutation tests, but this repository has not independently reproduced those computations. Treat the bound as an external conditional input until that audit is complete.
 
-## 3. Relation to the current multiplicity-six checkpoint
+The p=5 low-multiplicity reduction in [degree20_p5_low_multiplicity.md](degree20_p5_low_multiplicity.md) classifies the resulting degree-four Hasse-CA reductions as three explicit polynomials. It does not eliminate those three cases, and it does not prove the characteristic-zero conjecture.
 
-[degree20_m6_lifting_checkpoint.md](degree20_m6_lifting_checkpoint.md) is a proposed attack on the (M=6) case. Its own status correctly says that the verifier must be reconstructed and independently reproduced, and that (M\le5) remains open. Keep its reported mask counts provisional until the exact recurrence, compatibility filter, precision bounds and all complete assignments are independently checked.
+### Centroid simple root
 
-The checkpoint is not a continuation of Jandhyala's proof of (M\le6): it is an attempt to eliminate the remaining equality case (M=6).
+The p=19 argument in [Degree20CentroidSimpleRoot.md](../../Leinster/CasasAlvero/Degree20CentroidSimpleRoot.md), conditional on the valuation-integrality lemma in Jandhyala's preprint, forces the centroid to be a simple root. In centroid-centred coordinates this gives \(a_1\ne0\), so every nonzero coefficient support contains 1. This is a conditional reduction, not an unconditional theorem established in Lean here.
 
-## 4. Required coverage matrix
+### Support size three
 
-A degree-20 proof must cover both independent stratifications:
+Using the older degree-20 multiplicity bound \(M\le10\), the support-three script covers all 760 possibilities with minimum support index at most 10. It checks the exact triangular elimination and a degree-preserving modular resultant certificate at p=65521. The branch records a same-CAS SymPy rerun of all 760 cases; an independent second-CAS audit remains outstanding.
 
-| Stratification | Already established | Still required |
+Consequently, conditional on the cited \(M\le10\) bound and correctness of the reproducible certificate, the entire support-size-three stratum is excluded. The stronger centroid-simple-root reduction narrows the actual support-three family to 136 supports, all already contained in that 760-case computation.
+
+### Support size four
+
+Conditional on the centroid-simple-root reduction, every support-four polynomial has the form
+\[
+P(x)=x^{20}+Ax+Bx^s+Cx^t+Dx^u,\qquad 2\le s<t<u\le18.
+\]
+There are \(\binom{17}{3}=680\) such supports.
+
+For all 680 supports:
+
+- The singular Cramer branch has been reduced by the exact singular sweep to \(z=0\) or \(z=1\); \(z=0\) is impossible because the supported coefficient \(D\) is nonzero.
+- The coincident-endpoint branch \(z=1\) is excluded by the modular resultant certificate in [support_four_coincident_sweep.py](../../Leinster/CasasAlvero/support_four_coincident_sweep.py). The degree-preservation check uses a maximum-matching upper bound for the parameter degree of each Sylvester determinant. The branch records a local three-batch run over all 680 supports; its dedicated GitHub Actions rerun is tracked separately.
+- Ten supports are fully excluded, including their nonsingular generic branches: \(\{1,2,3,u\}\) for \(u=4,\ldots,12\), and \(\{1,2,4,5\}\).
+
+The **remaining 670 nonsingular generic branches are open**. They require excluding common roots of the two generic-branch resultants away from \(z=0,1\). The coincident-endpoint case is no longer part of the outstanding work.
+
+### Support sizes five and above
+
+There is no complete support-five or larger support-stratum certificate in this branch. The general support-stratum script can test individual supports, and earlier notes record a handful of exploratory individual computations, but those do not constitute an all-support exclusion. Therefore \(|S|\ge5\) remains untreated by a complete degree-20 support classification.
+
+## 3. Corrected coverage matrix
+
+| Degree-20 stratum | Current evidence | Remaining work |
 |---|---|---|
-| Coefficient support (|S|) | (|S|\le5) excluded by the current research files | (|S|\ge6) |
-| Maximum root multiplicity (M) | (M\ge7) excluded by Jandhyala; (M\le6) necessary | Exclude (M=2,3,4,5,6) |
+| \(|S|\le2\) | Excluded by the published support/descent-set reductions | None for these strata |
+| \(|S|=3\) | All 760 candidates allowed by the older \(M\le10\) bound have a degree-preserving modular gcd certificate; same-CAS rerun recorded | Independent second-CAS audit and verification of external multiplicity dependency |
+| \(|S|=4\) | For all 680 centroid-normalised supports, singular and \(z=1\) branches excluded; ten supports fully excluded | Nonsingular generic branch for 670 supports |
+| \(|S|\ge5\) | No complete all-support computation | Exclude every admissible support, or prove a uniform structural theorem |
 
-The rows overlap but neither subsumes the other. A successful proof may combine them, but it must show that every remaining intersection of strata is covered.
+| Maximum root multiplicity | Current evidence | Remaining work |
+|---|---|---|
+| \(M\ge7\) | Excluded by Jandhyala's December 2026 preprint, conditional on independently auditing that external computer-assisted proof | Audit the source and computations |
+| \(M=6\) | Not excluded in this repository | A complete characteristic-zero obstruction |
+| \(M\le5\) | p=5 reduction narrows the quartic residue shape to three candidates | Exclude all three through the full characteristic-zero lifting constraints |
 
-## 5. Immediate mathematical target
+The support and multiplicity rows overlap. Neither row subsumes the other. Any combined proof must explicitly cover every intersection of the remaining strata.
 
-The next degree-20 attack should not stop after the (M=6) lifting computation. Build a parallel exact classification for (M\le5), starting from the same normalized Hasse-derivative recurrence and keeping the exact nonvanishing conditions that certify the root multiplicity. The p-adic reductions at 2, 5, 17 and 19 should be used only where their hypotheses are verified for the chosen multiplicity; the (m\ge7) reductions in Jandhyala's paper cannot simply be copied to (m\le5).
+## 4. Witness-pattern reduction worth auditing
 
-All finite enumerations must be complete, with exact arithmetic and independently reproducible outputs. A residue solution is only a necessary condition; it is not a characteristic-zero counterexample. Conversely, a modular survivor is not evidence that a characteristic-zero example exists.
+A 12 December 2026 research note states a characteristic-zero three-block exclusion: if orders \(1,\ldots,m-1\) have witness \(c\), the next \(v\) orders have witness \(a\), and all remaining orders \(m+v,\ldots,n-1\) have witness \(b\), with \(m\ge2\), \(w\ge1\), and \(v\in\{1,2\}\), then \(P=(X-c)^n\). It permits coincident labels and arbitrary outer block lengths. The note explicitly does **not** cover arbitrary witness words, and says that its full theorem is a written proof rather than a full Lean formalisation. Its supporting Lean file checks auxiliary summation, sine-kernel, convexity, and quadratic lemmas.
+
+This is a potentially useful restriction on witness assignments, but it is not integrated into the degree-20 certificates here. Before relying on it as a formal dependency, audit the complete written proof and port the required lemmas into the repository's Lean development. Source: [Three consecutive witness blocks for Casas–Alvero polynomials](https://gist.github.com/Magicalliuning/aec207f6fcae1458193e9125d0472d7b), created 12 December 2026.
+
+## 5. Immediate research targets
+
+1. Finish the nonsingular generic resultant gcd for the remaining 670 support-four cases, with exact input-degree and resultant-degree certificates.
+2. Independently audit the support-three computation in a second exact CAS.
+3. Audit Jandhyala's multiplicity and p-adic reductions before treating them as unconditional dependencies.
+4. Develop a complete attack on \(|S|\ge5\), keeping the root-multiplicity and witness-assignment constraints coupled rather than conflating them.
+5. Formalise useful witness-pattern restrictions in Lean only after their hypotheses and complete proofs have been checked.
+
+A modular survivor is not evidence of a characteristic-zero counterexample. A timeout is not an exclusion. A finite certificate is only as reliable as its exact reduction, degree checks, and reproducibility.
+
+## 6. References
+
+- Marashdeh, *A descent-set obstruction for the Casas–Alvero conjecture* (2026): https://arxiv.org/abs/2608.14726
+- Jandhyala, *Root multiplicities of hypothetical Casas–Alvero counterexamples: degree twenty and the degrees \(8p^a\)*, Hexagon preprint 2612.04894v1 (December 2026): https://hexagonmath.org/2612.04894v1
+- [Degree-20 support-three certificate](../../Leinster/CasasAlvero/Degree20SupportThree.md)
+- [Degree-20 support-four frontier](../../Leinster/CasasAlvero/Degree20SupportFour.md)

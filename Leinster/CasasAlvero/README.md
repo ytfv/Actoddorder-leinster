@@ -151,7 +151,7 @@ More importantly, [support_four_singular_sweep.py](support_four_singular_sweep.p
 \[
 \gcd(\Delta,A_0,B_0,C_0)=z(z-1)^2
 \]
-for **all 680** supports. Thus the singular Cramer branch is uniformly reduced to the impossible \(z=0\) case or the coincident-witness case \(z=1\). The remaining 670 supports still require their generic and coincident-witness branches to be excluded. The workflow [cas-alvero-support-four.yml](../../.github/workflows/cas-alvero-support-four.yml) reruns the ten exact exclusions and uploads the 680-row singular-branch certificate.
+for **all 680** supports. Thus the singular Cramer branch is uniformly reduced to the impossible \(z=0\) case or the coincident-witness case \(z=1\). The coincident-witness branch at z=1 is now excluded for all 680 supports by the modular resultant certificate in [support_four_coincident_sweep.py](support_four_coincident_sweep.py). The singular branch is also excluded uniformly. The remaining 670 supports require only the nonsingular generic branch (Delta(z) != 0, z != 0,1) to be excluded. The workflow [cas-alvero-support-four.yml](../../.github/workflows/cas-alvero-support-four.yml) reruns the ten exact exclusions and uploads the 680-row singular-branch certificate.
 
 ### Witness-assignment reductions
 

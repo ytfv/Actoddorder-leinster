@@ -142,7 +142,7 @@ The case \(z=1\) is always singular and must not be discarded: the witnesses for
 \[
 P(1)=D^{[r]}P(1)=D^{[u]}P(1)=0
 \]
-typically leave one coefficient parameter. The two remaining active derivative orders then give two resultants in that parameter. Their gcd must be checked; this handles the \(z=1\) branch without assuming distinct witnesses.
+typically leave one coefficient parameter. The two remaining active derivative orders then give two resultants in that parameter. Their gcd has now been checked uniformly for all 680 supports by the modular certificate above. This handles the \(z=1\) branch without assuming distinct witnesses.
 
 ## 2. Exact exclusions
 
