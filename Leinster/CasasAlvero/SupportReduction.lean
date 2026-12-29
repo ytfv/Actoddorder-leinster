@@ -54,4 +54,13 @@ theorem automatic_common_root_for_missing_support_index (K : Type*) [Semiring K]
   common_root_at_zero_of_coeff_eq_zero K P i h0
     (coeff_eq_zero_of_not_mem_support K P n i hi h)
 
+/-- In the centred normal form used by the resultant argument, zero is the
+common root for derivative order n-1. -/
+theorem centred_normal_form_top_order_witness (K : Type*) [Semiring K]
+    (P : Polynomial K) (n : ℕ)
+    (h : IsCentredNormalForm P n) :
+    eval 0 P = 0 ∧ eval 0 (hasseDeriv (n - 1) P) = 0 := by
+  rcases h with ⟨_hmonic, _hn, h0, htop⟩
+  exact common_root_at_zero_of_coeff_eq_zero K P (n - 1) h0 htop
+
 end Leinster.CasasAlvero
