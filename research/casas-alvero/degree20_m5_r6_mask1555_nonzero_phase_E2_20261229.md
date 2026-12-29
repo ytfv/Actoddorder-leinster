@@ -38,7 +38,23 @@ and the outer witness polynomial
 H_0(Z)=Z+c_0-(1+c_0)Z^{14}.
 \tag{1}
 \]
-These are the \(L,K\) rows for mask 1555 in `degree20_m5_r6_centroid_special_checkpoint.md`. The exact \(E\)-descent below independently recomputes the displayed \(E_1,E_2\) coefficients from the binomial recurrence.
+These are the \(L,K\) rows for mask 1555 in \`degree20_m5_r6_centroid_special_checkpoint.md\`. The exact \(E\)-descent below independently recomputes the displayed \(E_1,E_2\) coefficients from the binomial recurrence.
+
+The outer equation (1) follows from the exact factorization identity
+\[
+g(X):=\frac{f(X)}{X^5}
+=19S(X)+X^{14}(X-20),\qquad
+S(X)=\sum_{i=5}^{18}A_i b_iX^{i-5}.
+\]
+For a nonzero outer root \(q\), put
+\[
+P_q(Z)=\frac{S(qZ)}{A_6b_6(q)q}.
+\]
+The recurrence gives \(P_q(Z)\longrightarrow Z+c_0\). Since \(g(q)=0\), eliminating \(q^{13}/(19A_6b_6(q))\) from \(g(qZ)=0\) gives the exact normalized equation
+\[
+H_q(Z)=P_q(Z)-P_q(1)Z^{14}\frac{qZ-20}{q-20}=0.
+\]
+As \(q\) tends to the outer scale, \((qZ-20)/(q-20)\to1\) and \(P_q(1)\to1+c_0\), yielding precisely \(H_0(Z)=Z+c_0-(1+c_0)Z^{14}\).
 
 ## 2. The nonzero-active phase forces \(\alpha_8=\alpha_{18}=1\)
 
