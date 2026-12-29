@@ -80,17 +80,17 @@ P=[2,12]+[0]*15+[5];J=[5*comb(17,k)*2**k*(-1)**(17-k) for k in range(18)];J[0]+=
 assert gcd(P,J,19)==[18,1] and gcd(P,[7,9,5],19)==[1]
 assert pow(2,16,19)!=1
 assert (5*pow(10,17,19)+12*10+2)%19!=0
-# Restricted one-parameter lemma: each selected witness is the same
-# indeterminate x and every unselected witness is exactly 1. The m=19
-# witness is forced to be 1 by normalization and is deliberately unselected.
-# Together with the all-1 check above, these 15 masks rule out every pattern
-# in which all witnesses take at most two values {1,x}. This is a lemma used
-# in the Taylor proof, not an exhaustive search over independent witness lifts.
+# Restricted two-value lemma: each selected witness is 1+t and every
+# unselected witness is exactly 1. The m=19 witness is forced to be 1 by
+# normalization and is deliberately unselected. Thus the two required root
+# equations are f(1)=0 and f(1+t)=0 (not f(t)=0). This is a restricted
+# lemma, not an exhaustive search over independent witness lifts.
 def add1(a,b,k=1,s=0):
  h=a+[0]*max(0,len(b)+s-len(a))
  for i,v in enumerate(b):h[i+s]+=k*v
  return trim(h)
 checked=0
+certificate_primes={1009:0,101:0}
 for U in V:
  S=U+(19,)
  for mask in range(1,16):
@@ -100,9 +100,22 @@ for U in V:
    for j,v in C.items():h=add1(h,v,-comb(m,j),m-j if mask>>i&1 else 0)
    C[m]=h
   F=[];J=[]
-  for m,v in C.items():F=add1(F,v,comb(20,m));J=add1(J,v,comb(20,m),20-m)
-  assert F and F[-1]%1009 and J and J[-1]%1009
-  assert gcd(F,J,1009)==[1]
+  for m,v in C.items():
+   F=add1(F,v,comb(20,m))
+   # Evaluate f(1+t): expand (1+t)^(20-m), not t^(20-m).
+   for q in range(21-m):
+    J=add1(J,v,comb(20,m)*comb(20-m,q),q)
+  certified=False
+  for p in (1009,101):
+   Fp=trim([x%p for x in F]); Jp=trim([x%p for x in J])
+   # Preserve degrees so a coprime modular reduction certifies coprimality
+   # over Q. One exceptional mask has a common factor modulo 1009, but
+   # is coprime modulo 101.
+   if len(Fp)==len(F) and len(Jp)==len(J) and gcd(F,J,p)==[1]:
+    certificate_primes[p]+=1
+    certified=True
+    break
+  assert certified, (U,mask)
   checked+=1
-assert checked==75
-print('Verified: all five all-1 assignments fail exactly; all 75 nonempty {1,x} witness assignments have coprime reductions modulo 1009.')
+assert checked==75 and certificate_primes=={1009:74,101:1}
+print('Verified: all five all-1 assignments fail exactly; all 75 nonempty {1,1+t} witness assignments have coprime reductions (74 modulo 1009, 1 modulo 101).')
