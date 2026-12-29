@@ -167,6 +167,6 @@ python research/casas-alvero/degree20_four_support_descent.py
 python -m unittest discover -s research/casas-alvero -p 'test_degree20_four_support_descent.py' -v
 \`\`\`
 
-The regression suite checks all 3,060 supports, every nonempty residual subset in the four pruning primes, the exact singleton/pair conditions, all four characteristic-13 resultant certificates, and the independent Gröbner-basis cross-checks.
+The regression suite checks all 3,060 supports, every nonempty residual subset in the four pruning primes, the exact singleton/pair conditions, all four characteristic-13 resultant certificates, and the independent Gröbner-basis cross-checks. It also verifies the pair-pruning formula against a separate direct univariate-gcd formulation for all 92 eligible prime/pair combinations across p=2,5,13,17,19.
 
 **Conclusion:** no degree-20 Casas–Alvero polynomial can have exactly four nonleading nonzero coefficients in centred form. This result is independent of the disputed \(M\leq6\) claim and independent of Massri's degree-20 type-2 exclusion. It is a finite computer-assisted exclusion, not a Lean formalisation and not a solution of degree 20.
