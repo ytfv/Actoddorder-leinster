@@ -77,3 +77,20 @@ The complete integer enumeration is [degree20_joint_fibre_root_count.py](degree2
 | 6 | 4 |
 
 The script also prints a matrix attaining each minimum, so these are sharp for the residue-marginal constraints alone (not necessarily realizable by a CA polynomial). In particular, the (M\le4) cases require at least seven distinct roots. This is stronger than the elementary bound (\lceil20/M\rceil) and provides a more focused target for the low-multiplicity attack, but it is not a contradiction.
+
+## 7. The centroid root is simple; every hypothetical degree-20 example has at least five roots
+
+The all-support obstruction in [degree20-linear-coefficient-obstruction.md](degree20-linear-coefficient-obstruction.md), applied with $p=19$, says that the coefficient of $X$ in a centered degree-20 CA polynomial is nonzero. The common root with the derivative of order 19 is the centroid; in centered coordinates this root is $0$. Since the constant coefficient is also zero and the coefficient of $X$ is nonzero, the centroid is a **simple** root.
+
+Jandhyala's December 2026 degree-20 multiplicity theorem gives multiplicity at most six for every root of a hypothetical counterexample. Therefore, if there were only four distinct roots, their total multiplicity would be at most
+\[
+1+6+6+6=19,
+\]
+where the $1$ is the simple centroid root. This contradicts degree 20. The four-root matrix calculation in [degree20_p5_low_multiplicity.md](degree20_p5_low_multiplicity.md) independently gives the conditional pattern $(4,5,5,6)$; the simple-centroid obstruction now excludes that pattern as well.
+
+Consequently every hypothetical degree-20 counterexample has at least **five distinct roots**, for all maximum-multiplicity cases $M\le6$, not just for $M\le5$. If it has exactly five distinct roots, one multiplicity is $1$ (the centroid), and the other four positive multiplicities are at most six and sum to $19$. Their possible sorted values are
+\[
+(1,1,6,6,6),\ (1,2,5,6,6),\ (1,3,4,6,6),\
+(1,3,5,5,6),\ (1,4,4,5,6),\ (1,4,5,5,5).
+\]
+This is a necessary multiplicity list only; it does not settle the five-root case or degree 20.
