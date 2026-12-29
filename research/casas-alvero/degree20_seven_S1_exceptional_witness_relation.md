@@ -112,18 +112,16 @@ Hensel uniqueness then implies that the four actual support witnesses
 \(\theta_3,\theta_{10},\theta_{12},\theta_{14}\) are the same root of \(f\),
 not merely roots with the same residue.
 
-Each of the six support witnesses differs from both 0 and 1: it cannot be 0
-because its own supported Hasse derivative at 0 is
-\(\binom{20}{m}b_m\ne0\), and it cannot be 1 because that would make
-\(g(1)=h_2=0\), hence \(C=0\). Thus each of their scaled residues is one of
-the roots of \(Q\). The two other labels \(w_4,w_{15}\) do not occur in the
-two displayed linear relations, so **256** six-witness residue assignments
-remain:
-\[
-1\cdot16^2=256
-\quad\text{out of}\quad
-16^6=16\,777\,216.
-\]
+A support witness may be exactly \(1\), in which case its displacement
+is exactly zero. A displacement is otherwise nonzero and is a root of the
+common factor \(g\), so its scaled residue is one of the 16 elements of
+\(\mathcal R\). The complete label set is therefore
+\(\mathcal R_0=\{0\}\cup\mathcal R\), of size 17. The count of 44 above is
+the nonzero-only count; with zero labels, the \(H_2\)-relation has 49
+solutions in \(\mathcal R_0^4\). Intersecting with the additional
+\(f(1)=0\) equation leaves the single tuple
+\((10,10,10,10)\). The two remaining labels \(w_4,w_{15}\) may independently
+be any of the 17 choices, so the second-order check must exhaust 289 pairs.
 
 The computation is exact finite-field arithmetic, not a point search in an
 unbounded field: the splitting field and its complete 16-element root set
