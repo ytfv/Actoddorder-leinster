@@ -1,0 +1,47 @@
+name: Casas-Alvero degree-20 19-adic first-jet support sieve
+
+on:
+  push:
+    branches:
+      - "casas-alvero-*"
+    paths:
+      - "Leinster/CasasAlvero/degree20_p19_jet_sieve.py"
+      - "Leinster/CasasAlvero/Degree20P19JetSieve.md"
+      - ".github/workflows/casas-alvero-degree20-p19-jet-sieve.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "Leinster/CasasAlvero/degree20_p19_jet_sieve.py"
+      - "Leinster/CasasAlvero/Degree20P19JetSieve.md"
+      - ".github/workflows/casas-alvero-degree20-p19-jet-sieve.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: casas-alvero-degree20-p19-jet-sieve-\${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  exact-first-jet-sieve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check sieve syntax
+        run: python -m py_compile Leinster/CasasAlvero/degree20_p19_jet_sieve.py
+      - name: Enumerate exact characteristic-19 necessary conditions
+        run: |
+          mkdir -p artifacts
+          python Leinster/CasasAlvero/degree20_p19_jet_sieve.py \
+            --min-size 3 --max-size 18 --survivors-only \
+            > artifacts/degree20-p19-jet-survivors.csv
+          test "$(($(wc -l < artifacts/degree20-p19-jet-survivors.csv) - 1))" -eq 6680
+      - name: Upload surviving support and multiplicity table
+        uses: actions/upload-artifact@v4
+        with:
+          name: degree20-p19-first-jet-survivors
+          path: artifacts/degree20-p19-jet-survivors.csv
+          if-no-files-found: error
