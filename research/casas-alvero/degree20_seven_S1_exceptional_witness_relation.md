@@ -73,25 +73,63 @@ over the odd-degree extension \(\mathbb F_{19^5}\).
 
 There are \(16^4=65\,536\) possible ordered values for
 \((w_3,w_{10},w_{12},w_{14})\). Exhausting them in the explicit field
-representation gives exactly **44** solutions of the boxed linear relation.
-Each support witness also differs from both 0 and 1: it cannot be 0
+representation gives exactly **44** solutions of the boxed \(H_2\) relation.
+
+There is a second independent relation from the root condition \(f(1)=0\).
+The order-one witness at \(1\) gives
+\[
+b_{19}=-\sum_{m<19}\binom{19}{m}b_m.
+\]
+Substituting this into \(f(1)=\sum_{m=0}^{19}\binom{20}{m}b_m=0\) yields
+\[
+0=\sum_{m<19}(m-19)\binom{20}{m}b_m.
+\]
+After dividing by 19, the first-order recurrence checker gives, in variable
+order \((u_3,u_4,u_{10},u_{12},u_{14},u_{15})\),
+\[
+\overline{f(1)/19}
+=14u_3+12u_{10}+12u_{12}+O(u^2,19).
+\]
+The constant term is zero modulo 19. Since \(u_m=\pi z_m+O(\pi^2)\),
+the exact equation \(f(1)=0\), divided by \(19\pi=\pi^{17}\), therefore
+forces
+\[
+\boxed{14w_3+12w_{10}+12w_{12}=0.}
+\]
+
+Intersecting this relation with the \(H_2\) relation leaves exactly **one**
+of the 65,536 four-label assignments:
+\[
+(w_3,w_{10},w_{12},w_{14})=(10,10,10,10).
+\]
+The value \(W=10\) is a simple root of \(Q\), since
+\[
+Q'(10)=170\cdot10^{16}+1=16\ne0
+\quad\text{in }\mathbb F_{19}.
+\]
+Consequently the corresponding root \(Z=10t\) of \(\overline F\) is simple.
+Hensel uniqueness then implies that the four actual support witnesses
+\(\theta_3,\theta_{10},\theta_{12},\theta_{14}\) are the same root of \(f\),
+not merely roots with the same residue.
+
+Each of the six support witnesses differs from both 0 and 1: it cannot be 0
 because its own supported Hasse derivative at 0 is
 \(\binom{20}{m}b_m\ne0\), and it cannot be 1 because that would make
-\(g(1)=h_2=0\), hence \(C=0\). Thus each of the six scaled witness
-residues is indeed one of the roots of \(Q\).
-
-The two other support witnesses \(w_4,w_{15}\) do not occur in this first
-linear relation, so this filter leaves
+\(g(1)=h_2=0\), hence \(C=0\). Thus each of their scaled residues is one of
+the roots of \(Q\). The two other labels \(w_4,w_{15}\) do not occur in the
+two displayed linear relations, so **256** six-witness residue assignments
+remain:
 \[
-44\cdot16^2=11\,264
+1\cdot16^2=256
+\quad\text{out of}\quad
+16^6=16\,777\,216.
 \]
-of the \(16^6=16\,777\,216\) possible six-witness residue assignments.
 
 The computation is exact finite-field arithmetic, not a point search in an
 unbounded field: the splitting field and its complete 16-element root set
-are explicitly constructed. The checker also imports the first-order
-recurrence verifier from the preceding S1 bridge and asserts the exact
-coefficient vector used in the boxed equation.
+are explicitly constructed. The checker imports the first-order recurrence
+verifier from the preceding S1 bridge and asserts both exact coefficient
+vectors used above.
 
 ## Reproduction and scope
 
@@ -100,7 +138,8 @@ Run:
     python3 research/casas-alvero/degree20_seven_S1_exceptional_witness_relation.py
     python3 -m unittest discover -s research/casas-alvero -p "test_degree20_seven_S1_exceptional_witness_relation.py" -v
 
-This is an exact necessary-condition filter only. The 44 surviving four-label
-tuples are not excluded by this argument; additional higher-order or
-higher-precision local equations are still needed to settle the exceptional
-S1 branch. No degree-20 or unrestricted Casas–Alvero solution is claimed.
+This is an exact necessary-condition filter only. It forces four of the six
+support witnesses to be one and the same simple residual root, but it does
+not determine the remaining two witnesses or exclude the exceptional S1
+branch. Additional local equations are still needed. No degree-20 or
+unrestricted Casas–Alvero solution is claimed. No degree-20 or unrestricted Casas–Alvero solution is claimed.
