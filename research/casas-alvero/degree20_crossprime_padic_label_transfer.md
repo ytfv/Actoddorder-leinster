@@ -12,11 +12,15 @@ Write the six distinct roots of a hypothetical monic degree-20 counterexample as
 \[
 \alpha_C,\alpha_A,\alpha_B,\alpha_D,\alpha_E,\alpha_F.
 \]
-For every \(1\le k\le19\), choose one original root label \(i_k\) for which
+The Hasse derivative of order 19 is the nonconstant linear polynomial
+\[
+f^{[19]}(X)=20X+a_{19},
+\]
+so its unique root is the weighted centroid. Since the Casas--Alvero condition makes this root a root of \(f\), and the profile has two simple roots, label the centroid root \(C\) and the other simple root \(A\). In particular, fix \(i_{19}=C\). For each \(1\le k\le18\), choose one original root label \(i_k\) for which
 \[
 f^{[k]}(\alpha_{i_k})=0.
 \]
-Here \(f^{[k]}(X)=[T^k]f(X+T)\) is the \(k\)-th Hasse derivative. The label \(i_k\) is selected once in characteristic zero and is not reselected when the polynomial is reduced at a prime.
+Here \(f^{[k]}(X)=[T^k]f(X+T)\) is the \(k\)-th Hasse derivative. Every label \(i_k\), including the distinguished \(i_{19}=C\), is selected once in characteristic zero and is not reselected when the polynomial is reduced at a prime.
 
 The existence of an algebraic incidence point is justified as follows. For a fixed witness-label tuple \((i_1,\ldots,i_{19})\), form the equations
 \[
@@ -86,6 +90,8 @@ gives
 g^{[k]}(X)=c\,a^k f^{[k]}(aX+b).
 \]
 Hence the property \(f^{[k]}(\alpha_{i_k})=0\) is preserved by the \(p\)-dependent translation and scaling above.
+
+The computational tables may record an affine-equivalent representative rather than the \(C=0\), non-centroid-root \(=1\) representative used in the preceding construction. For example, the p=19 checker records \(C\) at 1 and the other five labels at 0; applying \(X\mapsto1-X\) gives \(C\) at 0 and the other block at 1. The displayed affine-invariance identity shows that these changes do not alter the original witness labels or their Hasse-incidence conditions.
 
 The Hasse derivative is defined by coefficient extraction in \(f(X+T)\), so it commutes with the ring homomorphism
 \(\mathcal O_{K_p}\to k_p\). Consequently
