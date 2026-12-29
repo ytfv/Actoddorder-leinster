@@ -160,6 +160,37 @@ A Gröbner basis equal to \(\{1\}\) over \(\mathbb F_p\) is a sufficient certifi
 
 **Important distinction.** The 324 maximal-multiplicity charts cover all complex configurations for direct characteristic-zero calculations, but they do not support the fixed-prime valuation argument above: the maximal-multiplicity root need not have minimal (p)-adic valuation. The 1,038-chart family is the required family for this lemma.
 
+## Finite-field pilot: the profile (1,1,2,5,5,6)
+
+A direct exact finite-field pilot was run on the valuation-normalized chart
+\[
+(m_0,\ldots,m_5)=(1,1,2,5,5,6),\qquad
+(\alpha_0,\ldots,\alpha_5)=(0,1,x,y,z,w),
+\quad
+w=-\frac{1+2x+5y+5z}{6}.
+\]
+It checks all 776 witness orbits for the four orders \(18,17,16,15\), using
+exact Gröbner bases over the indicated prime fields.
+
+| prime | unit ideals | proper ideals | outcome |
+|---|---:|---:|---|
+| 17 | 620 | 156 | this chart fails to give a complete unit-ideal screen |
+| 19 | 0 | 776 | this chart gives no unit-ideal certificates |
+
+The reproducible script is \`degree20_six_root_modular_pilot.py\`. Run it from
+the research directory with:
+\`\`\`sh
+python degree20_six_root_modular_pilot.py
+\`\`\`
+
+These proper ideals are not counterexamples to the characteristic-zero
+conjecture: they are positive-dimensional or nonempty algebraic witness
+systems in a single positive-characteristic chart. The result only says that
+\(p=17\) and \(p=19\) cannot be used as the common prime in the fixed-prime
+transfer lemma for this chart. It does not rule out other primes, nor does it
+check the other 1,037 valuation-normalized charts. It is a screening result,
+not a six-root exclusion.
+
 ## 8. Reproducibility and scope
 
 The module constructs each Hasse equation using the elementary-symmetric recurrence. The regression test independently computes the relevant coefficient in the shifted polynomial product and checks agreement for all six possible witness roots and all four derivative orders in a sample multiplicity configuration. It also checks the centroid identity, both chart counts, the order-18 witness split, and symmetry-orbit coverage.
