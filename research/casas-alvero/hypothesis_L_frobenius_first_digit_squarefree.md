@@ -39,3 +39,21 @@ No claim of novelty relative to all p-adic literature. First-digit obstruction o
 At a root beta of Fbar of multiplicity m, write Q=qm and s=mult_beta(Tbar). Suppose 0<=s<Q/2. Then the total multiplicity of repeated roots of P in that residue cluster is at most s (so s=0 or 1 excludes repeated roots there).
 
 Indeed in the unramified lift b of beta, every Taylor coefficient of F^q of order j<Q has valuation >=2: at least one factor must use a Taylor index less than m, hence has coefficient divisible by p. Group terms by multiplicity vector of indices. Every nonconstant multiplicity vector in the q-fold multinomial expansion has multinomial coefficient divisible by p, because (sum X_i)^q = sum X_i^q mod p. A constant vector with all q entries equal to the same low index instead gives valuation >=q. Thus P=F^q+pT has coefficient valuations >=2 at j<s, exactly1 at j=s, >=1 at s<j<Q, and 0 at j=Q. The Newton segment (s,1) to (Q,0) lies strictly below all earlier and intermediate points (since Q>2s); later coefficient valuations are nonnegative. It yields Q-s roots with v(r-b)=1/(Q-s). Every such root has ramification index over the unramified field divisible by Q-s, so a repeated root on this segment would account for at least 2(Q-s) conjugate roots on the same face, impossible. Hence every root on this segment is simple. The residue cluster contains Q roots counting multiplicity, and only s deeper roots remain, proving the claim. Equality Q=2s needs a separate argument; the preceding strict-segment proof does not cover it.
+
+
+## Joint normalized derivative/inertia higher-digit obstruction
+Assume additionally P'/n integral, with q=p^a exactly dividing n. This holds for integral binary witness candidates passing n|B. Write Q=P'/n (monic), and for a putative repeated root r of multiplicity t>=2 reducing to beta, let u=mult_beta(Qbar), m=mult_beta(Fbar). The e inertia embeddings supply e roots of P each of multiplicity t and e roots of Q each of multiplicity t-1. Thus
+```
+e <= E = min(floor(qm/t), floor(u/(t-1))).
+```
+If E=0 the root is impossible. Choose any integral lift b of beta in the maximal unramified subextension. Then v(r-b)>=1/E and v(F(r))>=min(1,m/E), by the previous Taylor argument. Since P(r)=0, v(T(r))>=q min(1,m/E)-1 for T=(P-F^q)/p.
+
+Moreover T'=(P'-q F^(q-1)F')/p is divisible coefficientwise by p^(a-1). At any unramified b, Hasse coefficient T_j(b) satisfies v(T_j(b))>=max(0,a-1-v_p(j)) for j>=1 (since j T_j is a Taylor coefficient of T'). Thus
+```
+v(T(r)-T(b)) >= D = min_{0<=i<=a-1}(a-1-i+p^i/E).
+```
+Indeed for fixed v_p(j)=i the smallest possible j is p^i, and for i>=a-1 the lower bound is minimized at i=a-1. Since T(b) lies in an unramified extension, its finite valuation is integer. Therefore necessary:
+```
+v(T(b)) >= ceil(min(q min(1,m/E)-1, D)).
+```
+This holds for every choice of integral monic F lifting Fbar, not a claim that higher coefficients of T are invariant under changing F. It forces multiple digits when normalized derivative residue multiplicity is small; e.g. q=8, a=3,m=u=1,t=2 gives E=1,D=3, so v_2(T(b))>=3. This general joint obstruction complements the first-digit multiplicity and Newton contraction, with no assertion that every arbitrary word is excluded.
