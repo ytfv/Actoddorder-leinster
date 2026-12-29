@@ -34,3 +34,22 @@ Independent a1,D(b)=0 check of N(b): b1→0,b9→9,b14→0, degree10 b=theta→[
 Replay pseudocode for first-digit matrices: for each distinct nonzero phase z!=1 use Z_z=z+q t_z, set Z0=0,Z1=1 (simple H phases,H0 nonzero). y_i=q Z_phase(i) at free indices,1 otherwise. Exact recurrence b_i through q6, allowing the indicated negative shifts. Collect [coeff_q G(Z_z) for variable phases, coeff_q² E]. Base t=0 gives minus RHS; Jacobian column from setting t_z=1 minus base. Arithmetic in F19 or specified degree2 extension; no 19 carries before q9. Exact coefficient recurrence guarantees q^(10−i) divides b_i for i6..9, so P shift safe.
 
 Ramification audit: all listed inconsistent first-digit systems have full column rank. If an actual normalized correction has order strictly between 0 and v(q), choose the minimal correction valuation; its nonzero leading residue vector is annihilated by J, impossible. Thus genuine corrections are O(q) and first-digit inconsistency applies. Lift/Teichmuller errors O(19)=O(q9) irrelevant through q2. Shared simple residue phases equal exactly by uniqueness for the actual G; H0 nonzero means a zero phase is exactly zero.
+
+## 07:54 full degenerate portion specialist-complete
+Independent SymPy resultant_u raw degrees equal233,b0 233,b1 233,a0 227,a1 228. Strip tD factors, exact factor lists coefficient-for-coefficient match computation; b1 factor31 and a1 factor61 each multiplicity2, process once. All52 anchored low u gcd linear. For trivial high=p=r=s=b, E1=0,E2=3(a−b)^2, E3 when a=b =8(u−b)^3, E4 when equal a=b=u=−5b⁴+b³−11b²+b−5. Last equal exceptions b8 value3 and degree14 factor E4 nonzero, simple exact roots. H0=0 for b1 factor31,a16 but all used labels nonzero; E2 rules out regardless. All high nontrivial anchored tuples from nested exact quotient gcd and explicit finite extensions. a0 degree157, a1 degree112, b0 degree168 high scans complete with no additional relations beyond small tuples already excluded.
+
+Special anchored (a,b,u)=(1,13,13), fractional branch: a=1,u=b exact, δ=b−13. G0(b;b)=5 δ²+O(δ³), G1(b)=15 ⇒ vδ=vq/2, δ²/q=16 residue. At each other simple high root x0, x=x0+cδ+dδ²+e q, coefficients mod19:
+x0=0 optional nonzero root (1,3,13); x0=2 (8,1,8); x0=3 (16,10,6); x0=9 (7,10,16); x0=1 exact fixed (0,0,0), x0=13 exact b (1,0,0), zero exact(0,0,0).
+H' roots0,1,2,3,9,13 =5,6,15,12,1,7 and G0=6H. E1=7b+10p+3r−s. For all nine high pairs, enumerate each zero exact/alternate. (p,r,s; C1=7+10cp+3cr−cs, residual16(10dp+3dr−ds)+10ep+3er−es+E2):
+(2,1,0) exact (11,16),alt(10,12);
+(2,2,3)(0,13);
+(3,2,13)(0,8);
+(13,9,1)(0,2);
+(13,3,2)(0,1);
+(9,3,0) exact(11,14),alt(10,10);
+(9,1,13)(0,1);
+(0,2,2) exact(4,5),alt(14,7);
+(1,1,9)(0,6).
+Every C1 or residual nonzero, including fractional corrections. Exact high phases all rational: H=8z(z+6)(z−9)(z−3)(z−2)(z−1)(z^7+9z^6−8z^5+z^4+5z³+9z²−3z+3), irreducible degree7 factor. One nonbase impossible, two conjugates affine multiplier order18 incompatible Frobenius order7, three from same factor after subtract trace would require a <=3-term annihilator of irreducible Φ7(T) degree6, impossible. Hence all nine rational pairs plus trivial exhaust.
+
+All anchored and D degeneracies closed provisionally. Generic large factors degree663 and1054 pending specialist, no whole mask claim. 
