@@ -175,6 +175,32 @@ theorem degree20_crossprime_p3B_p17B_impossible :
     degree20CommonWitnessLabels degree20RootsP3B degree20RootsP17B 18 = [] := by
   decide +kernel
 
+/-- The complete 19-order witness-label intersection table in the surviving
+    p=3 / p=17 configuration. -/
+theorem degree20_crossprime_all_orders :
+    (List.range 19).map (fun j =>
+      degree20CommonWitnessLabels degree20RootsP3A degree20RootsP17A (j + 1)) =
+      [[1, 2, 3, 4, 5],
+       [2, 3, 4, 5],
+       [1, 3, 4, 5],
+       [3, 4, 5],
+       [0, 1, 2, 5],
+       [0, 1, 2, 3, 4, 5],
+       [0, 1, 2, 3, 4, 5],
+       [0, 1, 2, 3, 4, 5],
+       [0, 1, 2, 3, 4, 5],
+       [3, 4],
+       [2, 3, 4, 5],
+       [0, 1, 2, 3, 4, 5],
+       [0, 1, 2, 3, 4, 5],
+       [0, 1, 2, 3, 4, 5],
+       [0, 1, 2, 5],
+       [0, 1, 2],
+       [0, 2],
+       [0],
+       [0]] := by
+  decide +kernel
+
 /-- The four allowed witness sets give exactly 24 labelled assignments. -/
 theorem degree20_crossprime_witness_assignment_count :
     (degree20CommonWitnessLabels degree20RootsP3A degree20RootsP17A 18).length *
@@ -200,6 +226,7 @@ theorem degree20_crossprime_witness_assignment_count :
 #print axioms degree20_crossprime_p3A_p17B_impossible
 #print axioms degree20_crossprime_p3B_p17A_impossible
 #print axioms degree20_crossprime_p3B_p17B_impossible
+#print axioms degree20_crossprime_all_orders
 #print axioms degree20_crossprime_witness_assignment_count
 
 end CasasAlvero
