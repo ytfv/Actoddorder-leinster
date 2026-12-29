@@ -98,6 +98,38 @@ theorem eq_X_pow_of_all_choose_zero (P : Polynomial K) (n : ℕ)
 #print axioms eq_X_pow_of_all_choose_zero
 
 
+/-- Lucas's theorem forces the coefficient gap in degree p+u.
+For a prime characteristic p and 0 ≤ u < p, every coefficient whose
+index k lies strictly between u and p vanishes in a Hasse-CA polynomial
+of degree at most p+u. This is the p+u analogue of the prime-plus-one
+obstruction and is used with (p,u)=(17,3) in the degree-20 profile sieve.
+-/
+theorem degree_p_plus_u_gap_coeff_zero (P : Polynomial K) (p u k : ℕ)
+    [Fact p.Prime] [CharP K p]
+    (hu : u < p)
+    (hn : P.natDegree ≤ p + u)
+    (hroot : ∀ j : ℕ, 0 < j → j < p + u →
+      ∃ x : K, (Polynomial.hasseDeriv j P).eval x = 0)
+    (hku : u < k) (hkp : k < p) :
+    P.coeff k = 0 := by
+  have hp : 2 ≤ p := Nat.Prime.two_le (Fact.out : p.Prime)
+  have hp_mul : 2 * p ≤ p * p := Nat.mul_le_mul_right p hp
+  have hsmall : p + u < 2 * p := by omega
+  have hpow : p + u < p ^ 2 := by
+    exact lt_of_lt_of_le hsmall (by simpa [pow_two] using hp_mul)
+  have hmod : (p + u) % p = u := by
+    calc
+      (p + u) % p = ((p % p) + (u % p)) % p := by rw [Nat.add_mod]
+      _ = u := by simp [Nat.mod_eq_of_lt hu]
+  have hkmod : k % p = k := Nat.mod_eq_of_lt hkp
+  have hdigit : (p + u) / p ^ 0 % p < k / p ^ 0 % p := by
+    simpa only [pow_zero, Nat.div_one, hmod, hkmod] using hku
+  exact coeff_zero_of_digit_lt P (p + u) p 2 0 k hn hroot
+    (by omega) hpow (by omega) hdigit
+
+#print axioms degree_p_plus_u_gap_coeff_zero
+
+
 /-- In degree p+1 and characteristic p, every interior coefficient with
 index 2 ≤ k < p vanishes for a Hasse-CA polynomial.  This is the
 prime-plus-one Lucas obstruction used in the degree-20 attack (p = 19).
