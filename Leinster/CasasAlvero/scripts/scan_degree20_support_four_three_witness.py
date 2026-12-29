@@ -101,7 +101,7 @@ def preprocess(
         # The value of a homogeneous binary form at [lambda:mu]=[0:1].
         exceptional_values.append(
             next((coefficient for monomial, coefficient in top
-                  if monomial == (0, total_degree)), 0)
+                  if monomial == (total_degree, 0)), 0)
         )
     return equation_terms, leading_terms, exceptional_values
 
