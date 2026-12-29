@@ -1,0 +1,48 @@
+name: Rank 33 discriminant factorability triage
+on:
+  push:
+    branches: ["research/elliptic-rank-33"]
+    paths: [".github/workflows/rank33-factorability.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        artifact: ["sieve-4239-2106", "sieve-4239-2105", "sieve-4239-2107", "sieve-4239-2101", "sieve-3897-2102", "sieve-848-2104", "sieve-3900-2103"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52595704919
+          name: ${{ matrix.artifact }}
+          path: research/elliptic-rank-33/input
+      - name: Install exact arithmetic packages
+        run: python -m pip install sympy numpy
+      - name: Triage and emit reproducible input and output
+        working-directory: research/elliptic-rank-33
+        run: |
+          python factorability_triage.py 'input/**/*.json' --out triage.json
+          python - <<'PY'
+          import json,glob
+          for f in glob.glob('input/**/*.json',recursive=True):
+              o=json.load(open(f))
+              print('ARCHIVE_SIEVE_JSON='+json.dumps(o,separators=(',',':')))
+          o=json.load(open('triage.json'))
+          for row in o['candidates']:
+              print('ARCHIVE_TRIAGE_ROW='+json.dumps(row,separators=(',',':')))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: triage-${{ matrix.artifact }}
+          path: research/elliptic-rank-33/triage.json
+          retention-days: 5
