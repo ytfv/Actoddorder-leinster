@@ -63,8 +63,8 @@ The next target is now diagonal-free: prove that every legal crossing-order matr
 ## Edge-cut radical of the crossing-incidence cut space (29 December 2026)
 
 A new exact structural lemma is saved in:
-- \`edge_cut_radical_and_projection.md\`
-- \`edge_cut_radical_certificate.js\`
+- `edge_cut_radical_and_projection.md`
+- `edge_cut_radical_certificate.js`
 
 Let H be the graph on original figure-eight edges, joining two labels exactly when those original edges are independent, and let S be its unsigned incidence matrix (one column per formal crossing). For every even p,q≥6, H is connected and
 \[
@@ -83,7 +83,7 @@ For any full solution B=A+D, the compressed matrix T=BS^T obeys
 T^{\mathsf T}T=ST,\qquad
 \operatorname{rank}T=p+q-1-\dim(W\cap\ker B)\le p+q-2.
 \]
-Equality holds exactly when W∩ker(B) is the forced radical <a>. The uniform proof and the finite exact rank checker are recorded in the two files. This is a partial reduction only: no contradiction with the full crossing-order constraints, and no proof of the conjecture, has been established.
+Equality holds exactly when W∩ker(B) is the forced radical span(a). The uniform proof and the finite exact rank checker are recorded in the two files. This is a partial reduction only: no contradiction with the full crossing-order constraints, and no proof of the conjecture, has been established.
 
 A second exact full-block filter follows immediately from the Gram identity: with (G=U^TU), (H=V^TV), (F=L^2+L),
 [
@@ -130,3 +130,17 @@ This is a gap in the proof, not a counterexample to the theorem. Until the degre
 ## Uniform uniqueness of the diagonal
 
 The full interlacement graph of every legal even figure-eight crossing order is connected; hence the rooted constraints (B^2=B), (Ba=0) admit at most one diagonal (D). The mixed-grid connectivity proof and direct propagation checker are in `diagonal_completion_unique.md` and `diagonal_completion_unique.js`. This is an exact search-space reduction, not a uniform exclusion.
+
+
+## Independent direct C6 crossing-core face audit
+
+The restricted crossing-core theorem's C6 base case now has a separate rotation-system audit:
+- \`c6_core_face_direct_ribbon_audit.cpp\`
+- \`c6_core_face_direct_ribbon_audit.md\`
+
+The checker enumerates all \(6^6\cdot2^9=23{,}887{,}872\) labelled crossing-order/rotation combinations, tests planarity by the dart face permutation, and then uses disjoint-set unions to merge full faces across the six deleted crossing-free terminal arcs. These merged components are the faces of the crossing core. Output:
+\`\`\`
+total=23887872 planar=16 core_face_vertex_covers=0
+[[0,3],[1,4],[2,5]] : 16
+\`\`\`
+This validates the finite C6 base only. It does not prove the all-length core-face theorem or exclude arbitrary even figure-eights. The distinction between full faces and crossing-core faces is also recorded in \`cofacial_cover_independent_audit.md\`.
