@@ -1,8 +1,12 @@
 # Degree-20 seven-index support attack
 
-**Provisional specialist results:** not independently reproduced yet. No seven-index support theorem or full degree-20 proof claimed.
+**Audit correction (29 December 2026): the 43-support \(H_2\)-unit elimination is not established.** No seven-index support theorem or full degree-20 proof is claimed.
 
-After the modular support and first-order mod19 filters, 68 candidates reportedly survive. A triple sieve did not reduce these. For all 43 supports with H2(1)/19 a unit, Newton polygon ensures nonzero bulk residues are scalar times \(\mu_{17}\); specialist checked every 6-column selection (12,376 total) independent over GF19 (primitive 17th root degree8). Enumerate zero-sum positive witness groups with at least two distinct nonzero witnesses; specialize G Taylor through degree6 according to group assignments, normalize first nonzero residue to1 and evaluate the first nonzero homogeneous term across distinct \(\mu_{17}\) powers. Reportedly all 43 eliminated; 25 with H2 all-ones constant zero remain.
+The exact support and first-order filters leave 68 candidates: 43 with \(H_2(1)/19\ne0\), and 25 with \(H_2(1)/19=0\). The 17th-root field calculation independently checks that all 12,376 six-column selections from \(\mu_{17}\subset\mathbb F_{19^8}\) are linearly independent. That rank calculation remains valid.
+
+However, the previous version of [size7_h2_unit_independent.js](size7_h2_unit_independent.js) evaluated the first homogeneous Taylor term with an off-by-one group/residue index. The corrected evaluation pairs exponent slot \(i\) with the residue assigned to group \(i+1\). It finds 599 linearly admissible group patterns, and for each of the 599 patterns at least one distinct-root assignment makes the first homogeneous Taylor term vanish. Thus this first-term test does **not** eliminate the 43 \(H_2\)-unit supports. These assignments are only leading-residue data, not lifts to characteristic-zero Casas–Alvero polynomials; higher-order Taylor/Hensel conditions are still required.
+
+The remaining discussion of the \(H_3\)-unit branches among the 25 \(H_2\)-degenerate supports records specialist-reported calculations and remains provisional pending independent reconstruction. In particular, the listed twelve \(H_2\)-degenerate masks are not the full size-seven frontier: before any further independently verified exclusions, all 43 \(H_2\)-unit supports must also be retained.
 
 Of these 25, thirteen have index18 present and H3/19 unit. Exact derivative relation
 \[
@@ -31,10 +35,10 @@ At μ16 roots \(P_2=C_1(X-1)+h_5(X^2-1)+(g-B-h)(X-1)\); unknown second variation
 
 All five remaining repeated-root e≠0 patterns were reportedly eliminated by half-order G. They have nonzero residues only 1 (simple actual t) and 2 (double). Roots at residue2 split at relative order \(t^{1/2}\), since P1(2) unit. Total E sum over entries with residue2 is zero; signed leading cancellation forces each actual root group's E sum zero. Gquadratic at initial residues zero; order \(t^{5/2}\) then gives \(u\sum_{j:r_j=2}\mathrm{sign}_j\partial_j G_2(r)\). Enumerate balanced signs (fix first plus), and all five are reportedly nonzero: [2,4,6,10,15,18,19]/[1,1,2,1,2,1], [2,3,8,10,16,18,19]/[1,2,1,1,1,1], [3,10,11,15,16,18,19] with patterns [2,1,0,2,2,1], [0,1,2,0,0,1], [2,1,2,2,2,1].
 
-Thus the thirteen H3-unit m18-present supports have reportedly all been excluded; twelve size-seven support masks remain, pending independent audit of this entire wave. Do not assert the size-seven theorem.
+The exclusion of these thirteen \(H_3\)-unit, index-18-present branches is specialist-reported and has not been independently audited here. The twelve listed masks below are the reported remaining \(H_2\)-degenerate cases only. They are not the complete frontier because the corrected \(H_2\)-unit first-term computation leaves all 43 unit-\(H_2\) masks unexcluded by that argument. Do not assert a size-seven theorem.
 
 
-### Current twelve unresolved size-seven support candidates
+### Twelve reported unresolved size-seven H2-degenerate support candidates
 Specialist list, subject to full independent sieve reproduction:
 - [3,4,10,12,14,15,19], [3,5,6,10,13,16,19], [2,8,9,10,16,17,19] (no index18);
 - [3,4,7,10,15,18,19] (A3 constant mod19 zero but not exactly zero);
