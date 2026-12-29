@@ -1,8 +1,8 @@
 """Exact exclusion of the (4,4,4,4,4) five-root degree-20 profile.
 
-Assumption imported from the degree-20 multiplicity bound: all root
-multiplicities are at most six. This script handles only the equal
-five-root profile; it does not claim to settle all five-root profiles.
+This script handles only the exact equal five-root profile, whose five
+multiplicities are all four. No global root-multiplicity bound is assumed;
+the exclusion is independent of the unverified degree-20 M <= 6 claim.
 
 The CA conditions at orders 19,18,17,16 imply simultaneous vanishing of
 P_1,P_2,P_3,P_4, where P_s is the product over roots of the elementary
