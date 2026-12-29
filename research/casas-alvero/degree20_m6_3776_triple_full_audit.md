@@ -4,7 +4,7 @@ Date 2026-12-29. This is a consolidation checkpoint for the finite degree-20 can
 
 ## Conventions and coverage
 
-Mask 3776 has exact centroid indices J=(12,13,15,16,17) and free indices F=(6,7,8,9,10,11,14,18). The maximal root is 0 with exact multiplicity 6. In the triple-light p=17 case normalize the centroid to 1. The remaining two p=17 projected patterns from the earlier exterior and low-r eliminations were 00001001 (light free y10,y18, r=10) and 00000101 (light free y11,y18, r=11). The exact projected label census is in degree20_m6_all_p17_projected_labels.md. There are ten triple-light patterns and sixteen centroid-exterior patterns. Previous exterior coverage is being independently replayed; the eight low-r triple patterns are independently reproduced below.
+Mask 3776 has exact centroid indices J=(12,13,15,16,17) and free indices F=(6,7,8,9,10,11,14,18). The maximal root is 0 with exact multiplicity 6. In the triple-light p=17 case normalize the centroid to 1. The remaining two p=17 projected patterns from the earlier exterior and low-r eliminations were 00001001 (light free y10,y18, r=10) and 00000101 (light free y11,y18, r=11). The exact projected label census is in degree20_m6_all_p17_projected_labels.md. There are ten triple-light patterns and sixteen centroid-exterior patterns. All sixteen exterior rows and eight low-r triple patterns have now been independently replayed below.
 
 Write f=Σ binom(20,i)b_i X^i, b20=1, b19=-1, and
  b_i=-Σ_{j>i} binom(20-i,j-i)b_j y_i^(j-i).
@@ -101,4 +101,29 @@ At q order c6=O(q²). In B, equations 9x+13v+15=0 and 14x+7v+8=0 (ratios now div
 
 All y6,y7,y8 deeper; inside degree9 CA yields unique normalized roots, scale s=y6, y7/s=3,y8/s=9. As E forces y10−y14 leading 12q² and the inner nonzero roots have distinct phases, s has order q². Normalize c9=1; first perturb coefficients c10=−11aη,c11=η with a=y10/s∈{0,1,3,9}, η=(s/q)²/13. Higher terms have larger valuation. Independently replayed dual Hasse descent gives root rows at1,3,9 Jacobian columns [9,11,14],[1,4,3], left null [11,4,8]. Perturb vectors a0 [3,4,11], a1 [9,10,13], a3 [4,5,0], a9 [6,7,12], projections1,5,13,3 respectively, all nonzero. Full column rank excludes lower fractional deviations; first perturb incompatible. Thus k3 closed.
 
-All r=11 subbranches now covered. This completes the two last triple-light r=10/r=11 patterns for mask 3776, conditional on the exterior elimination and on the exact projection computations being preserved and reproducibly audited. It is a provisional candidate-family closure, not yet a stand-alone published proof of degree20 or the conjecture.
+All r=11 subbranches now covered. This completes the two last triple-light r=10/r=11 patterns for mask 3776, conditional on the exact projection computations being preserved and reproducibly audited. It is a provisional candidate-family closure, not yet a stand-alone published proof of degree20 or the conjecture.
+
+## Independent centroid-exterior replay: all sixteen rows
+
+Here p=17 reduction has heavy mass17 at 0, three distinct simple light roots 1,A,B. Let e=y18 (heavy), u²=3 in the unramified quadratic residue field. The high cubic is R(X)=(X−1)[(X−1)²−3(1−e)²], since b19=−1, b18=2e−e², b17=2−3b18. Hence actual A,B=1±u(1−e) modulo O(17); all light witness labels lift uniquely because roots simple, and all light variation through depth below1 is the affine expression. E17 is as above.
+
+For the twelve r6 patterns, heavy nonzero phases are μ11 (simple), zero phase exact0. Embed F17² into F17^10=F17[θ]/(1+θ+⋯+θ^10), irreducible since ord11(17)=10. Put η=θ+θ³+θ⁴+θ⁵+θ⁹, u=3(2η+1), verify u²=3. Enumerate heavy phase assignments from {0,1,θ,...,θ^10}, normalize first nonzero to1; all twelve E1 linear forms have no nonzero solution. Thus every heavy witness exact0. With all heavy frozen0, lift light A,B from 1±u in Z/17²[u]/(u²−3). The partial derivative of f(A) in A is 6−6u mod17 and f'(B)=6+6u, unit; dependence of low b coefficients on light labels is multiplied17. The first p digit is therefore uniquely fixed independently for A,B. Direct exact b recurrence and evaluation of f(A),f(B) then E17/17 gives the table below. Packed E1 coefficients a+17b represent a+b u; correction pairs are coordinates of (A−(1+u))/17,(B−(1−u))/17. Every E1 nonzero candidate count is0, every E17/17 residual is nonzero.
+
+| pattern | heavy free indices | E1 coefficients packed | A correction | B correction | E17/17 coordinates |
+|---|---|---|---|---|---|
+| 30232200 | 7,14,18 | 109,234,118 | 8,3 | 8,12 | 6,9 |
+| 23332200 | 14,18 | 30,7 | 16,16 | 2,9 | 13,10 |
+| 32223300 | 14,18 | 285,7 | 2,8 | 16,1 | 13,7 |
+| 20323300 | 7,14,18 | 194,81,203 | 8,5 | 8,14 | 6,8 |
+| 33022020 | 8,11,18 | 205,25,69 | 2,2 | 4,13 | 12,15 |
+| 23032020 | 8,11,18 | 104,5,113 | 16,6 | 11,1 | 4,8 |
+| 32023020 | 8,11,18 | 189,5,198 | 11,16 | 16,11 | 2,0 |
+| 22033020 | 8,11,18 | 86,280,222 | 4,4 | 2,15 | 1,0 |
+| 33022030 | 8,11,18 | 205,25,69 | 2,2 | 4,13 | 1,0 |
+| 23032030 | 8,11,18 | 104,5,113 | 16,6 | 11,1 | 2,0 |
+| 32023030 | 8,11,18 | 189,5,198 | 11,16 | 16,11 | 4,9 |
+| 22033030 | 8,11,18 | 86,280,222 | 4,4 | 2,15 | 12,2 |
+
+The remaining four exterior patterns 02202220/30 and 03303320/30 have r7, heavy y6,y9,y18. Actual y6≠0 and b6=−14b7 y6+O(y6²), so f(y6)/y6^6=0 forces its scale q=y6 of depth1/10. Normalize H=z+10−11z^11=6z^11+z−7, squarefree with H(0) nonzero. E1 using affine light expression has coefficients (12+15u),(10+11u),(12+8u) in heavy phases (1,x9,x18), and conjugate coefficients for033. Thus x18=L(x9)=4+6u+(14+11u)x9. Exact F17² gcd(zH(z),L(z)H(L(z)))=z−1; independently replayed. All heavy phases same simple root, so actual y6=y9=y18=q. E2 via affine b recurrence=2+11u (or conjugate), nonzero. Light approximation errors valuation≥1 do not enter at q². All four excluded.
+
+This gives whole-mask 3776 provisional closure: sixteen exterior + ten triple rows. The exterior columns and lift residues above were recomputed independently of the original computation, with exact finite field enumeration and exact quadratic-ring integer arithmetic.
