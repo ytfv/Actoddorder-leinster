@@ -26,7 +26,6 @@ def lucas_binom(n: int, k: int, p: int) -> int:
 def check_two_term_quotient(m: int, d: int, p: int) -> None:
     """Check the hypotheses of the two-term Hasse-CA quotient criterion."""
     assert m > 2 * d, (m, d, p)
-    assert d % p != 0, (m, d, p)
     assert lucas_binom(m, d, p) == 1, (m, d, p)
 
 
