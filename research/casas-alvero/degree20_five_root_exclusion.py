@@ -32,21 +32,21 @@ def elementary_symmetric(values: list[sp.Expr], order: int) -> sp.Expr:
 
 
 def five_root_profiles() -> list[tuple[int, ...]]:
-    return [p for p in multiplicity_partitions() if len(p) == 5]
+    return [p for p in multiplicity_partitions(max_part=16) if len(p) == 5]
 
 
 def ordered_five_root_cases() -> list[tuple[int, int, int, int, int]]:
     """All ordered multiplicities (centroid, normalized, x, y, z).
 
-    The last two roots are interchangeable, so retain m_y <= m_z.
-    The x-root remains distinguished; this is a harmless over-enumeration
-    and ensures every possible ordered assignment is covered.
+    The final three roots are interchangeable, so sort their multiplicities.
+    The first two positions remain ordered: centroid root, then normalized
+    root. Every assignment is represented after this S_3 quotient.
     """
     cases = {
         tuple(q)
         for profile in five_root_profiles()
         for q in permutations(profile)
-        if q[3] <= q[4]
+        if q[2] <= q[3] <= q[4]
     }
     return sorted(cases)
 
@@ -124,10 +124,10 @@ def audit_case(
 def run_audit() -> dict[str, int]:
     profiles = five_root_profiles()
     cases = ordered_five_root_cases()
-    if len(profiles) != 18:
-        raise AssertionError(f"expected 18 five-root profiles, got {len(profiles)}")
-    if len(cases) != 373:
-        raise AssertionError(f"expected 373 ordered cases, got {len(cases)}")
+    if len(profiles) != 84:
+        raise AssertionError(f"expected 84 five-root profiles, got {len(profiles)}")
+    if len(cases) != 885:
+        raise AssertionError(f"expected 885 ordered cases, got {len(cases)}")
 
     checked_assignments = 0
     failed_cases = []
@@ -137,7 +137,7 @@ def run_audit() -> dict[str, int]:
         if failures:
             failed_cases.append((multiplicities, failures))
 
-    if checked_assignments != 46_625:
+    if checked_assignments != 110_625:
         raise AssertionError(f"unexpected assignment count: {checked_assignments}")
     if failed_cases:
         raise AssertionError(f"non-unit witness ideals remain: {failed_cases[:5]}")
