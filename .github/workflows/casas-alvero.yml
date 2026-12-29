@@ -1,0 +1,31 @@
+name: Casas-Alvero isolated check
+
+on:
+  push:
+    branches:
+      - main
+      - "casas-alvero-*"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  casas-alvero:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install locked Lean toolchain
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify toolchain
+        run: lake --version
+      - name: Fetch Mathlib cache
+        run: lake exe cache get
+      - name: Build integrated Casas-Alvero library
+        run: lake build Leinster.CasasAlvero
+      - name: Compile p=5 profile enumerator
+        run: python -m py_compile research/casas-alvero/degree20_p5_multiplicity_profiles.py
+      - name: Check p=5 multiplicity profiles
+        run: python research/casas-alvero/degree20_p5_multiplicity_profiles.py
