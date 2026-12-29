@@ -130,7 +130,7 @@ def validate() -> None:
 
 def main() -> None:
     validate()
-    print("Degree-20 p=5 minimum-root multiplicity-profile filter")
+    print("Degree-20 p=5 centred-root multiplicity-profile filter")
     print("Assumptions: root multiplicities <= 6; at least 5 distinct roots;")
     print("the order-19 centre is a simple root (selected multiplicity M=1).\n")
     for reduction in REDUCTIONS:
