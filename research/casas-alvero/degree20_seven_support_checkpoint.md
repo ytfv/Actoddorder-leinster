@@ -79,3 +79,8 @@ With variables ordered increasingly in each support, the exact verified data are
 Both are in the (H_2)-degenerate, (H_3)-unit class. The checker also records the quadratic parts of (G) and (H_2(1)/19), and the linear part of (H_3(1)/19), for the next lift.
 
 This is coefficient-data verification only, not an exclusion. In particular, the support-index derivative-root equations are already built into the normalized recurrence; truncated versions must not be treated as additional independent constraints. The unresolved task is to carry the (m=19) root/normalization condition and the centroid value through the correct higher-order Newton/Hensel lift.
+
+
+### Follow-up audit of the full S1 residue fibre
+
+A later exploratory script, degree20_seven_no18_S1_full_audit.py, correctly avoids the unsupported derivative-root constraints and exhausts the full leading-residue fibre. However, it still evaluates only the raw \(G_2\) term. It omits the first Hensel corrections to the simple roots, whose contribution through \(G_1\) occurs at the same order and can cancel \(G_2\). It has therefore also been removed from proof CI and is **not** an exclusion certificate. S1 remains unresolved until the next root-polynomial coefficient and its simple-root corrections are computed.
