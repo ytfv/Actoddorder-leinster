@@ -1,10 +1,12 @@
 import unittest
 
 from degree20_profiles import (
+    count_5_10_5_residue_partitions,
     has_5_10_5_residue_partition,
     multiplicity_profiles,
     p5_profile_counts_by_maximum,
     p5_residue_compatible_profiles,
+    p5_residue_partition_counts,
     profile_counts_by_maximum,
 )
 
@@ -21,9 +23,6 @@ class DegreeTwentyMultiplicityProfileTests(unittest.TestCase):
             self.assertEqual(tuple(sorted(profile, reverse=True)), profile)
 
     def test_exact_count_from_the_multiplicity_bound_alone(self):
-        # Jandhyala's Theorem B gives max multiplicity <= 6; degree 20
-        # therefore forces at least ceil(20/6) = 4 distinct roots.
-        # The order-one condition excludes the all-ones profile.
         self.assertEqual(len(list(multiplicity_profiles())), 281)
         self.assertEqual(
             profile_counts_by_maximum(),
@@ -31,8 +30,6 @@ class DegreeTwentyMultiplicityProfileTests(unittest.TestCase):
         )
 
     def test_five_root_theorem_gives_the_actual_necessary_profile_count(self):
-        # Laterveer–Ounaies, Theorem 13, proves every characteristic-zero
-        # counterexample has at least five distinct roots.
         self.assertEqual(
             len(list(multiplicity_profiles(min_roots=5))),
             276,
@@ -43,7 +40,6 @@ class DegreeTwentyMultiplicityProfileTests(unittest.TestCase):
         )
 
     def test_p5_residue_cluster_partition_reduces_276_to_236(self):
-        # The exact p=5 reduction gives residue-root multiplicities 5, 10, 5.
         profiles = p5_residue_compatible_profiles()
         self.assertEqual(len(profiles), 236)
         self.assertEqual(
@@ -59,11 +55,32 @@ class DegreeTwentyMultiplicityProfileTests(unittest.TestCase):
 
     def test_cluster_partition_is_a_disjoint_subset_sum_condition(self):
         self.assertTrue(has_5_10_5_residue_partition((6, 5, 5, 3, 1)))
+        self.assertEqual(count_5_10_5_residue_partitions((6, 5, 5, 3, 1)), 1)
         self.assertFalse(has_5_10_5_residue_partition((6, 6, 6, 1, 1)))
-        # This profile has the cluster partition, but is excluded by r >= 5.
         self.assertTrue(has_5_10_5_residue_partition((5, 5, 5, 5)))
         self.assertNotIn((5, 5, 5, 5), p5_residue_compatible_profiles())
         self.assertFalse(has_5_10_5_residue_partition((6, 5, 5, 3)))
+
+    def test_unmarked_cluster_partition_count_and_unique_profiles(self):
+        counts = p5_residue_partition_counts()
+        self.assertEqual(len(counts), 236)
+        self.assertEqual(sum(counts.values()), 19_050_219)
+        self.assertEqual(sum(count == 1 for count in counts.values()), 10)
+        self.assertEqual(
+            {profile for profile, count in counts.items() if count == 1},
+            {
+                (6, 5, 5, 3, 1),
+                (6, 5, 5, 2, 2),
+                (6, 5, 5, 2, 1, 1),
+                (6, 5, 5, 1, 1, 1, 1),
+                (6, 5, 4, 3, 2),
+                (5, 5, 4, 4, 2),
+                (5, 5, 4, 3, 3),
+                (5, 5, 4, 2, 2, 2),
+                (5, 5, 3, 3, 3, 1),
+                (5, 5, 2, 2, 2, 2, 2),
+            },
+        )
 
     def test_invalid_parameters_are_rejected(self):
         with self.assertRaises(ValueError):
