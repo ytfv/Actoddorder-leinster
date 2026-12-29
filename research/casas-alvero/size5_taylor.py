@@ -16,6 +16,9 @@ for U in combinations(range(2,19),4):
  if G0(U)%19==0:V.append(U)
 assert counts==58
 assert V==[(3,4,10,18),(3,10,16,17),(4,5,10,17),(4,10,12,17),(8,10,16,17)]
+# The all-witnesses-equal-1 assignment is impossible: f(1)/19 is G0(U),
+# and the five exact values below are all nonzero integers.
+assert [G0(U) for U in V]==[-178809570,-947078560,-1792106068,-8789611660,-336850240]
 
 def taylor(U,labels):
  d=max(labels); zero=(0,)*d
@@ -77,10 +80,12 @@ P=[2,12]+[0]*15+[5];J=[5*comb(17,k)*2**k*(-1)**(17-k) for k in range(18)];J[0]+=
 assert gcd(P,J,19)==[18,1] and gcd(P,[7,9,5],19)==[1]
 assert pow(2,16,19)!=1
 assert (5*pow(10,17,19)+12*10+2)%19!=0
-# Restricted one-parameter subcase only: each selected witness is the same
-# indeterminate x and every unselected witness is 0. This is NOT an
-# exhaustive CA witness pattern; in particular the m=19 witness is forced
-# to reduce to 1 modulo 19, whereas the masks below leave its bit unset.
+# Restricted one-parameter lemma: each selected witness is the same
+# indeterminate x and every unselected witness is exactly 1. The m=19
+# witness is forced to be 1 by normalization and is deliberately unselected.
+# Together with the all-1 check above, these 15 masks rule out every pattern
+# in which all witnesses take at most two values {1,x}. This is a lemma used
+# in the Taylor proof, not an exhaustive search over independent witness lifts.
 def add1(a,b,k=1,s=0):
  h=a+[0]*max(0,len(b)+s-len(a))
  for i,v in enumerate(b):h[i+s]+=k*v
