@@ -49,19 +49,19 @@ Specialist list, subject to full independent sieve reproduction:
 Use each Newton polygon class separately. In exceptional scales, preserve genuine Hasse-zero identities and avoid treating residue equality as actual equality unless the scaled root is simple. The support-size-seven theorem is unresolved.
 
 
-## Independent elimination of no-index-18 support S1
+## Audit correction: S1 is not yet excluded
 
-The first no-index-18 support
+The proposed second-order exclusion of
 \[
 S_1=(3,4,10,12,14,15,19)
 \]
-is now excluded by [degree20_seven_no18_S1_quadratic_audit.py](degree20_seven_no18_S1_quadratic_audit.py), conditional on the exact initial forms in [degree20_seven_no18_initial_audit.py](degree20_seven_no18_initial_audit.py) and the established two-distinct-non-1-witness obstruction.
+in `degree20_seven_no18_S1_quadratic_audit.py` is **not a valid proof certificate in its current form**. Its reduction to
+\[
+b(18a+10b)=0,\qquad f(9e+5f)=0
+\]
+is not justified: the revised Taylor-data audit explicitly warns that the support-index derivative-root equations are already encoded by the normalized recurrence and that truncated versions cannot be added as independent residue constraints. The asserted implications (b=f=0), and hence the later enumeration over (a=c=d), therefore have not been derived from the actual full Hasse equations.
 
-For \(P_0(Z)=Z^{17}+Z-2\), the verifier constructs \(\mathbb F_{19^{14}}\), proves its defining degree-14 modulus irreducible, and splits \(P_0\) into its 17 simple roots. The derivative initial forms \(b(18a+10b)=0\) and \(f(9e+5f)=0\) force \(b=f=0\): no root \(a\) has \(2a\) also a root. Exact enumeration of \(14a+12c+12d=0\) over \(\{0\}\cup P_0^{-1}(0)\) gives only \(a=c=d\).
-
-The all-zero triple is incompatible with the two-distinct-witness obstruction, since then only \(e\) could be nonzero. Thus \(a=c=d=u\ne0\) and \(e=v\ne u\). The exact quadratic homogeneous part of \(G=f(1)/19\), derived from the normalized recurrence, is nonzero for all \(17\cdot16=272\) ordered pairs \((u,v)\). This eliminates S1 at second order.
-
-The earlier specialist list of twelve unresolved size-seven masks is therefore reduced by one independent case audit. The other eleven masks remain open; in particular, no seven-support theorem or full degree-20 conclusion is claimed.
+The finite-field enumeration and the 272 evaluations only verify the conditional calculation after those unsupported restrictions. They do not establish that every characteristic-zero candidate is represented by one of those 272 pairs. S1 must remain on the unresolved list until a correct Newton/Hensel derivation imposes the needed restrictions from the full equations. The quadratic script is retained as an exploratory calculation, but is removed from CI and must not be cited as an exclusion.
 
 ## Independent Taylor-data audit for the first two no-index-18 masks — 29 December 2026
 
