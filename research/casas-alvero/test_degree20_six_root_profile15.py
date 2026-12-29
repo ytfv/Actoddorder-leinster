@@ -6,6 +6,7 @@ from degree20_six_root_profile15 import (
     check_root_difference_identity,
     root_difference_equations,
     modular_unit_certificate,
+    run_audit,
     valid_witness_assignments,
 )
 
@@ -45,6 +46,19 @@ class Degree20SixRootProfile15Tests(unittest.TestCase):
             with self.subTest(assignment=assignment):
                 unit, _ = modular_unit_certificate(equations, assignment, 101)
                 self.assertTrue(unit)
+
+    def test_all_522_normalized_witness_systems_have_certificates(self):
+        audit = run_audit()
+        self.assertEqual(audit["valid_systems_certified"], 522)
+        self.assertEqual(audit["unresolved_systems"], 0)
+        self.assertEqual(
+            audit["counts_by_chart"],
+            {
+                "(1, 1, 1, 1, 1, 15)": 294,
+                "(1, 15, 1, 1, 1, 1)": 114,
+                "(15, 1, 1, 1, 1, 1)": 114,
+            },
+        )
 
 
 if __name__ == "__main__":
