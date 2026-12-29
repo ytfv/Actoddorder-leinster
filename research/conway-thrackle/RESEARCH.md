@@ -42,3 +42,29 @@ For a fixed interlacement matrix A and root vector a, the diagonal D in B=A+D ne
 The Python checker returns either a diagonal, rechecked directly against B^2=B and Ba=0, or a short verifiable obstruction (odd vertex degree, odd common-neighbour nonedge, odd signed cycle, or conflicting mixed pins). Its independent self-test compared against brute-force diagonal enumeration in 16,933 exhaustive cases through order five, over every symmetric zero-diagonal A and every even-weight a; all failure certificates were replayed. This finite algebra test validates the diagonal eliminator, not Conway's conjecture.
 
 The next target is now diagonal-free: prove that every legal crossing-order matrix of every even C_p vee C_q triggers one of these exact obstructions. Full crossing-order structure and the mixed Gram commutant/interval conditions remain to be exploited; no proof or counterexample has been found.
+
+
+## Edge-cut radical of the crossing-incidence cut space (29 December 2026)
+
+A new exact structural lemma is saved in:
+- \`edge_cut_radical_and_projection.md\`
+- \`edge_cut_radical_certificate.js\`
+
+Let H be the graph on original figure-eight edges, joining two labels exactly when those original edges are independent, and let S be its unsigned incidence matrix (one column per formal crossing). For every even p,q≥6, H is connected and
+\[
+\ker(SS^{\mathsf T})=\langle\chi_A,\chi_B\rangle,
+\qquad
+\operatorname{rank}(SS^{\mathsf T})=p+q-2.
+\]
+Consequently, for the cut space W=im(S^T) with its standard GF(2) dot product,
+\[
+\operatorname{rad}(W)=\langle a\rangle,
+\]
+where a is exactly the mixed-crossing indicator from the rooted criterion. This gives an intrinsic incidence-space interpretation of the root-kernel condition.
+
+For any full solution B=A+D, the compressed matrix T=BS^T obeys
+\[
+T^{\mathsf T}T=ST,\qquad
+\operatorname{rank}T=p+q-1-\dim(W\cap\ker B)\le p+q-2.
+\]
+Equality holds exactly when W∩ker(B) is the forced radical <a>. The uniform proof and the finite exact rank checker are recorded in the two files. This is a partial reduction only: no contradiction with the full crossing-order constraints, and no proof of the conjecture, has been established.
