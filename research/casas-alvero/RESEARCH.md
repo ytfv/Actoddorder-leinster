@@ -581,3 +581,8 @@ N\bmod p\in\{2,-1\}\cup\{x:x^2-2x-1=0\}
 for an odd prime-power divisor \(q\). The exceptional residues are not eliminated; the q+2 marker-shadow example remains an obstruction to rootwise valuation pinning. The new synthesis is not yet formalized in Lean, and the unrestricted conjecture remains open.
 
 An independent exact regression for this all-degree third-band argument is now saved as [prime_power_third_band_lift_audit.py](prime_power_third_band_lift_audit.py) and included in the isolated workflow. It checks 162 parameter triples \((p,a,e,u)\) and 21,276 exact valuation/index inequalities, including the first and third coefficient bands and the odd-prime residue clash. The arithmetic was independently re-executed during this session. This finite audit validates the displayed binomial calculations over its test range; the all-degree theorem rests on the written valuation proof, not on extrapolation from the script.
+
+
+## Lucas support for quotient root multiplicities
+
+Added to unbounded_root_count_quotient_and_load_bounds.md and formalized the coefficient step in ModularSupport.lean as rootMultiplicity_choose_cast_ne_zero. Every root multiplicity \(\mu\) of a characteristic-\(p\) Hasse–Casas–Alvero polynomial of degree \(m\) satisfies \(\binom m\mu\not\equiv0\pmod p\). By Lucas, each base-\(p\) digit of \(\mu\) is at most the corresponding digit of \(m\). In particular the quotient deficiency \(d_F=m-M_F\) satisfies \(\binom m{d_F}\not\equiv0\pmod p\), so its subtraction from \(m\) is borrow-free in base \(p\). The new Lean lemma is a direct extension of the translated-root coefficient argument in ModularSupport.lean; workflow compilation is pending, not yet verified.
