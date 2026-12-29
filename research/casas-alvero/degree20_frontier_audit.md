@@ -40,3 +40,18 @@ The rows overlap but neither subsumes the other. A successful proof may combine 
 The next degree-20 attack should not stop after the (M=6) lifting computation. Build a parallel exact classification for (M\le5), starting from the same normalized Hasse-derivative recurrence and keeping the exact nonvanishing conditions that certify the root multiplicity. The p-adic reductions at 2, 5, 17 and 19 should be used only where their hypotheses are verified for the chosen multiplicity; the (m\ge7) reductions in Jandhyala's paper cannot simply be copied to (m\le5).
 
 All finite enumerations must be complete, with exact arithmetic and independently reproducible outputs. A residue solution is only a necessary condition; it is not a characteristic-zero example. Conversely, a modular survivor is not evidence that a characteristic-zero example exists.
+
+
+## 6. An elementary root-count constraint in the M≤5 branch
+
+If a degree-20 CA polynomial has maximum root multiplicity at most 5, it must have at least five distinct roots. Indeed, if it had exactly four distinct roots, their multiplicities would all be 5 and
+\[
+f(X)=\prod_{i=1}^4(X-a_i)^5.
+\]
+For each root \(a_i\), the fifth Hasse derivative satisfies
+\[
+f^{[5]}(a_i)=\prod_{j\ne i}(a_i-a_j)^5\ne0,
+\]
+because the coefficient of \(T^5\) in \(f(a_i+T)\) is exactly that product. Thus \(f\) and \(f^{[5]}\) would have no common root, a contradiction. Since a nontrivial CA polynomial has at least two roots, the only excluded smaller root count is four; hence the M≤5 branch has at least five roots.
+
+Combine this with the exact \(\mathbb F_5\) quartic reduction in [degree20_p5_low_multiplicity.py](degree20_p5_low_multiplicity.py): the reduced quartic has three residue roots with multiplicity pattern \((2,1,1)\). The degree-20 roots are distributed among these three residue classes with total multiplicities \((10,5,5)\). Since there are at least five distinct characteristic-zero roots, at least two of the three residue classes must contain more than one original root (the multiplicity-10 class already contains at least two because each original root has multiplicity at most 5). This is a concrete cluster-splitting constraint for the next p-adic lifting stage; it does not yet exclude M≤5.
