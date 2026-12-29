@@ -137,4 +137,4 @@ Thus a degree-20 CA counterexample with exactly four distinct roots, if one exis
 \[
 \boxed{\{4,5,5,6\}.}
 \]
-In particular the M≤5 branch cannot have exactly four roots, recovering the elementary Hasse-derivative argument in [degree20_frontier_audit.md](degree20_frontier_audit.md). This does not exclude the four-root multiplicity pattern (4,5,5,6), nor does it show that a counterexample with four roots exists.
+In particular the M≤5 branch cannot have exactly four roots, recovering the elementary Hasse-derivative argument in [degree20_frontier_audit.md](degree20_frontier_audit.md). The pattern above is only the conditional output of the joint-fibre count before using the independent degree-20 $p=19$ obstruction. By [the all-support prime-plus-one proposition](degree20-linear-coefficient-obstruction.md), the coefficient of $X$ in a centered degree-20 CA polynomial is nonzero. The centroid is a root (it is the unique root of the derivative of order 19), so this coefficient makes the centroid root simple. The multiset $(4,5,5,6)$ has no simple root and is therefore impossible. Hence the four-distinct-root case is excluded altogether.
