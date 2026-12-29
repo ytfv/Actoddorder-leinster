@@ -133,3 +133,6 @@ The same procedure can be applied to the remaining 2,988 support quadruples, wit
 - exact degree preservation if modular certificates are used.
 
 No genericity argument is being used. A support is excluded only after every singular and nonsingular branch has been checked.
+
+
+The two examples are reproducible with [`support_four_examples.py`](support_four_examples.py), which checks the Cramer determinants, both generic-branch resultants, the singular-consistency gcd, and the coincident-witness gcd using exact SymPy arithmetic.
