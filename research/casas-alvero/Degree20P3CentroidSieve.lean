@@ -3,9 +3,9 @@ import Mathlib
 /-!
 # Exact characteristic-three centroid-fibre sieve for the seven degree-20 profiles
 
-This file formalizes the finite partition calculation in
-degree20_six_root_p3_centroid_sieve.py.  It proves only the finite residue
-arithmetic, conditional on the p=17 survivor list and the p-adic transfer.
+This file formalizes the finite partition calculation used in the degree-20
+p=3 centroid sieve. It proves only finite residue arithmetic, conditional on
+the p=17 survivor list and the characteristic-zero-to-p-adic transfer.
 It does not prove the degree-20 or unrestricted Casas-Alvero conjecture.
 -/
 
@@ -54,7 +54,7 @@ def p3CentroidWeight (profile : List Nat) (partition : List (List Nat)) : Nat :=
   | some block => p3BlockMass profile block
 
 def p3RawAdmissible (profile : List Nat) (partition : List (List Nat)) : Bool :=
-  2 ≤ partition.length &&
+  decide (2 ≤ partition.length) &&
     (p3BlockWeights profile partition).all p3AllowedWeight
 
 /-- Nonzero coefficients in the centroid relation
@@ -66,8 +66,8 @@ def p3OtherNonzeroWeights (profile : List Nat)
 
 /-- Over an infinite field of characteristic three:
 zero or two equal nonzero coefficients are feasible; one nonzero coefficient
-is impossible.  For the seven profiles below, the exact enumeration shows
-that no raw admissible partition has three or more such coefficients. -/
+is impossible. For the seven profiles below, exact enumeration shows that
+no raw admissible partition has three or more such coefficients. -/
 def p3CentroidFeasible (profile : List Nat)
     (partition : List (List Nat)) : Bool :=
   match p3OtherNonzeroWeights profile partition with
@@ -104,8 +104,7 @@ def p3ExpectedPattern (profile : List Nat) (pattern : List Nat × Nat) : Bool :=
     pattern == ([9, 11], 11)
 
 /-- The exact block-partition enumeration has no admissible partition with
-three or more nonzero non-centroid coefficients.  This avoids needing a
-generic existence lemma for hyperplanes over infinite fields. -/
+three or more nonzero non-centroid coefficients. -/
 theorem p3_no_three_nonzero_coefficients :
     ∀ profile ∈ p17SixRootProfiles,
       ∀ partition ∈ allSetPartitions (List.range 6),
@@ -133,28 +132,45 @@ theorem p3_first_six_force_9_11 :
       ([9, 11], 11) ∈ p3Patterns profile := by
   decide +kernel
 
-/-- The last p=17 profile admits exactly the three p=3-compatible
-centroid/block-mass patterns (2,18), (1,9,10), and (9,11). -/
+/-- The last p=17 profile admits three p=3-compatible
+centroid/block-mass patterns: (2,18), (1,9,10), and (9,11). -/
 theorem p3_last_profile_patterns :
     ([2, 18], 2) ∈ p3Patterns [1, 1, 2, 5, 5, 6] ∧
     ([1, 9, 10], 9) ∈ p3Patterns [1, 1, 2, 5, 5, 6] ∧
     ([9, 11], 11) ∈ p3Patterns [1, 1, 2, 5, 5, 6] := by
   decide +kernel
 
-/-- For X^11 (X-1)^9, the order-11 Hasse derivative is nonzero at both
-roots: the endpoint coefficients are binom(9,9) and binom(11,9). -/
-theorem p3_two_block_11_9_fails :
-    Nat.choose 9 9 % 3 ≠ 0 ∧ Nat.choose 11 9 % 3 ≠ 0 := by
-  norm_num
+/-- The coefficient of T^k in f(0+T)=T^a(T-1)^b, reduced modulo 3. -/
+def p3AtZeroCoeff (a b k : Nat) : Nat :=
+  if k < a then 0 else
+    ((if (b - (k - a)) % 2 = 0 then 1 else 2) *
+      Nat.choose b (k - a)) % 3
 
-/-- For X^2 (X-1)^18, every proper Hasse derivative has a common root
-among 0 and 1.  This is a finite endpoint check using the two-block
-Hasse-derivative criterion. -/
+/-- The coefficient of T^k in f(1+T)=(1+T)^a T^b, reduced modulo 3. -/
+def p3AtOneCoeff (a b k : Nat) : Nat :=
+  if k < b then 0 else Nat.choose a (k - b) % 3
+
+/-- f = X^a(X-1)^b is Hasse-CA at its two roots in characteristic 3
+exactly when every proper positive Hasse order vanishes at at least one
+of the two endpoints. -/
 def p3TwoBlockEndpointOK (a b : Nat) : Bool :=
   (List.range (a + b - 1)).all (fun i =>
-    Nat.choose a (i + 1) % 3 == 0 ||
-      Nat.choose b (i + 1) % 3 == 0)
+    let k := i + 1
+    p3AtZeroCoeff a b k == 0 || p3AtOneCoeff a b k == 0)
 
+/-- At order 11 for X^11(X-1)^9, the two endpoint values are 2 and 1. -/
+theorem p3_two_block_11_9_order_11_values :
+    p3AtZeroCoeff 11 9 11 = 2 ∧ p3AtOneCoeff 11 9 11 = 1 := by
+  norm_num [p3AtZeroCoeff, p3AtOneCoeff]
+
+/-- Consequently X^11(X-1)^9 fails the characteristic-three
+two-endpoint Hasse-CA test. -/
+theorem p3_two_block_11_9_fails :
+    p3TwoBlockEndpointOK 11 9 = false := by
+  decide +kernel
+
+/-- The reduction X^2(X-1)^18 survives the exact characteristic-three
+two-endpoint Hasse-CA test. -/
 theorem p3_two_block_2_18_is_hasseCA_at_endpoints :
     p3TwoBlockEndpointOK 2 18 = true := by
   decide +kernel
@@ -163,6 +179,7 @@ theorem p3_two_block_2_18_is_hasseCA_at_endpoints :
 #print axioms p3_patterns_are_classified
 #print axioms p3_first_six_force_9_11
 #print axioms p3_last_profile_patterns
+#print axioms p3_two_block_11_9_order_11_values
 #print axioms p3_two_block_11_9_fails
 #print axioms p3_two_block_2_18_is_hasseCA_at_endpoints
 
