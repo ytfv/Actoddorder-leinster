@@ -43,7 +43,7 @@ Therefore the five remaining support-index witnesses cannot all lie in \(\{1,x\}
 
 For each of the 14 supports, compute the constant \(H_2(1)/19\) and the linear gradient of \(G=f(1)/19\) in the five independent witness shifts. Nine supports have \(H_2(1)/19\ne0\). Their Newton polygon gives 17 shifted roots of valuation \(1/17\), whose leading residues are a common scalar times \(\mu_{17}\subset\mathbb F_{19^8}\).
 
-The exact linear equation from \(G=0\), combined with the already certified requirement of at least three distinct non-1 witnesses, eliminates three supports immediately. For the remaining six \(H_2\)-unit supports, the forced active-root patterns and the quadratic Taylor part of \(G\) give a contradiction in every case. The computations are in [size6_h2_unit_exclusion.py](size6_h2_unit_exclusion.py); it verifies the irreducible degree-eight field model, the root-of-unity enumeration, the Taylor gradients, and all quadratic evaluations.
+The exact linear equation from \(G=0\), together with the certified fact that at least **two distinct non-1 witness values** occur, restricts the possible active-coordinate patterns. The quadratic Taylor terms eliminate seven cases; two exceptional patterns require cubic terms, which also give contradictions. The full exact-arithmetic verification is in [size6_h2_unit_exclusion.py](size6_h2_unit_exclusion.py). It verifies the irreducible degree-eight field model, the root-of-unity enumeration, the Taylor gradients, and the quadratic/cubic evaluations. The calculation does not assume three distinct non-1 witnesses.
 
 Thus all nine \(H_2\)-unit supports are excluded. The remaining five supports have \(H_2(1)/19=0\):
 \[
