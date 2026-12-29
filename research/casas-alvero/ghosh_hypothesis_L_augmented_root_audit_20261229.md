@@ -130,3 +130,68 @@ Q_{\mathbf1}^{-1}(0)\text{ is isolated at }0
 V(E_2,\ldots,E_{n-1})=\{0\}.
 \]
 No proof or genuine counterexample to this implication is claimed here.
+
+
+## 5. Blow-up chart: the exact role of the isolated-fibre premise
+
+Let q=n-2 and choose a coordinate y_0 which is nonzero at a hypothetical leading-form base point p. Normalize p by y_0=1. On the corresponding blow-up chart write
+\[
+y=t(v_1,\ldots,v_{q-1},1).
+\]
+Since E_i and Gamma_i are homogeneous of degrees d_i and d_i+1,
+\[
+Q_{i,\mathbf1}(y)
+=t^{d_i}\Phi_i(t,v),\qquad
+\Phi_i(t,v)=E_i(v,1)+t\Gamma_i(v,1).
+\tag{4}
+\]
+For t≠0, the common-zero equations Q_{i,\mathbf1}=0 are exactly \Phi_i=0. A leading base point p is a zero \Phi(0,v_0)=0 on the exceptional divisor t=0.
+
+The origin-isolated premise for Q_{\mathbf1} therefore says that the zero set of \Phi near (0,v_0) has no points with t≠0. It does **not** say that (0,v_0) cannot be an isolated zero of the q equations \Phi_2,...,\Phi_{n-1} in the q-dimensional chart with coordinates (t,v).
+
+For example, in the toy system from Section 3, the blow-up equations in the chart y=t, x=tv are
+\[
+\Phi_2(t,v)=v^2+2tv,\qquad
+\Phi_3(t,v)=v+3t.
+\]
+Their only common zero near (0,0) is (0,0): substituting v=-3t gives 3t^2=0. Thus the exceptional-divisor base point is itself an isolated complete-intersection point, and there is no fixed-c=1 branch with t≠0. At c=(3,2), the equations change and a branch appears.
+
+More generally, if the square Jacobian
+\[
+D_{(t,v)}\Phi(0,v_0)
+\]
+is invertible, the holomorphic inverse function theorem makes (0,v_0) an isolated zero of \Phi. Singularity of this Jacobian is necessary for a positive-dimensional local branch, but not sufficient: higher-order terms can still isolate the zero, as in elementary examples such as (v,t^2).
+
+Thus a valid proof of Hypothesis L needs a special identity forcing every possible leading base point to be non-isolated in this blow-up chart for the *fixed* coefficient vector c=1 (or another argument excluding the base point). The known Möbius deformation does not do this: it moves the coefficients to the grid, and its tangent ratios are (d_i+1)/r_i. Conversely, a genuine counterexample to Hypothesis L would require a base point of the special E_i for which the blow-up fibre \Phi has an isolated zero at t=0, together with the isolatedness of the original c=1 fibre. No such special-family point is known here.
+
+## 6. Base locus and the Casas--Alvero assertion
+
+For completeness, a nonzero common zero p of E_2,...,E_{n-1} is precisely a nontrivial degree-n Casas--Alvero polynomial with a labelled witness word and a repeated root at the unused pair.
+
+Indeed, define
+\[
+f(X)=\prod_{k=1}^n(X-z_k(p)).
+\]
+The two indices j_1 and u give a root 0 of multiplicity at least two, so f and f^{[1]} share 0. For every i=2,...,n-1, the identity
+\[
+f^{[i]}(z_{j_i}(p))
+=(-1)^{n-i}E_i(p)
+\]
+shows that f and its i-th Hasse derivative share the root z_{j_i}(p). Since p≠0, f is not X^n. Thus f is a nontrivial Casas--Alvero polynomial.
+
+Conversely, if f is a nontrivial monic degree-n Casas--Alvero polynomial over an algebraically closed field of characteristic zero, choose a common root of f and f^{[1]}; it is a root of multiplicity at least two. Translate it to 0 and use two of its root indices as j_1 and u. For each i=2,...,n-1 choose a root index j_i witnessing the common-root condition for f and f^{[i]}. The resulting nonzero root vector p satisfies all E_i(p)=0. Therefore
+\[
+V(E_2,\ldots,E_{n-1})\setminus\{0\}\ne\varnothing
+\quad\Longleftrightarrow\quad
+\text{a nontrivial degree-n Casas--Alvero polynomial exists}.
+\tag{5}
+\]
+This is why an unconditional proof that the leading forms have no nonzero common zero cannot be inserted as a lemma without already settling the Casas--Alvero conjecture.
+
+The remaining implication specific to Hypothesis L is subtler:
+\[
+\text{the fixed-c=1 blow-up fibre has no }t\ne0\text{ points near the exceptional divisor}
+\ \Longrightarrow\
+\text{the exceptional divisor contains no common zero}.
+\]
+For arbitrary homogeneous-plus-higher-order systems it is false (Section 3). Whether the special elementary-symmetric identities force it for all words is the unresolved question.
