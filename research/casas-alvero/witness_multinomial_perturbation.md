@@ -27,3 +27,25 @@ There is an analogous inequality for every normalized top degree k, with n repla
 If the approximant witness labels are binary \(v_i\in\{0,1\}\), then \(F_v(1)=(-1)^{|T|}\beta_n(T)\), descent count of the indices T assigned1. If \(F_w(1)=0\) exactly, the integer descent count must have valuation meeting the same lower bound. The chain expansion also allows heterogeneous depths \(\delta_i\); each term is bounded by the valuation of its split multinomial plus \(\sum r_j\delta_{i_j}\). This is potentially sharper for selected marked witness indices known deeper than the global radius.
 
 This does not imply exact coincidence or an unconditional upper bound on descent-count valuations. A viable continuation is to combine actual recursively refined cluster depths and binary witness assignments and derive incompatibility for a genuine infinite family.
+
+
+## Heterogeneous coefficient factor and exact influence of one witness
+
+If a perturbation term uses a witness at cut j and positive exponent ℓ, its coefficient contains \(\binom nj\binom j\ell\): split the chain multinomial across its prefix j, then split the witness block via \(\binom ji\binom{j-i}{\ell}=\binom j\ell\binom{j-\ell}i\). Hence
+\[
+v(\Delta)\ge\min_j\left[v_p\binom nj+\min_{1\le\ell\le j}(v_p\binom j\ell+\ell\delta_j)\right],
+\]
+with exact anchors omitted. Lower estimate inner min by \(\min_{0\le b\le v_p(j)}(v_p(j)-b+p^b\delta_j)\).
+
+More precisely, change only w_j to v_j. Earlier coefficients unchanged, and \(\Delta b_j=-\sum_{i<j}\binom ji b_i(w_j^{j-i}-v_j^{j-i})\) with sign convention chosen consistently. For k≥j the linear recurrence gives
+\[
+\Delta b_k=\binom kj\Delta b_j c_{k-j},\qquad
+c_0=1,\quad c_t=-\sum_{i<t}\binom ti c_i w_{j+t}^{t-i}.
+\]
+This follows immediately from \(\binom ki\binom ij=\binom kj\binom{k-j}{i-j}\). Therefore the evaluation influence is exactly
+\[
+\Delta f_w(1)=\binom nj\Delta b_j\,S_{n-j}(1)
+\]
+where S is the normalized suffix polynomial determined by later witnesses. A suffix can be highly divisible even when the changed witness is not especially deep in its cluster. Telescoping one-at-a-time changes permits using this additional factor in dyadic marker comparisons.
+
+For the n=3·2^a dyadic z0 branch (see marked_dyadic_mod8_lift.md), specialist reports that marker depths and suffix structure make all perturbations strictly >3, hence the binary descent count divisible16. This is not enough by itself for the next marker: explicit binary word in n=24ℓ,ℓ=2^s, T={3ℓ,4ℓ,7ℓ,16ℓ,22ℓ}, respecting previous opposite markers, yields both new markers ℓ,23ℓ equal0 and β_n(T) divisible16 (exact checked ℓ=1,2,4,8). Additional geometry or higher-order equations needed; do not assume a binary-only induction.
