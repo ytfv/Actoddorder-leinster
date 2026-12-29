@@ -4,11 +4,11 @@
 
 ## 1. The new input
 
-Jandhyala, *Root multiplicities of hypothetical Casas–Alvero counterexamples: degree twenty and the degrees 8p^a*, arXiv:2612.04894v1 (13 December 2026), proves that every root of a hypothetical degree-20 counterexample has multiplicity at most 6 (Theorem B). The degree-20 argument is computer-assisted and combines reductions at 2, 5, 17 and 19 with 26 finite checks, each run in two independently organised implementations. The paper states that this work is not formalised in a proof assistant.
+Jandhyala, *Root multiplicities of hypothetical Casas–Alvero counterexamples: degree twenty and the degrees 8p^a*, arXiv:2612.04894v1 (20 December 2026), **claims** that every root of a hypothetical degree-20 counterexample has multiplicity at most 6 (Theorem B). The source page explicitly labels the text primarily AI-generated and says that no part has been checked and understood by a human. The degree-20 argument is computer-assisted and combines reductions at 2, 5, 17 and 19 with 26 finite checks, but the claim must be treated as **unverified** until the hand arguments and every finite check are independently audited.
 
-This is a strong restriction, but it does **not** settle degree 20. The remaining possibility is a CA polynomial with all root multiplicities at most 6.
+All reductions below that assume (m_j\leq6) are conditional on this unverified input. They do **not** settle degree 20.
 
-Primary source: https://hexagonmath.org/2612.04894v1
+Primary source and provenance warning: https://hexagonmath.org/2612.04894v1
 
 ## 2. Exact residual equations
 
@@ -20,7 +20,7 @@ with multiplicities
 \[
 m_1,\ldots,m_r,\qquad \sum_{j=1}^r m_j=20,
 \]
-where every \(m_j\leq 6\). In particular \(r\geq 4\).
+where every \(m_j\leq 6\) (conditional on the unverified input above). In particular \(r\geq 4\).
 
 Fix a root \(\alpha_j\). Factor around that root:
 \[
@@ -85,12 +85,12 @@ so the weighted second moment must vanish. If another root witnesses order 18, i
 
 ## 4. Finite multiplicity-profile reduction
 
-The theorem \(m_j\leq6\) leaves exactly 282 unordered integer partitions of 20 with largest part at most 6. The number of distinct roots is between 4 and 20. Exactly five profiles have four distinct roots:
+The claimed bound \(m_j\leq6\), if valid, leaves exactly 282 unordered integer partitions of 20 with largest part at most 6. The number of distinct roots is between 4 and 20. Exactly five profiles have four distinct roots:
 \[
 (6,6,6,2),\quad(6,6,5,3),\quad(6,6,4,4),\quad
 (6,5,5,4),\quad(5,5,5,5).
 \]
-The exact enumeration is implemented in [degree20_multiplicity_profiles.py](degree20_multiplicity_profiles.py) and regression-tested. The five four-root profiles have now been excluded by [Attack 04](attack-04-four-root-exclusion.md), using only the order-19, order-18 and order-17 conditions. There are 18 five-root profiles, which form the next target.
+The exact enumeration is implemented in [degree20_multiplicity_profiles.py](degree20_multiplicity_profiles.py) and regression-tested. The five four-root profiles have been checked by [Attack 04](attack-04-four-root-exclusion.md), but this adds no known theorem: Castryck–Laterveer–Ounaïes already prove unconditionally that every complex CA polynomial has at least five distinct roots. There are 18 five-root multiplicity profiles under the claimed (m_j\leq6) bound.
 
 ## 5. Concrete next attack
 
@@ -106,8 +106,8 @@ For each multiplicity profile:
 
 Do not brute-force complex numerical roots and infer nonexistence from failure to find a solution. Do not claim that the multiplicity bound alone settles degree 20.
 
-## 6. What is genuinely new here
+## 6. What this formulation contributes
 
-The reduction (*) packages every high-order witness condition into elementary symmetric functions of the root-difference multiset, with degree index \(s=20-k\) independent of the multiplicity of the witness root. This makes the residual problem naturally a finite family of symmetric polynomial systems indexed by multiplicity profiles and witness assignments.
+The reduction (*) packages every high-order witness condition into elementary symmetric functions of the root-difference multiset, with degree index \(s=20-k\) independent of the multiplicity of the witness root. This is a useful exact formulation for computation; no novelty claim is made for the identity itself.
 
-The four-root profiles are excluded in Attack 04 by reducing the order-18 and order-17 conditions to coprime univariate polynomials. The next target is the 18 five-root profiles: after centroid and affine normalization, these give two free coordinates. Proceed profile by profile and use exact elimination certificates, not an undirected search over all coefficient vectors.
+The four-root calculation in Attack 04 is redundant with the known at-least-five-roots theorem. If the claimed multiplicity bound survives audit, the next target is the 18 five-root profiles: after centroid and affine normalization, these give two free coordinates. Proceed profile by profile and use exact elimination certificates, not an undirected search over all coefficient vectors.
