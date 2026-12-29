@@ -76,4 +76,4 @@ The valuation argument above still depends on Jandhyala's external Lemma 2.1; it
 
 ## Reference
 
-V. Jandhyala, [*Root multiplicities of hypothetical Casas–Alvero counterexamples: degree twenty and the degrees \(8p^a\)*](https://arxiv.org/abs/2612.04894), Lemma 2.1 and the degree-20 discussion.
+V. Jandhyala, [*Root multiplicities of hypothetical Casas–Alvero counterexamples: degree twenty and the degrees \(8p^a\)*](https://hexagonmath.org/2612.04894v1), Lemma 2.1 and the degree-20 discussion (Hexagon preprint, 20 December 2026).
