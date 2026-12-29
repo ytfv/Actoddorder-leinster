@@ -3,6 +3,19 @@
 **Status: OPEN. No full proof or characteristic-zero counterexample has been established by this project.**
 This branch isolates conjecture research from the repository's existing main work.
 
+## Latest verified status (05:00 UTC, 29 December 2026)
+
+**The unrestricted conjecture is OPEN.** Prioritize the all-degree gaps, not merely finite degrees. Read the [04:46 handoff](research_handoff_0446.md) and this current status before starting.
+
+- Degree20: all supports ≤6 nonleading terms independently excluded. Of 68 remaining seven-support masks, **63 independently excluded**, five remain. The [B](degree20_seven_B_checkpoint.md), [C](degree20_seven_C_full_audit.md), [A4](degree20_seven_A4_checkpoint.md) audits passed; current frontier three A5, one A6 and S4. Higher-support degree20 remains open. 
+- Multiplicity6: all49 r8 masks independently verified, including four corrected exceptions. 36 provisional masks at r9–14 remain (earlier r6/r7 specialist exclusions not all independently audited); see [lifting checkpoint](degree20_m6_lifting_checkpoint.md).
+- General target: the [effective tensor bound](effective_deficiency_bound.md) proves fixed-distinct-root finiteness, but grows with r. Need uniform control when r grows, or a valid amplification/descent. Partial Lean [TaylorCoeff](TaylorCoeff.lean), [CompanionCertificate](CompanionCertificate.lean), [TensorCertificate](TensorCertificate.lean), [ObservabilityCertificate](ObservabilityCertificate.lean), [WronskianCertificate](WronskianCertificate.lean), [ModularSupport](ModularSupport.lean) and [NearPrimeFull](NearPrimeFull.lean) compile locally without sorryAx. The determinant/specialization/full tensor bound is not fully formalized.
+- General [Frobenius radical bound](bivariate_frobenius_radical_bound.md), [cluster-depth/height](padic_cluster_depths.md), [marked cross-prime constraints](cross_prime_marked_witness_sieve.md), and [rotational gcd restriction](rotational_symmetry_pruning.md) narrow hypothetical counterexamples without giving a universal contradiction. Unmarked residue profile sieves alone cannot eliminate (2,1,…,1).
+- [p+1 prefix-hole ramification](p_plus_one_prefix_ramification.md) and [separated 3·2^e](separated_3_times_2_power.md) contain both proved limited branches and explicit corrections/counterexamples to overly strong claims. Read the audits. No unrestricted strict-Newton-face lemma. [Real-witness odd-run restriction](collinear_birkhoff_odd_runs.md) is only a necessary combinatorial obstruction.
+- Ghosh November 2026 v3 remains conditional, Jandhyala December 2026 degree20 preprint excludes multiplicity≥7 only. Do not claim external literature establishes unrestricted CA.
+
+**Research instructions:** choose independent route targeting the unrestricted gap; preserve exact witness identities, test candidate lemmas, distinguish mathematical applicability from computational certificates, and commit only to this branch in this repository. Avoid concurrent overwrites and never use sorry or conjecture-as-axiom.
+
 ## Target
 For a monic polynomial (f) of degree (n\ge2) over a characteristic-zero field, if (f) has a common root with every proper nonzero-order derivative, prove (f=(x-a)^n), or produce an exact counterexample. Work over the algebraic closure; use ordinary or Hasse derivatives equivalently in characteristic zero.
 
