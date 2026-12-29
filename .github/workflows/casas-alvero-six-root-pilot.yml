@@ -1,0 +1,38 @@
+name: Casas-Alvero six-root profile-15 pilot
+
+on:
+  push:
+    branches: [casas-alvero-degree20-six-root-pilot-20261229]
+    paths:
+      - "research/casas-alvero/degree20_six_root_profile15.py"
+      - "research/casas-alvero/test_degree20_six_root_profile15.py"
+      - "research/casas-alvero/degree20_six_root_profile15.md"
+      - ".github/workflows/casas-alvero-six-root-pilot.yml"
+  pull_request:
+    paths:
+      - "research/casas-alvero/degree20_six_root_profile15.py"
+      - "research/casas-alvero/test_degree20_six_root_profile15.py"
+      - "research/casas-alvero/degree20_six_root_profile15.md"
+      - ".github/workflows/casas-alvero-six-root-pilot.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-groebner-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install exact algebra dependency
+        run: python -m pip install "sympy==1.14.0"
+      - name: Compile the pilot scripts
+        run: |
+          python -m py_compile research/casas-alvero/degree20_six_root_profile15.py
+          python -m py_compile research/casas-alvero/test_degree20_six_root_profile15.py
+      - name: Verify selected finite-field Groebner certificates
+        run: python -m unittest discover -s research/casas-alvero -p "test_degree20_six_root_profile15.py" -v
