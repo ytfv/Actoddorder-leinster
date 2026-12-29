@@ -40,13 +40,13 @@ The common-root conditions for derivative orders 18, 17 and 16 say that there ar
 \[
 E_{j_{18},2}=E_{j_{17},3}=E_{j_{16},4}=0.
 \]
-This is a finite disjunction of 125 witness assignments for each ordered multiplicity tuple.
+This is a finite disjunction of witness assignments for each ordered multiplicity tuple. A normalization argument reduces the 125 raw assignments to 32 canonical representatives.
 
 ## Exact exhaustive computation
 
 There are 84 unordered five-part partitions of 20. The script enumerates 885 ordered tuples (m₁,m₂,m₃,m₄,m₅): the first entry is assigned to the centroid root, the second to the normalized root, and the three remaining root/multiplicity pairs are interchangeable, so their multiplicities are sorted. This covers every possible assignment of multiplicities to the five labelled roots.
 
-For every one of the 885 tuples, the script constructs the exact polynomials Eⱼ,ₛ in Q[x,y]. It then checks all 5³ = 125 choices of (j₁₈,j₁₇,j₁₆). In every one of the resulting 885·125 = 110,625 ideals
+For every one of the 885 tuples, the script constructs the exact polynomials Eⱼ,ₛ in Q[x,y]. It then checks 32 canonical choices of (j₁₈,j₁₇,j₁₆). The normalization is complete: if the order-18 witness is non-centroid, relabel it as root 1; otherwise, if the order-17 witness is non-centroid, relabel that as root 1; otherwise do the same for order 16; if all three witnesses are the centroid, retain (0,0,0). The final three free roots are already quotiented by permutation. Thus the 885·32 = 28,320 checked ideals cover every original witness assignment. In every one of these ideals
 \[
 (E_{j_{18},2},E_{j_{17},3},E_{j_{16},4})\subset\mathbb Q[x,y],
 \]
@@ -57,7 +57,7 @@ The computation is implemented in degree20_five_root_exclusion.py. The regressio
 Reproduce with:
 python3 -m unittest -v research/casas-alvero/test_degree20_five_root_exclusion.py
 
-The repository's Casas–Alvero CI discovers this test automatically and pins SymPy 1.14.0. The exact computation was independently rerun during this investigation: all 110,625 ideals were unit ideals. A separate F5B Gröbner-basis run on a deterministic sample of 100 assignments also returned {1} in every case.
+The repository's Casas–Alvero CI discovers this test automatically and pins SymPy 1.14.0. The exact computation was independently rerun during this investigation. A separate F5B Gröbner-basis run on a deterministic sample of 100 raw assignments also returned {1} in every case.
 
 ## Consequence and remaining gap
 
