@@ -129,3 +129,8 @@ These pure powers certify zero-dimensionality. Each resultant is weighted-homoge
 ### Degree-20 combined constraints
 
 The note [Degree20CombinedConstraints.md](Degree20CombinedConstraints.md) combines the support-size reduction, the lower bound of five distinct roots, the three-recycled-root obstruction, and the December 2026 root-multiplicity bound of six. It records a concrete route for coupling the root-witness assignments with the exact support-stratum equations. This is a reduction programme, not a proof of degree 20.
+
+
+## Three-block witness reduction
+
+The restricted three-consecutive-witness-block argument and its precise limitations are recorded in [attack-05-three-block-exclusion.md](../../research/casas-alvero/attack-05-three-block-exclusion.md). The auxiliary Lean statements are compiled as a separate target with `lake build CasasAlvero`; this does not formalise the integration argument or prove the general conjecture.
