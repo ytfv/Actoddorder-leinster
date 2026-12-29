@@ -159,7 +159,7 @@ C(w)=-T w^{20-t}.
 \]
 Substitution gives
 \[
-B(w)=\frac{1-\beta+(\gamma-1)C(w)}{\alpha-1},
+B(w)=\frac{1-\beta-(\gamma-1)C(w)}{\alpha-1},
 \qquad
 A(w)=-1-B(w)-C(w).
 \]
@@ -214,7 +214,22 @@ Thus (r=\min S\le10), and the number of ordered support triples is
 \[
 \gcd_{\mathbb Q[w]}\bigl(F(w),\operatorname{Res}_v(G_0(v,w),G_1(v,w))\bigr)=1.
 \]
-The script computes the integer polynomials and the resultant exactly over \(\mathbb Z[w]\), then certifies the gcd over \(\mathbb Q[w]\) by reduction modulo a single prime. A proof audit caught and corrected an error in the first version of the scaled coefficient formula: with \(d=\binom{s}{r}-1\), the correct expressions are \(dC=-dT w^{20-t}\), \(dB=1-\beta-(\gamma-1)T w^{20-t}\), and \(dA=-d-dB-dC\). The corrected script was rerun on all 760 triples. It uses the single prime
+The script computes the integer polynomials and the resultant exactly over \(\mathbb Z[w]\), then certifies the gcd over \(\mathbb Q[w]\) by reduction modulo a single prime. A proof audit caught and corrected an error in the first version of the scaled coefficient formula. From the two equations at \\(u=1\\), subtraction gives
+\\[
+(\\alpha-1)B+(\\gamma-1)C=1-\\beta.
+\\]
+Thus, writing \\(d=\\alpha-1=\\binom{s}{r}-1\\) and using \\(C=-T w^{20-t}\\), the unscaled coefficient is
+\\[
+B(w)=\\frac{1-\\beta-(\\gamma-1)C(w)}{d}
+=\\frac{1-\\beta+(\\gamma-1)T w^{20-t}}{d}.
+\\]
+The script stores coefficients multiplied by \\(d\\). Its scaled expressions are therefore
+\\[
+\\widetilde C=-dT w^{20-t},\\qquad
+\\widetilde B=1-\\beta+(\\gamma-1)T w^{20-t},\\qquad
+\\widetilde A=-d-\\widetilde B-\\widetilde C.
+\\]
+These are the expressions in the support_three_modular_certificate.py script; that script also checks both normalisation equations symbolically for every support before computing the certificates. The corrected script was rerun on all 760 triples. It uses the single prime
 \[
 p=65521.
 \]
