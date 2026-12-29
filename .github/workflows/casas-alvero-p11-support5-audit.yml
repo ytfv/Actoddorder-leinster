@@ -29,7 +29,8 @@ jobs:
       - name: Install exact finite-field CAS
         run: |
           sudo apt-get update
-          sudo apt-get install -y singular
+          sudo apt-get install -y singular singular-ui singular-modules singular-data
+          command -v Singular || command -v singular
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
