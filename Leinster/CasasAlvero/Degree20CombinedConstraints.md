@@ -16,7 +16,7 @@ Assume a characteristic-zero Casas–Alvero counterexample of degree 20 exists.
 
 3. **Root multiplicities in degree 20.** Jandhyala's December 2026 preprint proves, by a computer-assisted argument with two independent implementations, that every root of a hypothetical degree-20 counterexample has multiplicity at most six. Combining this with (2), the multiplicity partition of 20 has at least five parts and every part is at most six.
 
-There is also a separate witness-count constraint: a counterexample requires at least three recycled roots, meaning at least three distinct roots are needed to realise the derivative common-root conditions. Do not conflate this with the total number of distinct roots: the latter is at least five.
+There is also a separate witness-count constraint. Marashdeh gives a general lower bound of three recycled roots, and Massri proves that a degree-20 counterexample cannot have exactly three recycled roots. Thus a degree-20 counterexample would require at least four recycled roots. This is distinct from the total number of distinct roots, which is at least five.
 
 ## 2. What the existing support-stratum program actually tests
 
@@ -46,7 +46,7 @@ The current experiment log records six support-three unit-ideal computations and
 The two viewpoints should be coupled rather than run as independent filters.
 
 - Enumerate the partitions 20=m_1+⋯+m_r with r≥5 and 1≤m_i≤6. These are the only possible root-multiplicity profiles under the cited bounds.
-- For each profile, encode the 19 derivative orders by a witness-root label. Retain only assignments using at least three distinct recycled roots.
+- For each profile, encode the 19 derivative orders by a witness-root label. Retain only assignments using at least four distinct recycled roots.
 - For each assignment, write the Hasse equations D^[i]f(α_{w_i})=0, together with the root multiplicity equations at the distinct roots. Keep repeated witnesses and coincident algebraic constraints; do not impose injectivity of the witness map.
 - Eliminate root locations and coefficients only after fixing translation and scale. Compare the resulting elimination ideal with the support-stratum resultant ideal. The two descriptions must be shown equivalent on each stratum before using either as a certificate.
 - Use exact rational arithmetic and retain explicit ideal-membership certificates (or a checkable Gröbner basis), not just a software unit-ideal flag.
@@ -56,6 +56,7 @@ A useful first target is not all of degree 20 at once: determine whether the sup
 ## 4. References and status
 
 - M. F. Marashdeh, A descent-set obstruction for the Casas–Alvero conjecture, arXiv:2608.14726 (2026), especially the support stratification, the one-recycled-root reduction, the two-element-support theorem, and the recalled root-count constraint: https://arxiv.org/abs/2608.14726
+- C. Massri, The Casas-Alvero conjecture for three recycled roots in degree 20, arXiv:1806.09561 (2018): https://arxiv.org/abs/1806.09561
 - V. Jandhyala, Root multiplicities of hypothetical Casas-Alvero counterexamples: degree twenty and the degrees 8p^a, arXiv:2612.04894 (December 2026): https://arxiv.org/abs/2612.04894
 
 Both references give constraints, not an unconditional resolution of the conjecture. The degree-20 multiplicity result is explicitly computer-assisted; this repository must not silently treat it as a Lean theorem.
@@ -120,3 +121,7 @@ The current draft [PR #66](https://github.com/ytfv/Actoddorder-leinster/pull/66)
 The p=19 simple-centroid result and the p=5 marked residue-profile enumeration are independent necessary filters. The 3,724 residue-cluster profiles are not characteristic-zero solutions and have not yet been combined with the full derivative-witness incidence data.
 
 PR #66 remains under CI and mathematical review; these finite computations are not a proof of degree 20 or of the general conjecture.
+
+## 8. Degree-20 recycled-root floor
+
+After centring at a root, the origin witnesses every derivative condition whose corresponding coefficient is zero. If the supported derivative conditions use t distinct nonzero witness roots, adjoining the origin gives a recycling set of size at most t+1. Marashdeh's general lower bound and Massri's degree-20 theorem therefore force t≥3 in degree 20. In particular, a support of size three must use three distinct nonzero witnesses; a support of size four can only use three or four. The exact two-nonzero-witness scans in this PR are independent certificate checks for a stratum already excluded in degree 20 by Massri's theorem; their all-degree support-three computations remain a separate finite result.
