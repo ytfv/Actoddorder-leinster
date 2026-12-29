@@ -7,7 +7,6 @@ import unittest
 import sympy as sp
 
 from degree20_six_root_5_3_profile import (
-    CONFIGURATIONS as SYMPY_CONFIGURATIONS,
     P as SYMPY_PRIME,
     X as SX,
     Y as SY,
@@ -17,11 +16,8 @@ from degree20_six_root_5_3_profile import (
 )
 from degree20_six_root_5_3_independent_buchberger import (
     CONFIGURATIONS,
-    ONE,
     PRIME,
     X,
-    Y,
-    Z,
     canonical_witness_assignments,
     check_all,
     hasse_root_difference_equation,
@@ -117,7 +113,11 @@ class IndependentBuchbergerTests(unittest.TestCase):
         self.assertEqual(sum(result["unit_ideals"] for result in results), 673)
         self.assertEqual(
             [result["total_processed_pairs"] for result in results],
-            [result["total_processed_pairs"] for result in results],
+            [8554, 0, 0],
+        )
+        self.assertEqual(
+            [result["max_processed_pairs"] for result in results],
+            [31, 0, 0],
         )
 
 
