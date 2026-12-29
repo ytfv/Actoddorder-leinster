@@ -25,7 +25,7 @@ The ordered triple below is (sets satisfying the 19² centroid congruence, raw p
 | 7 | 226 | 47,319 | 47,319 | 153 | 7: 74, 8: 46, 9: 13, 10: 11, 11: 4, 12: 3, 13: 1, 14: 1 |
 | 6 | 494 | 137,522 | 137,522 | 347 | 6: 182, 7: 80, 8: 49, 9: 16, 10: 11, 11: 4, 12: 3, 13: 1, 14: 1 |
 
-The m=10 and m=9 rows match the published Check 2 counts, including the used-label totals and first-unit-index distributions. The m=7 and m=8 rows reproduce its remaining controls. The m=6 row is the repository's additional extension and is not a published source control.
+The m=10 and m=9 rows match the published Check 2 counts, including the used-label totals and first-unit-index distributions. In addition, the tests compare the *entire sets* of 5-adic label assignments and the entire 19²-compatible centroid subsets against the archived second implementation in Jandhyala's repository (the latter uses a distinct equation-(8) expression and `itertools.combinations`). The full sets agree for both m=9 and m=10, and the kept subsets agree as well. The m=7 and m=8 rows reproduce its remaining controls. The m=6 row is the repository's additional extension and is not a published source control.
 
 ## Reproduction
 
