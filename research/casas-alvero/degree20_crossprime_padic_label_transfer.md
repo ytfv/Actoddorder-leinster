@@ -16,7 +16,11 @@ The Hasse derivative of order 19 is the nonconstant linear polynomial
 \[
 f^{[19]}(X)=20X+a_{19},
 \]
-so its unique root is the weighted centroid. Since the Casas--Alvero condition makes this root a root of \(f\), and the profile has two simple roots, label the centroid root \(C\) and the other simple root \(A\). In particular, fix \(i_{19}=C\). For each \(1\le k\le18\), choose one original root label \(i_k\) for which
+so its unique root is the weighted centroid. The fact that this centroid root is simple uses the \(p=19\) input in the three-prime profile reduction; it does not follow merely from the existence of two simple parts in the multiplicity profile. In the \(p=19\) integral model, after moving a maximum-multiplicity root to zero, the reduction is
+\[
+\overline f(X)=X^{19}(X-\bar c),\qquad \bar c\ne0,
+\]
+where \(c\) is the characteristic-zero centroid. The residue block containing the labelled centroid therefore has total multiplicity exactly one, so the original centroid root itself has multiplicity one. Label it \(C\), and label the other simple root \(A\). In particular, fix \(i_{19}=C\). For each \(1\le k\le18\), choose one original root label \(i_k\) for which
 \[
 f^{[k]}(\alpha_{i_k})=0.
 \]
