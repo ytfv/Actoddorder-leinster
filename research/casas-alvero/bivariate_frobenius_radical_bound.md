@@ -1,6 +1,6 @@
 # Bivariate Frobenius-radical bound for general degrees modulo p
 
-**Status:** Derived general theorem; independent audit pending. Structural restriction, not a full solution.
+**Status:** Derived general theorem; independently audited. Structural restriction, not a full solution.
 
 Let \(n=mp+u\), \(m\ge1\), \(1\le u<p\), \(p\) prime. Over an algebraically closed field of characteristic \(p\), the Hasse-CA Lucas support lemma gives
 \[
@@ -34,3 +34,20 @@ Here \(H=X A(Y)+B(Y)\) and ordinary derivative \(F'=A(X^p)\). The required commo
 For \(n=2p+1\), odd \(p\), translate the highest linear Hasse witness to zero. Write \(F=X A(X^p)+B(X^p)\), \(A=Y^2+aY+c,\ B=bY\). If \(b\ne0\), the derivative common root forces \(c=0\), so \(F=X^p(X^{p+1}+aX+b)\). But \(H_pF=X(2X^p+a)+b\); a common root must be nonzero, and subtracting the bracket from this Hasse expression gives \(X^{p+1}=0\), contradiction. Consequently \(b=0\). The \(H_{p+1}\) witness satisfies \(2X^p+a=0\); if \(a=0\), nonmonomial \(F=X(X^{2p}+c)\) has weights \(1,p,p\). If \(a\ne0\), the witness is nonzero and implies \(c=a^2/4\), giving \(F=X(X^p+a/2)^2\), weights \(1,2p\). For \(p=2\), the same argument forces \(b=0\) because the actual Lucas support contains no terms with exponent \(p\) or \(p+1\); it also forces \(a=0\). In any case every nonmonomial model has a singleton block, so a characteristic-zero profile must have a simple root.
 
 Do not assert that \(B=0\) also for all \(m\): exact checks already exhibit nonzero \(B\) for \(m=3\) in small characteristics (e.g. \(p=5,\ A=Y^3,\ B=2Y+2Y^2\)). The theorem is a structural bound, not unrestricted CA.
+
+
+## Independently audited stronger bound
+
+The coordinator's proof and both \(u=1,\ n=2p+1\) specializations were independently checked. A reviewer also supplied a stronger resultant-degree estimate.
+
+Monicity of \(F\) forces the top corner \(X^uY^m\) of \(H\) to have nonzero coefficient. Degrees add under products, so every factor has nonzero coefficient in its own top corner, including \(J\). Hence \(\deg G=pd+a\) exactly. The \(Y\)-degree of \(J_X\) equals \(d\), because \(0<a<p\). Define \(C=XJ_X-aJ\). It is nonzero by the coprimality argument, and \(\deg_XC\le a-1,\ \deg_Y C=e\le d\). Over \(K(X)\), using the resultant root formula,
+\[
+X^d\operatorname{Res}_Y(J,J_X)
+=\operatorname{lc}_Y(J)^{d-e}\operatorname{Res}_Y(J,C).
+\]
+The right side has degree at most \((d-e)a+d(a-1)+ea=d(2a-1)\). Therefore \(\deg R\le d(2a-2)\), improving the earlier bound by \(d\). Consequently
+\[
+\boxed{r_F\ge d(p-2a+2)+a.}
+\]
+For \(p\ge2u-2\) and \(m_0>0\), this implies \(r_F\ge \lceil m_0/u\rceil(p-2u+2)+1\). In particular if \(R<p-2u+3\) in a characteristic-zero profile, the entire normalized residue must be \(A(X)Q(X^p)\). For \(a=1\) the bound is the exact degree of \(G\), so it is squarefree. One can also remove pure-\(X\) factors before defining \(J\), which can lower \(a\) further and increase the bound.
+
