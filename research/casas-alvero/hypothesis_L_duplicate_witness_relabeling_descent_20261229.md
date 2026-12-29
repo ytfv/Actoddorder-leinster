@@ -21,12 +21,12 @@ Assume:
 1. \(C(n+1,w)\);
 2. Hypothesis L for every admissible degree-\(n\) word and every unused index.
 
-Then
+For the nontrivial range \(3\leq w\leq n-1\), we claim
 \[
 \boxed{C(n+1,w)+\mathrm{Hypothesis\ L}\ \Longrightarrow\ C(n,w).}
 \tag{1}
 \]
-In particular, the additional premise \(C(n,w-1)\) in Ghosh's Theorem 6.2 is not needed for this implication, provided the relabelling argument below is valid.
+In particular, the additional premise \(C(n,w-1)\) in Ghosh's Theorem 6.2 is not needed for this implication, provided the relabelling argument below is valid. The cases \(w\leq2\) are already covered by the established two-witness result.
 
 The proof only uses the exact equivalence in Ghosh's Theorem 5.2: under the isolatedness premise, Hypothesis L excludes every nonzero common zero of the leading forms \(E_2,\ldots,E_{n-1}\).
 
