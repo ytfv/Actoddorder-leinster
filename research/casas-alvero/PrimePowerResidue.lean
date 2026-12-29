@@ -1,4 +1,5 @@
 import Mathlib.Algebra.Polynomial.Expand
+import Mathlib.Algebra.Polynomial.HasseDeriv
 import Mathlib.Algebra.CharP.Lemmas
 import Mathlib.Tactic
 
@@ -132,4 +133,49 @@ theorem triangular_frobenius_support (n e δ : ℕ) (a w : ℕ → K)
 
 #print axioms triangular_frobenius_support
 #print axioms choose_cast_mul
+end CasasAlvero.PrimePowerResidue
+
+namespace CasasAlvero.PrimePowerResidue
+open Polynomial
+variable {K : Type*} [Field K] (p : ℕ) [Fact p.Prime] [CharP K p]
+
+/-- Off-multiple vanishing is precisely expansion of a contracted polynomial. -/
+theorem expand_contract_of_support (q : ℕ) (hq : 0<q) (P : K[X])
+    (hs : ∀ k : ℕ, ¬ q ∣ k → P.coeff k=0) :
+    expand K q (contract q P)=P := by
+  apply Polynomial.ext
+  intro k
+  rw [coeff_expand hq]
+  split_ifs with hd
+  · rw [coeff_contract hq.ne', Nat.div_mul_cancel hd]
+  · exact (hs k hd).symm
+
+/-- Hasse derivatives at prime-power-multiple orders commute with
+Frobenius expansion, the exact quotient-witness descent identity. -/
+theorem hasseDeriv_expand_pow (e j : ℕ) (P : K[X]) :
+    hasseDeriv (p^e*j) (expand K (p^e) P) =
+      expand K (p^e) (hasseDeriv j P) := by
+  have hp : 0<p^e := pow_pos (Fact.out : p.Prime).pos _
+  apply Polynomial.ext
+  intro k
+  by_cases hk : p^e ∣ k
+  · obtain ⟨i,rfl⟩ := hk
+    rw [hasseDeriv_coeff, ← Nat.mul_add, choose_cast_mul,
+      coeff_expand_mul' hp, coeff_expand_mul' hp, hasseDeriv_coeff]
+  · have hsum : ¬ p^e ∣ k+p^e*j := by
+      intro hd
+      exact hk (by
+        have he := Nat.dvd_sub hd (dvd_mul_right (p^e) j)
+        rwa [Nat.add_sub_cancel] at he)
+    rw [hasseDeriv_coeff, coeff_expand hp, if_neg hsum,
+      coeff_expand hp, if_neg hk, mul_zero]
+
+theorem witness_descends (e j : ℕ) (P : K[X]) (w : K)
+    (hw : (hasseDeriv (p^e*j) (expand K (p^e) P)).eval w=0) :
+    (hasseDeriv j P).eval (w^(p^e))=0 := by
+  rw [hasseDeriv_expand_pow p, expand_eval] at hw
+  exact hw
+
+#print axioms expand_contract_of_support
+#print axioms witness_descends
 end CasasAlvero.PrimePowerResidue
