@@ -7,6 +7,7 @@ from degree20_seven_S1_exceptional_quadratic_audit import (
     verify_exceptional_branch,
 )
 from degree20_seven_S1_exceptional_witness_relation import construct_roots
+from degree20_seven_S1_exceptional_quadratic_audit import const10, ZERO10
 
 
 class S1ExceptionalQuadraticAuditTests(unittest.TestCase):
@@ -19,11 +20,13 @@ class S1ExceptionalQuadraticAuditTests(unittest.TestCase):
         roots = construct_roots()
         indices = unique_joint_first_order_tuple(roots)
         self.assertEqual(len(indices), 4)
-        self.assertTrue(all(roots[i] == roots[0] for i in indices))
+        choices = [ZERO10] + list(roots)
+        self.assertEqual(indices, (1, 1, 1, 1))
+        self.assertTrue(all(choices[i] == const10(10) for i in indices))
 
     def test_corrected_quadratic_equation_has_no_remaining_pair(self):
         result = exceptional_branch_quadratic_obstruction(construct_roots())
-        self.assertEqual(result["pairs_checked"], 256)
+        self.assertEqual(result["pairs_checked"], 289)
         self.assertEqual(result["zero_pairs"], 0)
 
     def test_complete_exceptional_branch_audit(self):
@@ -31,10 +34,10 @@ class S1ExceptionalQuadraticAuditTests(unittest.TestCase):
             verify_exceptional_branch(),
             {
                 "root_values": 16,
-                "H2_relation_survivors": 44,
+                "H2_relation_survivors": 49,
                 "joint_first_order_survivors": 1,
                 "simple_root_label": 10,
-                "pairs_checked": 256,
+                "pairs_checked": 289,
                 "zero_pairs": 0,
                 "linear_jet_terms": 3,
                 "quadratic_jet_terms": 9,
