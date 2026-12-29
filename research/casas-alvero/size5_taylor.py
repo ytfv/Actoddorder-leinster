@@ -82,7 +82,8 @@ def add1(a,b,k=1,s=0):
  h=a+[0]*max(0,len(b)+s-len(a))
  for i,v in enumerate(b):h[i+s]+=k*v
  return trim(h)
-for U in V[:3]:
+checked=0
+for U in V:
  S=U+(19,)
  for mask in range(1,16):
   C={0:[1]}
