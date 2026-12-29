@@ -28,3 +28,12 @@ leaves 14 supports:
 The census is implemented in [size6_filter.js](size6_filter.js) and independently in [size6_filter.py](size6_filter.py). Both assert the exact total, first-stage count, and final ordered list. The GitHub Actions workflow runs both implementations.
 
 The next mathematical step is to exploit the structure of the 14 supports, especially their reductions at 13 and 17, and then extend the \(19\)-adic Taylor/Newton analysis without assuming that distinct witnesses have identical higher-order lifts.
+
+
+## Additional exact exclusion: at most two nonzero witness values
+
+For each of the 14 supports, normalize \(r_{19}=1\). The other five support-index witnesses cannot all equal 1 (the exact all-1 obstruction values are nonzero). If they take at most two distinct values, they must lie in \(\{1,x\}\) for some \(x\), and a nonempty subset of the five is assigned \(x\).
+
+The script [size6_two_value.py](size6_two_value.py) checks all \(14\cdot31=434\) nonempty assignments. For each it forms the integer polynomials \(F(x)=f(1)\) and \(J(x)=f(x)\), then finds a prime for which both degrees are preserved and their reductions are coprime. This proves no such assignment can occur over characteristic zero. The certificate primes are 1009 for 433 assignments and 1013 for the remaining one.
+
+Therefore any hypothetical degree-20 CA polynomial with one of these six-coefficient supports must have at least **three distinct witness values other than 1** among the five remaining support-index derivatives. This is a stronger local restriction, but it does not yet eliminate the 14 supports.
