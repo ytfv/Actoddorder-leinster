@@ -205,6 +205,46 @@ Comparing with the exact determinant (5) yields the necessary inequality
 \]
 This couples the actual zero pattern of the marked CA witnesses to the weighted p-adic root-separation sum. Unlike the tensor observability bound, it has no factor \((r-1)^r\) and is expressed by a finite weighted matching problem on the full witness allocation.
 
+### Cluster-refined version
+
+The p-adic cluster theorem gives a sharper entry bound than (12). Fix a threshold \(t\) with \(0<t<\lambda_a=1/(n-p^{a-1})\), and let \(\mathcal B_t\) be the corresponding ultrametric partition. Every block \(B\) has total multiplicity \(W_B\) divisible by \(q=p^a\). For a root \(a_i\in B_i\), put \(e_i=n-W_{B_i}\), the total multiplicity outside its block.
+
+In the coefficient \(g_{\ell,i}\), each monomial selects \(\ell\) factors from the multiset of offsets \(a_i-a_j\), with multiplicities. At most \(e_i\) selected factors can come from outside \(B_i\); every selected factor from inside \(B_i\) has valuation at least \(t\). Hence
+\[
+v_p(g_{\ell,i})\ge(\ell-e_i)_+t,\qquad
+(\ell-e_i)_+=\max(0,\ell-e_i).
+\]
+The integral Taylor-coefficient bound also gives \(v_p(g_{\ell,i})\ge v_p\binom n\ell\). Combining and dividing by \((n)_\ell=\ell!\binom n\ell\) gives
+\[
+v_p(Q_\ell(a_i))
+\ge -v_p(\ell!)+\eta_{i,\ell}(t),\qquad
+\eta_{i,\ell}(t)=
+\max\!\left(0,(\ell-e_i)_+t-v_p\binom n\ell\right).
+\tag{15}
+\]
+
+For a perfect matching \(\sigma\) of the support graph, write \(\ell_{i,j}=\sigma(i,j)-j\). Define
+\[
+\Lambda_{p,t}(S,\mathcal B_t)=
+\max_{\sigma\in\mathscr M(S)}
+\sum_{i=1}^r\sum_{j=0}^{m_i-1}
+\left(v_p(\ell_{i,j}!)-\eta_{i,\ell_{i,j}}(t)\right).
+\tag{16}
+\]
+The same determinant-expansion argument as above proves the cluster-refined inequality
+\[
+\boxed{\displaystyle
+\sum_{i<\ell}m_im_\ell\,v_p(a_\ell-a_i)
+\ge
+\sum_{k=0}^{n-1}v_p(k!)
+-\sum_i\sum_{j=0}^{m_i-1}v_p(j!)
+-\Lambda_{p,t}(S,\mathcal B_t).}
+\tag{17}
+\]
+Since \(\eta_{i,\ell}(t)\ge0\), this is at least as strong as (14). It uses the actual zero support and the p-adic cluster partition in a single assignment statistic. The additional penalty is effective exactly for entries with \(\ell>e_i\) and \((\ell-e_i)t>v_p\binom n\ell\).
+
+For the near-critical range \(\delta<2q\), the latest critical-witness lift note already excludes the entire range by proving \(\delta\ge2q\). Thus (17) should be applied to the remaining multi-block configurations with \(\delta\ge2q\), not presented as a replacement for that lift argument. The unresolved step is to show that the marked zero cover forces enough matching edges into the penalized region to make (17), after a product-formula/archimedean comparison, incompatible with the explicit root-separation upper control. That matching-loss estimate is not established here.
+
 **Limitation.** Inequality (14) is a lower bound on p-adic root separation. The current cluster theorem also gives lower bounds on that same quantity. Without an upper bound or a product-formula argument that makes (14) incompatible at some place, these two lower bounds do not contradict one another. The remaining research task is to prove a uniform loss in \(\Lambda_p(S)\) forced by the full CA zero cover, then couple it to the archimedean witness-diameter estimate or to cross-prime marked-witness restrictions. No such loss has yet been proved.
 
 ## 6. Precise next lemma
