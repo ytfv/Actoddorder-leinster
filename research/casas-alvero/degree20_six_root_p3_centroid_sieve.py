@@ -1,12 +1,10 @@
 #!/usr/bin/env python3
 """p=3 centroid-fibre sieve for the seven p=17 six-root survivors."""
 from math import comb
+from degree20_six_root_p17_centroid_sieve import EXPECTED_SURVIVORS
 
 P=3
-PROFILES={
- (1,1,2,5,5,6),(1,2,2,4,5,6),(1,2,2,5,5,5),
- (1,2,3,3,5,6),(1,2,3,4,4,6),(1,2,3,4,5,5),(1,2,4,4,4,5),
-}
+PROFILES=set(EXPECTED_SURVIVORS)
 ALLOWED={w for w in range(1,21) if comb(20,w)%P}
 EXPECTED={
  (1,1,2,5,5,6):{((2,18),2),((1,9,10),9),((9,11),11)},
