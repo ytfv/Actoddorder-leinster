@@ -59,6 +59,7 @@ jobs:
           python3 research/casas-alvero/degree20_seven_no18_S1_nonzero_audit.py
           python3 research/casas-alvero/degree20_seven_S1_root_cluster_bridge.py
           python3 research/casas-alvero/degree20_seven_S1_repeated_root_census.py
+          python3 research/casas-alvero/degree20_seven_S1_C0_mixed_lift_chart.py
           python3 research/casas-alvero/degree20_seven_S1_residual_exclusion.py
           python3 -m unittest discover -s research/casas-alvero -p "test_degree20_seven_S1_root_cluster_bridge.py" -v
           python3 research/casas-alvero/degree20_seven_S1_two_value_audit.py
