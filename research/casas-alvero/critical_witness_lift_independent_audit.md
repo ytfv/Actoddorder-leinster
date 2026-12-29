@@ -145,7 +145,7 @@ There are two exact cases, which must not be conflated:
 
 - If \(w_*=0\), the anchored maximum root itself is the witness. Then
   \[
-  H_{n-qp^s}f(0)=\binom{n-qp^s}{M+j_*}\,q_{j_*}=0.
+  H_{M+j_*}f(0)=q_{j_*}=0.
   \]
   The binomial coefficient is nonzero in characteristic zero, so \(q_{j_*}=0\), equivalently \(H_{j_*}R(0)=0\). This is a forced zero coefficient of \(Q\), with no nonzero-root Pascal normalization.
 - If \(w_*=\beta\ne0\), then \(\beta\) is an actual root of \(Q\) in the heavy cluster. The remaining \(Q\)-mass in that cluster is \(W=\delta-q\), and \(0\le j_*<W\). The cluster jet estimate and the integer Pascal transform (21) apply at \(\alpha=\beta\). Since \(H_{j_*}R(\beta)=0\), the high tail
