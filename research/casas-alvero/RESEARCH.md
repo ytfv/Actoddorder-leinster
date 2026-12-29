@@ -222,3 +222,10 @@ The 14 size-six survivors also pass a further exact local exclusion: all 434 ass
 - The (p=2) and (p=5) residue partitions can be paired root-by-root in a common splitting field. For maximum root multiplicity (M), each nonempty joint residue cell of total multiplicity (q) contains at least \(\lceil q/M\rceil\) distinct roots; the chosen root of multiplicity (M) lies in cell \((0,0)\).
 - Exact enumeration of all compatible \(2\times3\) integer matrices, in [degree20_joint_fibre_root_count.py](degree20_joint_fibre_root_count.py), gives lower bounds on the number of distinct roots: \(M=2\Rightarrow r\ge11\), \(M=3\Rightarrow r\ge8\), \(M=4\Rightarrow r\ge7\), \(M=5\Rightarrow r\ge5\), \(M=6\Rightarrow r\ge4\). The proof and sharpness-for-the-marginal-constraints qualification are in [degree20_frontier_audit.md](degree20_frontier_audit.md).
 - In particular, the low multiplicity cases \(M\le4\) have at least seven distinct roots. This is a stronger necessary condition than \(\lceil20/M\rceil\), but no contradiction or degree-20 resolution follows yet.
+
+
+## Three-prime root-count refinement (03:42 UTC)
+
+- The (p=19) centered reduction has a unique simple root, the centroid, in its zero residue fibre; all other nineteen roots reduce to the other residue class. Pair this distinguished root with the joint (p=2,p=5) residue matrix.
+- [degree20_joint_three_prime_root_count.py](degree20_joint_three_prime_root_count.py) exhaustively checks every allowed (2\times3) matrix and every possible cell containing the centroid. The refined lower bounds are (M=2\Rightarrow r\ge11), (M=3\Rightarrow r\ge8), (M=4\Rightarrow r\ge7), (M=5\Rightarrow r\ge5), and (M=6\Rightarrow r\ge5). In particular every hypothetical degree-20 counterexample has at least five distinct roots, and the (M\le4) strata have at least seven.
+- This uses the prime-plus-one reduction as well as the two residue classifications. It is a sharp bound for the three-prime marginal constraints only, not a realization or a contradiction.
