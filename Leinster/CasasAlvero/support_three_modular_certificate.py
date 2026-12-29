@@ -36,6 +36,10 @@ def certificate(r: int, s: int, t: int, p: int) -> tuple[int, int, int]:
     top = math.comb(20, t)
     middle = math.comb(20, s)
     cross = math.comb(t, s)
+    if (d * middle) % p == 0:
+        raise ValueError(
+            f"prime {p} kills the leading coefficient of G1 for {(r, s, t)}"
+        )
 
     # d*C, d*B, d*A. Multiplying both witness polynomials by d
     # changes their resultant only by a nonzero rational scalar.
