@@ -1,0 +1,8 @@
+# Degree 20: multiplicity pruning
+Literature: https://hexagonmath.org/pdf/2612.04894v1 reports maximum multiplicity six for hypothetical degree-20 counterexamples (preprint, not independently audited here). https://arxiv.org/abs/1806.09561 excludes three recycled roots. https://arxiv.org/abs/2501.09272v3 is conditional on Hypothesis L.
+
+Exact pruning lemma: if a witness r occurs for derivative orders 0,1,...,k, then (X-r)^(k+1) divides f, by Taylor expansion. Thus under the reported degree-20 multiplicity bound, no witness assignment can use a single root for all orders 1 through 6. More generally, after translating any witness r to zero, at least one coefficient of X^j for 1<=j<=6 must be nonzero. This is an inequation, not a polynomial equation; enforce it by chart splitting or saturation, never by deleting the entire zero locus of an individual coefficient.
+
+Independent exact exclusion: if a root r witnesses all orders 1 through n-2, translate r to zero. Then f=X^n+a X^(n-1). The last derivative has root -(n-1)a/n, which must equal 0 or -a. Either equality forces a=0 in characteristic zero.
+
+Next target: exploit multiplicity and recycled-root constraints jointly in partition-based witness enumeration. Neither elementary lemma is claimed novel. No new degree exclusion, computation or Lean verification is claimed. The December preprint bound is an external dependency, not a theorem independently established in this repository.
