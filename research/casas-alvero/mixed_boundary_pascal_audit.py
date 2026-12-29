@@ -11,7 +11,7 @@ This is a polynomial interpolation certificate audit, not a search for
 Casas-Alvero polynomials.
 """
 from itertools import combinations
-from math import comb
+from math import comb, factorial
 import argparse
 
 
@@ -69,8 +69,17 @@ def audit(max_degree=14):
                         for i in range(size)
                     ]
                     determinant = det_bareiss(matrix)
-                    assert determinant > 0, (
-                        n, u, v, S, columns, determinant
+                    vandermonde_numerator = 1
+                    for i in range(size):
+                        for j in range(i + 1, size):
+                            vandermonde_numerator *= columns[j] - columns[i]
+                    vandermonde_denominator = 1
+                    for i in range(size):
+                        vandermonde_denominator *= factorial(i)
+                    assert vandermonde_numerator % vandermonde_denominator == 0
+                    closed_form = vandermonde_numerator // vandermonde_denominator
+                    assert determinant == closed_form > 0, (
+                        n, u, v, S, columns, determinant, closed_form
                     )
                     violations += 1
         totals[n] = (checked, violations)
