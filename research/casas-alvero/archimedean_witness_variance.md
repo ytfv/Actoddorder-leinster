@@ -13,6 +13,7 @@ of degree \(d\ge2\), with roots repeated according to multiplicity, define its c
 c(P)=\frac1d\sum_{\nu=1}^d\lambda_\nu,\qquad
 V(P)=\sum_{\nu=1}^d|\lambda_\nu-c(P)|^2.
 \]
+For a nonconstant polynomial that is not monic, (c(P)) and (V(P)) mean the same quantities computed from its roots; multiplying a polynomial by a nonzero scalar does not change them. Thus (V(P')) is well-defined although (P') is not monic.
 
 **Theorem.**
 \[
@@ -178,7 +179,7 @@ D_v(W_\alpha)\le\varepsilon_{n,\delta}
                  D_v(\mathrm{Roots}(f)).
 \]
 
-Let \(K\) be a number field containing the roots and selected witnesses, and use the standard normalized absolute values satisfying the product formula. For a finite set \(S\subset K\) with at least two points, define its homogeneous diameter height
+By the standard algebraization step for the finite root/witness incidence system (as used in `padic_cluster_depths.md`), a hypothetical complex zero-cover has an algebraic realization with the same multiplicity profile and chosen witness incidences. Let \(K\) contain that realization's roots and selected witnesses, and use the standard normalized absolute values satisfying the product formula. For a finite set \(S\subset K\) with at least two points, define its homogeneous diameter height
 \[
 h_{\rm diam}(S)
 =\sum_v\frac{[K_v:\mathbb Q_v]}{[K:\mathbb Q]}
