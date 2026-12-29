@@ -293,4 +293,88 @@ theorem hasseDeriv_comp_affine_eval_eq_zero_iff
 #print axioms hasseDeriv_comp_affine_eval
 #print axioms hasseDeriv_comp_affine_eval_eq_zero_iff
 
+
+/-! ## Exhaustive labelled partition census at p = 17
+
+The following finite definitions enumerate set partitions of the six original
+root labels, not residue coordinates.  The Lucas coefficient condition then
+leaves exactly nine nontrivial partitions.  The last theorem records the
+structural fact used by the algebraic-closure argument: relative to the
+centroid block, at most two block masses are nonzero modulo 17; if there are
+two, there are no zero-mass blocks left, and if there are none, there is
+exactly one non-centroid block.
+-/
+
+/-- Insert a new label into a specified existing block. -/
+def degree20InsertIntoBlock (x : Nat) : Nat → List (List Nat) → List (List Nat)
+  | _, [] => []
+  | 0, block :: blocks => (x :: block) :: blocks
+  | n + 1, block :: blocks => block :: degree20InsertIntoBlock x n blocks
+
+/-- Generate each set partition exactly once, using the least remaining
+    label to choose either a new singleton block or an existing block. -/
+def degree20SetPartitions : List Nat → List (List (List Nat))
+  | [] => [[]]
+  | x :: xs =>
+      let ps := degree20SetPartitions xs
+      ps.map (fun part => [[x]] :: part) ++
+        ps.flatMap (fun part =>
+          (List.range part.length).map
+            (fun i => degree20InsertIntoBlock x i part))
+
+/-- Weight of a block of the labelled profile C,A,B,D,E,F = (1,1,2,5,5,6). -/
+def degree20SixRootBlockMass (block : List Nat) : Nat :=
+  block.foldl (fun total i => total + sixRootMultiplicities.getD i 0) 0
+
+/-- Lucas-allowed block weights for degree 20 in characteristic 17. -/
+def degree20P17AllowedMass (mass : Nat) : Bool :=
+  [1, 2, 3, 17, 18, 19, 20].contains mass
+
+/-- A nontrivial labelled partition all of whose blocks satisfy the
+    necessary Lucas coefficient condition. -/
+def degree20P17AdmissiblePartition (part : List (List Nat)) : Bool :=
+  (part.length > 1) &&
+    part.all (fun block => degree20P17AllowedMass (degree20SixRootBlockMass block))
+
+/-- All Lucas-admissible nontrivial partitions of the six labelled roots. -/
+def degree20P17AdmissiblePartitions : List (List (List Nat)) :=
+  (degree20SetPartitions [0, 1, 2, 3, 4, 5]).filter
+    degree20P17AdmissiblePartition
+
+/-- Non-centroid block weights, with label 0 = C in the first block. -/
+def degree20P17NonCentroidMasses (part : List (List Nat)) : List Nat :=
+  ((part.filter (fun block => !(block.contains 0))).map degree20SixRootBlockMass)
+
+/-- Number of non-centroid blocks whose mass is nonzero modulo 17. -/
+def degree20P17ActiveCount (part : List (List Nat)) : Nat :=
+  ((degree20P17NonCentroidMasses part).filter
+    (fun mass => mass % 17 != 0)).length
+
+/-- Number of non-centroid blocks whose mass is zero modulo 17. -/
+def degree20P17InactiveCount (part : List (List Nat)) : Nat :=
+  ((degree20P17NonCentroidMasses part).filter
+    (fun mass => mass % 17 == 0)).length
+
+/-- The restricted-growth enumeration has the Bell number B_6 = 203 terms. -/
+theorem degree20_six_root_set_partition_count :
+    (degree20SetPartitions [0, 1, 2, 3, 4, 5]).length = 203 := by
+  decide +kernel
+
+/-- Exactly nine nontrivial labelled partitions pass the Lucas mass filter. -/
+theorem degree20_p17_admissible_partition_count :
+    degree20P17AdmissiblePartitions.length = 9 := by
+  decide +kernel
+
+/-- The p=17 partition census has the active/inactive block structure
+    required to classify centroid-compatible positions over any extension
+    of F_17, rather than only over the prime field. -/
+theorem degree20_p17_partition_active_block_structure :
+    ∀ part ∈ degree20P17AdmissiblePartitions,
+      degree20P17ActiveCount part ≤ 2 ∧
+      (degree20P17ActiveCount part = 0 →
+        degree20P17NonCentroidMasses part.length = 1) ∧
+      (degree20P17ActiveCount part = 2 →
+        degree20P17InactiveCount part = 0) := by
+  decide +kernel
+
 end CasasAlvero
