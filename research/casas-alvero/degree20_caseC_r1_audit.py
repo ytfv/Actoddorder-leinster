@@ -8,6 +8,7 @@ def add(a,b):return tuple((x+y)%P for x,y in zip(a,b))
 def neg(a):return tuple((-x)%P for x in a)
 def sub(a,b):return add(a,neg(b))
 def scale(a,k):return tuple(k*x%P for x in a)
+def cst(k):return (k%P,)+(0,)*(D-1)
 def cst(value):return (value%P,)+(0,)*(D-1)
 def mul(a,b):
  c=[0]*(2*D-1)
@@ -114,7 +115,12 @@ def main():
   return r
  xpoly=[0,1]
  assert bp(xpoly,P**6,list(MOD))==xpoly
- for k in (3,2):assert len(bg(br(bp(xpoly,P**k,list(MOD)),list(MOD)),list(MOD)))==1
+ def bsub(a,b):
+  return bt([(a[i] if i<len(a) else 0)-(b[i] if i<len(b) else 0)
+             for i in range(max(len(a),len(b)))])
+ for k in (3,2):
+  diff=br(bsub(bp(xpoly,P**k,list(MOD)),xpoly),list(MOD))
+  assert len(bg(diff,list(MOD)))==1
 
  # P0=4Z^17+5Z^2-Z+11; squarefree radical has degree 15.
  facs=[[18,1],[10,1],[6,1],[1,3,16,1],[8,3,16,1],[9,12,16,5,15,13,1]]
