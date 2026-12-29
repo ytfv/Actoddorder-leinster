@@ -1,0 +1,11 @@
+# Two-endpoint witness obstruction
+
+**Proposition.** Let \(n\ge3\). A monic polynomial \(f\in\mathbb C[x]\) of degree \(n\) cannot satisfy the Casas–Alvero conditions if there are two distinct roots \(a,b\) different from the centroid \(c\), such that for every derivative order \(1,\ldots,n-2\) at least one of \(a,b\) is a root of that derivative.
+
+**Proof.** An affine transformation maps \(a,b\) to \(0,1\); rescale to retain monicity. Fix a choice of one endpoint witness for each order in \(1,\ldots,n-2\). The conditions \(f(0)=f(1)=0\) and these \(n-2\) endpoint derivative conditions form \(n\) real linear equations in the \(n\) unknown lower coefficients.
+
+Their homogeneous system has trivial kernel. Otherwise it would have a nonzero real solution \(g\) of degree at most \(n-1\) (take an appropriate real or imaginary part of a complex solution). Since \(g\) has endpoint roots, Rolle's theorem gives an interior root of \(g'\); its required endpoint root is distinct. Repeating, each derivative through order \(n-2\) has at least two distinct roots in \([0,1]\), unless it is identically zero. A nonzero \(g\) of degree \(d<n-2\) is already impossible by the same argument at order \(d\), where the derivative is a nonzero constant. If \(d\ge n-2\), the last derivative has degree at most one, a contradiction. Thus the linear system is invertible and the original monic solution is real.
+
+The degree-two derivative \(f^{(n-2)}\) has an endpoint root and at least one interior root by the same Rolle argument, so its root centroid, which equals the centroid \(c\) of \(f\), lies in \((0,1)\). The final derivative condition forces \(f(c)=0\). Hence \(f\) has three distinct roots in \([0,1]\). Starting with these three, Rolle gives two interior roots at each next differentiation; the required endpoint root is a third distinct root. Induction through order \(n-2\) forces a quadratic to have at least three distinct roots, a contradiction. ∎
+
+This excludes an entire family of witness assignments in arbitrary characteristic-zero complex degree. It does not handle orders whose only shared root is the centroid or more than two other witness roots, and does not resolve the full conjecture. Publication novelty is not claimed.
