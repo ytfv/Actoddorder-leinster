@@ -214,7 +214,7 @@ The 14 supports are a new frontier, not excluded cases. Next investigate their r
 - The joint residue fibres of the twenty roots must therefore satisfy a \(2\times3\) contingency-matrix constraint with p=2 row sums \((4,16)\) or \((16,4)\), p=5 column sums \((5,10,5)\), \((5,5,10)\), or \((10,5,5)\), and the \\(0,0\\) cell at least \(m\). This is a necessary condition only; it does not yet align derivative witnesses across the two primes or exclude any remaining case.
 
 
-The 14 size-six survivors also pass a further exact local exclusion: all 434 assignments in which the five witnesses other than \(r_{19}=1\) take at most one additional common value \(x\) are ruled out by modular gcd certificates. The verifier is [size6_two_value.py](size6_two_value.py): 433 certificates use modulus 1009 and one uses 1013. Thus any remaining degree-20 candidate in this frontier must use at least three distinct non-1 witness values among those five derivatives. This is not yet a contradiction.
+The 14 size-six survivors also pass a further exact local exclusion: all 434 assignments in which the five witnesses other than \(r_{19}=1\) take at most one additional common value \(x\) are ruled out by modular gcd certificates. The verifier is [size6_two_value.py](size6_two_value.py): 433 certificates use modulus 1009 and one uses 1013. Thus any remaining degree-20 candidate in this frontier must use at least two distinct non-1 witness values among those five derivatives. This is not yet a contradiction.
 
 
 ## Sharp joint-fibre root-count bounds (03:39 UTC)
@@ -280,7 +280,7 @@ The CI workflow has been extended to execute the new direct-p13, Taylor, Hensel,
 The six-support frontier remains the active degree-20 target. The 14 candidates have been reduced to four difficult supports: two H3-unit cases, case C with two exceptional-shift subbranches, and case D.
 
 New independent work:
-- [size6_two_value.py](size6_two_value.py) checks all 434 one-parameter assignments over 29 explicit primes, plus the all-witnesses-equal-1 cases. This forces at least three distinct non-1 witness values among the five support-index witnesses for every six-support candidate.
+- [size6_two_value.py](size6_two_value.py) checks all 434 one-parameter assignments over 29 explicit primes, plus the all-witnesses-equal-1 cases. This forces at least two distinct non-1 witness values among the five support-index witnesses for every six-support candidate.
 - [degree20-six-support-h3unit-verifier.py](degree20-six-support-h3unit-verifier.py) is a second exact \\(\\mathbb F_{19^{10}}\\) construction for the two H3-unit cases. It independently reproduces the 49/289 first-order tuple counts, double-root branch counts, and zero second-order survivors.
 - [degree20-six-support-d-generic-audit.py](degree20-six-support-d-generic-audit.py) independently reproduces the generic case-D quotient-ring calculation: degree-327 elimination polynomial, degree-305 squarefree modulus, one split into degree-2 and degree-303 components, unit gcds after division by \\(X-c\\), the forced relation \\(c=d\\), and the final cubic gcd obstruction. It uses only the Python standard library and is included in the Casas–Alvero CI workflow.
 
