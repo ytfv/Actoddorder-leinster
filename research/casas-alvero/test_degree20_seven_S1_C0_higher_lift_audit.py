@@ -1,4 +1,6 @@
+import io
 import unittest
+from contextlib import redirect_stdout
 
 import degree20_seven_S1_C0_higher_lift_audit as audit
 
@@ -41,10 +43,8 @@ class S1CZeroHigherLiftTests(unittest.TestCase):
         self.assertEqual(result["G4/B^4"], 12)
 
     def test_full_exact_higher_lift_audit(self):
-        self.assertEqual(
-            audit.main.__name__,
-            "main",
-        )
+        with redirect_stdout(io.StringIO()):
+            audit.main()
 
 
 if __name__ == "__main__":
