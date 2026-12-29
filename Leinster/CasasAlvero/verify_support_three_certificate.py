@@ -83,8 +83,12 @@ def main(path: Path) -> None:
             raise AssertionError(f"F degree dropped at {key}")
         if len(g) != int(row["degree_G"]) + 1:
             raise AssertionError(f"G degree dropped at {key}")
+        if any(c < 0 or c >= p for c in f + g):
+            raise AssertionError(f"noncanonical coefficient outside F_{p} at {key}")
         if f[-1] == 0 or g[-1] == 0:
             raise AssertionError(f"leading coefficient vanished at {key}")
+        if f[-1] != int(row["lc_F_mod_p"]) or g[-1] != int(row["lc_G_mod_p"]):
+            raise AssertionError(f"recorded leading coefficient mismatch at {key}")
 
         d = gcd_degree(f, g, p)
         if d != 0 or d != int(row["degree_gcd_mod_p"]):
