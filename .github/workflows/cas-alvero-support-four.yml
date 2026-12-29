@@ -26,15 +26,32 @@ jobs:
       - name: Install exact-algebra dependency
         run: python -m pip install "sympy==1.14.0"
       - name: Check certificate script syntax
-        run: python -m py_compile Leinster/CasasAlvero/support_four_examples.py Leinster/CasasAlvero/support_four_singular_sweep.py
-      - name: Recompute all ten support-four exclusions
+        run: python -m py_compile Leinster/CasasAlvero/support_four_examples.py Leinster/CasasAlvero/support_four_singular_sweep.py Leinster/CasasAlvero/support_four_coincident_sweep.py
+      - name: Recompute all ten full support-four exclusions
         run: python Leinster/CasasAlvero/support_four_examples.py
       - name: Certify the singular branch for all 680 supports
         run: |
           mkdir -p artifacts
           python Leinster/CasasAlvero/support_four_singular_sweep.py > artifacts/support-four-singular.csv
-      - name: Upload singular-branch certificate
+      - name: Certify the coincident-witness branch for all 680 supports
+        run: |
+          mkdir -p artifacts/chunks
+          for start in 0 100 200 300 400 500 600; do
+            stop=$((start + 100))
+            if [ "$stop" -gt 680 ]; then stop=680; fi
+            python Leinster/CasasAlvero/support_four_coincident_sweep.py \
+              --start "$start" --stop "$stop" \
+              > "artifacts/chunks/coincident-${start}.csv"
+          done
+          head -n 1 artifacts/chunks/coincident-0.csv > artifacts/support-four-coincident.csv
+          for start in 100 200 300 400 500 600; do
+            tail -n +2 "artifacts/chunks/coincident-${start}.csv" >> artifacts/support-four-coincident.csv
+          done
+          test "$(($(wc -l < artifacts/support-four-coincident.csv) - 1))" -eq 680
+      - name: Upload exact support-four branch certificates
         uses: actions/upload-artifact@v4
         with:
-          name: casas-alvero-support-four-singular
-          path: artifacts/support-four-singular.csv
+          name: casas-alvero-support-four
+          path: |
+            artifacts/support-four-singular.csv
+            artifacts/support-four-coincident.csv
