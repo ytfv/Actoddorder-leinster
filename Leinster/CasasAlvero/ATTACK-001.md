@@ -135,8 +135,8 @@ For each \((d,S)\) and each assignment in (2), the script constructs the two int
 This is an exact certificate of coprimality over \(\mathbb Q\), not a heuristic. Indeed, if the primitive integer polynomials had a common nonconstant factor over \(\mathbb Q\), Gauss's lemma would give a primitive common factor in \(\mathbb Z[\lambda]\). Since \(p\) divides neither leading coefficient, that common factor retains its positive degree modulo \(p\), contradicting the computed modular gcd of 1. Cases for which the script finds no such prime are reported as *uncertified* and make the run fail.
 
 Completed run:
-- Degree range: \(5\le d\le50\).
-- Support/assignment cases: \(3\sum_{d=5}^{50}\binom{d-2}{3}=3\binom{49}{4}=635{,}628\).
+- Degree range: \(5\le d\le60\).
+- Support/assignment cases: \(3\sum_{d=5}^{60}\binom{d-2}{3}=3\binom{59}{4}=1{,}365{,}378\).
 - Uncertified cases: 0.
 - Largest certificate prime actually used: 67.
 
@@ -146,7 +146,7 @@ To reproduce with only the Python standard library:
 python Leinster/CasasAlvero/scripts/scan_three_support_two_witness_modular.py --max-degree 60
 ~~~
 
-This extends the exact finite evidence from degree 24 to degree 50. It still proves no uniform statement in \(d\): the prime certificate may depend on the support and assignment, and the argument has not been extended to arbitrary degree.
+This extends the exact finite evidence from degree 24 to degree 60. It still proves no uniform statement in \(d\): the prime certificate may depend on the support and assignment, and the argument has not been extended to arbitrary degree.
 
 ## 6. Exact next mathematical step
 
