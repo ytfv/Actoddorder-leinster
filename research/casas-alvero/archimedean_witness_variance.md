@@ -13,7 +13,7 @@ of degree \(d\ge2\), with roots repeated according to multiplicity, define its c
 c(P)=\frac1d\sum_{\nu=1}^d\lambda_\nu,\qquad
 V(P)=\sum_{\nu=1}^d|\lambda_\nu-c(P)|^2.
 \]
-For a nonconstant polynomial that is not monic, (c(P)) and (V(P)) mean the same quantities computed from its roots; multiplying a polynomial by a nonzero scalar does not change them. Thus (V(P')) is well-defined although (P') is not monic.
+For a nonconstant polynomial that is not monic, `c(P)` and `V(P)` mean the same quantities computed from its roots; multiplying a polynomial by a nonzero scalar does not change them. Thus `V(P')` is well-defined although (P') is not monic.
 
 **Theorem.**
 \[
