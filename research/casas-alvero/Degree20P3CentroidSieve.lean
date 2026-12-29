@@ -14,7 +14,7 @@ set_option maxHeartbeats 0
 
 namespace CasasAlvero
 
-/-- All set partitions of a list, with blocks ordered by their least element. -/
+/-- All set partitions of a list, represented by ordered block lists. -/
 def insertIntoOneBlock (x : Nat) : List (List Nat) → List (List (List Nat))
   | [] => []
   | block :: rest =>
