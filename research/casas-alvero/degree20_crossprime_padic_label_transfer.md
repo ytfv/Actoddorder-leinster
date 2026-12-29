@@ -65,7 +65,7 @@ For the present labelled profile, the p=17 check can be made explicit. The coeff
 - \(\{C,D,E,F\}\) at residue 0, \(A\) at residue 15 and \(B\) at residue 1, with block masses \(17,1,2\);
 - \(C\) at residue 0, \(A\) at residue 1 and \(\{B,D,E,F\}\) at residue 16, with block masses \(1,1,18\).
 
-Thus all three p=17 configurations, including the rejected one, are forced to have coordinates in \(\mathbb F_{17}\); no additional extension-field configurations occur for this profile. The first two are the retained models, and the third is the centroid-compatible pattern excluded at Hasse order 18. The exact enumeration is reproduced by the new p=17 single-profile partition audit and is run in the independent-audit workflow.
+Thus all three p=17 configurations, including the rejected one, are forced to have coordinates in \(\mathbb F_{17}\); no additional extension-field configurations occur for this profile. The first two are the retained models, and the third is the centroid-compatible pattern excluded at Hasse order 18. The exact enumeration is independently reproduced by [degree20_p17_partition_audit.py](degree20_p17_partition_audit.py): it enumerates all 203 labelled partitions, checks the nine Lucas-admissible nontrivial partitions, classifies the centroid equation over an algebraic closure, and verifies the Hasse-witness sets in all three remaining models. The argument does not use a finite-field point search to rule out extension-field coordinates. This standard-library audit is run in the independent-audit workflow.
 
 Set
 \[
