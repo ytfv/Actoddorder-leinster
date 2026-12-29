@@ -129,3 +129,16 @@ These pure powers certify zero-dimensionality. Each resultant is weighted-homoge
 ### Degree-20 combined constraints
 
 The note [Degree20CombinedConstraints.md](Degree20CombinedConstraints.md) combines the support-size reduction, the lower bound of five distinct roots, the three-recycled-root obstruction, and the December 2026 root-multiplicity bound of six. It records a concrete route for coupling the root-witness assignments with the exact support-stratum equations. This is a reduction programme, not a proof of degree 20.
+
+
+## Current focused attack
+
+The first active multiple-witness attack is documented in [ATTACK-001.md](ATTACK-001.md).
+It treats the first remaining support size, \(|S|=3\), with exactly two distinct
+nonzero witness roots (the (t=2) case in Marashdeh's notation). The coefficient
+recurrence reduces each witness assignment to two univariate equations; an exact
+SymPy gcd scan through degree 24 found no common complex witness ratio in 26,565
+cases. The reproducible script is
+[`scripts/scan_three_support_two_witness.py`](scripts/scan_three_support_two_witness.py).
+This is bounded evidence only: (t=3) for (|S|=3), larger support, and degrees
+beyond the tested range remain open.
