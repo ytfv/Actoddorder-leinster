@@ -64,40 +64,70 @@ degree-17 residual polynomial has one double root and fifteen other simple
 roots. Away from this locus it is squarefree, so Hensel uniqueness applies
 to every residual root.
 
-There are two further arithmetic restrictions.
+## Factorization after scaling by the double root
 
-1. The exceptional constant cannot lie in \(\mathbb F_{19}\), since
-   \(15^9=-1\) shows that 15 is a nonsquare, whereas every nonzero
-   sixteenth power in \(\mathbb F_{19}\) is a square.
-2. If the residual field is \(\mathbb F_{19^f}\), then the repeated root
-   has multiplicative order 288. Indeed, \(z^{16}=10\), and 10 has
-   multiplicative order 18; solving
-   \(d/\gcd(d,16)=18\) gives \(d=288\). Since the multiplicative order
-   of 19 modulo 288 is 8, necessarily
-   \[
-   8\mid f.
-   \]
+In the exceptional case, write \(t\) for the unique double root. Then
+\(t^{16}=10\) and \(C=8t\). Substituting \(Z=tW\) gives
+\[
+\frac{\overline F(tW)}{t}=10W^{17}+W+8.
+\]
+This polynomial has the following factorization over \(\mathbb F_{19}\):
+\[
+\begin{aligned}
+10W^{17}+W+8={}&10(W+9)(W-1)^2
+(W^2+3W-6)(W^2-5W-2)\\
+&\cdot(W^5+W^4+7W^3-6W^2-7)\\
+&\cdot(W^5-6W^4+2W^3+7W^2-W+4).
+\end{aligned}
+\]
+Both quadratic factors are irreducible because their discriminant is
+\(14\), a nonsquare modulo \(19\). Each displayed quintic is irreducible:
+the exact Frobenius checks are
+\[
+\gcd(Q,W^{19}-W)=1,\qquad W^{19^5}\equiv W\pmod Q.
+\]
+The accompanying standard-library verifier checks the product identity and
+both Frobenius criteria directly.
 
-So the remaining non-squarefree branch is much narrower than an arbitrary
-discriminant locus: it is the single equation \(C^{16}=15\), with one
-double residual root, and it can occur only over residue extensions whose
-degree is divisible by eight.
+The residue field must contain all roots of this scaled polynomial. To see
+this, take the finite local splitting field containing the roots of \(g\)
+and \(\pi\). The reductions of the seventeen integral roots
+\(\delta_i/\pi\) split \(\overline F\); since \(t\) is one of those residual
+roots, the same residue field contains every root \(W\) after scaling by
+\(t\). The irreducible quadratic and quintic factors therefore force the
+residue degree \(f\) to be divisible by both \(2\) and \(5\):
+\[
+10\mid f.
+\]
+
+There is a second, independent restriction. Since \(t^{16}=10\), and
+\(10\) has multiplicative order \(18\) in \(\mathbb F_{19}^{\times}\), the
+multiplicative order of \(t\) is \(288\). The multiplicative order of
+\(19\) modulo \(288\) is \(8\), so \(288\mid19^f-1\) forces \(8\mid f\).
+Combining the two restrictions gives
+\[
+\boxed{40\mid f.}
+\]
+Also \(15\) is a nonsquare in \(\mathbb F_{19}\), so the exceptional
+constant \(C\) cannot lie in the prime field.
+
+Thus the remaining non-squarefree branch is substantially narrower than
+an arbitrary discriminant locus: it is the single equation \(C^{16}=15\),
+has exactly one double residual root, and requires a residue extension of
+degree divisible by \(40\).
 
 ## Reproduction and scope
 
 Run:
-\[
-\texttt{python3 research/casas-alvero/degree20\_seven\_S1\_discriminant.py}
-\]
-and
-\[
-\texttt{python3 -m unittest research/casas-alvero/test\_degree20\_seven\_S1\_discriminant.py -v}.
-\]
+
+    python3 research/casas-alvero/degree20_seven_S1_discriminant.py
+    python3 -m unittest discover -s research/casas-alvero -p "test_degree20_seven_S1_discriminant.py" -v
 
 The checker uses only the Python standard library plus the immediately
 preceding first-order recurrence audit. It verifies the modular constants,
 the converse repeated-root criterion, the exact second-derivative factor,
-the multiplicative orders, and the residue-degree divisibility.
+the factorization and quintic irreducibility tests, the multiplicative
+orders, and the residue-degree divisibility.
 
 This is a refinement of the S1 local bridge, **not** an exclusion of S1 or a
 proof of degree 20 or of the unrestricted Casas–Alvero conjecture. The
