@@ -32,9 +32,9 @@ def run(chart: tuple[int, int, int, int, int, int] = DEFAULT_CHART) -> dict:
         raise ValueError("chart must contain six positive multiplicities summing to 20")
     canonical = canonical_witness_assignments(chart)
     valid = valid_witness_assignments(chart)
-    if len(canonical) != 776 or len(valid) != 776:
+    if len(canonical) != len(valid):
         raise AssertionError(
-            f"expected 776 candidate assignments, got {len(canonical)} canonical "
+            f"candidate pruning changed chart count: {len(canonical)} canonical "
             f"and {len(valid)} valid"
         )
 
@@ -42,8 +42,10 @@ def run(chart: tuple[int, int, int, int, int, int] = DEFAULT_CHART) -> dict:
     unresolved = [row for row in certificates if row["prime"] is None]
     if unresolved:
         raise AssertionError(f"unresolved witness systems: {unresolved[:10]}")
-    if len(certificates) != 776:
-        raise AssertionError(f"expected 776 certificates, got {len(certificates)}")
+    if len(certificates) != len(valid):
+        raise AssertionError(
+            f"expected {len(valid)} certificates, got {len(certificates)}"
+        )
 
     prime_counts = Counter(row["prime"] for row in certificates)
     if sum(prime_counts.values()) != 776:
