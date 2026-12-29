@@ -1,7 +1,7 @@
 name: Casas-Alvero Lean certificates
 on:
   push:
-    branches: [research/casas-alvero, research/casas-alvero-s1-lifting-final-20261229]
+    branches: [research/casas-alvero, research/casas-alvero-s1-lifting-final-20261229, assistant/casas-alvero-six-support-terminal-zero-20261229]
     paths:
       - 'research/casas-alvero/**/*.lean'
       - 'research/casas-alvero/*.lean'
@@ -11,7 +11,7 @@ on:
       - 'research/casas-alvero/*.js'
       - '.github/workflows/casas-alvero-lean.yml'
   pull_request:
-    branches: [research/casas-alvero]
+    branches: [research/casas-alvero, research/casas-alvero-s1-lifting-final-20261229]
     paths:
       - 'research/casas-alvero/**/*.lean'
       - 'research/casas-alvero/*.lean'
@@ -86,6 +86,7 @@ jobs:
           python3 research/casas-alvero/degree20-six-support-hensel-audit.py
           python3 research/casas-alvero/degree20-six-support-h3unit-verifier.py
           python3 research/casas-alvero/degree20_six_support_residue_audit.py
+          python3 research/casas-alvero/degree20_six_support_terminal_zero_audit.py
           python3 research/casas-alvero/degree20_caseC_d0e1_audit.py
           python3 research/casas-alvero/degree20_caseC_both_nonzero_audit.py
           python3 research/casas-alvero/degree20_caseC_e0d1_audit.py
