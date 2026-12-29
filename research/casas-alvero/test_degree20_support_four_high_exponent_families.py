@@ -29,7 +29,7 @@ class Degree20HighExponentSupportFourTests(unittest.TestCase):
         self.assertEqual(observed, expected)
         self.assertEqual(sum(len(supports) for supports in observed.values()), 65)
 
-    def test_all_fifty_four_supports_exactly_excluded(self):
+    def test_all_sixty_five_supports_exactly_excluded(self):
         result = run_audit()
         self.assertEqual(result["supports_checked"], 65)
         self.assertEqual(result["excluded"], 65)
