@@ -13,6 +13,7 @@ and residue-partition arguments.
 from __future__ import annotations
 
 from itertools import product
+import argparse
 from math import comb
 
 import sympy as sp
@@ -90,13 +91,29 @@ def exact_hasse_evaluations() -> dict[int, list[sp.Expr]]:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--shard", type=int, default=0)
+    parser.add_argument("--shards", type=int, default=1)
+    args = parser.parse_args()
+    if args.shards < 1 or not 0 <= args.shard < args.shards:
+        parser.error("--shards must be positive and --shard must be in range")
     label_sets = forced_witness_labels()
     allowed = {
         order: sorted(LABEL_INDEX[label] for label in label_sets[order])
         for order in ORDERS
     }
-    assignments = list(product(*(allowed[order] for order in ORDERS)))
-    assert len(assignments) == 24
+    all_assignments = list(product(*(allowed[order] for order in ORDERS)))
+    assert len(all_assignments) == 24
+    assignments = [
+        assignment for index, assignment in enumerate(all_assignments)
+        if index % args.shards == args.shard
+    ]
+    assert assignments
+    print(
+        f"Shard {args.shard + 1}/{args.shards}: "
+        f"{len(assignments)} of {len(all_assignments)} systems",
+        flush=True,
+    )
 
     evaluations = exact_hasse_evaluations()
     for checked, assignment in enumerate(assignments, start=1):
@@ -117,9 +134,16 @@ def main() -> None:
             f"assignment={assignment}, basis={basis_expressions}"
         )
         if checked % 4 == 0 or checked == len(assignments):
-            print(f"{checked}/{len(assignments)} constrained systems have unit ideal", flush=True)
+            print(
+                f"shard {args.shard + 1}/{args.shards}: "
+                f"{checked}/{len(assignments)} constrained systems have unit ideal",
+                flush=True,
+            )
 
-    print("PASS: all 24 cross-prime-constrained exact QQ Groebner systems are {1}.")
+    print(
+        f"PASS: shard {args.shard + 1}/{args.shards} "
+        f"checked {len(assignments)} exact QQ Groebner systems; all are {{1}}."
+    )
     print("Witness sets used: 18:C; 17:BC; 16:ABC; 15:ABCF.")
     print("This excludes the six-root profile subject to the stated upstream inputs.")
 
