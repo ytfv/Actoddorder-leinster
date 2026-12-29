@@ -33,14 +33,14 @@ Do not state that the full conjecture is solved. Do not repeat the inaccurate cl
 - [Attack 03: first-change grid compression](attack-03-first-change-compression.md) implements Ghosh's Theorem 7.1 and Corollary 7.2: for each word, only the disjoint slices F_nu indexed by its first-change set need be tested; words with empty first-change set are disposed of by that corollary.
 - [Attack 03: residual degree-20 equations](attack-03-residual-degree20.md) converts the multiplicity-six bound into exact elementary-symmetric witness equations and enumerates the 282 remaining multiplicity profiles.
 - [Attack 04: four-root calculation](attack-04-four-root-exclusion.md) gives 22 exact modular coprimality certificates under the claimed M ≤ 6 bound. This is explicitly a redundant rederivation: Castryck–Laterveer–Ounaïes (2014), Theorem 13, already prove unconditionally that every CA polynomial has at least five distinct roots.
-- [Attack 04B: support/scenario elimination](attack-04-support-scenario-degree20.md) independently excludes all 136 degree-20 supports of the form \(\{2,m_2,m_3\}\) when the three active derivative conditions have three distinct nonzero witnesses; it uses exact resultants and gcds over \(\mathbb Q[x]\).
+- [Attack 04B: support/scenario elimination](attack-04-support-scenario-degree20.md) now excludes all 816 degree-20 support triples \(S\subseteq\{2,\ldots,19\}\), \(|S|=3\), in the only possible three-distinct-nonzero-witness scenario. The generalized exact resultant/gcd checker is [support_scenario_degree20_all_triples.py](support_scenario_degree20_all_triples.py).
 - [Attack 05: equal five-root exclusion](attack-05-equal-five-root-exclusion.md) unconditionally excludes the exact degree-20 multiplicity profile (4,4,4,4,4) using the order-19 centroid and exact resultant/Groebner certificates. It does not rely on Jandhyala's unverified global multiplicity-six claim.
 - [Exact finite-field checker](finite_field_ca.py) and its tests support separate reduction/descent investigations. Positive-characteristic CA polynomials are not characteristic-zero counterexamples.
 - [Degree-20 multiplicity-six sieve](degree20_multiplicity_sieve.py) extends the published 5-adic/19-adic witness-pattern sieve from multiplicities 7 and 8 to exact multiplicity 6. It leaves 347 compatible patterns; this is a necessary-condition reduction, not an exclusion.
 - [Attack 04: support/scenario elimination](attack-04-support-scenario-degree20.md) uses triangular witness equations to exclude 136 degree-20 support triples \(S=\{2,m_2,m_3\}\) in the three-distinct-nonzero-witness scenario by exact resultant gcds. It does not cover the other support triples or larger support/witness sets; reproducible code is [here](support_scenario_degree20_m1_2.py).
 - [Degree-five exact grid scan](degree-5-local-grid-scan.md), implemented in [local_grid_fibres.py](local_grid_fibres.py), checks all 15 normalized witness patterns, the 15 premise fibres at c=1, and all 90 grid fibres over Q. Every checked global fibre is zero-dimensional, so the origin is isolated. This is a known-degree regression check, not new progress on the conjecture.
 
-The immediate degree-20 tasks are to extend the support/scenario elimination to support triples with smallest exponent at least 3, and to attack the remaining five-root profiles. The equal profile (4,4,4,4,4) is already excluded unconditionally. The other 17 profiles in the five-root list depend on the unverified global M ≤ 6 claim. Separately, the multiplicity-six branch has eliminated 75 of the 182 first-unit-index-six patterns at the first homogeneous order, leaving 107 for higher-order lifting; these computations are conditional on an exact-multiplicity-six case and do not validate the claimed global M ≤ 6 bound.
+The support-size-three extension is complete: all 816 triples are excluded in Attack 04B. The next unconditional support target is size four, with 3,060 supports. For each support, the first witness scenarios are the six partitions of four active conditions among three distinct nonzero roots and the single all-distinct four-root pattern. Separately, the five-distinct-root exclusion in [Attack 05](attack-05-five-root-exclusion.md) is conditional on the unverified M ≤ 6 claim; the equal profile (4,4,4,4,4) is excluded unconditionally in [Attack 05A](attack-05-equal-five-root-exclusion.md).
 
 The central opportunity is to turn Ghosh's analytic hypothesis into a finite algebraic membership problem at the explicitly defined grid points. The paper already gives an exact algebraic description of the maximal admissible coefficient open set. Our first task is to understand, compute and exploit its obstruction ideals, not to re-prove the generic estimate.
 
@@ -61,8 +61,8 @@ The central opportunity is to turn Ghosh's analytic hypothesis into a finite alg
 - H. Graf von Bothmer, O. Labs, J. Schicho, C. van de Woestijne, [The Casas-Alvero conjecture for infinitely many degrees](https://doi.org/10.1016/j.jalgebra.2007.07.014).
 - W. Castryck, R. Laterveer, M. Ounaïes, [Constraints on counterexamples to the Casas-Alvero conjecture and a verification in degree 12](https://doi.org/10.1090/S0025-5718-2013-02758-0).
 - C. Massri, [The Casas-Alvero conjecture for three recycled roots in degree 20](https://arxiv.org/abs/1806.09561).
-- V. Jandhyala, [Root multiplicities of hypothetical Casas-Alvero counterexamples: degree twenty and the degrees 8p^a](https://hexagonmath.org/2612.04894v1) (20 December 2026; preprint, computer-assisted degree-20 bound M ≤ 6).
-- D. Niedbala Giraudin, [Recycled Roots Under Reduction and Descent in the Casas-Alvero Problem](https://arxiv.org/abs/2611.00040).
+- V. Jandhyala, [Root multiplicities of hypothetical Casas–Alvero counterexamples: degree twenty and the degrees 8p^a](https://hexagonmath.org/2612.04894v1) (Hexagon v1, 20 December 2026; AI-generated submission, multiplicity claim unverified).
+- D. Niedbala Giraudin, [Recycled roots under reduction and descent in the Casas–Alvero problem](https://hexagonmath.org/2611.00040v1) (Hexagon v1; AI-assisted submission, not yet professionally reviewed).
 - [Formal Conjectures: CasasAlvero](https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/Paper/CasasAlvero/).
 
 
@@ -112,11 +112,11 @@ The exact sieve has been extended to multiplicity six. An independent implementa
 
 ## Degree 20: residual witness equations
 
-Jandhyala's December 2026 preprint proves that every root of a hypothetical degree-20 counterexample has multiplicity at most 6. This does not settle degree 20. [Attack 03: residual degree-20 witness equations](attack-03-residual-degree20.md) derives the exact high-order witness equations in terms of elementary symmetric functions of root differences. It also shows that order 19 forces a root to be the weighted centroid.
+Jandhyala's 20 December 2026 Hexagon v1 submission **claims** that every root of a hypothetical degree-20 counterexample has multiplicity at most 6. Its own provenance statement identifies the argument and computations as primarily AI-generated, and the record says no part has been checked and understood by a human. Treat M ≤ 6 as unverified, not as a theorem. [Attack 03: residual degree-20 witness equations](attack-03-residual-degree20.md) derives exact high-order equations conditional on that bound; it also shows that order 19 forces a root to be the weighted centroid.
 
-The bound leaves exactly 282 unordered multiplicity profiles; only five have four distinct roots. The enumeration is implemented in [degree20_multiplicity_profiles.py](degree20_multiplicity_profiles.py) and regression-tested. The immediate target is to exclude the five four-root profiles, then the five-root profiles. These are reductions, not exclusions.
+Conditional on M ≤ 6, there are 282 unordered multiplicity profiles. Five have four distinct roots, already ruled out independently by the established lower bound of five distinct roots for complex CA polynomials. [Attack 05: five-root exclusion](attack-05-five-root-exclusion.md) then rules out exactly five distinct roots, conditional on M ≤ 6. These are reductions and finite-slice exclusions, not a proof of degree 20.
 
-Primary reference: V. Jandhyala, [Root multiplicities of hypothetical Casas-Alvero counterexamples: degree twenty and the degrees 8p^a](https://hexagonmath.org/2612.04894v1), arXiv:2612.04894v1 (13 December 2026). The degree-20 bound is computer-assisted and not formalised in a proof assistant.
+Primary source and provenance: V. Jandhyala, [Root multiplicities of hypothetical Casas-Alvero counterexamples: degree twenty and the degrees 8p^a](https://hexagonmath.org/2612.04894v1), Hexagon v1 (20 December 2026).
 
 
 ## Degree-20 residual-profile computations
@@ -131,7 +131,7 @@ Primary reference: V. Jandhyala, [Root multiplicities of hypothetical Casas-Alve
 
 - `degree20-m6-sieve.md` records the exact 19-adic/5-adic sieve: 347 of 494 multiplicity-six witness subsets survive.
 - `degree20-m6-linear-obstruction.md` records the cyclotomic first-order test: 75 of 182 first-unit-index-six patterns are eliminated; 107 remain.
-- `support_scenario_degree20_m1_2.py` runs the exact resultant/gcd calculation for all 136 support triples with smallest exponent 2 and three distinct nonzero witnesses.
+- `support_scenario_degree20_all_triples.py` runs the exact resultant/gcd calculation for all 816 support triples and three distinct nonzero witnesses. Use `--min-first-exponent 3` to reproduce the 680-case extension.
 - `degree20_four_root_exclusion.py` is the independent four-root profile exclusion. Its exact modular resultant certificates are listed in Attack 04.
 
 
