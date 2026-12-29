@@ -18,7 +18,7 @@ from math import comb
 
 import sympy as sp
 
-from degree20_six_root_crossprime_witness_sieve import (
+from degree20_six_root_crossprime_witness_sieve_independent import (
     P3_A,
     P3_B,
     P17_A,
