@@ -1,12 +1,16 @@
 """Exact multiplicity partitions for the degree-20 Casas--Alvero case.
 
 A profile is a nonincreasing tuple of positive root multiplicities summing
-to 20. Jandhyala's December 2026 preprint proves that every root of a
-hypothetical degree-20 counterexample has multiplicity at most 6.
+to 20. Jandhyala's December 2026 preprint, Theorem B, proves that every root
+of a hypothetical degree-20 counterexample has multiplicity at most 6.
 
-In characteristic zero, the order-one common-root condition forces at least
-one repeated root. This module enumerates the resulting integer partitions.
-It does not encode derivative-witness assignments and is not a proof.
+The default min_roots=4 records the lower bound forced by that multiplicity
+bound alone (together with the order-one repeated-root condition). The
+independent five-distinct-roots theorem of Laterveer--Ounaies gives the
+stronger necessary bound min_roots=5, leaving 276 profiles.
+
+This module only enumerates integer partitions. It does not encode
+derivative-witness assignments and is not a Casas--Alvero proof.
 """
 
 from __future__ import annotations
@@ -62,5 +66,6 @@ def profile_counts_by_maximum(
 
 if __name__ == "__main__":
     profiles = list(multiplicity_profiles())
-    print(f"profiles: {len(profiles)}")
+    print(f"profiles (four-root lower bound): {len(profiles)}")
+    print(f"profiles (five-root theorem): {len(list(multiplicity_profiles(min_roots=5)))}")
     print(f"by maximum multiplicity: {profile_counts_by_maximum()}")
