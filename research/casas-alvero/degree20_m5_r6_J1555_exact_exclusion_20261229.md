@@ -2,7 +2,7 @@
 
 **Status.** This closes one of the five exceptional r=6 masks left by the existing M=5 p19 lift. It is a necessary-condition exclusion for this mask, not a proof of the full M=5 stratum or of the degree-20 conjecture.
 
-The standalone verifier is [degree20_m5_r6_J1555_exact_exclusion_20261229.js](degree20_m5_r6_J1555_exact_exclusion_20261229.js). It uses only JavaScript integer arithmetic and finite fields; no floating-point computation or external package is used.
+The standalone verifier is [degree20_m5_r6_J1555_exact_exclusion_20261229.js](degree20_m5_r6_J1555_exact_exclusion_20261229.js). It uses bounded exact-integer arithmetic (all Number intermediates are safe integers below 2^53), BigInt for the base lift, and finite fields; it uses no approximate numerical computation or external package.
 
 ## 1. Mask and common-witness input
 
