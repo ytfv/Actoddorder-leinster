@@ -1,0 +1,32 @@
+name: Rank 33 X948 modular bisection sieve
+on:
+  push:
+    branches: ["research/elliptic-rank-33"]
+    paths: [".github/workflows/rank33-bisection-sieve.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sieve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test bisection traces for modular squares at small rational parameters
+        run: |
+          cd research/elliptic-rank-33
+          node rank33_cover_sieve.cjs ${{ matrix.shard }} 4 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cover-shard-${{ matrix.shard }}
+          path: research/elliptic-rank-33/covers-${{ matrix.shard }}.json
+          if-no-files-found: ignore
+          retention-days: 5
