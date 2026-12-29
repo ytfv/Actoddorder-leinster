@@ -74,3 +74,28 @@ Thus the complete degree-20 support-size-three stratum is eliminated. The
 remaining degree-20 problem starts at support size four. Neither the old
 sample Gröbner calculations nor the new support-size-three elimination should
 be represented as a proof of the full degree-20 case.
+
+
+## Subsequent complete support-size-three elimination
+
+The earlier Gröbner examples above were exploratory samples. A later, more
+systematic witness-variable elimination now covers every support of size three,
+not merely those six samples:
+
+- The one-nonzero-witness scenario is excluded by the published descent-set
+  obstruction.
+- The two-nonzero-witness scenario is excluded in degree 20 by the exact
+  rational-polynomial gcd scan in [ATTACK-001.md](ATTACK-001.md).
+- The three-nonzero-witness scenario is excluded for all 816 supports by the
+  finite-field quotient-algebra certificates in
+  [Degree20ThreeWitnessScan.md](Degree20ThreeWitnessScan.md).
+
+For the third item, 812 supports are certified at (p=1009), and the remaining
+four at (p=1013). The script
+[scripts/scan_degree20_three_witness.py](scripts/scan_degree20_three_witness.py)
+reconstructs the certificate table.
+
+Thus the complete degree-20 support-size-three stratum is eliminated. The
+remaining degree-20 problem starts at support size four. Neither the old
+sample Gröbner calculations nor the new support-size-three elimination should
+be represented as a proof of the full degree-20 case.
