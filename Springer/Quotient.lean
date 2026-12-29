@@ -277,3 +277,159 @@ theorem trace_two_necessary (ρ : G →* S)
 
 #print axioms trace_two_necessary
 end Springer
+
+namespace Springer
+
+/-! ## The representation hypothesis
+
+Work in bases. The orbit of every nonzero column spans the space exactly
+when no nonzero row annihilates it. This is the matrix-coefficient form of
+irreducibility, valid in every positive finite dimension. A monoid map from
+a group automatically takes values in invertible matrices. -/
+
+open Matrix
+noncomputable section
+
+abbrev CM (n : ℕ) := Matrix (Fin n) (Fin n) ℂ
+
+variable {G : Type*} [Group G] {n : ℕ}
+
+def Irred (ρ : G →* CM n) : Prop :=
+  ∀ v b : Fin n → ℂ, v ≠ 0 → b ≠ 0 →
+    ∃ g : G, (∑ i, b i * ∑ j, ρ g i j * v j) ≠ 0
+
+def Equivalent (ρ σ : G →* CM n) : Prop :=
+  ∃ P Q : CM n, P * Q = 1 ∧ Q * P = 1 ∧ ∀ g, σ g = P * ρ g * Q
+
+def SpringerProperty (G : Type*) [Group G] : Prop :=
+  ∀ n : ℕ, 0 < n →
+    (∃ ρ : G →* CM n, Irred ρ) ∧
+    ∀ ρ σ : G →* CM n, Irred ρ → Irred σ → Equivalent ρ σ
+
+lemma Equivalent.trace_eq {ρ σ : G →* CM n} (h : Equivalent ρ σ) (g : G) :
+    (σ g).trace = (ρ g).trace := by
+  obtain ⟨P, Q, _, hQ, he⟩ := h
+  rw [he, Matrix.trace_mul_comm, ← mul_assoc, hQ, one_mul]
+
+lemma dim_one (ρ : G →* CM 1) : Irred ρ := by
+  intro v b hv hb
+  have h₁ : v 0 ≠ 0 := fun h => hv (by funext i; fin_cases i; exact h)
+  have h₂ : b 0 ≠ 0 := fun h => hb (by funext i; fin_cases i; exact h)
+  exact ⟨1, by simp [h₁, h₂]⟩
+
+theorem det_one (h : SpringerProperty G) (ρ : G →* CM n) (g : G) :
+    (ρ g).det = 1 := by
+  let δ : G →* CM 1 :=
+    { toFun := fun a _ _ => (ρ a).det
+      map_one' := by
+        ext i j
+        fin_cases i
+        fin_cases j
+        simp
+      map_mul' := by
+        intro a b
+        ext i j
+        simp [Matrix.mul_apply, Matrix.det_mul] }
+  have e := ((h 1 (by decide)).2 1 δ (dim_one _) (dim_one _)).trace_eq g
+  simpa [δ, Matrix.trace, Matrix.diag] using e
+
+def twist (ρ : G →* CM n) (e : ℂ ≃+* ℂ) : G →* CM n where
+  toFun g i j := e (ρ g i j)
+  map_one' := by
+    ext i j
+    simp [Matrix.one_apply]
+  map_mul' a b := by
+    ext i j
+    simp [Matrix.mul_apply, map_sum]
+
+lemma Irred.twist_irred {ρ : G →* CM n} (h : Irred ρ) (e : ℂ ≃+* ℂ) :
+    Irred (twist ρ e) := by
+  intro v b hv hb
+  have nz (x : Fin n → ℂ) (hx : x ≠ 0) : (fun i => e.symm (x i)) ≠ 0 := by
+    intro hz
+    apply hx
+    funext i
+    simpa using congrArg e (congrFun hz i)
+  obtain ⟨g, hg⟩ := h _ _ (nz v hv) (nz b hb)
+  refine ⟨g, ?_⟩
+  have hne := e.injective.ne hg
+  simpa [twist, map_sum] using hne
+
+theorem trace_fixed (h : SpringerProperty G) {ρ : G →* CM n}
+    (hi : Irred ρ) (hn : 0 < n) (g : G) (e : ℂ ≃+* ℂ) :
+    e (ρ g).trace = (ρ g).trace := by
+  have eq := ((h n hn).2 ρ _ hi (hi.twist_irred e)).trace_eq g
+  simpa [twist, Matrix.trace, Matrix.diag, map_sum] using eq
+
+section FixedField
+open MvPolynomial
+
+/-- Extend polynomial automorphisms along a transcendence basis. -/
+lemma fixed_eval {F : Type} [Field F] [Algebra F ℂ]
+    {ι : Type} {v : ι → ℂ} (hv : IsTranscendenceBasis F v)
+    (p : MvPolynomial ι F)
+    (hp : ∀ e : ℂ ≃+* ℂ, e (aeval v p) = aeval v p)
+    (f : MvPolynomial ι F ≃+* MvPolynomial ι F) :
+    aeval v (f p) = aeval v p := by
+  letI := IsAlgClosed.isAlgClosure_of_transcendence_basis v hv
+  let a := hv.1.aevalEquiv.toRingEquiv
+  let b := a.symm.trans (f.trans a)
+  have ht := IsAlgClosure.equivOfEquiv_algebraMap ℂ ℂ b (a p)
+  have he : b (a p) = a (f p) := by simp [b]
+  rw [he] at ht
+  exact ht.symm.trans (hp _)
+
+theorem fixed_is_algebraic (z : ℂ) (hz : ∀ e : ℂ ≃+* ℂ, e z = z) :
+    IsAlgebraic ℚ z := by
+  by_contra ht
+  have hs : AlgebraicIndepOn ℚ id ({z} : Set ℂ) := by
+    apply (algebraicIndependent_singleton_iff
+      (ι := ↥({z} : Set ℂ)) ⟨z, Set.mem_singleton z⟩).2
+    exact ht
+  obtain ⟨s, hzs, h⟩ := exists_isTranscendenceBasis_superset hs
+  let i : s := ⟨z, hzs (Set.mem_singleton z)⟩
+  let f : MvPolynomial s ℚ ≃ₐ[ℚ] MvPolynomial s ℚ :=
+    AlgEquiv.ofAlgHom (aeval (fun j => X j + 1))
+      (aeval (fun j => X j - 1)) (by ext; simp) (by ext; simp)
+  have he := fixed_eval h (X i) (by simpa [i] using hz) f.toRingEquiv
+  have hf : f (X i) = X i + 1 := by
+    change aeval (fun j : s => (X j + 1 : MvPolynomial s ℚ)) (X i : MvPolynomial s ℚ) = _
+    simp
+  change aeval _ (f (X i)) = _ at he
+  simp [hf] at he
+
+/-- The fixed field of the abstract field automorphisms of ℂ is ℚ. -/
+theorem fixed_is_rational (z : ℂ) (hz : ∀ e : ℂ ≃+* ℂ, e z = z) :
+    ∃ q : ℚ, (q : ℂ) = z := by
+  let K := algebraicClosure ℚ ℂ
+  let y : K := ⟨z, mem_algebraicClosure_iff.mpr (fixed_is_algebraic z hz)⟩
+  obtain ⟨s, hs⟩ := exists_isTranscendenceBasis K ℂ
+  have hy : y ∈ Set.range (algebraMap ℚ K) := by
+    apply (InfiniteGalois.mem_range_algebraMap_iff_fixed (k := ℚ) y).2
+    intro σ
+    have h₀ : ∀ e : ℂ ≃+* ℂ, e (aeval (fun i : s => (i : ℂ)) (C y)) =
+        aeval (fun i : s => (i : ℂ)) (C y) := by
+      rw [aeval_C]
+      exact hz
+    have he := fixed_eval hs (C y) h₀ (mapAlgEquiv s σ).toRingEquiv
+    change aeval _ (mapAlgEquiv s σ (C y)) = _ at he
+    apply (algebraMap K ℂ).injective
+    simpa using he
+  obtain ⟨q, hq⟩ := hy
+  refine ⟨q, ?_⟩
+  have he := congrArg (algebraMap K ℂ) hq
+  rw [← IsScalarTower.algebraMap_apply ℚ K ℂ] at he
+  simpa [y] using he
+
+end FixedField
+
+theorem rational_trace (h : SpringerProperty G) {ρ : G →* CM n}
+    (hi : Irred ρ) (hn : 0 < n) (g : G) :
+    ∃ q : ℚ, (q : ℂ) = (ρ g).trace :=
+  fixed_is_rational _ (trace_fixed h hi hn g)
+
+#print axioms rational_trace
+#print axioms det_one
+
+end
+end Springer
