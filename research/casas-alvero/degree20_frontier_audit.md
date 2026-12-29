@@ -96,7 +96,7 @@ Consequently every hypothetical degree-20 counterexample has at least **five dis
 This is a necessary multiplicity list only; it does not settle the five-root case or degree 20. The four-root arithmetic implication is kernel-checked in [Degree20RootCount.lean](Degree20RootCount.lean); the p-adic obstruction and multiplicity theorem remain separate mathematical inputs.
 
 
-## 7. The (p=19) centroid singleton sharpens the joint-fibre bound
+## 8. The (p=19) centroid singleton sharpens the joint-fibre bound
 
 The degree-one-above-a-prime argument in [degree20-linear-coefficient-obstruction.md](degree20-linear-coefficient-obstruction.md) gives more than a nonzero linear coefficient. After centering at the centroid and making the valuation normalization at (19), the reduction is
 [
@@ -159,3 +159,19 @@ and leaves only
 oxed{(1,3,5,5,6),quad(1,4,4,5,6),quad(1,4,5,5,5).}
 ]
 The script finds compatible residue-cell assignments for each surviving pattern, so this is only a necessary-condition sieve. It does not show that any of the three patterns is realizable by a CA polynomial, and it does not eliminate the five-root case.
+
+## 9. Exact multiplicity profiles if there are five distinct roots
+
+The preceding three-prime fibre bound gives at least seven roots when (M≤4), so a five-root counterexample can only have maximum multiplicity (M=5) or (M=6). The simple centroid root and total degree 20 first leave six sorted numerical profiles:
+\[
+(1,1,6,6,6),\ (1,2,5,6,6),\ (1,3,4,6,6),\
+(1,3,5,5,6),\ (1,4,4,5,6),\ (1,4,5,5,5).
+\]
+
+There is a further exact restriction from the joint residue matrix. The chosen root of multiplicity (M) is at joint cell ((0,0)), so its cell has total multiplicity at least (M). Consequently the p=2 zero-row total is 16 (the (4,16) option is impossible for (M≥5)); for (M=6), the p=5 zero-column total must be 10, while for (M=5) it may be 5 or 10. The simple centroid root is a distinct root, but it may occupy any of the six joint cells.
+
+The exhaustive checker [degree20_five_root_profiles.py](degree20_five_root_profiles.py) assigns the five individual roots to all six cells and checks every allowed pair of margins. It leaves exactly:
+\[
+\boxed{(1,4,5,5,5),\quad (1,3,5,5,6),\quad (1,4,4,5,6).}
+\]
+More precisely, there are seven compatible matrices for the first profile, one for the second, and three for the third. The script is included in the GitHub Actions exact-arithmetic step. These are the only five-root multiplicity profiles compatible with the three-prime marginal constraints; they are not shown to arise from a Casas--Alvero polynomial, and no five-root case is yet excluded.
