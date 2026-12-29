@@ -21,3 +21,28 @@ If the index set is empty there is no restriction. In the scaled polynomial \(F(
 Consequently, for every \(t<\lambda_b\) the ultrametric partition into depth-\(t\) clusters consists entirely of blocks whose total degree-weight is divisible by \(p^b\). Finitely many root distances permit passage to the exact closed threshold \(t=\lambda_b\). In particular \(\lambda_b\ge(a-b+1)/n\); thus \(p^a\)-divisible clusters appear at depth at least \(1/n\), and \(p\)-divisible clusters at depth at least \(a/n\), with nested partitions. For \(b=a\), the coarse threshold improves to at least \(1/(n-p^{a-1})\): indices with \(v_p(j)=a-1\) have \(j\ge p^{a-1}\), while indices with smaller valuation have numerator at least 2 and hence ratio at least \(2/(n-1)\ge 1/(n-p^{a-1})\) (since \(p^a\le n\)).
 
 The bound depends only on \(n,p\), not the ramification degree of the splitting field, and strengthens ordinary residue multiplicity partition restrictions. A possible use is a discriminant/projective-height inequality across primes; no archimedean upper bound sufficient for contradiction has yet been proved.
+
+
+## Product-formula consequence and exact remaining obstruction
+
+Let distinct root labels \(\alpha_i\) have weights \(m_i\), and fix a number field containing all roots. For each place \(v\), \(D_v=\max_{i,j}|\alpha_i-\alpha_j|_v>0\). The homogeneous diameter height is \(H=\sum_v w_v\log D_v\), with standard local weights summing to one over places over each rational prime. This quantity is invariant under a common affine scaling by the product formula. For every distinct pair,
+\[
+H=\sum_vw_v\log(D_v/|\alpha_i-\alpha_j|_v),
+\]
+where all summands are nonnegative. Put \(W=\sum_{i<j}m_i m_j>0\).
+At each prime \(p\mid n\), \(q=p^{v_p(n)}\), the normalized cluster blocks have weights \(w_B\) positive multiples of \(q\). Thus the weighted distinct-pair count within blocks is
+\[
+\sum_B\binom{w_B}{2}-\sum_i\binom{m_i}{2}\ge n(q-1)/2-\sum_i\binom{m_i}{2}.
+\]
+Each such pair has normalized difference valuation at least \(1/(n-p^{a-1})\). Averaging the product-formula identity yields
+\[
+H\ \ge\ \frac1W\sum_{p\mid n}
+\frac{\log p}{n-p^{v_p(n)-1}}
+\max\left(0,\frac{n(p^{v_p(n)}-1)}2-\sum_i\binom{m_i}2\right).
+\]
+The nested depths give additional nonnegative increments by layering the pair count at each threshold.
+
+This is not yet a contradiction: no upper bound on \(H\) sufficiently small follows from the archimedean normalized Hasse recurrence. Choosing one root pair of distance one at one place does not ensure the same pair realizes the diameter at every place. The missing proof must control this global affine height or impose extra lift-level root identities.
+
+Furthermore, the profile \((2,1^{n-2})\) is compatible with the partition of any nonmonomial characteristic-p Hasse-CA reduction: the first derivative condition ensures a repeated root, so assign the original double label to a residue block of weight at least two and distribute all simple labels to fill the remaining weights. Consequently no argument relying solely on separate residue-profile feasibility at each prime can eliminate that profile unless it proves that some prime is good for degree \(n\) itself. A general proof must exploit actual lift-level equations or genuinely coupled cross-prime/archimedean constraints.
+
