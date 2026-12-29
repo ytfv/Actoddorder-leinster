@@ -1,6 +1,6 @@
 # Degree 20: exact support-four high-exponent families
 
-**Status:** exact characteristic-zero elimination of 42 four-element coefficient supports. No global root-multiplicity bound, p-adic hypothesis, or finite-field specialization is used. This is a finite family exclusion, not a theorem for all 3,060 support-four cases and not a proof of degree 20.
+**Status:** exact characteristic-zero elimination of 54 four-element coefficient supports. No global root-multiplicity bound, p-adic hypothesis, or finite-field specialization is used. This is a finite family exclusion, not a theorem for all 3,060 support-four cases and not a proof of degree 20.
 
 ## 1. Coordinate convention and support list
 
@@ -23,15 +23,17 @@ The exact calculation covers three families:
 
 - {r,s,t,u} = {1,2,3,u}, for u=4,...,18: 15 supports;
 - {r,s,t,u} = {1,2,4,u}, for u=5,...,18: 14 supports;
-- {r,s,t,u} = {1,2,5,u}, for u=6,...,18: 13 supports.
+- {r,s,t,u} = {1,2,5,u}, for u=6,...,18: 13 supports;
+- {r,s,t,u} = {1,2,6,u}, for u=7,...,18: 12 supports.
 
 In centred-support notation these are respectively:
 
 - S = {20-u,17,18,19}, with 20-u in {2,...,16};
 - S = {20-u,16,18,19}, with 20-u in {2,...,15};
-- S = {20-u,15,18,19}, with 20-u in {2,...,14}.
+- S = {20-u,15,18,19}, with 20-u in {2,...,14};
+- S = {20-u,14,18,19}, with 20-u in {2,...,13}.
 
-They are 42 of the binomial(18,4)=3,060 possible support-four sets.
+They are 54 of the binomial(18,4)=3,060 possible support-four sets.
 
 ## 2. Why the elimination covers every witness pattern
 
@@ -123,9 +125,33 @@ B = -4*c - 19 + (u-1)*T.
 
 For each u=6,...,18, the remaining order-2 and order-5 resultants in QQ[c] have gcd 1. Thus the coincident-witness branch is impossible too.
 
-## 6. Reproduction and scope
+## 6. Family {1,2,6,u}, 7 <= u <= 18
 
-Run the full 42-support scan from the repository root:
+For each of these 12 supports, the exact determinant and singular-consistency gcd are
+
+```
+Delta(z) = z*(z-1)^2*(z^3+2*z^2+3*z+4)
+gcd(Delta,A0,B0,C0) = z*(z-1)^2
+degree(R_2) = 564
+degree(R_6) = 484
+gcd(R_2,R_6) = z^34*(z-1)^68*(z^3+2*z^2+3*z+4)^14.
+```
+
+The cubic factor of the resultant gcd is also a factor of Delta, but it is absent from the singular-consistency gcd. Thus its roots cannot satisfy the singular Cramer equations. Away from Delta=0, the only possible common resultant roots are z=0 and z=1; zero is impossible because the order-u witness is nonzero, and z=1 is the coincident-witness branch.
+
+At z=1, with T=binomial(20,u) and c=C, the equations give
+
+```
+D = -T
+A = 4*c + 18 - (u-2)*T
+B = -5*c - 19 + (u-1)*T.
+```
+
+For each u=7,...,18, the remaining order-2 and order-6 resultants in QQ[c] have degrees 24 and 20 and gcd 1. Hence the coincident-witness branch is impossible too. The symbolic scan checks the Cramer identities, determinant, singular gcd, resultant gcd and degrees, and the z=1 solution for every member of the family.
+
+## 7. Reproduction and scope
+
+Run the full 54-support scan from the repository root:
 
 ```sh
 python research/casas-alvero/degree20_support_four_high_exponent_families.py
@@ -146,4 +172,4 @@ python research/casas-alvero/degree20_support_four_high_exponent_families.py --j
 
 The implementation uses exact SymPy polynomial resultants and gcds over ZZ and QQ, and checks the Cramer identities and coincident-branch equations symbolically. The full 42-case calculation was separately rerun with direct rational resultants and gcds. A second computer-algebra system audit remains desirable.
 
-This excludes all witness patterns for these 42 support sets, including the three- and four-distinct-nonzero-witness cases. It is not conditional on Jandhyala's claimed multiplicity bound M<=6, and it does not rely on the finite-field specialization step in Attack 07. The other 3,018 support-four sets, all support sizes five and above, and the unrestricted Casas-Alvero conjecture remain open.
+This excludes all witness patterns for these 54 support sets, including the three- and four-distinct-nonzero-witness cases. It is not conditional on Jandhyala's claimed multiplicity bound M<=6, and it does not rely on the finite-field specialization step in Attack 07. The other 3,006 support-four sets, all support sizes five and above, and the unrestricted Casas-Alvero conjecture remain open.
