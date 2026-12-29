@@ -10,7 +10,7 @@ f(X)=X^{20}+\sum_{m\in S}a_mX^{20-m}
 ]
 is (|S|), the number of nonzero nonleading coefficients. A root multiplicity (M) is the multiplicity of one particular root of (f). These parameters are not interchangeable.
 
-The existing exact support work excludes (|S|\le5), so any degree-20 counterexample would have at least six nonleading nonzero coefficients. This does **not** imply that a root has multiplicity at least six, or that a root-multiplicity case has been eliminated.
+The published two-element-support reduction excludes (|S|\le2). The committed `Degree20SupportExperiments.md` records six individual support-three strata with exact unit-ideal computations, but does not exhaust all 816 support-three strata and says nothing uniform about support sizes four and five. Thus the present `main` branch does **not** establish (|S|\ge6). This distinction matters: sampled support-three exclusions cannot be promoted to a uniform theorem.
 
 ## 2. What the December 2026 multiplicity theorem gives
 
@@ -20,9 +20,7 @@ Thus the residual degree-20 problem includes all possible maximum-multiplicity c
 
 ## 3. Relation to the current multiplicity-six checkpoint
 
-[degree20_m6_lifting_checkpoint.md](degree20_m6_lifting_checkpoint.md) is a proposed attack on the (M=6) case. Its own status correctly says that the verifier must be reconstructed and independently reproduced, and that (M\le5) remains open. Keep its reported mask counts provisional until the exact recurrence, compatibility filter, precision bounds and all complete assignments are independently checked.
-
-The checkpoint is not a continuation of Jandhyala's proof of (M\le6): it is an attempt to eliminate the remaining equality case (M=6).
+The current main branch now records a different foothold: `degree20_p19_simple_root.md` proves that the centroid is a simple root, using only Jandhyala's integrality lemma and the degree-20 binomial normalisation. Translating this simple root to zero before the p=5 transfer leaves three quartic reductions and exactly 3,724 unordered residue-cluster profile types. The enumerator is in `degree20_p5_multiplicity_profiles.py`; its counts are reproducible, but it does not impose the full characteristic-zero witness equations. No M=6 elimination checkpoint is present in the current `research/casas-alvero/` directory.
 
 ## 4. Required coverage matrix
 
@@ -30,13 +28,13 @@ A degree-20 proof must cover both independent stratifications:
 
 | Stratification | Already established | Still required |
 |---|---|---|
-| Coefficient support (|S|) | (|S|\le5) excluded by the current research files | (|S|\ge6) |
-| Maximum root multiplicity (M) | (M\ge7) excluded by Jandhyala; (M\le6) necessary | Exclude (M=2,3,4,5,6) |
+| Coefficient support (|S|) | (|S|\le2) excluded by the published two-element-support result; six individual support-three examples tested | Uniformly exclude all support sizes (3\le|S|\le18) |
+| Maximum root multiplicity (M) | (M\ge7) excluded by Jandhyala; centroid is simple | Exclude remaining maximum-multiplicity cases (2\le M\le6) |
 
 The rows overlap but neither subsumes the other. A successful proof may combine them, but it must show that every remaining intersection of strata is covered.
 
 ## 5. Immediate mathematical target
 
-The next degree-20 attack should not stop after the (M=6) lifting computation. Build a parallel exact classification for (M\le5), starting from the same normalized Hasse-derivative recurrence and keeping the exact nonvanishing conditions that certify the root multiplicity. The p-adic reductions at 2, 5, 17 and 19 should be used only where their hypotheses are verified for the chosen multiplicity; the (m\ge7) reductions in Jandhyala's paper cannot simply be copied to (m\le5).
+The next degree-20 attack should refine the 3,724 simple-centroid p=5 cluster profiles by retaining the actual witness labels for derivative orders 5, 10 and 15, then derive the corresponding p=17 and p=19 local equations. In parallel, the coefficient-support route still needs complete coverage beyond the six sampled support-three cases. Jandhyala's p-adic tables for a selected root of multiplicity (m\ge7) cannot simply be copied to the centroid branch (m=1); its witness equations must be derived separately.
 
 All finite enumerations must be complete, with exact arithmetic and independently reproducible outputs. A residue solution is only a necessary condition; it is not a characteristic-zero counterexample. Conversely, a modular survivor is not evidence that a characteristic-zero example exists.
