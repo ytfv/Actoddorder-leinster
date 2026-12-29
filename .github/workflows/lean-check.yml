@@ -8,6 +8,12 @@ on:
   push:
     branches: [main]
   pull_request:
+    paths:
+      - '**/*.lean'
+      - 'lakefile.lean'
+      - 'lean-toolchain'
+      - 'lake-manifest.json'
+      - '.github/workflows/lean-check.yml'
   workflow_dispatch:
 
 jobs:
