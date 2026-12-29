@@ -180,3 +180,23 @@ All four case-C valuation branches have exact residue/lift audits, conditional o
 - d,e≠0: degree20_caseC_r1_audit.py gives the corrected r=1 simple/repeated-root lift; degree20_caseC_degree17_audit.py gives the generic degree-17 ratio exclusion. degree20_caseC_both_nonzero_audit.py is an independent raw residue-fibre cross-check, not the complete lift proof.
 
 The support (2,4,10,17,18,19) is removed from the five-support-size-six list, conditional on those common reductions and exact Taylor/Hensel expansions. Four support candidates remain; this does not settle degree 20.
+
+
+## 04:28 UTC specialist report: all 45 low-free r8 masks eliminated (audit pending)
+
+The specialist reports the u=1, u=6, and degree-8 residue parameter branches are all excluded. The earlier u=0 and quartic-u branches were already closed. Therefore 45 of 49 r8 masks are provisionally eliminated, leaving 40 masks in the m6 census: r8 exceptions 4; r9 16; r10 11; r11 4; r12 3; r13 1; r14 1. **Independent reconstruction is underway; this is not yet an audited claim.**
+
+u=1: simple factors degrees 1,3,4,5, field tensor degree 60; first used conjugate per factor canonically fixed by CRT Frobenius rotations. Exact pivot y7=q at simple root1. Quadratic corrected E leaves 20 mask counts:
+180:1,404:1,676:1,716:1,932:4,972:1,1116:1,1340:1,1460:21,1956:4,2892:29,3092:1,3852:1,3916:8,4148:1,5796:3,6156:1,6300:1,6988:4,7812:4.
+All fail cubic projected Hensel lift. Formula \(G=(20-q)A(z)-(20-qz)z^{13}A(1)\), \(A=\sum A_{6+i}b_{6+i}q^{i-2}z^i\). At each order \(q^j\) correct by \(-[q^j]G/(20A_6B_8H_z(\mathrm{residue}))\); 0 and 1 fixed; simple residues identify actual root. Cubic p5-compatible assignment counts respectively 3,4,4,4,4,4,5,1,21,4,29,3,3,50,5,3,5,5,4,25.
+
+u=6: simple root6 and double root1, plus quintics coeff ascending [14,5,13,16,10,1] and [17,5,7,17,17,1]. Over first quintic field second root [4,6,5,10,17]; both Frobenius orbits. Divide exact \(G(z)/(z-1)\) to get simple alternate branch at residue1, with \(H_{zz}(1)/2=12\); label exact pivot separately. y7/q residue6, total derivative \(H_z(6)+H_u(6)=18\). Lift y7 first, all residue6 labels updated, then other labels by G or quotient. Quadratic masks:
+676:13,972:2,1172:9,1236:20,1412:4,1460:6,2764:2,3212:2,5796:1,6300:4,6956:2,7812:2.
+Cubic leaves 676:2,1172:2,1412:2,1460:2; quartic only1172:1; quintic excludes it.
+
+Degree8 u: \(K=\mathbb F_{19}[u]/[11,7,9,4,15,14,12,5,1]\) (ascending). H simple roots 1,u,v=[3,2,1,3,2,3,6,10]. First and second cubics (ascending lists):
+[[3,2,11,10,16,10,0,7],[11,16,5,5,17,14,4,8],[1,3,16,1,7,4,9,8],[1,0,0,0,0,0,0,0]]
+[[5,6,1,18,8,12,17,17],[13,3,5,17,4,6,11,4],[11,13,0,5,15,10,8,14],[1,0,0,0,0,0,0,0]].
+In first cubic field \(K[\theta]\), second cubic root coefficients [[13,2,6,10,11,8,8,11],[17,2,0,2,3,13,6,16],[15,7,9,10,11,9,18,6]].
+Quartic [[15,3,15,7,3,2,17,7],[0,7,12,18,18,2,14,5],[1,1,6,7,12,4,6,16],[11,6,4,16,18,8,8,7],[1,0,0,0,0,0,0,0]].
+Tensor field degree96 over F19. Enumerate conjugates under Frob19^8; simultaneous cubic orbits, independent quartic via CRT. Quadratic corrected E leaves exactly one each at masks676,1236,6300,7812. Cubic projected counts 6,1,7,6 all fail.
