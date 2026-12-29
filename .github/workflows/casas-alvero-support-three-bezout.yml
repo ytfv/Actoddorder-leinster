@@ -14,8 +14,6 @@ on:
     paths:
       - "Leinster/CasasAlvero/support_three_witness_bezout_certificates.py"
       - "Leinster/CasasAlvero/verify_support_three_witness_bezout_certificates.py"
-      - "Leinster/CasasAlvero/support_three_witness_prime_table.csv"
-      - ".github/workflows/casas-alvero-support-three-bezout.yml"
 
 jobs:
   support-three-bezout:
