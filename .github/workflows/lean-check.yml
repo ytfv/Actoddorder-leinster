@@ -20,8 +20,8 @@ jobs:
       max-parallel: 6
       matrix:
         include:
-          - name: Casas-Alvero formalisation
-            command: lake build Leinster.CasasAlvero.Basic Leinster.CasasAlvero.SupportCount Leinster.CasasAlvero.SupportReduction
+          - name: Casas-Alvero formalisation and independent Check 2 audit
+            command: python3 Leinster/CasasAlvero/verify_degree20_check2.py && lake build Leinster.CasasAlvero.Basic Leinster.CasasAlvero.SupportCount Leinster.CasasAlvero.SupportReduction
           - name: Core foundations
             command: lake build Leinster.Basic Leinster.ArithmeticObstruction
           - name: Divisibility obstruction
