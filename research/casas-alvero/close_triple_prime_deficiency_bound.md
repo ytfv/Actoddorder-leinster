@@ -1,0 +1,8 @@
+# Close triple-prime and residue-class bounds from simultaneous prime exceptions
+
+Consequence of Jandhyala Theorem A (https://hexagonmath.org/pdf/2612.04894v1), no novelty claim. For squarefree n=pqr with distinct odd primes 5≤p<q<r and (r−p)²≤p/6, any CA counterexample must have δ≥max(2r,3p).
+Assume δ<3p. At each prime ℓ, cofactor m_ℓ=n/ℓ must be in the G=2 exceptional residues of Theorem A; r=1,2 residues excluded for prime≥5. Then m_ℓ≡−1 or m_ℓ²−2m_ℓ−1≡0 modℓ. Partition primes S choosing linear exception, T choosing quadratic. CRT gives n|A, A=sum_T m_ℓ²−2sum_T m_ℓ−sum_S m_ℓ−1. Divide by n and subtract integers using m_ℓ/ℓ=ℓ+(u−ℓ)+(v−ℓ)+(u−ℓ)(v−ℓ)/ℓ, where u,v other primes. Thus
+E=sum_T[(u−ℓ)(v−ℓ)−2]/ℓ−sum_S 1/ℓ−1/n is integer.
+The gap assumption and p≥97 (r−p≥4, p≥6*16) gives |E|≤3((r−p)²+2)/p+1/n<1, so E=0. Multiply by n, reduce mod2: each T numerator even, S terms odd, constant−1, hence |S| odd. |S|=3 impossible all terms negative. Thus |S|=1.
+Set a=q−p,b=r−q,c=a+b. If S={q}, T sum positive (ac,bc≥8); multiplied n gives q*r*(ac−2)+p*q*(bc−2)−pr−1>0, contradiction. If S={p}, E=0 gives b²p²=2p(q+r)+qr+1; RHS/p² >5 and <16 (r−p≤sqrt(p/6), r/p<1.1), no even square in interval. If S={r}, E=0 gives a²r²=2r(p+q)+pq+1; RHS/r²>4 and <16 because p/r>0.9, no even square. Contradiction.
+Broader: for squarefree n all prime factors≥5 congruent ±3 mod8, quadratic exception impossible (2 quadratic nonresidue). If sum_p 1/p+1/n<1, linear exceptions cannot all hold, since CRT would imply that strictly positive number is integer. Thus δ≥3min p as well as baseline 2max p. These are multiplicity bounds, not complete degree-family solutions.
