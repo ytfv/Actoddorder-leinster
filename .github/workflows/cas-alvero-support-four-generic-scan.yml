@@ -22,7 +22,7 @@ concurrency:
 jobs:
   generic-branch:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
@@ -44,17 +44,19 @@ jobs:
         run: python -m pip install --disable-pip-version-check "sympy==1.14.0"
       - name: Check scanner syntax
         run: python -m py_compile Leinster/CasasAlvero/support_four_generic_modular_scan.py
-      - name: Screen generic resultants over the finite field
+      - name: Certify generic resultants over the finite field and lift to characteristic zero
         run: |
           mkdir -p artifacts
           python Leinster/CasasAlvero/support_four_generic_modular_scan.py \
             --prime 65521 \
             --start ${{ matrix.start }} \
             --stop ${{ matrix.stop }} \
+            --require-exact-lifts \
             > artifacts/support-four-generic-${{ matrix.start }}-${{ matrix.stop }}.csv
-      - name: Upload modular screening data
+      - name: Upload modular and exact-lift certificates
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: casas-alvero-support-four-generic-${{ matrix.start }}-${{ matrix.stop }}
           path: artifacts/support-four-generic-${{ matrix.start }}-${{ matrix.stop }}.csv
-          if-no-files-found: error
+          if-no-files-found: warn
