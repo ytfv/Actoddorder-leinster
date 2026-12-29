@@ -100,3 +100,36 @@ It reproduces the four reported residues exactly:
 - \((2,5,10,14,16,18)\), pattern \((1,1,9,9,0,0)\): \(3\).
 
 All four are nonzero modulo 19, so these four specific leading-residue tuples cannot lift. The verifier is now in CI. This independently checks the final four tuple calculations, but it does **not** independently reproduce the earlier specialist reductions of the other branches among the thirteen \(H_3\)-unit supports; those remain conditional on their separate proofs.
+
+
+## Exact support-specific restrictions added on the current research base — 29 December 2026
+
+The current integration branch contains three independent finite checks:
+
+- For \(S_1=(3,4,10,12,14,15,19)\), the nonzero first-residue branch has
+  \(a=c=d=u\ne0\) by the full first-order centroid fibre. Simple-root
+  Hensel uniqueness identifies the actual witness roots in those three
+  slots. The recurrence-derived quadratic centroid residual is nonzero
+  on all \(17\cdot18^3=99\,144\) assignments for \(b,e,f\) in the
+  \(\mathbb F_{19^{14}}\) residue set. This excludes only \(a\ne0\).
+- For S1, the all-one witness assignment has exact centroid obstruction
+  \(-53\,019\,368\,368\), and each of the 63 nonempty assignments of the
+  six free witnesses to \(\{1,x\}\) has a degree-preserving coprime
+  reduction modulo 1009 or 1013.
+- For all twelve listed \(H_2\)-degenerate masks, the same two-value
+  restriction is checked exactly: all twelve all-one constants are
+  nonzero, and all 756 nonempty \(\{1,x\}\) assignments have
+  degree-preserving coprime modular gcd certificates.
+
+The zero first-residue S1 branch remains open in this integration: the
+repository's separate \`degree20_seven_S1_full_independent_audit.md\`
+reports a more refined exceptional-root lift, but the exact residual
+pattern enumeration and the subsequent prime-17 reduction are not yet
+reproduced by an executable checker here. The conditional 5,712-value
+quadratic check is not treated as a proof. The two-value restrictions do
+not eliminate configurations with three or more distinct free witness
+values, nor do they address the 43 \(H_2\)-unit supports. No size-seven,
+degree-20, or full-conjecture theorem is claimed.
+
+The three new Python audits are wired into this branch's full workflow,
+after the existing S1 Taylor-data checker.
