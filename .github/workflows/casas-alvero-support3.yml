@@ -22,6 +22,9 @@ on:
       - 'Leinster/CasasAlvero/test_support_three_witness_sweep.py'
       - 'Leinster/CasasAlvero/support_three_witness_resultant_crosscheck.py'
       - 'Leinster/CasasAlvero/test_support_three_witness_resultant_crosscheck.py'
+      - 'Leinster/CasasAlvero/support_three_witness_bezout.py'
+      - 'Leinster/CasasAlvero/verify_support_three_witness_bezout.py'
+      - 'Leinster/CasasAlvero/test_support_three_witness_bezout.py'
       - '.github/workflows/casas-alvero-support3.yml'
   workflow_dispatch:
 
