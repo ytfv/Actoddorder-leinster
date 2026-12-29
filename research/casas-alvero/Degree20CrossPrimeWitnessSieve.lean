@@ -246,7 +246,6 @@ partition codes record the exact labelled blocks, not just their masses.
 -/
 
 /-- Insert a new label into each existing block of a partition. -/
-/-- Insert a new label into each existing block of a partition. -/
 def p17InsertIntoOneBlock (x : Nat) : List (List Nat) → List (List (List Nat))
   | [] => []
   | block :: rest =>
