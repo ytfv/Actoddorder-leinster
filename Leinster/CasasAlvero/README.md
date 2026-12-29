@@ -74,3 +74,18 @@ Add dated entries below. Distinguish proved statements, computational evidence, 
 - Added this isolated directory under `Leinster/`.
 - No existing Leinster-group source files were changed.
 - Initial algebraic target: prove the resultant ideal above has radical equal to the homogeneous maximal ideal, or find a stronger structural reduction.
+
+
+## Degree-20 four-root obstruction
+
+A new exact, reproducible calculation rules out the case of a degree-20
+Casas–Alvero polynomial with exactly four distinct roots, conditional on the
+published multiplicity bound of 6 for every root of a hypothetical
+degree-20 counterexample. It checks all five possible multiplicity patterns
+and all 320 choices of witness roots for derivative orders 17, 18, and 19.
+
+See [the proof note](degree20_four_root_obstruction.md) and
+[the exact SymPy script](degree20_four_root_obstruction.py). Running the script
+writes the full univariate-resultant certificate CSV. This is a restricted
+computer-assisted result only; cases with five or more distinct roots remain
+untreated, so no claim of a degree-20 or general solution is made.
