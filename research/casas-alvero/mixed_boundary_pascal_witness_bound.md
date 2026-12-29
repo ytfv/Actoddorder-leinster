@@ -122,6 +122,12 @@ Together with the existing pairwise-interior inequality \(u+v\le M\), this gives
 u+v\le\min(M,n-M).
 \]
 Thus the two interior labels together carry at most the deficiency of the boundary maximum-multiplicity root. This is still a necessary restriction, not an exclusion.
+The root hull of a nontrivial polynomial has at least two distinct extreme points, both among the boundary root labels. Since \(A\) is one boundary label, there is another boundary root label whose multiplicity contributes at least one further unit to \(\delta\), beyond \(u+v\). Therefore in fact
+\[
+\boxed{u+v\le\delta-1.}\tag{8}
+\]
+Combined with (7), the useful two-interior restriction is \(u+v\le\min(M,\delta-1)\). In particular, a hypothetical CA polynomial with \(M=n-2\) cannot have exactly two interior labels; it must have at least three.
+
 
 This sharpens the bookkeeping in the existing two-interior-label boundary-maximum reduction. It does not exclude that case: the constraints in (6) are compatible with the available \(\delta\) orders, since the two interior multiplicities are part of the total deficiency.
 
@@ -146,6 +152,6 @@ u+1+|S|=u+1+n-u-1=n.
 \]
 This is not a CA counterexample; it shows that the numerical bound cannot be improved without using further CA structure.
 
-The exact Python audit enumerates all feasible root multiplicities \(u,v\) (with \(u+v\le n\)) and every subset \(S\subseteq\{u,\ldots,n-1\}\), through degree 14. Whenever \(u+v+|S|>n\), it constructs the square Pascal minor from the proof and computes its determinant by fraction-free Bareiss elimination. The run checks **360,482** incidence patterns; all **180,241** violating patterns have strictly positive integer determinants. It also checks the **190** sharp examples \(X^n-X^u\) through degree 20. This finite audit checks indexing and determinant arithmetic; the LGV proof above is the all-degree argument.
+The exact Python audit enumerates all feasible root multiplicities \(u,v\) (with \(u+v\le n\)) and every subset \(S\subseteq\{u,\ldots,n-1\}\), through degree 14. Whenever \(u+v+|S|>n\), it constructs the square Pascal minor from the proof and computes its determinant by fraction-free Bareiss elimination. The run checks **360,482** incidence patterns; all **180,241** violating patterns have strictly positive integer determinants. It also checks the **190** sharp examples \(X^n-X^u\) through degree 20. This finite audit checks indexing and determinant arithmetic; the closed-form Vandermonde determinant proof above is the all-degree argument.
 
 The Lean module formalizes the arithmetic witness-allocation consequences only; it does not pretend to formalize the complex-polynomial Pascal determinant proof. Its axiom audit is included in the file.
