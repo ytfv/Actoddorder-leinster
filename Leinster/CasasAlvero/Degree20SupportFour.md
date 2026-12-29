@@ -1,6 +1,6 @@
 # Degree 20: first support-four exclusions
 
-**Status:** exact hand reductions plus symbolic resultant calculations for three supports. The full support-four stratum is not yet settled.
+**Status:** exact hand reductions plus symbolic resultant calculations exclude ten supports. The full support-four stratum is not yet settled.
 
 ## 1. General setup
 
@@ -13,7 +13,7 @@ with \(ABCD\ne0\). In the notation below put \(r=1\). Thus there are only
 \[
 \binom{17}{3}=680
 \]
-support quadruples to consider, rather than the 2,990 obtained from the older multiplicity-only restriction \(r\le10\). The three examples below are all in this reduced family.
+support quadruples to consider, rather than the 2,990 obtained from the older multiplicity-only restriction \(r\le10\). The ten checked examples below are all in this reduced family.
 
 Only the four derivative orders \(r,s,t,u\) need nonzero witnesses. Normalize the witness for order \(r\) to \(1\), and call the witness for order \(u\) \(z\ne0\). The Hasse-derivative equation at order \(u\), multiplied by \(z^u\), gives
 \[
@@ -169,7 +169,7 @@ The support_four_examples.py script now checks both branches for all nine values
 
 ## 3. Reproduction and remaining work
 
-The three examples are reproducible with support_four_examples.py, which checks the Cramer determinants, both generic-branch resultants, the singular-consistency gcd, and the coincident-witness gcd using exact SymPy arithmetic.
+The ten examples are reproducible with support_four_examples.py, which checks the Cramer determinants, both generic-branch resultants, the singular-consistency gcd, and the coincident-witness gcd using exact SymPy arithmetic.
 
 The same procedure can be applied to the remaining 670 support quadruples, with careful treatment of:
 - roots of \(\Delta\) where the linear system is inconsistent;
