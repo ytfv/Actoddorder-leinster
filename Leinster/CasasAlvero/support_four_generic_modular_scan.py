@@ -463,7 +463,7 @@ def scan_support(s,t,u,prime):
     common=sp.gcd(Rs,Rt).monic()
     singular=sp.Poly(Z*delta_mod.as_expr(),Z,modulus=prime).sqf_part().monic()
     radical=common.sqf_part().monic()
-    supported=sp.rem(radical,singular).is_zero
+    # The radical gcd is supported on z*Delta precisely when it divides its radical.\n    supported=sp.rem(singular,radical).is_zero
 
     # Lift the modular gcd to characteristic zero whenever its degree matches
     # a common factor forced by exact Sylvester valuation bounds. For each
