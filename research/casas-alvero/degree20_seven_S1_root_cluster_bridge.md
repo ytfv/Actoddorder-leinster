@@ -368,108 +368,83 @@ Adding these equations and using \(t\ne0\) yields
 Q(x)=x^{17}+(2-x)^{17}-2=0.
 \tag{23}
 \]
-If \(x\ne1\), then \(D=x^{17}-1\ne0\) and
-\[
-t=\frac{1-x}{D}.
-\]
-Equation (22), together with \(C=-a^{17}-a\), gives
-\[
-\frac ea=t+10+8x.
-\]
+First note that the denominator $D=x^{17}-1$ has no common root with
+$Q$ except $x=1$: the executable audit verifies
+$\\gcd_{\\mathbb F_{19}[x]}(Q,D)=x-1$. We can therefore divide by
+$D$ whenever $x\\ne1$.
+
+The constant equation (22), together with $C=-a^{17}-a$, gives
+$$e/a=t+10+8x.$$
+We must split according to whether the index-14 witness is exactly 1.
+
+**Case 1: $e\\ne0$.** Then $e$ is a root of $P_C$. Suppose $x\\ne1$.
 Set
-\[
-E=1-x+(10+8x)D,\qquad
-N=(1-x)E^{17}+(E-(1-x))D^{17}-D^{18}.
-\]
-The equation \(P_C(e)=0\), after clearing \(D^{18}\), gives \(N(x)=0\).
-For \(R=N\bmod Q\), the following exact identity holds in
-\(\mathbb F_{19}[x]\):
-\[
-U(x)Q(x)+V(x)R(x)=(x-1)^2,
-\tag{24}
-\]
-where coefficients are listed in ascending order:
-\[
-\begin{aligned}
-U={}&(0,13,9,17,2,4,16,1,0,13,14,1,12),\\
-V={}&(10,7,8,11,4,15,3,7,15,15,17,8,8,6).
-\end{aligned}
-\]
-Thus \(Q(x)=N(x)=0\) forces \(x=1\). Consequently
-\[
-a=c=d.
-\]
-The derivative of \(P_C\) at \(a\) is nonzero. Indeed, if
-\(17a^{16}+1=0\), then \(t=10\), whereas
-\[
-10\cdot9^{17}=18\ne2\pmod{19}.
-\]
-The constant equation gives $e=a(t-1)$ regardless of whether the
-index-14 witness is exactly 1. There are two cases.
+$$D=x^{17}-1,\\qquad t=(1-x)/D,$$
+and
+$$E=1-x+(10+8x)D.$$
+Clearing denominators in $P_C(e)=0$ gives
+$$N=(1-x)E^{17}+(E-(1-x))D^{17}-D^{18}=0.$$
+For $R=N$ modulo $Q$, the following exact identity holds in
+$\\mathbb F_{19}[x]$:
+$$U(x)Q(x)+V(x)R(x)=(x-1)^2,$$
+where the coefficient lists are in ascending order:
+$$U=(0,13,9,17,2,4,16,1,0,13,14,1,12),$$
+$$V=(10,7,8,11,4,15,3,7,15,15,17,8,8,6).$$
+Thus $Q=N=0$ forces $x=1$, contradicting the supposition. Hence $x=1$.
 
-- If $e$ is nonzero, it is a root of $P_C$, so
-  $t(t-1)^{17}=2$. The exact resultant checks cover the case
-  where both $b,f$ are nonzero roots. They also separately cover
-  $b=0,f\ne0$ and $f=0,b\ne0$; if both are zero, the quadratic
-  residual is $6a^2$, which is nonzero.
-- If $e=0$, then $t=1$ and the scaled residual polynomial for the
-  remaining two witnesses is $Z^{17}+Z-2$. Each of $b/a$ and
-  $f/a$ is either zero or a root of this polynomial. The checker
-  encodes these alternatives by the ideal
-  $(x(x^{17}+x-2), y(y^{17}+y-2), 6+8x^2+3x+y^2)$
-  and verifies that its Groebner basis over GF(19) is the unit ideal.
+**Case 2: $e=0$.** The constant equation gives $t=-10-8x$.
+The first root-difference equation is then
+$$(-10-8x)(x^{17}-1)+(x-1)=0.$$
+The checker verifies that its gcd with $Q$ is exactly $x-1
+(and checks the corresponding polynomial Bézout identity). Thus
+$x=1$ in this case as well, and $t=-10-8=1$ in $\\mathbb F_{19}$.
 
-In both cases the common residue $a$ is a simple root of $P_C$.
-For $e=0$, the derivative is $17\cdot1+1=18$; for $e$ nonzero,
-$t(t-1)^{17}=2$ rules out $t=10$, the only repeated-root value,
-because $10\cdot9^{17}=18$, not 2, modulo 19. Therefore Hensel
-uniqueness gives the exact equality $U_3=U_{10}=U_{12}$. This
-controls the linear centroid term: its coefficient sum is
-$14+12+12=38$, divisible by 19, and the other three linear
-coefficients are also divisible by 19.
+In both cases $x=1$, so $a=c=d$. The constant equation gives
+$e=a(t-1)$. The common residue $a$ is simple in $P_C$: if $e=0$,
+then $t=1$ and $P_C'(a)=17t+1=18$; if $e\\ne0$, then
+$t(t-1)^{17}=2$, which rules out $t=10$, the only repeated-root
+value, because $10\\cdot9^{17}=18$, not 2, modulo 19.
+Since $a,c,d$ are roots of the same integral polynomial $F$,
+Hensel uniqueness proves the exact equality
+$$U_3=U_{10}=U_{12}.$$
+
 It remains to show that the quadratic centroid residual cannot vanish.
-After the exact equality \(a=c=d\), (19) becomes
-\[
-G_2=6a^2+8b^2+3ab+f^2+17ef.
-\]
-Using \(e=a(t-1)\), (25), and \(C=-a^{17}-a\), any hypothetical residue
-solution would satisfy the following four polynomial equations over
-\(\mathbb F_{19}\):
-\[
-\begin{aligned}
-A(a)&=a^{16}(a^{16}-1)^{17}-2=0,\\
-B(a,b)&=b^{17}+b-a^{17}-a=0,\\
-D(a,f)&=f^{17}+f-a^{17}-a=0,\\
-T(a,b,f)&=6a^2+8b^2+3ab+f^2
-          +17a(a^{16}-1)f=0.
-\end{aligned}
-\tag{26}
-\]
-Eliminate \(f\), then \(b\):
-\[
-R_f(a,b)=\operatorname{Res}_f(D,T),\qquad
-R_b(a)=\operatorname{Res}_b(B,R_f).
-\]
-The exact checker verifies
-\[
-\deg A=288,\quad
-(\deg_aR_f,\deg_bR_f)=(306,34),\quad
-\deg R_b=5202,
-\]
-and, crucially,
-\[
-\gcd_{\mathbb F_{19}[a]}(A,R_b)=1.
-\tag{27}
-\]
-The resultant chain is a necessary condition for a common solution of
-(26), so (27) proves that no such residue tuple exists.
+After this exact equality, (19) becomes
+$$G_2=6a^2+8b^2+3ab+f^2+17ef.$$
 
-Finally, this nonzero quadratic residue really is the leading term of
-\(G\). The linear contribution has valuation at least \(1+1/16\), because
-of the exact equality \(U_3=U_{10}=U_{12}\) and the coefficient sum
-\(14+12+12\equiv0\). Terms of degree at least three have valuation at least
-\(3/16\). A nonzero value of \(G_2\) has valuation exactly \(2/16\), so it
-cannot be cancelled. This contradicts \(G=0\), excluding \(C\ne0\).
+If $e\\ne0$, we have $t(t-1)^{17}=2$ and $e=a(t-1)$. When both
+$b$ and $f$ are nonzero roots, the four necessary equations are
+$$A(a)=a^{16}(a^{16}-1)^{17}-2=0,$$
+$$B(a,b)=b^{17}+b-a^{17}-a=0,$$
+$$D(a,f)=f^{17}+f-a^{17}-a=0,$$
+$$T(a,b,f)=6a^2+8b^2+3ab+f^2+17a(a^{16}-1)f=0.$$
+The checker forms $R_f=\\operatorname{Res}_f(D,T)$ and
+$R_b=\\operatorname{Res}_b(B,R_f)$ and verifies
+$$\\gcd_{\\mathbb F_{19}[a]}(A,R_b)=1.$$
+It separately checks the omitted witness-zero subcases:
+$$\\gcd(A,\\operatorname{Res}_f(D,T|_{b=0}))=1,$$
+$$\\gcd(A,\\operatorname{Res}_b(B,T|_{f=0}))=1.$$
+If both $b=f=0$, then $T=6a^2\\ne0$.
+
+If $e=0$, then $t=1$, $C=-2a$, and the remaining normalized
+witness residues $x=b/a$ and $y=f/a$ are each either zero or roots
+of $P_0(Z)=Z^{17}+Z-2$. The quadratic equation becomes
+$$6+8x^2+3x+y^2=0.$$
+The executable checker encodes the zero-or-root alternatives by the
+ideal
+$$
+(xP_0(x),\\ yP_0(y),\\ 6+8x^2+3x+y^2)
+$$
+and verifies that its Gröbner basis over $\\mathbb F_{19}$ is
+the unit ideal.
+
+Thus in every subcase the quadratic residue is nonzero. It is the
+leading term of $G$: the linear contribution has valuation at least
+$1+1/16$, because the exact equality $U_3=U_{10}=U_{12}$ makes its
+coefficient sum $14+12+12=38$ divisible by 19; terms of degree at
+least three have valuation at least $3/16$. A nonzero $G_2$ has
+valuation exactly $2/16$, so it cannot be cancelled. This
+contradicts $G=0$ and excludes $C\\ne0$.
 
 ### The case \(C=0\)
 
