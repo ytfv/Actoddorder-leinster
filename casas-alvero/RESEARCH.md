@@ -51,7 +51,7 @@ Its proof outline, to be checked rather than accepted on trust:
    N_k(X)=\frac{(20-k)!}{20!}f^{(k)}(X)
    =\sum_{i=k}^{20}\binom{20-k}{i-k}b_iX^{i-k}.
    \]
-3. For each derivative order $k$, choose a witness (y_k) with $f(y_k)=N_k(y_k)=0$, and derive the exact recursion
+3. For each derivative order $k$, choose a witness $y_k$ with $f(y_k)=N_k(y_k)=0$, and derive the exact recursion
    \[
    b_k=-\sum_{i>k}\binom{20-k}{i-k}b_i y_k^{i-k}.
    \]
