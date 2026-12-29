@@ -85,3 +85,7 @@ and leaves exactly
 ```
 
 This is a necessary-condition sieve, not an exclusion of the seven remaining profiles. It depends on the p-adic integral-model transfer described in `modular_root_profile_sieve.md`; that transfer is not yet formalized in Lean. The multiplicity cap at six is taken from the cited December 2026 arXiv preprint and should likewise be treated as a provisional research input pending independent verification.
+
+## Follow-up at p=3
+
+A second exact centroid-fibre sieve is now recorded in [degree20_six_root_p3_centroid_sieve.md](degree20_six_root_p3_centroid_sieve.md), with executable checker [degree20_six_root_p3_centroid_sieve.py](degree20_six_root_p3_centroid_sieve.py). It reduces the seven profiles above to the single necessary profile \((1,1,2,5,5,6)\). The other six force a p=3 two-block reduction \(X^{11}(X-1)^9\), which fails Hasse-CA at order 11. The surviving profile admits the p=3 block pattern \((2,18)\), so this prime does not eliminate it.
