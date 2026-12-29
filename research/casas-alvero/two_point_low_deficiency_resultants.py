@@ -1,22 +1,31 @@
 #!/usr/bin/env python3
-"""All-positive-multiplicity resultant certificates for deficiencies <= 6.
+"""Exact fraction-free resultant certificates for deficiencies delta <= 7.
 
-Requires sympy==1.14.0. All polynomial arithmetic and divisor checks are
-exact. This proves coprimality for every positive integer M in the finite
-deficiency range delta=1,...,5; it does not cover unbounded deficiency.
+Requires sympy==1.14.0. All arithmetic is over exact integer polynomial
+rings; no floating-point calculations are used.
 
-For a binary endpoint word eps with eps[-1]=0, build its unique monic
-Birkhoff polynomial g_eps. Form the reduced endpoint moments Abar, Bbar
-from two_point_birkhoff_reduction.md. Their resultant is a rational function
-of M. Its denominator has no positive integer zero (the defining endpoint
-integrals only introduce factors M+j, j>=0). After clearing denominators
-and taking the primitive integer numerator R(M), any positive integer root
-must divide R(0). We enumerate every positive divisor of |R(0)| and verify
-R(d) != 0. Thus the resultant is nonzero for every M>=1.
+For every nonzero binary endpoint word eps with eps[-1]=0, let Abar and
+Bbar be the reduced endpoint-integral polynomials from
+two_interior_birkhoff_reduction.md. Put D(M)=product_{j=0}^delta (M+j).
+Then A=D*Abar and B=D*Bbar belong to Z[M][X], and
+  Res_X(A,B) = D(M)^(2*delta) Res_X(Abar,Bbar).
+For positive integer M, D(M) is nonzero, so the two resultants have
+identical zero sets there.
 
-The all-zero endpoint word is omitted: g=X^delta, Abar is a nonzero
-multiple of X^delta, and Bbar(0) is the positive beta integral
-(M-1)! delta!/(M+delta)!, so that pair is visibly coprime.
+The fraction-free subresultant algorithm computes the left-hand side in
+Z[M]. Strip all factors M+j (j=0,...,delta): their roots are nonpositive
+integers, so this does not change positive-integer roots. The remaining
+primitive integer polynomial has nonzero constant term. By the
+rational-root theorem, every positive integer root divides the absolute
+constant term. The verifier enumerates every positive divisor and confirms
+that none is a root.
+
+The all-zero endpoint word is coprime directly: g=X^delta, Abar is a
+nonzero multiple of X^delta, and Bbar(0) is the positive beta integral
+(M-1)! delta!/(M+delta)!.
+
+This proves endpoint-integral coprimality for all M>=1 and delta<=7. It
+does not cover unbounded deficiency or three-or-more-interior-root cases.
 """
 
 from __future__ import annotations
@@ -30,6 +39,7 @@ import sympy as sp
 
 
 X, M = sp.symbols("X M")
+COEFF_RING = sp.ZZ.poly_ring(M)
 
 
 def endpoint_word_and_coefficients(delta: int, mask: int):
@@ -69,35 +79,50 @@ def reduced_endpoint_moments(coeffs: list[sp.Expr]):
     return abar, bbar
 
 
-def primitive_resultant(delta: int, mask: int):
-    """Return eps and a primitive Z[M] numerator of the resultant."""
+def primitive_positive_root_test_polynomial(delta: int, mask: int):
+    """Compute an integer polynomial with exactly the same positive roots
+    as the endpoint resultant.
+    """
     eps, coeffs = endpoint_word_and_coefficients(delta, mask)
     abar, bbar = reduced_endpoint_moments(coeffs)
-    resultant = sp.cancel(sp.resultant(abar, bbar, X))
-    numerator, denominator = sp.fraction(resultant)
-    if numerator == 0 or denominator == 0:
+    common_denominator = sp.prod(M + j for j in range(delta + 1))
+
+    a_num = sp.Poly(
+        sp.expand(sp.cancel(abar * common_denominator)),
+        X,
+        domain=COEFF_RING,
+    )
+    b_num = sp.Poly(
+        sp.expand(sp.cancel(bbar * common_denominator)),
+        X,
+        domain=COEFF_RING,
+    )
+    resultant = sp.Poly(a_num.resultant(b_num), M, domain=sp.ZZ)
+    if resultant.is_zero:
         raise ArithmeticError(
-            f"degenerate resultant expression at delta={delta}, mask={mask}"
+            f"identically zero resultant: delta={delta}, word={eps}"
         )
-    rational_poly = sp.Poly(numerator, M, domain=sp.QQ)
-    if rational_poly.is_zero:
-        raise ArithmeticError("zero resultant numerator")
-    _, integer_poly = rational_poly.clear_denoms()
-    _, primitive = integer_poly.primitive()
+
+    # Remove only factors whose roots are 0,-1,...,-delta. None is positive.
+    for j in range(delta + 1):
+        factor = sp.Poly(M + j, M, domain=sp.ZZ)
+        while resultant.degree() > 0 and resultant.eval(-j) == 0:
+            resultant = resultant.exquo(factor)
+
+    _, primitive = resultant.primitive()
+    if primitive.is_zero or primitive.TC() == 0:
+        raise ArithmeticError(
+            f"could not obtain nonzero constant term: delta={delta}, word={eps}"
+        )
     if primitive.LC() < 0:
         primitive = -primitive
-    if primitive.TC() == 0:
-        raise ArithmeticError(
-            f"zero constant term at delta={delta}, word={eps}; "
-            "positive-root divisor argument does not apply"
-        )
     return eps, primitive
 
 
 def audit(max_delta: int):
-    """Check all nonzero binary words with final digit zero."""
-    if not 2 <= max_delta <= 6:
-        raise ValueError("--max-delta must be in the proved range 2..6")
+    """Check every nonzero binary word with final digit zero."""
+    if not 2 <= max_delta <= 7:
+        raise ValueError("--max-delta must be in the proved range 2..7")
 
     summaries = defaultdict(lambda: {"words": 0, "divisors": 0, "max_deg": 0})
     records = []
@@ -105,54 +130,55 @@ def audit(max_delta: int):
 
     for delta in range(2, max_delta + 1):
         for mask in range(1, 1 << (delta - 1)):
-            eps, poly = primitive_resultant(delta, mask)
-            constant = abs(int(poly.TC()))
+            eps, polynomial = primitive_positive_root_test_polynomial(
+                delta, mask
+            )
+            constant = abs(int(polynomial.TC()))
             positive_divisors = [int(d) for d in sp.divisors(constant)]
-            roots = [d for d in positive_divisors if poly.eval(d) == 0]
+            roots = [d for d in positive_divisors if polynomial.eval(d) == 0]
             if roots:
                 raise AssertionError(
                     f"positive integral resultant root at delta={delta}, "
                     f"word={eps}: M={roots}"
                 )
 
-            coefficients = [int(a) for a in poly.all_coeffs()]
+            coefficients = [int(a) for a in polynomial.all_coeffs()]
             digest = hashlib.sha256(
                 ",".join(map(str, coefficients)).encode("ascii")
             ).hexdigest()
             records.append(
-                (delta, "".join(map(str, eps)), poly.degree(), constant,
+                (delta, "".join(map(str, eps)), polynomial.degree(), constant,
                  len(positive_divisors), digest)
             )
             summary = summaries[delta]
             summary["words"] += 1
             summary["divisors"] += len(positive_divisors)
-            summary["max_deg"] = max(summary["max_deg"], poly.degree())
+            summary["max_deg"] = max(
+                summary["max_deg"], polynomial.degree()
+            )
             total_divisors += len(positive_divisors)
 
     print("delta,words,positive_divisors_tested,max_resultant_degree")
     for delta in sorted(summaries):
         s = summaries[delta]
-        print(
-            f"{delta},{s['words']},{s['divisors']},{s['max_deg']}"
-        )
+        print(f"{delta},{s['words']},{s['divisors']},{s['max_deg']}")
     print(f"TOTAL_WORDS={len(records)}")
     print(f"TOTAL_POSITIVE_DIVISORS_TESTED={total_divisors}")
     print("CERTIFICATE_RECORDS:")
-    for record in records:
-        delta, word, degree, constant, count, digest = record
+    for delta, word, degree, constant, count, digest in records:
         print(
             f"delta={delta} word={word} degree={degree} "
             f"|R(0)|={constant} divisors={count} sha256={digest}"
         )
     print(
-        "PASS: every nonzero endpoint word in this deficiency range has "
-        "nonzero resultant for every integer M >= 1"
+        "PASS: all nonzero endpoint words in this deficiency range have "
+        "nonzero endpoint resultant for every integer M >= 1"
     )
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--max-delta", type=int, default=5)
+    parser.add_argument("--max-delta", type=int, default=7)
     args = parser.parse_args()
     audit(args.max_delta)
 
