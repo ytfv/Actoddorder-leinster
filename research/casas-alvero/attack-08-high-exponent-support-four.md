@@ -24,14 +24,16 @@ The exact calculation covers five families:
 - {r,s,t,u} = {1,2,3,u}, for u=4,...,18: 15 supports;
 - {r,s,t,u} = {1,2,4,u}, for u=5,...,18: 14 supports;
 - {r,s,t,u} = {1,2,5,u}, for u=6,...,18: 13 supports;
-- {r,s,t,u} = {1,2,6,u}, for u=7,...,18: 12 supports.
+- {r,s,t,u} = {1,2,6,u}, for u=7,...,18: 12 supports;
+- {r,s,t,u} = {1,2,7,u}, for u=8,...,18: 11 supports.
 
 In centred-support notation these are respectively:
 
 - S = {20-u,17,18,19}, with 20-u in {2,...,16};
 - S = {20-u,16,18,19}, with 20-u in {2,...,15};
 - S = {20-u,15,18,19}, with 20-u in {2,...,14};
-- S = {20-u,14,18,19}, with 20-u in {2,...,13}.
+- S = {20-u,14,18,19}, with 20-u in {2,...,13};
+- S = {20-u,13,18,19}, with 20-u in {2,...,12}.
 
 They are 65 of the binomial(18,4)=3,060 possible support-four sets.
 
@@ -175,7 +177,7 @@ For u=8 and u=18, direct exact rational resultants in orders 2 and 7 have degree
 
 ## 8. Reproduction and scope
 
-Run the full 54-support scan from the repository root:
+Run the full 65-support scan from the repository root:
 
 ```sh
 python research/casas-alvero/degree20_support_four_high_exponent_families.py
