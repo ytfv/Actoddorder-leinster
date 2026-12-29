@@ -53,7 +53,7 @@ P(x)=x^{20}+A x^r+B x^s+C x^t,
 \qquad ABC\ne0.
 \]
 
-For every derivative order outside \(S\), the common-root condition is automatic at 0. Only the three orders \(r,s,t\) require nonzero witnesses. Since a degree-20 counterexample cannot have only three recycled roots, these three active orders must be witnessed at three pairwise distinct nonzero roots: call them \(u,v,w\), respectively.
+For every derivative order outside \(S\), the common-root condition is automatic at 0. Only the three orders \(r,s,t\) require nonzero witnesses: call them \(u,v,w\), respectively. They are nonzero because \(D^{[r]}P(0)=A\), \(D^{[s]}P(0)=B\), and \(D^{[t]}P(0)=C\). Massri's degree-20 theorem also forces at least four recycled roots, so in an actual counterexample these three witnesses would be pairwise distinct. The elimination below does not need that stronger fact: it excludes even solutions in which the three witnesses coincide.
 
 Use Hasse derivatives
 \[
@@ -91,10 +91,11 @@ w^{20}+Aw^r+Bw^s+Cw^t&=0,\\
 \binom{20}{t}w^{20}+Cw^t&=0.
 \end{aligned}
 \]
-Here \(\binom rr=\binom ss=\binom tt=1\). The inequalities are
+Here \(\binom rr=\binom ss=\binom tt=1\). The actual counterexample would additionally satisfy
 \[
-vw(v-1)(w-1)(v-w)\ne0.
+vw(v-1)(w-1)(v-w)\ne0,
 \]
+but the resultant/gcd exclusion below does not use pairwise distinctness.
 
 Thus each support triple gives a concrete six-equation system in five variables, with an explicit open-set condition. The apparent one-equation excess is not itself a proof: the system could still have special solutions.
 
