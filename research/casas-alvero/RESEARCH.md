@@ -291,3 +291,13 @@ Current proof status:
 - Case D has exact checks recorded for its special branches and a new reproducible verifier for the generic (e\\ne0,c,d\\ne0,B\\ne0) branch. The remaining task is a consolidated hostile audit of the exceptional-shift reductions and their applicability to an actual degree-20 CA polynomial.
 
 The working six-support exclusion is not yet a fully formalized degree-20 theorem. The unrestricted Casas–Alvero conjecture remains open; no full solution is claimed.
+
+
+## 2026-12-29 — exact exclusion of five-root degree-20 candidates
+
+The joint p=2, p=5, p=19 residue-fibre sieve, together with the root-multiplicity bound M ≤ 6 and the p=19 simple-centroid obstruction, leaves exactly three possible sorted multiplicity profiles if a degree-20 counterexample has five distinct roots:
+(1,3,5,5,6), (1,4,4,5,6), and (1,4,5,5,5).
+
+I added `degree20_five_root_CA_exclusion.py`. For each profile, it places the centroid root at 0, scales a root of multiplicity equal to the second profile entry to 1, and eliminates the final root using the weighted-centroid relation. For each derivative order 6, 12, and 18, the CA property requires one of the five roots to be a witness. All 5^3 = 125 assignments per profile are checked. In every one of the 375 cases, the exact Groebner basis over Q[x,y] is {1}; hence no complex solution exists. I independently reran this computation with exact SymPy arithmetic, and the script is now in the CI workflow.
+
+Consequently, subject to the cited multiplicity and residue-fibre inputs, a degree-20 counterexample must have at least six distinct roots. This does not address six or more roots, and the Groebner computation is not yet Lean-formalized. See `degree20_five_root_CA_exclusion.md` for the full argument and scope.
