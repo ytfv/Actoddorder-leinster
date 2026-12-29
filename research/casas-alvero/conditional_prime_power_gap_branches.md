@@ -21,6 +21,6 @@ If δ<3q and reduction has a nonzero residue class of mass q, use w_q=1. Single-
 
 ## Dyadic branch: audited unit-\(a_q\) case
 
-The unit-coefficient branch is now proved in [dyadic_5q_over_2_lift_audit.md](dyadic_5q_over_2_lift_audit.md): if (p=2), (q=2^a), (L=n/qequiv3pmod4), (2qledelta<5q/2), and (a_q=inom nq b_q) is a unit, the actual witnesses at indices (q) and (2q), together with the Newton-polygon bound (v_2(w_{2q})ge1/q), force both (v_2(b_{2q})=1) and (v_2(b_{2q})ge2), a contradiction. This is an all-degree p-adic argument, independent of the number of distinct roots.
+The unit-coefficient branch is now proved in [dyadic_5q_over_2_lift_audit.md](dyadic_5q_over_2_lift_audit.md): if \(p=2\), \(q=2^a\), \(L=n/q\equiv3\pmod4\), \(2q\le\delta<5q/2\), and \(a_q=\binom nq b_q\) is a unit, the actual witnesses at indices \(q\) and \(2q\), together with the Newton-polygon bound \(v_2(w_{2q})\ge1/q\), force both \(v_2(b_{2q})=1\) and \(v_2(b_{2q})\ge2\), a contradiction. This is an all-degree p-adic argument, independent of the number of distinct roots.
 
-The complementary branch in which (a_q) is nonunit and (a_{2q}) is the first unit coefficient remains unresolved. The proof also does not cover all (2qledelta<3q), nor the subsequent ranges (deltage3q). No unrestricted solution is claimed.
+The complementary branch in which \(a_q\) is nonunit and \(a_{2q}\) is the first unit coefficient remains unresolved. The proof also does not cover all \(2q\le\delta<3q\), nor the subsequent ranges \(\delta\ge3q\). No unrestricted solution is claimed.
