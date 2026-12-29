@@ -57,3 +57,12 @@ For c≠0 normalize c=1, set \(A=2d^2+15d,\ B=2e^3+13e^2+13d^2e+12de\), then \(P
 If c=d=e=0, all bulk witness residues zero (a=2b, \(2^{14}\ne1\) mod19).
 
 **Next steps:** reconstruct all exact Taylor expansions with the existing size5_taylor.py recurrence generalized to larger support; independently execute finite-field tuple tests, handle exceptional roots with full Newton polygon/Hensel expansions, and consider other-prime restrictions on forced witness coincidences. Do not count a surviving residue pattern as a true solution. No full resolution obtained.
+
+
+## Latest specialist follow-up: \(\mu_{16}\) branches
+
+The algebra track subsequently reported exact exclusion of both H3-unit cases' remaining terminal-zero branches. Preserve as provisional pending independent reproduction. Since X5=0, A2 exactly zero, and A3 is a unit mod19, root1 has multiplicity3, all other near1 roots have valuation1/16. Choose t as one nonzero shifted witness, set \(r_i=(w_i-1)/t\bmod\mathfrak p\), so the first nonzero residue can be fixed to 1 and nonzero residues lie in \(\mu_{16}\), all simple. Initial polynomial \(P_0=g+Lz^{16},L=-g\); let \(B=\nabla A_3\cdot r\),
+\[
+P_1=B+h_4z-(B+h_4+L)z^{16}+Lz^{17}.
+\]
+Over GF(19^4) use modulus \(X^4+13X^2+18\), a degree-four irreducible factor of \(\Phi_{16}\) with primitive residue root. Enumerate the first four entries of r from {0} union \(\mu_{16}\), terminal zero, first nonzero fixed to1, at least two distinct nonzero values (local two-witness exclusion / Massri), and require E·r=0. Reported counts 3 for support A and 51 for B. Each nonzero entry's correction is \(-P_1(r_i)/(16 Lr_i^{15})\); for actual zero take correction zero. All tuples reportedly fail \(\sum E_i v_i+G_{\mathrm{quad}}(r)=0\). This would leave only the two higher-degeneracy supports, still open. Verify full code and witness-type assumption independently before relying on it.
