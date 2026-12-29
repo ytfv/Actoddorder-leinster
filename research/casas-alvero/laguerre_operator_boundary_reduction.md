@@ -124,3 +124,15 @@ where \((x)_{\underline M}=x(x-1)\cdots(x-M+1)\). For a nonzero witness node c_i
 The second equation is imposed at one selected node c_(i(s)) for each s=0,…,δ−1. Thus the global obstruction is a rectangular generalized confluent-Vandermonde system with t root-value rows and δ marked derivative rows.
 
 A natural candidate is that this full consecutive system has trivial kernel when the nodes lie in a common open half-plane. This is **only a conjectural interpolation lemma** at present: it is not used as a theorem in this repository. The exact example in §3 shows that omitting even one middle derivative row can leave a nonzero kernel. A proof must exploit all δ rows and the half-plane geometry, not merely the number of rows.
+
+
+## 7. Centroid-reflection constraint on every marked witness
+
+There is also a direct geometric condition on the marked nodes. Let c be the centroid of f, and let b be a common root of f and f^(n−k), where k=n−q≥2. The roots of f^(n−k) have centroid c and lie in the convex hull H of the roots of f, by the coefficient formula and iterated Gauss–Lucas. Removing the root b, the remaining k−1 roots have average
+\[
+\boxed{\frac{kc-b}{k-1}=c+\frac{c-b}{k-1}\in H.}
+\tag{6}
+\]
+For the quadratic derivative (k=2), this says that if b witnesses f^(n−2), then the reflected point 2c−b is also a root of f^(n−2) and lies in H.
+
+This is an unconditional necessary condition, but it is not yet a contradiction: the reflected point need not be a root of f, and a convex hull can contain it. It may be useful when combining the marked sequence with the supporting half-plane and the operator system (5).
