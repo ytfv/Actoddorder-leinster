@@ -1,13 +1,13 @@
 # Degree-20 multiplicity-six sieve: independent regression
 
-**Status:** exact necessary-condition computation; not an exclusion of any root-multiplicity profile and not a proof of degree 20.
+**Status:** exact necessary-condition computation for the selected multiplicity slices; not an exclusion of any root-multiplicity profile and not a proof of degree 20. Any claim that these slices exhaust degree 20 is conditional on the unverified M ≤ 6 claim in Jandhyala's AI-generated Hexagon v1 submission.
 
 The existing `degree20_multiplicity_sieve.py` implements two filters for a selected root of multiplicity $m$:
 
 1. The centroid condition modulo $19^2$, with witness labels in $\{0,1\}$.
 2. The complete label conditions from the reduction modulo $5$ to (x^{10}(x-1)^5(x+1)^5), with labels in $\{-1,0,1\}$.
 
-The published control cases are:
+The source-reported control cases (which should themselves be independently audited) are:
 
 | $m$ | Candidates modulo $19^2$ | Labels modulo $5$ | Compatible survivors |
 |---:|---:|---:|---:|
