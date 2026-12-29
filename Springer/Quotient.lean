@@ -1066,15 +1066,20 @@ theorem free_orbit_bound (u d : L) (q : ℕ) (hq : 1 < q)
     (ε : ℝ) (hu : len u ≤ ε) (hd' : len d ≤ ε)
     (f : Y → ℝ) (hf : ∀ x, 0 ≤ f x)
     (M : ℝ) (hm : 0 ≤ M) (mass : ∀ F : Finset Y, ∑ x ∈ F, f x ≤ M)
-    (F : Finset Y) (overlap : ∀ g : L,
-      (∑ x ∈ F, f x ^ 2) ≤ (∑ x ∈ F, f x * f (act g x)) + len g ^ 2)
+    (F : Finset Y) (displacement : ∀ g : L,
+      (∑ x ∈ F, (f x - f (act g x)) ^ 2) ≤ len g ^ 2)
     (m : ℕ) :
-    (∑ x ∈ F, f x ^ 2) ≤ M ^ 2 / (q : ℝ) ^ m + (m * ((q : ℝ) + 2) * ε) ^ 2 := by
+    (∑ x ∈ F, f x ^ 2) ≤ 2 * M ^ 2 / (q : ℝ) ^ m + (m * ((q : ℝ) + 2) * ε) ^ 2 := by
   classical
   let N := q ^ m
   let B := m * ((q : ℝ) + 2) * ε
+  have overlap (g : L) : (∑ x ∈ F, f x ^ 2) ≤
+      (∑ x ∈ F, 2 * f x * f (act g x)) + len g ^ 2 := by
+    refine le_trans ?_ (add_le_add le_rfl (displacement g))
+    rw [← Finset.sum_add_distrib]
+    exact Finset.sum_le_sum fun x _ => by nlinarith [sq_nonneg (f (act g x))]
   have per (i : ℕ) (hi : i ∈ Finset.range N) :
-      (∑ x ∈ F, f x ^ 2) - B ^ 2 ≤ ∑ x ∈ F, f x * f (act (u ^ i) x) := by
+      (∑ x ∈ F, f x ^ 2) - B ^ 2 ≤ ∑ x ∈ F, 2 * f x * f (act (u ^ i) x) := by
     have hi' := short_powers u d q hq hd len h₀ hprod hinv ε ((hn _).trans hu)
       hu hd' m i (Finset.mem_range.mp hi)
     apply sub_le_iff_le_add.mpr
@@ -1085,15 +1090,17 @@ theorem free_orbit_bound (u d : L) (q : ℕ) (hq : 1 < q)
     exact ht
   have total := Finset.sum_le_sum per
   rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul, Finset.sum_comm] at total
-  have he : (N : ℝ) * ((∑ x ∈ F, f x ^ 2) - B ^ 2) ≤ M ^ 2 := by
+  have he : (N : ℝ) * ((∑ x ∈ F, f x ^ 2) - B ^ 2) ≤ 2 * M ^ 2 := by
     refine total.trans ?_
     calc
-      _ ≤ ∑ x ∈ F, f x * M := by
+      _ ≤ ∑ x ∈ F, 2 * f x * M := by
         apply Finset.sum_le_sum
         intro x _
         rw [← Finset.mul_sum]
-        exact mul_le_mul_of_nonneg_left (bound x) (hf x)
-      _ ≤ M ^ 2 := by rw [← Finset.sum_mul, sq]; exact mul_le_mul_of_nonneg_right (mass F) hm
+        exact mul_le_mul_of_nonneg_left (bound x) (mul_nonneg (by norm_num) (hf x))
+      _ ≤ 2 * M ^ 2 := by
+        rw [← Finset.sum_mul, ← Finset.mul_sum, mul_assoc, sq]
+        exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right (mass F) hm) (by norm_num)
   have hq' : (0 : ℝ) < q := by exact_mod_cast (show 0 < q by omega)
   apply sub_le_iff_le_add.mp
   apply (le_div_iff₀ (pow_pos hq' m)).mpr
@@ -1116,7 +1123,7 @@ lemma shear_cosets_free {H : Subgroup S} (h : NoUnipotents H) (y : S ⧸ H) :
   obtain ⟨g, rfl⟩ := QuotientGroup.mk_surjective y
   intro i j hij
   change (((U 1) ^ i * g : S) : S ⧸ H) = (((U 1) ^ j * g : S) : S ⧸ H) at hij
-  rw [QuotientGroup.eq, U_nat, U_nat, mul_one, mul_one, mul_inv_rev,
+  rw [QuotientGroup.eq, U_nat, U_nat, mul_one, mul_one, _root_.mul_inv_rev,
     mul_assoc, ← mul_assoc (U (i : ℚ))⁻¹] at hij
   have hu (t : ℚ) : (U t)⁻¹ = U (-t) := by
     symm
@@ -1147,9 +1154,9 @@ theorem shear_bound {H : Subgroup S} (h : NoUnipotents H)
       (f : S ⧸ H → ℝ) (_ : ∀ x, 0 ≤ f x)
       (M : ℝ) (_ : 0 ≤ M) (_ : ∀ F : Finset (S ⧸ H), ∑ x ∈ F, f x ≤ M)
       (F : Finset (S ⧸ H))
-      (_ : ∀ g : S, (∑ x ∈ F, f x ^ 2) ≤ (∑ x ∈ F, f x * f (g • x)) + len g ^ 2)
+      (_ : ∀ g : S, (∑ x ∈ F, (f x - f (g • x)) ^ 2) ≤ len g ^ 2)
       (m : ℕ),
-      (∑ x ∈ F, f x ^ 2) ≤ M ^ 2 / ((↑(p ^ 2 : ℕ) : ℝ) ^ m) +
+      (∑ x ∈ F, f x ^ 2) ≤ 2 * M ^ 2 / ((↑(p ^ 2 : ℕ) : ℝ) ^ m) +
         (m * ((↑(p ^ 2 : ℕ) : ℝ) + 2) * ε) ^ 2 := by
   obtain ⟨d, hd⟩ := scale_one p (by omega)
   exact ⟨d, free_orbit_bound (U 1) d (p ^ 2) (by nlinarith) hd
