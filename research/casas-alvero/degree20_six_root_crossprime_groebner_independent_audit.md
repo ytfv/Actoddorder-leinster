@@ -1,6 +1,6 @@
 # Independent direct-normalization audit of the final six-root profile
 
-**Independent check:** the profile \((1,1,2,5,5,6)\) is excluded by 24 exact rational witness systems, conditional on the upstream residue-profile reductions and the characteristic-zero-to-p-adic transfer. This is an independent direct-normalization Gröbner computation, distinct from the compact homogeneous-ideal certificate in `degree20_six_root_crossprime_groebner_exclusion.py`. It is not a proof of the unrestricted Casas–Alvero conjecture.
+**Independent check:** the profile \\(1,1,2,5,5,6\\) is excluded by 24 exact rational witness systems, conditional on the upstream residue-profile reductions and the characteristic-zero-to-p-adic transfer. The direct-normalization Gröbner computation is separate from the compact homogeneous-ideal certificate in `degree20_six_root_crossprime_groebner_exclusion.py`. Its residue-label table is now recomputed by a second implementation using Taylor-shift Horner evaluation, without importing the primary binomial-form sieve; regression tests compare both implementations. It is not a proof of the unrestricted Casas–Alvero conjecture.
 
 ## Cross-prime witness restrictions
 
