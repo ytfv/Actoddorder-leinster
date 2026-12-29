@@ -692,3 +692,10 @@ This precisely explains the frontier between the already-proved \(\delta\ge2q\) 
 
 
 The all-light Appell branch below the first heavy marker is now proved unique: if all \(q\ell\) witnesses for \(1\le\ell<p^s\) reduce to the light residue \(1\), the triangular identities \(P_{q\ell}(1)=0\) force \(\bar b_{q\ell}=(-1)^\ell\). At \(\ell=p^s\), coefficient comparison forces \(\bar b_{qp^s}=0\), so \(P_{qp^s}(1)=1\); the light branch must end and the witness is heavy. Added to §7 of critical_witness_lift_independent_audit.md. Higher p-adic digits and simultaneous interpolation across the resulting heavy-class witnesses remain unresolved.
+
+
+## Unconditional boundary-root Laguerre reduction (new)
+
+[laguerre_operator_boundary_reduction.md](laguerre_operator_boundary_reduction.md) gives an unconditional normalization at an arbitrary boundary root B of multiplicity m. It constructs a full marked sequence c_s in the open root half-plane for every derivative order m+s, including the initial repeated maximum-root block when the maximum root is interior. With g=f/z^m and h=f^(m), the exact identity is h=prod_{j=1}^m(zD+j)g, and the CA conditions become h^(s)(c_s)=0 with c_s a root of g for every s=0,...,n-m-1. The inverse beta-integral formula is recorded. This is a reduction, not a proof: the remaining all-degree multipoint interpolation nonvanishing statement is explicitly conjectural.
+
+Exact three-node rank diagnostics for the associated generalized confluent-Vandermonde system are recorded in [d=3,4](laguerre_three_node_rank_d3_d4.py), [d=5](laguerre_three_node_rank_d5.py), [d=6](laguerre_three_node_rank_d6.py), and [d=7](laguerre_three_node_rank_d7.py). The d=6 and d=7 scripts reduce assignments by node-label symmetry and certify constant gcds of pairwise resultants. These checks are finite and do not establish the general interpolation lemma. No Lean formalization or unrestricted proof is claimed.
