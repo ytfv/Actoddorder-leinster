@@ -106,3 +106,28 @@ Choose that simple centroid as the root moved to zero for the p=5 transfer. The 
 Using the external multiplicity cap \(6\), the five-distinct-roots theorem, and the simple-centroid condition, the pure-Python enumerator leaves \(1,225\), \(1,225\), and \(1,274\) unordered residue-cluster profile types for \(U_1,U_2,U_3\), respectively: \(3,724\) total. The exact counts and assumptions are documented in [degree20_p5_multiplicity_profiles.md](../../research/casas-alvero/degree20_p5_multiplicity_profiles.md) and tested in [degree20_p5_multiplicity_profiles.py](../../research/casas-alvero/degree20_p5_multiplicity_profiles.py).
 
 This is a stronger finite necessary-condition filter, not an exclusion. The witnesses for distinct derivative orders may reduce to the same residue without being the same characteristic-zero root. The remaining task is to retain the full witness-label incidence data and derive the local equations at 17 and 19 for the simple-centroid normalisation.
+
+## 7. A complete finite-field exclusion of the support-three stratum
+
+Fix a support \(S=\{i_1,i_2,i_3\}\). At every unsupported order choose the centroid \(w_k=0\); at the three supported orders keep witness variables \(w_{i_1},w_{i_2},w_{i_3}\). The exact Hasse recurrence
+\[
+a_{20}=1,\qquad
+a_k=-\sum_{j=k+1}^{20}\binom jk a_jw_k^{j-k}
+\quad(k\in S),\qquad a_k=0\quad(k\notin S)
+\]
+eliminates all coefficients. The three remaining root equations \(f(w_{i_t})=0\) are homogeneous of degree \(20\). By the four-recycled-root theorem, the three supported witnesses in a genuine counterexample must be nonzero and pairwise distinct. The modular computation proves a stronger claim: it finds no nonzero solution even without imposing those inequalities.
+
+For each of the \(\binom{18}{3}=816\) supports, an exact Gröbner computation over one of \(\mathbb F_2,\mathbb F_3,\mathbb F_5,\mathbb F_{11},\mathbb F_{13}\) finds a pure-power leading monomial in each witness variable. Thus the initial ideal contains \(w_{i_1}^{e_1},w_{i_2}^{e_2},w_{i_3}^{e_3}\); its quotient is finite-dimensional. The homogeneous system therefore has only the origin over the algebraic closure of the selected finite field. The p-adic projective-reduction argument rules out any nonzero characteristic-zero solution.
+
+| Prime | Support triples certified |
+|---:|---:|
+| \(2\) | 560 |
+| \(3\) | 167 |
+| \(5\) | 58 |
+| \(11\) | 25 |
+| \(13\) | 6 |
+| **Total** | **816** |
+
+For 724 supports all three pure-power exponents are \(20\); the largest exponent is \(58\), and the largest Gröbner-basis size is \(77\). The exact recurrence and full computation are reproduced by the script research/casas-alvero/degree20_support3_projective_sieve.py. Its explanatory note is research/casas-alvero/degree20_support3_projective_sieve.md, and it emits a CSV of all selected primes, pure-power exponents, and basis sizes.
+
+**Conclusion:** conditional on the published support lower bound and Massri's degree-20 four-recycled-root theorem, no degree-20 Casas–Alvero counterexample has exactly three nonzero lower coefficients. This is an exact computer-assisted Gröbner exclusion, not yet a Lean-checked Buchberger certificate. Supports of size at least four remain, so degree \(20\) is not solved.
