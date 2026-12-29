@@ -1,7 +1,7 @@
 name: Casas-Alvero Lean certificates
 on:
   push:
-    branches: [research/casas-alvero]
+    branches: [research/casas-alvero, assistant/casas-alvero-size7-diagnostic-ci-20261229]
     paths:
       - 'research/casas-alvero/**/*.lean'
       - 'research/casas-alvero/*.lean'
@@ -42,6 +42,10 @@ jobs:
         run: |
           node research/casas-alvero/size5_filter.js
           node research/casas-alvero/size6_filter.js
+          # Regression-check the corrected size-seven H2-unit diagnostic.
+          # It verifies the census and records that first-order Taylor data
+          # do not exclude these supports; it is not an exclusion theorem.
+          node research/casas-alvero/size7_h2_unit_independent.js
           python3 research/casas-alvero/size5_taylor.py
           python3 research/casas-alvero/degree20_p5_low_multiplicity.py
           python3 research/casas-alvero/degree20_four_root_multiplicity_exclusion.py
