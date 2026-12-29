@@ -1,6 +1,6 @@
 # Two interior labels with a boundary maximum: partial descent-set reduction and its obstruction
 
-**Status.** The exactly-two-interior-label case is now excluded for deficiencies 2≤δ≤6 in every degree, by exact all-M resultant/Sturm certificates. For δ≥7 the note gives a proved reduction and a precise remaining determinant problem, not a full exclusion. It uses the marked-witness/descent-set identity in RESEARCH.md and the boundary-witness lemma in pairwise_pascal_witness_obstruction.md.
+**Status.** The exactly-two-interior-label case is now excluded for deficiencies 2≤δ≤8 in every degree, by exact all-M resultant and coefficient-sign certificates. For δ≥9 the note gives a proved reduction and a precise remaining determinant problem, not a full exclusion. It uses the marked-witness/descent-set identity in RESEARCH.md and the boundary-witness lemma in pairwise_pascal_witness_obstruction.md.
 
 Assume, for contradiction or classification, that a nontrivial CA polynomial f of degree n has exactly two distinct interior root labels a,b, and that a maximum-multiplicity root A lies on the convex-hull boundary. Let M be the maximum multiplicity and δ=n−M. The pairwise Pascal theorem gives
 \[
