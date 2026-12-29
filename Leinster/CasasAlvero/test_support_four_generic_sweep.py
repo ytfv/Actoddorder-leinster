@@ -24,7 +24,7 @@ class ModularArithmeticTests(unittest.TestCase):
     def test_resultant_symmetry_for_odd_degree_product(self):
         p = DEFAULT_PRIME
         left = [3, 2]
-        right = [1, 0, 1]
+        right = [7, 5]
         forward = poly_resultant(left, right, p)
         backward = poly_resultant(right, left, p)
         self.assertEqual(forward, (-backward) % p)
