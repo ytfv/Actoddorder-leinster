@@ -49,3 +49,24 @@ The earlier 28-support output came from over-relaxing the residue pattern and al
 \`size5_taylor.py\` remains exploratory. Its one-parameter gcd loop is not an exhaustive lifting proof: it forces selected witnesses to share one indeterminate, and its Taylor calculations cover only selected patterns. The script is explicitly labelled as restricted.
 
 The next task is to audit and strengthen the independent-lift Taylor/Hensel calculations for the five actual supports. No degree-20 solution or full Casas-Alvero proof is claimed.
+
+
+## Final reconciliation — 2026-12-29
+
+The temporary 28-support census allowed formal residue patterns in which a
+nonzero derivative witness reduced to 0. Those patterns are impossible.
+After the p=19 coefficient reduction, f=XQ with Q(0) a unit and the residue
+polynomial has a simple root at 0. If a nonzero root r reduced to 0, then
+Q(r) would reduce to Q(0) and could not vanish. Equivalently, the exact root
+0 is the only root in that residue class. Every support-index witness is
+nonzero because its corresponding Hasse derivative has constant term
+a_m != 0. Hence all four witnesses other than r_19 reduce to the same
+nonzero residue as r_19. Scaling by r_19 makes every witness residue 1,
+without identifying their higher 19-adic lifts.
+
+The current size5_filter.js and independent size5_residue_filter.py use this
+all-unit recurrence and both return the same five supports. The temporary
+28-support script was a conservative over-enumeration and is superseded.
+The five-support Taylor/Newton argument remains separate and must be audited
+case by case; the restricted size5_taylor.py output alone is not an
+exhaustive certificate.
