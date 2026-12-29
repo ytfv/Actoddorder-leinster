@@ -39,49 +39,51 @@ When `rev[t]` is an original-vertex dart, the face walk has traversed that edge 
 
 There is a second independent incidence issue. A degree-two original vertex has two local face sides. In a connected Eulerian planarization those sides are distinct, because no incident edge is a bridge. A core face can meet the vertex on either side. Therefore a correct cover search must mark the vertex in the masks of **both** incident face ids; it must not require those two ids to be equal or mark only one.
 
-## 3. Corrected full-dart checker and exact C6 result
+## 3. What the two-sided full-face checker does—and does not—show
 
-The accompanying `c6_core_face_cover_two_sided_audit.cpp` avoids the faulty compression entirely. During the direct traversal of every dart face orbit it stores `face_of[dart]`. For original vertex (i), the darts `36+2*i` and `36+2*i+1` belong to its two incident face sides. The checker marks (i) in both face masks, then tests whether any face mask covers all six cycle edges.
-
-I compiled and ran this corrected source with C++17. Its exact output was:
+The companion `c6_core_face_cover_two_sided_audit.cpp` uses the full dart face permutation and marks each original vertex on both of its incident full-face sides. It reports:
 
 ```text
 planar=16 two_sided_core_face_vertex_covers=0
 ```
 
-The enumeration is exhaustive for a thrackled (C_6): each of its six edges has three independent-edge crossings, giving (6^6) crossing orders; the nine crossings have (2^9) rotation choices. The direct rotation-system face count selects exactly 16 planar cases. In none is there a face incident to a vertex cover of the six-cycle.
+This is a valid census for a vertex cover contained in one **full face of the original cycle drawing**. It is not, by itself, a census of faces of the crossing core. Deleting the crossing-free terminal arcs can merge pairs of full faces, so a core face may contain vertices whose two full-face incidences were in different full faces. The two-sided full-face result must not be used as the core-face theorem's C6 base case.
 
-## 4. Consequence: a genuine restricted exclusion for (C_6\vee C_q)
+The earlier compressed checker `c6_core_face_cover_exact_census.cpp` is also invalid for its claimed purpose: it applies `rot` before reversing an endpoint dart in its compressed face transition. Its face labels are not reliable.
 
-This exact C6 result rules out the following restricted class for every (q\ge6): on each edge of the (C_6) lobe, all mixed crossings lie in one contiguous endpoint block, entirely before or entirely after all self-crossings of that edge.
+## 4. Correct direct core-face certificate for C6
 
-Indeed, remove those endpoint tails and let (K) be the connected self-crossing core of the (C_6) lobe. It is connected because the graph on the six original edges whose links are their self-crossings is (K_6-C_6), which is connected. The other lobe (B) is disjoint from (K), hence lies in one face (F) of (K). For every edge (e) of the (C_6) lobe, choose the endpoint adjacent to its mixed-crossing block. The tail from that endpoint to the first self-crossing is disjoint from (K), and it contains at least one mixed crossing (there are (q) or (q-2) such crossings on the edge). Since it meets (B\subset F), that entire tail lies in (F); in particular its chosen endpoint is incident to (F).
+The correct direct checker is `c6_core_face_direct_ribbon_audit.cpp`. For each crossing order and rotation, it first computes all full faces by the direct dart permutation
+`x = rot[rev[x]]`. It then deletes each crossing-free terminal arc through an original degree-two vertex by unioning the two full-face IDs incident with that arc. The connected components of this disjoint-set union are exactly the faces of the crossing core. It tests each resulting core face for being a vertex cover of the six-cycle.
 
-The six chosen endpoints form a vertex cover, since each cycle edge chose one of its endpoints. This contradicts the corrected C6 census, which found no core face containing a vertex cover. So the endpoint-block regime is excluded when one lobe is (C_6).
+I independently compiled and ran the exact saved source with C++17 and `-O3`. The output was:
 
-This is **not** a proof for arbitrary mixed crossing orders: if mixed crossings interleave with self-crossings, there need not be a crossing-free endpoint tail, and the core-face argument does not apply. Nor does the result rule out endpoint-block regimes when both lobe lengths exceed six. No counterexample or full planar realization is produced.
-
-## Reproduction
-
-```sh
-g++ -O3 -std=c++17 c6_core_face_cover_two_sided_audit.cpp -o c6_core_face_cover_two_sided_audit
-./c6_core_face_cover_two_sided_audit
-```
-
-
-## 4. Direct core-face base audit and scope clarification
-
-The two-sided mask program in §3 is a test for a vertex cover contained in one **full face** of the original cycle drawing. It fixes the one-sided incidence bug described in §2, but it does not merge full faces separated by the crossing-free terminal arcs. Since a face of the crossing core can split into several full faces when those arcs are restored, that program alone is not a certificate for absence of a core-face vertex cover.
-
-The correct direct topological test is now saved in:
-- \`c6_core_face_direct_ribbon_audit.cpp\`
-- \`c6_core_face_direct_ribbon_audit.md\`
-
-It enumerates every C6 edge-order assignment and every crossing rotation, counts faces directly from the dart permutation, and then uses a disjoint-set union to merge the two full faces on either side of each deleted terminal arc through an original degree-two vertex. These merged components are precisely the crossing-core faces. It then tests each component for being a vertex cover.
-
-I compiled and ran the exact saved source with C++17 and \`-O3\). Output:
-\`\`\`
+```text
 total=23887872 planar=16 core_face_vertex_covers=0
 [[0,3],[1,4],[2,5]] : 16
-\`\`\`
-This is an independent rotation-system confirmation of the C6 core-face base case, distinct from the matrix/projection calculation in \`C6_crossing_core_cover_census.js\). The all-length branch classification remains a separate geometric proof obligation; neither finite checker settles the unrestricted figure-eight problem.
+```
+
+The enumeration covers all (6^6=46,656) crossing orders and (2^9=512) crossing rotations. Exactly 16 labelled rotation systems are planar. In every planar case, the three core faces incident to original vertices have vertex sets ({0,3}), ({1,4}), and ({2,5}), respectively. None is a vertex cover of (C_6).
+
+Reproduce with:
+
+```sh
+g++ -O3 -std=c++17 c6_core_face_direct_ribbon_audit.cpp -o c6_core_face_direct_ribbon_audit
+./c6_core_face_direct_ribbon_audit
+```
+
+This proves the finite (C_6) core-face base case, not the proposed all-length core-face theorem.
+
+## 5. Restricted endpoint-block exclusion for C6∨Cq
+
+The direct core-face certificate does prove the following restricted theorem.
+
+**Theorem.** Let (qge6) be even. There is no thrackle of (C_6\vee C_q) in which, on every edge of the (C_6) lobe, all mixed crossings lie in one contiguous block at a single endpoint, with the block separated from all self-crossings of that edge.
+
+**Proof.** Delete the six terminal endpoint tails containing the mixed crossings, and let (K) be the self-crossing core of the (C_6) lobe. The core is connected: its crossing graph on the six original edges is (K_6-C_6), which is connected. The other lobe (B) is disjoint from (K), hence lies in a single face (F) of (K).
+
+For each of the six (C_6)-edges, choose the endpoint adjacent to its mixed-crossing block. The corresponding terminal tail is disjoint from (K), and contains at least one mixed crossing: the edge has (q) mixed crossings, or (q-2) when it is incident with the common vertex, and both numbers are positive. That tail meets (B) at a mixed crossing. Since the tail is connected and disjoint from (K), it lies wholly in (F), including its chosen original endpoint.
+
+The six chosen endpoints form a vertex cover of (C_6), because one endpoint has been selected on every edge. This contradicts the direct core-face census: no face of (K) is incident with a vertex cover. (square)
+
+This theorem is restricted to a single contiguous endpoint block on each (C_6)-edge. It does not handle interleaving of mixed crossings with self-crossings, does not cover the case where both lobe lengths exceed six, and does not prove the full Conway conjecture. The proposed all-length crossing-core face-cover theorem remains unproved; see `core_face_cover_proof_audit_open_gap.md`.
