@@ -2458,9 +2458,10 @@ variable {G : Type*} [Group G] {R : Type*} [Monoid R] [Finite R]
 
 /-- Turn the action on a minimal nonzero subspace into a matrix
     representation in the sense of the original uniqueness hypothesis. -/
-lemma no_surjection (h : SpringerProperty G) {φ : G →* S}
-    (hu : U 1 ∈ φ.range) (hj : J ∈ φ.range)
-    (f : G →* R) (hs : Function.Surjective f) (r : R) : r = 1 := by
+lemma no_surjection_of_triviality (h : SpringerProperty G) (f : G →* R)
+    (htriv : ∀ {n : ℕ}, 0 < n → ∀ σ : G →* CM n, Irred σ →
+      (∀ x y, f x = f y → σ x = σ y) → ∀ g, σ g = 1)
+    (hs : Function.Surjective f) (r : R) : r = 1 := by
   classical
   let _ := perfect h
   let _ := Fintype.ofFinite R
@@ -2551,9 +2552,14 @@ lemma no_surjection (h : SpringerProperty G) {φ : G →* S}
   let u : W := ⟨v,hv⟩
   have ht : T g u = u := by
     apply e.injective
-    rw [← act, show M g = 1 from finite_irred_trivial h hu hj hn σ hi f fac g,
+    rw [← act, show M g = 1 from htriv hn σ hi fac g,
       Matrix.one_mulVec]
   exact congrArg Subtype.val ht
+
+lemma no_surjection (h : SpringerProperty G) {φ : G →* S}
+    (hu : U 1 ∈ φ.range) (hj : J ∈ φ.range)
+    (f : G →* R) (hs : Function.Surjective f) (r : R) : r = 1 :=
+  no_surjection_of_triviality h f (fun hn σ hi => finite_irred_trivial h hu hj hn σ hi f) hs r
 
 theorem no_finite_images (h : SpringerProperty G) {φ : G →* S}
     (hu : U 1 ∈ φ.range) (hj : J ∈ φ.range)
@@ -2945,6 +2951,7 @@ theorem samples (h : SpringerProperty G) {ρ : G →* CM 2} (hi : Irred ρ) :
   · intro i j hij
     apply Nat.succ.inj
     apply hinj
+    change (ρ (x ^ (2 ^ (i+1)))).trace = (ρ (x ^ (2 ^ (j+1)))).trace
     rw [tr, tr, hij]
   · intro i
     have E : r i * b^(2^i) = a^(2^i) := by
@@ -2957,3 +2964,224 @@ theorem samples (h : SpringerProperty G) {ρ : G →* CM 2} (hi : Irred ρ) :
 #print axioms samples
 end
 end Springer.Powers
+
+namespace Springer.Powers
+open Matrix
+noncomputable section
+variable {G : Type*} [Group G] {τ : G →* CM 2}
+
+lemma mixed_column (h : SpringerProperty G) (hi : Irred τ) :
+    ∃ g : G, τ g 0 1 ≠ 0 ∧ τ g 1 1 ≠ 0 := by
+  let _ := perfect h
+  obtain ⟨a,ha⟩ := hi ![0,1] ![1,0] (by intro e; simpa using congrFun e 1)
+    (by intro e; simpa using congrFun e 0)
+  have ha' : τ a 0 1 ≠ 0 := by simpa [Fin.sum_univ_two] using ha
+  by_contra! bad
+  have zero := bad a ha'
+  have other (x : G) (hx : τ x 0 1 ≠ 0) : τ x 0 0 = 0 := by
+    have e := det_one h τ x
+    rw [Matrix.det_fin_two, bad x hx] at e
+    have hx' : τ x 1 0 ≠ 0 := by intro hn; simp [hn] at e
+    by_contra ne
+    have hz : τ (x*a) 0 1 ≠ 0 := by
+      simpa [Matrix.mul_apply, Fin.sum_univ_two, zero] using mul_ne_zero ne ha'
+    have hz' := bad (x*a) hz
+    simp [Matrix.mul_apply, Fin.sum_univ_two, zero, hx', ha'] at hz'
+  let C : Subgroup G :=
+    { carrier := {x | τ x 0 1 = 0}
+      one_mem' := by simp
+      mul_mem' := by
+        intro x y hx hy
+        change τ x 0 1 = 0 at hx
+        change τ y 0 1 = 0 at hy
+        simp [Matrix.mul_apply, Fin.sum_univ_two, hx, hy]
+      inv_mem' := by
+        intro x hx
+        change τ x 0 1 = 0 at hx
+        have hd := det_one h τ x
+        rw [Matrix.det_fin_two, hx] at hd
+        have ne : τ x 0 0 ≠ 0 := by intro hz; simp [hz] at hd
+        have he := congrArg (fun A : CM 2 => A 0 1)
+          (show τ x * τ x⁻¹ = 1 by rw [← map_mul, mul_inv_cancel, map_one])
+        simpa [Matrix.mul_apply, Fin.sum_univ_two, hx, ne] using he }
+  have sq (x : G) : x^2 ∈ C := by
+    change τ (x^2) 0 1 = 0
+    rw [pow_two, map_mul, Matrix.mul_apply, Fin.sum_univ_two]
+    by_cases hx : τ x 0 1 = 0
+    · simp [hx]
+    · simp [other x hx, bad x hx]
+  apply ha'
+  refine whole_of_commutators C ?_ a
+  intro x y
+  rw [show x*y*x⁻¹*y⁻¹ = x^2 * (x⁻¹*y)^2 * (y⁻¹)^2 by
+    simp only [pow_two, mul_assoc, mul_inv_cancel_left]]
+  exact C.mul_mem (C.mul_mem (sq x) (sq _)) (sq _)
+
+lemma mixed_row (h : SpringerProperty G) (hi : Irred τ) :
+    ∃ g : G, τ g 1 0 ≠ 0 ∧ τ g 1 1 ≠ 0 := by
+  obtain ⟨a,h₁,h₂⟩ := mixed_column h hi
+  by_cases ne : τ a 1 0 ≠ 0
+  · exact ⟨a,ne,h₂⟩
+  have ha : τ a 0 0 ≠ 0 := by
+    intro hz
+    have e := det_one h τ a
+    simp [Matrix.det_fin_two, not_ne_iff.mp ne, hz] at e
+  obtain ⟨b,hb⟩ := hi ![1,0] ![0,1] (by intro e; simpa using congrFun e 0)
+    (by intro e; simpa using congrFun e 1)
+  have hb' : τ b 1 0 ≠ 0 := by simpa [Fin.sum_univ_two] using hb
+  by_cases h₃ : τ b 1 1 = 0
+  · exact ⟨b*a, by simp [Matrix.mul_apply, Fin.sum_univ_two, h₃, hb', ha, h₁]⟩
+  · exact ⟨b,hb',h₃⟩
+
+lemma sample_action (s : Samples τ) (n k : ℕ) (v : I n → ℂ) (i : I n) :
+    (sym n τ (s.g k) *ᵥ v) i = s.b k ^ n * s.r k ^ i.val * v i := by
+  have eq : mat n (τ (s.g k)) i = Pi.single i (s.b k ^ n * s.r k ^ i.val) := by
+    apply test
+    intro x y
+    change (mat n (τ (s.g k)) *ᵥ V n x y) i = _
+    rw [act, s.diag]
+    simp [diag2,V,Pi.single_apply,ite_mul,mul_pow]
+    rw [show s.b k ^ n = s.b k ^ i.val * s.b k ^ (n-i.val) by
+      rw [← pow_add, Nat.add_sub_of_le (by omega)]]
+    ring
+  change ∑ j, mat n (τ (s.g k)) i j * v j = _
+  rw [eq]
+  simp [Pi.single_apply, ite_mul]
+
+lemma sample_separate (s : Samples τ) (n : ℕ) (v b : I n → ℂ)
+    (hz : ∀ k, b ⬝ᵥ (sym n τ (s.g k) *ᵥ v) = 0) (i : I n) :
+    b i * v i = 0 := by
+  have vanish : (fun j : I n => b j * v j) = 0 := by
+    refine Matrix.eq_zero_of_forall_index_sum_mul_pow_eq_zero
+      (f := fun j : I n => s.r j.val) (fun _ _ e => Fin.ext (s.inj e)) ?_
+    intro k
+    refine (mul_eq_zero.mp (show s.b k.val ^ n *
+      (∑ j : I n, b j * v j * s.r k.val ^ j.val) = 0 from ?_)).resolve_left
+      (pow_ne_zero _ (s.nz _))
+    rw [← hz k.val, Finset.mul_sum]
+    unfold dotProduct
+    apply Finset.sum_congr rfl
+    intro j _
+    rw [sample_action]
+    ring
+  exact congrFun vanish i
+
+lemma sample_bottom (h : SpringerProperty G) (hi : Irred τ) (s : Samples τ)
+    (n : ℕ) (v : I n → ℂ) (hv : v ≠ 0) : ∃ g, (sym n τ g *ᵥ v) 0 ≠ 0 := by
+  obtain ⟨a,ha,hb⟩ := mixed_row h hi
+  by_contra! he
+  have row : (sym n τ a) 0 = term n (τ a 1 0) (τ a 1 1) := by
+    apply test
+    intro x y
+    rw [← bin]
+    change (mat n (τ a) *ᵥ V n x y) 0 = _
+    rw [act]
+    simp [V]
+  have hz (k : ℕ) : (sym n τ a) 0 ⬝ᵥ (sym n τ (s.g k) *ᵥ v) = 0 := by
+    change (sym n τ a *ᵥ (sym n τ (s.g k) *ᵥ v)) 0 = _
+    rw [Matrix.mulVec_mulVec, ← map_mul, he]
+  apply hv
+  funext i
+  have heq := sample_separate s n v _ hz i
+  rw [row] at heq
+  have nc : (n.choose i.val : ℂ) ≠ 0 := by
+    exact_mod_cast (Nat.choose_pos (show i.val ≤ n by omega)).ne'
+  exact (mul_eq_zero.mp heq).resolve_left
+    (mul_ne_zero (mul_ne_zero (pow_ne_zero _ ha) (pow_ne_zero _ hb)) nc)
+
+#print axioms sample_bottom
+end
+end Springer.Powers
+
+namespace Springer.Powers
+open Matrix
+noncomputable section
+variable {G : Type*} [Group G] {τ : G →* CM 2}
+
+theorem irred_of_samples (h : SpringerProperty G) (hi : Irred τ)
+    (s : Samples τ) (n : ℕ) : Irred (sym n τ) := by
+  intro v b hv hb
+  by_contra! bad
+  obtain ⟨a,ha⟩ := sample_bottom h hi s n v hv
+  let A := sym n τ
+  have zero (g : G) : b ⬝ᵥ (A g *ᵥ v) = 0 := bad g
+  have col (g : G) : (b ᵥ* A g) 0 = 0 := by
+    have eq (k : ℕ) : (b ᵥ* A g) ⬝ᵥ (A (s.g k) *ᵥ (A a *ᵥ v)) = 0 := by
+      rw [← Matrix.dotProduct_mulVec, Matrix.mulVec_mulVec, Matrix.mulVec_mulVec,
+        ← map_mul, ← map_mul, zero]
+    exact (mul_eq_zero.mp (sample_separate s n (A a *ᵥ v) _ eq 0)).resolve_right ha
+  have base : V n 0 1 = Pi.single 0 1 := by
+    funext i
+    by_cases ei : i = 0
+    · subst i; simp [V]
+    · have ne : i.val ≠ 0 := fun e => ei (Fin.ext e)
+      simp [V, ne, ei, Pi.single_apply]
+  obtain ⟨c,hc,hd⟩ := mixed_column h hi
+  have hz (k : ℕ) : b ⬝ᵥ (A (s.g k) *ᵥ (A c *ᵥ V n 0 1)) = 0 := by
+    rw [Matrix.mulVec_mulVec, ← map_mul, Matrix.dotProduct_mulVec, base]
+    simp [dotProduct, Pi.single_apply, col]
+  apply hb
+  funext i
+  have e := sample_separate s n (A c *ᵥ V n 0 1) b hz i
+  apply (mul_eq_zero.mp e).resolve_right
+  change (mat n (τ c) *ᵥ V n 0 1) i ≠ 0
+  rw [act]
+  simpa [V] using mul_ne_zero (pow_ne_zero i.val hc) (pow_ne_zero (n-i.val) hd)
+
+lemma distinct_samples (s : Samples τ) {n : ℕ} (hn : n ≠ 0) :
+    Function.Injective (fun k => sym n τ (s.g k)) := by
+  intro k l he
+  have val (i : I n) : s.b k ^ n * s.r k ^ i.val = s.b l ^ n * s.r l ^ i.val := by
+    have e := congrArg (fun A : CM (n+1) => (A *ᵥ (fun _ => (1 : ℂ))) i) he
+    change (sym n τ (s.g k) *ᵥ (fun _ => (1 : ℂ))) i =
+      (sym n τ (s.g l) *ᵥ (fun _ => (1 : ℂ))) i at e
+    simpa only [sample_action, mul_one] using e
+  have h₀ : s.b k ^ n = s.b l ^ n := by simpa using val 0
+  have h₁ := val ⟨1,by omega⟩
+  change s.b k ^ n * s.r k ^ 1 = s.b l ^ n * s.r l ^ 1 at h₁
+  rw [h₀, pow_one, pow_one] at h₁
+  exact s.inj (mul_left_cancel₀ (pow_ne_zero n (s.nz l)) h₁)
+
+theorem finite_irred (h : SpringerProperty G)
+    {n : ℕ} (hn : 0 < n) (σ : G →* CM n) (hi : Irred σ)
+    {M : Type*} [Monoid M] [Finite M] (f : G →* M)
+    (hf : ∀ x y, f x = f y → σ x = σ y) (g : G) : σ g = 1 := by
+  cases n with
+  | zero => omega
+  | succ n =>
+    by_cases e : n = 0
+    · subst n
+      have d := det_one h σ g
+      rw [Matrix.det_fin_one] at d
+      ext i j
+      fin_cases i
+      fin_cases j
+      simpa using d
+    obtain ⟨ρ,hr⟩ := (h 2 (by decide)).1
+    obtain ⟨τ,_,ht,⟨s⟩⟩ := samples h hr
+    obtain ⟨P,Q,_,_,eq⟩ := (h (n+1) hn).2 σ (sym n τ) hi (irred_of_samples h ht s n)
+    have hinj : Function.Injective (fun k => f (s.g k)) := by
+      intro k l he
+      apply distinct_samples s e
+      change sym n τ (s.g k) = sym n τ (s.g l)
+      rw [eq, eq, hf _ _ he]
+    let _ : Finite ℕ := Finite.of_injective _ hinj
+    exact False.elim (not_finite ℕ)
+
+#print axioms irred_of_samples
+#print axioms finite_irred
+end
+end Springer.Powers
+
+namespace Springer
+variable {G : Type*} [Group G] {R : Type*} [Monoid R] [Finite R]
+
+/-- Triviality of all finite images, derived before any choice of an
+    arithmetic form, integral generators, or a nonidentity unipotent. -/
+theorem no_finite_images (h : SpringerProperty G) (f : G →* R) (g : G) : f g = 1 := by
+  exact congrArg Subtype.val (FiniteAction.no_surjection_of_triviality h f.mrangeRestrict
+    (fun hn σ hi => Powers.finite_irred h hn σ hi f.mrangeRestrict)
+    f.mrangeRestrict_surjective (f.mrangeRestrict g))
+
+#print axioms no_finite_images
+end Springer
