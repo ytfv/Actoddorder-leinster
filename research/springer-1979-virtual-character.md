@@ -15,7 +15,7 @@ Then the projectivization of σ extends uniquely to a representation H→PGL₂(
 
 Proof. For h∈H, F_h=F∩h⁻¹Fh has finite index in F. Its image under σ is Zariski dense: a connected algebraic group cannot be a finite union of cosets of a proper closed subgroup. The same holds for the image of hF_hh⁻¹. Thus the two representations x↦σ(x) and x↦σ(hxh⁻¹) on F_h are irreducible. Equality of characters gives a conjugating matrix, unique modulo scalar by irreducibility; write A_h∈PGL₂(C) for its projective class.
 
-For h,k∈H, restrict to the intersection of the finite-index subgroups F_k, F_hk and k⁻¹F_hk (where the last expression means k⁻¹ F_h k). More explicitly use F∩k⁻¹Fk∩k⁻¹h⁻¹Fhk. It is finite index in F by commensuration. On this subgroup the implementations of conjugation by hk and by h after k agree. Its σ-image remains Zariski dense, so uniqueness of the projective intertwiner gives A_hk=A_h A_k. Also A_f=[σ(f)] for f∈F. This proves extension and uniqueness. ∎
+For h,k∈H, restrict to F∩k⁻¹Fk∩k⁻¹h⁻¹Fhk. It is finite index in F by commensuration. On this subgroup the implementations of conjugation by hk and by h after k agree. Its σ-image remains Zariski dense, so uniqueness of the projective intertwiner gives A_hk=A_h A_k. Also A_f=[σ(f)] for f∈F. This proves extension and uniqueness. ∎
 
 By uniqueness in dimension three, every Zariski-dense projective representation of H is conjugate to the projective rational inclusion (apply the adjoint representation). Consequently every σ as in the theorem has the same squared traces as inclusion on F.
 
@@ -27,7 +27,7 @@ The test (VC) can be restricted to any generating family of H together with thei
 
 ## 2. A finite obstruction on free generators
 
-Fix two noncommuting elements a,b∈F at which a candidate σ will be required to be irreducible and not monomial or finite, and fix x∈F at which the desired projective trace differs. More directly, one can enforce Zariski density by requiring σ to contain an infinite-order semisimple element with a generic eigenline configuration; this uses a countable family of polynomial inequations for absence of torsion, plus irreducibility and non-monomiality.
+Fix words a,b,u,v,z,x∈F and enforce tr(σ([a,b]))≠2, σ([u²,v²])≠I, and σ(z)ⁿ≠I for all n≥1. The first condition excludes a common invariant line, the second excludes torus normalizers (their squares commute), and the third excludes finite image. These enforce Zariski density in SL₂(C); any Zariski-dense image permits some such words. Require moreover that the squared trace of x differs.
 
 On a free basis of F, (VC) is a countable system of equalities of trace polynomials in independent determinant-one matrix variables. Require in addition that tr²σ(x)≠tr²(x) and that the image be Zariski dense. By the theorem and Springer uniqueness, this polynomial system with inequations is inconsistent over C. As before the countable Nullstellensatz gives a finite inconsistent subsystem (each inequation is represented with an auxiliary inverse variable). All the group words in that subsystem involve only finitely many free generators.
 
