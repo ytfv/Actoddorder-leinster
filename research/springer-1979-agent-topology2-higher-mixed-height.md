@@ -85,3 +85,13 @@ If for some I⊂J of size m−1 one could prove
 Σ_{(n_i)_{i∈I}} < (∏_{i∈I}P_i(n_i)) F,F > < ∞,
 ```
 then each shell sum tends to zero by domination by this jointly summable sequence and vanishing weakly in the single remaining factor (assuming no invariants there). Then the same smoothing proves o(T²). In joint spectral language this requires integrability of the product of m−1 nonnegative radial resolvent sums, whereas individual recurrence only gives integrability of each separately. Hölder would give it from sufficiently high resolvent moments, but no such moment estimate follows here. The correlated complementary model shows why marginal summability does not imply the needed joint condition. No genuine rational NIU example saturating the general bound or theorem excluding it is provided.
+
+## 6. Quantitative consequence even when m≥3
+
+Suppose H is dense in the full finite adeles and mixed-discrete on minimal J containing the real place and a finite set S of primes. Let d_out(g) be the part of its denominator supported outside S. Then full rational height is comparable to d_out(g) M_J(g). The number of right compact-open cosets in the outside finite adeles with exact denominator d supported outside S is d²∏_{p|d}(1+1/p) as in the global height checkpoint. In the shell D/2≤d≤D coprime to the fixed S-product, their number is Θ_S(D³): the lower bound follows from positive density of integers coprime to a fixed finite prime set and at least d² cosets per integer; the upper bound by the usual squarefree divisor summation. Every coset has some H representative by outside density.
+
+For any fixed C>0, (3) shows that the number of these cosets having an H-representative with
+```
+M_J(g) ≤ C D^(3/2)/(log D)^((m−2)/2)
+```
+is o(D³), since the total H count at that threshold is o(T²(log T)^(m−2))=o(D³). As d_out≥D/2 in this shell, the same vanishing fraction applies to representatives of full rational height at most C' D^(5/2)/(log D)^((m−2)/2), for every fixed C'. This improves the exponent 3/2 escape obtained from the global rational-height O(T²) bound alone, in the mixed-discrete branch. Density still does not provide any competing upper bound on the least representative height, so there is no contradiction yet.
