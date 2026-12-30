@@ -368,3 +368,57 @@ The corresponding mixed-order statements are also direct:
 * Three involutions: every three-syllable cubic relator induces (1,1,1) mod 2, and quadratic relators vanish, again leaving nontrivial abelianization.
 
 These results assume the actual group's presentation contains no additional cross-relations of longer syllable length or other forms. Additional relators may kill these characters; the conclusion is not that all three-generator rational subgroups have nontrivial abelianization. The short coupling class, however, cannot itself provide a perfect stage. In particular the locally rigid all-cubic example in the previous section does not prove global trace pinning or absence of compact alternatives: its displayed presentation has mod-3 characters, including one detecting AB, besides the exact unipotent in its matrix image.
+
+# Further exact torsion-coupling exclusions
+
+## Finite exact sweep
+
+The script [springer-1979-singular-torsion-sweep.py](springer-1979-singular-torsion-sweep.py) retains the first and third word constraints w₁,w₃ from the singular system above, and replaces the second by each canonical primitive word of syllable length at most six involving all three generators, with trace-polynomial degree ≤4. It solves the resultant for trace targets 0,±1, excludes y∈{0,1,−1,2}, and filters rational points by the real product trace ranges and the split-quaternion necessary criterion: for trace-one A,C the generated quaternion algebra is (-3,4(y−2)(y+1)/3), so at inert primes p≡2 mod3 the second parameter must have even valuation (a norm from Q(√−3)). This filter is valid for rational matrices.
+
+CI run 52688869912 succeeded: 444 trace polynomials, 5,314 exact cases with nontrivial eliminated equations, one surviving rational point
+
+    (x,y,z,t)=(−3/2,−2,−5/2,−2),
+
+with w₁=w₃ traces −1 and the word 020205 (A B A B A C⁻¹) trace 0. Here AC has trace −2, but AC=−I would force C=−A⁻¹ of trace −1, contradicting the trace-one lift. Thus (AC)² is a nonidentity unipotent. This eliminates all nonexceptional rational points found in the finite sweep; resultant-zero (positive-dimensional/shared-component) cases and longer relators were not classified.
+
+## Four-generator Hadamard order-two couplings are impossible
+
+One might try to kill the mod-three abelianization of four order-three generators by imposing four quadratic word-relators whose exponent vectors form a Hadamard matrix (determinant ±16, nonzero mod 3). The following particular pattern is impossible even over the reals with distinct middle centers.
+
+**Proposition.** Let A,B,C,D∈SL₂(R) have trace one, and suppose B,C have distinct elliptic fixed points. They cannot satisfy
+
+    tr(ABCD)=tr(AB C⁻¹D⁻¹)
+             =tr(A B⁻¹ C D⁻¹)
+             =tr(A B⁻¹ C⁻¹ D)=0.
+
+Proof. Put x=tr(AB), y=tr(AC), z=tr(BC), t=tr(ABC), r=x+y−2t, δ=x−y, and E=DA. Since all four original matrices have trace one, every inverse equals I minus that matrix. Expanding the four displayed trace equations gives
+
+    tr E=r, tr(EB)=x−t, tr(EC)=y−t, tr(EBC)=0.
+
+Define S=B+C−I, U=B−C, W=BC−CB. The four matrices I,S,U,W are orthogonal for the trace pairing tr(PQ), with respective squared norms
+
+    2, 2(z−2), −2(z+1), 2(z+1)(z−2).
+
+These follow from Cayley–Hamilton and the pair anticommutator identity; in particular the traceless parts B−I/2,C−I/2 square to −3I/4, and W²=(z+1)(z−2)I. Also
+
+    BC=(zI+S+W)/2.
+
+Because B,C have distinct centers, their trace-one product satisfies z<−1 or z>2, so these norms are nonzero and form a basis of M₂(R). The pairings of A and E in this basis are respectively
+
+    (1,x+y−1,δ,1−z−r),   (r,0,δ,−zr).
+
+Determinant one for E means tr(E²)=r²−2. Computing this trace from the orthogonal basis and clearing denominators gives
+
+    δ²(z−2)=(z+2)r²+4(z+1)(z−2).
+
+Meanwhile D=EA⁻¹=E(I−A) has trace one. Thus tr(EA)=r−1, and the corresponding orthogonal pairing gives
+
+    −2r−zr²+δ²(z−2)=2(z+1)(z−2).
+
+Combining the two yields
+
+    r²−r+(z+1)(z−2)=0.
+
+The last term is positive since z<−1 or z>2. Hence r(1−r)>0 and 0<r<1. But r=tr(DA) is the trace of a product of trace-one real elliptic matrices, which is necessarily ≤−1 or ≥2 by the elliptic half-angle formula. Contradiction. □
+
+This excludes that entire four-relator pattern, beyond merely a sample numerical grid. Other sign patterns, longer constraints and additional generators have not been classified.
