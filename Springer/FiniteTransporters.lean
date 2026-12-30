@@ -193,7 +193,7 @@ theorem relative_bounded_width (A : Finset G) (o : X) (r : X → G)
   let D := (finite_reachable A o hfin M).toFinset
   have hD : ∀ x, x ∈ D ↔ x ∈ reachable A o M := by
     intro x
-    exact Set.Finite.mem_toFinset
+    exact Set.Finite.mem_toFinset (finite_reachable A o hfin M)
   let T := A ×ˢ (D ×ˢ D)
   have htr : ∀ t : G × X × X, ∃ c b : G, c • o = o ∧ b • o = o ∧
       ∀ n : ℤ, t.1 ^ n • t.2.1 = t.2.2 →
@@ -256,5 +256,108 @@ theorem relative_bounded_width (A : Finset G) (o : X) (r : X → G)
 #print axioms word_reaches
 #print axioms transition_cyclic_coset
 #print axioms relative_bounded_width
+
+
+/-- The relative theorem as an actual bounded-width cover of the
+stabilizer group, not merely a collection of ambient words. -/
+theorem stabilizer_bounded_width (A : Finset G) (o : X) (r : X → G)
+    (hr : ∀ x, r x • o = x) (hro : r o = 1)
+    (hfin : ∀ a ∈ A, ∀ x : X, (Set.range fun n : ℤ => a ^ n • x).Finite)
+    (M : ℕ) (hcover : ∀ g : G, g • o = o → g ∈ words A M) :
+    ∃ C : Finset (MulAction.stabilizer G o),
+      ∀ g : MulAction.stabilizer G o, g ∈ words C (2*M) := by
+  classical
+  obtain ⟨B, hB, hwidth⟩ := relative_bounded_width A o r hr hro hfin M
+  let H := MulAction.stabilizer G o
+  let C : Finset H := B.attach.image (fun b => ⟨b.val, hB b.val b.property⟩)
+  have hC : ∀ b ∈ B, ∃ u : H, u ∈ C ∧ (u : G) = b := by
+    intro b hb
+    refine ⟨⟨b, hB b hb⟩, ?_, rfl⟩
+    exact Finset.mem_image.mpr ⟨⟨b, hb⟩, Finset.mem_attach _, rfl⟩
+  have hlift : ∀ k g, g ∈ words B k → ∃ u : H, u ∈ words C k ∧ (u : G) = g := by
+    intro k
+    induction k with
+    | zero =>
+      intro g hg
+      have hg' : g = 1 := hg
+      exact ⟨1, by simp [words], by simpa using hg'.symm⟩
+    | succ k ih =>
+      intro g hg
+      rcases hg with hg | ⟨b, hb, n, v, hv, rfl⟩
+      · obtain ⟨u, hu, hgu⟩ := ih g hg
+        exact ⟨u, Or.inl hu, hgu⟩
+      · obtain ⟨u, hu, hub⟩ := hC b hb
+        obtain ⟨w, hw, hwv⟩ := ih v hv
+        refine ⟨u ^ n * w, words_extend C hu hw n, ?_⟩
+        simp [hub, hwv]
+  refine ⟨C, ?_⟩
+  intro g
+  have hg : (g : G) • o = o := g.property
+  obtain ⟨u, hu, heq⟩ := hlift (2*M) (g : G) (hwidth _ (hcover _ hg) hg)
+  have h : u = g := Subtype.ext heq
+  exact h ▸ hu
+
+/-- Cardinal bound for every finite quotient of a bounded-width group.
+At each word position there are at most 1 + |A| e choices (including
+a padded empty position), if all target elements have e-th power 1. -/
+theorem finite_quotient_card_le {F : Type*} [Group F] [Fintype F]
+    (A : Finset G) (M e : ℕ) (he : 0 < e)
+    (hcover : ∀ g : G, g ∈ words A M)
+    (f : G →* F) (hsurj : Function.Surjective f)
+    (hexp : ∀ x : F, x ^ e = 1) :
+    Fintype.card F ≤ (1 + A.card*e)^M := by
+  classical
+  let val : Option (↥A × Fin e) → F
+    | none => 1
+    | some q => f q.1.val ^ q.2.val
+  have hdecode : ∀ k g, g ∈ words A k →
+      ∃ xs : Fin k → Option (↥A × Fin e),
+        (List.ofFn (fun i => val (xs i))).prod = f g := by
+    intro k
+    induction k with
+    | zero =>
+      intro g hg
+      have hg' : g = 1 := hg
+      exact ⟨fun i => Fin.elim0 i, by simp [hg']⟩
+    | succ k ih =>
+      intro g hg
+      rcases hg with hg | ⟨a, ha, n, h, hh, rfl⟩
+      · obtain ⟨xs, hxs⟩ := ih g hg
+        refine ⟨Fin.cons none xs, ?_⟩
+        simp [List.ofFn_cons, val, hxs]
+      · obtain ⟨xs, hxs⟩ := ih h hh
+        have hdvd : orderOf (f a) ∣ e :=
+          orderOf_dvd_iff_pow_eq_one.mpr (hexp (f a))
+        have hle := Nat.le_of_dvd he hdvd
+        have hmem : f a ^ n ∈ Subgroup.zpowers (f a) :=
+          Subgroup.mem_zpowers_iff.mpr ⟨n, rfl⟩
+        obtain ⟨j, hj, hpow⟩ := Finset.mem_image.mp
+          (mem_zpowers_iff_mem_range_orderOf.mp hmem)
+        have hj' : j < e := lt_of_lt_of_le (Finset.mem_range.mp hj) hle
+        refine ⟨Fin.cons (some (⟨a, ha⟩, ⟨j, hj'⟩)) xs, ?_⟩
+        simp [List.ofFn_cons, val, hxs, hpow]
+  let decode : (Fin M → Option (↥A × Fin e)) → F :=
+    fun xs => (List.ofFn (fun i => val (xs i))).prod
+  have hd : Function.Surjective decode := by
+    intro y
+    obtain ⟨g, rfl⟩ := hsurj y
+    exact hdecode M g (hcover g)
+  have hc := Fintype.card_le_of_surjective decode hd
+  simpa [Nat.add_comm] using hc
+
+/-- Arbitrary finite-quotient families whose cardinals beat every fixed
+polynomial of their exponent rule out bounded cyclic width. -/
+theorem unbounded_finite_quotient_obstruction
+    (hlarge : ∀ b d : ℕ, ∃ (F : Type) (s : Group F) (t : Fintype F)
+      (f : G →* F) (e : ℕ), 0 < e ∧ Function.Surjective f ∧
+        (∀ x : F, x ^ e = 1) ∧ (1+b*e)^d < @Fintype.card F t) :
+    ¬ ∃ (A : Finset G) (M : ℕ), ∀ g : G, g ∈ words A M := by
+  rintro ⟨A, M, hcover⟩
+  obtain ⟨F, s, t, f, e, he, hsurj, hexp, hbig⟩ := hlarge A.card M
+  exact (not_lt_of_ge (finite_quotient_card_le A M e he hcover f hsurj hexp)) hbig
+
+#print axioms stabilizer_bounded_width
+#print axioms finite_quotient_card_le
+#print axioms unbounded_finite_quotient_obstruction
 
 end Springer.FiniteTransporters
