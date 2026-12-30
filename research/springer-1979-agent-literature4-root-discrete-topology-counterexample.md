@@ -105,3 +105,25 @@ because arbitrary powers/repetitions with fixed indices need not
 satisfy the distinct-slot condition. Therefore this countermodel
 does not provide the specific tdlc completion required in the
 full-commensurator branch, nor any Springer group H.
+
+## 4. Stronger nonarchimedean counterexample from an existing action
+
+The earlier `springer-1979-agent-literature4-primitive-root-free-actions.md`
+note, using Fima–Le Maître–Moon–Stalder, [arXiv:2003.11116](https://arxiv.org/abs/2003.11116),
+Theorem 6.4 and the rational p-tree amalgam, already gives a faithful
+highly transitive G-action on a countably infinite set Ω whose point
+stabilizer acts freely on the p-tree. Every rational root element is
+p-elliptic, so all nonidentity root elements act without fixed points
+on Ω. The induced permutation topology on G is Hausdorff,
+nonarchimedean and nondiscrete: finite tuple stabilizers are open and
+act transitively on the infinite remaining set by high transitivity,
+so none is trivial. A single point stabilizer meets every root group
+only at identity, making them discrete and hence closed. The completion
+is the full Sym(Ω) with pointwise topology, since high transitivity
+is exactly density there. It is not locally compact: no pointwise
+stabilizer of a finite set is relatively compact (its orbit on any
+other point is infinite, whereas compact subgroups of a discrete
+permutation action have finite orbits). Thus there is even a
+NONARCHIMEDEAN counterexample to the general group-topology assertion,
+but it does not have a locally compact completion. The locally
+precompact/finite-suborbit condition is essential.
