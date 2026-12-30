@@ -1,0 +1,19 @@
+# Uniform congruence lift-depth obstruction in bounded degree and virtual index
+
+30 December 2026. Extension of springer-1979-congruence-depth-obstruction.md to arbitrary bounded degree and bounded-index subgroups; the existence gap remains open.
+
+Assume the rational degree-two image H≤SL₂(Q) inherits Springer complex irreducible representation uniqueness. Write χ_j for the character of Sym^j of the natural representation. Since H is Zariski dense, these are irreducible and exhaust the finite-dimensional irreps (one per positive dimension). Every finite-dimensional complex representation has such irreducible constituents, not necessarily a semisimple direct sum. If all are trivial, its image is conjugate to a subgroup of upper unitriangular matrices, hence solvable, and perfectness of H forces the representation to be trivial.
+
+Fix a prime p, finite test F⊂H, and integer degree bound d≥2. Choose h∈H such that v_p(tr h)=−L with L>log_p d; this is possible by local density. For example, diagonals with entries p^L,p^−L have trace of valuation −L, an open condition. For every nontrivial multiplicity tuple (m_0,m_1,...,m_{d−1}) with Σ(j+1)m_j=d, the trace θ=Σm_jχ_j(h) has negative p-adic valuation: χ_j(h)=P_j(tr h) where P_j is the monic integer polynomial of degree j from P_0=1, P_1=t, P_j=tP_{j−1}−P_{j−2}. If r≥1 is the largest j with m_j>0, the leading term is m_r t^r, of valuation v_p(m_r)−rL<−(r−1)L; all lower powers have valuations ≥−(r−1)L. Thus θ is nonintegral at p. Write the finitely many possible nontrivial traces θ=a_θ/b_θ in reduced form, so p|b_θ and p∤a_θ.
+
+Use matrix variables X_g in GL_d, with determinant inverted (adjoin variables y_g and equations y_g det X_g=1), identity and multiplication relations. For each matrix discrepancy e=(X_f-I)_{ij}, f∈F, every complex solution satisfies
+
+    e · T = 0,    T = ∏_θ (b_θ tr X_h−a_θ),
+
+since a representation either has a nontrivial constituent giving a zero factor of T, or is trivial as noted above. The integer certificate argument of the congruence-depth note yields common nonzero integer A and exponent M≥1 and a finite-stage subgroup K containing F and h such that every representation s:K→GL_d(R) over any commutative ring R satisfies A e(s)^M T(s)^M=0, all e.
+
+For R=Z/p^n, all factors of T(s) are units and so v_p(e(s)) ≥ max(0, ceil((n−v_p(A))/M)). In particular, whenever n>v_p(A), the residual restriction to F is trivial. Padding by trivial blocks proves the identical bound for all degrees ≤d; the argument works over unramified local coefficient rings and with appropriately scaled bound in ramified valuation rings.
+
+**Virtual version.** Fix a degree bound D≥1 and index bound B≥1; apply the preceding result with d=max(2,BD). Let L≤K be any subgroup of index at most B and σ:L→GL_D(Z/p^n). Induce σ from L to K using coset representatives: the induced representation is defined over the same coefficient ring and has dimension ≤d. For n>v_p(A), it is trivial modulo p on F. This forces every f∈F to preserve the distinguished L-coset (otherwise the induced matrix modulo p moves its summand), so F⊂L. On that summand f acts by σ(f); therefore σ(f) is identity modulo p. The conclusion applies simultaneously to every such subgroup and every representation, no compatibility of congruence lifts required.
+
+Consequently any candidate counterexample must evade bounded degree and bounded virtual index, or have genuinely shallow (bounded-depth) modular representations on the forced finite stage. The construction does not give arbitrarily deep exotic congruence lifts of thin rational subgroups. Strong approximation outside a denominator set gives canonical reductions, not exotic lifts at an anchor denominator prime. No closure is claimed.
