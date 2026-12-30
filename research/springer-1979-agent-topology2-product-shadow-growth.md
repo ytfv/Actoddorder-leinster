@@ -101,3 +101,26 @@ The known NIU height estimate O_H(T²) counts the archimedean-inclusive height h
 For infinitely many coordinates under AC, the support-uniform upper bound gives a useful general convergence domain: if every included exponent u_i exceeds s_i by ε log q_i with a fixed ε>1/2, then summing over the single combined included denominator D (and the subpolynomial overlap factor) bounds the Poincaré sum by Σ_D D^(-2ε+o(1)), hence finite. For a fixed finite coordinate set any strictly positive excess in each exponent suffices by geometric summation (§2). This distinction is the elementary infinite-place cost: there are arbitrarily many denominator supports, not just finitely many shell-coordinate dimensions.
 
 No simultaneous lower growth follows from finite-list weak approximation: one can prescribe finitely many local vertices, but uncontrolled remaining prime denominators and the real/inside height may grow without bound. In particular, density in finite coordinate subproducts is not density in the mixed restricted product (the latter diagonal is discrete). To force a contradiction one still needs a Springer-specific upper bound on the inside/real cost of realizing complementary tuples, or a nonescape/conical coverage implication from uniqueness. Neither has been established here.
+
+
+## 5. A genuine lower bound from products of one-place residual subgroups
+
+There is one elementary lower growth mechanism that does not presume simultaneous rational approximation. It too is compatible with the shadow upper bound.
+
+For each included coordinate i (inside p or an outside prime), put
+
+    A_i = H ∩ (G_i × ∏_{j≠i} K_j),
+
+where the product ranges over the other included coordinates. This contains A at i=p, and is discrete in G_i: if its local i-component stays in a compact set, all other included components lie in compact opens, and mixed discreteness bounds the intersection. Write C=H∩∏ K_j for the finite full base stabilizer. The orbit A_i o_i is therefore finite on each local sphere, with point stabilizer C.
+
+For finitely many distinct included coordinates i₁,...,i_m and prescribed even distances r_i, choose representatives a_i of the C-right cosets of A_i with local displacement r_i. Ordered multiplication gives distinct elements of H:
+
+    (a_{i₁},...,a_{i_m}) ↦ a_{i₁} ... a_{i_m}.
+
+Indeed in the i₁-coordinate all later factors are integral, so equality of two products implies equality of the first local orbit vertex, hence equality of the chosen C-coset representatives. Cancel and repeat. Moreover the product has local displacement exactly r_i at each selected i, because all other factors are integral and act by left/right base stabilizers at i, and displacement zero in every remaining included coordinate. Thus
+
+    **N_H((r_i)) ≥ ∏_{selected i} | A_i o_i ∩ Sphere(o_i,r_i) |.**
+
+For each i let δ_i be the local orbital critical exponent of A_i. Its local spectral exponent from the joint graph is exactly max(δ_i,t_i/2): for a local walk at the base double coset, the return probability is the return of the quotient A_i\T_i (all other local coordinates stay at base), and the diagonal spectral norm is the full operator norm by the irreducible commuting comparison in 83bcc46. The regular-tree Green formula then gives the stated exponent relation. In particular, when δ_i≥t_i/2, this lower axis count has limsup growth s_i=δ_i. For finitely many such selected coordinates, choose their shell-length sequences independently; the product lower bound saturates the sum of the local exponents in those limsup directions, consistent with the shadow upper bound of §2.
+
+There is no assertion that every A_i is large: some may be trivial, virtually cyclic, or have δ_i<t_i/2. More importantly, the archimedean sizes of their elements and ordered products are not controlled by local displacement. Consequently this genuine simultaneous lower count does not by itself exceed the archimedean-inclusive NIU height bound O(T²), and supplies no contradictory lower exponent when arbitrarily many primes are activated. It identifies exactly which additional local orbital lower bounds and real-size estimates would be needed.
