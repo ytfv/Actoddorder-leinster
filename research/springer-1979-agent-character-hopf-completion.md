@@ -100,3 +100,14 @@ The algebraic block is U((4²−3²)/7)=U(1); the profinite block is the image o
 Each displayed completion point has first coordinate rational and second coordinate the image of an actual J-element. In every representation defined over Q its matrix is rational: the algebraic part of the representation is defined over Q because it agrees with the given rational representation on a Zariski-dense finite-index subgroup of J (use uniqueness and field automorphisms), and the commuting finite part on j is their quotient, also rational. The full complex irreducible characters need not all be rational here, since J has nontrivial finite quotients.
 
 This example does not show failure of existential transfer of this particular system: h is chosen so that x=U(1) is also an actual solution in J. It shows specifically that not every rational-compatible group-like solution of the fixed system in the full completion comes from the group, even with faithful rank two. Springer uniqueness excludes J's nontrivial finite quotient irreducibles, so the additional essential hypothesis remains unexploited.
+
+
+## 4. Pointwise semisimplicity of a faithful rational NIU representation does not control its extensions
+
+For a unipotent-free rational subgroup H≤SL₂(Q), every nonidentity h has ρ(h)−I invertible. Thus an affine extension associated to a cocycle c:H→V,
+[
+ ρ_c(h)=\begin{pmatrix}ρ(h)&c(h)\\0&1\end{pmatrix},
+]
+is individually conjugate to diag(ρ(h),1) for every nonidentity h (solve (I−ρ(h))v=c(h)). In particular it is pointwise semisimple and its character is independent of the cocycle.
+
+For a rational Schottky free group of rank two, H¹(H,V) is nonzero already over Q: cocycles are arbitrary values on the two free generators, a four-dimensional vector space, while coboundaries have dimension two because V^H=0. Choose a non-coboundary rational cocycle. The affine representation is nonsplit but pointwise semisimple, faithful because the natural projection is faithful, and its Zariski closure has nontrivial unipotent radical (if reductive in characteristic zero, the representation would split). Hence even pointwise Jordan semisimplicity along a rational NIU group does not force reductivity of the resulting representation closure or absence of hidden extension data. This example does not have Springer uniqueness.
