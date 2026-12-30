@@ -1,0 +1,88 @@
+name: Casas-Alvero p2-p3-p5 cross-prime sieve
+
+on:
+  push:
+    branches:
+      - assistant/degree20-p2-p3-p5-cross-prime-sieve-20261229
+
+concurrency:
+  group: casas-alvero-p2-p3-p5-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  exact-cross-prime-sieve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install exact algebra dependency
+        run: python -m pip install --disable-pip-version-check "sympy==1.14.0"
+      - name: Check Python syntax
+        run: |
+          python -m py_compile research/casas-alvero/degree20_p2_p3_p5_cross_prime_sieve.py
+          python -m py_compile research/casas-alvero/degree20_p2_p3_p5_projective_exclusion.py
+      - name: Recompute exact residue and witness compatibility
+        run: python research/casas-alvero/degree20_p2_p3_p5_cross_prime_sieve.py
+      - name: Recompute all projective high-order exclusions
+        run: |
+          mkdir -p artifacts
+          python research/casas-alvero/degree20_p2_p3_p5_projective_exclusion.py --csv artifacts/degree20-high-order-projective-certificates.csv
+      - name: Upload per-pattern projective certificate index
+        uses: actions/upload-artifact@v4
+        with:
+          name: degree20-high-order-projective-certificates
+          path: artifacts/degree20-high-order-projective-certificates.csv
+          if-no-files-found: error
+      - name: Check five-prime residue and witness scripts
+        run: |
+          python -m py_compile research/casas-alvero/degree20_six_root_crossprime_witness_sieve.py
+          python -m py_compile research/casas-alvero/degree20_six_root_crossprime_witness_sieve_independent.py
+          python -m py_compile research/casas-alvero/degree20_six_root_crossprime_groebner_exclusion.py
+          python -m py_compile research/casas-alvero/degree20_six_root_crossprime_groebner_independent.py
+      - name: Recompute primary five-prime witness-label table
+        run: python research/casas-alvero/degree20_six_root_crossprime_witness_sieve.py
+      - name: Independently recompute all 19 witness-label rows by Taylor shifts
+        run: python research/casas-alvero/degree20_six_root_crossprime_witness_sieve_independent.py
+      - name: Check compact 24-system characteristic-zero Groebner exclusion
+        run: python research/casas-alvero/degree20_six_root_crossprime_groebner_exclusion.py
+      - name: Independently check 24 normalized characteristic-zero systems
+        run: python research/casas-alvero/degree20_six_root_crossprime_groebner_independent.py
+
+  moment-equation-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install exact algebra dependency
+        run: python -m pip install --disable-pip-version-check "sympy==1.14.0"
+      - name: Check moment identity audit syntax
+        run: python -m py_compile research/casas-alvero/degree20_six_root_moment_audit.py
+      - name: Verify all 24 moment/direct Hasse identities and symmetry
+        run: python research/casas-alvero/degree20_six_root_moment_audit.py
+
+  exact-qq-moment-ideals:
+    name: Exact QQ moment ideals (shard ${{ matrix.shard }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install exact algebra dependency
+        run: python -m pip install --disable-pip-version-check "sympy==1.14.0"
+      - name: Check moment Groebner script syntax
+        run: python -m py_compile research/casas-alvero/degree20_six_root_groebner_moment.py
+      - name: Verify exact QQ unit ideals
+        run: python research/casas-alvero/degree20_six_root_groebner_moment.py --shard ${{ matrix.shard }} --shards 16
