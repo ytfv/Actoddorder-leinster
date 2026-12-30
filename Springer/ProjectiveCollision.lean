@@ -15,11 +15,12 @@ private theorem card_evenIndex (k : ℕ) :
   unfold EvenIndex
   rw [Fintype.card_sigma]
   simp only [Fintype.card_fin]
-  rw [Fin.sum_univ_eq_sum_range]
   induction k with
   | zero => norm_num
   | succ k ih =>
-      rw [show k.succ + 1 = (k + 1) + 1 by omega, Finset.sum_range_succ, ih]
+      rw [Fin.sum_univ_castSucc]
+      simp only [Fin.val_castSucc, Fin.val_last]
+      rw [ih]
       ring
 
 /-- Monomials of even total degree at most 2k, evaluated on a finite family. -/
@@ -83,7 +84,8 @@ theorem card_le_sq_of_det_sq_mem {ι : Type*} [Fintype ι]
   have heval (z : ℚ) : p.eval z =
       ∑ r ∈ Finset.range (s.card + 1), p.coeff r * z ^ r := by
     rw [Polynomial.eval_eq_sum]
-    exact Polynomial.sum_over_range' p (fun _ => zero_mul _) _ (by omega)
+    exact Polynomial.sum_over_range' p (fun _ => zero_mul _) (s.card + 1)
+      (Nat.lt_succ_of_le hpdeg)
   have hrow (i : ι) : (fun j => p.eval (detPair (v i) (v j) ^ 2)) ∈
       evenSpan v s.card := by
     have hsum : (fun j => p.eval (detPair (v i) (v j) ^ 2)) =
@@ -96,14 +98,15 @@ theorem card_le_sq_of_det_sq_mem {ι : Type*} [Fintype ι]
     apply Submodule.sum_mem
     intro r hr
     apply Submodule.smul_mem
-    exact det_pow_mem v s.card r (by omega) i
+    exact det_pow_mem v s.card r (Nat.le_of_lt_succ (Finset.mem_range.mp hr)) i
   have hdelta (i : ι) : (fun j : ι => if j = i then (1 : ℚ) else 0) ∈
       evenSpan v s.card := by
     convert hrow i using 1
     funext j
     by_cases hij : j = i
     · subst j
-      simp [p, Polynomial.eval_prod, detPair]
+      rw [show detPair (v i) (v i) = 0 by unfold detPair; ring]
+      simp [p, Polynomial.eval_prod]
     · have hm := hs i j (Ne.symm hij)
       have hn : detPair (v i) (v j) ^ 2 ≠ 0 := fun h => h0 (h ▸ hm)
       simp only [if_neg hij, p, Polynomial.eval_prod]
@@ -117,7 +120,7 @@ theorem card_le_sq_of_det_sq_mem {ι : Type*} [Fintype ι]
       simp [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, mul_ite]
     rw [hx]
     exact Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (hdelta i)
-  have hdim := Module.finrank_le_of_span_eq_top (R := ℚ) htop
+  have hdim := finrank_le_of_span_eq_top (R := ℚ) (v := evenMon v s.card) htop
   simpa [Module.finrank_fintype_fun_eq_card, card_evenIndex, evenSpan] using hdim
 
 /-- Squared determinant-level bound forces a projective collision. -/
@@ -134,7 +137,29 @@ theorem exists_det_zero_of_card_gt {ι : Type*} [Fintype ι]
   exact (not_lt_of_ge (card_le_sq_of_det_sq_mem v s h0
     (fun i j hij => hs i j hij (hne i j hij)))) hcard
 
+/-- Absolute determinant levels give the same collision bound, by squaring. -/
+theorem exists_det_zero_of_abs_levels {ι : Type*} [Fintype ι]
+    (v : ι → ℚ × ℚ) (s : Finset ℚ) (h0 : 0 ∉ s)
+    (hs : ∀ i j, i ≠ j → detPair (v i) (v j) ≠ 0 →
+      |detPair (v i) (v j)| ∈ s)
+    (hcard : (s.card + 1)^2 < Fintype.card ι) :
+    ∃ i j, i ≠ j ∧ detPair (v i) (v j) = 0 := by
+  classical
+  let t := s.image (fun a => a ^ 2)
+  have ht0 : 0 ∉ t := by
+    intro hm
+    obtain ⟨a, ha, heq⟩ := Finset.mem_image.mp hm
+    have hz : a = 0 := by simpa using heq
+    exact h0 (hz ▸ ha)
+  have hmem (i j : ι) (hij : i ≠ j) (hne : detPair (v i) (v j) ≠ 0) :
+      detPair (v i) (v j) ^ 2 ∈ t := by
+    exact Finset.mem_image.mpr ⟨|detPair (v i) (v j)|, hs i j hij hne, sq_abs _⟩
+  have hsize : t.card ≤ s.card := Finset.card_image_le
+  have hp : (t.card + 1)^2 ≤ (s.card + 1)^2 := by gcongr
+  exact exists_det_zero_of_card_gt v t ht0 hmem (lt_of_le_of_lt hp hcard)
+
 #print axioms card_le_sq_of_det_sq_mem
 #print axioms exists_det_zero_of_card_gt
+#print axioms exists_det_zero_of_abs_levels
 
 end Springer.ProjectiveCollision
