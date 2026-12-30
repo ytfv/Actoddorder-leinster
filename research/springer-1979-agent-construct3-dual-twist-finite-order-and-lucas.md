@@ -94,3 +94,56 @@ The row equation then reads
 Varying just one positive integer k_p gives ℓ(e_p)=0 for each p. This includes the unconditional single-prime-support case, since H is dense in each local factor individually.
 
 Consequently in a jointly dense finite-coordinate branch, any nontrivial global dual twist must use infinitely many primes. Finite-window private-prime assignments cannot simply stabilize to a finitely supported valuation functional. This does not handle infinite support (where uncontrolled exterior valuations may contribute), or a finite support spanning a mixed-discrete closure. It is a vanishing restriction rather than a trace-vector separation result.
+
+
+## 6. Removing joint-density assumption for finite support
+
+The actual cross-prime unboundedness result gives a stronger conclusion than §5: finite support is impossible even if some mixed local closures are discrete.
+
+Assume ℓ annihilates all actual orbit cross-ratio rows and has finite prime support S. Write c_p=ℓ(e_p) and L_p(h)=max(0,−2v_p(tr h)), the p-tree translation length of a nonparabolic determinant-one rational matrix.
+
+### 6a. Cyclic cross ratios force a linear length relation
+
+For any infinite-order h∈H, conjugate it within H if necessary so the fixed rational base vector is not an eigenvector (Zariski density avoids its at most two eigenlines). NIU makes h semisimple, and the four cyclic orbit points with exponents 0,m,2m,3m are distinct. Their cross ratio in one ordering is
+
+  r_m = u_m(tr h)^2/u_{2m}(tr h)^2 = 1/(tr(h^m))².
+
+Avoid the finitely many m at which the denominator or 1−r_m could vanish. Put t_m=tr(h^m). At p where h is hyperbolic, v_p(t_m) = m v_p(tr h) <0, so v_p(r_m)=m L_p(h), v_p(1−r_m)=0.
+
+At every remaining p∈S the cyclic closure of h is compact. Choose arbitrarily large m divisible by a common integer so all these local powers lie sufficiently near identity. Then v_p(t_m)=v_p(2) and v_p(t_m²−1)=v_p(3); this uses only fixed sufficiently small neighborhoods, not an exact limit. The row equation becomes
+
+  m A + (B+C)t_m² − C = 0,
+
+after multiplying by t_m², where A=Σ_{p∈S} c_p L_p(h), B=−2 Σ_{p bounded} c_p v_p(2), C=Σ_{p bounded} c_p v_p(3).
+
+If h is real hyperbolic, t_m² grows exponentially, forcing B+C=0 and then A=C=0. If h is real elliptic of infinite order, t_m² is bounded, so A=0; its infinitely many distinct squared traces also force B=C=0. Thus in all cases
+
+  Σ_{p∈S} c_p L_p(h)=0
+
+for every h∈H (finite-order elements have zero lengths).
+
+### 6b. The length relation forces every c_p=0
+
+We use two actual earlier facts: H is dense at every prime, and for a fixed small torsionfree compact open U_p the subgroup H∩U_p is Zariski-dense and unbounded at every q≠p (rank's mixed-closure theorem). These imply existence of a∈H hyperbolic at every prime of S, and b∈H∩U_p hyperbolic at every q∈S−{p}, for any chosen p∈S, provided S has at least two elements (single-prime support was already handled). To combine finitely many desired local hyperbolic conditions, conjugate one selected element generically within the Zariski-dense group to avoid the finitely many algebraic eigenline alignments at places where both are hyperbolic, then take a product of two sufficiently large powers. At places where one element is bounded choose its powers near identity simultaneously in the finite product of compact cyclic closures. At places where both are hyperbolic the unique double-expanding eigenprojection term in the trace dominates with nonzero coefficient. This combines their sets of hyperbolic places. Finite algebraic avoidance is valid because rational eigenlines are defined over algebraic extensions and the rational group is absolutely Zariski-dense.
+
+Conjugate b further within H∩U_p, avoiding finitely many algebraic conditions, so its expanding eigenline at each q∈S−{p} is not the repelling eigenline of a there, and at p it does not preserve the repelling eigenline of a. Choose M>0 with b^M in the domain of the p-adic logarithm and exponential; let B=log(b^M). In the a-eigenbasis at p, B₁₂≠0: b is noncentral semisimple of infinite order, and a sufficiently deep logarithm has distinct eigenvalues and the same eigenlines as b.
+
+For a matrix c∈SL₂(Q_p) consider the analytic function
+
+  f_c(z)=(b^{Mz} c)₁₁,  z∈Z_p,
+
+in that same a-eigenbasis. At a matrix c₀ with c₀,₁₁=0 and c₀,₂₁≠0, one has f_{c₀}(0)=0 and f'_{c₀}(0)=B₁₂ c₀,₂₁≠0. Hence for c sufficiently close to c₀, the p-adic implicit function theorem gives a zero z*∈Z_p of f_c near zero, with f_c not identically zero. Choose such a c in H by p-density, additionally avoiding, at each q∈S−{p}, the proper algebraic condition that the expanding-projector coefficient of (b^{Mm} c)₁₁ in the a-eigenbasis at q vanishes. These avoidances are possible simultaneously within the p-open set: the rational H intersection of any nonempty p-open set is Zariski-dense (by local density and continuity for polynomial coefficients after embedding their finite algebraic field into an algebraic closure of Q_p).
+
+Choose positive integers m_j→∞ tending p-adically to z*, not actual zeros of f_c (the simple zero is isolated). At p the valuation of α_p(m_j)=(b^{Mm_j} c)₁₁ tends to +∞. At each other q the expanding projection gives, for large m,
+
+  v_q(α_q(m)) = M m v_q(λ_{b,q}) + d_q,
+
+where λ_{b,q} is the expanding eigenvalue and d_q is a fixed constant.
+
+For each m_j, take n sufficiently large so the trace of a^n b^{Mm_j}c at every place of S is dominated by the first diagonal entry in the a-eigenbasis times the expanding eigenvalue to the nth power. The resulting L_q equals n L_q(a)−2v_q(α_q(m_j)). Apply the length relation in §6a, subtract the relation for a, and then the linear-in-m part using the relation for b (which has L_p(b)=0). What remains is
+
+  c_p v_p(α_p(m_j)) + constant = 0.
+
+Since this valuation tends to infinity, c_p=0. Repeat for every p∈S.
+
+Consequently **every finitely supported valuation functional satisfying all actual dual cross-ratio rows vanishes**, without a joint-density hypothesis. This uses the actual H cross-prime local structure. It still leaves infinite-support functionals: exterior prime valuations in the cyclic row equations then cannot be controlled by the finite-prime argument. No global trace-vector separation or actual nonstandard representation follows.
