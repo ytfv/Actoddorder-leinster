@@ -199,3 +199,14 @@ Consider \(\lambda_{\Gamma_p/P}\) with basepoint δ_P. It is fixed by P, hence b
 Now \(\ell^2(\mathrm{SL}_2(\mathbb Q)/P)\), restricted to Γ_p, contains \(\ell^2(\Gamma_p/P)\) as the invariant subspace of the base Γ_p-orbit. Weak containment passes to restriction and subrepresentation. Thus the full rational group has an explicit unitary quasi-regular representation that is not weakly contained in any ordinary adelic restriction. This disproves universal ordinary-adelic approximation even in the full rational group with no nontrivial finite-dimensional unitary reps.
 
 This countermodel P is not the hypothetical full-Springer H: it is finitely generated, real discrete, and has finite quotients. It does not disprove Springer. It establishes that any successful bridge from the specific primitive H-action to ordinary local weak containment would need additional full-uniqueness/commensuration arguments, not a blanket approximation theorem for SL₂(Q) or just NIU plus integral congruence density and p-adic density.
+
+
+## 8. C*-algebraic interpretation and exact scope of the countermodel
+
+By the Bekka–Valette restriction criterion (see [Lattices in semi-simple Lie groups, and multipliers of group C*-algebras](https://www.numdam.org/article/AST_1995__232__67_0.pdf)), the natural map from the full group C*-algebra of discrete SL₂(Q) into the multiplier algebra of its ordinary real–adelic group C*-algebra cannot be injective: §7 supplies a representation not weakly contained in the restriction of any ordinary adelic representation. Write I for this nonzero kernel. The ordinary family contains the trivial representation and a multiple of the rational left regular representation (restriction of the adelic regular representation to the discrete rational lattice), so
+\[
+I\subseteq \ker\epsilon\cap\ker\lambda.
+\]
+The same conclusion holds projectively for PSL₂(Q): adjoin −I to the Schottky subgroup P if needed, preserving NIU because the Schottky group has no noncentral parabolic elements of either trace sign. The coset action then descends to PSL₂(Q), and the same coefficient obstruction applies to restrictions from the corresponding projective ordinary adelic group. By character rigidity of PSL₂(Q), this nonzero ideal is invisible to all normalized traces on its full group C*-algebra (each trace is a convex combination of augmentation and regular trace).
+
+The countermodel here is real-discrete Schottky. It supplies no claim of a coamenable exotic primitive action; indeed finite-generated convex-cocompact real-rank-one Schottky groups have spectral gap on their real homogeneous quotient. A much narrower assertion about ordinary-local approximation of the particular full-Springer primitive action, or of a restricted amenable representation class, is not contradicted by this construction. It remains a new mathematical burden rather than a general approximation theorem.
