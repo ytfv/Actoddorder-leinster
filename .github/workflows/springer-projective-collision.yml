@@ -37,9 +37,9 @@ jobs:
           from pathlib import Path
           text=Path("/tmp/collision-axioms.txt").read_text()
           reports=re.findall(r"'([\w.']+)' depends on axioms:\s*\[([^\]]*)\]",text)
-          expected={"Springer.ProjectiveCollision."+n for n in ("card_le_sq_of_det_sq_mem","exists_det_zero_of_card_gt","exists_det_zero_of_abs_levels")}
-          assert len(reports)==3 and {n for n,_ in reports}==expected, reports
+          expected={"Springer.ProjectiveCollision."+n for n in ("card_le_sq_of_det_sq_mem","exists_det_zero_of_card_gt","exists_det_zero_of_abs_levels","conjugate_shear_of_eigenvector","integral_square_multiple","collision_conjugates_integral_shear","integral_shear_relation_of_abs_levels")}
+          assert len(reports)==7 and {n for n,_ in reports}==expected, reports
           for name, axioms in reports:
               assert {a.strip() for a in axioms.split(",") if a.strip()} <= {"propext","Classical.choice","Quot.sound"}, (name, axioms)
-          print("PASS: all three projective collision statements checked with standard axioms only.")
+          print("PASS: all seven projective collision and shear-conjugacy statements checked with standard axioms only.")
           PY
