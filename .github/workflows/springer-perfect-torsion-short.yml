@@ -4,6 +4,7 @@ on:
     branches: [research/springer-1979-quotient]
     paths:
       - 'research/springer-1979-perfect-torsion-short.py'
+      - 'research/springer-1979-perfect-torsion-full.py'
       - '.github/workflows/springer-perfect-torsion-short.yml'
   workflow_dispatch:
 permissions:
@@ -21,3 +22,4 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install sympy==1.13.3
       - run: python -u research/springer-1979-perfect-torsion-short.py
+      - run: python -u research/springer-1979-perfect-torsion-full.py
