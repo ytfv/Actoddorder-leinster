@@ -73,3 +73,26 @@ Let J act on {o}⊔L by fixing o and regular action of quotient L on complement.
 ## Remaining gap
 
 Actual G/M coamenability would imply Λ-averaged almost invariant vectors, locally free stabilizer limits, unbounded finite Λ-type degrees, balanced logarithmic drift, and matching partner escape. None contradicts established NIU geometry. No property FM′ theorem covers this discrete rank-two group from the cited literature, and no construction of actual invariant mean on residual G/M is given. Coamenability is neither proved nor disproved here.
+
+
+## 8. Quasi-regular representation is irreducible; all finite tuple actions inherit hypothetical amenability
+
+The actual π_X on ℓ²(X) is irreducible. Indeed any commuting bounded operator T is determined by Tδ_o, which lies in the M-invariant space, hence in the H-invariant line Cδ_o. Transitivity now forces T scalar. Therefore M coamenable would yield an **infinite-dimensional irreducible unitary representation of discrete SL₂(Q) weakly containing the trivial representation**. This is a useful sharpened formulation, not a contradiction: without type-I/Fell-closed-point information on this particular representation, irreducibility alone does not prohibit weak containment of another irreducible.
+
+Any net ξ_i of almost invariant unit vectors on X has \(\|\xi_i\|_\infty\to0\) uniformly over X (stronger than coordinatewise vanishing). For fixed n choose n distinct elements t_j of a root group U. Its free action guarantees distinct t_j x for every x. The differences \(|\xi_i(t_jx)-\xi_i(x)|\) are uniformly bounded by the corresponding ℓ²-defects, tending to zero. The n distinct coordinates at a near-maximal point give \(1\ge n(\|\xi_i\|_\infty-o(1))_+^2\); let n grow.
+
+For any fixed r, ξ_i^{⊗r} is almost invariant on X^r. Its squared mass on tuples with collisions is at most \(\binom r2\|\xi_i\|_\infty^2\) by the union bound on each pair of independent coordinates. Thus projecting onto the G-invariant subset of ordered pairwise distinct r-tuples and normalizing gives almost invariant unit vectors there. All these finite-tuple actions would be amenable. However each finite tuple stabilizer still contains an intersection of finitely many conjugates of Λ, hence infinite and ZD; there is no finite base for the primitive action. The stabilizer of an enumeration of all X is central, but one cannot pass finite-additive means through countably many stabilizer intersections. This pinpoints why the tensor-product action need not eventually become a free amenable action.
+
+## 9. Amenable unitary spherical representations and the missing transfer
+
+For π_X, Bekka amenability (an invariant state on B(ℓ²(X)) for conjugation by π_X(G)) is exactly coamenability: restriction to the invariant diagonal algebra ℓ∞(X) gives the mean, while almost invariant vectors yield an invariant state in the other direction. For a general cyclic M-fixed spherical representation π, amenability need not imply that M is coamenable (the trivial representation is always amenable).
+
+An exact sufficient transfer would be a Bessel bound on the orbit family v_x=π(g)v (x=gM):
+\[
+\sum_{x\in X}|\langle w,v_x\rangle|^2\le C\|w\|^2 \quad\text{for all }w.
+\]
+The analysis operator T into ℓ²(X) is then bounded equivariant and injective by cyclicity; its polar decomposition yields an isometric intertwiner U into π_X. For f∈ℓ∞(X), the unital completely positive equivariant map \(f\mapsto U^*M_fU\) sends any invariant state of π to an invariant mean on X. But any nonzero finite-Hecke-rank spherical coefficient φ in the actual primitive branch must fail this Bessel bound, since applying it at w=v would give φ∈ℓ²(X), prohibited by the prior Hecke theorem. Thus this natural frame transfer is unavailable in precisely the nondecaying branch.
+
+Moreover if π has no invariant vector, every invariant state on B(π) is singular on all compact operators: its restriction to compacts is given by a positive trace-class operator T commuting with π, by invariance. If T≠0, a positive eigenspace is a nonzero finite-dimensional invariant subspace, impossible because SL₂(Q) has no nontrivial finite-dimensional unitary representations (and π excludes trivial). Thus T=0. In particular an amenable spherical π of finite Hecke rank has an invariant state vanishing on its finite-rank Λ-fixed projection and every translated projection, despite their ranges spanning the cyclic space. No countably additive mass or nonzero normal finite-type component can be inferred from amenability.
+
+These statements concern invariant states on unitary representations; they do not identify such states with finite-dimensional characters of H.
