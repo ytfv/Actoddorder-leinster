@@ -39,3 +39,20 @@ For finite block sets one could sum the flips to obtain a transfer homomorphism.
 Classification of projectively transitive subgroups of PGL₂(K) over infinite fields is itself part of Kourovka problem 11.70 (Neumann–Praeger). Zyubin's 2007 abstract explicitly treats classification for locally finite fields, not Q (https://www.pdmi.ras.ru/EIMI/2007/DKF/abs2.pdf, printed pp. 180–182). Finite-field Singer/dihedral classification cannot simply be imported into the rational case. The explicit integral Neumann-type example in the preceding note has trivial projective point stabilizers and does not settle this split-stabilizer branch.
 
 The stronger relative Γ-orbit criterion in the preceding note still applies: under Springer, every H-orbit must split into infinitely many Γ-orbits. No implication from projective transitivity, this block pairing, perfectness or no finite quotients to bounded relative orbit count or a large W has been obtained here.
+
+
+## Finite-dimensional semisimple permutation-function modules remain compatible with Springer
+
+Suppose additionally H satisfies the Springer irreducible-representation hypothesis, so its irreducibles are the symmetric powers V_n=Sym^n(C²). Let F=Fun(P¹(Q),C) be all complex functions, with the natural permutation representation (h·f)(x)=f(h⁻¹x). Transitivity identifies the rational points with H/H_x.
+
+Evaluation at the base line gives an elementary Frobenius reciprocity isomorphism
+
+Hom_H(V_n,F) ≅ (V_n^*)^{H_x}.
+
+Explicitly a fixed functional ℓ determines the intertwiner v↦f_v with f_v(hx)=ℓ(h⁻¹v), well-defined because ℓ is H_x-fixed. Conversely evaluation of an intertwiner at x gives such a functional.
+
+Because H_x contains a noncentral rational split element of infinite order, its Zariski closure is the split torus T. Hence the fixed-space dimension is one when n is even (its zero-weight line) and zero when n is odd. Thus the finite-dimensional simple submodules of F, and their multiplicities, are exactly those expected for polynomial functions on the algebraic homogeneous space SL₂/T. This is compatible with the Springer hypothesis, not a source of an extra simple representation.
+
+The partner involution τ induces an H-commuting involution of F, by f↦f∘τ. On the unique copy of V_n for n even, its scalar is (−1)^{n/2}: the element j swapping the base split eigenspaces acts on the zero-weight monomial X^{n/2}Y^{n/2} by this scalar, since its two off-diagonal entries have product −1. In particular the matching does not force an additional simple constituent merely by splitting the permutation representation into its ± eigenspaces.
+
+This calculation concerns the semisimple finite-dimensional submodules only; no complete reducibility of arbitrary H-modules is assumed. It pinpoints why the obvious finite-dimensional functions of the rational projector section do not contradict uniqueness.
