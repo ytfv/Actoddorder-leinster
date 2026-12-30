@@ -322,3 +322,62 @@ Take a regular neighborhood P of the finite immersed graph of γ (use a generic 
 **Finite place.** Again projectivize. A discrete rational K acts on the locally finite Bruhat–Tits tree with finite cyclic vertex stabilizers of orders 1,2,3, finite graph quotient of its minimal tree, and finite edge stabilizers. Give each finite vertex stabilizer its faithful free action on six points (order two: three transpositions; order three: two three-cycles); edge restrictions have the same free permutation type at the two ends. Choose intertwiners in S₆ along a maximal tree and for HNN edges as needed. This supplies a homomorphism into S₆ injective on all vertex groups, so its kernel H is torsion-free normal of index≤720 (all torsion fixes a vertex). H acts freely on the tree and is free. The fixed h^720! lies therein; being infinite order, it is hyperbolic for this discrete tree action. In a free basis obtained from a spanning tree of the quotient graph, its cyclic word length is bounded by its tree translation length, which is −2v_p(tr(h^720!)) for rational determinant-one representative. Hence p lies in the fixed finite denominator support of that trace, and the lengths are uniformly bounded over all possible p. The explicit free/RAAG finite-quotient bound above supplies a bounded quotient of H detecting that power; taking the normal core of its kernel in K gives a uniform finite quotient of K detecting h. This completes the theorem.
 
 Consequently an ascending sequence of finitely generated NIU rational groups, each discrete in some completion (possibly varying), cannot exhaust a group with no nontrivial finite quotients: fix a hyperbolic h and use uniformly bounded finite quotient orders to obtain compatible nontrivial finite maps by König's lemma (regard all finite images as permutations in one fixed symmetric group). The remaining case of stages simultaneously nondiscrete at every unbounded completion is not addressed.
+
+## 19. No nontrivial rational representation of any direct cyclic commutator group
+
+This is a new infinite family of balanced perfect presentations excluded exactly; it does not exclude all finitely generated perfect subgroups of SL₂(Q).
+
+**Theorem.** For every positive integer n the group
+[
+G_n=\langle a_i\ (i\in\mathbb Z/n): a_i=[a_{i+1},a_{i+2}]\rangle
+]
+has no nontrivial homomorphism to SL₂(Q). The same holds for a_i=[a_{i+r},a_{i+2r}] for arbitrary integer r, by splitting the indices into cycles of addition by r.
+
+**Proof.** Let A_i be the images, x_i=tr A_i, y_i=x_i−2. Any two consecutive A_i generate the entire image K by applying the relations backwards; K is perfect since each generator is a commutator. For matrices X,Y and Z=[X,Y], Cayley–Hamilton gives tr(XZ)=tr X(tr Z−1), tr(YZ)=tr Y (for the second, cyclically reduce the product; for the first use tr(XZ)+tr(XZ⁻¹)=tr X tr Z and tr(XZ⁻¹)=tr X). Thus
+
+    tr(A_i A_{i+1}) = x_{i+1}(x_i−1),
+    tr(A_i A_{i+2}) = x_{i+2}.
+
+Substituting the adjacent product trace into Fricke's commutator identity yields
+[
+x_i=x_{i+1}^2+(2-x_{i+1})x_{i+2}^2-2.
+]
+Equivalently,
+[
+y_i=y_{i+1}(y_{i+1}-y_{i+2}^2-4y_{i+2}).\tag{1}
+]
+If any y_i=0, (1) propagates zero backwards throughout the finite cycle. Then adjacent traces and their product trace are all 2, so the consecutive pair is reducible (Fricke criterion) and the perfect solvable image is trivial. Assume therefore all y_i≠0.
+
+Substitute (1) at i+1 into the factor at i to obtain the second **exact** identity
+[
+y_i=-y_{i+1}y_{i+2}(y_{i+3}+2)^2
+   =-y_{i+1}y_{i+2}x_{i+3}^2.\tag{2}
+]
+In particular all x_i≠0.
+
+Fix a finite prime p, put v=v_p and e=v_p(2)∈{0,1}. Suppose some y_j has negative valuation, and choose j with v(y_j)=−M minimal (M>0). In (1) at j−2, the square y_j² is the unique smallest-valuation term inside the parentheses: v(y_j²)=−2M whereas v(y_{j−1})≥−M and v(4y_j)≥−M. Therefore v(y_{j−2})=v(y_{j−1})−2M, implying v(y_{j−1})≥M.
+
+We now have an index i such that v(y_i)=−m<0, v(y_{i−1})≥0, initially i=j,m=M. Apply (1) at i−1. Its parenthesized factor has valuation v(y_{i−1})+m>0. Since the term y_i has valuation −m, cancellation requires y_{i+1}²+4y_{i+1} to have exactly valuation −m. This forces v(y_{i+1})<0, where the square uniquely dominates the linear term, so v(y_{i+1})=−m/2. Thus m is even and m≥2.
+
+Equation (2) at i−1 now gives
+[
+2v(x_{i+2})=v(y_{i-1})+3m/2\ge3m/2.
+]
+Hence v(x_{i+2})>e, whence v(y_{i+2})=v(x_{i+2}−2)=e. Equation (2) at i gives
+[
+-m=-m/2+e+2v(x_{i+3}),
+qquad v(x_{i+3})=-m/4-e/2<0.
+]
+Therefore v(y_{i+3})=−m' where m'=m/4+e/2 is a positive integer strictly less than m (m≥2,e≤1). Also v(y_{i+2})=e≥0. Replace i by i+3 and m by m', repeating the same argument indefinitely around the cycle. This gives a strictly decreasing sequence of positive integers, contradiction.
+
+Consequently every x_i is integral at every p (only p=2 is needed). The adjacent product trace x_{i+1}(x_i−1) is also integral. The Fricke trace ring of a two-generator SL₂ group then gives all word traces integral. If K is reducible it is solvable and perfect, hence trivial. Otherwise choose four group matrices forming a Q-basis of M₂(Q); the trace pairing is nondegenerate, so all word matrices have coefficients in the inverse trace Gram matrix applied to integral vectors. This gives uniformly bounded rational denominators in the standard basis. The lattice Z-span of K·Z² is therefore finitely generated, rank two, and invariant under K. Conjugate it to Z², so K≤SL₂(Z). But that group has no nontrivial perfect subgroup: projectively its subgroups are free products of cyclic groups of orders 2,3 and free groups, by Kurosh's theorem, and any nontrivial such group has nontrivial abelianization; the central kernel is abelian. Hence K=1. ∎
+
+Alternatively run valuation descent only at p=2, obtain boundedness by the same trace-pairing argument over Q₂, and use that the integral group SL₂(Z₂) is prosolvable (finite reductions and p-group congruence kernels). A perfect subgroup maps trivially to each finite solvable quotient, hence is trivial.
+
+The step-r form decomposes into gcd(n,r) disjoint generator cycles with these same presentations, so each cycle's image is trivial. No assumption of torsion-freeness, absence of unipotents or finite presentability beyond the displayed relation is needed in the theorem.
+
+### Auxiliary perfect-group restrictions and literature search
+
+A nontrivial perfect subgroup of SL₂(Q) must be unbounded in both SL₂(Q₂) and SL₂(Q₃): if bounded, conjugate it into the corresponding integral compact group, all of whose congruence quotients are solvable. A perfect image in any such quotient is trivial; the intersection of congruence kernels is identity. Thus perfect source groups with Serre FA have no nontrivial rational two-dimensional image. (This excludes, for example, perfect closed non-Haken irreducible 3-manifold groups via the tree-action/essential-surface criterion.) For a finite graph of nontrivial finitely generated free or abelian groups with cyclic edges, perfectness forces the underlying graph to be a tree, but each vertex contributes at least one rational H₁ dimension and each cyclic edge kills at most one; hence b₁≥1. The generic malnormal cyclic HNN/amalgam constructions cannot by themselves produce a finitely generated perfect group; a new kind of coupling is necessary.
+
+Searches for finitely generated perfect NIU rational subgroups did not yield a certified construction. Nearby known examples of NIU perfect groups over other fields include closed hyperbolic integral homology 3-sphere groups in SL₂(C), but their geometric characters are not rational; nonsplit quaternionic arithmetic groups also cannot directly give split rational embeddings. The theorem above rules out the simplest family of direct cyclic commutator recipes. It does not settle whether other rational perfect NIU subgroups exist.
