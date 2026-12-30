@@ -47,3 +47,12 @@ The continuant growth bound can be improved without any search. For u=|n|≥2, t
 For u=2 this is 1+sqrt2 < (27/20)^3; for u=3, (3+sqrt13)/2 < (27/20)^4; direct squaring verifies both. For u≥3, λ(u+1)<λ(u)+1 (difference of square roots <1), hence λ(u+1)/λ(u)<1+1/λ(u)<4/3<27/20. Induction gives the asserted inequality.
 
 Consequently product |K_i|≤(27/20)^(T+k). Exact integer arithmetic gives 27^47 < 1,776,889·20^47, so the required product divisibility by (31·43)^2 forces T+k≥48. (No floating-point logarithms used; the inequality can be checked simply by integer power.) Combining with j≥4 as above yields final W≥3(48+4)=156. Hence original projective extra relation length L≥78. Every new relation of length≤77 is therefore excluded by the proven inequalities. The result concerns actual scalar relations; no conclusion that all arbitrary-length words are nonparabolic or that K has full Springer properties.
+
+
+## Endpoint norm and separate prime charges: length at least 81
+
+For a high syllable with k≥1 internal gaps, improve the bound by estimating the first row of the first companion matrix separately. Its Euclidean norm is sqrt(n²+1). Put q=27/20. For all integers u≥2,
+  sqrt(u²+1) < (24/25) q^(u+1).
+At u=2 and3 verify by exact squaring; for u≥3 the ratio of successive square roots is <(u+1)/u≤4/3<q, so induction. The other factors still have operator norm ≤q^(u+1). Thus |K|<(24/25)q^c for each high syllable of cost c=Σ_internal (|n_i|+1) within that syllable.
+
+Charge EACH bad prime occurrence separately. A syllable bad at31 alone has cost c≥12 because 24·27^11 <31·25·20^11. One bad at43 alone has c≥13 since 24·27^12 <43·25·20^12. One bad at BOTH has cost at least25, because 24·27^24 <1333·25·20^24. All are exact integer power inequalities. Hence a bad syllable costs at least 12 times its 31-indicator PLUS 13 times its 43-indicator, whether or not the prime failures are on the same syllables. At least two occurrences of each were proved by the local closed-path criterion. Summing gives T+k≥2·12+2·13=50. With j≥4 the final W≥3(50+4)=162, so original L≥81. Thus all additional projective relations through length80 are excluded by exact general inequalities. This replaces the weaker length78 bound; all previous criteria remain useful separately.
