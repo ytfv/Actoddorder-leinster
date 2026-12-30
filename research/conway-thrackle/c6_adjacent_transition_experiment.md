@@ -17,3 +17,15 @@ For fixed C6 pattern 3, 9,924 adjacent ordered ordinary route pairs are compatib
 The fixed cyclic root rotation is [A0,A5,B0,Blast]. Reflect the sphere and simultaneously reverse both cyclic lobe orientations about the root. Reflection reverses the cyclic root order, and label reversals swap both pairs, restoring the required rotation. On A edge labels i→5−i, reverse the full A crossing word and relabel each crossing; crossing sign bits transfer unchanged, because both oriented strands reverse, sorted labels reverse, and sphere orientation reverses (the last two sign flips cancel). The resulting involution on the existing 16 signed C6 patterns is (0 5)(1 4)(2 9)(3 8)(6 13)(7 12)(10 15)(11 14). Thus only representatives 0,1,2,3,6,7,10,11 need be examined for a complete C6-lobe exclusion; no claim of further symmetry reductions.
 
 The stronger formula does not prove unrestricted Conway and takes no new frontier case as excluded unless actually solved.
+
+## Actual bounded frontier outcomes
+- 6+18 pattern 3, two-B-only four-strand relaxation plus exact adjacent masks and shared-face consistency: 77,001 vars / 1,444,633 clauses; native Z3 SAT in 11.245s, 4,695 conflicts. This is not a drawing.
+- 6+18 pattern 3, full four-strand model plus both strengthenings: 189,376 vars / 2,936,876 clauses; native Z3 timed out in 120.71s, 48,423 conflicts. No verdict.
+
+## Forced proper-chord refinement
+`c6_forced_chord_exact.js` introduces exact route-group indicators for interior proper chords specified by ordered A-face boundary darts. For two independent B edges, consider an active proper chord on each in the same A face. If their four boundary darts are distinct and alternate on the face boundary, the actual proper chords must meet, by the Jordan curve theorem. The only permitted intersection of the two original B edges is their prescribed mutual crossing. Consequently that crossing must lie between the two endpoint A crossings on each of the two B edges; four conditional order clauses assert those comparisons. Distinct darts ensure alternation is independent of within-segment mixed order. No clause is generated when darts coincide or when they do not alternate. This is sound, incomplete proper-chord parity strengthening.
+
+- 6+6 pattern 0 full model generated with forced chords: 10,262 vars / 203,411 clauses; 770 chord types, 15,984 forced-chord clauses (not solved).
+- 6+18 pattern 3, two-B-only relaxation plus all three strengthenings: 79,991 vars / 1,791,561 clauses; native Z3 SAT in 8.015s, 5,177 conflicts. Thus even this significantly strengthened relaxation does not rule out the frontier.
+
+No solver process remains running. 8+16 and 10+14 not tested in this run. For the next attempt, use exact proper-chord parity, including shared-dart order cases and nonalternation; alternatively generate clauses lazily from relaxed SAT models. Avoid simply rerunning the same full pattern3 formula.
