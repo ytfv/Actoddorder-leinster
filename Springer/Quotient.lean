@@ -13,6 +13,8 @@ infinite family of distinct traces using a 2-adic argument. Eigenvalue interpola
 then excludes all nontrivial finite images. Finally `difference_span`
 proves additive generation over the integers for each fixed nonidentity
 image element. The single-element trace equations remain unresolved.
+`quotient_iff_commutator` restates them as one commutator of trace three
+with an element of trace two.
 -/
 
 namespace Springer
@@ -3544,4 +3546,214 @@ theorem difference_span (h : SpringerProperty G) {ρ : G →* CM 2} (hi : Irred 
   exact ⟨q, AddSubgroup.subset_closure ⟨a, hq⟩, he⟩
 
 #print axioms difference_span
+end Springer
+
+namespace Springer.TraceLaw
+noncomputable section
+variable {G : Type*} [Group G] {R : Type*} [CommRing R] {t : G → R}
+
+/-! ## Trace-two elements
+
+Along the powers of an element `u` of trace two, the trace of `u ^ n * a` is
+an affine function of `n`. Its slope `t (u * a) - t a` determines the trace of
+the commutator of `u` and `a`, and of the product of `u` with a conjugate of
+itself. Only the three trace identities are used. -/
+
+lemma shear_step (ht : TraceLaw t) {u : G} (hu : t u = 2) (b : G) :
+    t (u * (u * b)) - t (u * b) = t (u * b) - t b := by
+  have e := ht.skein u (u * b)
+  rw [inv_mul_cancel_left, hu] at e
+  linear_combination e
+
+lemma shear_progression (ht : TraceLaw t) {u : G} (hu : t u = 2) (a : G) (n : ℕ) :
+    t (u ^ n * a) = t a + n * (t (u * a) - t a) := by
+  have d (k : ℕ) : t (u ^ (k+1) * a) - t (u ^ k * a) = t (u * a) - t a := by
+    induction k with
+    | zero => simp
+    | succ k ih =>
+      have e := shear_step ht hu (u ^ k * a)
+      have h₁ : u * (u ^ k * a) = u ^ (k+1) * a := by rw [← mul_assoc, ← pow_succ']
+      have h₂ : u * (u ^ (k+1) * a) = u ^ (k+1+1) * a := by rw [← mul_assoc, ← pow_succ']
+      rw [h₁, h₂] at e
+      rw [e, ih]
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [Nat.cast_succ]
+    linear_combination d n + ih
+
+lemma shear_power (ht : TraceLaw t) {u : G} (hu : t u = 2) (n : ℕ) : t (u ^ n) = 2 := by
+  simpa [ht.one, hu] using shear_progression ht hu 1 n
+
+lemma shear_inverse (ht : TraceLaw t) {u : G} (hu : t u = 2) (a : G) :
+    t (u⁻¹ * a) - t a = -(t (u * a) - t a) := by
+  have e := ht.skein u a
+  rw [hu] at e
+  linear_combination e
+
+lemma shear_commutator (ht : TraceLaw t) {u : G} (hu : t u = 2) (a : G) :
+    t (u * a * u⁻¹ * a⁻¹) = 2 + (t (u * a) - t a) ^ 2 := by
+  rw [ht.fricke, hu]
+  ring
+
+lemma shear_conjugate (ht : TraceLaw t) {u : G} (hu : t u = 2) (a : G) :
+    t (u * (a * u * a⁻¹)) = 2 - (t (u * a) - t a) ^ 2 := by
+  have e := ht.skein u (a * u * a⁻¹)
+  rw [ht.conj, hu] at e
+  have hc := shear_commutator ht (u := u⁻¹) (by rw [ht.inv, hu]) a
+  rw [inv_inv, shear_inverse ht hu a] at hc
+  have eq : u⁻¹ * (a * u * a⁻¹) = u⁻¹ * a * u * a⁻¹ := by simp only [mul_assoc]
+  rw [eq, hc] at e
+  linear_combination e
+
+end
+end Springer.TraceLaw
+
+namespace Springer
+open Matrix hiding J
+noncomputable section
+variable {G : Type*} [Group G]
+
+/-! ## The criterion as a single commutator
+
+For `χ u = 2` put `s = χ (u * a) - χ a`. Then `χ [u, a] = 2 + s ^ 2` and
+`χ (u * a u a⁻¹) = 2 - s ^ 2`, where the second element has order six when
+`s = ± 1`. The unit pair asks for `s = 1`, so the quotient exists exactly
+when some commutator with a trace-two element has trace three. A nonidentity
+trace-two element only gives `s ≠ 0`. -/
+
+lemma shear_traces (h : SpringerProperty G) (ρ : G →* CM 2) {u : G}
+    (hu : (ρ u).trace = 2) (a : G) :
+    (ρ (u * a * u⁻¹ * a⁻¹)).trace = 2 + ((ρ (u * a)).trace - (ρ a).trace) ^ 2 ∧
+    (ρ (u * (a * u * a⁻¹))).trace = 2 - ((ρ (u * a)).trace - (ρ a).trace) ^ 2 :=
+  ⟨(complex_law h ρ).shear_commutator (u := u) hu a,
+   (complex_law h ρ).shear_conjugate (u := u) hu a⟩
+
+theorem unit_pair_iff_commutator (h : SpringerProperty G) (ρ : G →* CM 2) :
+    UnitPair ρ ↔ ∃ u a : G, (ρ u).trace = 2 ∧ (ρ (u * a * u⁻¹ * a⁻¹)).trace = 3 := by
+  have ht := complex_law h ρ
+  constructor
+  · rintro ⟨u, a, hu, hd⟩
+    refine ⟨u, a, hu, ?_⟩
+    rw [(shear_traces h ρ hu a).1, hd]
+    norm_num
+  · rintro ⟨u, a, hu, hc⟩
+    rw [(shear_traces h ρ hu a).1] at hc
+    have hs : ((ρ (u * a)).trace - (ρ a).trace - 1) *
+        ((ρ (u * a)).trace - (ρ a).trace + 1) = 0 := by
+      linear_combination hc
+    rcases mul_eq_zero.mp hs with h₁ | h₁
+    · exact ⟨u, a, hu, by linear_combination h₁⟩
+    · have hv : (ρ u⁻¹).trace = 2 := (ht.inv u).trans hu
+      refine ⟨u⁻¹, a, hv, ?_⟩
+      have e : (ρ (u⁻¹ * a)).trace - (ρ a).trace = -((ρ (u * a)).trace - (ρ a).trace) :=
+        ht.shear_inverse (u := u) hu a
+      linear_combination e - h₁
+
+/-- Kourovka 19.79 for `G` is equivalent to finding one commutator of trace
+    three with an element of trace two. -/
+theorem quotient_iff_commutator (h : SpringerProperty G) {ρ : G →* CM 2} (hi : Irred ρ) :
+    (∃ N : Subgroup G, ∃ _ : N.Normal, Nonempty (G ⧸ N ≃* S)) ↔
+      ∃ u a : G, (ρ u).trace = 2 ∧ (ρ (u * a * u⁻¹ * a⁻¹)).trace = 3 :=
+  (quotient_iff_unit_pair h hi).trans (unit_pair_iff_commutator h ρ)
+
+/-- Equivalently, a trace-two element times a conjugate of itself has
+    trace one, so its image has order six. -/
+theorem quotient_iff_order_six (h : SpringerProperty G) {ρ : G →* CM 2} (hi : Irred ρ) :
+    (∃ N : Subgroup G, ∃ _ : N.Normal, Nonempty (G ⧸ N ≃* S)) ↔
+      ∃ u a : G, (ρ u).trace = 2 ∧ (ρ (u * (a * u * a⁻¹))).trace = 1 := by
+  rw [quotient_iff_commutator h hi]
+  constructor
+  · rintro ⟨u, a, hu, hc⟩
+    obtain ⟨h₁, h₂⟩ := shear_traces h ρ hu a
+    exact ⟨u, a, hu, by linear_combination h₂ + h₁ - hc⟩
+  · rintro ⟨u, a, hu, hc⟩
+    obtain ⟨h₁, h₂⟩ := shear_traces h ρ hu a
+    exact ⟨u, a, hu, by linear_combination h₁ + h₂ - hc⟩
+
+/-- The excess of the commutator trace over two only has to be the
+    reciprocal of a square: a power of the trace-two element rescales it. -/
+theorem quotient_iff_reciprocal_square (h : SpringerProperty G) {ρ : G →* CM 2}
+    (hi : Irred ρ) :
+    (∃ N : Subgroup G, ∃ _ : N.Normal, Nonempty (G ⧸ N ≃* S)) ↔
+      ∃ (u a : G) (m : ℕ), 0 < m ∧ (ρ u).trace = 2 ∧
+        (ρ (u * a * u⁻¹ * a⁻¹)).trace = 2 + 1 / (m : ℂ) ^ 2 := by
+  rw [quotient_iff_commutator h hi]
+  have ht := complex_law h ρ
+  constructor
+  · rintro ⟨u, a, hu, hc⟩
+    refine ⟨u, a, 1, one_pos, hu, ?_⟩
+    rw [hc]
+    norm_num
+  · rintro ⟨u, a, m, hm, hu, hc⟩
+    have hum : (ρ (u ^ m)).trace = 2 := ht.shear_power (u := u) hu m
+    refine ⟨u ^ m, a, hum, ?_⟩
+    have hp : (ρ (u ^ m * a)).trace =
+        (ρ a).trace + m * ((ρ (u * a)).trace - (ρ a).trace) :=
+      ht.shear_progression (u := u) hu a m
+    rw [(shear_traces h ρ hum a).1, hp]
+    rw [(shear_traces h ρ hu a).1] at hc
+    have hm' : (m : ℂ) ≠ 0 := by exact_mod_cast hm.ne'
+    have hs : ((ρ (u * a)).trace - (ρ a).trace) ^ 2 = 1 / (m : ℂ) ^ 2 := by
+      linear_combination hc
+    have hq : ((m : ℂ) * ((ρ (u * a)).trace - (ρ a).trace)) ^ 2 = 1 := by
+      rw [mul_pow, hs, mul_one_div, div_self (pow_ne_zero 2 hm')]
+    linear_combination hq
+
+/-- A trace-two element acts nontrivially exactly when some commutator with
+    it has trace different from two. -/
+theorem nontrivial_iff_commutator (h : SpringerProperty G) {ρ : G →* CM 2} (hi : Irred ρ)
+    {u : G} (hu : (ρ u).trace = 2) :
+    ρ u ≠ 1 ↔ ∃ a : G, (ρ (u * a * u⁻¹ * a⁻¹)).trace ≠ 2 := by
+  constructor
+  · intro hne
+    obtain ⟨τ, a, he, h₀, h₁, h₂, hc, _, ha⟩ := adapted_basis h hi u hne hu
+    refine ⟨a, ?_⟩
+    have eq : (τ (u * a)).trace - (τ a).trace = τ u 0 1 * τ a 1 0 := by
+      simp [Matrix.trace, Matrix.diag, Matrix.mul_apply, Fin.sum_univ_two, h₀, h₁, h₂]
+    rw [he.trace_eq, he.trace_eq, ha, mul_one] at eq
+    rw [(shear_traces h ρ hu a).1, eq]
+    intro e
+    apply hc
+    have hz : τ u 0 1 * τ u 0 1 = 0 := by linear_combination e
+    exact mul_self_eq_zero.mp hz
+  · rintro ⟨a, ha⟩ hne
+    apply ha
+    have hinv : ρ u⁻¹ = 1 := by
+      have e : ρ u⁻¹ * ρ u = 1 := by rw [← map_mul, inv_mul_cancel, map_one]
+      rwa [hne, mul_one] at e
+    have hone : ρ (u * a * u⁻¹ * a⁻¹) = 1 := by
+      simp only [map_mul, hne, hinv, one_mul, mul_one]
+      rw [← map_mul, mul_inv_cancel, map_one]
+    rw [hone]
+    norm_num [Matrix.trace, Matrix.diag, Fin.sum_univ_two]
+
+/-- The open step in trace form: a nonidentity unipotent in the image is the
+    same as a commutator with a trace-two element whose trace is not two. -/
+theorem unipotent_iff_commutator (h : SpringerProperty G) {ρ : G →* CM 2} (hi : Irred ρ) :
+    (∃ u : G, ρ u ≠ 1 ∧ (ρ u).trace = 2) ↔
+      ∃ u a : G, (ρ u).trace = 2 ∧ (ρ (u * a * u⁻¹ * a⁻¹)).trace ≠ 2 := by
+  constructor
+  · rintro ⟨u, hne, hu⟩
+    obtain ⟨a, ha⟩ := (nontrivial_iff_commutator h hi hu).mp hne
+    exact ⟨u, a, hu, ha⟩
+  · rintro ⟨u, a, hu, ha⟩
+    exact ⟨u, (nontrivial_iff_commutator h hi hu).mpr ⟨a, ha⟩, hu⟩
+
+/-- For a trace-two element the commutator trace exceeds two by the square
+    of a rational number. The quotient needs that number to be `± 1 / m`. -/
+theorem commutator_excess_square (h : SpringerProperty G) {ρ : G →* CM 2} (hi : Irred ρ)
+    {u : G} (hu : (ρ u).trace = 2) (a : G) :
+    ∃ s : ℚ, (ρ (u * a * u⁻¹ * a⁻¹)).trace = 2 + (s : ℂ) ^ 2 := by
+  obtain ⟨x, hx⟩ := rational_trace h hi (by decide) (u * a)
+  obtain ⟨y, hy⟩ := rational_trace h hi (by decide) a
+  refine ⟨x - y, ?_⟩
+  rw [(shear_traces h ρ hu a).1, Rat.cast_sub, hx, hy]
+
+#print axioms quotient_iff_commutator
+#print axioms quotient_iff_order_six
+#print axioms quotient_iff_reciprocal_square
+#print axioms unipotent_iff_commutator
+#print axioms commutator_excess_square
+end
 end Springer
