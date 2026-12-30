@@ -34,3 +34,15 @@ Indeed take the infinite finite-alphabet group-shift factor Y constructed above.
 Moreover α on Z is expansive by Glöckner–Raja, *Expansive automorphisms of totally disconnected locally compact groups*, arXiv:1312.5875, Theorem A (expansiveness passes to quotients by invariant closed normals). Take an expansive open subgroup in Z and its finite annihilator in the discrete Pontryagin dual V=Z^∧, an F_p-vector space. The shifts of that finite annihilator span V: their common annihilator is exactly the trivial intersection of all iterates of the expansive subgroup. Thus V is a finitely generated module over R=F_p[t,t⁻¹], where multiplication by t implements the dual shift. This ring is a PID; a finitely generated torsion R-module is finite-dimensional over F_p (nonzero Laurent polynomial quotients are finite-dimensional). Since Z is infinite, V is infinite, so the free summand has rank at least one. Choose a split R-linear embedding R↪V. Pontryagin duality gives a continuous equivariant quotient Z↠R^∧=C_p^Z with bilateral shift.
 
 The epimorphism W↠Y induces W/Φ(W)↠Y/Φ(Y) (commutator and pth-power images generate the Frattini subgroups by closure), so compose to obtain the asserted quotient. In particular α acts with entropy at least log p on W/Φ(W), without assumptions that W is topologically finitely generated or its Frattini quotient is a priori expansive. This establishes an actual modular infinite-dimensional representation with an unrestricted shift factor for every active hyperbolic lift. It provides no bounded-dimensional quotient of the rational group H; converting this specific dynamical modular obstruction to a finite-dimensional detector remains open.
+
+
+## Exact entropy dichotomy for the whole automorphism envelope
+
+The reverse half of the characterization also holds. If all coordinates of αK have bounded cyclic powers (tree-elliptic elements, including unipotents), their joint cyclic closure in L/K is compact. The preimage of this closure in L is compact since K is compact and the quotient is a proper map. Hence r(α) has relatively compact powers on W. For each open normal U⊲W its orbit under that compact closure is finite, because the stabilizer of U in Aut(W) is open. Intersect the orbit to obtain an α-invariant open normal inside U. The resulting invariant basis proves zero entropy.
+
+Every element of PSL₂(Q_p) is either bounded-cyclic or hyperbolic on its Bruhat–Tits tree; bounded cyclicity is equivalent to p-integrality of the trace of either SL₂ lift. Thus
+
+    h_top(r(α))=0 ⇔ every active local coordinate has integral trace,
+    h_top(r(α))≥log 2 otherwise.
+
+For rational H's automorphism action this identifies the zero-entropy set exactly with its elements whose rational traces are integral at every active prime. In the pro-p case the same dichotomy holds even on W/Φ(W), using the Bernoulli shift quotient above for the positive side and functoriality for the zero side. This is not a finite-dimensional character and does not contradict trace-rigidity by itself.
