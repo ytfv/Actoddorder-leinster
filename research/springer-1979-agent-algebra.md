@@ -422,3 +422,32 @@ Combining the two yields
 The last term is positive since z<−1 or z>2. Hence r(1−r)>0 and 0<r<1. But r=tr(DA) is the trace of a product of trace-one real elliptic matrices, which is necessarily ≤−1 or ≥2 by the elliptic half-angle formula. Contradiction. □
 
 This excludes that entire four-relator pattern, beyond merely a sample numerical grid. Other sign patterns, longer constraints and additional generators have not been classified.
+
+## Exact full-rank exclusion through four torsion syllables (three order-three generators)
+
+There is a stronger finite classification of the perfect-presentation skeleton for three projective order-three generators. Choose trace-one lifts and Fricke coordinates x=tr(AB), y=tr(AC), z=tr(BC), t=tr(ABC). Assume at least three independent mod-3 exponent vectors are imposed by projective involution constraints on cyclically reduced words of syllable length three or four. These are exactly the quadratic torsion relators that could kill the three-generator C₃-abelianization using only such short torsion constraints; cubic (order-three) word relators contribute no mod-3 relation.
+
+Relations involving only two noncommuting torsion generators cannot help in this length range: length two is excluded by the elliptic product formula; a reduced length-four word either is the square of such a pair product or is a product of two conjugate torsion elements. A projective order-two product of distinct order-three centers is impossible. For length four with all three generators, one generator repeats; opposite signs of the repeated generator make the word a product of two conjugate order-three elements, again impossible for projective order two. Repeated same signs give exactly 12 canonical cyclic/inverse classes; length-three words give 8, so there are 20 trace-zero polynomials in all.
+
+For a transparent analytic subcase, normalize one order-two word to tr(ABC)=t=0. A four-syllable trace-zero relation with repeated A, same sign, and signs of B,C respectively ++, +−, −+, −− gives the equations
+
+    z=1−xy,  z=x(1−y),  z=y(1−x),  z=x+y−xy.
+
+The first substituted in Fricke at t=0 yields x²+y²−x−y−1=0, impossible over the real trace ranges. The last exponent vector is proportional to that of ABC modulo 3, so cannot contribute independent rank. In the second case Fricke becomes
+
+    (2−y)(x²−x)+y²−y−1=0,
+
+forcing y>2 (otherwise y≤−1 or y=2 and the expression is positive). Thus each mixed sign relation identifies an opposite-orientation pair given by the repeated generator and the inverse single generator. Its mod-3 exponent vector has just one positive position, the other single generator.
+
+Two independent mixed constraints with the ABC constraint therefore require distinct such positive positions and two distinct positive trace pairs sharing the minority-oriented generator. Relabel the majority pair trace x≤−1, other two y,z>2. The constraints are one from each pair
+
+    y=x(1−z) or x=y(1−z),
+    z=x(1−y) or x=z(1−y).
+
+Both first choices give y=z=x/(1+x), and Fricke yields x⁴+2x³−2x²−5x−1=0, impossible rationally by the monic rational-root test (±1 both fail). Mixed first/second choices give y=z(1−z)/(1+z(1−z))∈(1,2), impossible when z>2 (or the symmetric contradiction). Both second choices give y=z, x=y(1−y), and Fricke yields −y³+4y²−3y−1=0, likewise with no rational root. Thus a single length-three involution word plus two independent length-four involution words is impossible rationally. (Two length-three plus one length-four can similarly be reduced to x³+x²−2x−1=0.)
+
+For the entire 20-word list, the script [springer-1979-perfect-torsion-full.py](springer-1979-perfect-torsion-full.py) enumerates every triple whose exponent vectors have rank three modulo 3, computes the exact Fricke-constrained Gröbner basis, and recursively enumerates rational roots in zero-dimensional lexicographic bases. It excludes nonreal pair trace ranges and characters with a nonsplit rational quaternion algebra; for the latter criterion, a noncommuting trace-one pair A,C has algebra (-3,4(y−2)(y+1)/3), so any odd valuation at an inert prime modulo 3 precludes splitting. The commuting pair exceptional values are retained in the filter.
+
+**Verified CI run 52690719638:** all 500 rank-three combinations, no positive-dimensional branches, and ZERO real rational split character points. The simpler subcase script [springer-1979-perfect-torsion-short.py](springer-1979-perfect-torsion-short.py) likewise returns zero points.
+
+Therefore no three rational projective order-three generators can acquire full mod-3 rank from order-two torsion constraints of syllable length at most four. Any perfect group on such generators must use longer or qualitatively different relations. This is a finite short-relator classification, not a claim that every three-generated rational subgroup with longer coupled relations is nonrigid.
