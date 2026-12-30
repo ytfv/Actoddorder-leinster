@@ -449,5 +449,90 @@ theorem quotient_iff_word_tests (h : SpringerProperty G) {ρ : G →* CM 2} (hi 
 
 #print axioms quotient_iff_word_tests
 
+
+/-- A fixed candidate pair can instead be tested with arbitrarily small
+    errors in its two trace equations. Multiplication on the finite test
+    set remains exact. -/
+theorem quotient_iff_near_tests (h : SpringerProperty G) {ρ : G →* CM 2} (hi : Irred ρ) :
+    (∃ N : Subgroup G, ∃ _ : N.Normal, Nonempty (G ⧸ N ≃* S)) ↔
+    ∃ u a : G, ∀ (E : Finset (G × G)) (ε : ℝ), 0 < ε →
+      ∃ F : CM 2 → CM 2, Matches ρ E F ∧
+        ‖(F (ρ u)).trace - 2‖ < ε ∧
+        ‖(F (ρ (u*a))).trace - (F (ρ a)).trace - 1‖ < ε := by
+  rw [quotient_iff_unit_pair h hi]
+  constructor
+  · rintro ⟨u,a,hu,ha⟩
+    refine ⟨u,a,fun E ε hε => ⟨id,⟨rfl,fun p _ => map_mul ρ _ _⟩, ?_, ?_⟩⟩
+    · simpa [hu] using hε
+    · simpa [ha] using hε
+  · rintro ⟨u,a,test⟩
+    obtain ⟨E,hE⟩ := finite_rigidity h hi {u,a,u*a}
+    have close (ε : ℝ) (hε : 0 < ε) :
+        ‖(ρ u).trace - 2‖ < ε ∧ ‖(ρ (u*a)).trace - (ρ a).trace - 1‖ < ε := by
+      obtain ⟨F,hf,ht,hd⟩ := test E (min ε 1) (lt_min hε one_pos)
+      rcases hE F hf.1 hf.2 with e | e
+      · have bad := lt_of_lt_of_le hd (min_le_right _ _)
+        rw [e (u*a) (by simp), e a (by simp), sub_self, zero_sub, norm_neg, norm_one] at bad
+        exact (lt_irrefl _ bad).elim
+      · rw [e u (by simp)] at ht
+        rw [e (u*a) (by simp), e a (by simp)] at hd
+        exact ⟨lt_of_lt_of_le ht (min_le_left _ _), lt_of_lt_of_le hd (min_le_left _ _)⟩
+    refine ⟨u,a, ?_, ?_⟩
+    · by_contra hn
+      exact lt_irrefl _ (close _ (norm_pos_iff.mpr (sub_ne_zero.mpr hn))).1
+    · by_contra hn
+      exact lt_irrefl _ (close _ (norm_pos_iff.mpr (sub_ne_zero.mpr hn))).2
+
+#print axioms quotient_iff_near_tests
+
+
+/-! ## Algebraic part of the trace-difference construction -/
+namespace Difference
+
+lemma det_sub_one (X : M) (hx : X.det = 1) : (X-1).det = 2 - X.trace := by
+  simp [Matrix.det_fin_two, Matrix.trace, Matrix.diag, Fin.sum_univ_two] at hx ⊢
+  linear_combination hx
+
+lemma neg_square (X : M) (hx : X.det = 1) : (X-1)^2 = -(X-1).det • X := by
+  rw [det_sub_one X hx]
+  simp [Matrix.det_fin_two] at hx
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [Matrix.trace, Matrix.diag, Fin.sum_univ_two, Matrix.mul_apply, pow_two] <;>
+      first | ring1 | linear_combination -hx
+
+/-- A prescribed trace-difference fiber admits a rational parametrized
+    family with a freely chosen change of basis P. -/
+def middle (d b t : ℚ) : M := !![b, t; -d / t, 0]
+
+def witness (X P : M) (b t : ℚ) : M :=
+  (X - 1)⁻¹ * (P * middle (X - 1).det b t * P⁻¹)
+
+theorem witness_spec (X P : M) (hx : X.det = 1) (hne : X.trace ≠ 2)
+    (hp : P.det ≠ 0) (b t : ℚ) (ht : t ≠ 0) :
+    (witness X P b t).det = 1 ∧
+    (X * witness X P b t).trace - (witness X P b t).trace = b := by
+  have ha : (X-1).det ≠ 0 := by rw [det_sub_one X hx]; exact sub_ne_zero.mpr hne.symm
+  have hb : (middle (X-1).det b t).det = (X-1).det := by
+    simp [middle, Matrix.det_fin_two]
+    <;> field_simp
+    <;> ring
+  constructor
+  · unfold witness
+    rw [Matrix.det_mul, Matrix.det_mul, Matrix.det_mul, hb, Matrix.det_nonsing_inv,
+      Matrix.det_nonsing_inv]
+    field_simp
+  · rw [← Matrix.trace_sub, ← sub_one_mul]
+    unfold witness
+    rw [← mul_assoc, Matrix.mul_nonsing_inv _ (isUnit_iff_ne_zero.mpr ha), one_mul,
+      Matrix.trace_mul_comm, ← mul_assoc,
+      Matrix.nonsing_inv_mul P (isUnit_iff_ne_zero.mpr hp), one_mul]
+    simp [middle, Matrix.trace, Matrix.diag, Fin.sum_univ_two]
+
+#print axioms neg_square
+#print axioms witness_spec
+
+end Difference
+
 end
 end Springer.Rigidity
