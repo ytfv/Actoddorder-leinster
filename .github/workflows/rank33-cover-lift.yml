@@ -1,0 +1,35 @@
+name: Rank 33 exact bisection lifts
+on:
+  push:
+    branches: ["research/elliptic-rank-33"]
+    paths: [".github/workflows/rank33-cover-lift.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lift:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        shard: [0,1,2,3,4,5,6]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify and lift only novel candidate parameters
+        run: |
+          curl -fsSL --max-time 120 https://elliptic-rank.icarm.cloud/database.json -o /tmp/icarm.json
+          python -m pip install sympy
+          cd research/elliptic-rank-33
+          set -o pipefail
+          python -u cover_exact_lift.py ${{ matrix.shard }} 7 | tee cover-exact-${{ matrix.shard }}.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exact-cover-shard-${{ matrix.shard }}
+          path: research/elliptic-rank-33/cover-exact-${{ matrix.shard }}.log
+          if-no-files-found: ignore
+          retention-days: 5
