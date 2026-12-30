@@ -106,3 +106,27 @@ For k=3 these become −(t−2)(t²+t−1)/(t−1) and (t−2)/(t−1), whenever
 The elementary reduction in Springer/SelfCommutatorArithmetic.lean is frozen at commit c0511813ffbe6e14aaeae3d956fccb5ae7a968a6. Standard GitHub Actions workflow run 52743633046, job 163242792070, completed successfully on its first run. Actual job logs at 11:50:17 UTC report exactly [propext, Classical.choice, Quot.sound] for all four public declarations: equal_trace_discriminant, discriminant_curve_point, curve_point_x_ne_one, equal_trace_obstruction. No sorryAx. The last theorem takes the external affine rational-point classification as an explicit hypothesis; the independent analytic/Kolyvagin argument above supplies it mathematically, not through Lean.
 
 The ambient self-conjugate commutator obstruction cannot be derived from a hypothesis that is known to hold for the full PSL₂(Q) alone: such a relation does not even hold in the target group. Any application to excluding a hypothetical NIU subgroup must use its additional structural assumptions essentially.
+
+
+## Actual power-three relation exists in the ambient rational group
+
+The norm conditions do not universally exclude k=3. Set t=7/3, z=43/9. Then the Fricke discriminant for P₃(t) is (37/9)², and the following rational determinant-one pair realizes the traces:
+
+ A=[[7/6,13/36],[1,7/6]],
+ B=[[-13/6,13/4],[-43/13,9/2]].
+
+Writing C=[A,B], g=(C+tI)/(t²-1), direct matrix calculation gives
+
+ C=[[-1504/81,7345/486],[-10490/351,1966/81]],
+ g=[[-263/72,1469/432],[-1049/156,431/72]].
+
+Then det(g)=1, tr(g)=7/3, g³=C. The intertwiner determinants above are -61/36 and 1/4, both norms from K=Q(√13): N((3+√13)/2)=-1, N(23+6√13)=61, and N(1/6)=1/36. Correcting the intertwiners with these centralizer elements gives explicit determinant-one conjugating matrices
+
+ a=[[-43811/732,211913/4392],[-158111/1586,58817/732]],
+ b=[[587/36,-2873/216],[1565/78,-587/36]].
+
+Exact rational multiplication verifies aga^-1=A, bgb^-1=B. Thus the actual nontrivial relation
+
+ g³=[aga^-1,bgb^-1]
+
+holds in SL₂(Q), not merely at trace level. This is a restricted power-three counterexample to extending the ambient k=1 obstruction to all k. It is NOT asserted that <g,a,b> is NIU or perfect. In fact this concrete group is individually nondiscrete at every place: g has infinite order and integral trace at every finite p≠3, while a has real hyperbolic trace 2501/122 integral at 3; their cyclic powers give compact infinite subgroups locally. In the real place, tr(gB)=7/4 is an infinite-order elliptic trace, so the group is nondiscrete there too. An all-word NIU certificate for it would face the previous GS obstruction; no such certificate or explicit U is established.
