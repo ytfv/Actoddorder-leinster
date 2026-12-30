@@ -39,3 +39,33 @@ There are infinitely many v directions: each fixed primitive v has only finitely
 ## Scope
 
 This gives a fixed actual g, fixed actual h, same actual base vector for the cyclic anchor and one mixed ratio, not a freely chosen g depending on prescriptions. It does NOT prove simultaneous independence for finitely many fixed g_i at a common v. Enforcing multiple private primes in one basepoint lattice multiplies its covolume and loses the decisive O(q) bound; independently taking v_i does not respect shared relator paths. Even this one ratio prescription does not by itself yield a switched H representation, since all finite Plücker constraints remain. The main one-unipotent/short-alternation gap therefore persists.
+
+
+## One genuine fixed mixed Plücker equation can also be solved analytically
+
+There is a useful choice of the fixed witnesses h,g in actual H. Choose h close to the identity, real hyperbolic with t>2 and nonsquare positive discriminant, also satisfying modular2's finite private prime conditions for full Lucas independence (strong approximation at finitely many primes followed by real density of the relevant finite-index coset in the chosen real-dense core). Next choose g near the quarter-turn matrix so that g,h^{-1}g,h^{-2}g are all real elliptic and their binary determinant forms definite of the same sign. These are open real conditions. They are automatically nonsplit over Q. The three forms are pairwise nonproportional and without common projective zero over Qbar: a shared eigenline gives the Galois-conjugate second line, hence commuting matrices. Commutation of h^{-i}g,h^{-j}g for i≠j would force commutation with a noncentral power of h, and therefore h itself; a real hyperbolic and elliptic matrix do not commute. Likewise none shares an eigenline with h. Exclude finitely many resultant/denominator primes.
+
+Choose q as above splitting g, odd rank m>C√q. Let
+- x=d_g(v)/d_h(v);
+- y=d_{h^{-1}g}(v)/d_h(v);
+- z=d_{h^{-2}g}(v)/d_h(v).
+
+These satisfy z=ty−x by Cayley–Hamilton. They are exactly the three mixed brackets of gv with v,hv,h²v, normalized by the common cyclic anchor d_h(v). We claim that v can be chosen so the linearized Plücker row
+\[
+R=z\nu(z)-ty\nu(y)+x\nu(x)
+\]
+is **outside the real linear span of the cyclic valuation vectors ν(U_n)**. In particular choose a real linear functional ℓ killing all cyclic vectors with ℓ(R)≠0.
+
+Use the q-eigenline lattice of g again, but now choose among three projectively distinct short vectors. Every nonzero vector u of the lattice has cleared nonzero |P_g(u)|≥q, hence norm ≥c√q. Minkowski's second theorem and covolume q give two independent u,w of norm ≤C_0√q. Thus u,w,u+w supply three projective choices with all four cleared determinant values O(q), uniformly. Choose the fixed large rank constant C accordingly; the q-coordinate of R is x, since q divides only P_g(v) and to power one, and all fixed denominator primes have been omitted. The common d_h valuation cancels out of R exactly, as z−ty+x=0. Good odd-rank projection again suffices.
+
+Suppose projected R were a finite real combination of projected ν(U_n), n odd. Take the largest index N with nonzero coefficient. Coordinate q implies N≥m. If N>m, its two primitive rank-N primes must both be nonzero coordinates of R with the same sign (and each >N−1 in size). They cannot divide P_g(v), whose only potentially high-rank prime is q. The other two forms have disjoint prime support at good primes (v primitive, resultants excluded), and neither can contain both of these large primes, because each absolute value is O(q)<(m−1)². But the coefficients of their valuations, −ty and z, have opposite signs by definiteness. Impossible. If N=m, let q'≠q be a fixed second primitive rank-m prime, supplied by BHV before choosing v. Its coordinate must match the sign of x. This is possible only if q' divides P_{h^{-2}g}(v), and then only to exponent one by q'^2>max|P_i(v)|. Matching the two primitive coordinates requires
+\[
+x/z=v_q(U_m)/v_{q'}(U_m).
+\]
+The function x/z=P_g(v)D_{h^{-2}g}/(P_{h^{-2}g}(v)D_g) is nonconstant on P¹, so this fixed-value equation has at most two projective solutions. Select one of the three short directions avoiding it. Then R is outside the projected cyclic span as claimed. Dividing a short v by its gcd to make it primitive changes none of x,y,z; the q coordinate remains since q∤gcd(v).
+
+This permits solving an actual finite equation, not just prescribing a mixed scalar. For t' in a small complex disk about t>2, all U_n(t') are nonzero (their roots lie in [−2,2]). Full cyclic valuation independence permits define analytic logarithms log(U_n(t')/U_n(t)) on the disk and extend the assignment Q-linearly to a basis of the rational prime-coordinate vector space; on the added basis elements put zero. For each rational argument the resulting value involves only finitely many basis elements and is analytic. Exponentiating defines an odd multiplicative map φ_{t'} on Q*, with φ_t the identity and φ_{t'}(U_n(t))=U_n(t') for every n. Twist this map by exp(sℓ(ν(·))). The three-bracket equation
+\[
+E(s,t')=\phi_{s,t'}(z)-t'\phi_{s,t'}(y)+\phi_{s,t'}(x)=0
+\]
+has E(0,t)=0 and derivative ∂E/∂s(0,t)=ℓ(R)≠0. The complex implicit function theorem gives s=s(t') locally. Thus φ_{s(t'),t'} preserves the actual Plücker relation for the four vectors v,hv,h²v,gv, with the cyclic trace changed to t'. The common anchor can be reconstructed in rank two using φ(d_h(v)) as nonzero determinant. This is genuine compatibility for one fixed mixed point and one recurrence relation. It does NOT establish the infinitely many other mixed equations with h^k v, nor a finite relator path involving several arbitrary group elements, so it is not a Springer proof.
