@@ -531,3 +531,21 @@ Three additional split rational trace tuples found were
     (31/5, 7501/1230, -271/246, 101/30, 517/246).
 
 These survived a modular-filtered exact search through reduced syllable words of length 10 for a noncentral trace ±2 result. This is a finite negative search only; it says nothing about longer words. Other points in the search yielded explicit parabolics. In particular these perfect finitely generated groups cannot have no finite quotient (they are finitely generated linear groups in characteristic zero), so even a certified non-unipotence result would not yet solve Springer. The STAR relator locus is positive-dimensional, and rigidity of the actual image groups is not established.
+
+
+### Smallest-support survivor: exact local subgroup certificate
+
+For the survivor tuple (-271/246,7501/1230,31/5,101/30,-26/5), exact generators are
+
+    A=[[1/2,-3/2],[1/2,1/2]],
+    B=[[101/492,-301/164],[673/1476,391/492]],
+    C=[[-971/2460,8827/820],[-1063/7380,3431/2460]],
+    D=[[11/10,-111/10],[1/10,-1/10]].
+
+Their denominator support is exactly {2,3,5,41}, forced by their pair traces. In the projective image, G0=<A,D> and G1=<B,C> are each C3*C3: at p=5 the two order-three generators have distinct adjacent fixed vertices, and at p≡2 mod3 a projective order-three element fixes only one vertex. Standard tree ping-pong yields the free product. At p=41 the pair G0 fixes the standard vertex and G1 fixes the adjacent vertex given by the direction (5:13). At p=2,3 after conjugating by P2=[[1,0],[1,2]], P3=diag(3,1), G0 fixes the standard vertices, G1 the respective adjacent directions (1:1),(1:2). These statements are directly verifiable by integrality and rank-one reduction in the supplied bases. At p=3 uniqueness of individual torsion fixed vertices is not needed.
+
+Let K0≤G0 be the stabilizer of the three joint directions from its fixed vertex tuple toward the G1 tuple. Define K1 symmetrically using the three reverse directions, and L=<K0,K1>. In the exact finite local action both joint direction orbits have size126. Hence K0,K1 are free of rank43 by the index formula. The Schreier procedure produces 142 noncentral generator words for each subgroup (the list is redundant). Both groups fix both endpoint tuples.
+
+The exact script research/springer-1979-star-folding.js constructs a finite folded graph mapping to the p=5 Bruhat–Tits tree, with initial 2977 vertices and 3260 edges from the 284 Schreier generator paths, reduced to 158 vertices and 243 edges by 3017 folds. It carries the rational group transporter on each directed edge. Fold two edges with the same source and actual neighbor, identifying their endpoints via the transporter; if endpoints already agree this detects a stabilizer element. Every such element in this initial computation is central (i.e. trivial projectively). All final outgoing directions at each vertex are distinct, so the labeled graph has universally covering tree locally embedded in the Bruhat–Tits tree. Tree local embedding is injective, and the loop label subgroup is exactly L. Therefore L acts freely on that tree, projectively free of rank86. This is also the free product of K0 and K1 (same free rank, surjective map between free groups of equal finite rank, hence Hopfian). The finite certificate establishes this particular edge-group join only; it does not establish discreteness or non-unipotence of H.
+
+Indeed the obvious single-edge amalgamation fails: using only the prime41 direction, each initial stabilizer has index42, and the two stabilizers do not agree. Even using the combined directions, the joint local orbits enlarge under transfers by L (so initial index126 isn't stable), and many transfer words are not in the initially folded L. The first five additional transfer elements can nevertheless be adjoined and folded freely, expanding the graph to 167 vertices and 257 edges. Iterative closure or a finite cube-complex of groups certificate would be needed for H itself. No such certificate is asserted.
