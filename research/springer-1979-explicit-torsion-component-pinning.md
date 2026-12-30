@@ -57,3 +57,21 @@ The same argument applies to any rational subgroup acting without inversions on 
 Consequently, a perfect rational H containing nonidentity torsion cannot be an increasing union of finite stages each discrete in *some* finite local place, even with a varying place at each stage. Indeed, a finite product of commutators expressing a fixed torsion element would already lie in one stage, contradicting that stage's rotation character.
 
 This explains a limitation of the explicit finite-stage extension above: certifying NIU at a single reserved prime is compatible with removing mixed torsion components, but cannot yield a perfect group by increasing unions of such stages. One must leave that class, or avoid all nonidentity torsion, and still solve the remaining character-pinning problem.
+
+## Non-virtually-free cocompact NIU extension via Takeuchi
+
+There is also an actual existential extension whose upper group is not virtually free. It does not have real-dense upper image and is still only an intermediate finite-stage model.
+
+Primary source: Kisao Takeuchi, *Fuchsian groups contained in SL₂(Q)*, J. Math. Soc. Japan 23 (1971), 82–94, theorem in §2. [PDF](https://www.jstage.jst.go.jp/article/jmath1948/23/1/23_1_82/_pdf). For a cocompact discrete subgroup of SL₂(R) with all projective cone orders 2 or 3, the theorem gives faithful discrete representations into SL₂(Q) with compact quotient, densely in the space of faithful discrete representations.
+
+Use the preimage in SL₂(R) of a compact orientable hyperbolic orbifold group with signature (1;3). Its projective presentation is
+```
+G = <a,b,c | c³=1, [a,b]c=1>.
+```
+Apply Takeuchi to obtain a discrete cocompact rational image K of that preimage. K is not virtually free: its projective quotient has a finite-index closed hyperbolic surface subgroup, which is not virtually free, whereas a quotient of a virtually free group by a finite normal subgroup is virtually free. K contains no nonidentity trace-two matrices since a cocompact Fuchsian lattice has no parabolics.
+
+The displayed projective presentation is an HNN extension of B=<b>*<c|c³=1> with stable letter a and relation a b a^(-1)=c^(-1)b. Both associated cyclic subgroups <b> and <c^(-1)b> meet <c> trivially by free product normal form. Hence by Britton’s lemma <a,c>≅Z*C₃. Let C be a rational lift of a, and A an order-three rational lift of c or c² (replace a lift of order six by its square). Since A³=I and the projective normal form is faithful, L=<C,A>≅Z*C₃ inside K. As before F=<A,CAC^(-1),C²AC^(-2)>≅C₃*C₃*C₃. Representation components on F with unequal torsion traces, including irreducible points, cannot extend even to L, and therefore cannot extend to K.
+
+This K also demonstrates real finite-stage torsion absorption into the commutator subgroup. The projective relation [a,b]=c⁻¹ implies that the commutator of their rational lifts is ± any chosen lift of c⁻¹. Squaring cancels the sign and gives a nonidentity order-three element, equal to A or A⁻¹. Thus the chosen torsion generator can be in K_ab's kernel even though K is NIU. This is impossible for the single-p-discrete stage class proved above.
+
+The upper group K is real-discrete, and this mechanism cannot by itself produce a real-dense increasing union of cocompact Fuchsian lattices: each discrete supergroup of a cocompact lattice has finite index over it, with covolume decreasing by that index. The positive lower bound for hyperbolic orbifold area forces any increasing chain of such lattices to stabilize. Pinning all complex representation components while leaving the real-discrete class remains unsolved.
