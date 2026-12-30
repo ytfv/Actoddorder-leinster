@@ -36,3 +36,15 @@ H²(H,V_n) is infinite-dimensional for every sufficiently large even n
 under the weighted Følner assumption.
 
 This shows that in an amenable mixed quotient, the relevant obstruction space may necessarily be infinite, not finite. It does not exclude finite EFFECTIVE obstruction span of a chosen deformation slice, nor prove the quotient amenable/nonamenable, nor address higher-product cohomology. No global solution is supplied.
+
+## Quantitative contrapositive
+
+The same incidence argument does not require taking a Følner sequence to get an inequality. For every finite connected vertex set Ω and each sufficiently large fixed even n, the weighted cell counts obey
+```
+χ_V(Y_Ω) ≥ c_n w₀(Ω) − C_n w(∂Ω)
+```
+with c_n>0, C_n<∞ depending only on local degrees, coefficient dimension and bounded stabilizer orders. If global H²(H,V_n) has finite dimension B, then injectivity of compact 2-cycles and H₀≤n+1 imply χ_V(Y_Ω)≤B+n+1. Thus
+```
+w(∂Ω) ≥ (c_n/C_n) w₀(Ω) − (B+n+1)/C_n.
+```
+For sufficiently large Ω this gives a uniform positive boundary ratio. For smaller nonempty sets connectedness of the infinite locally finite quotient and uniformly positive edge weights gives a positive ratio as well. For disconnected finite sets take weighted averages of their connected components. Therefore finite H² at any sufficiently large even weight forces strictly positive weighted Cheeger constant (nonamenability/spectral gap for the corresponding nearest-neighbor walk), not merely absence of a particular Følner sequence. This is a necessary geometric condition for finite obstruction dimension, not a contradiction to full Springer.
