@@ -51,9 +51,9 @@ The standard operation det(y,T_x y)=d² doubles denominator valuations *and* squ
 
 ## 4. Single-prime angular escape criterion
 
-Assume full finite adelic density of H (as established in the unipotent branch of the Springer reduction). Fix a prime p and D=p^n. Let N=N_H(p,n,R) count the distinct right compact cosets h Khat in the finite-adelic denominator ball B_D that admit a representative h∈H with Dh integral and ||he₁||₂≤R in the real Euclidean norm. Here Khat=∏ SL₂(Z_l). There are (p^{2n+1}−1)/(p−1) cosets in B_D, from the Cartan/tree count.
+Assume full finite adelic density of H (as established in the unipotent branch of the Springer reduction). Fix an **odd prime p** and D=p^n. Let N=N_H(p,n,R) count the distinct right compact cosets h Khat in the finite-adelic denominator ball B_D that admit a representative h∈H with Dh integral and ||he₁||₂≤R in the real Euclidean norm. Here Khat=∏ SL₂(Z_l). There are (p^{2n+1}−1)/(p−1) cosets in B_D, from the Cartan/tree count.
 
-Choose one such representative for each counted coset. Their decorated first-column lines are distinct: if two first columns are collinear, cyclicity gives equality up to sign, so the relative matrix lies in ±E(Z)⊂Khat and their cosets coincide. For N≥2, order these N real projective directions around the circle of length π. Some neighboring pair has angular separation at most π/N, hence determinant d with
+Choose one such representative for each counted coset. Their decorated first-column lines are distinct: if two first columns are collinear, cyclicity gives equality up to sign, so the relative matrix is ±E(t) with 2t∈Z (its square is E(2t), and the trace-two root is E(Z)). Since both representatives have denominators dividing an odd prime power, their relative matrix is integral at 2, so t∈Z. Thus it lies in Khat and their cosets coincide. If −I∈H the half-integral issue is absent even at p=2. For N≥2, order these N real projective directions around the circle of length π. Some neighboring pair has angular separation at most π/N, hence determinant d with
 
 0<|d|≤C/N, C=π R².
 
@@ -65,6 +65,6 @@ Therefore for all sufficiently large n (depending only on R,p), either N≤p^n o
 
 N < C p^{2n}/sqrt(2n).
 
-In particular the fraction of all p-denominator cosets with bounded real first column is O_R(n^{−1/2}). This is stronger than the earlier critical rank-metric counting estimate for a single prime and requires only bounding one column rather than the full matrix. Any fixed positive nonescape proportion along an unbounded sequence n would force a scalar collision (and hence a noncyclic root subgroup).
+For the displayed large-n bound take n≥max(1,2 max(0,log_p C)) and, if needed, large enough that p^n>C. The cases N=0,1 or N≤p^n are covered by the first alternative without taking logarithms. In particular the fraction of all p-denominator cosets with bounded real first column is O_R(n^{−1/2}). This is stronger than the earlier critical rank-metric counting estimate for a single prime and requires only bounding one column rather than the full matrix. Any fixed positive nonescape proportion along an unbounded sequence n would force a scalar collision (and hence a noncyclic root subgroup).
 
 There is no proof yet that Springer uniqueness or absence of finite quotients provides such a nonescape proportion. Finite-adelic density supplies a representative for every coset, but its real first column may be arbitrarily large. Multiplying on the right by the integral section Γ≔H∩SL₂(Z) allows movement of the column within a specific Γ cusp orbit, not through all primitive vectors of the lattice. Reduction theory for a lattice cannot be applied to this possibly infinite-index subgroup. Accordingly the angular criterion is conditional, not a resolution.
