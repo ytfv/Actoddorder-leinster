@@ -86,8 +86,7 @@ theorem lower_left (a b c d s t u : ℚ)
     (s*u*t)*(S a b c d s * T t * S a b c d u) 1 0 =
       c*d*low (a*d) (b*c) (t^2) (s^2) (u^2) := by
   simp [S, T, low, Matrix.mul_apply, Fin.sum_univ_two]
-  field_simp [hs, ht, hu]
-  ring
+  field_simp [hs, ht, hu] <;> ring
 
 theorem upper_right (a b c d s t u : ℚ)
     (hs : s≠0) (ht : t≠0) (hu : u≠0) :
