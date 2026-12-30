@@ -122,4 +122,172 @@ theorem triangular_pivot (a b c d s t u : ℚ) (hdet : a*d-b*c=1)
 #print axioms quartic_factor
 #print axioms pivot_rational
 #print axioms triangular_pivot
+
+open Polynomial
+
+lemma poly_ne_of_eval_ne (p : ℚ[X]) (z : ℚ) (h : p.eval z≠0) :
+    p≠0 := by
+  intro e
+  simp [e] at h
+
+lemma choose_square_avoiding (p : ℚ[X]) (hp : p≠0) :
+    ∃ t : ℚ, p.eval (t^2)≠0 := by
+  by_contra! h
+  have inj : Function.Injective (fun n : ℕ => (n : ℚ)^2) := by
+    intro i j e
+    have hi : 0 ≤ (i : ℚ) := by positivity
+    have hj : 0 ≤ (j : ℚ) := by positivity
+    have ee : ((i:ℚ)-(j:ℚ))*((i:ℚ)+(j:ℚ))=0 := by linear_combination e
+    have eq : (i:ℚ)=(j:ℚ) := by
+      rcases mul_eq_zero.mp ee with e | e <;> linarith
+    exact_mod_cast eq
+  have inf : Set.Infinite (Set.range (fun n : ℕ => (n:ℚ)^2)) :=
+    Set.infinite_range_of_injective inj
+  apply hp
+  apply Polynomial.eq_zero_of_infinite_isRoot
+  apply inf.mono
+  rintro _ ⟨n,rfl⟩
+  exact h n
+
+/-- The explicit quartic point has all required nonzero factors for some
+rational square parameter. This uses only finitely many polynomial exclusions. -/
+theorem nondegenerate_parameters (a b : ℚ) (hab : a-b=1) (hsum : a+b≠0) :
+    ∃ s t u : ℚ, s≠0 ∧ t≠0 ∧ u≠0 ∧
+      u^2 * D a b (t^2) s=N b (t^2) s ∧
+      u^2≠s^2 ∧ t^2≠1 ∧ s^2≠1 ∧ a-b*s^2≠0 := by
+  let dp : ℚ[X] := X-C (4*b+1)
+  let np : ℚ[X] := X+C (4*a-1)
+  let pd : ℚ[X] := dp^2+(C a*X-C b)*C (8*(a+b))*(X+1)
+  let pn : ℚ[X] := dp^2+C b*C (8*(a+b))*(X-1)*(X+1)
+  let ph : ℚ[X] := C a*dp^2-C b*np^2
+  let pk : ℚ[X] := (C a*X-C b)*np^2+(C a-C b*X)*dp^2
+  have hdp : dp≠0 := by
+    apply poly_ne_of_eval_ne _ (4*b+2)
+    simp [dp] <;> linarith
+  have hnp : np≠0 := by
+    apply poly_ne_of_eval_ne _ (2-4*a)
+    simp [np] <;> linarith
+  have hlin : (-1:ℚ)-(4*b+1)≠0 := by
+    intro h
+    apply hsum
+    linarith
+  have hpd : pd≠0 := by
+    apply poly_ne_of_eval_ne _ (-1)
+    simpa [pd,dp] using pow_ne_zero 2 hlin
+  have hpn : pn≠0 := by
+    apply poly_ne_of_eval_ne _ (-1)
+    simpa [pn,dp] using pow_ne_zero 2 hlin
+  have hph : ph≠0 := by
+    apply poly_ne_of_eval_ne _ (-1)
+    have he : ph.eval (-1)=4*(a+b)^2 := by
+      simp [ph,dp,np]
+      have ha : a=b+1 := by linarith
+      subst a
+      ring
+    rw [he]
+    exact mul_ne_zero (by norm_num) (pow_ne_zero 2 hsum)
+  have hpk : pk≠0 := by
+    apply poly_ne_of_eval_ne _ (4*b+1)
+    have he : pk.eval (4*b+1)=16*(a+b)^4 := by
+      simp [pk,dp,np]
+      have ha : a=b+1 := by linarith
+      subst a
+      ring
+    rw [he]
+    exact mul_ne_zero (by norm_num) (pow_ne_zero 4 hsum)
+  let p : ℚ[X] := X*(X-1)*dp*np*pd*pn*ph*pk
+  have hp : p≠0 := by
+    have hx : (X-1 : ℚ[X])≠0 := by
+      apply poly_ne_of_eval_ne _ 0
+      norm_num
+    exact mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero
+      (mul_ne_zero (mul_ne_zero (mul_ne_zero X_ne_zero hx) hdp) hnp) hpd) hpn) hph) hpk
+  obtain ⟨t, ht⟩ := choose_square_avoiding p hp
+  let q := t^2
+  change p.eval q≠0 at ht
+  simp only [p, eval_mul, mul_ne_zero_iff] at ht
+  rcases ht with ⟨⟨⟨⟨⟨⟨⟨ht0, ht1⟩, hd⟩, hn⟩, hD⟩, hN⟩, hH⟩, hK⟩
+  have hq0 : q≠0 := by simpa using ht0
+  have hq1 : q≠1 := by simpa using ht1
+  have hd0 : q-4*b-1≠0 := by
+    have e : dp.eval q=q-4*b-1 := by simp [dp]; ring
+    rwa [e] at hd
+  have hn0 : q+4*a-1≠0 := by
+    have e : np.eval q=q+4*a-1 := by simp [np]; ring
+    rwa [e] at hn
+  let s := pivotS a b q
+  have hs : s≠0 := div_ne_zero (neg_ne_zero.mpr hn0) hd0
+  have hs2 : (s^2-1)*(q-4*b-1)^2=8*(a+b)*(q+1) := by
+    dsimp [s,pivotS]
+    field_simp [hd0]
+    have ha : a=b+1 := by linarith
+    subst a
+    ring
+  have hqplus : q+1≠0 := by dsimp [q]; positivity
+  have hs1 : s^2≠1 := by
+    intro h
+    rw [h, sub_self, zero_mul] at hs2
+    exact (mul_ne_zero (mul_ne_zero (by norm_num) hsum) hqplus) hs2.symm
+  have heD : D a b q s*(q-4*b-1)^2=pd.eval q := by
+    simp [D,pd,dp]
+    linear_combination (a*q-b)*hs2
+  have heN : N b q s*(q-4*b-1)^2=pn.eval q := by
+    simp [N,pn,dp]
+    linear_combination b*(q-1)*hs2
+  have hD0 : D a b q s≠0 := by
+    intro h
+    rw [h, zero_mul] at heD
+    exact hD heD.symm
+  have hN0 : N b q s≠0 := by
+    intro h
+    rw [h, zero_mul] at heN
+    exact hN heN.symm
+  have hsnum : s^2*(q-4*b-1)^2=(q+4*a-1)^2 := by
+    dsimp [s,pivotS]
+    field_simp [hd0] <;> ring
+  have heH : (a-b*s^2)*(q-4*b-1)^2=ph.eval q := by
+    simp [ph,dp,np]
+    linear_combination -b*hsnum
+  have hH0 : a-b*s^2≠0 := by
+    intro h
+    rw [h, zero_mul] at heH
+    exact hH heH.symm
+  have heK : ((a*q-b)*s^2+(a-b*q))*(q-4*b-1)^2=pk.eval q := by
+    simp [pk,dp,np]
+    linear_combination (a*q-b)*hsnum
+  have hK0 : (a*q-b)*s^2+(a-b*q)≠0 := by
+    intro h
+    rw [h, zero_mul] at heK
+    exact hK heK.symm
+  let u := pivotU a b q
+  have hu2 : u^2*D a b q s=N b q s := pivot_rational a b q hab hd0 hD0
+  have hu : u≠0 := by
+    intro h
+    rw [h, zero_pow (by decide : 2≠0), zero_mul] at hu2
+    exact hN0 hu2.symm
+  have hneq : u^2≠s^2 := by
+    intro h
+    have he : N b q s-s^2*D a b q s =
+      (1-s^2)*((a*q-b)*s^2+(a-b*q)) := by
+      unfold N D
+      have ha : a=b+1 := by linarith
+      subst a
+      ring
+    rw [← hu2, h, sub_self] at he
+    exact (mul_ne_zero (sub_ne_zero.mpr (Ne.symm hs1)) hK0) he.symm
+  exact ⟨s,t,u,hs,by intro h; apply hq0; simp [q,h],hu,hu2,hneq,hq1,hs1,hH0⟩
+
+theorem exists_triangular_word (a b c d : ℚ)
+    (hdet : a*d-b*c=1) (hsum : a*d+b*c≠0) (ha : a≠0) (hb : b≠0) :
+    ∃ s t u : ℚ, s≠0 ∧ t≠0 ∧ u≠0 ∧
+      (S a b c d s * T t * S a b c d u) 1 0=0 ∧
+      (S a b c d s * T t * S a b c d u) 0 1≠0 := by
+  obtain ⟨s,t,u,hs,ht,hu,hp,hn,hq,hx,hd⟩ :=
+    nondegenerate_parameters (a*d) (b*c) hdet hsum
+  obtain ⟨hl,hh⟩ := triangular_pivot a b c d s t u hdet hs ht hu ha hb hp hn hq hx hd
+  exact ⟨s,t,u,hs,ht,hu,hl,hh⟩
+
+#print axioms nondegenerate_parameters
+#print axioms exists_triangular_word
+
 end Springer.SplitTorus
