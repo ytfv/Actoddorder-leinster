@@ -3115,11 +3115,11 @@ theorem irred_of_samples (h : SpringerProperty G) (hi : Irred τ)
     by_cases ei : i = 0
     · subst i; simp [V]
     · have ne : i.val ≠ 0 := fun e => ei (Fin.ext e)
-      simp [V, ne, ei, Pi.single_apply]
+      simp [V, ne, ei]
   obtain ⟨c,hc,hd⟩ := mixed_column h hi
   have hz (k : ℕ) : b ⬝ᵥ (A (s.g k) *ᵥ (A c *ᵥ V n 0 1)) = 0 := by
     rw [Matrix.mulVec_mulVec, ← map_mul, Matrix.dotProduct_mulVec, base]
-    simp [dotProduct, Pi.single_apply, col]
+    simpa [dotProduct, Pi.single_apply] using col (s.g k * c)
   apply hb
   funext i
   have e := sample_separate s n (A c *ᵥ V n 0 1) b hz i
@@ -3185,3 +3185,101 @@ theorem no_finite_images (h : SpringerProperty G) (f : G →* R) (g : G) : f g =
 
 #print axioms no_finite_images
 end Springer
+
+namespace Springer.Local
+open Matrix
+noncomputable section
+variable {G : Type*} [Group G]
+
+/-- A function whose left translates take only finitely many distinct
+    values as functions is constant. Its codomain can be arbitrary. -/
+lemma translate_constant (h : SpringerProperty G) {Y : Type*} (t : G → Y)
+    (ht : (Set.range (fun x : G => fun y : G => t (x*y))).Finite)
+    (x : G) : t x = t 1 := by
+  let S := Set.range (fun x : G => fun y : G => t (x*y))
+  let _ : Finite S := ht.to_subtype
+  let f : G →* Function.End S :=
+    { toFun := fun g u => ⟨fun y => u.val (g⁻¹*y), by
+        obtain ⟨a,ha⟩ := u.property
+        refine ⟨a*g⁻¹, ?_⟩
+        funext y
+        simp [← ha, mul_assoc]⟩
+      map_one' := by
+        funext u
+        apply Subtype.ext
+        change (fun y => u.val ((1:G)⁻¹*y)) = u.val
+        simp
+      map_mul' := by
+        intro g k
+        funext u
+        apply Subtype.ext
+        change (fun y => u.val ((g*k)⁻¹*y)) = (fun y => u.val (k⁻¹*(g⁻¹*y)))
+        simp [_root_.mul_inv_rev, mul_assoc] }
+  let u : S := ⟨t, ⟨1,by simp⟩⟩
+  have e := congrArg (fun a : Function.End S => (a u).val 1) (no_finite_images h f x⁻¹)
+  change t ((x⁻¹)⁻¹*1) = t 1 at e
+  simpa using e
+
+end
+end Springer.Local
+
+namespace Springer.Local
+noncomputable section
+variable {p : ℕ} [Fact p.Prime] {Y : Type*}
+
+/-- Reduce rational-valued rows in a finite-dimensional complex vector
+    space, assuming integrality of every entry. A nonzero residue gives a
+    pivot, and subtracting cross products drops the dimension. -/
+def reductions (p : ℕ) [Fact p.Prime] (W : Submodule ℂ (Y → ℂ)) : Set (Y → ZMod p) :=
+  {v | ∃ (r : Y → ℚ) (s : Y → ℤ_[p]), (fun y => (r y : ℂ)) ∈ W ∧
+    (∀ y, (s y : ℚ_[p]) = r y) ∧ ∀ y, PadicInt.toZMod (s y) = v y}
+
+theorem finite_reductions (p : ℕ) [Fact p.Prime] (W : Submodule ℂ (Y → ℂ))
+    [FiniteDimensional ℂ W] : (reductions p W).Finite := by
+  classical
+  suffices aux : ∀ n : ℕ, ∀ V : Submodule ℂ (Y → ℂ), ∀ [FiniteDimensional ℂ V],
+      Module.finrank ℂ V < n → (reductions p V).Finite from aux _ W (Nat.lt_succ_self _)
+  intro n
+  induction n with
+  | zero => intro V _ hn; omega
+  | succ n ih =>
+    intro V _ hn
+    by_cases h : ∃ v ∈ reductions p V, ∃ y, v y ≠ 0
+    · obtain ⟨v,⟨r,s,hm,he,hv⟩,a,ha⟩ := h
+      have nz : (r a : ℂ) ≠ 0 := by
+        intro e
+        have er : r a = 0 := by exact_mod_cast e
+        have es : s a = 0 := by apply PadicInt.coe_inj.mp; simp [he,er]
+        exact ha (by rw [← hv, es, map_zero])
+      let K := V ⊓ LinearMap.ker (LinearMap.proj a : (Y → ℂ) →ₗ[ℂ] ℂ)
+      have lt : K < V := by
+        refine lt_of_le_not_ge inf_le_left (fun hle => ?_)
+        exact nz (hle hm).2
+      let _ : FiniteDimensional ℂ K := Submodule.finiteDimensional_of_le lt.le
+      have hk := ih K (by have := Submodule.finrank_lt_finrank_of_lt lt; omega)
+      let D (q : ZMod p × (Y → ZMod p)) (y : Y) := (q.2 y + q.1 * v y) / v a
+      refine ((Set.finite_univ.prod hk).image D).subset ?_
+      rintro u ⟨r',s',hm',he',hu⟩
+      let w (y : Y) := v a * u y - u a * v y
+      refine ⟨(u a,w), ⟨Set.mem_univ _, ?_⟩, ?_⟩
+      · refine ⟨fun y => r a * r' y - r' a * r y,
+          fun y => s a * s' y - s' a * s y, ?_, ?_, ?_⟩
+        · constructor
+          · simp only [Rat.cast_sub, Rat.cast_mul]
+            exact V.sub_mem (V.smul_mem (r a : ℂ) hm') (V.smul_mem (r' a : ℂ) hm)
+          · rw [LinearMap.mem_ker]
+            change ((r a * r' a - r' a * r a : ℚ) : ℂ) = 0
+            rw [mul_comm, sub_self, Rat.cast_zero]
+        · intro y
+          simp only [PadicInt.coe_sub, PadicInt.coe_mul, he, he', Rat.cast_sub, Rat.cast_mul]
+        · intro y
+          simp only [map_sub,map_mul,hv,hu,w]
+      · funext y
+        simp only [D,w,sub_add_cancel]
+        exact mul_div_cancel_left₀ _ ha
+    · push Not at h
+      apply (Set.finite_singleton (0 : Y → ZMod p)).subset
+      exact fun v hv => Set.mem_singleton_iff.mpr (funext (h v hv))
+
+end
+end Springer.Local
