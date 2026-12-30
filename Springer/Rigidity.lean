@@ -82,6 +82,10 @@ theorem trace_choice (h : SpringerProperty G) {ρ : G →* CM 2} (hi : Irred ρ)
 
 open Cardinal MvPolynomial
 
+lemma complex_size : ℵ₀ < #ℂ := by
+  have h : ℵ₀ < #ℝ := by rw [Cardinal.mk_real]; exact Cardinal.aleph0_lt_continuum
+  exact h.trans_le (Cardinal.mk_le_of_injective Complex.ofReal_injective)
+
 /-- A proper ideal in this polynomial ring admits a complex specialization.
     Its action on the coefficient field need only fix rational numbers. -/
 theorem specialize {ι : Type} (hi : #ι ≤ #ℂ) (I : Ideal (MvPolynomial ι ℂ))
@@ -99,7 +103,7 @@ theorem specialize {ι : Type} (hi : #ι ≤ #ℂ) (I : Ideal (MvPolynomial ι �
     apply Nat.cast_injective (R := ℂ)
     apply ιC.injective
     rw [map_natCast, map_natCast, eq]⟩
-  have un : ℵ₀ < #ℂ := Cardinal.aleph0_lt_mk
+  have un : ℵ₀ < #ℂ := complex_size
   have upper : #R ≤ #ℂ :=
     MvPolynomial.cardinalMk_le_max.trans (max_le (max_le le_rfl hi) un.le)
   have bound : #K ≤ #ℂ :=
@@ -162,14 +166,14 @@ theorem vars_bound : #Vars ≤ #ℂ := by
     have di : i = 0 ∨ i = 1 := by fin_cases i <;> simp
     have dj : j = 0 ∨ j = 1 := by fin_cases j <;> simp
     rcases di with rfl | rfl <;> rcases dj with rfl | rfl <;> tauto
-  have hc : ℵ₀ ≤ #ℂ := (Cardinal.aleph0_lt_mk (α := ℂ)).le
+  have hc : ℵ₀ ≤ #ℂ := complex_size.le
   have h₁ : #(CM 2) ≤ #ℂ := by
     have hh := Cardinal.mk_le_of_injective inj
-    simpa only [Cardinal.mk_prod, Cardinal.mul_eq_self hc] using hh
+    simpa only [Cardinal.mk_prod, Cardinal.lift_id, Cardinal.mul_eq_self hc] using hh
   have h₂ : #(Fin 2 × Fin 2 × Fin 2) ≤ #ℂ :=
     (Cardinal.mk_le_aleph0 (α := Fin 2 × Fin 2 × Fin 2)).trans hc
   unfold Vars
-  rw [Cardinal.mk_prod]
+  simp only [Cardinal.mk_prod, Cardinal.lift_id]
   exact (mul_le_mul' h₁ h₂).trans_eq (Cardinal.mul_eq_self hc)
 
 inductive Rule (G : Type*) where
@@ -211,7 +215,8 @@ theorem inconsistent (h : SpringerProperty G) {ρ : G →* CM 2} (hi : Irred ρ)
         Matrix.of_apply, Matrix.mul_apply, Fin.sum_univ_two] using he }
   have fix : f (C (t : ℂ)) = (t : ℂ) := map_ratCast (f.comp C) t
   have he := hf .exclude
-  simp only [relations, map_sub, map_one, map_mul, tr_of, map_ofNat, fix, ht] at he
+  simp only [relations, map_sub, map_one, map_mul, tr_of, map_ofNat, fix] at he
+  rw [ht] at he
   change f aux * (((σ x).trace - 2) * ((σ y).trace - (ρ y).trace)) - 1 = 0 at he
   rcases trace_choice h hi σ with e | e
   · simp [e x] at he
@@ -224,6 +229,7 @@ def pair : Rule G → G × G
   | .mult g k _ _ => (g,k)
   | _ => (1,1)
 
+set_option maxHeartbeats 800000 in
 /-- Exact finite constraint on two characters. Only the indicated finite
     multiplication tests are needed, even for functions which are not
     homomorphisms. No bound on the size of G is imposed. -/
@@ -253,7 +259,7 @@ theorem pair_rigidity (h : SpringerProperty G) {ρ : G →* CM 2} (hi : Irred ρ
   cases a with
   | unit i j =>
     by_cases ij : i = j <;>
-      simp [relations, letter_eval, hu, Matrix.one_apply, ij]
+      simp [relations, letter_eval, hu, ij]
   | mult g k i j =>
     have eq : F (ρ (g*k)) = F (ρ g) * F (ρ k) :=
       hm (g,k) (Finset.mem_image.mpr ⟨.mult g k i j, ha, rfl⟩)
@@ -261,7 +267,8 @@ theorem pair_rigidity (h : SpringerProperty G) {ρ : G →* CM 2} (hi : Irred ρ
       Matrix.mul_apply, Fin.sum_univ_two, sub_self]
   | exclude =>
     simp only [relations, map_sub, map_one, map_mul, aux_eval, tr_eval, map_ofNat,
-      fix, ht]
+      fix]
+    rw [ht]
     exact sub_eq_zero.mpr (inv_mul_cancel₀ hd)
 
 #print axioms pair_rigidity
