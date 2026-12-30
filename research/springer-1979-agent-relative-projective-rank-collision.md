@@ -91,3 +91,32 @@ A single-layer family \(w_j=t^{a_j}f\) does not help. For fixed f not stabilizin
 The existing short-alternation lower bound itself means no such configuration can occur at sublog L for any real-dense NIU F. Hence a proof that a suitable fixed F⊂H contains the needed configuration must genuinely exploit the additional global Springer hypotheses on H, not just real density, local approximation, or the fact that the enlarged groups are arithmetic. At present those global hypotheses have not been converted into such a word-family determinant concentration statement.
 
 No relation of sublog F-block length has been proved.
+
+
+## 5. Approximate-level variant: determinant spread instead of a finite list
+
+The word-family line test is insensitive to rescaling the evaluated vectors y_i by any nonzero scalars (real scalars suffice for the rank test, since a resulting zero determinant is still a rational line collision in the original vectors). Suppose after any such rescaling all **nonzero** determinant absolute values lie in a real interval \([a,B]\) with 0<a≤B. Let m be the number of distinct formal cosets, and choose integer k≥1.
+
+If no projective line collision occurs, put \(P(t)=(1-t^2/B^2)^k\). Then diagonal entries P(det) are 1; off-diagonal absolute values are bounded by \((1-a^2/B^2)^k\). If
+\[
+m>(k+1)^2,\qquad (m-1)(1-a^2/B^2)^k<1,
+\]
+strict row diagonal dominance makes this m×m matrix invertible (apply a hypothetical nullvector's maximal absolute coordinate row). But its even-degree determinant-pairing rank is at most \((k+1)^2\), contradiction. Thus these two inequalities also suffice for ℓ_F(n)≤2L, without exact trace/determinant levels.
+
+A sharper variant uses the ordinary real Chebyshev polynomial \(T_k\). If B>a set
+\[
+P(t)=\frac{T_k((2t^2-B^2-a^2)/(B^2-a^2))}
+ {T_k(-(B^2+a^2)/(B^2-a^2))}.
+\]
+This even polynomial of degree 2k has P(0)=1. The numerator has modulus≤1 on the specified nonzero determinant interval, while the denominator has modulus
+\[
+\cosh\!\left(k\log\frac{B+a}{B-a}\right)
+\ge\tfrac12 e^{2ka/B}.
+\]
+(The identity follows by the standard Chebyshev cosh formula and \(\log((1+x)/(1-x))\ge2x\) for 0<x<1.) Hence it suffices that
+\[
+m>(k+1)^2,\qquad 2(m-1)e^{-2ka/B}<1.
+\]
+If B=a the degree-two polynomial \(1-t^2/a^2\) already works. For m large the Chebyshev condition needs only k on the order of \((B/a)\log m\), rather than \((B/a)^2\log m\) for the elementary power polynomial. Thus without a collision, the determinant spread B/a of such a family must grow at least on the order of \(\sqrt m/\log m\).
+
+This is a somewhat more flexible quantitative configuration target: no exact repeated determinant levels are needed; instead one needs many short-block formal cosets with controlled relative spread of their evaluated rational wedge products (after arbitrary nonzero scaling). The single-layer family t^j f still fails: its spread is already at least m−1 at equal scaling, and arbitrary rescaling cannot violate the proved rank test. No way to construct a large short-block family meeting these spread inequalities from global Springer uniqueness is presently known.
