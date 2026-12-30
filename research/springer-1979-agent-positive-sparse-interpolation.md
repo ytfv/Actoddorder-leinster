@@ -107,3 +107,39 @@ Only \(n\in\{1,2,3,4,6\}\) has \(\varphi(n)\le2\). Since \(m\ge1\), the minimal 
 If the extremal plane section is a parabola or split hyperbola, the minimal norm is excluded already for all \(m\ge2\). This result does not determine the optimal larger norm, but gives a strict arithmetic improvement at all sufficiently large degrees and an exact necessary shape for equality in the elementary support/norm bound.
 
 **Remaining gap:** Prove an actual uniform support/norm bound, an actual group-ring unitary witness, or a stronger group-specific restriction on how supports can meet the conics and hyperplanes above, using the full Springer hypothesis. The unrestricted signed interpolation countermodel in section 1 demonstrates why existence of higher and higher degree witnesses cannot replace such a bound.
+
+
+## 5. Positive moment matrix: cubic support-versus-concentration dichotomy
+
+Let \(t=\lfloor m/2\rfloor\), and let \(W_t\) be the real vector space of polynomial functions of degree \(\le t\) on \(\mathrm{SL}_2\). Its dimension is
+\[
+ D_t=\sum_{r=0}^{t}(r+1)^2=\frac{(t+1)(t+2)(2t+3)}6.
+\]
+For instance the monomials in four matrix entries have dimension \(\binom{t+4}{4}\), with relations obtained by multiplying \(\det-1\) by polynomials of degree \(\le t-2\); subtracting \(\binom{t+2}{4}\) gives the same expression. Choose a basis and let \(v_t(X)\in\mathbb R^{D_t}\) be its evaluation vector at \(X\).
+
+Products of two basis functions have degree \(\le 2t\le m\). Thus the interpolation equations yield the positive-semidefinite matrix identity
+\[
+ \sum_{i:c_i>0}c_i\,v_t(h_i)v_t(h_i)^{\mathsf T}
+ =
+ v_t(M)v_t(M)^{\mathsf T}
+ +\sum_{i:c_i<0}|c_i|\,v_t(h_i)v_t(h_i)^{\mathsf T}.
+\]
+The range of a sum of positive multiples of \(vv^{\mathsf T}\) is exactly the span of those vectors: its kernel is their common orthogonal complement, since its quadratic form is a sum of squares. Consequently the evaluation vectors of the positive support and those of the negative support plus \(M\) have the **same span**. Equivalently, every polynomial degree \(\le t\) vanishing on either side vanishes on the entire support and at \(M\).
+
+Write \(d_t\) for the dimension of this common span. Then
+\[
+ s_+\ge d_t,\qquad s_-+1\ge d_t,\qquad s\ge2d_t-1.
+\]
+In particular either the whole support together with \(M\) lies in the zero locus of some nonzero degree-\(\le t\) polynomial function on \(\mathrm{SL}_2\), or
+\[
+ s\ \ge\ 2D_t-1
+ \ =\ \frac{(t+1)(t+2)(2t+3)}3-1
+ \ \sim\ \frac{m^3}{12}.
+\]
+This is a support-versus-algebraic-concentration dichotomy, not a universal cubic lower bound; supports may lie on a conic, for example.
+
+For NIU groups, we can also derive sign-specific linear lower bounds from the same equality. If the positive support size \(s_+\le2t\), pair-linear separators give a polynomial of degree \(\le t\) vanishing on that side but not at \(M\), a contradiction. Similarly, if \(s_-+1\le2t\), choose any positive point \(h\). Pair the negative support and \(M\); no pair is collinear with \(h\), by the NIU determinant-line argument. Thus a degree-\(\le t\) product vanishes on the negative support together with \(M\) but not on \(h\), again impossible. Therefore
+\[
+ s_+\ge2t+1,\qquad s_-\ge2t.
+\]
+These positivity arguments constrain the shapes and supports of signed measures, while the simultaneous interpolation proposition still guarantees that some signed witnesses exist for all finite degrees in the countermodel \(F\).
