@@ -158,3 +158,30 @@ Prasad–Rapinchuk's primary survey https://arxiv.org/pdf/1307.1479, Example 2.5
 Related invariable generation asks whether a subgroup meeting every conjugacy class is necessarily the whole group. Kantor–Lubotzky–Shalev https://arxiv.org/abs/1407.4631, Problem 7, asks this for SL_n(Q); no resolution located applicable to rank two. Even that property concerns every class, including unipotents, rather than semisimple spectral realization.
 
 No derivation of the relative approximation, spectral covering, or finite-index valuation property from Springer uniqueness was found.
+
+
+## Seventh pass: angle-spectrum multiplicity and companion exponents
+
+McShane, *Geodesic intersections and isoxial Fuchsian groups*, https://arxiv.org/pdf/1709.08958, Lemma 2.2.3 and Corollary 2.2.4 (published DOI 10.5802/afst.1606), proves that every represented intersection angle appears infinitely often if the commensurator is dense. The proof conjugates a fixed crossing pair by a commensurator element taking its crossing into a chosen open patch; it then uses a common positive power depending on the conjugator to restore membership in Γ. The axes and angle are preserved, but the primitive periods need not be. This proof also works for the present Γ when H is a dense real commensurator, independently of finite generation. In arithmetic finite-area examples every angle has infinite multiplicity, whereas fixing both lengths gives finite multiplicity; thus these facts coexist even in the standard arithmetic group.
+
+Indeed, combine the proof with the team's pair finiteness theorem. For any fixed integral crossing pair g,b∈Γ, and bound M, only finitely many Γ-classes of simultaneous H-conjugates (g^i,b^j) lie in Γ² for 1≤i,j≤M. Consequently only finitely many crossing points arise from H-conjugators for which both minimal restoring exponents are ≤M. In any nonempty patch of the hyperbolic orbifold, choose a smaller patch avoiding these finitely many points; dense real H and commensuration give an occurrence of the same angle there. Its restoring exponents cannot both be ≤M. Thus arbitrarily large restoring exponents occur even in an arbitrary local patch, not merely on geodesics escaping compact subsets.
+
+### Explicit local lower bound
+
+Let g,b∈Γ be integral hyperbolic, with g rationally nonsplit and [g,b]≠1. Put T=C_SL₂(Q)(g). For t∈T(Q) choose k_t=t l∈H, l∈L, using adelic density. Then k_t⁻¹ b^m k_t is integral exactly when t⁻¹ b^m t is integral.
+
+At a rational prime p splitting T, diagonalize g over Q_p by P∈GL₂(Q_p). In this basis t=diag(λ,λ⁻¹) and write n=v_p(λ). Both off-diagonal entries of P⁻¹ bP are nonzero: otherwise b preserves one g-eigenline over the splitting quadratic field, hence preserves the other by Galois symmetry and would commute with g. The same argument for a split rational torus requires an irreducible pair rather than merely noncommuting.
+
+Because b^m=c_m b+d_m I, where c_m=(μ^m−μ⁻m)/(μ−μ⁻1) for an eigenvalue μ of b, integrality of P(P⁻¹t⁻¹ b^m tP)P⁻¹ requires all entries of P⁻¹t⁻¹ b^m tP to have valuation bounded below by a fixed constant depending on P. One off-diagonal entry has valuation v_p(c_m)+v_p(b_ij)−2|n|, so v_p(c_m)≥2|n|−O_{g,b,p}(1).
+
+The eigenvalues μ,μ⁻1 are units in the finite p-adic splitting extension of b, since its characteristic polynomial is monic integral with constant term one. Since b is hyperbolic, μ is not a root of unity. For ζ=μ², choose a fixed positive r such that ζ^r lies in the open principal-unit subgroup where the p-adic logarithm is an isometry. If ζ^m is outside that subgroup, v_p(ζ^m−1) is bounded. Inside it, m is a multiple of the order r₀ of ζ in the finite quotient by that subgroup, and v_p(ζ^m−1)=v_p(ζ^{r₀}−1)+v_p(m/r₀). In both cases v_p(c_m)≤v_p(m)+O_{b,p}(1), using the fixed denominator μ−μ⁻1. Therefore
+
+    v_p(m) ≥ 2|n| − O_{g,b,p}(1).
+
+For fixed p and arbitrarily large |n|, the necessary restoring exponent is at least exponential in |n|; this directly explains why uniform boundedness cannot be assumed. This growth is present even if H is the full rational group. The bound does not imply a contradiction for a proper candidate because no hypothesis requires a fixed companion length or exponent.
+
+### Other rigidity literature
+
+Mondal's https://arxiv.org/abs/1701.08829 concerns the unmarked length-angle spectrum of **closed** hyperbolic surfaces and reconstructs their isometry class; it gives no bound on the above powers. His https://arxiv.org/abs/1703.02478 bounds the number of rational multiples of π in the angle set for finite-type surfaces, not multiplicity or length. Baik–Choi–Kim https://arxiv.org/abs/2012.05652 treats infinite topological type but characterizes generic Nielsen-convex Teichmüller points by simple length spectra; the rational integral structure here is highly nongeneric, so no inference of finite multiplicity is justified.
+
+No bridge from Springer uniqueness to bounded restoring exponents was found.
