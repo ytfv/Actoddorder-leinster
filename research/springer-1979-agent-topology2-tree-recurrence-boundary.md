@@ -81,3 +81,28 @@ This strengthens pointwise zero-density of orbit balls: summability of the norma
 The theorem leaves transient infinite-rank quotients entirely possible. There is no argument here that Springer uniqueness forces recurrence, or a contradiction to simultaneous convergence at the finitely many critical local exponents. This is an additional necessary condition, not closure of the unipotent-existence gap.
 
 Primary result used: Joseph Maher and Giulio Tiozzo, *Random walks on weakly hyperbolic groups*, J. Reine Angew. Math. 742 (2018), arXiv:1410.4173, Theorem 1.1 (convergence, uniqueness and nonatomic hitting measure, no moment condition) and Proposition 4.16 (boundary property).
+
+
+## Separate obstruction: cross-local boundary kernels cannot exist
+
+Let H be countable and dense diagonally in PSL2(R) × PSL2(Q_p) (the previously established joint-density property of the candidate Springer image). Give X=P^1(R) and Y=P^1(Q_p) their usual compact metrizable topologies and local visual probability classes. There is **no** measurable H-equivariant map
+
+    κ: X → Prob(Y),
+
+and likewise none from Y to Prob(X). In particular neither individual local boundary action of H, with its visual measure class, is Zimmer amenable. This is not a statement about the rational countable orbit action, nor about the joint product of the local boundaries.
+
+Proof. Write ν for real visual probability and m=∫κ(x)dν(x). By joint density choose h_n∈H with h_n→1 in PSL2(R) and p-Cartan lengths tending to infinity. Along a subsequence, compactness of the two Cartan factors gives p-attractor α and repeller β in Y, with h_n y→α uniformly on compact subsets outside {β}.
+
+As real h_n→1, they act uniformly near the identity on X, and their conformal Radon–Nikodym derivatives relative to ν converge uniformly to 1. Lusin's theorem (applied to the compact metric probability space Prob(Y)) then gives κ(h_n x)→κ(x) in ν-probability. In detail, choose compact sets of arbitrarily high ν-measure on which κ is continuous; uniform control of the derivatives makes the ν-measures of their h_n-preimages equally high. Uniform continuity on each compact set gives convergence in probability. Integrating continuous test functions against the kernels, which are bounded, and using equivariance, proves (h_{n,p})_*m→m weakly.
+
+Let U be an arbitrarily small neighborhood of α, and take a continuous f:Y→[0,1] supported in U with f(α)=1. From convergence away from β and Fatou's lemma,
+
+    m(U) ≥ ∫f dm = lim_n ∫f(h_n y) dm(y) ≥ 1 - m({β}).
+
+Shrinking U gives m({α})+m({β})≥1. For each fixed h∈H, run exactly the same argument for hh_nh^{-1}. The real images still tend to the identity while the p-attractor and repeller become hα and hβ, hence m({hα})+m({hβ})≥1 for every h. There are only finitely many atoms of mass ≥1/3. By density in PSL2(Q_p) we can choose h moving both α and β away from this finite set: the sets of matrices taking either specified point into a given finite set are closed with empty interior. For this h the sum of atomic masses is <2/3, a contradiction.
+
+The reverse direction exchanges real and p, using the same Cartan dynamics. When h_n→1 in PSL2(Q_p), eventually h_n belongs to the compact open vertex stabilizer, so preserves its visual probability on Y exactly; the Lusin argument applies unchanged.
+
+For the amenability consequence use Bader–Furman, arXiv:1802.09931, Section 3 (definition of amenability via invariant measurable sections of compact convex bundles): the trivial bundle X×Prob(Y)→X has the diagonal affine action, so amenability would give κ. The direct kernel obstruction above is elementary and independent of the abstract amenability equivalence. Reference: https://arxiv.org/pdf/1802.09931#page=6 .
+
+This rules out attempting to produce a cross-local boundary kernel just from amenability of rational point stabilizers. Even the full SL2(Q) has these nonamenable single-local actions, so the obstruction alone does not distinguish an NIU subgroup from the full group. It combines with the tree-recurrence theorem, where the induced random walk would in fact produce such a cross-local Dirac-valued kernel. To close the Springer gap a new NIU-specific or uniqueness-specific mechanism forcing this kernel (or recurrence) would still be needed.
