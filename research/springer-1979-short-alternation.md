@@ -85,6 +85,35 @@ Every cyclically reduced mixed word, after cycling, is a product of blocks $f^i 
 
 The groups depend on $n$. They are free and have nontrivial finite quotients. They also miss the open real elliptic locus. They do not answer the Springer question. The sharpness statement concerns only Theorem 1 without extra assumptions.
 
+### A fixed subgroup eventually gains one more unit
+
+**Theorem 1b.** If a fixed $H$ has no nonidentity unipotent, then $m_H(n)\ge n$ for all sufficiently large positive integers $n$. The starting point may depend on $H$. Thus the boundary examples above cannot all occur inside one group without unipotents.
+
+**Proof.** Enlarge $H$ by $-I$ if needed, as justified in Theorem 3. Put $L=n-1$ and consider all nonscalar matrices of height at most $L$. After changing signs we may assume $b\ge0$. We use the ordinary slope $r=y/x$. The lower triangular elements all commute since their commutators are lower unipotents. If there is a nonscalar one, its eigenvalues are distinct, so all such matrices fix the same finite slope $s$ in addition to infinity.
+
+We first prove that for some constant $0<\eta\le1/2$ depending only on $H$, every matrix with $b=1$ and $d=L$ satisfies $D^2\ge\eta n$ for large $n$. Indeed $D^2=aL-c>0$ forces $a\ge0$. For $a\ge2$ we have $D^2\ge L$. For each $a\in\{0,1\}$ two candidates $f,f'$ with that $a$, even at different values of $n$, have lower triangular quotient $f'f^{-1}$ with first row $(D/D',0)$. If the stabilizer of infinity is scalar there is at most one such matrix for each $a$. Otherwise, as in Theorem 3, $(d-s)/D^2$ is a constant depending on $a$ for all these candidates. A zero constant fixes $d=s$ and a negative one bounds $d$ above. A positive constant gives the claimed lower bound for large $n$. By applying this argument to $-f^{-1}$ we obtain the same estimate for $b=1,\ a=-L$, in which case $d\le0$.
+
+Fix $\epsilon=\eta/4$ and $R=3+3/\eta$. We show that for all sufficiently large $n$ every block $W_n(k)f$ maps
+
+$$
+I_n=[L-\epsilon,n+R]
+$$
+
+strictly inside itself. In the following formulas $k$ is any nonzero integer. On an intermediate slope $u$ the last action is
+
+$$
+W_n(k)(u)=n+\frac{1}{k+1/(u-n)}.
+$$
+
+For $u=\infty$ use $n+1/k$. Two elementary bounds suffice. When $u\le L-\eta/3$, the output lies in $[n-1,n+1+3/\eta]$. When $|u-n|$ tends to infinity uniformly, the output lies in $[n-1-\epsilon/2,n+1+\epsilon/2]$ for large $n$.
+
+* If $b=0$, then $f(r)=s+\mu(r-s)$ with $\mu=d/a\ne1$. This is a positive rational square since $ad=D^2$. Write $\mu=p^2/q^2$ in lowest terms with $p,q>0$. We have $q^2\le |a|\le L$, so $|\mu-1|\ge1/q\ge1/\sqrt L$. Consequently $|f(r)-n|\ge |r-s|/\sqrt L-|r-n|$ tends to infinity uniformly on $I_n$.
+* For $b>0$ away from its pole,
+  $f(r)=d/b-D^2/(b(a+br))$. Unless $b=1$ and $a=-L$, the denominator is positive throughout $I_n$. If also $(b,d)\ne(1,L)$, then $d/b\le L-1$ and the first bound applies. For $(b,d)=(1,L)$ we have $a+r\le3n$ for large $n$, so $f(r)\le L-\eta/3$ by the estimate on $D^2$.
+* Finally take $b=1,\ a=-L$. For $r>L$ the image is below $d\le0$. For $r=L$ it is infinity. For $r<L$ it is $d+D^2/(L-r)\ge-L+\eta n/\epsilon\ge3n$. All three cases give outputs in the interior.
+
+A nonempty product of these blocks cannot fix both endpoints of $I_n$. This excludes (1) at height $n-1$ and proves the theorem. $\square$
+
 ## 2. Relations of polynomial height from a fixed finite set
 
 **Theorem 2.** Assume real density. There is a single finitely generated $F\le H$ such that $m_F(n)<\infty$ for every integer $n$. This uses [Wang, Theorem 1.2](https://hexagonmath.org/2612.02352v1), whose arithmeticity statement was [replayed in Lean](https://github.com/ytfv/Actoddorder-leinster/actions/runs/52698324153).
@@ -223,13 +252,14 @@ In particular a fixed group without nonidentity unipotents has $m_H(n)>n+o(\sqrt
 Under the three hypotheses in the subgroup question, Wang's theorem and unboundedness at every prime imply that one nonidentity unipotent gives $H=\mathrm{SL}_2(\mathbb Q)$. In the latter case $m_H(n)=1$ for all $n$, by taking six copies of $k=1,\ f=V(-1)$ since $U(1)V(-1)$ has order six. Hence each of the following would suffice.
 
 * Prove $m_H(n)\le n-2$ for one integer $n\ge100000$.
+* Prove $m_H(n)\le n-1$ for infinitely many positive integers $n$.
 * Prove $\#E_H(N,0)/\sqrt N$ is unbounded.
 * For one fixed finitely generated $F\le H$ with finite denominator support $T$, prove $\#E_F(N,0)/(1+\log N)^{|T|}$ is unbounded.
 
-Theorem 2a gives a polynomial upper bound for $m_F(n)$ simultaneously for every $n$ for a suitable $F$. The missing implication is a sufficiently small height estimate or some other argument extracting an element of $H$ itself. In particular the arithmeticity of the enlarged groups alone does not establish any of these three conditions.
+Theorem 2a gives a polynomial upper bound for $m_F(n)$ simultaneously for every $n$ for a suitable $F$. The missing implication is a sufficiently small height estimate or some other argument extracting an element of $H$ itself. In particular the arithmeticity of the enlarged groups alone does not establish any of these conditions.
 
 ## 5. Scope of the Lean statements
 
-[ShortAlternation.lean](../Springer/ShortAlternation.lean) formalizes the relation test of Theorem 1 as `Springer.Alternation.of_interval_relation`, with factors in the conjugated basis. Its assumption `Short (32*((n:ℚ)-2)) f` bounds the common positive denominator and all cleared entries by $n-2$, since `Short` includes a factor of 32. Allowing any such common denominator is equivalent to using the least one. `HasUnipotent H` literally asks for a matrix of $H$ different from the identity whose trace equals two. The file also gives the cone estimate used in Theorem 3 and two weaker height tests. The existence and counting results of Sections 2 and 3 are mathematical arguments outside this Lean file.
+[ShortAlternation.lean](../Springer/ShortAlternation.lean) formalizes the relation test of Theorem 1 as `Springer.Alternation.of_interval_relation`, with factors in the conjugated basis. Its assumption `Short (32*((n:ℚ)-2)) f` bounds the common positive denominator and all cleared entries by $n-2$, since `Short` includes a factor of 32. Allowing any such common denominator is equivalent to using the least one. `HasUnipotent H` literally asks for a matrix of $H$ different from the identity whose trace equals two. The file also gives the cone estimate used in Theorem 3 and two weaker height tests. The sharpness examples, Theorem 1b and the existence and counting results of Sections 2 and 3 are mathematical arguments outside this Lean file.
 
 For the earlier passage from the original group to a rational image see the [rational descent proof](springer-1979-rational-form.md).
