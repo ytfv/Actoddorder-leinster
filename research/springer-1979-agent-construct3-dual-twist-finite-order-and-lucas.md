@@ -206,3 +206,52 @@ This forces c(g) invariant under an open subgroup, which is Zariski-dense; the a
 Any rational-valued valuation functional changing some trace must be q-adically unbounded on the prime basis for **every** rational prime q. It cannot have bounded values in any fixed q-adic coefficient lattice, even with infinite support. This is independent of the finite-support argument in §6 and uses only density and the exact dual kernel.
 
 It does not show there is no algebraic (wild unbounded) row annihilator. Algebraic separation of a trace vector from the rational row span need not produce a bounded functional in any local topology. The finite-table private-prime construction likewise gives no global uniform bound. Hence this local continuity theorem does not supply the desired nonstandard representation or solve Problem 19.79.
+
+
+## 8. Exact nonreduced complete Plücker configuration
+
+Even with all evaluated rational lines distinct and a full finite alternating rank-two configuration, dual multiplicative twists need not integrate. This can be seen without using any group relations.
+
+Take the seven rational projective points
+
+  X={∞,0,1,10,20,34,43},
+
+with vectors (1,x)ᵗ for finite x and (0,1)ᵗ for ∞. The determinant values between finite points are differences, and between ∞ and finite points signs of 1. For any odd multiplicative map φ reducing to the identity on the rationals, the complete rank-two Plücker condition with anchors 0,∞ is exactly
+
+  φ(b)−φ(a)=φ(b−a) for every finite pair 0≤a<b in X.
+
+Indeed anchored reconstruction gives (1,φ(x))ᵗ and the fixed infinity vector, so all other determinant identities are these pair equations.
+
+Write x=φ(3), y=φ(10), z=φ(34), w=φ(43). The following actual pair constraints suffice to derive a double-root equation:
+
+* (10,20): φ(20)−φ(10)=φ(10), so φ(2)=2 (since y is a unit).
+* (1,10): y=1+φ(9)=1+x².
+* (10,34): z−y=φ(24)=8x, hence z=y+8x.
+* (34,43): w−z=φ(9)=x².
+* (20,34): z−2y=φ(14)=2φ(7).
+* (1,43): w−1=φ(42)=2xφ(7).
+
+Substitution yields
+
+  2x²+8x = x(−1−x²+8x),
+
+and since x is a unit this is precisely (x−3)²=0.
+
+Conversely put x=3+ε in C[ε]/ε², set φ(2)=2, y=1+x², z=y+8x, w=z+x², and assign
+
+  φ(5)=y/2,
+  φ(7)=(z−2y)/2,
+  φ(11)=(z−1)/x,
+  φ(17)=z/2,
+  φ(19)=2y−1,
+  φ(23)=w−2y,
+  φ(43)=w.
+
+All these are units reducing to their natural prime values. Extend multiplicatively on Q×, assigning every other prime its natural value and φ(−1)=−1. The remaining finite pair equations are immediate:
+
+  φ(20)−1=φ(19), φ(34)−1=φ(33),
+  φ(43)−φ(10)=φ(33)=z−1, φ(43)−φ(20)=φ(23).
+
+Together with the displayed six equations and pairs involving zero or infinity, these exhaust the full table. Hence this is an exact dual-number Plücker twist with a nonzero coefficient on φ(3). It cannot extend to order two, i.e. C[ε]/ε³, because (x−3)² would then have nonzero ε² coefficient.
+
+This is stronger than an arbitrary selection of conflicting unit equations: every determinant of the complete rational point configuration is included, and every offdiagonal determinant is nonzero. It is not asserted that these seven points constitute an actual H multiplication-path table. Its role is to disprove an automatic smoothness/integrability claim for finite multiplicative Plücker constraints. The finite-order pinning argument of §1 therefore needs a genuinely group-specific higher-order construction, not just generic nondegeneracy of the projective orbit.
