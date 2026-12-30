@@ -65,3 +65,22 @@ This defeats a strategy of forcing discreteness using a finite word extractor an
 * The trace-leading projector argument above supplies directly the needed constant-squared-trace exclusion over rational rank one, rather than invoking a generic dominance statement.
 
 **Remaining gap:** the escaping Bruhat sequences of cbfb1a2 cannot be ruled out by any finite predetermined mixed-word extractor. One would need a genuinely different operation: continuous existential coordinate selection, uniform compactness of a solution set, a suitable closedness theorem for the Bruhat product, or additional relations involving H itself. The theorem does not imply such a selection is impossible, nor establish discreteness of the completion, nor solve Springer.
+
+
+## 4. Baire obstruction to extending existential rational coordinates
+
+There is a separate precise result for existentially chosen root parameters, even without a finite menu of output words.
+
+Every nonconstant rational map \(f:G\dashrightarrow U\) into a fixed rational root group is **nowhere continuous on its domain** for the rational Schlichting topology and the discrete topology of U. Indeed continuity at one rational point would make f constant on a rational neighborhood inside its algebraic domain. That neighborhood is Zariski dense, so the rational map would be constant globally. This applies in particular to nonconstant Gaussian coordinate functions followed by their rational root parametrization.
+
+For an existential relation on the completion B, suppose the auxiliary variables range over finitely many rational root subgroups (or any countable set of rational tuples). For each fixed tuple of auxiliary values, assume at least one of the required group equations becomes a nontrivial element of \(G*F_m\) in the remaining input variables. Then the set of inputs \(b\in B^m\) satisfying the existential relation is **meagre**.
+
+Indeed for any fixed nontrivial mixed word \(v\in G*F_m\), the solution set \(v(b)=1\) is closed by continuity of operations on B. It has empty interior: otherwise its intersection with rational tuples would contain a nonempty rational open set, which is Zariski dense, so v would be a mixed identity of G, contrary to Section 1. For each auxiliary tuple the required solution set therefore lies in a closed nowhere dense set. The union over the countably many auxiliary tuples is meagre. Additional inequations or finite predicates only shrink the relevant sets.
+
+Consequently a genuinely algebraic existential selection of rational root coordinates cannot be a total relation on a nonempty open subset of the completion B. It may be total on the **countable dense rational subgroup alone** (the usual rational Gauss decomposition is such a relation), which is compatible with meagreness in B. This difference is why the observation is a topology obstruction, not a contradiction.
+
+A related exact genericity consequence is worth recording. Since G is countable, for every finite m the set of \(b=(b_1,\ldots,b_m)\in B^m\) such that the natural evaluation homomorphism
+\[
+ G*F_m\longrightarrow B,\qquad x_i\longmapsto b_i
+\]
+is injective is comeagre: intersect the complements of the closed nowhere dense solution sets of all nontrivial mixed words. In particular one can find such independent tuples even in products of compact open neighborhoods. This uses only the mixed-word theorem, local rational Zariski density, and the Baire property of the locally compact completion. It is not surprising for familiar p-adic matrix completions either and does not distinguish the hypothetical completion on its own. It explicitly shows why compactness of the completion cannot force a fixed algebraic relation over the dense rational constants.
