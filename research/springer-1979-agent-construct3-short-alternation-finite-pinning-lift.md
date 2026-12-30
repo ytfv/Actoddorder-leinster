@@ -37,3 +37,26 @@ No such control follows merely from <F,u_n> being a fixed finitely presented ari
 ## Status
 
 The logarithmic lower bound is compatible with finite-stage pinning. The proposed liminf=0 is still open. No height estimate alone, or mere arithmetic generation of the enlarged group, supplies a positive resolution.
+
+
+## 3. Removing the denominator-support issue while preserving free flexibility
+
+Under the full Springer reduction H is real-dense and dense in every SL₂(Q_p). One can arrange the hypothesis K≤<F,u_n> for **all** integer slopes for a single fixed real-dense free F≤H which still admits the forbidden trace variation on b. This does not supply the rewritten-relator bound.
+
+First, construct a real-dense rank-two free subgroup F₀ that is Schottky at a reserved prime p. Take e∈H with rational trace in (0,1). It is a real elliptic element of infinite order, and p-hyperbolic for some prime p dividing its trace denominator. Choose a real-hyperbolic element a of H. If a is p-hyperbolic, there is nothing to adjust. Otherwise a has compact cyclic closure at p. The powers of e have compact closure at the real place. Choose simultaneously a large m such that e^m is close to identity over R and a large l with a^l close to identity over Q_p. Then e^m a^l is hyperbolic at both places. In the p-eigenbasis of e, the trace is dominated by its expanding eigenvalue to the mth power times a diagonal entry of a^l close to 1. In the real eigenbasis of a, cyclic invariance of trace gives the analogous dominance by its lth power times a diagonal entry of e^m close to 1. Infinite-order compact cyclic closures admit arbitrarily large positive powers near identity, so both requirements can be met independently.
+
+Using density of H in SL₂(Q_p), conjugate this simultaneously hyperbolic element to put its two p-eigenlines in small disjoint open balls away from the eigenlines of e. This is possible because SL₂(Q_p) is transitive on ordered pairs of distinct projective points. Choose four pairwise disjoint compact open attracting/repelling balls leaving a nonempty open complement. Taking sufficiently high powers yields a p-adic Schottky pair. They freely generate F₀. Its real closure contains a compact circle from the infinite-order elliptic generator and its conjugate by a real hyperbolic generator, so F₀ is real-dense as in the main note.
+
+Choose b to be a nontrivial free basis element of F₀, and choose an SL₂(C) representation of F₀ with transcendental trace on b. The full Springer hypothesis forbids extending this trace to all H, so a finite set of equations in a finitely generated K≥F₀ pins it, by compactness. Let T₀ contain the denominator support of F₀ and the finitely many exceptional primes of strong approximation for F₀. Let Q be the union of T₀ and the prime denominator support of K.
+
+For each q∈Q, adjoin a new generator that is hyperbolic both at p and q, preserving the p-adic Schottky ping-pong. To construct one without assuming simultaneous two-place density, start with a p-hyperbolic and a q-hyperbolic element of H. If either is already hyperbolic at both places, use it. Otherwise their respective other-place cyclic closures are compact, and the same independent large-power near-identity argument just given makes their product hyperbolic at both places. Conjugate by H to put the p-eigenlines in fresh disjoint compact open balls in the unused region, and take sufficiently high powers. Since there are only finitely many additions, one can choose all these balls leaving a nonempty complement. The resulting F is free on the enlarged basis, F₀ is a free factor, and the prescribed representation of F₀ extends arbitrarily to F. In particular b still has its forbidden trace variation on F.
+
+Let T be the union of denominator primes of the enlarged F together with T₀ and the denominator primes of K. By construction F is unbounded at every prime of T₀ and every denominator prime of K. At each new denominator prime r outside T₀ the closure of F₀ already contains SL₂(Z_r), and the new generator outside that compact subgroup forces unboundedness (Cartan decomposition). Thus F is unbounded at precisely T; an unbounded prime must occur in the denominator support, so including T₀ and the K denominators introduces no extraneous primes.
+
+The strong-approximation and Wang argument of §2 in the main short-alternation note now gives
+
+  <F,u_n> = SL₂(Z[1/T])
+
+for every integer n: Wang yields a congruence subgroup up to rational conjugation and clearing denominators, and F₀ surjects onto all needed congruence quotients outside T because T contains T₀. In particular K≤<F,u_n> for *every* n.
+
+Hence the finite pinning equations can be rewritten as alternating kernel relations over this one fixed free F at all slopes, with the free representation variation on b still available. The remaining gap is precisely the quantitative one from §2: there is no established o(log n) bound on the maximum reduced F syllable lengths among these finitely many rewritten relators. The construction removes a denominator-support obstacle but does not overcome the logarithmic obstruction of §1.
