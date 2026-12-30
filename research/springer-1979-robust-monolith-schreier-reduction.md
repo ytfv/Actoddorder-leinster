@@ -31,7 +31,7 @@ Under E→L (continuous open quotient by T), TC is the full preimage of I. Its c
 
     Q/M ≅ L/closure_L(I)
 
-as topological groups. Since I⊂K and K compact normal, closure_L(I)⊂K and this quotient admits L/K as a nontrivial continuous Hausdorff quotient with compact kernel K/closure_L(I). Each G_p=PSL₂(Q_p) is a non-discrete compactly generated topologically simple tdlc group; it is not regionally elementary (CRW Proposition 6.3.2 and S⊂R, or the standard elementary-group exclusion). A regionally elementary quotient Q/M would force its quotient L/K and then each coordinate G_p to be regionally elementary, contradiction.
+as topological groups. Since I⊂K and K compact normal, closure_L(I)⊂K and this quotient admits L/K as a nontrivial continuous Hausdorff quotient with compact kernel K/closure_L(I). Each G_p=PSL₂(Q_p) is a non-discrete compactly generated topologically simple tdlc group; it is not regionally elementary (CRW Corollary 6.3.2 and S⊂R, or the standard elementary-group exclusion). A regionally elementary quotient Q/M would force its quotient L/K and then each coordinate G_p to be regionally elementary, contradiction.
 
 ## Local prime support: F⊂η(T)
 
