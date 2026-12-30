@@ -54,3 +54,12 @@ For h∈SL₂(Q), type preservation makes every ℓ_p even; hence any moved good
 * More generally if H commensurates P and is unbounded at a good p, distances ℓ_p become arbitrarily large, so the p-adic valuations of the commensuration indices become arbitrarily large. In particular any no-finite-quotient H commensurating a finitely generated perfect subgroup must have such index growth at every good bounded prime.
 
 These are actual restrictions on perfect rational subgroups and their commensurators. No implication from these congruence conditions to existence of a global rational split torus or unipotent in P has been proved.
+
+
+## Density in a restricted product of the good primes for an overgroup
+
+Let P be finitely generated perfect as above, and let H contain P and be unbounded at every good bounded prime of P; in particular this holds if H is nontrivial with no finite quotients. Consider only the restricted product A_good over the good primes, with respect to the standard compact groups K_p=SL₂(Z_p), and omit the finite denominator/exceptional set of P. The diagonal projection of H is dense in A_good.
+
+Indeed the diagonal of P lies in the compact product K=Π_good K_p, and its closure there is the entire K by finite-factor independence. Thus the closure L of H in A_good contains K, including each compact factor separately supported at its own prime. For each good p, H is Zariski dense and unbounded there, so some h∈H has nonintegral trace at p (otherwise the trace-boundedness argument makes H bounded). Its p-component is hyperbolic. Conjugate the p-supported compact factor by powers of the diagonal h. All conjugates remain supported only at p and lie in L. In an eigenbasis of h_p an open compact contains small upper and lower root groups, whose parameters expand under these conjugations to all Q_p. Thus L contains all of SL₂(Q_p) supported at p. Doing this separately for every good p, L contains every finite-support product of local groups, and K; together they form the whole restricted product.
+
+This argument is legitimate specifically because compact P supplies the entire product K in the restricted-product projection. It does not deduce multiple-unbounded product density from dense individual projections. It also does not control simultaneous behavior at the finitely many omitted primes, where the starting P may be unbounded, so no claim of full finite-adelic density follows.
