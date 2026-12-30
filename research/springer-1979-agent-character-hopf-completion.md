@@ -82,3 +82,21 @@ There is no such square root in G. If (b,r)²=h, then r²=s². The matrix r comm
 Therefore an equation over a fixed parameter of G (even with noncentral natural projection) has a solution in the full rational tensor-compatible completion, but none in G itself. A simpler example is the square root of the translation (t−1,1), which is missing in G for noncentral t but present after dividing by two in A_Q.
 
 This is a countermodel with **full Springer irreducible uniqueness**, residual finite-dimensionality, and full-category rational tensor compatibility. It does not have a faithful rank-two natural representation: A is killed by every simple representation. It is not a counterexample to Springer 19.79 (indeed G/A=S), nor is a failure of the specific four-equation isolation system in G claimed. It shows that no blanket equation-transfer principle follows from full irreducible uniqueness and completion data without exploiting the faithful two-dimensional rational image. For an actual H≤S(Q) the unresolved membership step remains essential.
+
+
+## 3. Faithful rank-two example of a nonmember solution of the exact four equations in the full completion
+
+This example relaxes Springer uniqueness, not faithful rational rank two. Let J=SL₂(Z[1/30]). Serre's congruence subgroup theorem applies to these S-integers (J.-P. Serre, *Le problème des groupes de congruence pour SL₂*, Ann. of Math. 92 (1970), 489–527, https://annals.math.princeton.edu/1970/92-3/p06). By Larsen–Lubotzky, *Representation Growth of Linear Groups*, Proposition 1.1 and discussion (https://arxiv.org/pdf/0805.0396, p.2), the full complex proalgebraic completion is the product SL₂(C)×Ĵ, with the natural rational and profinite coordinates of j∈J. (The statement includes the full profinite completion; no assertion of trivial congruence kernel is needed here.)
+
+Write â for the profinite image of a∈J, and D(q)=diag(q,q⁻¹). Take the fixed parameter h=U(1)∈J, diagonally in the completion. Choose the unknown x=(U(1/7), U(1)̂). This is not a group element of J because its first coordinate is not in J. The three power conjugators can be D(2), D(3), D(5), each diagonally in J, since all three scales are invertible in the ring.
+
+In the first alternating normal-word block take conjugators
+[
+  (D(4),\widehat{D(5/4)}),\qquad
+  (D(3),\widehat{D(3/4)}).
+]
+The algebraic block is U((4²−3²)/7)=U(1); the profinite block is the image of U((5/4)²−(3/4)²)=U(1). These profinite diagonal matrices belong to J. Set all other six conjugators to the identity, so the other three blocks cancel. This gives a solution of the exact fixed four-equation/eight-conjugate system from `Springer/EquationIsolation.lean` with a nonmember x, in the FULL proalgebraic completion of a faithful rational rank-two group.
+
+Each displayed completion point has first coordinate rational and second coordinate the image of an actual J-element. In every representation defined over Q its matrix is rational: the algebraic part of the representation is defined over Q because it agrees with the given rational representation on a Zariski-dense finite-index subgroup of J (use uniqueness and field automorphisms), and the commuting finite part on j is their quotient, also rational. The full complex irreducible characters need not all be rational here, since J has nontrivial finite quotients.
+
+This example does not show failure of existential transfer of this particular system: h is chosen so that x=U(1) is also an actual solution in J. It shows specifically that not every rational-compatible group-like solution of the fixed system in the full completion comes from the group, even with faithful rank two. Springer uniqueness excludes J's nontrivial finite quotient irreducibles, so the additional essential hypothesis remains unexploited.
