@@ -290,4 +290,73 @@ theorem exists_triangular_word (a b c d : ℚ)
 #print axioms nondegenerate_parameters
 #print axioms exists_triangular_word
 
+
+/-! Rational algebraic core of the finite-index torus argument. The elliptic
+curve and local convergence facts are in the mathematical note. -/
+
+def crossDiff (x z K r : ℚ) : ℚ :=
+  (r*z-1)*(z-K)*(r*x-K)*(x-1)-(r*x-1)*(x-K)*(r*z-K)*(z-1)
+
+def crossPoly (x z K : ℚ) : ℚ[X] :=
+  (C z*X-1)*C (z-K)*(C x*X-C K)*C (x-1) -
+    (C x*X-1)*C (x-K)*(C z*X-C K)*C (z-1)
+
+lemma cross_eval (x z K r : ℚ) :
+    (crossPoly x z K).eval r=crossDiff x z K r := by
+  simp [crossPoly,crossDiff]
+
+theorem cross_inverse (x z K : ℚ) (hx : x≠0) :
+    crossDiff x z K x⁻¹=(z/x-1)*(z-K)*(1-K)*(x-1) := by
+  unfold crossDiff
+  field_simp [hx]
+  ring
+
+/-- Distinct points avoiding the branch lines cannot obey the same
+cross-ratio scaling law at infinitely many rational scalars. -/
+theorem cross_ratio_no_infinite (x z K : ℚ)
+    (hx : x≠0) (hzx : z≠x) (hzk : z≠K) (hk : K≠1) (hx1 : x≠1)
+    (hinf : Set.Infinite {r : ℚ | crossDiff x z K r=0}) : False := by
+  have hfrac : z/x-1≠0 := by
+    intro h
+    apply hzx
+    field_simp [hx] at h
+    linarith
+  have hp : crossPoly x z K≠0 := by
+    apply poly_ne_of_eval_ne _ x⁻¹
+    rw [cross_eval,cross_inverse x z K hx]
+    exact mul_ne_zero (mul_ne_zero (mul_ne_zero hfrac (sub_ne_zero.mpr hzk))
+      (sub_ne_zero.mpr (Ne.symm hk))) (sub_ne_zero.mpr hx1)
+  apply hp
+  apply Polynomial.eq_zero_of_infinite_isRoot
+  apply hinf.mono
+  intro r hr
+  change (crossPoly x z K).eval r=0
+  rw [cross_eval]
+  exact hr
+
+/-- The scalar on the fixed vector, after a torus transport from x to y and
+back, has this explicit square. -/
+theorem transport_eigenvalue_sq (x y K s t : ℚ)
+    (hx : x≠0) (hx1 : x-1≠0) (hxk : x-K≠0)
+    (hy1 : y-1≠0) (hyk : y-K≠0)
+    (hs : s^2=y/x)
+    (ht : t^2=((y-1)/(y-K))/((x-1)/(x-K))) :
+    ((s/t)*(x-K)/(y-K))^2 =
+      (y*(x-1)*(x-K))/(x*(y-1)*(y-K)) := by
+  rw [div_pow,mul_pow,div_pow,hs,ht]
+  field_simp [hx,hx1,hxk,hy1,hyk]
+  ring
+
+/-- Diagonal entries a,d and determinant one give exact root scaling. -/
+theorem upper_conjugation (a b c d : ℚ) (h : a*d=1) :
+    (!![a,b;0,d] : Matrix (Fin 2) (Fin 2) ℚ) *
+      !![1,c;0,1] * !![d,-b;0,a] = !![1,a^2*c;0,1] := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [Matrix.mul_apply,Fin.sum_univ_two,h] <;> ring
+
+#print axioms cross_ratio_no_infinite
+#print axioms transport_eigenvalue_sq
+#print axioms upper_conjugation
+
 end Springer.SplitTorus
