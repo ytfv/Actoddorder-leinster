@@ -87,3 +87,43 @@ Perfectness supplies relations x=∏[a_j,b_j] for boundary variables. Independen
 The triangle construction above makes precise what synchronization entails. Different right frames are gauge changes. Repeated actual left labels, detected through cross-frame determinants, force the same transition matrix; products around a closed relation loop are invariant under frame changes up to initial-frame conjugation. Therefore the exact synchronization reintroduces the original finite representation equations, and arithmetic freedom of determinant labels only realizes an already consistent assignment. Markers can hide those equations if dual-anchor/equivalent overlap copies are omitted, but then multiplication is not verified.
 
 This is a concrete countermodel to a gluing inference based solely on finite semisimplicity, coprime determinant polynomials, generic movable frame choices, perfectness, and an independently deformable fixed cyclic witness. It is **not** a countermodel with global NIU: SL₂(Q) contains shears, and the hidden relator expressions include them. A valid positive proof must use global NIU in a way not captured by any of these finite local label tests, or establish an independent finite representation deformation theorem for the actual NIU stage.
+
+## Strengthening: a single-commutator witness and single-commutator relator edges
+
+The same countermodel can meet the extra local condition that the fixed Lucas witness itself is a noncentral split semisimple single commutator, and every substituted relator polygon edge is likewise a single semisimple commutator.
+
+### Exact two-commutator factorization
+
+For any noncentral g∈SL₂(Q) and any a,b∈Q* with a²,b²≠1, first conjugate g by a rational GL₂ matrix to its companion form [[0,-1],[1,t_g]]. Put
+```
+X = [[a²,0],[c,a⁻²]], c = b²+b⁻²−a² t_g
+Y = X⁻¹ g.
+```
+Then det X=det Y=1, tr X=a²+a⁻², tr Y=c+a² t_g=b²+b⁻². Both X,Y have distinct rational eigenvalues a^±2 and b^±2, respectively. Any split matrix with these eigenvalues is rationally SL₂-conjugate to the corresponding diagonal (scale one eigenvector to make the eigenbasis determinant one). Since
+```
+diag(a²,a⁻²) = [diag(a,a⁻¹), J],  J=[[0,1],[-1,0]],
+```
+each factor is a single commutator of rational determinant-one matrices. Undo the companion conjugation (GL₂ conjugation preserves SL₂ and commutator status). Therefore g is exactly a product of two noncentral split semisimple single commutators. Parameters may be chosen distinct and nonexceptional; this does not assert that all partial products of an arbitrary such factorization are semisimple.
+
+In §3 replace each noncentral original generator by these two factors rather than arbitrary semisimple factors. All adjacent substituted polygon edges remain noncentral semisimple, sufficient for the triangle-marker proof. The generic triangulation diagonals are also noncentral semisimple and hence themselves products of two such single commutators. We make no claim that every triangulation diagonal is a single commutator.
+
+### Fixed h a single commutator, with independent Lucas and finite pinning
+
+Choose an integer a>1 so that t=a²+a⁻² has independent Lucas values U_m(t). For the finitely many early m use distinct primes q_m≡1 mod 4m, q_m>4m, choose residue a of exact order 4m, hence λ=a² has exact order 2m. The earlier simple-root argument applies; additionally d(a²+a⁻²)/da=2(a⁴−1)/a³≠0 in these residue fields. Lift modulo q_m² to v_{q_m}(U_m(t))=1, and CRT choose integer a>1. For m>30 apply BHV to the integral Lucas pair (a⁴,1), since
+```
+U_m(t)=a^(-2(m−1)) (a^(4m)−1)/(a⁴−1).
+```
+The primitive divisor does not divide a, so also gives an independent new prime of U_m(t). The previous largest-index argument proves independence.
+
+Retain the finite pinning system for U,V and D₂,D₃,D₅ from §1. Add V_r=V(1/a), the relations V_r^a=V and D_q⁻¹V_r D_q=V_r^(q²) for q=2,3,5. These force V_r unipotent, and then V_r=I+(V−I)/a. In a nontrivial solution, tr UV=3 as before, so U,V are simultaneously conjugate over C to U(1),V(1). To see this directly, normalize nonidentity U to U(1). Writing V=[[1+d,b],[c,1−d]], trace UV=3 forces c=1, and determinant one forces b=−d²; conjugation by a suitable upper shear preserving U sets d=0.
+
+Define
+```
+w(a)=U^a V_r⁻¹ U^a, w(1)=U V⁻¹ U,
+D_a=w(a)w(1)⁻¹, h=D_a².
+```
+In the nontrivial normalized solution w(a)=[[0,a],[-1/a,0]], w(1)=[[0,1],[-1,0]], so D_a=diag(a,a⁻¹), h=diag(a²,a⁻²), and tr h=t. In the trivial U,V solution V_r=I, both words are I and tr h=2. These are finite group equations and pin tr h∈{2,t} as required. Actual h=[D_a,J] is a noncentral single commutator, and has the independently deformable Lucas family from the chosen a.
+
+Keep h as a generator, replacing all other noncentral generators by their two single-commutator semisimple factors above. Apply the same finite generic triangle-marker construction and rank-two gluing argument. This version has actual single-commutator edges in all substituted defining-relation polygons before triangulation, and all finite table relative labels noncentral semisimple with the same generic coprimeness properties. The chosen nonstandard cyclic deformation still cannot extend.
+
+It does **not** establish a counterexample under global NIU, or under a requirement that every pair of relative labels in every expanded commutator-witness polygon is semisimple. Indeed the hidden word expressions explicitly include unipotents. It does show that even single-commutator semisimple edge labels, independent Lucas witness including single-commutator status, coprime generic determinant quadratics of the marked table, and perfect ambient group do not remove the finite dual-anchor gluing obstruction.
