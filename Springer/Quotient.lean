@@ -3198,6 +3198,7 @@ lemma translate_constant (h : SpringerProperty G) {Y : Type*} (t : G → Y)
     (x : G) : t x = t 1 := by
   let S := Set.range (fun x : G => fun y : G => t (x*y))
   let _ : Finite S := ht.to_subtype
+  let _ : Finite (Function.End S) := inferInstanceAs (Finite (S → S))
   let f : G →* Function.End S :=
     { toFun := fun g u => ⟨fun y => u.val (g⁻¹*y), by
         obtain ⟨a,ha⟩ := u.property
@@ -3267,8 +3268,7 @@ theorem finite_reductions (p : ℕ) [Fact p.Prime] (W : Submodule ℂ (Y → ℂ
         · constructor
           · simp only [Rat.cast_sub, Rat.cast_mul]
             exact V.sub_mem (V.smul_mem (r a : ℂ) hm') (V.smul_mem (r' a : ℂ) hm)
-          · rw [LinearMap.mem_ker]
-            change ((r a * r' a - r' a * r a : ℚ) : ℂ) = 0
+          · change ((r a * r' a - r' a * r a : ℚ) : ℂ) = 0
             rw [mul_comm, sub_self, Rat.cast_zero]
         · intro y
           simp only [PadicInt.coe_sub, PadicInt.coe_mul, he, he', Rat.cast_sub, Rat.cast_mul]
@@ -3283,3 +3283,158 @@ theorem finite_reductions (p : ℕ) [Fact p.Prime] (W : Submodule ℂ (Y → ℂ
 
 end
 end Springer.Local
+
+namespace Springer.Local
+open Matrix
+noncomputable section
+variable {G : Type*} [Group G] {p : ℕ} [Fact p.Prime]
+
+/-- A rational function on the group with a finite-dimensional translate
+    space cannot be both nonconstant and p-adically integral. -/
+theorem integral_constant (h : SpringerProperty G)
+    (r : G → ℚ) (e : r 1 = 0) (W : Submodule ℂ (G → ℂ))
+    [FiniteDimensional ℂ W] (hw : ∀ x, (fun y => (r (x*y) : ℂ)) ∈ W)
+    (bounded : ∀ x, ‖(r x : ℚ_[p])‖ ≤ 1) (g : G) : r g = 0 := by
+  let s : G → ℤ_[p] := fun x => ⟨r x, bounded x⟩
+  have coe_s (x : G) : (s x : ℚ_[p]) = r x := rfl
+  have hs : s 1 = 0 := by apply PadicInt.coe_inj.mp; simp [coe_s,e]
+  have dvd (n : ℕ) : ∀ x : G, (p : ℤ_[p]) ^ n ∣ s x := by
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      choose t ht using ih
+      have hp : (p : ℤ_[p]) ≠ 0 := by exact_mod_cast (Fact.out : Nat.Prime p).ne_zero
+      have ht1 : t 1 = 0 := (mul_eq_zero.mp ((ht 1).symm.trans hs)).resolve_left
+        (pow_ne_zero _ hp)
+      let u (x : G) := PadicInt.toZMod (t x)
+      have fin : (Set.range (fun x : G => fun y : G => u (x*y))).Finite := by
+        apply (finite_reductions p W).subset
+        rintro _ ⟨x,rfl⟩
+        refine ⟨fun y => r (x*y) / (p:ℚ)^n, fun y => t (x*y), ?_, ?_, fun _ => rfl⟩
+        · have hrow := W.smul_mem ((p:ℂ)^n)⁻¹ (hw x)
+          convert hrow using 1
+          funext y
+          simp [div_eq_inv_mul]
+        · intro y
+          rw [Rat.cast_div, Rat.cast_pow, Rat.cast_natCast]
+          have np : (p : ℚ_[p]) ≠ 0 := by exact_mod_cast (Fact.out : Nat.Prime p).ne_zero
+          apply (eq_div_iff (pow_ne_zero n np)).mpr
+          rw [mul_comm, ← coe_s, ht (x*y)]
+          simp
+      intro x
+      have he := translate_constant h u fin x
+      change PadicInt.toZMod (t x) = PadicInt.toZMod (t 1) at he
+      rw [ht1, map_zero, ← RingHom.mem_ker, PadicInt.ker_toZMod,
+        PadicInt.maximalIdeal_eq_span_p, Ideal.mem_span_singleton] at he
+      rw [ht, pow_succ]
+      exact mul_dvd_mul (dvd_refl _) he
+  have ez : s g = 0 := by
+    apply PadicInt.ext_of_toZModPow.mp
+    intro n
+    rw [map_zero, ← RingHom.mem_ker, PadicInt.ker_toZModPow, Ideal.mem_span_singleton]
+    exact dvd n g
+  apply Rat.cast_injective (α := ℚ_[p])
+  rw [← coe_s, ez]
+  simp
+
+def rowMap (ρ : G →* CM 2) : (CM 2 × ℂ) →ₗ[ℂ] (G → ℂ) where
+  toFun x g := (x.1 * ρ g).trace + x.2
+  map_add' := by
+    intro x y
+    funext g
+    change ((x.1 + y.1) * ρ g).trace + (x.2 + y.2) =
+      ((x.1 * ρ g).trace + x.2) + ((y.1 * ρ g).trace + y.2)
+    rw [add_mul, Matrix.trace_add]
+    ring
+  map_smul' := by
+    intro a x
+    funext g
+    simp [smul_mul_assoc,mul_add]
+
+theorem unbounded (h : SpringerProperty G) (ρ : G →* CM 2) (M : CM 2)
+    (r : G → ℚ) (hr : ∀ x, (r x : ℂ) = (M * ρ x).trace)
+    (hn : ∃ x, (M * ρ x).trace ≠ M.trace)
+    (p : ℕ) [Fact p.Prime] (m : ℕ) (hm : 0 < m) :
+    ∃ x, 1 < ‖((m : ℚ_[p]) * (r x : ℚ_[p]))‖ := by
+  by_contra! bound
+  let t (x : G) := m * (r x - r 1)
+  have hw (x : G) : (fun y => (t (x*y) : ℂ)) ∈ LinearMap.range (rowMap ρ) := by
+    refine ⟨((m:ℂ) • (M * ρ x), -(m:ℂ) * M.trace), ?_⟩
+    funext y
+    change (((m:ℂ) • (M * ρ x)) * ρ y).trace + -(m:ℂ) * M.trace = _
+    simp only [t, Rat.cast_mul, Rat.cast_natCast, Rat.cast_sub, hr, map_one, mul_one,
+      map_mul, smul_mul_assoc, Matrix.trace_smul, smul_eq_mul, mul_assoc]
+    ring
+  have bd (x : G) : ‖(t x : ℚ_[p])‖ ≤ 1 := by
+    simp only [t, Rat.cast_mul, Rat.cast_natCast, Rat.cast_sub, mul_sub, sub_eq_add_neg]
+    apply le_trans (Padic.nonarchimedean _ _)
+    rw [norm_neg]
+    exact max_le (bound x) (bound 1)
+  obtain ⟨x,hx⟩ := hn
+  have he := integral_constant h t (by simp [t]) _ hw bd x
+  have er := sub_eq_zero.mp ((mul_eq_zero.mp he).resolve_left
+    (show (m:ℚ) ≠ 0 by exact_mod_cast hm.ne'))
+  apply hx
+  rw [← hr, er, hr, map_one, mul_one]
+
+#print axioms unbounded
+end
+end Springer.Local
+
+namespace Springer
+open Matrix
+noncomputable section
+variable {G : Type*} [Group G]
+
+/-- Denominators of the trace cannot be bounded at any prime. -/
+theorem unbounded_traces (h : SpringerProperty G) {ρ : G →* CM 2} (hi : Irred ρ)
+    (p : ℕ) [Fact p.Prime] (m : ℕ) (hm : 0 < m) :
+    ∃ (g : G) (q : ℚ), (q : ℂ) = (ρ g).trace ∧
+      1 < ‖((m : ℚ_[p]) * (q : ℚ_[p]))‖ := by
+  choose t ht using rational_trace h hi (by decide)
+  have hn : ∃ g, ((1 : CM 2) * ρ g).trace ≠ (1 : CM 2).trace := by
+    by_contra! eq
+    apply trace_not_constant h hi
+    intro g
+    simpa [Matrix.trace, Matrix.diag, Fin.sum_univ_two] using eq g
+  obtain ⟨g,hg⟩ := Local.unbounded h ρ 1 t (fun x => by rw [one_mul, ht]) hn p m hm
+  exact ⟨g, t g, ht g, hg⟩
+
+/-- The same conclusion holds for the actual trace differences occurring
+    in the finite pair test, with the first argument fixed arbitrarily. -/
+theorem unbounded_differences (h : SpringerProperty G) {ρ : G →* CM 2} (hi : Irred ρ)
+    (u : G) (hu : ρ u ≠ 1) (p : ℕ) [Fact p.Prime] (m : ℕ) (hm : 0 < m) :
+    ∃ (a : G) (q : ℚ), (q : ℂ) = (ρ (u*a)).trace - (ρ a).trace ∧
+      1 < ‖((m : ℚ_[p]) * (q : ℚ_[p]))‖ := by
+  choose t ht using rational_trace h hi (by decide)
+  let M := ρ u - 1
+  let r (g : G) := t (u*g) - t g
+  have val (g : G) : (M * ρ g).trace = (ρ (u*g)).trace - (ρ g).trace := by
+    rw [map_mul]
+    simp [M, sub_mul]
+  have hr (g : G) : (r g : ℂ) = (M * ρ g).trace := by
+    rw [val]
+    simp [r,ht]
+  have hn : ∃ x, (M * ρ x).trace ≠ M.trace := by
+    by_contra! eq
+    have e := eq u⁻¹
+    have invt : (ρ u⁻¹).trace = (ρ u).trace := (complex_law h ρ).inv u
+    rw [val, mul_inv_cancel, map_one, invt] at e
+    have e₁ : (1 : CM 2).trace = 2 := by norm_num [Matrix.trace, Matrix.diag, Fin.sum_univ_two]
+    change _ = (ρ u - 1).trace at e
+    rw [Matrix.trace_sub, e₁] at e
+    have hn₂ : (ρ u).trace = 2 := by linear_combination -e/2
+    obtain ⟨τ,a,he,h₀,h₁,h₂,hc,_,ha⟩ := adapted_basis h hi u hu hn₂
+    have ea : (τ (u*a)).trace - (τ a).trace = τ u 0 1 * τ a 1 0 := by
+      simp [Matrix.trace, Matrix.diag, Matrix.mul_apply, Fin.sum_univ_two, h₀, h₁, h₂]
+    rw [he.trace_eq, he.trace_eq, ← val, eq, ha, mul_one] at ea
+    apply hc
+    rw [← ea]
+    simp [M, hn₂, e₁]
+  obtain ⟨g,hg⟩ := Local.unbounded h ρ M r hr hn p m hm
+  exact ⟨g, r g, (hr g).trans (val g), hg⟩
+
+#print axioms unbounded_traces
+#print axioms unbounded_differences
+end
+end Springer
