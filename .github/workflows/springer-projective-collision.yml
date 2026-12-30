@@ -1,0 +1,45 @@
+name: Springer projective rank collision
+
+on:
+  push:
+    branches: ['research/springer-1979-quotient']
+    paths:
+      - 'Springer/ProjectiveCollision.lean'
+      - '.github/workflows/springer-projective-collision.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.ref == 'refs/heads/research/springer-1979-quotient'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Load toolchain and Mathlib cache
+        run: |
+          lake --version
+          lake exe cache get
+      - name: Check collision argument and permitted axioms
+        run: |
+          set -euo pipefail
+          lake env lean Springer/ProjectiveCollision.lean | tee /tmp/collision-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          text=Path("/tmp/collision-axioms.txt").read_text()
+          reports=re.findall(r"'([\w.']+)' depends on axioms:\s*\[([^\]]*)\]",text)
+          expected={"Springer.ProjectiveCollision."+n for n in ("card_le_sq_of_det_sq_mem","exists_det_zero_of_card_gt")}
+          assert len(reports)==2 and {n for n,_ in reports}==expected, reports
+          for name, axioms in reports:
+              assert {a.strip() for a in axioms.split(",") if a.strip()} <= {"propext","Classical.choice","Quot.sound"}, (name, axioms)
+          print("PASS: both projective collision statements checked with standard axioms only.")
+          PY
