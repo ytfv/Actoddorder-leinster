@@ -33,3 +33,12 @@ Every finite-dimensional representation has a composition series, and its trace 
 For a finite overlap system F⊂L∩a⁻¹La, apply the criterion to an actual stage M containing F,a,b, and the marked products in question, not to the independent-amalgam surrogate. The induced representation satisfies every intrinsic relation in that stage; in particular it satisfies all equations ρ(afa⁻¹)=ρ(a)ρ(f)ρ(a)⁻¹. The common witness is tr ρ(b^{2D!})=τ, at bounded representation dimension rather than necessarily dimension two.
 
 Local residual freeness is the D=1 special case. A cofinal class of stages with uniformly bounded-index subgroups separating the prescribed b-power in free quotients also suffices. No analogous argument applies directly when the indices tend to infinity: the induced representation dimensions then diverge. Nor has NIU been shown to imply the free-quotient criterion. In particular nonabelian overlap stabilizers may still defeat this approach. The central problem remains open.
+
+
+## Important refinement: under no finite quotients, bounded index gives no extra power
+
+Suppose H has no nontrivial finite quotient. Choose an increasing cofinal sequence of stages M_i and subgroups N_i as above. Pad the coset actions M_i→S_{[M_i:N_i]} to S_D. For a nonprincipal ultrafilter, these finite-valued maps have an eventual ultralimit on every fixed element of H, defining a homomorphism H→S_D. It must be trivial.
+
+Consequently, for every fixed finitely generated M_0≤H containing b, there are arbitrarily late indices i for which all its generators act trivially on M_i/N_i. Thus M_0≤N_i. Restricting q_i:N_i→F_i to M_0 gives a free-group homomorphism detecting b because q_i(b^{D!}) is nontrivial. Conversely local b-detection is the D=1 case.
+
+Hence, in the original no-finite-quotient setting, the bounded-index criterion is **equivalent** to local detection of just this prescribed b in free quotients. It is weaker in its stated single-element hypothesis than uniformly virtually residually free stages, but the bounded-index mechanism itself does not extend the known local b-detection method. No proof deriving such detection from actual L intersections is obtained here. The induction argument above is independently valid but need not be used in this setting.
