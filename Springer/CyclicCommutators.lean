@@ -533,7 +533,11 @@ theorem rational_recurrence_zero (y : ℕ → ℚ)
       z i = z (i+1)*(z (i+1)-z (i+2)^2-4*z (i+2)) := by
     apply PadicInt.coe_inj.mp
     have e := congrArg (fun q : ℚ => (q : ℚ_[2])) (h (N+i))
-    simpa [z, Nat.add_assoc] using e
+    change (y (N+i) : ℚ_[2]) =
+      (y (N+(i+1)) : ℚ_[2])*
+        ((y (N+(i+1)) : ℚ_[2])-(y (N+(i+2)) : ℚ_[2])^2-
+          4*(y (N+(i+2)) : ℚ_[2]))
+    simpa [Nat.add_assoc] using e
   have ht (i : ℕ) : y (N+i) = 0 := by
     have e := congrArg (fun q : ℤ_[2] => (q : ℚ_[2]))
       (padic_recurrence_zero z hz i)
@@ -610,12 +614,21 @@ theorem trace_two_pair_commute (A B : S)
   apply Subtype.ext
   ext i j
   change (A.val*B.val) i j = (B.val*A.val) i j
-  fin_cases i <;> fin_cases j <;>
-    simp only [Matrix.mul_apply, Fin.sum_univ_two, aD, bD]
-  · linear_combination hbf'
-  · linear_combination 2*hae'
-  · linear_combination -2*haf'
-  · linear_combination -hbf'
+  fin_cases i <;> fin_cases j
+  · change (A.val*B.val) 0 0 = (B.val*A.val) 0 0
+    simp only [Matrix.mul_apply, Fin.sum_univ_two]
+    linear_combination hbf'
+  · change (A.val*B.val) 0 1 = (B.val*A.val) 0 1
+    simp only [Matrix.mul_apply, Fin.sum_univ_two]
+    rw [aD, bD]
+    linear_combination 2*hae'
+  · change (A.val*B.val) 1 0 = (B.val*A.val) 1 0
+    simp only [Matrix.mul_apply, Fin.sum_univ_two]
+    rw [aD, bD]
+    linear_combination -2*haf'
+  · change (A.val*B.val) 1 1 = (B.val*A.val) 1 1
+    simp only [Matrix.mul_apply, Fin.sum_univ_two]
+    linear_combination -hbf'
 
 /-- Complete direct overlapping-chain theorem over the rational
 special linear group. This is not a claim about arbitrary perfect groups
