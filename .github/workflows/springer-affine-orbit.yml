@@ -1,0 +1,45 @@
+name: Springer affine orbit fixed point
+
+on:
+  push:
+    branches: ['research/springer-1979-quotient']
+    paths:
+      - 'Springer/PrimitiveAffine.lean'
+      - '.github/workflows/springer-affine-orbit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.ref == 'refs/heads/research/springer-1979-quotient'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Load toolchain and Mathlib cache
+        run: |
+          lake --version
+          lake exe cache get
+      - name: Check affine fixed point and permitted axioms
+        run: |
+          set -euo pipefail
+          lake env lean Springer/PrimitiveAffine.lean | tee /tmp/affine-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          text=Path("/tmp/affine-axioms.txt").read_text()
+          reports=re.findall(r"'([\w.']+)' depends on axioms:\s*\[([^\]]*)\]",text)
+          expected={"Springer.PrimitiveAffine."+n for n in ("affine_fixed","affine_fixed_unique","common_affine_fixed_point")}
+          assert len(reports)==3 and {n for n,_ in reports}==expected, reports
+          for name, axioms in reports:
+              assert {a.strip() for a in axioms.split(",") if a.strip()} <= {"propext","Classical.choice","Quot.sound"}, (name, axioms)
+          print("PASS: all three fixed-point declarations checked with standard axioms only.")
+          PY
