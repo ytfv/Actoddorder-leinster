@@ -41,3 +41,11 @@ This gives the claimed finite nonempty active local group envelope, and excludes
 ## Limitation
 
 The theorem strengthens the previous conditional outer-image obstruction: no Hausdorffness assumption on Out(T) is necessary and the local factors in the canonical automorphism envelope are actual quotient factors, not merely continuous injective images. It does not rule out a nonlinear simple T admitting such an envelope. No theorem used here bounds such an outer automorphism quotient, so no rational unipotent has been obtained.
+
+## 5. The D-image is already closed; the rational H action is faithful
+
+Because f:A→L/K is onto and K is the image of P≤D, the original D-image equals all L, not merely a dense proper subgroup: lift the coset of any automorphism in L to D and correct by a lift in P. The continuous map D→L is then open by the locally compact second countable open mapping theorem.
+
+Its kernel projects onto exactly the inactive complementary adelic factors in A. Indeed if the active coordinates vanish, the corresponding image in L is in K and can be corrected by P to be trivial, and conversely a trivial automorphism has trivial active image. Since F is nonempty and the rational inclusion H→PSL₂(Q_p) is injective in each coordinate projectively, the kernel meets rational projective H trivially. More strongly, if any element of rational projective H acts on T by an inner automorphism, then its image lies in K by part 4, all its active local coordinates vanish, and that element is trivial. Thus the abstract rational H embeds faithfully into Out(T), independently of Hausdorffness of its topology.
+
+The actual topological model for D's action is a compact-by-finite-local-product quotient, not just an abstract arrow with dense image into an unknown outer group. This still does not provide finite-dimensional representations of T's automorphism action or force a rational unipotent.
