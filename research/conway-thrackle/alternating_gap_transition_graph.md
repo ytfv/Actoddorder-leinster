@@ -26,3 +26,12 @@ Equivalently the two alternating equivalence partitions must have at least as ma
 Geometrically, J splits the black/white face vertices of the dual of the planar occupied-gap quotient according to which gap ports B links; this interpretation is not needed for the algebraic proof above. It does not imply that J is itself the actual dual or that every face is a single equivalence class. The converse of (1) only guarantees C-valued potentials, not a drawing. The mirror condition holds for reading A visits as B-gap labels.
 
 No general contradiction has yet been obtained from (1).
+
+## Strictness over local word clauses
+
+The cyclic gap word 0,0,0,1,1,0,2,2,1,1 satisfies every cyclic g,h,g and g,h,k,g restriction, and each label has even multiplicity (thus total gap parity zero). Nevertheless its alternating-pair equivalence classes are:
+
+- even pairs: {0,1}, {2};
+- odd pairs: {0,1,2}.
+
+The distinct gaps 0 and 1 therefore give parallel edges of J, so the global condition rules it out. This is only a countermodel for the weaker word constraints, not a legal thrackle crossing order. It illustrates why transitive closure rather than fixed windows matters in a generic SAT encoding. In the specialized fixed planar C6 route model, exact dual-face walks already force the transition classes to sit in actual dual vertices, so the no-parallel test there is redundant; its use is in generic crossing-order search without fixed self rotations.
