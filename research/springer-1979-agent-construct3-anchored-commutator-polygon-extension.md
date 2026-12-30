@@ -91,3 +91,44 @@ Thus the old rank-two kernel extends to the enlarged polygon table preserving ex
 This proves a real finite extension for commutator polygons even with two independent anchors and arbitrary prescribed endpoint matrices. Successive polygons of a perfectness product can be treated this way *provided their old endpoints and anchor pair values have already been assigned compatibly*. It does not prove that arbitrary finite relator paths admit such an extension: if a generator occurs in two polygons with prescribed translated anchor pairs, the two reconstructed matrices must agree. Cycles of such overlaps carry actual multiplication constraints, and changing Nielsen words introduces fresh elements but does not remove their definitions if those definitions are also required in the finite table.
 
 In particular, this lemma is not a solution of the finite trace-pinning table from full Springer uniqueness. No theorem extending these local polygon choices through all reused-generator relator paths has been obtained.
+
+
+## 4. Generic anchors chosen after a bare marker boundary
+
+There is a simpler exact generic-avoidance device when the second anchor is not already prescribed. Let X⊂H be any finite bare vertex set (for instance the product-marker boundary of growth2), and append Xu for an element u∈H to be chosen generically. Put g=x⁻¹y for bare differences. Relative labels on the enlarged set are of the three types
+
+  g,   u⁻¹ g u,   g u
+
+and inverses of the last type. Choose u outside the finitely many algebraic exceptional sets below (and avoid vertex coincidences); this is possible by Zariski density.
+
+Two cross labels gu,fu commute identically as functions of u∈SL₂ only if g=f (up to scalar): commuting gives g u f=f u g, hence f⁻¹g u=u g f⁻¹ for all u. Substituting I first gives f⁻¹g=g f⁻¹, then centrality. A cross label gu cannot commute identically with a fixed noncentral label h because gu ranges over SL₂. Nor can it commute identically with u⁻¹ h u, since conjugation by u reduces this to [ug,h]=1 for all u. Finally two fixed old/conjugated noncentral torus classes cannot commute identically as u varies (vary the eigenlines by conjugation).
+
+Thus generic late anchoring creates no additional centralizer-class coincidences beyond:
+
+* the old within-copy torus ratios, repeated in conjugated form inside Xu;
+* exact repeated bare relative elements in cross labels gu (including g=1, which gives the common anchor label u);
+* reversals.
+
+In the centerless branch, the scalar ambiguity is trivial. This generic lemma does not require estimating marker powers or their heights.
+
+To realize the resulting labels additively, assign a matrix M_x to each bare vertex, v_x=M_x v, and its anchor-copy vector M_x w for one fixed pair v,w. Old exact repeated relative words g=x⁻¹y=z⁻¹w require the **matrix** equality M_x⁻¹M_y=M_z⁻¹M_w to preserve the induced cross labels, not merely equality of the single bare determinant. Old torus ratio conditions within the copy must also preserve the appropriate scalar trace coefficients. Thus generic late anchors solve label avoidance, not the previously omitted multiplication constraints. A fixed prior anchor can instead use §§1–3 for local commutator polygons.
+
+## 5. Exact holonomy remaining in an arbitrary masked relator path
+
+For a fixed actual relator s₁···s_m=1, let p_i=s₁···s_i. Introduce arbitrary markers k_i∈H with k₀=k_m=1 and replace the path by p_i k_i. Its edge labels are
+
+  r_i=k_{i−1}⁻¹ s_i k_i.
+
+Independent commutator polygon extensions may realize representations of the edge factors R_i with product I by prescribing endpoint anchor matrices and gluing. But to encode the actual original s_i path, the finite table must also include their defining translated-anchor paths. Those impose
+
+  R_i=K_{i−1}⁻¹ S_i K_i,
+
+where K_i are the marker matrices and every occurrence of a given original generator uses the same S_i. Multiplication telescopes to
+
+  I=R₁···R_m=S₁···S_m.
+
+Thus arbitrary marker changes do not alter the relator holonomy once the shared generator definitions are included. Likewise a Nielsen replacement a'=a b^m must have matrix image A B^m in any table containing the defining paths and their second anchors.
+
+More abstractly, adjoining truly independent commutator pairs with relators [A_i,B_i]=h_i, where h_i already belong to the base group, does not pin new base traces: every complex determinant-one representation of the base extends locally by solving each commutator equation (the explicit construction in §3, and scalar cases directly). Hence fresh independent commutator polygons can model perfectness decompositions but cannot by themselves impose arbitrary additional relators that pin a base character.
+
+The exact open issue is a compatible assignment on the reused-generator paths after all these definitions are enforced. No argument shows these cycles admit the independent local polygon choices. Dropping their definitions would solve a different finite presentation, not the actual pinning table of H.
