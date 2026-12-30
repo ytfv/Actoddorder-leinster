@@ -273,7 +273,7 @@ theorem stabilizer_bounded_width (A : Finset G) (o : X) (r : X → G)
   have hC : ∀ b ∈ B, ∃ u : H, u ∈ C ∧ (u : G) = b := by
     intro b hb
     refine ⟨⟨b, hB b hb⟩, ?_, rfl⟩
-    exact Finset.mem_image.mpr ⟨⟨b, hb⟩, Finset.mem_attach _, rfl⟩
+    exact Finset.mem_image.mpr ⟨⟨b, hb⟩, Finset.mem_attach _ _, rfl⟩
   have hlift : ∀ k g, g ∈ words B k → ∃ u : H, u ∈ words C k ∧ (u : G) = g := by
     intro k
     induction k with
@@ -359,5 +359,25 @@ theorem unbounded_finite_quotient_obstruction
 #print axioms stabilizer_bounded_width
 #print axioms finite_quotient_card_le
 #print axioms unbounded_finite_quotient_obstruction
+
+
+/-- Abstract negative bounded-denominator theorem. A transitive action
+with finite cyclic orbits cannot cover its base stabilizer by bounded
+ambient words if the stabilizer has finite quotients growing faster than
+every fixed polynomial in the exponent. -/
+theorem ambient_width_impossible (A : Finset G) (o : X) (r : X → G)
+    (hr : ∀ x, r x • o = x) (hro : r o = 1)
+    (hfin : ∀ a ∈ A, ∀ x : X, (Set.range fun n : ℤ => a ^ n • x).Finite)
+    (M : ℕ)
+    (hlarge : ∀ b d : ℕ, ∃ (F : Type) (_s : Group F) (t : Fintype F)
+      (f : MulAction.stabilizer G o →* F) (e : ℕ), 0 < e ∧
+        Function.Surjective f ∧ (∀ x : F, x ^ e = 1) ∧
+        (1+b*e)^d < @Fintype.card F t) :
+    ¬ ∀ g : G, g • o = o → g ∈ words A M := by
+  intro hcover
+  obtain ⟨C, hC⟩ := stabilizer_bounded_width A o r hr hro hfin M hcover
+  exact unbounded_finite_quotient_obstruction hlarge ⟨C, 2*M, hC⟩
+
+#print axioms ambient_width_impossible
 
 end Springer.FiniteTransporters
