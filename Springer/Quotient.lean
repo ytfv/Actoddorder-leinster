@@ -9,7 +9,10 @@ question to two trace equations on a single pair of group elements in
 criteria include `quotient_iff_all_roots` in the image and the finite
 height bounds in `quotient_iff_small_power`. We also prove an overlap estimate for cosets of
 subgroups without nonidentity unipotents and derive perfectness and an
-infinite family of distinct traces using a 2-adic argument.
+family of distinct traces using a 2-adic argument. Eigenvalue interpolation
+then excludes all nontrivial finite images. Finally `difference_span`
+proves additive generation over the integers for each fixed nonidentity
+image element. The single-element trace equations remain unresolved.
 -/
 
 namespace Springer
@@ -3498,7 +3501,10 @@ lemma full_additive (A : AddSubgroup ℚ)
     have np : (p : ℚ) ≠ 0 := by exact_mod_cast hp.ne_zero
     rwa [show (k : ℚ) * (a / (p*k)) = a / p by field_simp] at hm
   obtain ⟨a,ha,ha'⟩ := h 2 1 (by decide)
-  have ne : a ≠ 0 := by intro he; simp [he] at ha'
+  have ne : a ≠ 0 := by
+    intro he
+    simp [he] at ha'
+    exact (not_lt.mpr zero_le_one) ha'
   have nat (n : ℕ) (hn : 0 < n) : a / n ∈ A := by
     induction n using Nat.strong_induction_on with
     | ind n ih =>
