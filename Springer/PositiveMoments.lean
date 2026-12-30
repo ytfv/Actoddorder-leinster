@@ -118,6 +118,51 @@ theorem same_linear_annihilator_of_signed_square_moments
   intro ℓ
   exact vanishing_iff_of_signed_square_moment s t w v x y z ℓ hw hv (hmoment ℓ)
 
+/-- The actual spans of the positive support and negative support plus
+target coincide. This is the algebraic form of the PSD range identity. -/
+theorem same_span_of_signed_square_moments
+    {ι κ V : Type*} [AddCommGroup V] [Module ℝ V]
+    (s : Finset ι) (t : Finset κ)
+    (w : ι → ℝ) (v : κ → ℝ) (x : ι → V) (y : κ → V) (z : V)
+    (hw : ∀ i ∈ s, 0 ≤ w i) (hv : ∀ j ∈ t, 0 ≤ v j)
+    (hmoment : ∀ ℓ : V →ₗ[ℝ] ℝ,
+      (∑ i ∈ s, w i * (ℓ (x i))^2) =
+        (ℓ z)^2 + ∑ j ∈ t, v j * (ℓ (y j))^2) :
+    Submodule.span ℝ {a : V | ∃ i ∈ s, 0 < w i ∧ x i = a} =
+      Submodule.span ℝ (insert z {a : V | ∃ j ∈ t, 0 < v j ∧ y j = a}) := by
+  classical
+  apply Subspace.dualAnnihilator_inj.mp
+  apply SetLike.coe_injective
+  rw [Submodule.coe_dualAnnihilator_span, Submodule.coe_dualAnnihilator_span]
+  ext ℓ
+  change ({a : V | ∃ i ∈ s, 0 < w i ∧ x i = a} ⊆ ↑(LinearMap.ker ℓ)) ↔
+    (insert z {a : V | ∃ j ∈ t, 0 < v j ∧ y j = a} ⊆ ↑(LinearMap.ker ℓ))
+  have hleft :
+      ({a : V | ∃ i ∈ s, 0 < w i ∧ x i = a} ⊆ ↑(LinearMap.ker ℓ)) ↔
+        (∀ i ∈ s, 0 < w i → ℓ (x i) = 0) := by
+    constructor
+    · intro h i hi hp
+      exact LinearMap.mem_ker.mp (h ⟨i, hi, hp, rfl⟩)
+    · intro h a ha
+      rcases ha with ⟨i, hi, hp, rfl⟩
+      exact LinearMap.mem_ker.mpr (h i hi hp)
+  have hright :
+      (insert z {a : V | ∃ j ∈ t, 0 < v j ∧ y j = a} ⊆ ↑(LinearMap.ker ℓ)) ↔
+        (ℓ z = 0 ∧ ∀ j ∈ t, 0 < v j → ℓ (y j) = 0) := by
+    constructor
+    · intro h
+      refine ⟨LinearMap.mem_ker.mp (h (by simp)), ?_⟩
+      intro j hj hp
+      exact LinearMap.mem_ker.mp (h (Set.mem_insert_of_mem z ⟨j, hj, hp, rfl⟩))
+    · rintro ⟨hz, h⟩ a ha
+      rcases Set.mem_insert_iff.mp ha with rfl | ha
+      · exact LinearMap.mem_ker.mpr hz
+      · rcases ha with ⟨j, hj, hp, rfl⟩
+        exact LinearMap.mem_ker.mpr (h j hj hp)
+  rw [hleft, hright]
+  exact same_linear_annihilator_of_signed_square_moments s t w v x y z hw hv hmoment ℓ
+
+#print axioms same_span_of_signed_square_moments
 #print axioms weighted_square_sum_eq_zero_iff
 #print axioms support_eq_target_of_matching_moments
 #print axioms vanishing_iff_of_matching_square_moments
