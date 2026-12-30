@@ -97,3 +97,27 @@ This is an exact all-word NIU and all-moduli congruence-perfection countermodel.
 ## Status
 
 The exact reduction criterion and countermodel isolate how congruence quotients can all be perfect despite abstract nonperfectness. No general theorem yet forces a noncongruence abelian quotient in the rational NIU odd-relation case, and no perfect NIU example has been constructed.
+
+## 5. An actual odd-relation rational candidate with all congruence reductions perfect (NIU unresolved)
+
+The preceding countermodel has no odd relation, so it does not test actual parity collapse. The inversion-inner construction of the earlier Bowditch note can instead be tuned so that every standard congruence reduction also passes the perfectness test.
+
+For rational s>1 put r=s+s⁻¹, t=1/(r²−1), α=t/(s−s⁻¹). Set
+    A=[[α,−1],[1+α²,−α]],  B=[[0,1],[−1,0]],  C=[[0,s],[−s⁻¹,0]],
+    F=BC=diag(−s⁻¹,−s).
+All three matrices have trace zero and determinant one. Also tr(A F)=t, and
+    tr(A F³)=α(s³−s⁻³)=α(s−s⁻¹)(s²+1+s⁻²)=1,
+since s²+1+s⁻²=r²−1. Hence (A F³)³=−I in SL₂ and projectively equals identity. This is an **actual odd relation** in A,B,C: the word A(BC)³ has odd length seven, and its cube is also odd. Thus the projective even subgroup is the whole projective group; the inversion half-turn belongs to the even subgroup as a genuine word. This is not merely trace-ring coefficient membership.
+
+Choose s=6. Then t=36/1333 and α=216/46655. The four rational traces computed directly are
+    x=4353424706/2176689025,
+    y=−37/6,
+    z=80539173541/13060134150,
+    t=36/1333.
+Their denominator support, also the support of the displayed matrix entries, is S={2,3,5,7,31,43}. With D=13060134150 the cleared numerators are
+    X=26120548236, Y=−80537493925, Z=80539173541, T=352711800.
+All three pair gcds are exactly 1. For each of the 13 distinct permutations of the four S₄ pattern rows in §2, the corresponding pattern gcd is also 1. The numerator of t is 36, supported on S. Thus every good-prime projective reduction is perfect by the exact classification.
+
+The gcd of the four cleared A₅ polynomials F(x),F(y),F(z),F(t) in §2 is 11 (the running gcd is already 11 after the first two, and remains 11). Consequently only q=11 could have A₅-type image. For all other good primes the simple projective image is full PSL₂(F_q). Because q=5 is excluded by S, even if q=11 is A₅ there is no second prime with the same simple quotient. Thus all actual mod-prime images are perfect, with pairwise nonisomorphic simple quotients, and all their simultaneous prime-power/congruence images are perfect by §3.
+
+This example therefore has rational actual inversion-inner/odd relation, nonfinite elliptic triple trace, primitive hyperbolicity in its real cone-torus branch, and perfection of every standard congruence reduction away its denominator support. **Its abstract perfectness and all-word NIU status are not known here.** In particular it is NOT a counterexample to Springer or a certified perfect NIU group. The relation (A(BC)^3)^3 alone is compatible with a nontrivial abelianization of the abstract presented group; additional actual matrix relations may or may not kill that abelianization. An all-word cone or other NIU certificate is still missing. The example is recorded only to isolate a genuine candidate on which all the finite congruence tests and actual parity collapse succeed, so that failure of those tests is not in general an available shortcut. No finite word search is used as evidence of NIU.
