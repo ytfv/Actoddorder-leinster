@@ -9,7 +9,7 @@ question to two trace equations on a single pair of group elements in
 criteria include `quotient_iff_all_roots` in the image and the finite
 height bounds in `quotient_iff_small_power`. We also prove an overlap estimate for cosets of
 subgroups without nonidentity unipotents and derive perfectness and an
-family of distinct traces using a 2-adic argument. Eigenvalue interpolation
+infinite family of distinct traces using a 2-adic argument. Eigenvalue interpolation
 then excludes all nontrivial finite images. Finally `difference_span`
 proves additive generation over the integers for each fixed nonidentity
 image element. The single-element trace equations remain unresolved.

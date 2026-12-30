@@ -1,6 +1,6 @@
 # Springer's quotient question and dense commensurators
 
-**Kourovka Notebook 19.79. Research note, 29 December 2026.** Sections 1–6 give a conditional affirmative answer. Section 7 gives an exact criterion in Lean. The [finite trace criterion](springer-1979-finite-pair.md) reduces the same question to two equations on a single pair in $G$. A [separate growth argument](springer-1979-growth.md) addresses a further class of possible counterexamples. No unconditional proof or counterexample is claimed.
+**Kourovka Notebook 19.79. Research note, revised 30 December 2026.** Sections 1–6 give a conditional affirmative answer. Section 7 gives an exact criterion in Lean. Sections 8–10 prove infinitude, the absence of finite quotients and unbounded denominators for individual trace differences. The [finite trace criterion](springer-1979-finite-pair.md) reduces the same question to two equations on a single pair in $G$. A [separate growth argument](springer-1979-growth.md) addresses a further class of possible counterexamples. The [denominator estimate](springer-1979-denominators.md) treats small positive integral growth. No unconditional solution to 19.79 is claimed.
 
 Write $S=\mathrm{SL}_2(\mathbb Q)$ and $S_v=\mathrm{SL}_2(\mathbb Q_v)$, with $\mathbb Q_\infty=\mathbb R$. A subgroup $D$ **commensurates** $\Gamma$ if for every $d\in D$ the group $\Gamma\cap d\Gamma d^{-1}$ has finite index in both groups. A lattice is a discrete subgroup of finite covolume.
 
@@ -139,12 +139,138 @@ The identity $B_nU(c)=U(n^2c)B_n$ forces $(B_n)_{21}=0$ and $(B_n)_{11}=n^2(B_n)
 
 It remains to derive condition 2 from the representation hypothesis. Even though two tests suffice to force trace two, the elementary proof of surjectivity uses the other tests to fill the rational root group.
 
+## 8. A trace with even denominator using only degrees one and two
+
+The proof of infinitude in Section 1 can be replaced by an argument that gives more information. For **every** irreducible two-dimensional representation, some element $g$ has rational trace $q$ with $|q|_2>1$. Furthermore the traces of $g^{2^n}$, $n\ge0$, are pairwise distinct. This part does not use the classification of finite linear groups, quaternion algebras, or the higher symmetric powers.
+
+Write $T(g)=\operatorname{tr}\rho(g)$. Perfectness and rationality were established in Section 1. The trace is cyclic, $T(1)=2$ and Cayley–Hamilton gives
+$$
+T(xy)+T(x^{-1}y)=T(x)T(y).
+\tag{1}
+$$
+These identities give $T(x^{-1})=T(x)$ and
+$$
+T([x,y])=r^2+s^2+u^2-rsu-2,\qquad
+r=T(x),\quad s=T(y),\quad u=T(xy).
+\tag{2}
+$$
+Indeed, $T([x,y])+T(yxxy)=u^2$, $T(yxxy)+T(xx)=sT(xxy)$, $T(xxy)=ru-s$ and $T(xx)=r^2-2$.
+
+Suppose all traces are 2-adically integral and write $t$ for their reduction to $\mathbb F_2$. First we show that $t$ vanishes.
+
+Suppose $t(a)=1$ and $t(b)=t(ab)=0$. Then for every $x$ we have
+$$
+t(abxb^{-1})=t(b^{-1}abx)=t(babx)=t(a^{-1}x)=t(ax)+t(x).
+\tag{3}
+$$
+The middle equalities use (1) with first arguments $b$ and $ba$ respectively. Put $f(g)=t([a,g])$. By (2), $f(g)=1$ precisely when $t(g)=t(ag)=0$. Also (3) with $x=ga^{-1}g^{-1}$ gives $f(bg)=f(g)+1$. Thus
+$$
+t(agxg^{-1})=t(ax)+f(g)t(x)
+$$
+for every $g$. For $f(g)=1$ this follows from (3) with $g$ in place of $b$. For $f(g)=0$ apply (3) with $bg$ and then with $b$. It follows that conjugations by $g,h$ commute in their effect on the function $x\mapsto t(ax)$, since they just add multiples of the invariant function $t(x)$. So every commutator fixes this function. The stabilizer is a subgroup and $G$ is perfect, contradicting (3) at $x=a$.
+
+Consequently $N=\{x:t(x)=0\}$ is a subgroup. It contains $1$, is closed under inverses, and if $x,y\in N$ and $t(xy)=1$ the forbidden pair would be $a=xy,b=y^{-1}$. In (2) it is impossible that exactly one of $r,s,u$ is nonzero modulo two, since the other two elements belong to $N$. In all other cases the right side is zero modulo two. Therefore $N$ contains all commutators, proving $N=G$.
+
+Now suppose $T(x)\equiv2\bmod 2^m$ in $\mathbb Z_2$ for every $x\in G$, starting at $m=1$. By (1),
+$$
+T(x^2 y)-T(y)=T(x)(T(xy)-2)+2(T(x)-T(y))\equiv0\bmod 2^{m+1}.
+$$
+The subgroup of left translations preserving the trace modulo $2^{m+1}$ contains all squares. Since $[x,y]=x^2(x^{-1}y)^2(y^{-1})^2$, it contains all of $G$. Evaluation at $1$ gives the induction step. Thus $T$ is identically two. Irreducibility excludes this, since a nonidentity element and the matrix $A$ of Section 7 would have $0\ne c=T(XA)-T(A)=0$.
+
+Finally, $T(g^2)=T(g)^2-2$ squares the 2-adic norm whenever that norm exceeds one. The sequence of norms is strictly increasing, as claimed.
+
+## 9. Excluding finite quotients before finding a unipotent
+
+**Unconditional under the original hypothesis.** The interpolation argument below uses the element from Section 8. In particular it can be applied while searching for the pair in the [finite criterion](springer-1979-finite-pair.md).
+
+Choose $x$ with $\chi(x^{2^k})$ pairwise distinct. Then $\chi(x)^2\ne4$, since otherwise both $\chi(x^2)$ and $\chi(x^4)$ would be two. After diagonalizing $\rho(x)$ we have
+$$
+\tau(x^{2^k})=\operatorname{diag}(r_k b_k,b_k),\qquad b_k\ne0.
+$$
+The ratios $r_k$ are distinct because $\chi(x^{2^{k+1}})=r_k+r_k^{-1}$. This constructs the data in `Powers.samples`.
+
+Some $\tau(c)$ has both entries of the second column nonzero. Otherwise irreducibility gives an element taking the second coordinate line to the first, and the orbit of the second line is exactly those two lines. The action on them contradicts perfectness. Some $\tau(a)$ also has both bottom entries nonzero. If $\tau(c)_{21}=0$, choose $\tau(b)$ with nonzero lower left entry. Either $\tau(b)$ works or $\tau(bc)$ works since $\tau(b)_{22}=0$ in the latter case.
+
+Use $V_n(X,Y)=(X^iY^{n-i})_{i=0}^n$ and the representation $P_n$ defined by substitution in the finite criterion. In these coordinates $P_n(\tau(x^{2^k}))$ has diagonal entries $b_k^n r_k^i$. For any column $v$ and row $w$ we therefore have
+$$
+\bigl(\forall k,\ wP_n(\tau(x^{2^k}))v=0\bigr)
+\quad\Longrightarrow\quad
+w_i v_i=0\ \text{for every }i.
+$$
+Indeed the polynomial with coefficients $w_i v_i$ vanishes at $n+1$ distinct ratios. Applying this to the zeroth row of $P_n(\tau(a))$, whose entries are all nonzero by the binomial formula, shows that the orbit of any nonzero $v$ contains a vector $v'$ with $v'_0\ne0$.
+
+If $w$ annihilates this orbit, so does $wP_n(\tau(g))$ for every $g$. The preceding interpolation with $v'$ gives $wP_n(\tau(g))e_0=0$ for all $g$. As $e_0=V_n(0,1)$, the coordinates of $P_n(\tau(c))e_0$ are all nonzero. Interpolating once more gives $w=0$. This proves irreducibility. For $n>0$ the ratio of the entries in positions $1,0$ on each diagonal sample recovers $r_k$, so the image is infinite.
+
+By uniqueness the only finite-image irreducible representation is trivial. Right translation on functions on the image modulo constants now rules out any nontrivial homomorphism to a finite group, as described in the finite criterion. The resulting theorem `Springer.no_finite_images` takes only the representation hypothesis, the map to a finite monoid, and an element to evaluate. Its proof requires neither integral generators nor a rational matrix realization.
+
+## 10. Unboundedness at every prime for each fixed trace difference
+
+Let $\rho$ be any irreducible representation of degree two, with character $\chi$. For **each** $u$ with $\rho(u)\ne I$, each prime $p$, and each positive integer $m$, there exists $a\in G$ with
+$$
+\left|m(\chi(ua)-\chi(a))\right|_p>1 .
+$$
+The same assertion holds for $\chi(a)$ in place of the difference. In particular, taking $m=p^k$ forces the reduced denominator to contain $p^{k+1}$. This includes the prime $5$ without any assumption about a rational matrix realization or a unipotent.
+
+**Finite reduction of the rows.** Suppose $W\subseteq\mathbb C^Y$ is finite dimensional, for an arbitrary set $Y$. Reduce all rational-valued $p$-integral functions in $W$ modulo $p$. There are only finitely many different reduced functions. To prove this, induct on the dimension. If there is a nonzero reduction $v$, fix a lift $r$ and an $a$ with $v(a)\ne0$. For any other reduction $u$ with lift $s$, the function $r(a)s-s(a)r$ belongs to $W\cap\ker(\operatorname{ev}_a)$, which has smaller dimension. Its reduction, together with $u(a)$, determines $u$ by division by $v(a)$.
+
+**Constant functions.** Suppose $f:G\to\mathbb Q$ is $p$-integral, $f(1)=0$ and all functions $y\mapsto f(xy)$ belong to such a $W$. Their reductions form a finite set on which $G$ acts by translating the argument. Section 9 makes this action trivial, so $f$ is zero modulo $p$. Now divide $f$ by $p$ and repeat, keeping the same $W$. Hence $f=0$.
+
+Apply this to $f(g)=m(r(g)-r(1))$ with $r(g)=\operatorname{tr}(M\rho(g))$, assuming $mr$ is $p$-integral. The translates belong to the complex vector space of functions $y\mapsto\operatorname{tr}(B\rho(y))+c$, of dimension at most five. It follows that $r$ is constant. The choice $M=I$ contradicts Section 8. With $M=\rho(u)-I$, evaluating the constant at $1$ and $u^{-1}$ gives $\chi(u)-2=2-\chi(u)$, so $\chi(u)=2$. Then the basis construction of Section 7 gives a nonzero trace difference, again a contradiction.
+
+**What this says about the requested pair.** For fixed $u$ as above, integer linear combinations of the differences attain every rational number. Indeed fix one nonzero value $a/b$ in lowest terms. Given $N>0$, choose finitely many differences whose reduced denominators have least common multiple $D$ divisible by $|a|N$ and by $b$, including the original value. On putting them over $D$, their numerators have gcd $d$ coprime to $D$ because each maximal prime power in $D$ is attained by a reduced fraction. Also $d\mid aD/b$, hence $d\mid a$. Thus $d=1$ and Bézout yields $1/D$, and then $1/N$.
+
+This last linear combination takes place in the additive group of rationals. It provides no word in $G$ with the specified trace difference. In particular it leaves two exact membership conditions in the finite test. One needs a nonidentity image element of trace two and a **single** group element giving the difference one for that element.
+
+## 11. Why additive generation cannot be substituted for a single element
+
+Here is an explicit test of the inference from Section 10 to the finite pair. There is a subgroup $F\le \mathrm{SL}_2(\mathbb Q)$ which contains $U(1)$, has Zariski-dense integral intersection, and is dense in $\mathrm{SL}_2(\mathbb Q_p)$ at each finite prime. For every $X\in F\setminus\{I\}$ the differences $\operatorname{tr}((X-I)Y)$ for $Y\in F$ generate $\mathbb Q$ additively. Yet $F$ has **no** pair in its inclusion representation. This is a test of a proposed implication only. The group is free, has nontrivial finite quotients and is real discrete, so it fails the representation hypothesis.
+
+Use the action on the real projective line by fractional linear transformations. Put $B=[0,1/4]$. Take $U=U(1)$ and
+$$
+A=U(1/8)L(64)U(-1/8)=\begin{pmatrix}9&-1\\64&-7\end{pmatrix}.
+$$
+Every nonzero power $A^m$ sends the complement of $I_0=[1/16,3/16]$ into its interior. Indeed
+$$
+|A^m(x)-1/8|=\left|64m+\frac1{x-1/8}\right|^{-1}\le 1/48
+$$
+on that complement, including infinity by a limit.
+
+For each prime $p$ choose two disjoint closed intervals $I_p^+,I_p^-$ of positive length with rational endpoints inside $(0,1/16)$, all intervals disjoint across all primes. Choose a rational projective transformation $P_p$ taking infinity and zero to their respective midpoints. Let
+$$
+D_p=P_p\,\operatorname{diag}(p^{k_p},p^{-k_p})\,P_p^{-1}.
+$$
+Take $k_p$ large enough that $D_p$ sends the complement of $I_p^-$ into the interior of $I_p^+$ and $D_p^{-1}$ does the reverse with the signs exchanged. Such an integer exists by uniform convergence away from the repelling fixed point, or by using the dilation $x\mapsto p^{2k_p}x$ in the chosen coordinates. The same inclusions hold for all positive powers in either direction.
+
+Let $F$ be generated by $U,A$ and the $D_p$. Any reduced word which uses a generator other than $U$ can be written as $U^m V U^n$ with $V$ starting and ending in powers of the other generators. Both $V$ and $V^{-1}$ send the complement of $B$ into $B$. In fact each nonzero translation between blocks moves $B$ disjointly off itself, and successive distinct nontranslation generators have disjoint intervals. Thus no reduced word is the identity, by applying it to infinity when it has a nontranslation block, and directly for a pure translation. This proves freeness.
+
+Write $c=V_{21}$. Both $V(\infty)$ and $V^{-1}(\infty)$ are in $B$, so $c\ne0$. Put $x=V^{-1}(\infty)+1/2$. It lies outside $B$, whence
+$$
+\frac{2}{|c|^2}=|V(x)-V(\infty)|\le 1/4 .
+$$
+Left and right translation preserve the lower left entry. Thus every nonzero lower left entry in $F$ has absolute value at least $\sqrt 8$. This proves real discreteness and excludes $\operatorname{tr}((U-I)Y)=1$. No other choice of first argument gives a pair either. The basis computation of the [finite test](springer-1979-finite-pair.md) would exhibit an element of order four in $F$, contradicting freeness. That computation for two determinant-one matrices needs just the two trace equations.
+
+The two integral generators $U,A$ give opposite nontrivial shears after rational conjugation by $U(-1/8)$, so the integral intersection is Zariski dense. At each $p$ their closure in this basis contains $U(\mathbb Z_p)$ and $L(64\mathbb Z_p)$. These contain a neighborhood of the identity in the group they generate, by elimination and
+$$
+\operatorname{diag}(t,t^{-1})
+ = U(1)L(t-1)U(-1/t)L(-t(t-1))
+$$
+for units $t$ sufficiently close to one. This gives an open subgroup. Powers of $D_p$ are unbounded at $p$, so the compact-factor argument of Section 4 gives full local density.
+
+Finally fix $p$ and let $E$ be the rational rank-one projector onto the second eigenline of $D_p$ along the first one. Its lower left entry is nonzero, because neither eigenline is infinity. The four matrices $U^i E U^j$ for $i,j\in\{0,1\}$ span $M_2(\mathbb Q)$. Indeed if $E=v w^t$, the lower left entry is $v_2w_1$, so $v,Uv$ are independent and $w^t,w^t U$ are independent. For $X\ne I$ one can therefore take $i,j$ with $\operatorname{tr}((X-I)U^i E U^j)\ne0$. For $Y=U^iD_p^nU^j$ the difference has the form
+$$
+c_1 p^{k_p n}+c_2 p^{-k_p n},\qquad c_2\ne0 .
+$$
+Its $p$-adic norm tends to infinity. Section 10's Bézout argument applies at every prime. This example satisfies even the simultaneous requirement of a nonidentity unipotent and additive generation for its differences. A proof using those facts must also exploit further restrictions on the image.
+
 ## Lean scope
 
 [Springer/Quotient.lean](../Springer/Quotient.lean) uses matrices in a chosen basis. The predicate `Irred` says that for every nonzero column and every nonzero row, at least one group element gives a nonzero matrix coefficient. This is irreducibility because a nonzero proper invariant subspace contains a nonzero column and is annihilated by a nonzero row. Conversely the span of an orbit annihilated by a nonzero row is a proper invariant subspace.
 
 The checks include the following results.
 
+* `perfect`, `TraceLaw.mod_two`, `TraceLaw.integral_two`, `nonintegral_trace_two` and `infinite_traces` give the group and character steps of Section 8.
+* `Powers.irred_of_samples` and `no_finite_images` give Section 9 without requiring a pair.
+* `unbounded_traces`, `unbounded_differences` and `difference_span` give the prime-by-prime obstruction and additive conclusion in Section 10.
 * `det_one` and `rational_trace` derive determinant one and rationality of all the irreducible characters. The latter includes the fixed-field calculation over the complex numbers.
 * `quotient_iff_surjective_of_irred` proves Section 2 for an irreducible complexification of a given rational form.
 * `unipotent_of_quotient` proves necessity directly in the original degree-two representation.
@@ -153,7 +279,9 @@ The checks include the following results.
 * `quotient_iff_unit_pair` gives the finite criterion. `quotient_iff_all_roots` and `quotient_iff_small_power` give the two versions using roots and rational bounds.
 * `short_powers`, `free_orbit_bound` and `shear_bound` concern the discrete step of the [growth argument](springer-1979-growth.md).
 
-Unconditional quaternion descent, the argument on virtually free groups, the local and commensurator arguments, Wang's theorems, and the analytic counting argument are outside the Lean file. The representation hypothesis alone has not been shown to imply `SquarePowers`.
+The [successful check](https://github.com/ytfv/Actoddorder-leinster/actions/runs/52670178881) reports only `propext`, `Classical.choice` and `Quot.sound` for all 36 printed declarations, including `difference_span`.
+
+Unconditional quaternion descent, the argument on virtually free groups, the local density and commensurator arguments, Wang's theorems, the example in Section 11, and the analytic counting arguments are outside the Lean file. The representation hypothesis alone has not been shown to imply `SquarePowers`.
 
 ## References
 

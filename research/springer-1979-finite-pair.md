@@ -65,9 +65,9 @@ Here $\operatorname{den}$ means positive reduced denominator. To see why this wo
 There are two further equivalents of the quotient, checked as `quotient_iff_small_power` and `quotient_iff_all_roots`.
 
 * For some $g,a\in G$ and some positive integer $n$, put $m=n!$, $L=3\cdot 2^{n+2}$ and $u=g^{2mL}$. Write $q=\chi(u)$ and $s=\chi(ua)-\chi(a)$ in lowest terms. Then
-  $
+  $$
   \operatorname{den}(q)\le 2^{n+2},\qquad q\le n+3,\qquad 0<|\operatorname{num}(s)|\le n .
-  $
+  $$
 * In $\rho(G)$ there is one $X\ne I$ for which every positive integer $r$ admits some $Y_r\in \rho(G)$ with $Y_r^r=X$. There is no compatibility condition between these roots.
 
 For the first condition, the previous trace estimate applied to $g^{2m}$ gives $q=2$. The nonzero numerator rules out the identity. In a suitable rational basis $\rho(u)=U(c)$ with $c\ne 0$. Put $Y=\rho(g^L)$. As $Y^{2m}=U(c)$, $Y$ commutes with $U(c)$. Comparing entries gives $Y_{21}=0$ and equal diagonal entries. Their product is one. Thus $Y^2=U(d)$ with $md=c$.
@@ -80,6 +80,6 @@ Finally a quotient provides all roots of $U(1)$ via $U(1/r)$, and the given degr
 
 ## Remaining question
 
-Does the representation hypothesis alone force `UnitPair ρ`? This is the unresolved implication of 19.79. In particular the proof of triviality of finite images here uses the integral generators already obtained from the pair. Using that proof upstream to assert the pair would be circular. The [growth argument](springer-1979-growth.md) has a separate hypothesis on the number of integral elements. None of the equivalences above supplies that hypothesis.
+Does the representation hypothesis alone force `UnitPair ρ`? This is the unresolved implication of 19.79. The integral-generator proof above uses the pair. There is now a separate [proof using eigenvalue ratios](springer-1979-quotient.md#9-excluding-finite-quotients-before-finding-a-unipotent) of `Springer.no_finite_images`, which allows this obstruction to be used before finding the pair. The [growth argument](springer-1979-growth.md) has a separate hypothesis on the number of integral elements. None of the equivalences above supplies that hypothesis.
 
 The source problem is [T. Springer, communicated by J.-P. Serre, Kourovka Notebook, 21st edition, p. 155](https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/21tkt-2.pdf#page=155). The broader question of Zariski-dense rational subgroups without nontrivial finite quotients is [McKay and Serre, Problem 15.57, p. 94](https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/21tkt-2.pdf#page=94).
