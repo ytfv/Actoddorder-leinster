@@ -106,3 +106,20 @@ This example is entirely within the actual rational group and uses a globally co
 ## Remaining gap
 
 The nondecaying algebraic Hecke quotient branch is now constrained by the tensor-square rank explosion, unbounded finite Λ-type degrees, and uniform root discontinuity. None implies that a nontrivial positive-definite finite-Hecke-rank spherical representation must be locally continuous, nor that its square must have finite rank. Such a continuity or multiplicative closure mechanism would resolve this particular route, but is not demonstrated.
+
+
+## 6. No finite-state Markov factor, even without decay or positive-definiteness
+
+An additional finite-dimensional extraction sometimes considered is a pointwise algebra of functions rather than a mere linear Hecke module. In the actual primitive X, **no nonconstant finite-dimensional unital complex pointwise subalgebra W⊂C[X] is invariant under every T_g**.
+
+Indeed any finite-dimensional algebra of complex-valued functions is reduced (has no nonzero nilpotent), hence is a finite product of copies of C. Its primitive idempotents are indicators of the parts of a finite partition of X; since the algebra is unital, these partition indicators sum to 1. Write B_o for the part containing o.
+
+For x∈B_o, any part C of this partition, and any g∈G, Hecke invariance gives
+\[
+(T_g 1_C)(x)=(T_g1_C)(o)=1_C(g^{-1}o)\in\{0,1\},
+\]
+since Λ fixes o. The left is an average of zeros and ones over the finite Λ-orbit of x (after applying g⁻¹). If the average equals 0 or1, every term equals that value, in particular \(1_C(g^{-1}x)=1_C(g^{-1}o)\). Thus x and o have all their G-translates in identical partition parts.
+
+Define a G-invariant equivalence relation by x∼y iff for all g∈G, gx and gy belong to the same part. If B_o contains another point, the relation is nontrivial; primitivity then forces the universal relation, i.e. W consists of constants. Otherwise B_o={o}, so δ_o belongs to W, and its Hecke translates are the infinitely many independent normalized Λ-orbit indicators, contradicting finite dimension.
+
+This excludes every finite-state Markov lumping (finite partition preserved by these orbit averages) even when its coefficient functions are nondecaying. It does not apply to a mere finite-dimensional linear quotient or to a projected, non-pointwise product on such a quotient. Primitivity is essential in this argument; no inference about arbitrary nonprimitive Hecke pairs is intended.
