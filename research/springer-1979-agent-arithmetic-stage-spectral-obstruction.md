@@ -83,7 +83,7 @@ Even if a hypothetical Λ-module orbit type extends to finite Γ_T-module, actua
 
 The actual π_X|Γ_T cannot be the restriction of any continuous unitary representation of L_T (even T empty, interpreting L_empty=SL₂(R)).
 
-Suppose π were such a local continuous representation, with v=δ_o fixed by M_T=M∩Γ_T. Choose a sequence λ_n∈Λ₀ with real projection escaping to infinity: Λ₀ contains a noncentral integral hyperbolic element, so its positive powers suffice. Its p-components for p∈T lie in compact factors; pass to a subsequence converging jointly in those factors. Split the representation space into vectors invariant under the real SL₂(R) factor and their orthogonal complement, both invariant under the whole product. The projections of v are still Λ₀-fixed. On the complement, [Howe–Moore matrix coefficient vanishing](https://doi.org/10.1016/0022-1236(79)90024-1) for the real factor gives coefficient tending to zero along λ_n (the other factors converge strongly, and commute with real factor). But the projection vector was fixed by each λ_n, so its squared norm equals this limiting coefficient and is zero. Thus v is real-factor-invariant.
+Suppose π were such a local continuous representation, with v=δ_o fixed by M_T=M∩Γ_T. Choose a sequence λ_n∈Λ₀ with real projection escaping to infinity: Λ₀ contains a noncentral integral hyperbolic element, so its positive powers suffice. Its p-components for p∈T lie in compact factors; pass to a subsequence converging jointly in those factors. Split the representation space into vectors invariant under the real SL₂(R) factor and their orthogonal complement, both invariant under the whole product. The projections of v are still Λ₀-fixed. On the complement, [Howe–Moore matrix coefficient vanishing](https://doi.org/10.1016/0022-1236(79)90078-8) for the real factor gives coefficient tending to zero along λ_n (the other factors converge strongly, and commute with real factor). But the projection vector was fixed by each λ_n, so its squared norm equals this limiting coefficient and is zero. Thus v is real-factor-invariant.
 
 Now H∩Γ_T projects densely onto the finite p-product: given a nonempty open set in those factors, its product with outside-T integrality is an open adelic set, meeting H by finite-adelic density. All such H∩Γ_T fix v, and the real factor can be stripped off since it already fixes v. Continuity then makes the full p-product fix v. So v is L_T-invariant, contradicting motion by a root element of Γ_T. QED.
 
@@ -100,3 +100,26 @@ A much broader but involving a different implication is [Gorfine, A spectral gap
 ## Remaining gap
 
 CSP and uniform congruence expansion rigorously exclude finite-representation approximation of the actual primitive module, and ordinary local continuity is incompatible with its fixed vector. A spectral gap on the remaining exotic Schlichting-kernel, noncongruence or nonextendable infinite-dimensional branch is not proved. Neither discrete SL₂(Q) property T nor general property FM′ is used or established.
+
+
+## 7. Even if all Λ orbit kernels are congruence: discrete effective kernel constraints
+
+Assume additionally, not as a consequence of CSP, that every finite Λ-orbit permutation kernel contains \(\Lambda\cap\Gamma_0(n)\) for some ordinary integer modulus n. Equivalently the Λ-action on X is continuous for its congruence topology, and extends to the compact congruence completion K=∏SL₂(Z_p). (Extend each finite orbit representation by density; take their disjoint union.)
+
+Let G̃ be the relative Schlichting completion of (G,Λ), let K_ex be its kernel over the finite adelic group, and N the closed normal kernel of its action on X. On the compact open closure of Λ in G̃, the permutation action agrees with the above action via its congruence image by density. Thus
+\[
+K_{\mathrm{ex}}\cap\overline\Lambda\subseteq N.
+\]
+The **effective exotic kernel**
+\[
+E=K_{\mathrm{ex}}/(K_{\mathrm{ex}}\cap N)
+\]
+is therefore discrete (quotient by an open subgroup) and countable. It acts faithfully as a normal group of permutations of X, and acts transitively because G̃=K_ex·closure H, and closure H fixes o. The conjugation action of G̃ on this discrete E is continuous (it descends from conjugation through the quotient topology on K_ex).
+
+**Proposition.** E contains no nontrivial finitely generated subgroup D normalized by rational G. In particular E itself is infinitely generated and has no nontrivial finitely generated characteristic subgroup.
+
+Proof. If D is normalized by G, the normalizer of D in G̃ is closed by discreteness of E and continuity of conjugation, hence D is normalized by all G̃. If D is finitely generated, the pointwise stabilizer of a finite generating tuple is open in G̃. Thus conjugation on D has discrete image topology (Aut(D) with pointwise convergence is discrete), and the compact open closure of Λ has finite image. The rational conjugation map G→Aut(D) has kernel containing a finite-index subgroup of Λ, noncentral by ZD. Simplicity modulo center and perfectness give that every rational G element centralizes D. The D-orbit equivalence on X is G-invariant since D normalized, and primitivity forces any nontrivial faithfully acting D to be transitive. But then any m∈M fixing o and commuting with D fixes all X, contradicting faithfulness modulo center and noncentrality of M. QED.
+
+If E is abelian, it must be regular on X (an element fixing one point of a transitive abelian action fixes every point). Its G-invariant subgroups are only 0,E, because each nonzero such subgroup is transitive and a proper subgroup of a regular group cannot be transitive. The characteristic multiples nE and torsion subgroups show that an abelian E of this kind is either an elementary abelian p-group or a torsion-free divisible group (Q-vector space): if torsion exists, a nonzero p-torsion subgroup is characteristic and equals E; otherwise each nE≠0 and equals E. Infinite generation from the proposition makes it infinite-dimensional over the indicated field. The primitive action would thus identify with a transitive affine action of G on this infinite-dimensional simple module, via conjugation and a bijective-on-cosets affine cocycle whose kernel is M. Finite-dimensional Springer rigidity does not cover that possibility.
+
+This is an additional precise burden **even under the extra congruence-only orbit hypothesis**. That hypothesis eliminates the compact-open part of the additional kernel from the effective permutation action, but does not eliminate an infinite discrete kernel. No proof either of congruence continuity of all orbit modules or of finite generation of this effective kernel is given.
