@@ -635,7 +635,7 @@ theorem faithful_traces (h : SpringerProperty G) {ρ : G →* CM 2} (hi : Irred 
     ∃ E : Finset (G × G), ∀ F, Matches ρ E F →
       (∀ x ∈ T, F (ρ x) = 1) ∨
       (∀ w, Uses T w → (word ρ F w).trace = (ρ w.prod).trace) := by
-  letI : Group.IsPerfect G := perfect h
+  let _ : Group.IsPerfect G := perfect h
   choose s hs using finite_perfect ρ
   let A := T.biUnion s
   let B := T ∪ A.image Prod.fst
@@ -653,6 +653,133 @@ theorem faithful_traces (h : SpringerProperty G) {ρ : G →* CM 2} (hi : Irred 
   · exact Or.inr (fun w hw => e w (fun a ha => Finset.mem_union_left _ (hw a ha)))
 
 #print axioms faithful_traces
+
+/-- Perfectness and irreducibility produce three test letters for the
+    traceless part of the matrix algebra. -/
+lemma trace_triple (h : SpringerProperty G) {ρ : G →* CM 2} (hi : Irred ρ) :
+    ∃ x y z : G, (ρ (x*y*z)).trace ≠ (ρ (y*x*z)).trace := by
+  let _ : Group.IsPerfect G := perfect h
+  by_contra! no
+  let N : Subgroup G := {
+    carrier := {x | ∀ z, (ρ (x*z)).trace = (ρ z).trace}
+    one_mem' := by
+      intro z
+      rw [one_mul]
+    mul_mem' := by
+      intro x y hx hy z
+      change ∀ z, (ρ (x*z)).trace = (ρ z).trace at hx
+      change ∀ z, (ρ (y*z)).trace = (ρ z).trace at hy
+      rw [mul_assoc, hx, hy]
+    inv_mem' := by
+      intro x hx z
+      simpa only [mul_inv_cancel_left] using (hx (x⁻¹*z)).symm }
+  have all (g : G) : g ∈ N := by
+    apply whole_of_commutators N _ g
+    intro x y z
+    rw [mul_assoc (x*y*x⁻¹), mul_assoc (x*y), no x y, mul_assoc y x,
+      mul_inv_cancel_left, mul_inv_cancel_left]
+  apply trace_not_constant h hi
+  intro g
+  have e := (show ∀ z, (ρ (g*z)).trace = (ρ z).trace from all g) 1
+  rw [mul_one, map_one] at e
+  exact e.trans (by norm_num [Matrix.trace, Matrix.diag, Fin.sum_univ_two])
+
+/- The difference of the two triple traces is a three-by-three determinant.
+    Apply its cofactors to the linear equations for U - I. -/
+set_option maxHeartbeats 1200000 in
+lemma detect_one (U X Y Z : CM 2) (h : (X*Y*Z).trace ≠ (Y*X*Z).trace)
+    (hu : U.trace = 2)
+    (hx : (U*X).trace = X.trace) (hy : (U*Y).trace = Y.trace)
+    (hz : (U*Z).trace = Z.trace) : U = 1 := by
+  simp only [Matrix.trace, Matrix.diag, Fin.sum_univ_two, Matrix.mul_apply] at h hu hx hy hz
+  have eq : U 1 1 = 2 - U 0 0 := by linear_combination hu
+  rw [eq] at hx hy hz
+  have dn := sub_ne_zero.mpr h
+  have e₀ : U 0 0 - 1 = 0 := by
+    apply mul_right_cancel₀ dn
+    linear_combination (Y 0 1*Z 1 0-Y 1 0*Z 0 1)*hx +
+      (Z 0 1*X 1 0-Z 1 0*X 0 1)*hy +
+      (X 0 1*Y 1 0-X 1 0*Y 0 1)*hz
+  have e₁ : U 0 1 = 0 := by
+    apply mul_right_cancel₀ dn
+    linear_combination ((Y 0 0-Y 1 1)*Z 0 1-(Z 0 0-Z 1 1)*Y 0 1)*hx +
+      ((Z 0 0-Z 1 1)*X 0 1-(X 0 0-X 1 1)*Z 0 1)*hy +
+      ((X 0 0-X 1 1)*Y 0 1-(Y 0 0-Y 1 1)*X 0 1)*hz
+  have e₂ : U 1 0 = 0 := by
+    apply mul_right_cancel₀ dn
+    linear_combination (Y 1 0*(Z 0 0-Z 1 1)-Z 1 0*(Y 0 0-Y 1 1))*hx +
+      (Z 1 0*(X 0 0-X 1 1)-X 1 0*(Z 0 0-Z 1 1))*hy +
+      (X 1 0*(Y 0 0-Y 1 1)-Y 1 0*(X 0 0-X 1 1))*hz
+  ext i j
+  fin_cases i <;> fin_cases j <;> norm_num [eq, sub_eq_zero.mp e₀, e₁, e₂]
+
+#print axioms trace_triple
+#print axioms detect_one
+
+theorem unipotent_transfer (h : SpringerProperty G) {ρ : G →* CM 2} (hi : Irred ρ)
+    (T : Finset G) :
+    ∃ E : Finset (G × G), ∀ F, Matches ρ E F → ∀ w, Uses T w →
+      word ρ F w ≠ 1 → (word ρ F w).trace = 2 →
+      ρ w.prod ≠ 1 ∧ (ρ w.prod).trace = 2 := by
+  obtain ⟨x,y,z,hxyz⟩ := trace_triple h hi
+  let A := T ∪ {x,y,z}
+  have ax : x ∈ A := by simp [A]
+  have ay : y ∈ A := by simp [A]
+  have az : z ∈ A := by simp [A]
+  obtain ⟨E,hE⟩ := faithful_traces h hi A
+  refine ⟨E, ?_⟩
+  intro F hf w hw hn ht
+  have hw' : Uses A w := fun a ha => Finset.mem_union_left _ (hw a ha)
+  rcases hE F hf with e | e
+  · exfalso
+    apply hn
+    change (w.map (fun a => F (ρ a))).prod = 1
+    apply List.prod_eq_one
+    intro M hM
+    obtain ⟨g,hg,rfl⟩ := List.mem_map.mp hM
+    exact e g (hw' g hg)
+  · refine ⟨?_, (e w hw').symm.trans ht⟩
+    intro eq
+    have test (a : G) (ha : a ∈ A) :
+        (word ρ F w * F (ρ a)).trace = (F (ρ a)).trace := by
+      have ha' : Uses A [a] := by simpa [Uses] using ha
+      have ha'' : Uses A (w ++ [a]) := by
+        intro g hg
+        rcases List.mem_append.mp hg with m | m
+        · exact hw' g m
+        · exact ha' g m
+      have p := e _ ha''
+      rw [List.prod_append, map_mul, eq, one_mul, ← e _ ha'] at p
+      simpa [word] using p
+    have t₁ := e [x,y,z] (by simp [Uses, ax, ay, az])
+    have t₂ := e [y,x,z] (by simp [Uses, ax, ay, az])
+    simp only [word, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, mul_one,
+      ← mul_assoc] at t₁ t₂
+    apply hn
+    apply detect_one _ _ _ _ _ ht (test x ax) (test y ay) (test z az)
+    rw [t₁,t₂]
+    exact hxyz
+
+/-- No auxiliary trace constraint or partner is imposed in the finite models.
+    The word is chosen *after* the finite set of multiplication relations. -/
+theorem unipotent_iff_finite_tests (h : SpringerProperty G) {ρ : G →* CM 2} (hi : Irred ρ) :
+    (∃ g : G, ρ g ≠ 1 ∧ (ρ g).trace = 2) ↔
+    ∃ T : Finset G, ∀ E : Finset (G × G),
+      ∃ (F : CM 2 → CM 2) (w : List G), Matches ρ E F ∧ Uses T w ∧
+        word ρ F w ≠ 1 ∧ (word ρ F w).trace = 2 := by
+  constructor
+  · rintro ⟨g,hg,ht⟩
+    refine ⟨{g},fun E => ⟨id,[g],⟨rfl,fun _ _ => map_mul ρ _ _⟩,?_,?_,?_⟩⟩
+    · simp [Uses]
+    · simpa [word] using hg
+    · simpa [word] using ht
+  · rintro ⟨T,test⟩
+    obtain ⟨E,hE⟩ := unipotent_transfer h hi T
+    obtain ⟨F,w,hf,hw,hn,ht⟩ := test E
+    exact ⟨w.prod, hE F hf w hw hn ht⟩
+
+#print axioms unipotent_transfer
+#print axioms unipotent_iff_finite_tests
 
 end
 end Springer.Rigidity
