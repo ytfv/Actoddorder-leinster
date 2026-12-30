@@ -138,3 +138,20 @@ This is a **weak containment** obstruction, strictly stronger than the earlier h
 * Joint finite-adelic density of H with outside-T integrality explicitly used.
 
 It excludes a candidate permutation representation arising as a coefficient limit of ordinary local or adelic reps. It does **not** establish that the actual exotic Schlichting-completion permutation representation is weakly contained in those local reps, nor does it prove a spectral gap for that representation intrinsically. Such a weak-containment or local approximation theorem would now be enough to close this geometric branch, but is not established here; the extra effective kernel from the previous note is precisely the unresolved obstruction.
+
+
+## 6. Equivalent finite-test separation in the local operator norm
+
+The proof yields an explicit qualitative finite-test assertion, stronger than just ruling out one coefficient limit. Fix g∈Γ_T and δ>0. Let F⊂H∩Γ_T be the fixed generators S₀ and one chosen h^(p) per p∈T from §4. There exists ε>0 such that for **every** continuous unitary representation σ of L_T (or ordinary full adelic product), every unit vector v with
+\[
+\max_{h\in F}\|\sigma(h)v-v\|<\varepsilon
+\]
+satisfies \(\|\sigma(g)v-v\|<\delta\). Otherwise take a counterexample sequence with defects→0; the uniform real-factor proposition, compact uniform gap and fixed Cartan words give a contradiction. Thus the same finite F works for every target g, with ε depending on g and δ.
+
+Equivalently, writing \(B_h=(\sigma(h)-I)^*(\sigma(h)-I)\), the universal ordinary-local operator inequality
+\[
+ B_g\ \le\ \delta^2 I+\frac{4}{\varepsilon^2}\sum_{h\in F}B_h
+\]
+holds (if the defect hypothesis fails, the norm-squared displacement is at most 4 times the vector norm squared; otherwise use δ²). For any nonidentity root g and δ<√2 this separates the actual permutation representation on δ_o, since all h∈F fix it but its displacement under g equals √2.
+
+The finite test is a useful concrete separation of representation classes, not an inequality proved in the full discrete group C*-norm of Γ_T. In fact the hypothetical residual permutation representation is exactly a witness to failure of that inequality in the full discrete norm.
