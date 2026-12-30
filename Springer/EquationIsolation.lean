@@ -328,6 +328,112 @@ theorem nontrivial_trace_two_of_transfer (H : Subgroup S)
   rw [e,word_one] at hw'
   exact hne hw'
 
+/-! ## One fixed finite equation system, with eight conjugate factors -/
+
+def block (x a b : S) : S := (a*x*a⁻¹)*(b*x⁻¹*b⁻¹)
+
+def word8 (x a b c d e f g h : S) : S :=
+  block x a b * block x c d * block x e f * block x g h
+
+lemma block_one (a b : S) : block 1 a b=1 := by simp [block]
+
+lemma word8_one (a b c d e f g h : S) : word8 1 a b c d e f g h=1 := by
+  simp [word8,block_one]
+
+lemma upper_block (t : ℚ) : ∃ a b : S, U t=block (U 1) a b := by
+  obtain ⟨a,b,ha,hb,ht⟩ := square_diff t
+  have ea : D a ha*U 1*(D a ha)⁻¹=U (a^2) := by
+    simpa using diag_conj_upper a ha 1
+  have eb : D b hb*U 1*(D b hb)⁻¹=U (b^2) := by
+    simpa using diag_conj_upper b hb 1
+  have ei : D b hb*(U 1)⁻¹*(D b hb)⁻¹=U (-(b^2)) := by
+    calc
+      _=(D b hb*U 1*(D b hb)⁻¹)⁻¹ := by group
+      _=_ := by rw [eb,U_inv]
+  refine ⟨D a ha,D b hb,?_⟩
+  rw [block,ea,ei,← U_add,← sub_eq_add_neg,ht]
+
+lemma block_conj (x a b g : S) :
+    g*block x a b*g⁻¹=block x (g*a) (g*b) := by
+  unfold block
+  group
+
+lemma lower_block (t : ℚ) : ∃ a b : S, L t=block (U 1) a b := by
+  obtain ⟨a,b,e⟩ := upper_block (-t)
+  exact ⟨J*a,J*b,by rw [← block_conj,← e,lower_conj]⟩
+
+lemma open_three_blocks (g : S) (hc : g 1 0 ≠ 0) :
+    ∃ a b c d e f : S,
+      g=block (U 1) a b*block (U 1) c d*block (U 1) e f := by
+  let s := (g 0 0-1)/(g 1 0)
+  let t := (g 1 1-1)/(g 1 0)
+  obtain ⟨ha,hc',hd⟩ := three_shear s (g 1 0) t
+  have he : U s*L (g 1 0)*U t=g := by
+    apply same_three _ _ _ _ _ hc
+    · rw [ha]
+      dsimp [s]
+      field_simp <;> ring
+    · exact hc'
+    · rw [hd]
+      dsimp [t]
+      field_simp <;> ring
+  obtain ⟨a,b,h₁⟩ := upper_block s
+  obtain ⟨c,d,h₂⟩ := lower_block (g 1 0)
+  obtain ⟨e,f,h₃⟩ := upper_block t
+  exact ⟨a,b,c,d,e,f,by rw [← h₁,← h₂,← h₃,he]⟩
+
+/-- Every element is a product of exactly eight alternating signed
+conjugates of U(1); the last pair may cancel. -/
+theorem eight_conjugates (g : S) :
+    ∃ a b c d e f k l : S, g=word8 (U 1) a b c d e f k l := by
+  by_cases hc : g 1 0=0
+  · have ha : g 0 0 ≠ 0 := by
+      intro hz
+      have e := determinant g
+      simp [hc,hz] at e
+    have hc' : (L 1*g) 1 0 ≠ 0 := by
+      rw [coord]
+      simpa [L,hc] using ha
+    obtain ⟨a,b,h₁⟩ := lower_block (-1)
+    obtain ⟨c,d,e,f,k,l,h₂⟩ := open_three_blocks (L 1*g) hc'
+    refine ⟨a,b,c,d,e,f,k,l,?_⟩
+    rw [word8,← h₁, mul_assoc, mul_assoc, ← h₂]
+    rw [← mul_assoc,← L_add,neg_add_cancel,L_zero,one_mul]
+  · obtain ⟨a,b,c,d,e,f,e₁⟩ := open_three_blocks g hc
+    refine ⟨a,b,c,d,e,f,1,1,?_⟩
+    rw [word8]
+    have hz : block (U 1) 1 1=1 := by simp [block]
+    rw [hz,mul_one]
+    exact e₁
+
+/-- Transfer just one fixed system of four group equations (three power
+equations and one eight-conjugate equation) with the parameter h.
+All twelve unknown group elements must lie in H after transfer. -/
+def EightEquationTransfer (H : Subgroup S) : Prop :=
+  ∀ h ∈ H,
+    (∃ x a b c p q r s t u v w : S,
+      Isolation x a b c ∧ h=word8 x p q r s t u v w) →
+    ∃ x ∈ H, ∃ a ∈ H, ∃ b ∈ H, ∃ c ∈ H,
+    ∃ p ∈ H, ∃ q ∈ H, ∃ r ∈ H, ∃ s ∈ H,
+    ∃ t ∈ H, ∃ u ∈ H, ∃ v ∈ H, ∃ w ∈ H,
+      Isolation x a b c ∧ h=word8 x p q r s t u v w
+
+theorem nontrivial_trace_two_of_eight_transfer (H : Subgroup S)
+    (htransfer : EightEquationTransfer H) (h : S) (hh : h ∈ H) (hne : h ≠ 1) :
+    ∃ x ∈ H, x ≠ 1 ∧ x.val.trace=2 := by
+  obtain ⟨p,q,r,s,t,u,v,w,hw⟩ := eight_conjugates h
+  obtain ⟨a,b,c,his⟩ := upper_isolation 1
+  obtain ⟨x,hx,a',ha,b',hb,c',hc,p',hp,q',hq,r',hr,s',hs,
+    t',ht,u',hu,v',hv,w',hwmem,his',hw'⟩ :=
+    htransfer h hh ⟨U 1,a,b,c,p,q,r,s,t,u,v,w,his,hw⟩
+  refine ⟨x,hx,?_,trace_two_of_power_equations x a' b' c' his'.1 his'.2.1 his'.2.2⟩
+  intro e
+  rw [e,word8_one] at hw'
+  exact hne hw'
+
+#print axioms eight_conjugates
+#print axioms nontrivial_trace_two_of_eight_transfer
+
 #print axioms trace_two_of_power_equations
 #print axioms upper_isolation
 #print axioms generated_all
