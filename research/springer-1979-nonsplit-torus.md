@@ -87,3 +87,19 @@ For t∈T, choose k_t∈H∩tL using S=HL. Map t to the Γ-class of k_t⁻¹ g k
 The group T∩L is virtually cyclic by Dirichlet's unit theorem in the real quadratic order determined by the integral lattice. Since it contains the infinite-order element g∈H, its intersection with H has finite index in T∩L. Consequently the displayed Γ-class set is finite if and only if T∩H has finite index in T. The theorem above then proves H=S under the Springer reductions.
 
 What remains: prove that for at least one integral hyperbolic g this simultaneous H/L conjugacy class splits into only finitely many Γ-conjugacy classes. It is known that an integral hyperbolic trace gives only finitely many L-conjugacy classes, but the chosen single L-class can split infinitely in the infinite-index subgroup Γ. Representation uniqueness of H only gives characters constant on H-conjugacy and does not visibly bound this splitting. Finite quotients of the virtually free Γ can distinguish distinct Γ-classes but cannot be extended automatically to finite-dimensional representations of H. No proof of the remaining extraction is claimed.
+
+## 6. Extension: finite index in a cofinite-prime torus unit group
+
+The theorem still holds under the weaker assumption that W=H∩T_F has finite index in T_F, where F is any finite set of split primes of the quadratic field, and T_F⊂T(Q) consists of norm-one elements whose two eigenvalues over Q_q are units for every q∈F. (At nonsplit primes the norm-one condition already gives units.) This condition is intrinsic and is preserved under rational conjugation, so W_i has finite index in the corresponding T_{i,F} for both conjugate tori.
+
+Choose the split target prime p outside F, and perform Section 2 including choice of a rational x with Q_w infinite order. We refine the sequence n_j to ensure that the elements used in Section 3 can be taken in T_{i,F} before applying the finite-index pigeonhole argument.
+
+For each q∈F, E_w(Q_q) is compact and has an open formal subgroup near the identity (also for bad reduction, using the local elliptic group). Choose a positive integer M₀ with M₀ Q_w in each such subgroup. Put d=v_p(M₀). Select an integer n₀ with n₀≡1/2 mod p^d (when d=0 there is no restriction). The rational point P_w+n₀Q_w is not a branch point for either projection because both rational norm forms are anisotropic. Hence the functions u_i(n), viewed as functions of the rational point P_w+nQ_w via the well-defined vector y/s_i in the projective coordinates, are q-adically continuous near this base point and take values in T_i(Q_q). For points sufficiently close at q their ratios u_i(n)u_i(n₀)⁻¹ have unit eigenvalues at q, since the compact subgroup of unit eigenvalues of the split torus is open.
+
+Replace M₀ by M=M₀·∏_{q∈F}q^k for a sufficiently large k. Since M₀Q_w already lies in a formal subgroup at each q, multiplication by large powers of q sends it arbitrarily close to zero. Thus n≡n₀ mod M suffices for all the required q-adic neighborhoods. This refinement does not change v_p(M)=d. By the Chinese remainder theorem there exist distinct integers n_j≡n₀ mod M with n_j→1/2 in Z_p. They satisfy exactly the same p-adic branch convergence as before, while for all j and both i the elements
+
+    u_i(n_j)u_i(n₀)⁻¹ ∈ T_{i,F}.
+
+Use the finite W_i-cosets of these relative elements, pass to an infinite common-coset subsequence and choose the base j₀ there. Then u_i(n_j)u_i(n_{j₀})⁻¹∈W_i, precisely as in Section 3. Every subsequent step is unchanged, giving both the aligned unipotent and the p-unbounded scaling and hence H=S.
+
+Thus a candidate proper H must meet every nonsplit quadratic torus in infinite index even after restriction to norm-one elements integral at any finitely many specified split primes. This weakening does not yet provide existence of an appropriate torus.
