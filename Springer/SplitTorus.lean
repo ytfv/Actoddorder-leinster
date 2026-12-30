@@ -304,6 +304,7 @@ def crossPoly (x z K : ℚ) : ℚ[X] :=
 lemma cross_eval (x z K r : ℚ) :
     (crossPoly x z K).eval r=crossDiff x z K r := by
   simp [crossPoly,crossDiff]
+  ring
 
 theorem cross_inverse (x z K : ℚ) (hx : x≠0) :
     crossDiff x z K x⁻¹=(z/x-1)*(z-K)*(1-K)*(x-1) := by
@@ -345,15 +346,15 @@ theorem transport_eigenvalue_sq (x y K s t : ℚ)
       (y*(x-1)*(x-K))/(x*(y-1)*(y-K)) := by
   rw [div_pow,mul_pow,div_pow,hs,ht]
   field_simp [hx,hx1,hxk,hy1,hyk]
-  ring
 
 /-- Diagonal entries a,d and determinant one give exact root scaling. -/
 theorem upper_conjugation (a b c d : ℚ) (h : a*d=1) :
     (!![a,b;0,d] : Matrix (Fin 2) (Fin 2) ℚ) *
       !![1,c;0,1] * !![d,-b;0,a] = !![1,a^2*c;0,1] := by
+  have hd : d*a=1 := by simpa [mul_comm] using h
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply,Fin.sum_univ_two,h] <;> ring
+    simp [Matrix.mul_apply,Fin.sum_univ_two,h,hd] <;> ring
 
 #print axioms cross_ratio_no_infinite
 #print axioms transport_eigenvalue_sq
