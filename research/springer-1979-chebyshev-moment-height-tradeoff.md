@@ -59,3 +59,18 @@ The case \(L=1\) is impossible since \(\delta>0\) and \(m\ge2\). If primitive ma
 For example, witnesses of uniformly polynomial coefficient mass \(L=O(m^A)\) must have \(DR=\Omega_M(m/\log m)\), hence \(T=\Omega_M(\sqrt{m/\log m})\). Uniformly bounded coefficient mass forces \(DR=\Omega_M(m)\). More generally an all-degree witness sequence with \(DR\log(2L)=o(m)\) for an external fixed rational target is impossible. A witness whose positive coefficients alone have total mass close to 1 must either carry support very close to \(M\) relative to its outer radius, or stop matching moments beyond the indicated degree.
 
 These are actual finite inequalities and do not require NIU, finite generation, local density, or any extra analytic assumptions. In the Springer application they would prove membership of a rational target if the representation rigidity supplied interpolation with the stated subcritical simultaneous bounds. The prior integer span result supplies no such bound. In particular, coefficient cancellation can be arbitrarily costly and supports can escape in height; the new inequalities therefore do not close the unipotent existence gap.
+
+
+## Trace-level positivity for a missing unipotent
+
+There is an additional finite obstruction specific to the NIU case. Let \(M\ne I\) have trace two and let \(H\) contain no nonidentity unipotent. Then the only support value of trace two can be \(I\). Write \(B,B_+,B_-\) for the sets of distinct traces different from two, respectively in all support points, in positive support, and in negative support.
+
+Choose an entry linear polynomial \(\ell(X)=X_{ij}-I_{ij}\) with \(\ell(M)\ne0\). If \(|B|\le m-1\), the polynomial
+\[
+ \ell(X)\prod_{t\in B}(\operatorname{tr}X-t)
+\]
+has degree at most \(m\), vanishes at every support point (including \(I\)) and is nonzero at \(M\). This contradicts interpolation. Thus \(|B|\ge m\), regardless of support multiplicity inside conjugacy classes.
+
+For \(q=\lfloor m/2\rfloor\), one moreover has \(|B_+|\ge q\) and \(|B_-|\ge q\). Indeed if \(|B_+|+1\le q\), take the square of the displayed polynomial with \(B_+\) instead of \(B\). Its degree is at most \(m\); it vanishes on positive support but at \(M\) is strictly positive, impossible in the signed PSD moment identity. If \(|B_-|+1\le q\), take the polynomial \((\operatorname{tr}X-2)\prod_{t\in B_-}(\operatorname{tr}X-t)\) and square it. This vanishes on negative support and at \(M\); thus by positivity it vanishes on all positive support. It follows \(B_+\subseteq B_-\), hence \(|B|=|B_-|<m\), contradicting the previous bound. This proves the sign-specific result.
+
+A bounded trace-value repertoire of interpolating elements is therefore impossible even when arbitrarily many conjugates of those elements are permitted and their entries/height grow without bound. In particular finite-order supports (rational torsion traces in \(\{-2,-1,0,1,2\}\)) alone cannot interpolate a missing nonidentity unipotent through degree five. These conclusions are separate from the height–mass inequality; they still do not derive any restriction on the full actual support from Springer uniqueness.
