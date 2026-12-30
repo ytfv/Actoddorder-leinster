@@ -44,3 +44,5 @@ New specialist and root findings:
 - `springer-1979-rational-commutator-seed.md` (4c841714 and later): explicit rational unipotent-free one-holed torus group with given trace<−2 boundary element a commutator, compact genus-two double, and actual dimension-one trace patch by attachments. A dimension-two family still varies trace, so no general Springer extension step. Further order-3 cone-torus patch for dimensions≤2 is being audited; not a full candidate.
 
 No general proof/disproof. The current best targets are actual parabolic commutator existence, noncyclic root subgroup existence or exact single rescaling, or an unipotent-free construction with all finite trace patches.
+
+At 03:41 quotient branch advanced to 63e05dca ("local square conditions for elementary rational descent"), workflow 52672065149 failed. Last independently checked successful quotient commit remains 41ed6bb. The concurrent author is working on quotient branch; no edits from this thread to that file.
