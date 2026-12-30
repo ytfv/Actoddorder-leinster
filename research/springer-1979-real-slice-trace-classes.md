@@ -90,6 +90,41 @@ has determinant one and trace discriminant p^(2n)d(4+p^(2n)d), a nonsquare for s
 
 Therefore in the integral-section-infinite branch, there exists an actual lambda in Lambda for which finiteness of its H-to-Lambda trace-conjugacy class splitting would suffice to force U in H, with no split seed or singleton R assumption. Finiteness of the splitting still remains entirely unproved; compare the earlier integral conjugacy-class reduction in Section 5 of springer-1979-nonsplit-torus.md. This formulation uses the full arithmetic slice instead of the integral section, which is potentially a weaker required class-count assertion.
 
+## 5. Exact class quotient and a slow-growth nonsplit criterion
+
+Write T_C={t in T(Q): t_p in C_p for every p in P}; this is a finite-index subgroup of the torus R-unit group, because a rationally embedded torus has good integral coordinates away from finitely many primes, and its compact local torus parts meet the specified C_p in finite index. It contains lambda. The exterior coset construction above gives the exact bijection
+
+    T(Q)/(A T_C) <-> classes of the resulting conjugates h_t lambda h_t^-1 in Lambda,
+    with h_t in H ∩ (product C_p) t.
+
+Indeed the class is independent of choice of h_t because two such choices differ on the left by Lambda. Equality of two classes is equivalent to h_t=delta h_s a for delta in Lambda, a in A, which in turn is equivalent to the exterior coset identity C t=C s a; as torus elements commute this is precisely t/s in A T_C. Conversely the latter identity allows h_s a as the representative for t. This extends the integral-section double-coset formula without requiring a full global rational factorization.
+
+If T_C has rank one, A∩T_C has finite index in T_C since it contains the infinite-order lambda. Hence class count at bounded torus height differs from the number of represented cosets of A by at most a fixed multiplicative factor. This gives also a quantitative criterion, as follows.
+
+Let T be an arbitrary nonsplit rational norm-one torus in SL_2, let A=T(Q)∩H, and define c_A(L) to be the number of A cosets represented by rational matrices of logarithmic height <=L (maximum of entry log heights). Then
+
+    c_A(L) = o(L^(1/4))
+
+suffices for a nonidentity unipotent in any Zariski-dense H containing A. Proof uses the nonsplit norm-form construction in springer-1979-nonsplit-torus.md but needs neither a local branch sequence nor finite index.
+
+Choose g∈H not normalizing T, put T_1=T, T_2=gTg^-1, with anisotropic rational binary norm forms q_1,q_2 of disjoint geometric root pairs. Choose one fixed rational w such that the smooth genus-one curve
+
+    C_w: q_i(y)=q_i(w)s_i^2, i=1,2
+
+has an infinite-order rational point Q_w relative to P_w=[w:1:1]. Such w exists by the earlier proof: the involution changing the sign of s_1 has fixed points, so relative to P_w its difference iota(P_w)-P_w corresponds on the fixed geometric curve to c-2P_w; Mazur's uniform rational torsion bound gives only finitely many torsion choices of the projective w. Fix a nontorsion choice.
+
+Take P_w+n Q_w for 1<=n<=N. Exclude the finitely many points at poles of the coordinate maps; both rational norm forms are anisotropic so no nonzero rational y can have s_i=0. Write y in a fixed affine rational chart. The element u_i(n) of T_i(Q) sending w to y/s_i exists uniquely by norm multiplication. Its entries are fixed rational functions of the curve point. Canonical-height quadratic growth and rational-function height bounds give logarithmic heights <= C N^2 for all selected matrix entries (also after fixed conjugation back to T). The number of pairs of cosets modulo A and its conjugate is at most c_A(C' N^2)^2=o(N). As the projection to y has degree four, there are at least three points of one color with distinct projective y.
+
+Use one as base X and the other two as Y_j. Differences a_i(j)=u_i(j)u_i(base)^-1 lie in H and send X projectively to Y_j. Therefore B_j=a_1(j)^-1 a_2(j) fixes X. It is projectively nonidentity: if a_1(j),a_2(j) were projectively equal, their distinct geometric fixed point pairs would force a common projective identity, which could not send X to Y_j!=X. Under NIU B_j has distinct rational eigenlines; the two B_j commute because their commutator is unipotent, so they share a second rational eigenline Z!=X. In geometric fractional-linear coordinates f_i taking the two roots of q_i to 0,infinity, the maps
+
+    M_i(y)=f_i^-1(f_i(y) f_i(Z)/f_i(X))
+
+then agree at both Y_j since a_1(j)(Z)=a_2(j)(Z), and at X where both equal Z. All f_i(X),f_i(Z) are finite nonzero because the norm forms are anisotropic over Q. Agreement at three distinct points implies the two fractional-linear maps coincide. They are nonidentity (X!=Z) with distinct fixed point pairs (the roots of q_i), impossible. This proves the criterion.
+
+If C_w has rank r>1, the same grid of independent points as in the split case improves the threshold to o(L^(r/4)); no uniform r>1 for the specific w-twist family is asserted. In particular the rank-two Mestre theorem for arbitrary quadratic twists of fixed j cannot automatically be invoked for this family of curves with their constrained rational w.
+
+Thus for an actual real Lambda with a rank-one T_C (including the nonsplit lambda selected in Section 4), either the represented fixed trace classes of lambda grow at least c L^(1/4) as torus input height L increases, or H contains a nonidentity unipotent. Quantitative growth bound is strictly weaker than requiring finitely many classes. No upper bound from Springer's uniqueness is known.
+
 ## Gap
 
 There is no proof that Lambda contains a split element, that the finite trace-conjugacy condition holds for the actual H, or that its set R has cardinal one. The nonsplit variant avoids the split-element and singleton conditions if Gamma is infinite, but not the trace-class condition. Dense commensuration of infinitely generated real-discrete Fuchsian groups remains the relevant open Greenberg-Shalom setting. The result above translates one possible missing condition to a concrete rational valuation-index criterion rather than asserting the cusp conclusion.
