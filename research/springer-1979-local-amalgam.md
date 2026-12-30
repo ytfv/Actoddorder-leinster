@@ -29,3 +29,15 @@ in the indicated coordinate convention. Indeed for C matrices, the top right ent
 
 ## Scope
 No closing result on the global unipotent gap. In particular a naive argument from strong approximation to unconditional finite-adelic density is invalid when H∩SL2(Z) is finite: the projection of a closed graph into a compact congruence product can have only dense, not surjective, image. The compact-quotient open mapping argument then fails. Section 1 nevertheless gives a concrete family of exact amalgam decompositions at every prime, and Section 2 isolates the continuity obstruction for representation-theoretic attacks.
+
+## 4. Exact compatible finite-index kernel obstruction
+
+If N_A ◁ A and N_B ◁ B are finite-index normal subgroups with
+
+    N_A ∩ C = N_B ∩ C = N_C,
+
+then N_A=A and N_B=B. Indeed H surjects onto the amalgam of finite groups
+
+    (A/N_A) *_{C/N_C} (B/N_B),
+
+since the two edge homomorphisms are injective by the intersection condition. An amalgam of finite groups is virtually free and residually finite (Bass–Serre theory; one may realize both finite vertex groups as permutations of a common finite set, freely, and conjugate their restrictions to the common finite subgroup to agree). If either quotient were nontrivial, residual finiteness produces a nontrivial finite quotient of H. Thus even wildly discontinuous compatible finite-image vertex representations are ruled out. The obstruction can be reformulated as: there is no nontrivial pair of finite quotients with exactly the same induced kernel on C; finding such a pair would contradict the counterexample hypotheses. No such pair exists for the full solution SL2(Q), so this is not by itself an exclusion of a proper H.
