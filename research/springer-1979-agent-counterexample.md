@@ -436,3 +436,23 @@ r'=r/(4E_{i+1}E_{i+3})+v(u_{i+2})/(2E_{i+3})\le r/4+e<r.
 This is a positive integer with v(y_{i+2})≥0. Repeat at i+3 to contradict strict descent. Therefore every d_i is integral at every p. Formula (3) and the adjacent trace formula give integral traces of any consecutive pair and its product, so the same Fricke/local p=2 argument proves the perfect image trivial. ∎
 
 The proof works for step-r relations a_i=[a_{i+r},a_{i+2r}]^{m_i} by separating into cycles of addition by r. It does not cover powers placed on the two inputs of the commutator, nor independent shifts s≠2r; those alter the adjacency trace identities.
+
+### Compatible input exponents; limitation for independent inputs
+
+The output-power theorem also excludes all compatible input powers
+[
+a_i=[a_{i+1}^{r_{i+1}},a_{i+2}^{r_{i+2}}]^{m_i}
+]
+with arbitrary integers r_j,m_i: set B_i=A_i^{r_i}, so B_i=[B_{i+1},B_{i+2}]^{m_i r_i}. The powered theorem gives B_i=I, then each original A_i=I. This includes each step-r cyclic variant.
+
+For genuinely independent exponents A_i=[A_{i+1}^{p_i},A_{i+2}^{q_i}], let x_i=tr A_i, y_i=x_i−2. In a hypothetical nontrivial image all f_{p_i}(x_{i+1}), f_{q_i}(x_{i+2}) are nonzero (otherwise a power is central and identity propagates backwards). In the eigenbasis of A_{i+1}, the commutator diagonal-entry formulas, or Cayley–Hamilton, yield
+[
+\operatorname{tr}(A_i A_{i+1})=
+x_{i+1}+y_i\frac{f_{p_i+1}(x_{i+1})}{f_{p_i}(x_{i+1})}.
+]
+The identity f_{p+1}²−x f_{p+1} f_p+f_p²=1 and Fricke give the exact recurrence
+[
+y_i=f_{p_i}(x_{i+1})^2 f_{q_i}(x_{i+2})^2 y_{i+1}
+\left(\frac{y_{i+1}}{f_{p_{i+1}}(x_{i+2})^2}-(x_{i+2}^2-4)\right).
+]
+When q_i=p_{i+1} up to sign, the compatible theorem applies. For different exponents, the quotient of the two Chebyshev factors prevents the second exact square identity used in the descending-depth proof. No exclusion for general independent input exponents is presently established.
