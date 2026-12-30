@@ -128,7 +128,7 @@ These pure powers certify zero-dimensionality. Each resultant is weighted-homoge
 
 ### Degree-20 combined constraints
 
-The note [Degree20CombinedConstraints.md](Degree20CombinedConstraints.md) combines the support-size reduction, the lower bound of five distinct roots, the three-recycled-root obstruction, and the December 2026 root-multiplicity bound of six. It records a concrete route for coupling the root-witness assignments with the exact support-stratum equations. This is a reduction programme, not a proof of degree 20.
+The note [Degree20CombinedConstraints.md](Degree20CombinedConstraints.md) combines support-size reductions with root-witness constraints. The unconditional five-root exclusion below strengthens the standard lower bound to at least six distinct roots in degree 20. The December 2026 root-multiplicity bound of six remains an unverified external input and is not used in that exclusion.
 
 
 ### 2026-12-29 — Degree-20 characteristic-five branches and three-block formalisation
@@ -146,3 +146,14 @@ The note [Degree20CombinedConstraints.md](Degree20CombinedConstraints.md) combin
 - Added an exact Lean finite-field classification in Leinster/CasasAlvero/P5Quartic.lean, asserting the three Hasse-resultant-zero quartics over ZMod 5. The aggregate module Leinster.CasasAlvero imports the basic interface, this p=5 classification, and the three-block auxiliary lemmas; Leinster.lean imports the aggregate module so the library build checks all three.
 - CI now runs both the exact SymPy p=5 resultant verifier and the pure-Python residue-profile enumerator before the Lean build.
 - These are necessary reductions only. The full order-by-order characteristic-zero witness equations are still unaccounted for, and no degree-20 or general proof is claimed.
+
+
+## Unconditional degree-20 five-root exclusion
+
+[FiveRootExclusion.md](FiveRootExclusion.md) records an exact rational Gröbner-basis proof that a degree-20 Casas–Alvero polynomial cannot have exactly five distinct roots. It does not assume the unverified multiplicity bound M ≤ 6: with five positive root multiplicities summing to 20, every multiplicity is automatically at most 16, so the Hasse-derivative identities at orders 16, 17 and 18 apply at every root.
+
+The exhaustive script [five_root_exclusion.py](five_root_exclusion.py) covers all 84 multiplicity profiles, 885 ordered tuples and 32 canonical witness assignments per tuple (28,320 exact ideals over Q). Every ideal has Gröbner basis {1}. The test [test_five_root_exclusion.py](test_five_root_exclusion.py) checks the profile enumeration, the 125-to-32 witness normalization, the Hasse root-difference identity, and the full computation.
+
+The workflow [casas-alvero-five-root.yml](../../.github/workflows/casas-alvero-five-root.yml) runs the exact SymPy 1.14.0 regression. The result is computer-assisted and not yet formalized in Lean. Together with Castryck–Laterveer–Ounaïes (2014), Theorem 13, which excludes four or fewer distinct roots, it implies that any degree-20 CA polynomial must have at least six distinct roots.
+
+The unrestricted conjecture remains open. The next degree-20 target is the six-distinct-root case.
