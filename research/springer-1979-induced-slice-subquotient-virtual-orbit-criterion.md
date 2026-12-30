@@ -68,3 +68,24 @@ For any A-module sigma (no finite-dimensionality or continuity assumed), conside
 For every z in C the linear operator g-z I on this full coinduced module is SURJECTIVE. At z=0 it is invertible. For z!=0, on each orbit solve the inhomogeneous recurrence x_(n+1)-z x_n=b_n forward and backward from an arbitrary initial x_0; both directions are possible since z!=0. No boundedness, summability or support restriction is imposed. Solving independently on all orbits proves surjectivity.
 
 Therefore CoInd_A^K sigma has NO nonzero finite-dimensional algebraic K-quotient whatsoever, including wildly discontinuous quotients: if Q were such a quotient then g-z I would be surjective on Q for every z, contradicted by any eigenvalue of g on Q. The same argument applies to subspaces closed under solving these bilateral recurrences. This complements the finite-support induction subquotient obstruction. Arbitrary invariant submodules of unrestricted coinduction need not be closed under the recurrence solutions (the constants in the trivially induced case already give a counterexample), so arbitrary subquotients of full coinduction are still not excluded by this addendum. No actual exterior-pole slice representation or exotic commutator trace is obtained.
+
+
+## 6. Weak-* continuous subquotients of full coinduction again require finite virtual orbit
+
+For finite-dimensional sigma, there is the canonical pairing
+
+    (c-Ind_A^K sigma*) x (CoInd_A^K sigma) -> C
+
+using the ordinary dual pairing in each coset fiber and summing over the finite support of the first vector. It identifies the full coinduction with the algebraic dual of the compact induction; it is K-invariant under the contragredient actions. Give this dual the weak-* topology (pointwise convergence on compact induction).
+
+Suppose W/N is a nonzero finite-dimensional K-subquotient of full coinduction, where N is weak-* closed RELATIVE TO W (W itself need not be closed in the ambient module). Then
+
+    (W/N)* = N^perp / W^perp
+
+as K-modules, where annihilators are taken in the compact-induction module. Indeed pairing gives the natural injection on the right into the dual on the left. Relative weak-* closure of N means any point of W outside N is separated from N by a finite linear combination of evaluation maps, equivalently by an element of N^perp. Hence this injected space separates the finite-dimensional quotient W/N and must be its entire dual.
+
+The dual is therefore a finite-dimensional subquotient of compact induction of sigma*, so sections 1–3 apply. Strong irreducibility of sigma* is equivalent to that of sigma, and taking duals preserves virtual orbit cardinality. Thus for strongly irreducible sigma the same upper bound dim(W/N)/dim(sigma) on virtual orbit holds for all such weak-* continuous coinduction subquotients. In the general finite-dimensional inducing case there must again be a virtual constituent of sigma (dualizing the one obtained from sigma*) with finite orbit.
+
+For finite-dimensional SUBMODULES alone the conclusion also follows directly by evaluation at the identity coset: some evaluation is nonzero (otherwise all vectors vanish), and translating allows use of the identity evaluation; that map is A-equivariant and its finite-dimensional image sits inside sigma. The duality argument is stronger and handles arbitrary relatively weak-* closed subquotients.
+
+Together the restrictions show that a successful infinite-support induced approach without bounded virtual orbit would have to involve a genuinely nonclosed quotient kernel, not merely use unrestricted sections and then continuous finite-rank extraction. There is no construction of such a quotient here.
