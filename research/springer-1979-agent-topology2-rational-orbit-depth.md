@@ -41,3 +41,21 @@ These observations explain why a stationary measure or IRS obtained directly fro
 ## Precise new sufficient target
 
 It suffices to find a prime p and a rational H-orbit O satisfying |A_{\{p\}}\O|<∞, or a finite covering of O by Γ-orbits. These are concrete orbit-finiteness targets that contradict the NIU partner theorem. No claim that these follow from character-variety contraction is made.
+
+
+## Polynomial interpolation on the partner graph yields no extra irreducibles
+
+The ordered-distinct-pair variety is the affine quadric
+
+    X = {M in sl2 : M² = I}
+      = { (a,b,c) : a²+bc=1 }.
+
+Indeed a pair (x,y) corresponds to the linear operator with +1 eigenline x and −1 eigenline y. Conversely every such M gives this ordered pair. The construction is equivariant for the conjugation action of SL2. The partner graph of any H-orbit maps to a Zariski-dense subset of X, since H is Zariski dense and SL2 is transitive on X over C. Restriction of regular functions to that graph is therefore injective.
+
+In fact its coordinate algebra over C, as a locally finite rational SL2 module, is exactly
+
+    C[X] ≅ ⊕_{n≥0} Sym^{2n}(C²),
+
+one copy of every even symmetric power. Here is a direct argument. Filter C[X] by total polynomial degree. The degree-n associated-graded piece is the corresponding piece of C[a,b,c]/(a²+bc), of dimension 2n+1 (subtract the multiples of the degree-two relation). The degree-one representation is the self-dual adjoint representation Sym². The nth power of its highest-weight coordinate is nonzero modulo the quadratic relation (the highest-weight coordinate is one of b,c, and is not divisible by that relation); it is a highest-weight vector of weight 2n. Finite-dimensional complete reducibility and highest-weight theory identify this whole graded piece with Sym^{2n}, by the dimension count. Each finite degree filtration splits as a rational SL2 module, giving the asserted direct sum. Its restriction to H remains irreducible degree by degree, by Zariski density.
+
+Thus the natural finite-dimensional polynomial interpolation spaces arising from F give precisely the already expected symmetric powers, not an alternative irreducible. In particular the adjoint copy is obtained from the coordinates of the projector/eigenline-pair operator, and is entirely compatible with the Springer hypothesis. Even though the graph of F is a function on a rational orbit, it is Zariski dense in the pair variety; no polynomial relation selecting its second argument as an algebraic function of the first is available. This is a specific obstruction to trying to promote the partner data to a new representation using finite polynomial interpolation alone.
