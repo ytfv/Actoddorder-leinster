@@ -124,3 +124,34 @@ For the p-marginal, the exact A-conformal law in §1 implies in particular that 
 ## Remaining targets
 
 The strongest new sufficient statements are bounded density, finite tensor rank (previous note), or finite-coordinate conditional dependence with absolutely continuous finite marginal / continuous version, each forcing all local radii to be one. A nontrivial spectral gap therefore forces unbounded density (if any) and genuinely infinite-coordinate conditional dependence in every ac joint critical measure. The mixed-discrete escape-tail phenomenon shows why ordinary measurable approximation cannot substitute for exact finite dependence. No implication from Springer uniqueness to these boundedness, factorization, or finite-dependence properties is known, and all-radii-one still permits critical transience. No proof or disproof of the original conjecture is asserted.
+
+
+## 5. Finite-atomic inside conditional laws force singular complementary marginal
+
+There is a separate rigidity result not requiring finite-coordinate dependence or absolute continuity of the whole joint measure. It uses the mixed inside-p discreteness and the *ordinary* action on supports, rather than the weighted action on conditional multiplicities.
+
+**Theorem.** On the absolutely continuous part of the complementary marginal β relative to visual ν_A, the conditional κ_y on B_p cannot have a finite nonzero number of atoms. Thus almost every such conditional is either atomless or has infinitely many atoms. In particular if κ_y has finite support β-a.e., then β must be singular to ν_A.
+
+First prove an ordinary cross-local kernel obstruction in this mixed setting. There is no measurable H-equivariant kernel
+
+    η:B_A → Prob(B_p),   η(h_A y)=(h_p)_*η(y),
+
+for any H-quasi-invariant probability β≪ν_A on its domain. The domain may be an invariant measurable subset, with η extended arbitrarily elsewhere for Lusin's theorem.
+
+Choose h_n∈A with h_{n,A}→1 in K_A and unbounded inside-p Cartan length. Such a sequence exists because shrinking open subgroups of K_A intersect A in finite-index infinite subgroups; A is inside-p discrete, so each such subgroup is p-unbounded. As before K_A preserves visual ν_A, and Lusin's theorem gives η(h_{n,A} y)→η(y) in ν_A-probability, hence β-probability. Integrate continuous test functions against the kernels and β. Equivariance gives
+
+    (h_{n,p})_* m → m weakly,   m=∫η(y)dβ(y).
+
+No invariance of β is required in this averaging step: convergence holds on the same integration variable y.
+
+An unbounded p-Cartan subsequence has attractor α and repeller γ, with convergence to α uniformly on compact subsets of the complement of γ. (Use the local compact Cartan factors and a diagonal scaling tending to infinity.) The weak convergence just obtained therefore gives
+
+    m({α}) + m({γ}) ≥ 1,
+
+by testing continuous functions supported in shrinking neighborhoods of α and using convergence off γ and Fatou. Apply the same argument to hh_nh⁻¹ for every fixed h∈H: its complementary component still tends to identity and eventually lies in K_A; p-attractor/repeller become h_pα,h_pγ. Hence the displayed inequality holds for all these translated pairs. Only finitely many atoms of m have mass ≥1/3, and dense local H_p can move both endpoints outside this finite set (the excluded point conditions are closed with empty interior in the local projective group). The resulting mass sum is <2/3, contradiction.
+
+Now the weighted projective action R_s(g) on κ in §2 is ordinary pushforward followed by multiplication by a positive continuous weight and normalization. It preserves the atom set as a set, up to the projective point action, and therefore the number of atoms. On any invariant measurable region E where the number N(y) of atoms is finite and nonzero, define η(y) to be the uniform probability on these atoms. This is measurable: writing a(y,x)=κ_y({x}) (jointly measurable via shrinking metric neighborhoods), N(y)=∫1_{a>0}a⁻¹ dκ_y(x) counts the atoms, and for a test set C the same integral restricted to C and divided by N(y) gives η_y(C). Since weighting does not change atoms, η is *ordinarily* H-equivariant under pushforward, despite κ only being weighted-equivariant.
+
+If β has a nonzero absolutely continuous component on E, normalize that restricted component to a probability. It is H-quasi-invariant: both β and ν_A are quasi-invariant, their Lebesgue AC/singular decomposition is respected by H, and E is invariant modulo null sets by the cardinality property. The ordinary-kernel obstruction applies and contradicts the existence of η. This proves the theorem.
+
+This leaves truly diffuse or infinitely atomic conditional laws possible. In particular it does not imply absolute continuity of the joint measure when both marginals happen to be nonatomic. It does establish a precise singularity criterion for finite-atomic conditional data without any factorization assumption. The exact finite-coordinate rigidity of §2 and the bounded-density obstruction of §1 remain different, complementary constraints.
