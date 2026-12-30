@@ -433,9 +433,11 @@ lemma signed_bounds (n D a b d t : ℚ) (hn : 100000 ≤ n) (dp : 0 < D)
     (d/D-n*(b/D))/(b/D) ≤ -2 := by
   have ha' := abs_le.mp ha
   have hd' := abs_le.mp hd
-  have e : D*(a/D+n*(b/D)+(b/D)*t) = a+(n+t)*b := by field_simp <;> ring
-  have ed : D*(d/D-n*(b/D)) = d-n*b := by field_simp <;> ring
-  have eb : D*(-2*(b/D)) = -2*b := by field_simp <;> ring
+  have e : D*(a/D+n*(b/D)+(b/D)*t) = a+(n+t)*b := by
+    field_simp
+    ring
+  have ed : D*(d/D-n*(b/D)) = d-n*b := by field_simp
+  have eb : D*(-2*(b/D)) = -2*b := by field_simp
   rcases le_total 0 b with h | h
   · rw [abs_of_nonneg h] at hb
     have bp : 0 < b/D := div_pos (by linarith) dp
