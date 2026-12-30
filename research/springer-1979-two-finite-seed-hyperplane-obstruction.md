@@ -1,0 +1,19 @@
+# Natural two-tree cubulation and profinitely dense slices
+
+Let K≤SL₂(Q) be an actual finitely generated NIU seed with irreducible discrete projection to a product of two finite local factors at distinct primes p,r, dense in each factor. Projectivize and pass to a torsion-free finite-index subgroup K₀ (a deep congruence at a good omitted prime suffices). Every finite-index subgroup remains individually dense in the projective local factors: closure of its finite-index normal core is normal with finite index in the local group, hence all by simplicity and uncountability. The action on T_p×T_r is proper, type-preserving and free on cells: stabilizers are discrete intersections with compact stabilizers, therefore finite, and K₀ is torsion-free.
+
+## 1. No finite special cover of the natural quotient
+
+The quotient X=K₀\(T_p×T_r) is an NPC square complex (possibly noncompact). In the universal cover all hyperplanes are midpoints of edges in one factor times the full other tree. Hyperplane classes in X correspond to their K₀-orbits. The projection of K₀ onto each local factor is dense and transitive on its unoriented edges (edge stabilizer open in the local group). Therefore *exactly one hyperplane class for each of the two directions* exists in X.
+
+Type preservation canonically orients p-edges from even to odd p-type. At a vertex with even p-type the p+1 distinct outgoing p-edges all have the same oriented hyperplane class. They remain distinct in X because the vertex stabilizer is trivial. No pair can belong to a common square incident at the vertex, because all squares have one incident edge of each factor direction. This is direct self-osculation of the p-hyperplane. The argument repeats under every finite-index subgroup, as density and freeness persist. Hence the natural square complex has no finite special cover, even though no obstruction to a completely different cubulation is asserted. In particular one cannot invoke virtual-special/RAAG representation methods merely by selecting a finite cover of the natural mixed tree-product quotient.
+
+## 2. Stronger nonseparability of natural hyperplane stabilizers
+
+A more general observation applies to any proper-subproduct dense projection π:K→A to a finite product of local projective groups. For any compact open subgroup U≤A, its preimage B is profinitely dense in K: if L≤K has finite index, π(L) is still dense (take finite-index normal core and use absence of nontrivial finite quotients of the local product). For each k∈K choose ℓ∈L with π(ℓ) in Uπ(k), an open coset, so k∈B L after adjusting the side. Thus B surjects in every finite quotient of K; the same holds for any compact-open overlap B∩kBk^-1. In the two-tree case the hyperplane stabilizer is of this type for a single factor edge stabilizer. It is proper since K projects densely; hence it is not separable. This persists in all finite covers.
+
+## 3. Consequence for attempted compact integral extensions
+
+For any homomorphism ρ:K→GL_d(O_q), reduction modulo every q-adic congruence depth is a finite quotient. Thus **every** compact slice and **every** compact-open overlap has exactly the same compact closure of its image as all of K. If σ:B→GL_d(O_q) extends globally, its restriction to any compact-open overlap cannot have smaller compact image closure.
+
+More generally, all finite congruence quotients of ρ(B) have preimages whose natural local kernels are dense in U: each preimage of a nonempty open subset of U in B maps onto every finite quotient, by applying the same argument to compact open cosets. Therefore its graph relative to π has closure equal to the full product U×closure ρ(B). This property is necessary for any extending integral compact representation; e5f33a3b constructs actual compact slice representations satisfying this local-independence condition. But no agreement under commensuration is implied, and no global detector or unipotent is obtained.
