@@ -25,5 +25,9 @@ jobs:
         run: |
           lake --version
           lake exe cache get
-      - name: Check only the Springer reduction
-        run: lake env lean Springer/Quotient.lean
+      - name: Check the Springer reduction
+        run: |
+          mkdir -p .lake/build/lib/lean/Springer
+          lake env lean -o .lake/build/lib/lean/Springer/Quotient.olean Springer/Quotient.lean
+      - name: Check rational descent
+        run: lake env lean Springer/RationalForm.lean
