@@ -31,3 +31,10 @@ Final W≥3 m_A+3T=3(T+k+j)≥3(40+2)=126, since external D exponents contribute
 Consequently every projective matrix relation of original word length ≤62 in A,B,C already holds in Γ: there is NO additional relation that short. The numerical lower bound is certified by the arithmetic constraint and exact tree normal form, not enumerative search.
 
 For longer relations, the same proof imposes the precise weighted lower bound and two distinct bad syllables at each prime. It does not rule out mixed bad continuants of large size. The candidate still lacks a full rational specialization faithfulness proof or full Springer assumptions.
+
+
+## Sharpening: length at least 66, by combining open real bands
+
+The real disjoint-band theorem applies to the full mixed Γ form too, even if the product is not abstractly in its index-six kernel. Indeed write e1 d1 ... e_j d_j as product of conjugates of the E syllables by successive D-prefixes, followed by total D product. Consecutive conjugate-copy labels are distinct, since each intervening D factor is outside <t>. The final D product preserves the coordinate-axis pair. No requirement of distinct FIRST/LAST copy labels is needed for the open-word band argument.
+
+If all E syllables have minimal A-count≥2 except at most one single-A syllable, cyclically rotate the original mixed form to put that possible sole singleton as the rightmost E syllable. In the conjugate-copy expression, start with an axis: the trailing D product preserves it, the rightmost nonedge E-copy factor sends it into its own band, and every subsequent high factor sends the previous different band's point into its own. So an axis escapes and the word is not identity. Hence any actual mixed extra relation in the full Γ needs at least TWO single-A syllables, not just those in N. The local bad-continuant criterion requires independently at least TWO high syllables, since single-A continuants equal1. Therefore j≥4, sharpening final weight to W≥3(40+4)=132 and original length L≥66. In particular every new projective relation of length≤65 is excluded by the combined real and arithmetic arguments, without finite enumeration.
