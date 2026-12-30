@@ -20,7 +20,7 @@ This is the ordinary cycle-space parity argument restricted to the two crossing 
 
 ## 2. Unhit original labels force even crossings along external segments
 
-Let S_A be the set of original A-edge labels occurring in the core-to-core crossings. If p-|S_A| >=5, the retained chains of all original A edges outside S_A form a connected graph K_A. Indeed their label crossing graph is the complement of the induced cycle-adjacency graph. On >=5 labels this complement is connected: a disconnected partition would force each label on one side to be adjacent in the original cycle to every label on the other, and both sides would have size at most two. Every chain is connected and intersects the chains of all independent labels. K_A contains every A self-crossing except those between two labels in S_A.
+Let S_A be the set of original A-edge labels occurring in the core-to-core crossings. If p-|S_A| >=4, the retained chains of all original A edges outside S_A form a connected graph K_A. Indeed their label crossing graph is the complement of the induced cycle-adjacency graph. On >=4 labels this complement is connected: a disconnected partition would force each label on one side to be adjacent in the original cycle to every label on the other. Both sides have size at most two, and in the four-label case this forces a K_{2,2} in C_p, impossible for p>=6. Every chain is connected and intersects the chains of all independent labels. K_A contains every A self-crossing except those between two labels in S_A.
 
 If a segment e of H_A with a core-to-core crossing has both endpoints in K_A, it lies on a cycle consisting of e plus a path entirely in K_A. No segment in that path meets H_B at a core-to-core crossing, by definition of S_A. Applying the parity identity to this cycle and arbitrary B-core cycles shows
 
@@ -28,7 +28,7 @@ If a segment e of H_A with a core-to-core crossing has both endpoints in K_A, it
 
 Equivalently the parity vector of B-core segments hit along e belongs to the cut space of H_B. Note that this is a vector of parity counts, not cardinalities of the touched segment set.
 
-Each H_B segment is non-bridge. To see this for a segment with original label b, delete all segments with label b. The other chains form a connected graph containing every self-crossing of H_B, by the same complement argument (q-1>=5). Thus (3) cannot be supported on just one crossing. Therefore, whenever p-|S_A|>=5, a segment with exactly one core-to-core crossing must have a self-crossing endpoint whose two original A labels are in S_A. The symmetric rule holds for B.
+Each H_B segment is non-bridge. To see this for a segment with original label b, delete all segments with label b. The other chains form a connected graph containing every self-crossing of H_B, by the same complement argument (q-1>=5). Thus (3) cannot be supported on just one crossing. Therefore, whenever p-|S_A|>=4, a segment with exactly one core-to-core crossing must have a self-crossing endpoint whose two original A labels are in S_A. The symmetric rule holds for B.
 
 ## 3. Two crossings
 
@@ -36,7 +36,7 @@ The independently proved core-face-cover theorem forces H_A,H_B to meet: otherwi
 
 The non-bridge argument above implies all u_{e_h},u_{f_h} nonzero. For t=1, (1) gives a contradiction. For t=2, (1) requires rank U=rank V=1, so the two segments on each side have identical cycle-space evaluation functionals. They are either the same segment or a two-edge cut (because the sum of their two coordinate functionals vanishes on the cycle space). They cannot be the same on both sides, since the corresponding original edge pair would cross twice.
 
-For distinct segments in a two-edge cut, they cannot share an original label: deleting that entire chain leaves a spanning connected graph. If exactly two distinct original labels are hit and the other labels form a connected crossing graph, deleting their two chains leaves all vertices connected except the possible self-crossing between the two deleted labels. Thus any two-edge cut in this situation isolates that self-crossing, which must have core degree two. This last structural classification holds automatically at lobe length >=8; at length 6 the other four-label complement may be disconnected, so a separate finite analysis is needed. (The rank/cut conclusion itself holds for every p,q>=6.)
+For distinct segments in a two-edge cut, they cannot share an original label: deleting that entire chain leaves a spanning connected graph. If exactly two distinct original labels are hit and the other labels form a connected crossing graph, deleting their two chains leaves all vertices connected except the possible self-crossing between the two deleted labels. Thus any two-edge cut in this situation isolates that self-crossing, which must have core degree two. This holds for every lobe length >=6: the untouched crossing graph has at least four labels, and the K_{2,2} obstruction above rules out disconnection.
 
 For t=3, (1) implies at least one side has rank one; all three crossings on that side have equal coedge functionals. This gives another small-crossing-order filter, not an exclusion of t>=3 or unrestricted interleavings.
 
