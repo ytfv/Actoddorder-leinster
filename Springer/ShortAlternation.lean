@@ -242,8 +242,8 @@ sharpens the height threshold from n/32 to n-100. -/
 set_option maxHeartbeats 1000000 in
 lemma integral_bound (n D a b c d : ℤ) (hn : 100000 ≤ n)
     (p : 1 ≤ D) (det : a*d-b*c = D^2)
-    (u : D ≤ n-100) (ha : |a| ≤ n-100) (hb : |b| ≤ n-100)
-    (hc : |c| ≤ n-100) (hd : |d| ≤ n-100)
+    (u : D ≤ n-100) (ha : |a| ≤ n-100) (_hb : |b| ≤ n-100)
+    (hc : |c| ≤ n) (hd : |d| ≤ n-100)
     (ne : b ≠ 0 ∨ a ≠ d) :
     8*(D+|a+n*b|+|d-n*b|) ≤ |c+n*(d-a)-n^2*b| := by
   by_contra! bad
@@ -354,7 +354,7 @@ lemma sharp_large (n : ℤ) (hn : 100000 ≤ n) {f : S}
     exact_mod_cast h
   have u' : (D:ℚ) ≤ (n:ℚ)-100 := by linarith
   have m := integral_bound n D a b c d hn (by exact_mod_cast p) (by exact_mod_cast det)
-    (by exact_mod_cast u') (bound a ha) (bound b hb) (bound c hc) (bound d hd) e
+    (by exact_mod_cast u') (bound a ha) (bound b hb) (by linarith [bound c hc]) (bound d hd) e
   have mq : 8*((D:ℚ)+|(a:ℚ)+n*(b:ℚ)|+|(d:ℚ)-n*(b:ℚ)|) ≤
       |(c:ℚ)+n*((d:ℚ)-a)-(n:ℚ)^2*b| := by exact_mod_cast m
   obtain ⟨e₁,e₂,e₃⟩ := shift_entries (n:ℚ) f
@@ -382,4 +382,143 @@ theorem of_sharp_relation (H : Subgroup S) (n : ℤ) (hn : 100000 ≤ n)
   relation_core H n _ (sharp_large n hn) l ne valid prod
 
 #print axioms of_sharp_relation
+end Springer.Alternation
+
+namespace Springer.Alternation
+
+/-! A tighter criterion via an asymmetric interval in the projective line. -/
+
+lemma projective_nonzero (A B C E t : ℚ) (det : A*E-B*C = 1)
+    (p : 0 < B*(A+B*t)) (le : E/B ≤ -2) :
+    C+E*t ≠ 0 ∧ -(1/2) ≤ (A+B*t)/(C+E*t) ∧ (A+B*t)/(C+E*t) ≤ 1/4 := by
+  have b := left_ne_zero_of_mul p.ne'
+  have a := right_ne_zero_of_mul p.ne'
+  have e : (C+E*t)/(A+B*t) = E/B - 1/(B*(A+B*t)) := by
+    field_simp
+    linear_combination -det
+  have q : (C+E*t)/(A+B*t) < -2 := by
+    rw [e]
+    exact lt_of_lt_of_le (sub_lt_self _ (one_div_pos.mpr p)) le
+  have ne := ne_of_lt (show (C+E*t)/(A+B*t) < 0 by linarith)
+  refine ⟨fun h => ne (by rw [h,zero_div]),?_⟩
+  rw [← one_div_div]
+  constructor
+  · apply (le_div_iff_of_neg (by linarith : (C+E*t)/(A+B*t) < 0)).mpr
+    linarith
+  · apply (div_le_iff_of_neg (by linarith : (C+E*t)/(A+B*t) < 0)).mpr
+    linarith
+
+lemma projective_zero (A C E t : ℚ) (hu : 4*(1+|A|+|E|) ≤ |C|)
+    (lo : -(3/2) ≤ t) (hi : t ≤ 3) :
+    C+E*t ≠ 0 ∧ -(1/2) ≤ A/(C+E*t) ∧ A/(C+E*t) ≤ 1/4 := by
+  have e := abs_add_le (C+E*t) (-(E*t))
+  rw [add_neg_cancel_right,abs_neg,abs_mul] at e
+  have st : |t| ≤ 3 := abs_le.mpr ⟨by linarith,hi⟩
+  have s : 4*|A| < |C+E*t| := by
+    linarith [mul_le_mul_of_nonneg_left st (abs_nonneg E),abs_nonneg E]
+  have cp : 0 < |C+E*t| := by linarith [abs_nonneg A]
+  have z : |A/(C+E*t)| ≤ 1/4 := by
+    rw [abs_div]
+    apply (div_le_iff₀ cp).mpr
+    linarith
+  exact ⟨abs_pos.mp cp,by linarith [(abs_le.mp z).1],(abs_le.mp z).2⟩
+
+lemma signed_bounds (n D a b d t : ℚ) (hn : 100000 ≤ n) (dp : 0 < D)
+    (ha : |a| ≤ n-2) (hd : |d| ≤ n-2) (hb : 1 ≤ |b|) (lo : -(3/2) ≤ t) :
+    0 < (b/D)*((a/D+n*(b/D))+(b/D)*t) ∧
+    (d/D-n*(b/D))/(b/D) ≤ -2 := by
+  have ha' := abs_le.mp ha
+  have hd' := abs_le.mp hd
+  have e : D*(a/D+n*(b/D)+(b/D)*t) = a+(n+t)*b := by field_simp <;> ring
+  have ed : D*(d/D-n*(b/D)) = d-n*b := by field_simp <;> ring
+  have eb : D*(-2*(b/D)) = -2*b := by field_simp <;> ring
+  rcases le_total 0 b with h | h
+  · rw [abs_of_nonneg h] at hb
+    have bp : 0 < b/D := div_pos (by linarith) dp
+    constructor
+    · apply mul_pos bp
+      apply (mul_pos_iff_of_pos_left dp).mp
+      rw [e]
+      nlinarith [mul_nonneg (show 0 ≤ b-1 by linarith) (show 0 ≤ n+t by linarith)]
+    · apply (div_le_iff₀ bp).mpr
+      apply le_of_mul_le_mul_left _ dp
+      rw [ed,eb]
+      nlinarith [mul_nonneg (show 0 ≤ b-1 by linarith) (show 0 ≤ n-2 by linarith)]
+  · rw [abs_of_nonpos h] at hb
+    have bp : b/D < 0 := div_neg_of_neg_of_pos (by linarith) dp
+    constructor
+    · apply mul_pos_of_neg_of_neg bp
+      apply (mul_neg_iff_of_pos_left dp).mp
+      rw [e]
+      nlinarith [mul_nonneg (show 0 ≤ -b-1 by linarith) (show 0 ≤ n+t by linarith)]
+    · apply (div_le_iff_of_neg bp).mpr
+      apply le_of_mul_le_mul_left _ dp
+      rw [ed,eb]
+      nlinarith [mul_nonneg (show 0 ≤ -b-1 by linarith) (show 0 ≤ n-2 by linarith)]
+
+set_option maxHeartbeats 800000 in
+lemma projective_estimate (n : ℤ) (hn : 100000 ≤ n) (f : S)
+    (hs : Short (32*((n:ℚ)-2)) f) (ne : f 0 1 ≠ 0 ∨ f 0 0 ≠ f 1 1)
+    (t : ℚ) (lo : -(3/2) ≤ t) (hi : t ≤ 3) :
+    let g := shift n f
+    g 1 0+g 1 1*t ≠ 0 ∧ -(1/2) ≤ (g 0 0+g 0 1*t)/(g 1 0+g 1 1*t) ∧
+      (g 0 0+g 0 1*t)/(g 1 0+g 1 1*t) ≤ 1/4 := by
+  obtain ⟨D,p,u,all⟩ := hs
+  obtain ⟨a,ea,ha⟩ := all 0 0
+  obtain ⟨b,eb,_⟩ := all 0 1
+  obtain ⟨c,ec,hc⟩ := all 1 0
+  obtain ⟨d,ed,hd⟩ := all 1 1
+  have dp : 0 < (D:ℚ) := by exact_mod_cast p
+  have na : |(a:ℚ)| ≤ (n:ℚ)-2 := by linarith
+  have nd : |(d:ℚ)| ≤ (n:ℚ)-2 := by linarith
+  have e₀ : shift n f 0 1 = f 0 1 := by simp [shift,V,coord]
+  obtain ⟨e₁,e₂,e₃⟩ := shift_entries (n:ℚ) f
+  dsimp only
+  by_cases z : f 0 1 = 0
+  · have ad := ne.resolve_left (not_not.mpr z)
+    have ad' : a ≠ d := by
+      intro e
+      apply ad
+      exact mul_left_cancel₀ dp.ne' (by rw [ea,ed,e])
+    have det : (a:ℚ)*d = (D:ℚ)^2 := by
+      rw [← ea,← ed]
+      have r := determinant f
+      rw [z,zero_mul,sub_zero] at r
+      linear_combination (D:ℚ)^2 * r
+    have sD : (D:ℚ) ≤ (n:ℚ)-2 := by linarith
+    have cs : |(c:ℚ)| ≤ (n:ℚ)-2 := by linarith
+    have h1 : (D:ℤ) ≤ n-2 := by exact_mod_cast sD
+    have h2 : |a| ≤ n-2 := by exact_mod_cast na
+    have h3 : |c| ≤ n-2 := by exact_mod_cast cs
+    have h4 : |d| ≤ n-2 := by exact_mod_cast nd
+    have h5 : a*d = (D:ℤ)^2 := by exact_mod_cast det
+    have k := integral_bound (2*n) D a 0 (2*c) d (by omega) (by exact_mod_cast p)
+      (by simp [h5]) (by omega) (by omega) (by simp; omega)
+      (by rw [abs_mul]; norm_num; omega) (by omega) (.inr ad')
+    simp only [mul_zero,add_zero,sub_zero] at k
+    rw [show 2*c+2*n*(d-a)=2*(c+n*(d-a)) by ring,abs_mul] at k
+    norm_num at k
+    have m : 4*((D:ℤ)+|a|+|d|) ≤ |c+n*(d-a)| := by linarith
+    have mq : 4*((D:ℚ)+|(a:ℚ)|+|(d:ℚ)|) ≤ |(c:ℚ)+n*((d:ℚ)-a)| := by exact_mod_cast m
+    rw [← ea,← ed,← ec] at mq
+    rw [show (D:ℚ)*f 1 0 + n*((D:ℚ)*f 1 1-D*f 0 0) =
+      D*(f 1 0+n*(f 1 1-f 0 0)) by ring, abs_mul, abs_mul, abs_mul, abs_of_pos dp] at mq
+    rw [e₀,z,zero_mul,add_zero]
+    apply projective_zero _ _ _ _ _ lo hi
+    rw [e₁,e₂,e₃,z,mul_zero,mul_zero,add_zero,sub_zero,sub_zero]
+    apply le_of_mul_le_mul_left _ dp
+    linear_combination mq
+  · have nb : b ≠ 0 := by
+      intro r
+      rw [r,Int.cast_zero] at eb
+      exact mul_ne_zero dp.ne' z eb
+    have k := signed_bounds n D a b d t (by exact_mod_cast hn) dp na nd (int_size b nb) lo
+    rw [← ea,← eb,← ed,mul_div_cancel_left₀ _ dp.ne',
+      mul_div_cancel_left₀ _ dp.ne',mul_div_cancel_left₀ _ dp.ne'] at k
+    apply projective_nonzero _ _ _ _ _ (determinant (shift n f))
+    · rw [e₀,e₁]
+      exact k.1
+    · rw [e₂,e₀]
+      exact k.2
+
 end Springer.Alternation
