@@ -108,3 +108,61 @@ tuple, not even in a single factor. A group element must be group-like;
 linear combinations generally are not. The required missing step
 remains finding actual \(u,a\in G\) satisfying UnitPair, or establishing
 an equivalent contradiction in the proper rational subgroup.
+
+
+## An exact sparse-interpolation bridge
+
+There is a precise condition under which simultaneous interpolation
+actually recovers a group element.
+
+Let \(X\in\mathrm{SL}_2(\mathbb Q)\), and suppose a virtual element
+\(x=\sum_{i=1}^s c_i h_i\) (distinct \(h_i\in H\), nonzero rational or
+integer coefficients) has augmentation 1 and satisfies
+\[
+ \sum_i c_i\operatorname{Sym}^j(h_i)=\operatorname{Sym}^j(X)
+ \quad (1\le j\le N).
+\]
+Every polynomial of total degree at most \(N\) in the four matrix entries
+has the same weighted evaluation on the \(h_i\) as at \(X\).
+Indeed, degree-\(k\) monomials are matrix coefficients of the \(k\)-fold
+tensor power of the natural representation, whose irreducible summands
+are symmetric powers of degrees at most \(k\) by the Clebsch–Gordan
+decomposition. The augmentation handles degree zero.
+
+If \(X\notin H\), for each \(i\) choose a coordinate entry on which
+\(X\) differs from \(h_i\). The product of the \(s\) corresponding
+linear coordinate differences vanishes at all support points but
+not at \(X\). This contradicts the above interpolation if \(s\le N\).
+Consequently **any** simultaneous interpolant supported on at most
+\(N\) distinct image matrices proves \(X\in H\).
+
+There is a stronger bound in the unipotent-free case.
+Two distinct points of \(H\) cannot lie with \(X\) on a single affine
+line: the restriction of the determinant polynomial minus one to a
+line has degree at most two; having three distinct zeros forces the
+entire line into \(\mathrm{SL}_2\). Then after left multiplication by
+one of those points' inverses the line contains \(I\) and a distinct
+point \(I+Z\) with \(\det(I+tZ)=1\) identically. This forces
+\(\operatorname{tr}Z=\det Z=0\), so \(I+Z\) is a nonidentity unipotent
+of \(H\), contrary to the hypothesis.
+
+Thus, if \(X\notin H\) and \(H\) is unipotent-free, partition any finite
+support into pairs and at most one singleton. For each pair choose a
+linear polynomial vanishing on both points but nonzero on \(X\):
+such a polynomial exists exactly because \(X\) is outside their affine
+line. A coordinate difference works for the singleton. Their product
+has degree \(\lceil s/2\rceil\), giving a contradiction when \(s\le 2N\).
+In particular, for \(X=U(1)\) every virtual interpolant under the
+unipotent-free hypothesis must use at least \(2N+1\) distinct support
+points.
+
+Unconditional sparse-interpolation target (sufficient for one
+nonidentity unipotent): find \(N\ge1\) and such a simultaneous
+interpolant for \(X=U(1)\) supported on at most \(2N\) distinct image
+matrices. To obtain UnitPair without relying on the Wang theorem one
+could instead produce sparse interpolants with support at most \(N\)
+for both \(X=U(1)\) and \(X=J\) in the same rational realization.
+The full ring-span result supplies interpolants but **no required
+support bound** (a rational linear algebra bound grows cubically in
+\(N\)). This is a genuinely additional sparsity/geometry condition,
+not a solved step.
