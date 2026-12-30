@@ -127,3 +127,7 @@ uniform index bound established here. Residual finiteness alone does
 not give a bounded unitary dimension; the degrees of finite-quotient
 representations can grow without bound. Interpolation in the span of
 matrices does not itself put a linear combination in the group.
+
+## CI checkpoint
+
+Initial workflow 52668661628 was still loading Mathlib. Source-level inspection of Mathlib v4.38.0-rc2 identified two precise corrections: `Matrix.eq_zero_of_forall_pow_sum_mul_pow_eq_zero` is the transposed Vandermonde identity needed here, and `Matrix.mulVec_diagonal` computes the left diagonal action. The second exact-sum proof now uses `change` rather than unfolding both nested `mulVec` applications. Commit f3ffbb7a9f0e9874d2774897a435b5c90940c5f3, corrected [CI run 52668942245](https://github.com/ytfv/Actoddorder-leinster/actions/runs/52668942245). No verification claimed before success. The original quotient workflow also ran automatically from the commit.
