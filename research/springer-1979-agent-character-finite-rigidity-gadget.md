@@ -124,3 +124,57 @@ They share the rational eigenline z=2, and their other eigenlines are respective
 Also adjoining the full Δ and any rational matrix with an odd denominator forces a unipotent, by the separately proved cusp-residue theorem in springer-1979-agent-character-cusp-obstruction.md. The actual finite gadget only requires a finitely generated subgroup of Δ; that theorem does not cover it.
 
 The finite rigidity gadget and all its trace implications are explicit. The unresolved question is whether rational transporter cosets admit simultaneous choices so that their generated finite rational subgroup has no nonidentity unipotent. Neither existence nor impossibility is proved. Even a successful choice would not itself solve Springer, which requires global uniqueness in every dimension and absence of finite quotients.
+
+## 6. Generic realization and rigorous rational finite-test avoidance
+
+There is a positive result about the independent transporter choices. The full gadget can be realized with no nonidentity unipotents over a purely transcendental field extension of Q. As a consequence, **every finite list of words admits simultaneous rational transporter choices with no nonidentity unipotent among those words**. This does not assert a single rational choice works for all words.
+
+### 6.1. One generic edge
+
+Let G≤SL₂(L) be torsion-free and unipotent-free, with L characteristic zero. Let a,b∈G be infinite-order semisimple elements, let g₀∈SL₂(L) conjugate a to b, and suppose their complete centralizers in G are conjugated isomorphically by g₀. Assume their unordered eigenline pairs are not conjugate under G. Let z be transcendental over a field L' splitting the two matrices. In an eigenbasis of a, put t_z=diag(z,z⁻¹), and adjoin g=g₀t_z.
+
+This realizes an HNN extension of G identifying the two centralizers, is faithful to that HNN extension, and remains torsion-free and unipotent-free. Here is the exact valuation proof.
+
+Any element of G carrying one eigenline of a to an eigenline of b must carry the **pair** of eigenlines to the pair: otherwise its conjugate of a and b would be noncommuting triangular matrices in some basis, with nonidentity upper-unipotent commutator. Similarly the stabilizer in G of one eigenline is the centralizer. A rational or field-valued determinant-one matrix swapping the two eigenlines is projectively an involution and has square −I, forbidden by torsion-freeness.
+
+Use the valuation of z in L'((z)), so every matrix in G and g₀ is constant. Denote a's eigenlines by a₊,a₋ in the basis of t_z, and b's by b₊=g₀a₊,b₋=g₀a₋. The reductions of z g and z g⁻¹ are rank-one matrices:
+
+    g:     kernel a₊, image b₋,
+    g⁻¹:   kernel b₋, image a₊.
+
+Consider a cyclically Britton-reduced mixed HNN word with m stable letters g^±1, counting repeated letters separately. Multiply its matrix by z^m. The resulting reduction is a cyclic product of the displayed rank-one maps and invertible constant base matrices. It is nonzero because adjacent image-to-kernel alignment is impossible:
+- for opposite successive stable-letter signs it would mean the intervening base element fixes the relevant eigenline, hence lies in its associated centralizer, exactly a forbidden Britton reduction;
+- for equal signs it would mean a base element maps one torus pair to the other, excluded by the distinct-class hypothesis.
+The same reasoning across the cyclic junction shows that the kernel and image of the resulting rank-one map are distinct. Its trace is therefore nonzero. The unscaled word's trace has valuation −m, so cannot equal ±2.
+
+Every nontrivial HNN word is conjugate either to a base element or to a cyclically Britton-reduced mixed word. The latter has trace with a pole, and the former retains its original matrix. This proves both faithfulness and absence of nonidentity unipotents. The HNN extension of a torsion-free base is torsion-free by the usual torsion theorem.
+
+The same proof realizes a generic **extension of a centralizer**: if a,b are in the same oriented torus class, use an already available transporter h to write the new one as h t'_z, where t'_z commutes with a and has diagonal parameter z times a nonzero constant. Adjoining t'_z amounts to adjoining a stable letter centralizing the entire abelian centralizer of a. The rank-one reduction argument is unchanged except that same-sign alignment now would require a base element swapping the two eigenlines of a, excluded by torsion-freeness. Thus this centralizer extension also embeds faithfully and is unipotent-free.
+
+The construction can keep the coefficient field purely transcendental over L when a,b,g₀ are defined over L. For a traceless S=a−(tr(a)/2)I with S²=dI, use the rational Cayley parametrization
+
+    t(r)=(I+rS)(I−rS)⁻¹,
+
+with parameter r transcendental, which has determinant one and diagonal coordinate z=(1+r√d)/(1−r√d) over the splitting field. This is a rational change of parameter, so the preceding z-valuation proof applies after that finite scalar extension.
+
+### 6.2. Forest of torus classes for this gadget
+
+Enlarge the finite base K₀ generated by the listed Δ-words by their primitive roots in the free group F₀. These roots remain in Δ because F₀ has torsion-free abelianization. The enlarged K₀ is still finitely generated, free and cusp-free. Its centralizer of any one of the compared words is generated by that primitive root.
+
+For every virtual-letter comparison, g∈F₀ sends the primitive root of u to the primitive root of v. For the six extra comparisons the words themselves are primitive in the sense of not being proper powers: [A^m,B^n] has cyclic syllable types A⁺,B⁺,A⁻,B⁻, a nonrepeating pattern; and [A,C²] cyclically reduces to AB⁻¹AB⁻¹A⁻¹BA⁻¹B, which has no proper period. Thus every specified transporter identifies the full cyclic centralizers in K₀.
+
+Form a finite graph on the K₀-conjugacy classes of unoriented maximal cyclic subgroups involved in the comparisons, with one edge per transporter. First adjoin the generic transporters of a spanning forest. At each forest step the original classes at the endpoints are still nonconjugate except for previous forest identifications, and their centralizers remain cyclic. Here is the normal-form justification: in an HNN extension identifying distinct nonconjugate maximal cyclic subgroups C,D of a torsion-free unipotent-free matrix subgroup, a conjugation of one nonidentity base element to another by a stable-letter word can only cross the edge once. Indeed cancellation starting with the innermost stable letters requires the base element to lie in a transported edge subgroup. Two consecutive same-sign crossings would conjugate the distinct classes in the base; two opposite signs would require the intervening element to normalize the corresponding maximal cyclic subgroup, hence centralize it (no torsion), contradicting reducedness. A mixed conjugating word thus can only identify the two chosen classes, and cannot centralize either nontrivially. This proves the stated assertions inductively. Section 6.1 now realizes every forest edge generically.
+
+The remaining graph edges connect torus classes already identified by the forest. We must check that the oriented identifications along cycles do not invert the primitive generator. Each virtual-letter comparison preserves its oriented F₀-conjugacy class. The six extra comparisons connect distinct unoriented F₀-conjugacy classes: the cyclic word lengths of the five pairs are (6,6), (18,12), (22,14), (26,16), (34,20), and [A,C²] has cyclic length 8 and is compared to the first length-six word. The two length-six words differ in total A and B letter counts. Thus the graph on unoriented F₀-conjugacy classes induced by extra comparisons is a forest (one path of two edges and four isolated edges). Orient one primitive generator in each involved F₀ class consistently along that forest. There is no inversion ambiguity within a class because no nontrivial element of a free group is conjugate to its inverse. All virtual edges and all extra edges preserve the resulting orientations.
+
+Consequently for each remaining edge there is a previously constructed transporter h whose effect on the oriented primitive root is the same as the prescribed rational g₀. The new generic transporter g₀t(r) can be adjoined as h times a generic extension of the existing centralizer. This is exactly the second case of Section 6.1. Such an extension does not create any further conjugacy of distinct base torus classes, by the same normal-form argument, and enlarges only the specified abelian centralizer. It embeds faithfully, remains torsion-free, and remains unipotent-free. Iterating all finite edges proves the generic realization statement.
+
+### 6.3. Rational specialization: finite avoidance, not global avoidance
+
+All actual transporter matrices just constructed have entries rational functions over Q in finitely many independent Cayley parameters r_i. All comparison equalities hold identically, since each t(r_i) centralizes the corresponding source word.
+
+Fix any finite list of group words in these gadget generators. At the generic point, every word that is not the identity has a trace different from 2 (indeed every nonidentity word is non-unipotent). Thus its trace minus 2 is a nonzero rational function over Q. If a word is identically the identity, that identity persists at every specialization where the matrices are defined.
+
+Avoid the finitely many zeros of the nonzero numerators for the given list and all denominator zeros. This is possible over Q, because Q^n is Zariski dense in A^n. The resulting rational matrices satisfy the entire finite conjugacy gadget, and none of the words in the prescribed finite list evaluates to a nonidentity unipotent.
+
+The crucial limitation is that this gives a possibly different rational choice for each finite list. Rational points are countable, and avoiding a countable union of proper polynomial zero sets is not justified by this finite avoidance argument. A rational group generated by a fixed specialization could still contain a nonidentity unipotent of an unchecked word. Establishing one specialization that avoids **all** such words, or proving all rational specializations fail, is still open. This is a precise finite-test distinction, not a claim of an unipotent-free rational realization.
