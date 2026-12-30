@@ -1,0 +1,32 @@
+name: Springer finite rigidity
+on:
+  push:
+    branches: [research/springer-1979-rigidity]
+    paths:
+      - 'Springer/**'
+      - '.github/workflows/springer-rigidity.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  rigidity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Load the repository toolchain and Mathlib
+        run: |
+          lake --version
+          lake exe cache get
+      - name: Check the quotient reduction and the finite rigidity argument
+        run: |
+          mkdir -p .lake/build/lib/lean/Springer
+          lake env lean -o .lake/build/lib/lean/Springer/Quotient.olean Springer/Quotient.lean
+          lake env lean Springer/Rigidity.lean
