@@ -1,0 +1,14 @@
+# Minimal-support commensuration properness (partial, 2026-12-30)
+Assume the finite-adelically discrete hypothetical Springer image H, with density at every p. Let S minimal with Γ=H∩SL₂(Z[1/S]) infinite. As in the quotient-branch minimal-support note, Γ is discrete in every SL₂(Q_p), p∈S, is commensurated by H, and is Zariski dense (normality of algebraic identity component under commensuration). All proper support subgroups are finite.
+
+**Simultaneous pure hyperbolicity.** Every infinite-order x∈Γ acts hyperbolically on every tree T_p, p∈S. Otherwise its elliptic action fixes a vertex (SL₂ preserves types), so its powers are precompact. Some positive power belongs to the open standard vertex stabilizer SL₂(Z_p): this follows from compact closure of the cyclic subgroup and finite quotient by an open subgroup therein. This power is in H_{S\{p}}, contrary to finiteness. Equivalently |tr x|_p>1 at every p∈S.
+
+**Bounded commensuration strata are locally finite.** Fix p∈S. For every M≥1, the subset
+C_M={h∈H : [Γ:Γ∩h⁻¹Γh]≤M}
+has finite intersection with every compact subset of SL₂(Q_p), using the natural rational embedding. In particular the index tends to infinity along any infinitely varying sequence of distinct h in a compact set (even if h→I).
+
+Proof: choose infinite-order x,y∈Γ whose pairs of eigenlines are disjoint. Existence follows from Zariski density; some infinite order element exists because Γ is infinite with bounded rational torsion (or via a finite-index free subgroup), and y can be taken as a generic Γ-conjugate of x. Both semisimple with distinct eigenlines, since Γ discrete at p and all infinite-order elements hyperbolic there. For D=M!, any subgroup L of Γ of index at most M contains x^D,y^D by the permutation action on its cosets. Thus each h∈C_M conjugates both x^D,y^D into Γ. For compact K⊂SL₂(Q_p), each of Γ∩Kx^DK⁻¹ and Γ∩Ky^DK⁻¹ is finite, because discrete subgroups of locally compact groups are closed. The map h↦(hx^Dh⁻¹,hy^Dh⁻¹) has fibers of size at most 2: two h in a fiber differ on the right by the common centralizer of x^D,y^D, which is ±I since they have disjoint eigenline pairs. Hence K∩C_M is finite. □
+
+As a corollary, since H is dense at p and Γ commensurated by H, no given M can bound the index on *any* nonempty relatively open portion of H in the p-adic topology. Indeed such a portion contains infinitely many elements in a compact open ball, whereas C_M intersects it in finitely many.
+
+This rules out a direct local compactness argument with uniformly finite-index commensurations, even when Γ has infinite rank. It does not rule out H itself: the unbounded-index phenomenon is consistent with the hypotheses of the open Greenberg–Shalom commensurator problem. No conclusion forcing a unipotent follows. The exact unresolved issue remains the existence of a nonidentity trace-two element under all original hypotheses; the independent Wang replay validates only the subsequent implication.
