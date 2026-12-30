@@ -296,5 +296,158 @@ theorem finite_rigidity (h : SpringerProperty G) {ρ : G →* CM 2} (hi : Irred 
 
 #print axioms finite_rigidity
 
+
+/-! ## Passing from finite relations to words of unbounded length
+
+The two words in the quotient test may change with the partial assignment.
+Only the finite alphabet is fixed. -/
+
+open scoped Classical
+
+abbrev PairSpace := CM 2 × CM 2
+def depth := Module.finrank ℂ PairSpace + 1
+
+def ball (T : Finset G) : ℕ → Finset G
+  | 0 => {1}
+  | n+1 => ball T n ∪ (T ×ˢ ball T n).image (fun p => p.1 * p.2)
+
+lemma ball_mono (T : Finset G) : Monotone (ball T) := by
+  apply monotone_nat_of_le_succ
+  intro n
+  rw [ball]
+  exact Finset.subset_union_left
+
+def Matches (ρ : G →* CM 2) (E : Finset (G × G)) (F : CM 2 → CM 2) :=
+  F 1 = 1 ∧ ∀ p ∈ E, F (ρ (p.1*p.2)) = F (ρ p.1) * F (ρ p.2)
+
+def word (ρ : G →* CM 2) (F : CM 2 → CM 2) (w : List G) : CM 2 :=
+  (w.map (fun x => F (ρ x))).prod
+
+def Uses (T : Finset G) (w : List G) : Prop := ∀ a ∈ w, a ∈ T
+
+lemma stable_step (V : ℕ → Submodule ℂ PairSpace) (hm : Monotone V) :
+    ∃ n < depth, V (n+1) = V n := by
+  by_contra! bad
+  have inc (i : ℕ) (hi : i < depth) :
+      Module.finrank ℂ (V i) < Module.finrank ℂ (V (i+1)) := by
+    by_contra! he
+    exact bad i hi (Submodule.eq_of_le_of_finrank_le (hm (Nat.le_succ i)) he).symm
+  have ub (i : ℕ) (hi : i ≤ depth) : i ≤ Module.finrank ℂ (V i) := by
+    induction i with
+    | zero => exact Nat.zero_le _
+    | succ i ih => exact Nat.succ_le_of_lt ((ih (by omega)).trans_lt (inc i hi))
+  have impossible := (ub depth le_rfl).trans (V depth).finrank_le
+  unfold depth at impossible
+  exact Nat.not_succ_le_self _ impossible
+
+lemma propagate (ρ θ : G →* CM 2) (T : Finset G) (F : CM 2 → CM 2)
+    (hm : Matches ρ (T ×ˢ ball T depth) F)
+    (he : ∀ x ∈ ball T depth, (F (ρ x)).trace = (θ x).trace) :
+    ∀ w : List G, Uses T w → (word ρ F w).trace = (θ w.prod).trace := by
+  let v (x : G) : PairSpace := (F (ρ x), θ x)
+  let V (i : ℕ) : Submodule ℂ PairSpace := Submodule.span ℂ (v '' (ball T i : Set G))
+  have mono : Monotone V := by
+    intro i j hij
+    exact Submodule.span_mono (Set.image_mono (fun _ ha => ball_mono T hij ha))
+  obtain ⟨n, hn, stab⟩ := stable_step V mono
+  have step (g : G) (hg : g ∈ T) (q : PairSpace) (hq : q ∈ V n) :
+      v g * q ∈ V n := by
+    change q ∈ Submodule.span ℂ (v '' (ball T n : Set G)) at hq
+    induction hq using Submodule.span_induction with
+    | mem x hx =>
+      obtain ⟨y,hy,rfl⟩ := hx
+      have hmul : F (ρ (g*y)) = F (ρ g) * F (ρ y) :=
+        hm.2 (g,y) (Finset.mem_product.mpr ⟨hg, ball_mono T hn.le hy⟩)
+      have eq : v g * v y = v (g*y) := Prod.ext hmul.symm (map_mul θ g y).symm
+      rw [eq, ← stab]
+      apply Submodule.subset_span
+      refine ⟨g*y, ?_, rfl⟩
+      change g*y ∈ ball T (n+1)
+      rw [ball]
+      exact Finset.mem_union_right _ (Finset.mem_image.mpr
+        ⟨(g,y), Finset.mem_product.mpr ⟨hg,hy⟩,rfl⟩)
+    | zero => rw [mul_zero]; exact (V n).zero_mem
+    | add x y _ _ hx hy => rw [mul_add]; exact (V n).add_mem hx hy
+    | smul c x _ hx => rw [mul_smul_comm]; exact (V n).smul_mem c hx
+  have agrees (q : PairSpace) (hq : q ∈ V n) : q.1.trace = q.2.trace := by
+    change q ∈ Submodule.span ℂ (v '' (ball T n : Set G)) at hq
+    induction hq using Submodule.span_induction with
+    | mem x hx =>
+      obtain ⟨y,hy,rfl⟩ := hx
+      exact he y (ball_mono T hn.le hy)
+    | zero => rfl
+    | add x y _ _ hx hy =>
+      change (x.1+y.1).trace = (x.2+y.2).trace
+      rw [Matrix.trace_add, Matrix.trace_add, hx, hy]
+    | smul c x _ hx =>
+      change (c • x.1).trace = (c • x.2).trace
+      rw [Matrix.trace_smul, Matrix.trace_smul, hx]
+  intro w hw
+  apply agrees (word ρ F w, θ w.prod)
+  induction w with
+  | nil =>
+    have h1 : v 1 ∈ V n := Submodule.subset_span ⟨1,
+      ball_mono T (Nat.zero_le n) (by simp [ball]),rfl⟩
+    simpa [word, v, hm.1] using h1
+  | cons g l ih =>
+    have hg := hw g (by simp)
+    have hp := step g hg _ (ih (fun a ha => hw a (List.mem_cons_of_mem _ ha)))
+    simp only [List.prod_cons, map_mul θ]
+    exact hp
+
+theorem word_rigidity (h : SpringerProperty G) {ρ : G →* CM 2} (hi : Irred ρ)
+    (T : Finset G) :
+    ∃ E : Finset (G × G), ∀ F : CM 2 → CM 2, Matches ρ E F →
+      (∀ w, Uses T w → (word ρ F w).trace = 2) ∨
+      (∀ w, Uses T w → (word ρ F w).trace = (ρ w.prod).trace) := by
+  obtain ⟨s,hs⟩ := finite_rigidity h hi (ball T depth)
+  refine ⟨s ∪ (T ×ˢ ball T depth), ?_⟩
+  intro F hf
+  have hm : Matches ρ (T ×ˢ ball T depth) F :=
+    ⟨hf.1, fun p hp => hf.2 p (Finset.mem_union_right _ hp)⟩
+  rcases hs F hf.1 (fun p hp => hf.2 p (Finset.mem_union_left _ hp)) with ht | ht
+  · have h2 : (1 : CM 2).trace = 2 := by norm_num [Matrix.trace, Matrix.diag, Fin.sum_univ_two]
+    have he : ∀ x ∈ ball T depth, (F (ρ x)).trace = ((1 : G →* CM 2) x).trace :=
+      fun x hx => (ht x hx).trans h2.symm
+    exact Or.inl (fun w hw => (propagate ρ 1 T F hm he w hw).trans h2)
+  · exact Or.inr (propagate ρ ρ T F hm ht)
+
+#print axioms word_rigidity
+
+
+/-- One finite alphabet suffices. The two words and even the matrix
+    assignment are allowed to change after each finite set of equations. -/
+def WordTests (ρ : G →* CM 2) : Prop :=
+  ∃ T : Finset G, ∀ E : Finset (G × G),
+    ∃ (F : CM 2 → CM 2) (u a : List G), Matches ρ E F ∧ Uses T u ∧ Uses T a ∧
+      (word ρ F u).trace = 2 ∧
+      (word ρ F (u ++ a)).trace - (word ρ F a).trace = 1
+
+theorem quotient_iff_word_tests (h : SpringerProperty G) {ρ : G →* CM 2} (hi : Irred ρ) :
+    (∃ N : Subgroup G, ∃ _ : N.Normal, Nonempty (G ⧸ N ≃* S)) ↔ WordTests ρ := by
+  rw [quotient_iff_unit_pair h hi]
+  constructor
+  · rintro ⟨u,a,hu,ha⟩
+    refine ⟨{u,a}, fun E => ⟨id,[u],[a], ⟨rfl, fun p _ => map_mul ρ _ _⟩, ?_, ?_, ?_, ?_⟩⟩
+    · simp [Uses]
+    · simp [Uses]
+    · simpa [word] using hu
+    · simpa [word, map_mul] using ha
+  · rintro ⟨T,hw⟩
+    obtain ⟨E,hE⟩ := word_rigidity h hi T
+    obtain ⟨F,u,a,hf,hu,ha,ht,hd⟩ := hw E
+    have hpair : Uses T (u ++ a) := by
+      intro x hx
+      rcases List.mem_append.mp hx with e | e
+      · exact hu x e
+      · exact ha x e
+    rcases hE F hf with e | e
+    · rw [e _ hpair, e _ ha, sub_self] at hd
+      exact (zero_ne_one hd).elim
+    · rw [e _ hpair, e _ ha, List.prod_append] at hd
+      exact ⟨u.prod, a.prod, (e _ hu).symm.trans ht, hd⟩
+
+#print axioms quotient_iff_word_tests
+
 end
 end Springer.Rigidity
