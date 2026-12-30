@@ -23,12 +23,7 @@ def run(name,words):
     print("TRACE1",p,flush=True)
     print("DET1",q,flush=True)
     print("GCD",s.factor(s.gcd(p,q)),flush=True)
-    # Eliminate t from F,p,q after factoring common divisors.
-    # Print simple polynomial consequences of reduction (not assuming
-    # det_GRAM≠0 for their necessity).
-    gb=s.groebner([F,p,q],t,x,y,z,order="grevlex")
-    print("GROEBNER_LENGTH",len(gb.polys),flush=True)
-    print("GROEBNER_LOW",[s.factor(a.as_expr()) for a in gb.polys if a.total_degree()<=4],flush=True)
+    # The positive-dimensional coupled systems are not claimed solved.
 if __name__=="__main__":
     run("hadamard-star",["024","124","034","025"])
     run("odd-distance-star",["024","035","125","134"])
