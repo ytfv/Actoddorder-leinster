@@ -45,3 +45,21 @@ A useful special case: if H is connected and projected U rows are independent, n
 Let N be unsigned incidence matrix of H with one column per mixed visit. Equal gap columns imply that both U,V factor through N. Thus every z∈ker N (binary cycle of H, including parallel-edge digons) has U z=V z=0, so Fz=0 in the full M-coordinate space (not merely W). Equivalently every row of the explicitly mixed-order matrix J+K_AK_B+K_BK_A lies in the cut space of H. This is testable without the self-crossing labels once gap assignments are fixed. In particular parallel edges of H must have identical F columns. This filter applies even when the prior rank bound passes.
 
 Limits: the full block equations imply every condition here; none is claimed sufficient. No proof of connected H or projected row independence for all cases, nor a uniform contradiction from the integrated inequality, is established. The result is an exact strengthening suited to pruning crossing orders and avoiding repeated work on weaker rank relaxations.
+
+## 5. A new local three-visit exclusion from L-invariance
+
+In addition to F, use the off-diagonal block identity XU+UL=U. For z=e_x+e_y where x,y are two mixed visits in the same A physical gap, U z=0, and consequently ULz=0. Recall L=J+K_A+K_B. Since z has even weight, Jz=0.
+
+For any total order K and two distinct labels occupying positions i<j, K(e_i+e_j) is supported on the open interval of positions i+1,...,j-1, plus position i iff i is even and position j iff j is odd. This follows at once by summing the two columns of K. Its total weight is even. If x,y are in the same A physical gap and the A order interval does not wrap, this adjusted interval is entirely in that gap, and its U image is zero (all its column states are equal). If the gap wraps around root, the complementary cyclic interval is contained in that gap; K_Az differs from the indicator of that complementary adjusted interval by 1, also U-null. Thus U K_B z=0.
+
+Let N_A be the map sending each mixed visit coordinate to its A gap, summing parity. Since the K_B interval is even, pairing with all rows of U plus 1 vanishes. By the quotient cycle theorem this says exactly
+
+    N_A K_B(e_x+e_y) belongs to the cut space of G_A.
+
+This is a new local rule for the B mixed order, independent of the exact self-label identity and diagonal; it depends only on A gap memberships, and is symmetric in A,B.
+
+**Consecutive three-visit clause:** if consecutive B mixed visits have A-gap labels g,h,g, then necessarily h=g. Indeed the two outer positions differ by 2, so their checkerboard-adjusted B interval consists of the middle visit and exactly one endpoint. Its projected parity is e_g+e_h, which if g!=h would be a nonzero cut of size two in G_A. That is impossible by four-edge connectivity. The cyclic wrap case is the same because complementing the adjusted interval adds N_A1, itself a cut (the entire cycle of B has even intersection with every A cycle).
+
+Likewise, for outer visits of the same A gap at B positions i,i+3, if i is odd the two interior visits must have equal A-gap labels, because then the adjusted interval consists of the two interior visits only. If i is even, the adjusted interval consists of all four visits, and since the endpoint labels cancel, the same two interior visits again must have equal A-gap labels. Thus **any four consecutive B mixed visits g,h,k,g satisfy h=k**. Again cyclic conventions preserve this statement because M is even and the total mixed parity projects to a cut.
+
+More generally every pair of equal A-gap labels in B order bounds an adjusted B interval whose A-gap parity support is either empty or a nonzero cut of size at least four. For short intervals this provides exact clauses; for p>=8 any size-four cut also satisfies the locality condition of the gap quotient theorem. This rule is stronger than testing only rectangle parity UV^T=0; it uses the off-diagonal idempotence equation. No uniform impossibility of all gap words has yet been proved.
