@@ -1,0 +1,16 @@
+name: STAR combined edge folding
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - research/springer-1979-star-folding.js
+      - .github/workflows/springer-star-folding.yml
+jobs:
+  exact-fold:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node research/springer-1979-star-folding.js
