@@ -54,7 +54,7 @@ The quotient exists if and only if $\Sigma$ contains $\pm1/m$ for some $m\ge1$. 
 
 Section 10 of the [main note](springer-1979-quotient.md) shows that, for one fixed $u$ with $\rho(u)\ne I$, the slopes generate $\mathbb Q$ as an abelian group. Section 11 there gives a free subgroup of $\mathrm{SL}_2(\mathbb Q)$ in which the same additive statement holds, but which has no unit pair. In that group the slopes at $U(1)$ are the lower left entries, and the nonzero ones have absolute value at least $\sqrt8$. For other trace-two elements the same section excludes a pair through an element of order four. Thus additive information about the slopes cannot by itself produce condition 4.
 
-The arithmeticity theorem of Wang cited in Section 6 of the main note would show that $\Sigma\ne\{0\}$ already implies condition 4 under the representation hypothesis. That preprint has not been independently checked, and it is not used in Lean.
+The [two-parabolic note](springer-1979-two-parabolic.md) makes the role of Wang's arithmeticity theorem exact. Taking one consequence of it as an explicit hypothesis, Lean proves that the quotient exists as soon as $\Sigma$ contains some $s$ with $0<s^2<4$ (`TwoParabolic.quotient_iff_elliptic`). That preprint has not been independently checked.
 
 ## 4. Remarks on possible counterexamples (informal, not in Lean)
 
