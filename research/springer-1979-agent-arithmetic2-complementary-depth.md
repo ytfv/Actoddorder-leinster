@@ -124,3 +124,54 @@ as n→∞, with the little-o independent of T≥1.
 
 This imposes uniform tree-orbit sparsity in every complementary Cartan coset, not just sparsity on an average or a fixed archimedean compact. It is consistent with the hypothesized density of each local projection: extreme escape through the other denominators can supply every real or p-adic neighborhood without a positive proportion of this box. No lower bound contradicting it has been derived from Springer uniqueness. In particular this is not a replacement for rank-one p-adic Greenberg–Shalom. Note also that the projection of H to the restricted product containing p and all primes outside S is discrete: the preimage of its complementary standard compact is A, which is p-discrete. Thus all but one of the primes in the minimal support may be deleted without losing finite-adelic discreteness, but the remaining restricted product can still involve arbitrarily many primes.
 
+
+
+## 6. Quantitative improvement: O(R^(-1/2)) uniform sparsity
+
+In fact section 5 admits a uniform rate, using only the regular tree degree and the uniform bound on finite stabilizers, not any spectral-gap estimate:
+
+sup over w of |Ao∩B(w,R)| / |B(w,R)| = O_p((R+1)^(-1/2)).
+
+Here is a self-contained argument (the standard one-dimensional Nash inequality in this graph setting).
+
+Write the Dirichlet form E(f)=⟨f,(I−P)f⟩ on ℓ²(Y,μ). Every unoriented quotient edge has conductance at least 1/[6(p+1)], by the detailed balance formula and μ≥1/6. Y is connected, locally finite and infinite. For finite-support f, choose a vertex y where |f| attains its maximum and a simple infinite ray y=v₀,v₁,... (König's lemma). Telescoping squared absolute values along the ray, then Cauchy–Schwarz, gives
+
+||f||_∞² ≤ Σ_i |f(v_i)−f(v_(i+1))| (|f(v_i)|+|f(v_(i+1))|)
+          ≤ C_p E(f)^(1/2) ||f||₂.
+
+The first factor is controlled by the edge conductance lower bound, and the second by μ≥1/6 and all ray vertices distinct. Since ||f||₂²≤||f||_∞||f||₁, this implies
+
+||f||₂^6 ≤ C_p E(f) ||f||₁^4.
+
+It extends by density to ℓ¹∩ℓ². Let Q_+=(I+P)/2 be the lazy Markov operator. It is positive semidefinite, reversible and a contraction on ℓ¹ and ℓ². For normalized point mass f=1_x/μ(x), put u_j=||Q_+^j f||₂². Then ||Q_+^j f||₁=1, initial u₀≤6, and
+
+u_j−u_(j+1)=⟨Q_+^j f,(I−Q_+²) Q_+^j f⟩
+           ≥ ⟨Q_+^j f,(I−Q_+) Q_+^j f⟩
+           = E(Q_+^j f)/2
+           ≥ c_p u_j³.
+
+The positive scalar sequence therefore satisfies u_j≤C_p (j+1)^(-1/2): when u_(j+1)>0, convexity of s↦s^(-2) gives u_(j+1)^(-2)−u_j^(-2)≥2c_p; if it becomes zero the bound is immediate. This gives the uniform diagonal estimate ⟨1_x,Q_+^m1_x⟩=O_p((m+1)^(-1/2)), first for m even and then all m by spectral monotonicity. The same holds for Q_-=(I−P)/2, because SL₂ preserves tree vertex parity, so Y is bipartite and multiplying by the parity sign conjugates P to −P.
+
+Now the spherical recurrence in section 5 implies for all t∈[−1,1] and n≥1
+
+|s_n(t)|≤C_p exp(−c_p n(1−|t|)).
+
+For completeness: the scalar roots are those of p r²−(p+1)t r+1=0. By parity it is enough to treat t≥0. Let ρ=2√p/(p+1)<1 and choose t₀=(1+ρ)/2. For t≥t₀ the two roots are uniformly separated and the larger positive root r₊(t) satisfies r₊(1)=1, r₊'(t)≥(p+1)/(2p), so r₊(t)≤1−c(1−t). The recurrence solutions with s₀=1,s₁=t are then bounded by a constant times r₊(t)^n. For t≤t₀ both root moduli ≤R_p<1, and the divided-difference solution to the recurrence (also at a repeated root) is bounded by C_p(n+1)R_p^(n−1), hence exponentially decaying uniformly there. This proves the displayed estimate.
+
+With m=⌊c'_p n⌋ for sufficiently small c'_p>0, use log((1+t)/2)≥−(1−t) for 0≤t≤1 and parity to obtain the scalar domination
+
+|s_n(t)|≤C_p [((1+t)/2)^m+((1−t)/2)^m].
+
+Functional calculus yields |S_n|≤C_p(Q_+^m+Q_-^m). By the diagonal bound and the spectral Cauchy–Schwarz inequality (factor S_n as sign(S_n)|S_n|),
+
+|⟨1_y,S_n1_x⟩|≤[⟨1_y,|S_n|1_y⟩⟨1_x,|S_n|1_x⟩]^(1/2)
+               =O_p((n+1)^(-1/2))
+
+uniformly over both x,y. Division by μ(y)≥1/6 gives exactly the same uniform O_p((n+1)^(-1/2)) for the fraction of a radius-n sphere lying in any specified A-vertex orbit. Splitting ball sums at radius R/2 and using geometric sphere growth proves the ball claim.
+
+The complementary box estimate thus sharpens, for all T≥1 and n≥0, to
+
+**|{h∈H : D_out(h)≤T, ||h||_p≤p^n}| ≪_p T³ p^(2n)/√(n+1).**
+
+No archimedean bound on the counted elements is imposed. The rate is universal over all such infinite A quotient graphs because unit lower vertex/edge weights and the existence of an infinite ray give Nash's inequality. There is still no contradiction: the hypotheses only guarantee individual local density/full complementary adelic density, not any positive fraction with bounded p-size in these boxes. In particular one cannot use lattice equidistribution to supply the missing lower bound.
+
