@@ -56,3 +56,50 @@ One can formulate the exact width criterion without denominators: if the modular
 ## Status
 
 No proved special case of tame SW7.7 establishing the needed continuity was found. The auxiliary bounded-denominator strategy has a rigorous negative answer and a quantitative exponential-denominator barrier for fixed-width decompositions; neither proves the adelic rigidity conjecture nor the Springer statement.
+
+## Lean kernel certificate of the abstract obstruction (2026-12-30)
+
+The auxiliary argument's abstract group-action part has now been fully
+kernel-checked in `Springer/FiniteTransporters.lean`, source commit
+`b03c9844eb1a02b2545cd1bd040a1d4ac8b84cc7`, [CI run
+52743036020](https://github.com/ytfv/Actoddorder-leinster/actions/runs/52743036020),
+job 163240784160. All 17 printed declarations are free of `sorryAx`.
+`corrected_step` and `correction_mul` use only propext; the other 15 use
+exactly propext, Classical.choice, Quot.sound.
+
+The main checked declarations are:
+
+- `relative_bounded_width`: if a finite family A acts with finite cyclic
+  orbits on every point of X, and representatives r(x) send basepoint o
+  to x (with r(o)=1), then all ambient words of length at most M in
+  integer powers of A that fix o are words of length at most 2M in
+  integer powers of a finite family B contained in the stabilizer.
+  The proof selects finite reachable states and factors each corrected
+  transporter through the intersection of a conjugate cyclic subgroup
+  with the stabilizer (itself cyclic).
+- `stabilizer_bounded_width`: recasts this as bounded width in the
+  actual stabilizer subtype.
+- `finite_quotient_card_le`: if a group is covered by words of width M
+  in finite alphabet A, every finite quotient F of exponent dividing
+  e>0 has |F|≤(1+|A|e)^M. The kernel proof explicitly encodes the
+  surjection using M choices, each either absent (padding) or a pair
+  from A and Fin e. A power is reduced modulo its order via the finite
+  cyclic range theorem.
+- `ambient_width_impossible`: combines the above to exclude any
+  bounded ambient word cover of the stabilizer if the latter has
+  finite quotients beating (1+b e)^d for every fixed b,d.
+
+For the concrete application one can avoid a separate finite-index
+descent lemma. The classical projective modular group has normal free
+rank-two subgroup F_2=ker(PSL₂(Z)→PSL₂(F₂)) of index six. For each k, map
+F_2 onto W_k=C_p wr C_{p^k} (one lamp and the shift generate), and let K
+be the intersection of the six conjugates of the kernel. Then F_2/K
+embeds in W_k^6 and maps onto W_k. Thus PSL₂(Z)/K is a finite quotient (also
+of SL₂(Z)) with cardinal at least p^(p^k+k) and exponent dividing
+6p^(k+1). For any fixed b,d, p^(p^k+k) eventually exceeds
+(1+6b p^(k+1))^d. This gives the exact hypothesis of
+`ambient_width_impossible` under the coset action described above.
+The concrete modular-group/free-group/wreath-group facts and elementary
+finite-orbit argument for rational elementary matrices are mathematical
+inputs, not formalized in the Lean file. No result about the existence
+of U in Springer H follows from this certificate.
