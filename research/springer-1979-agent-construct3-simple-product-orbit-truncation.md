@@ -44,3 +44,24 @@ If ψ|K factors nontrivially through the simple product B, this would make its f
 More generally suppose ψ(K) is compact q-adic analytic of positive dimension. It is topologically finitely generated and has a descending characteristic open subgroup basis. Pull each member of that basis back to an open normal subgroup N_j of K. The g-intertwining implies each N_j is g-invariant. Its normalizer in E projects to an open subgroup of G_p (by the compactness-continuity argument for finite-index kernels), containing the p-hyperbolic g. It is therefore all G_p by the open-unbounded subgroup fact. The intersection of the N_j is ker(ψ|K), so this kernel is H-invariant. The rank agent's cross-prime theorem now forbids the positive-dimensional quotient ψ(K).
 
 This concerns the actual p-open overlap and continuous L representations. Arbitrary virtual matching on an extra noncongruence finite-index core need not contain K in its closure, and could simply annihilate finite coordinate representations. Neither case gives a construction of the required nontrivial virtual q-adic class.
+
+
+## 6. Actual two-factor generation in L from a simple quotient
+
+Let ρ:L→S be a surjection onto a finite nonabelian simple group with no proper subgroup of p-power index. Such an S can be chosen for every p: A₅ for p≠5 (for p=2,3 simplicity excludes embeddings into S₄ or S₃ respectively), and A₆ for p=5 (a subgroup of index 5 would give an injection into S₅, impossible by order; 25 does not divide |A₆|). In the mixed-discrete free-L branch these quotients exist.
+
+Put N=kerρ, and let C₀=L∩g⁻¹Lg, C₁=gC₀g⁻¹ for a p-hyperbolic g∈H. Both have p-power index in L because their closures are open subgroups of the pro-p U. Therefore ρ(C₀)=ρ(C₁)=S, by the chosen index property.
+
+Now ρ(g(N∩C₀)g⁻¹) is normal in S, because N∩C₀ is normal in C₀. If it is trivial, then
+
+  g(N∩C₀)g⁻¹ ⊂ N∩C₁.
+
+Both subgroups have index |S| in C₁, so equality holds. Extend ρ continuously to \hat L. Its restriction to K surjects onto S, because otherwise the simple S would factor through pro-p U. The closure of N∩C₀ is the intersection of kerρ with closure of C₀, and analogously for C₁ (these are finite-index subgroups described by open kernels; intersection with dense L is dense). Equality then makes ker(ρ|K) invariant under g. Its stabilizer in G_p is open and contains a p-hyperbolic element, hence is all G_p, contradicting the impossibility of an invariant finite nonabelian simple quotient of K.
+
+Thus the normal image is nontrivial and equals S. In particular
+
+  L = N · g(N∩C₀)g⁻¹.
+
+This says every l∈L has an actual two-factor expression of the indicated form; hence <N,g>=H whenever <L,g>=H, as in the one-hyperbolic-generator result. The same applies to every nonzero power of g.
+
+This is a rigorous obstruction to extending the given finite simple L-quotient: any representation killing N and respecting this two-factor generation necessarily kills L. It supplies no alternative bounded q-adic representation, and does not establish character matching for a fixed l/g witness.
