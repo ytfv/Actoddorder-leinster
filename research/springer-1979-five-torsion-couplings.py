@@ -1,4 +1,6 @@
-"""Exact arithmetic for five short quadratic torsion constraints on four generators."""
+"""Exact arithmetic for five short quadratic torsion constraints on four generators.
+The four odd-star elimination cases are rational-root checks, not numerical tests.
+"""
 import itertools,runpy
 from pathlib import Path
 import sympy as s
