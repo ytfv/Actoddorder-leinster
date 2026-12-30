@@ -67,3 +67,16 @@ The determinant product above has the right nonvanishing mechanism and local tra
 The prime excess in family 384 comes from a putative off-critical zero; NIU has not been shown to force such a prime excess, or any replacement surplus. Granting the RH consequences bounds ordinary prime errors, but the main-term mismatch in (3) is linear in L. Neither the improved error nor a formal invocation of arithmetic tensor geometry resolves it. A genuinely new low-height interpolator or compressed determinant using the character-pinning property is required.
 
 This records a concrete target and barrier for the user's requested approach. No unipotent has been constructed.
+
+
+## Explicit NIU model with real density and arbitrary good congruences
+
+The Dreamer independently supplied the following exact check, which rules out a direct local-to-global inference without the extra Springer hypotheses.
+
+Let A=(1/5)[[3,-4],[4,3]], C=[[1,2],[0,1]], B=CAC⁻¹, F=<A,B>. The four integral matrices 5A,5A⁻¹,5B,5B⁻¹ reduce modulo 5 to nonzero rank-one matrices. Writing projective direction as x/y, their image lines are respectively 2,3,4,0 in F_5. Kernels are the inverse-letter image lines, since adj(5A)=5A⁻¹ (and the same for B) and the determinant is 25. Thus a reduced word has product nonzero modulo 5 after clearing the obvious denominator 5^m. For a cyclically reduced word the wraparound is also noninverse, so trace of the rank-one product is nonzero modulo 5. Every nonempty cyclically reduced word of length m therefore satisfies
+
+    v_5(tr w)=−m.
+
+In particular the group is free on A,B and contains no nonidentity unipotents, since any nontrivial word is conjugate to a nonempty cyclically reduced word. Both A and B are infinite-order elliptics over R (trace 6/5 is not an algebraic integer, impossible for finite order). Their powers are dense in two distinct rotation circles. Those circles generate SL₂(R): their Lie algebras are distinct elliptic directions with nonzero bracket extending the two-dimensional span to sl₂(R). Hence F is real-dense and Zariski-dense.
+
+By strong approximation the reduction of F onto products of SL₂(F_p) for sufficiently large good p is surjective. Every finite-index subgroup of F is real-dense, because a finite-index closed subgroup of connected SL₂(R) is the whole group. Consequently every good congruence coset of F is real-dense. Choose a nonidentity rational unipotent u and prescribe its class modulo each good p in a finite set, then approximate u arbitrarily closely in the real topology by w in that coset. These w have trace near 2 and trace congruent 2 modulo the good primes, yet never trace equal to 2 unless identity. The congruence numerator can be enormous even while the real matrices stay bounded: powers of 5 in the denominator carry the cost. This exact example misses all-place density and full Springer uniqueness; it is **not** a counterexample to Kourovka 19.79. It demonstrates why local and real simultaneous approximation alone cannot replace the required height/compressed-tensor estimate.
