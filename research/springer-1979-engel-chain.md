@@ -133,3 +133,63 @@ Thus u_{j+1} is a unit; as before y_{j+2} must be negative with depth b/(4M_j L_
 The three powered lemmas prove that no negative can follow an integral: in either case one obtains a smaller such negative, directly or through a terminating halving run. They also exclude an all-negative infinite ray: if no consecutive pair has a≤2L b, depths strictly decrease; otherwise Powered Lemma 2 gives indefinite halving. Therefore all sufficiently late y_i are 3-integral. The same then holds for x_i and t_i and both adjacent product trace options. Apply the ascending union, trace Gram pairing, invariant lattice and prosolvable SL₂(Z₃) argument above to conclude K=1.
 
 This covers arbitrary independent nonzero inner and outer powers and all prior signing/swap/local conjugation variants, on every forward ray of an arbitrary functional graph. It still does not permit arbitrary products of distinct commutators, nor arbitrary powers on the repeated adjacent factor itself.
+
+
+## Arbitrarily many Engel iterations, with varying powers
+
+There is no upper bound needed on the inner Engel depth. For each i, choose any positive integer ℓ_i and integers k_i,m_{i,0},...,m_{i,ℓ_i−1}. Define B=A_{i+1}, C=A_{i+2} and
+
+C_{i,0}=[B,C],    C_{i,j+1}=[C_{i,j}^{m_{i,j}},B]  (0≤j<ℓ_i),
+A_i=C_{i,ℓ_i}^{k_i}.
+
+Then every A_i=I. The same independent sign/swap/adjacent-power-conjugation options remain available at every commutator.
+
+Write s_{i,j}=tr C_{i,j}−2. As in the powered proof, y_i=s_{i,ℓ_i}, x_i=tr A_i, u_i=y_i f_{k_i}(y_i+2)², and powered adjacency gives
+
+s_{i,0}=u_{i+1}(y_{i+1}+4−x_{i+2}²).
+
+The first iteration has the special exact cancellation
+
+s_{i,1}=−s_{i,0} f_{m_{i,0}}(s_{i,0}+2)² u_{i+1}x_{i+2}².                    (6)
+
+All later iterations satisfy the scalar recurrence
+
+s_{i,j+1}=s_{i,j} f_{m_{i,j}}(s_{i,j}+2)²(s_{i,j}+4−x_{i+1}²).                 (7)
+
+Indeed each inner commutator has adjacent product trace one of x_{i+1} and x_{i+1}(tr C_{i,j}−1), and the determinant scaling for its power gives (7). Formula (6) is (7) at j=0 after subtracting x_{i+1}²−4=(y_{i+1}+4)u_{i+1}.
+
+The ascending union K remains perfect. Any zero power among the defining integers at index i yields A_i=I, and identity propagates backwards. Infinitely many such indices imply all identity. Infinitely many y_i-zeros likewise propagate backwards by (6),(7), giving adjacent pair traces all 2 and solvable perfect K. Infinitely many x_i-zeros imply infinitely many y-zeros two indices earlier by (6). After discarding a finite prefix, assume all defining powers, y_i, x_i and u_i nonzero. Put L_i=|k_i|≥1. If some intermediate s_{i,j}=0 for j≥1, its subsequent traces-minus-two stay zero, so y_i=0, already excluded in the remaining case.
+
+### Local threshold at p=3
+
+For fixed i write b=x_{i+1}. If b is integral and an intermediate s_{i,j} is negative in valuation, of depth d>0, (7) gives next depth 2|m_{i,j}|d (the term s_{i,j} dominates the parenthesized factor). Thus nonintegrality persists and depths at least double.
+
+If b is nonintegral of depth B=−v(b)>0 and s_{i,j} has depth d>2B, again the next depth is 2|m_{i,j}|d>2B. If 0<d<2B, the b² term dominates and next depth is (2|m_{i,j}|−1)d+2B>2B. In particular a depth greater than 2B at the first iteration can never lead to final y_i integral or of depth at most 2B. This simple threshold replaces the use of an exact final trace equation in the shorter Engel proof.
+
+Recall v(y_i)=−a<0 gives v(x_i)=−L_i a, v(u_i)=−(2L_i−1)a. If y_i integral all these quantities are integral; if additionally v(x_i)>0, then u_i is a unit by x_i²−4=(y_i+4)u_i and p=3.
+
+### Negative after integral
+
+Suppose v(y_{i−1})≥0 and v(y_i)=−a<0.
+
+If y_{i+1} integral, s_{i−1,0} has depth 2L_i a. If v(x_{i+1})=0 then (6) at i−1 gives first-iteration depth
+
+(2|m_{i−1,0}|−1)2L_i a+(2L_i−1)a ≥(4L_i−1)a>2L_i a.
+
+But the adjacent B at index i−1 has depth L_i a, and the final y_{i−1} is integral, contradicting the threshold. Thus v(x_{i+1})>0 and u_{i+1} is a unit. If y_{i+2} integral, all the terms at index i in (6),(7) are integral, contradiction. Hence v(y_{i+2})=−c<0. The first iteration at i has depth 4|m_{i,0}|L_{i+2}c by (6); the adjacent x_{i+1} is integral, so this depth grows under every later iteration. Consequently c≤a/(4|m_{i,0}|L_{i+2})<a, a smaller negative following an integral.
+
+If instead v(y_{i+1})=−b<0, suppose a≠2L_{i+1}b. Then no cancellation in s_{i−1,0}, whose depth is (2L_i−1)a+max(a,2L_{i+1}b). Formula (6) gives first-iteration depth at least
+
+(4L_i−1)a+2L_{i+1}b>2L_i a.
+
+The final y_{i−1} integral is again impossible. Thus a=2L_{i+1}b is necessary.
+
+### Continued negative run and its end
+
+Suppose three consecutive negatives at j,j+1,j+2 have depths a,b,c with a≤2L_{j+1}b. If b≠2L_{j+2}c, the first iteration at j has depth at least (4L_{j+1}−1)b+2L_{j+2}c>2L_{j+1}b, by the same calculation. Threshold implies final depth a>2L_{j+1}b, contradiction. Thus b=2L_{j+2}c, and repeated negatives must at least halve while the preceding ratio condition holds.
+
+When depths 2L_j b,b at j−1,j are followed by integral y_{j+1}, if v(x_{j+1})=0 then first-iteration depth at j−1 is at least (4L_j−1)b>2L_j b, impossible for the final depth 2L_j b. Hence v(x_{j+1})>0 and u_{j+1} unit. Then y_{j+2} negative of depth c as in the preceding integral-next case, with c≤b/(4|m_{j,0}|L_{j+2})<b.
+
+These are exactly the descent conditions needed above: any negative following an integral leads to a strictly smaller such negative, directly or after a terminating halving run. An infinite all-negative run is impossible, since if every consecutive pair has a>2L b then depths decrease, and otherwise the ratio condition forces indefinite halving. Therefore y_i and hence x_i and the adjacent product traces are 3-integral on a tail.
+
+The ascending union, integral trace Gram argument, invariant lattice and prosolvable SL₂(Z₃) conclusion apply as before. Arbitrary depth, independent powers, signs and reversals throughout each local iteration, and arbitrary functional graphs are covered. The condition that at least one repeated-adjacent iteration occurs at every index (ℓ_i≥1) is used in the threshold proof; an arbitrary mixture with zero-iteration direct-powered indices is not claimed here.
