@@ -1,0 +1,89 @@
+name: Casas-Alvero exact support scans
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "Leinster/CasasAlvero/**"
+      - ".github/workflows/casas-alvero-exact-scans.yml"
+  pull_request:
+    paths:
+      - "Leinster/CasasAlvero/**"
+      - ".github/workflows/casas-alvero-exact-scans.yml"
+
+jobs:
+  exact-support-scans:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install exact algebra dependencies
+        run: python -m pip install --disable-pip-version-check sympy==1.14.0
+
+      - name: Scan two-witness support triples through degree 24
+        run: >-
+          python Leinster/CasasAlvero/scripts/scan_three_support_two_witness.py
+          --min-degree 5
+          --max-degree 24
+
+      - name: Scan all degree-20 three-witness support triples
+        run: >-
+          python Leinster/CasasAlvero/scripts/scan_degree20_three_witness.py
+          --csv degree20-three-witness-certificates.csv
+
+      - name: Scan degree-20 four-support two-witness cases
+        run: >-
+          python Leinster/CasasAlvero/scripts/scan_degree20_four_support_two_witness.py
+          --csv degree20-four-support-two-witness-certificates.csv
+
+      - name: Upload support-four two-witness certificate table
+        uses: actions/upload-artifact@v4
+        with:
+          name: degree20-support4-two-witness-certificates
+          path: degree20-four-support-two-witness-certificates.csv
+          if-no-files-found: error
+
+      - name: Upload finite-field certificate table
+        uses: actions/upload-artifact@v4
+        with:
+          name: degree20-three-witness-certificates
+          path: degree20-three-witness-certificates.csv
+          if-no-files-found: error
+
+  two-witness-modular-scans:
+    name: Two-witness modular scan ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - name: degrees-5-to-53
+            min_degree: 5
+            max_degree: 53
+          - name: degrees-54-to-62
+            min_degree: 54
+            max_degree: 62
+          - name: degrees-63-to-67
+            min_degree: 63
+            max_degree: 67
+          - name: degrees-68-to-70
+            min_degree: 68
+            max_degree: 70
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Run exact modular certificates
+        run: |
+          python Leinster/CasasAlvero/scripts/scan_three_support_two_witness_modular.py \
+            --min-degree ${{ matrix.min_degree }} \
+            --max-degree ${{ matrix.max_degree }} \
+            --verbose

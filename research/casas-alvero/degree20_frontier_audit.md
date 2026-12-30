@@ -28,13 +28,35 @@ A degree-20 proof must cover both independent stratifications:
 
 | Stratification | Already established | Still required |
 |---|---|---|
-| Coefficient support (|S|) | (|S|\le2) excluded by the published two-element-support result; six individual support-three examples tested | Uniformly exclude all support sizes (3\le|S|\le18) |
+| Coefficient support (|S|) | Sizes 1–2: published reductions. Size 3: one/two nonzero witnesses are covered by published obstructions; three nonzero witnesses (four recycled roots including zero) are covered by the 816-case calculation in PR #66. | Size 4 with three or four nonzero witnesses; sizes 5–18. |
 | Maximum root multiplicity (M) | (M\ge7) excluded by Jandhyala; centroid is simple | Exclude remaining maximum-multiplicity cases (2\le M\le6) |
 
 The rows overlap but neither subsumes the other. A successful proof may combine them, but it must show that every remaining intersection of strata is covered.
 
 ## 5. Immediate mathematical target
 
-The next degree-20 attack should refine the 3,724 simple-centroid p=5 cluster profiles by retaining the actual witness labels for derivative orders 5, 10 and 15, then derive the corresponding p=17 and p=19 local equations. In parallel, the coefficient-support route still needs complete coverage beyond the six sampled support-three cases. Jandhyala's p-adic tables for a selected root of multiplicity (m\ge7) cannot simply be copied to the centroid branch (m=1); its witness equations must be derived separately.
+The immediate coefficient-support target is support size four with three or four distinct nonzero witnesses, followed by support sizes five through eighteen. Support size four with two nonzero witnesses is already excluded by Massri's degree-20 three-recycled-root theorem; PR #66 includes an independent modular certificate check for that subcase. The degree-20 support-size-three case with three nonzero witnesses (four recycled roots including zero) is the new finite target covered by the 816-support calculation. In parallel, refine the 3,724 simple-centroid p=5 cluster profiles by retaining the actual witness labels for derivative orders 5, 10 and 15, then derive the corresponding p=17 and p=19 local equations. Jandhyala's p-adic tables for a selected root of multiplicity (m\\ge7) cannot simply be copied to the centroid branch (m=1); its witness equations must be derived separately.
 
 All finite enumerations must be complete, with exact arithmetic and independently reproducible outputs. A residue solution is only a necessary condition; it is not a characteristic-zero counterexample. Conversely, a modular survivor is not evidence that a characteristic-zero example exists.
+
+
+## 6. Recycled-root and support-stratum status (draft PR #66)
+
+In the centred form, zero is a recycled root. Massri's Theorem 7.10 rules
+out the degree-20 case with exactly three recycled roots, so two distinct
+nonzero derivative witnesses are already impossible in degree 20. The
+support-four/two-witness scan in PR #66 is an independent modular
+certificate check of this published exclusion.
+
+The degree-20 support-three case with three distinct nonzero derivative
+witnesses has four recycled roots including zero. The new quotient-field
+gcd scan excludes all 816 support triples in that case (812 at p=1009,
+four at p=1013). Together with the published lower-witness-count
+obstructions, this covers support size three.
+
+The remaining coefficient-support frontier is support size four with
+three or four distinct nonzero witnesses, then support sizes five through
+eighteen. The PR's finite computations remain proposed until CI and
+mathematical review are complete. The p=19 simple-centroid and p=5
+3,724-profile constraints are separate filters; a complete proof must
+combine them with the full characteristic-zero witness incidence data.

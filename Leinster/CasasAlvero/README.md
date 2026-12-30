@@ -146,3 +146,38 @@ The note [Degree20CombinedConstraints.md](Degree20CombinedConstraints.md) combin
 - Added an exact Lean finite-field classification in Leinster/CasasAlvero/P5Quartic.lean, asserting the three Hasse-resultant-zero quartics over ZMod 5. The aggregate module Leinster.CasasAlvero imports the basic interface, this p=5 classification, and the three-block auxiliary lemmas; Leinster.lean imports the aggregate module so the library build checks all three.
 - CI now runs both the exact SymPy p=5 resultant verifier and the pure-Python residue-profile enumerator before the Lean build.
 - These are necessary reductions only. The full order-by-order characteristic-zero witness equations are still unaccounted for, and no degree-20 or general proof is claimed.
+
+
+## Support and witness-pattern attack (draft PR #66)
+
+The exact calculations on [PR #66](https://github.com/ytfv/Actoddorder-leinster/pull/66)
+refine the degree-20 coefficient-support search. After centering, the root
+zero is one recycled root.
+
+- With one distinct nonzero derivative witness, the published one-recycled-root
+  obstruction applies.
+- With two distinct nonzero derivative witnesses, there are three recycled
+  roots including zero. Massri's degree-20 Theorem 7.10 already excludes this
+  case. The repository's scripts nevertheless provide independent exact
+  modular checks: 26,565 support-three assignments by rational gcd through
+  degree 24, and 21,420 support-four/two-witness assignments with modular
+  coprimality certificates.
+- With three distinct nonzero derivative witnesses, there are four recycled
+  roots including zero. This is beyond Massri's three-recycled-root theorem.
+  The new finite-field calculation excludes this pattern for all 816
+  degree-20 support triples: 812 certificates at p=1009 and four at p=1013.
+
+The standard-library two-witness scanner also records finite modular runs
+through degree 70 (2,593,503 cases). This is bounded evidence, not a
+uniform all-degree theorem.
+
+For degree 20, the next coefficient-support target is support size four with
+three or four distinct nonzero derivative witnesses, followed by support
+sizes five through eighteen. The support-four/two-witness scan is an
+independent certificate check of a case already excluded by Massri.
+
+The p=19 simple-centroid theorem and the p=5 classification/profile count
+(3,724 necessary residue-cluster profiles) remain separate filters. They
+have not yet been combined with the full characteristic-zero witness-label
+incidence data. The PR is a draft and these computations do not prove degree
+20 or the unrestricted conjecture.

@@ -106,3 +106,35 @@ Choose that simple centroid as the root moved to zero for the p=5 transfer. The 
 Using the external multiplicity cap \(6\), the five-distinct-roots theorem, and the simple-centroid condition, the pure-Python enumerator leaves \(1,225\), \(1,225\), and \(1,274\) unordered residue-cluster profile types for \(U_1,U_2,U_3\), respectively: \(3,724\) total. The exact counts and assumptions are documented in [degree20_p5_multiplicity_profiles.md](../../research/casas-alvero/degree20_p5_multiplicity_profiles.md) and tested in [degree20_p5_multiplicity_profiles.py](../../research/casas-alvero/degree20_p5_multiplicity_profiles.py).
 
 This is a stronger finite necessary-condition filter, not an exclusion. The witnesses for distinct derivative orders may reduce to the same residue without being the same characteristic-zero root. The remaining task is to retain the full witness-label incidence data and derive the local equations at 17 and 19 for the simple-centroid normalisation.
+
+
+## 7. Support-size and recycled-root results in draft PR #66
+
+Massri's Theorem 7.10 proves that there is no degree-20 Casas–Alvero
+polynomial with exactly three recycled roots. In the centred normalisation,
+the translated root zero is one recycled root. Thus:
+
+- One distinct nonzero derivative witness gives at most two recycled roots
+  and is covered by the published one-recycled-root obstruction / the
+  general lower bound on recycled roots.
+- Two distinct nonzero derivative witnesses give three recycled roots and
+  are already excluded in degree 20 by Massri.
+- Three distinct nonzero derivative witnesses give four recycled roots and
+  are not covered by Massri's theorem.
+
+The exact degree-20 computation in [Degree20ThreeWitnessScan.md](Degree20ThreeWitnessScan.md)
+excludes the three-nonzero-witness pattern for every one of the 816
+three-element coefficient supports. This is the genuinely new finite
+support-three case in the draft PR.
+
+The [support-four/two-witness scan](Degree20FourSupportTwoWitness.md)
+certifies all 21,420 support/assignment pairs by modular gcds (largest
+certifying prime 37). This is an independent exact check of the two-witness
+case, but not an additional frontier reduction beyond Massri's theorem.
+
+Consequently, the immediate coefficient-support target is support size four
+with three or four distinct nonzero witnesses, followed by support sizes five
+through eighteen. The p=19 simple-centroid result and p=5 profile enumeration
+remain independent necessary filters and must be combined with the actual
+characteristic-zero witness labels. PR #66 remains in draft pending CI and
+mathematical review.

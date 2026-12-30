@@ -49,3 +49,26 @@ The total is now six individually tested supports. The support \(\{8,12,18\}\) c
 Vamshi Jandhyala's December 2026 preprint, [Root multiplicities of hypothetical Casas-Alvero counterexamples: degree twenty and the degrees \(8p^a\)](https://hexagonmath.org/2612.04894v1), proves that in degree 20 every root of a hypothetical counterexample has multiplicity at most 6. Jandhyala's bound alone implies at least four distinct roots, since three roots of multiplicity at most six account for at most 18 degrees. Independently, Laterveer and Ounaïes prove that every hypothetical Casas–Alvero counterexample has at least five distinct roots. The degree-20 argument in Jandhyala's preprint is computer-assisted and uses reductions at several primes; both are literature constraints, not results newly proved by this repository.
 
 This multiplicity bound and the support-stratum elimination are different constraints. A future combined attack should encode both the derivative-witness assignment and the root-multiplicity partition, rather than treating the 816 support patterns as the only combinatorial state space.
+
+
+## Subsequent witness-pattern certificates (draft PR #66)
+
+The later calculations use witness labels directly rather than the
+coefficient-resultant ideals described above.
+
+- For support size three in degree 20, the one-nonzero-witness case is
+  covered by the published obstruction, and the two-nonzero-witness case
+  (three recycled roots including zero) is covered by Massri's Theorem 7.10.
+- The remaining three-nonzero-witness case (four recycled roots including
+  zero) is excluded for all 816 supports by exact finite-field
+  quotient-algebra gcd certificates in
+  [Degree20ThreeWitnessScan.md](Degree20ThreeWitnessScan.md).
+- For support size four and exactly two distinct nonzero witnesses, all
+  21,420 assignments have independent modular polynomial-gcd certificates.
+  This corroborates the Massri exclusion rather than extending the
+  degree-20 frontier.
+
+The remaining support-size-four patterns have three or four distinct
+nonzero witnesses. Support sizes five through eighteen remain open. The
+scripts and notes are in draft PR #66 and remain subject to CI and
+mathematical review.
