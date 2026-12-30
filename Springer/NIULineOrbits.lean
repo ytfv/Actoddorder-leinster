@@ -19,8 +19,9 @@ lemma action_ne_zero (g : S) {v : V} (hv : v ≠ 0) :
     g.val *ᵥ v ≠ 0 := by
   intro hz
   have e := congrArg (fun w : V => (g⁻¹).val *ᵥ w) hz
-  rw [Matrix.mulVec_mulVec,← Matrix.SpecialLinearGroup.coe_mul,inv_mul_cancel,
-    Matrix.one_mulVec,Matrix.mulVec_zero] at e
+  rw [Matrix.mulVec_mulVec,← Matrix.SpecialLinearGroup.coe_mul,inv_mul_cancel] at e
+  change (1 : M) *ᵥ v = (g⁻¹).val *ᵥ (0 : V) at e
+  rw [Matrix.one_mulVec,Matrix.mulVec_zero] at e
   exact hv e
 
 lemma eigenvalue_ne_zero (g : S) {v : V} (hv : v ≠ 0) {a : ℚ}
@@ -51,8 +52,9 @@ def lineStabilizer (v : V) : Subgroup S where
     rintro g ⟨a,ha,hea⟩
     refine ⟨a⁻¹,inv_ne_zero ha,?_⟩
     have e := congrArg (fun w : V => (g⁻¹).val *ᵥ w) hea
-    rw [Matrix.mulVec_mulVec,← Matrix.SpecialLinearGroup.coe_mul,inv_mul_cancel,
-      Matrix.one_mulVec,Matrix.mulVec_smul] at e
+    rw [Matrix.mulVec_mulVec,← Matrix.SpecialLinearGroup.coe_mul,inv_mul_cancel] at e
+    change (1 : M) *ᵥ v = (g⁻¹).val *ᵥ (a • v) at e
+    rw [Matrix.one_mulVec,Matrix.mulVec_smul] at e
     have e' := congrArg (fun w : V => a⁻¹ • w) e
     rw [smul_smul,inv_mul_cancel₀ ha,one_smul] at e'
     exact e'.symm
@@ -85,7 +87,8 @@ theorem stabilizes_other (H : Subgroup S) (hNIU : NoUnipotents H)
   have eg : A.val *ᵥ (g.val *ᵥ w)=b • (g.val *ᵥ w) := by
     rw [Matrix.mulVec_mulVec,em,← Matrix.mulVec_mulVec,haw,Matrix.mulVec_smul]
   have hgker : X *ᵥ (g.val *ᵥ w)=0 := by
-    simp [X,Matrix.sub_mulVec,Matrix.smul_mulVec,Matrix.one_mulVec,eg]
+    change (A.val-b • (1 : M)) *ᵥ (g.val *ᵥ w)=0
+    rw [Matrix.sub_mulVec,Matrix.smul_mulVec,Matrix.one_mulVec,eg,sub_self]
   obtain ⟨q,hq⟩ := CommutatorSplit.kernel_multiple X hx hw hwker hgker
   exact ⟨q,eigenvalue_ne_zero g hw hq,hq⟩
 
@@ -109,8 +112,11 @@ lemma sameLine_iff_relative_stabilizer (g k : S) (v : V) :
   · rintro ⟨a,ha,e⟩
     refine ⟨a,ha,?_⟩
     have h := congrArg (fun z : V => (k⁻¹).val *ᵥ z) e
-    simpa only [Matrix.mulVec_mulVec,← Matrix.SpecialLinearGroup.coe_mul,
-      Matrix.mulVec_smul,inv_mul_cancel,Matrix.one_mulVec] using h
+    have h' : (k⁻¹*g).val *ᵥ v = a • ((1 : S).val *ᵥ v) := by
+      simpa only [Matrix.mulVec_mulVec,← Matrix.SpecialLinearGroup.coe_mul,
+        Matrix.mulVec_smul,inv_mul_cancel] using h
+    change (k⁻¹*g).val *ᵥ v = a • ((1 : M) *ᵥ v) at h'
+    rwa [Matrix.one_mulVec] at h'
   · rintro ⟨a,ha,e⟩
     refine ⟨a,ha,?_⟩
     have h := congrArg (fun z : V => k.val *ᵥ z) e
@@ -182,7 +188,9 @@ theorem second_eigenline (H : Subgroup S) (hNIU : NoUnipotents H)
       have hA2 : A^2=1 := hNIU _ (H.pow_mem hAH 2) htr2
       have hm : A.val^2=1 := by
         have e := congrArg (fun z : S => z.val) hA2
-        simpa only [pow_two,Matrix.SpecialLinearGroup.coe_mul] using e
+        simp only [pow_two,Matrix.SpecialLinearGroup.coe_mul] at e
+        change A.val*A.val=(1 : M) at e
+        simpa only [pow_two] using e
       have hch := CommutatorSplit.ch_two A.val A.property
       rw [hm,htr] at hch
       apply hAm
