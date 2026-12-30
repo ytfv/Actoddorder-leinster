@@ -14,7 +14,7 @@ lemma spectral_coefficients {n : ℕ} (λ : Fin n → ℂ)
     (hinj : Function.Injective λ) (c : Fin n → ℂ)
     (h : ∀ m : ℕ, ∑ i, c i * (λ i)^m = 0) :
     c = 0 := by
-  refine Matrix.eq_zero_of_forall_index_sum_mul_pow_eq_zero (f := λ) hinj ?_
+  refine Matrix.eq_zero_of_forall_pow_sum_mul_pow_eq_zero (f := λ) hinj ?_
   intro j
   exact h j.val
 
@@ -25,7 +25,7 @@ lemma diagonal_pow_mulVec {n : ℕ} (λ : Fin n → ℂ) (m : ℕ)
   induction m with
   | zero => simp
   | succ m ih =>
-    rw [pow_succ', ← Matrix.mulVec_mulVec, Matrix.diagonal_mulVec]
+    rw [pow_succ', ← Matrix.mulVec_mulVec, Matrix.mulVec_diagonal]
     rw [ih]
     rw [pow_succ']
     ring
@@ -67,7 +67,7 @@ theorem spectral_orbit {n : ℕ} (R : G →* CMat n) (d : G) (λ : Fin n → ℂ
     have z := (mul_eq_zero.mp (sep (a * d^m) j)).resolve_left hj
     rw [map_mul, map_pow, hd, ← Matrix.mulVec_mulVec] at z
     rw [← z]
-    unfold Matrix.mulVec dotProduct
+    change (∑ k, c k * (λ k)^m) = ∑ k, R a j k * ((Matrix.diagonal λ)^m *ᵥ v) k
     apply Finset.sum_congr rfl
     intro k _
     rw [diagonal_pow_mulVec]
