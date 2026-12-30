@@ -1,6 +1,6 @@
 # The difference test and the missing unipotent in Kourovka 19.79
 
-Research note, 30 December 2026. The construction below is an argument on paper. The [Lean file](../Springer/Rigidity.lean) checks the finite-relations theorem in Section 4. The construction is a counterexample to an intermediate implication only. It does not settle Springer's question.
+Research note, 30 December 2026. The construction below is an argument on paper. The [Lean file](../Springer/Rigidity.lean) checks the matrix identities in Section 3 and the finite transfer statements of Sections 4–5. Sections 6–7 give local approximation results on paper. The construction is a counterexample to an intermediate implication only. It does not settle Springer's question.
 
 Write $S=\mathrm{SL}_2(\mathbb Q)$, $\chi(X)=\operatorname{tr}X$ and
 $$
@@ -84,10 +84,126 @@ For the free group constructed above the assertion fails already on one free gen
 
 The distinction matters for the open problem. Even realizing every rational difference infinitely often does not by itself force a nonidentity trace-two matrix. The simultaneous finite-relations restriction rules out the examples here. Whether the original representation hypothesis forces such a matrix in general remains unresolved in this argument.
 
+## 5. A transfer theorem with no second trace equation
+
+Let $T\subset G$ be finite, and let $W_F(w)$ denote the ordered product of the matrices $F(\rho(x))$ for the successive letters $x$ of a word $w$ over $T$. Write $\bar w$ for the product in $G$. One can include inverse letters in $T$. A trial $F$ passes $E$ if it satisfies the finite multiplication conditions of Section 4, including the identity condition.
+
+**Theorem.** There is a finite $E\subset G^2$ such that for every trial passing $E$, and every word over $T$ of arbitrary length,
+$$
+ W_F(w)\ne I,\quad \operatorname{tr}W_F(w)=2
+ \quad\Longrightarrow\quad
+ \rho(\bar w)\ne I,\quad \operatorname{tr}\rho(\bar w)=2.
+$$
+The same $E$ works regardless of the trial or word. This is `Springer.Rigidity.unipotent_transfer` in the [Lean file](../Springer/Rigidity.lean).
+
+**Proof.** Three points are needed.
+
+1. Given a finite alphabet $A$, the alternatives of Section 4 can be made simultaneous on *all words*. Include all products of up to nine letters in the finite set used there, and the multiplication tests needed to evaluate these words exactly. Take $\theta$ to be the trivial two-dimensional representation or $\rho$, according to the branch obtained. In $M_2(\mathbb C)^2$ let $V_j$ be the span of pairs $(W_F(w),\theta(\bar w))$ for $|w|\le j$. These nested spaces have dimension at most eight. Once $V_j=V_{j+1}$, left multiplication by each letter pair preserves $V_j$. Thus the difference of the traces vanishes on the span for every length.
+
+2. Perfectness allows one to force the constant-trace branch to be trivial on a prescribed finite alphabet. Express each prescribed letter as a product of commutators. Enlarge the alphabet to include their factors and inverse letters and include finite multiplication tests evaluating the expressions and inverses. For matrices $X,Y$ with the five traces of $X,Y,X^2,Y^2,XY$ equal to two, $X$ and $Y$ commute. Indeed the square traces force both determinants to be one. If $X\ne I$, put it into upper unitriangular form with nonzero upper-right entry. The product trace forces the lower-left entry of $Y$ to vanish, so $Y$ is upper unitriangular too. Hence the commutator products are identities. Applying step 1 to the enlarged alphabet proves that either the marked generators are all sent to $I$ or every word in them has the true trace. The Lean proof uses eventual multiplication on finite sets to handle the same argument without choosing expressions.
+
+3. There exist $x,y,z$ with $\chi(\rho(xyz))\ne\chi(\rho(yxz))$. Otherwise the subgroup
+$$
+ N=\{g:\chi(\rho(ga))=\chi(\rho(a))\ \text{for all }a\}
+$$
+contains every commutator by exchanging the first two letters. Perfectness gives $N=G$, forcing the irreducible character to be constantly two, a contradiction. Apply steps 1 and 2 using $T$ enlarged by $x,y,z$. The trivial branch cannot give the asserted input. In the other branch let $X,Y,Z$ be the three trial matrices. The difference $\operatorname{tr}(XYZ)-\operatorname{tr}(YXZ)$ is the determinant of the three rows
+$$
+ (B_{11}-B_{22},B_{12},B_{21}),\qquad B=X,Y,Z.
+$$
+It is nonzero, so $I,X,Y,Z$ span the matrix algebra. If $\rho(\bar w)=I$, the traces for $w,wx,wy,wz$ give $\operatorname{tr}((W_F(w)-I)B)=0$ on this basis. The trace pairing is nondegenerate, so $W_F(w)=I$. This proves the implication.
+
+**Exact quantifiers.** The theorem gives the following equivalence, checked as `unipotent_iff_finite_tests`.
+$$
+\begin{aligned}
+ &\exists g\in G:\quad\rho(g)\ne I,\quad\chi(\rho(g))=2\\
+ {}\iff{}&
+ \exists T\text{ finite}\quad\forall E\text{ finite}\quad
+ \exists F\text{ passing }E,\ \exists w\in T^*:
+ W_F(w)\ne I,\quad\chi(W_F(w))=2.
+\end{aligned}
+$$
+The forward implication uses the identity trial and a one-letter word. The reverse implication uses the particular $E$ in the theorem. This argument supplies the finite test but does not supply its witness.
+
+Two other results in the same file are `quotient_iff_word_tests`, which uses two words and trace difference one, and `quotient_iff_near_tests`, which allows arbitrarily small errors for a *fixed* pair of elements. In the latter assertion the finite trace alternatives for the pair and their product suffice. Error less than one in the difference equation rules out the constant branch. The two true discrepancies are then bounded by every positive real number.
+
+## 6. Simultaneous approximation and the denominator obstruction
+
+This section is a proof on paper. It addresses the existence side of Section 5. Write $\mathcal V$ for the places of $\mathbb Q$ including the real place. Assume $H\le S$ is dense at each individual place. Write $G_v=\mathrm{SL}_2(\mathbb Q_v)$, $K_p=\mathrm{SL}_2(\mathbb Z_p)$ at finite places and $K_\infty=G_\infty$. For $P\subseteq\mathcal V$, closure in $G_P=\prod_{v\in P}G_v$ uses the ordinary product topology.
+
+**Theorem.** For every integer $m\ge1$ and fixed finite set $A$ of places there is one finite symmetric $T\subset H$ such that
+$$
+ \overline{\langle T\rangle}^{\,G_P}\ \supseteq\ \prod_{v\in P}K_v
+$$
+simultaneously for every nonempty finite $P$ with $|P\setminus A|\le m$ for which the projection of $H$ to $G_P$ is nondiscrete.
+
+In particular **the same alphabet** approximates $U(1)$ at each individual place. For larger sets one must check joint nondiscreteness. Individual density alone is insufficient justification for joint density.
+
+**Step 1. A finite set for a prescribed nondiscrete projection.** Fix such a $P$. For the real place, take two elements of $H$ generating a real-dense subgroup. One can take an elliptic element of trace in $(0,1)$ and its conjugate by an element moving its fixed point in the upper half-plane. The first has infinite order since rational traces of finite-order elements are integers. Its powers are dense in a rotation group, and the two rotation groups about distinct points generate a dense subgroup. Indeed their infinitesimal generators and bracket span $\mathfrak{sl}_2(\mathbb R)$, as one sees by moving the two points to $i$ and $ri$ with $r>1$. Include these two elements even if $\infty\notin P$, so that the resulting group is Zariski dense.
+
+Put
+$$
+ N=H\cap\bigcap_{p\in P,\ p<\infty}\{g\in K_p:g\equiv I\bmod p^2\}.
+$$
+This subgroup is commensurated by $H$ since the local conditions are compact open. When $\infty\in P$, its real projection is nondiscrete by the assumption on $P$. Its real closure is all of $G_\infty$. Indeed its nonzero Lie algebra is invariant under conjugation by $H$, since passing to finite index does not change the Lie algebra of a closure. Real density and simplicity of $\mathfrak{sl}_2(\mathbb R)$ give the assertion. Choose $e\in N$ elliptic with trace in $(0,1)$ in this case. If $\infty\notin P$, nondiscreteness gives $e\ne I$ in $N$ and the principal congruence subgroups used here are torsion free.
+
+For each finite $p\in P$, include an element $d_p\in H$ hyperbolic over $\mathbb Q_p$ with neither eigenline preserved by $e$. Such choices form a nonempty open set, by choosing two lines away from the at most two eigenlines of $e$ and distinct reciprocal eigenvalues of unequal norm. Use density of $H$ at $p$.
+
+In the joint closure the powers of $e$ give an element supported on just $p$, with component $e$ there. Choose exponents tending to $1$ in $\mathbb Z_p$ and to zero in the other indicated $\mathbb Z_q$. Powers extend continuously in the exponent on these congruence groups. If a real coordinate is present, at each level choose the exponent in the required arithmetic progression with real power as close to $I$ as desired, by irrational rotation. The same reasoning, taking exponents tending to zero at every finite place in $P$, gives the full real rotation group supported on the real factor. Its conjugates by the real-dense pair give the full real factor.
+
+For clarity, at $p$ write $d_p=\mathrm{diag}(\lambda,\lambda^{-1})$ in an eigenbasis, $\lambda=p^{-a}u$ with $a>0$ and $u$ a unit. Put $B=\log e$ in the same basis. The logarithm converges in the original integral coordinates since $e\equiv I\bmod p^2$. Both off-diagonal entries of $B$ are nonzero since $\exp B=e$ preserves neither eigenline. Conjugate $e^{p^{2an}}$ by $d_p^n$ and take a subsequence along which $u^{2n}$ converges. The expansion
+$$
+ e^{p^{2an}}=I+p^{2an}B+O_p(p^{-4an})
+$$
+uses the $p$-adic norm for the error. Conjugation amplifies the error by at most $p^{2an}$ and leaves a nontrivial upper shear in the limit. Conjugating by $d_p^{-n}$ gives a lower shear. Integral powers and further diagonal conjugations give the closed full upper and lower root groups, so the projection contains the whole $p$ factor supported there. This proves density on $P$ of a finitely generated group $\Gamma_P\le H$.
+
+**Step 2. One subgroup works outside a finite exceptional set.** By [Matthews–Vaserstein–Weisfeiler strong approximation, Theorem 3.1(2) in Rapinchuk's survey](https://archive.birs.ca/files/2013/13w5019/files/Rapinchuk-StrongApproximation.pdf#page=18), there is a finite set $B_P$ of primes, disjoint from $P$, such that $\Gamma_P$ is integral outside $P\cup B_P$ and dense jointly in the product $C$ of all $K_q$ for primes $q\notin P\cup B_P$. We may also put the real place in the exceptional set if it is outside $P$.
+
+The joint closure $L\le G_P\times C$ contains $G_P\times\{1\}$. Its projection onto $G_P$ is closed by compactness of $C$, hence surjective. For each open normal subgroup $D$ of $C$, the image of $L\cap(G_P\times D)$ is a normal subgroup of finite index in $G_P$. There are no nontrivial finite quotients of $G_P$ since it is generated by divisible additive root groups. Thus every element of $G_P$ has a lift into $L$ with second coordinate in $D$ for every $D$. Compactness gives a lift with second coordinate $1$. Density in $C$ now gives $L=G_P\times C$. For $P=\varnothing$ start with the real-dense pair and use strong approximation alone.
+
+**Step 3. Choose a single alphabet.** Start with every subset $P$ of $A$ having nondiscrete projection, and also the empty subset. At a node $P$, retain the finite generators from step 2. If $|P\setminus A|<m$, make a child $P\cup\{v\}$ for each $v\in B_P\setminus A$ with nondiscrete projection on that union. The trees are finite. Take all retained generators and inverses for $T$.
+
+To verify the assertion for a target $R$, start at $P=R\cap A$. A nonempty subset of a nondiscrete projection is nondiscrete, by injectivity of each rational projection. If $R$ avoids $B_P$, step 2 suffices. Otherwise add a place in $R\cap B_P$. It is outside $A$ and the corresponding child exists. At most $m$ additions suffice.
+
+**Where exactness is lost.** Let $S(T)$ consist of the finite primes at which some letter is nonintegral. For any word $w$ on $T$, the rational number $c=\chi(\bar w)-2$ is integral outside $S(T)$. Consequently
+$$
+ \lvert c\rvert_\infty\prod_{p\in S(T)}\lvert c\rvert_p<1
+ \quad\Longrightarrow\quad c=0
+$$
+by the product formula. If the real upper-right entry of $\bar w$ is near $1$, this gives a nonidentity unipotent. Entrywise approximation to $U(1)$ at the real place and every prime of $S(T)$ by the same words would in fact force $U(1)$ itself by applying the formula to entries of $\bar w-U(1)$.
+
+Thus if $H$ has no nonidentity unipotent, for every $T$ supplied by the theorem, $P=\{\infty\}\cup S(T)$ must have discrete $H$-projection or satisfy $|P\setminus A|>m$. In particular, when every finite projection is nondiscrete, taking $A$ to contain the real place forces more than $m$ new denominator primes outside $A$. Raising $m$ and choosing another alphabet does not resolve this dependence. The all-dimensional hypothesis gives the exact transfer in Section 5. Here we have produced arbitrarily good local approximations with a single finite alphabet for each given bound, but no simultaneous product-formula inequality for that alphabet. This is the unresolved implication.
+
+## 7. Two generators per omitted set when all finite projections are nondiscrete
+
+Suppose, in addition, that $H$ has nondiscrete projection to every nonempty finite product. Step 1 above then gives joint density on every such product. In this case a stronger construction gives a quantitative version of Section 6.
+
+**Claim.** For every finite set $A$ of places and $m\ge1$ there are $m+1$ pairs $x_i,y_i$ in $H$ and pairwise disjoint nonempty finite sets $B_i$ of primes outside $A$ such that
+$$
+ \overline{\langle x_i,y_i\rangle}^{\,G_{\mathcal V\setminus B_i}}
+ =
+ \mathrm{SL}_2(\mathbb R)\times\prod_{p\notin B_i}\mathrm{SL}_2(\mathbb Z_p).
+$$
+Here each pair is integral outside its own $B_i$. Consequently $2m+2$ generators, with inverses allowed, suffice for Section 6. In fact any set of places avoiding one $B_i$ works, whether finite or infinite.
+
+**Proof.** At each step put all earlier $B_j$ and all finite places of $A$ in a finite set $P$. By joint density select $x,y$ as follows.
+
+* In the real factor $x$ is elliptic of trace in $(0,1)$ and $y$ moves its fixed point. The subgroup is real dense by using $x$ and $yxy^{-1}$.
+* At each $p\in P$ the two matrices are congruent modulo $p^3$ to the elementary upper and lower shears of parameter one, respectively.
+
+The two shears generate $\mathrm{SL}_2(\mathbb Z/p^k)$ for every $k$. Integral powers supply every parameter, and elimination over the local ring uses only elementary matrices. In particular the chosen pair generates modulo $p^3$. For $k\ge2$, the $p$-th power of $I+p^k B$ is $I+p^{k+1}B$ modulo $p^{k+2}$, also for $p=2$. Thus the entire kernel layer at level $k$ gives the entire next layer. These layers identify with traceless matrices modulo $p$ by taking the coefficient of $p^k$; the upper, lower and diagonal directions lift by shears and $\mathrm{diag}(1+p^k,(1+p^k)^{-1})$. This proves local density in each $K_p$ for $p\in P$.
+
+For joint density in $\prod_{p\in P}K_p$, the prescribed shear pair generates modulo the product of the $p^3$ by Chinese remaindering its powers. If the current simultaneous moduli are $p^{k_p}$ with $k_p\ge3$, choose a word equal at the chosen $p$ to a desired element of the layer $k_p-1$ modulo $p^{k_p}$ and equal to the identity at all other current moduli. Its $p$-th power supplies the desired correction at level $k_p$ while preserving the other moduli. Increase one exponent at a time. This proves joint density.
+
+Choose a cofinite good product $D$ on which the projection is full by strong approximation, disjoint from $P$, discarding all primes $\le 5$ from $D$. Enlarge the finite omitted set outside $P$ so that every remaining $q$ is larger than all primes in $P$. The closure in $D\times\prod_{p\in P}K_p$ is a closed subdirect product. The two factors have no common nontrivial finite continuous quotient. Indeed every nontrivial finite quotient has a simple quotient, and a finite simple continuous quotient of a profinite product comes from a factor. For $q>5$, $K_q$ is perfect by the elementary shear generators and their commutators with $\mathrm{diag}(2,1/2)$. Its only nontrivial finite simple continuous quotient is $\mathrm{PSL}_2(\mathbb F_q)$ by the pro-$q$ kernel and simplicity of that projective group. No prime $p\in P$ contributes this quotient, by the pro-$p$ kernel and the orders of the finite reductions. A proper closed subdirect product of profinite groups would yield a common nontrivial finite continuous quotient by passing to a finite product quotient where the image is proper and applying Goursat's lemma. Hence the compact projection is full on the retained primes. The real factor is independent of the compact projection by step 2 of Section 6.
+
+Take the omitted set for $B_i$, adding a fresh prime outside $P$ if necessary. It avoids $P$ as required. This completes the induction. Any target set with at most $m$ places outside $A$ misses at least one $B_i$.
+
+**Limitation.** An arbitrary number of disjoint choices for the omitted primes does not produce a single word integral at all those primes. Even taking one sequence of words per pair converging to the same rational shear outside its own $B_i$ leaves the denominators at that $B_i$ uncontrolled. If the shear is absent, those denominators must escape every bound. Otherwise the words from that pair would lie in a fixed rational grid in a bounded real region, a finite set.
+
 ## Sources and scope
 
 * [Kourovka Notebook, 21st edition](https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/21tkt-2.pdf#page=155), Problem 19.79, T. Springer, communicated by J.-P. Serre. Compare Problem 15.57, p. 94.
 * [Weak approximation for finitely many places](https://link.springer.com/chapter/10.1007/978-3-030-56694-4_28), used for the open targets.
 * [Mathlib, classification of algebraically closed fields](https://leanprover-community.github.io/mathlib4_docs/Mathlib/FieldTheory/IsAlgClosed/Classification.html), used for specialization in the Lean proof.
 
-This note makes no priority claim. The projective construction and the comparison with free groups are outside the Lean check.
+The [Lean run](https://github.com/ytfv/Actoddorder-leinster/actions/runs/52746714557) checked the theorem statements in Sections 4–5. This note makes no priority claim. The projective construction and the comparison with free groups are outside the Lean check.
