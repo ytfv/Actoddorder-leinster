@@ -219,12 +219,12 @@ lemma small_root {a b : ℤ} (t : Test a b) (hb : b ≠ 0)
     simp [y,hr]
   have le : 0 ≤ y ∧ y < |b| := by
     rw [← Int.natCast_natAbs]
-    exact ⟨Int.ofNat_nonneg _, by exact_mod_cast r.val_lt⟩
+    exact ⟨Int.natCast_nonneg _, Int.ofNat_lt.mpr r.val_lt⟩
   rw [Int.natCast_natAbs,abs_dvd] at h
   by_cases e : 2*y ≤ |b|
   · exact ⟨y, by rwa [abs_of_nonneg le.1], h⟩
   · refine ⟨y-|b|, by rw [abs_of_neg (by omega : y-|b| < 0)]; omega, ?_⟩
-    rw [show (y-|b|)^2-a = y^2-a + |b|*(|b|-2*y) by ring]
+    rw [show (y-|b|)^2-a = y^2-a + |b| * (|b|-2*y) by ring]
     exact dvd_add h (dvd_mul_of_dvd_left (dvd_abs.mpr (dvd_refl b)) _)
 
 end
@@ -261,6 +261,10 @@ theorem descent (P : ℤ → ℤ → Prop) (start : ∃ a b, P a b)
   obtain ⟨an,a1⟩ := excl (swap e)
   have big : 2 ≤ |b| := by
     by_contra bad
+    have l₁ := le_abs_self a
+    have l₂ := neg_le_abs a
+    have l₃ := le_abs_self b
+    have l₄ := neg_le_abs b
     have u : a = -1 := by omega
     have v : b = -1 := by omega
     subst a b
@@ -271,15 +275,15 @@ theorem descent (P : ℤ → ℤ → Prop) (start : ∃ a b, P a b)
     have pp : 2 ≤ (p:ℤ) := by exact_mod_cast hp.two_le
     have pos : 0 < |c| := by omega
     rw [hc,abs_mul,abs_pow,abs_of_nonneg (by omega : 0 ≤ (p:ℤ))] at hle
-    exact (not_lt.mpr hle) (by simpa using
-      mul_lt_mul_of_pos_right (by nlinarith : (1:ℤ) < (p:ℤ)^2) pos)
+    have pp' : (1:ℤ) < (p:ℤ)^2 := by nlinarith
+    exact (not_lt.mpr hle) (by simpa using mul_lt_mul_of_pos_right pp' pos)
   obtain ⟨r,s,c,hc⟩ := small_root (test e) bn sq
-  have lo : |b|*|b| ≤ |r^2-a| := by
+  have lo : |b| * |b| ≤ |r^2-a| := by
     rw [hc,abs_mul]
     exact mul_le_mul_of_nonneg_left (mn c (step r e hc)) (abs_nonneg _)
   have up : |r^2-a| ≤ |r|^2 + |a| := by
     rw [← abs_pow]
-    exact abs_sub _ _
+    simpa only [sub_eq_add_neg,abs_neg] using abs_add_le (r^2) (-a)
   have bound := mul_self_le_mul_self (by positivity) s
   nlinarith
 
@@ -432,7 +436,7 @@ variable {G : Type*} [Group G] {ρ : G →* CM 2}
 variable {X Y : CM 2} {a b c : ℤ}
 
 lemma B_scale (r : ℂ) (X : CM 2) : B (r • X) (r • X) = r^2 * B X X := by
-  simp [T,B, smul_mul_assoc, mul_smul_comm]
+  simp [T,B]
   ring
 
 lemma Pair.replace (e : Pair ρ a b X Y) (nb : b ≠ 0)
@@ -539,7 +543,168 @@ lemma start (h : SpringerProperty G) (hi : Irred ρ) :
   refine ⟨a,b,d • X, f • Y,hd,hf,?_,?_,?_,smul_ne_zero nd nx,smul_ne_zero nf ny,ea,eb⟩
   · simp [tx]
   · simp [ty]
-  · simp [smul_mul_assoc,mul_smul_comm,ort]
+  · simp [ort]
 
 end
 end Springer.Descent
+
+namespace Springer.Descent
+open Matrix
+noncomputable section
+variable {G : Type*} [Group G] {ρ : G →* CM 2}
+
+/-- This matrix has rational trace pairings. It need not be the difference
+    of a group element and the identity. -/
+theorem square_zero (h : SpringerProperty G) (hi : Irred ρ) :
+    ∃ X : CM 2, InAlg ρ X ∧ X ≠ 0 ∧ X*X = 0 := by
+  by_contra no
+  have nz {a b} (e : Params ρ a b) : a ≠ 0 := by
+    obtain ⟨X,Y,p⟩ := e
+    rintro rfl
+    exact no ⟨X,p.ax,p.nx,by rw [p.sq,Int.cast_zero,zero_smul]⟩
+  have sw {a b} (e : Params ρ a b) : Params ρ b a := by
+    obtain ⟨X,Y,p⟩ := e
+    exact ⟨Y,X,p.swap⟩
+  apply descent (Params ρ) (start h hi) sw
+  · intro a b e
+    refine ⟨nz (sw e), ?_⟩
+    rintro rfl
+    obtain ⟨X,Y,p⟩ := e
+    have z : Params ρ 1 0 := p.swap.replace (nz ⟨X,Y,p⟩) 1 1 (Or.inl one_ne_zero) (by norm_num)
+    exact nz (sw z) rfl
+  · intro a b e
+    have na := nz e
+    have nb := nz (sw e)
+    obtain ⟨X,Y,p⟩ := e
+    exact p.test h hi na nb
+  · intro a b c p hp e eq
+    have nb := nz (sw e)
+    obtain ⟨X,Y,d⟩ := e
+    have p0 : (p:ℚ) ≠ 0 := by exact_mod_cast hp.ne'
+    apply d.replace nb (1/p) 0 (Or.inl (one_div_ne_zero p0))
+    rw [eq]
+    push_cast
+    field_simp
+    <;> ring
+  · intro a b c r e eq
+    have nb := nz (sw e)
+    obtain ⟨X,Y,d⟩ := e
+    have b0 : (b:ℚ) ≠ 0 := by exact_mod_cast nb
+    apply d.replace nb ((r:ℚ)/b) (1/b) (Or.inr (one_div_ne_zero b0))
+    have eq' : (r:ℚ)^2 - a = (b:ℚ)*c := by exact_mod_cast eq
+    field_simp
+    linear_combination eq'
+
+#print axioms square_zero
+
+set_option maxHeartbeats 500000 in
+lemma rational_entries (h : SpringerProperty G) (hi : Irred ρ)
+    (X : CM 2) (hx : InAlg ρ X) (hn : X ≠ 0) (hz : X*X = 0) :
+    ∃ τ : G →* CM 2, Equivalent ρ τ ∧ ∀ g i j, ∃ q : ℚ, (q:ℂ) = τ g i j := by
+  have hc : ∃ j, (fun i => X i j) ≠ 0 := by
+    by_contra! e
+    apply hn
+    ext i j
+    exact congrFun (e j) i
+  obtain ⟨j,hj⟩ := hc
+  let v := fun i => X i j
+  have hb : (![-v 1,v 0] : Fin 2 → ℂ) ≠ 0 := by
+    intro e
+    have e₀ := congrFun e 0
+    have e₁ := congrFun e 1
+    simp at e₀ e₁
+    apply hj
+    change v = 0
+    funext i
+    fin_cases i <;> simp [e₀,e₁]
+  obtain ⟨a,ha⟩ := hi v _ hj hb
+  let w := fun i => ρ a i 0 * v 0 + ρ a i 1 * v 1
+  let P : CM 2 := !![v 0,w 0;v 1,w 1]
+  have hp : IsUnit P.det := by
+    apply isUnit_iff_ne_zero.mpr
+    simp [Fin.sum_univ_two] at ha
+    simp [P,w,Matrix.det_fin_two]
+    intro he
+    apply ha
+    linear_combination he
+  let τ := conjugated ρ P hp
+  have he : Equivalent ρ τ :=
+    ⟨P⁻¹,P, Matrix.nonsing_inv_mul _ hp, Matrix.mul_nonsing_inv _ hp, fun _ => rfl⟩
+  let N := P⁻¹ * X * P
+  have ncol (i : Fin 2) : N i 0 = 0 := by
+    have hcol (k : Fin 2) : (X * P) k 0 = 0 := by
+      simpa [Matrix.mul_apply, Fin.sum_univ_two, P, v] using
+        congrArg (fun A : CM 2 => A k j) hz
+    dsimp only [N]
+    rw [mul_assoc,Matrix.mul_apply]
+    simp only [hcol,mul_zero, Finset.sum_const_zero]
+  have conj (A B : CM 2) :
+      P⁻¹*A*P * (P⁻¹*B*P) = P⁻¹*(A*B)*P := by
+    simp only [← mul_assoc]
+    rw [mul_assoc (P⁻¹ * A) P P⁻¹,Matrix.mul_nonsing_inv P hp,mul_one]
+  have nsq : N*N = 0 := by
+    dsimp only [N]
+    rw [conj,hz,mul_zero,zero_mul]
+  have nd : N 1 1 = 0 := by
+    have eq := congrArg (fun A : CM 2 => A 1 1) nsq
+    simpa [Matrix.mul_apply,Fin.sum_univ_two,ncol] using eq
+  have nc : N 0 1 ≠ 0 := by
+    intro z
+    have en : N = 0 := by
+      ext k l
+      fin_cases k <;> fin_cases l <;> simp [ncol,z,nd]
+    apply hn
+    dsimp only [N] at en
+    have e := congrArg (fun A : CM 2 => P*A*P⁻¹) en
+    simp only [← mul_assoc,Matrix.mul_nonsing_inv P hp,one_mul,mul_zero,zero_mul] at e
+    rwa [mul_assoc,Matrix.mul_nonsing_inv P hp,mul_one] at e
+  have act (g : G) (k : Fin 2) : τ (g*a) k 0 = τ g k 1 := by
+    have hcol (l : Fin 2) : (ρ a * P) l 0 = P l 1 := by
+      fin_cases l <;> simp [P, w, Matrix.mul_apply, Fin.sum_univ_two]
+    change (P⁻¹ * ρ (g*a) * P) k 0 = (P⁻¹ * ρ g * P) k 1
+    rw [map_mul,← mul_assoc P⁻¹, mul_assoc (P⁻¹ * ρ g)]
+    simp only [Matrix.mul_apply (P⁻¹ * ρ g), hcol]
+  have low (g : G) : ∃ q : ℚ, (q:ℂ) = N 0 1 * τ g 1 0 := by
+    obtain ⟨q,hq⟩ := (hx.mul (alg_image ρ g)).rat h hi
+    refine ⟨q,?_⟩
+    have e : (N*τ g).trace = (X*ρ g).trace := by
+      change (P⁻¹ * X * P * (P⁻¹ * ρ g * P)).trace = _
+      rw [conj, Matrix.trace_mul_comm _ P, ← mul_assoc, Matrix.mul_nonsing_inv P hp, one_mul]
+    rw [hq,← e]
+    simp [Matrix.trace, Matrix.diag, Matrix.mul_apply, Fin.sum_univ_two, ncol,nd]
+  obtain ⟨c,hc⟩ := low (1*a)
+  rw [act,map_one,Matrix.one_apply_eq,mul_one] at hc
+  have left (g : G) : ∃ q : ℚ, (q:ℂ) = τ g 1 0 := by
+    obtain ⟨q,hq⟩ := low g
+    exact ⟨q/c,by rw [Rat.cast_div,hq,hc,mul_div_cancel_left₀ _ nc]⟩
+  have top (g : G) : ∃ q : ℚ, (q:ℂ) = τ g 0 0 := by
+    obtain ⟨t,ht⟩ := rational_trace h hi (by decide) g
+    obtain ⟨b,hb⟩ := left (g*a)
+    refine ⟨t-b,?_⟩
+    rw [Rat.cast_sub,ht,← he.trace_eq,hb,act]
+    simp [Matrix.trace,Matrix.diag,Fin.sum_univ_two]
+  refine ⟨τ,he,?_⟩
+  intro g k l
+  fin_cases k <;> fin_cases l
+  · exact top g
+  · exact ⟨(top (g*a)).choose, (top (g*a)).choose_spec.trans (act g 0)⟩
+  · exact left g
+  · exact ⟨(left (g*a)).choose, (left (g*a)).choose_spec.trans (act g 1)⟩
+
+end
+end Springer.Descent
+
+namespace Springer
+variable {G : Type*} [Group G]
+
+/-- Under the original representation hypothesis the two-dimensional
+representation has a rational form even before any unipotent has been found. -/
+theorem rational_form (h : SpringerProperty G) {ρ : G →* CM 2} (hi : Irred ρ) :
+    ∃ φ : G →* S, Equivalent ρ (complexify φ) := by
+  obtain ⟨X,hx,hn,hz⟩ := Descent.square_zero h hi
+  obtain ⟨τ,e,r⟩ := Descent.rational_entries h hi X hx hn hz
+  obtain ⟨φ,rfl⟩ := descend_entries h τ r
+  exact ⟨φ,e⟩
+
+#print axioms rational_form
+end Springer
