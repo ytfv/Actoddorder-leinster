@@ -3349,8 +3349,9 @@ def rowMap (ρ : G →* CM 2) : (CM 2 × ℂ) →ₗ[ℂ] (G → ℂ) where
   map_smul' := by
     intro a x
     funext g
-    simp [smul_mul_assoc,mul_add]
+    simp [mul_add]
 
+set_option maxHeartbeats 500000 in
 theorem unbounded (h : SpringerProperty G) (ρ : G →* CM 2) (M : CM 2)
     (r : G → ℚ) (hr : ∀ x, (r x : ℂ) = (M * ρ x).trace)
     (hn : ∃ x, (M * ρ x).trace ≠ M.trace)
@@ -3366,8 +3367,9 @@ theorem unbounded (h : SpringerProperty G) (ρ : G →* CM 2) (M : CM 2)
       map_mul, smul_mul_assoc, Matrix.trace_smul, smul_eq_mul, mul_assoc]
     ring
   have bd (x : G) : ‖(t x : ℚ_[p])‖ ≤ 1 := by
-    simp only [t, Rat.cast_mul, Rat.cast_natCast, Rat.cast_sub, mul_sub, sub_eq_add_neg]
-    apply le_trans (Padic.nonarchimedean _ _)
+    dsimp only [t]
+    rw [Rat.cast_mul, Rat.cast_natCast, Rat.cast_sub, mul_sub, sub_eq_add_neg]
+    refine le_trans (Padic.nonarchimedean _ _) ?_
     rw [norm_neg]
     exact max_le (bound x) (bound 1)
   obtain ⟨x,hx⟩ := hn
@@ -3437,4 +3439,103 @@ theorem unbounded_differences (h : SpringerProperty G) {ρ : G →* CM 2} (hi : 
 #print axioms unbounded_traces
 #print axioms unbounded_differences
 end
+end Springer
+
+namespace Springer.Local
+noncomputable section
+
+lemma bezout_div {A : AddSubgroup ℚ} {a b : ℚ} (ha : a ∈ A) (hb : b ∈ A)
+    (ne : a ≠ 0) : a / ((b/a).den : ℚ) ∈ A := by
+  let q := b/a
+  have hg : Int.gcd q.num (q.den : ℤ) = 1 := by
+    simpa [Int.gcd_def] using q.reduced.gcd_eq_one
+  let r := Int.gcdA q.num (q.den : ℤ)
+  let s := Int.gcdB q.num (q.den : ℤ)
+  have e : (1 : ℤ) = q.num * r + (q.den : ℤ) * s := by
+    simpa [hg, r, s] using Int.gcd_eq_gcd_ab q.num (q.den : ℤ)
+  have eq : (1 : ℚ) = q.num * (r : ℚ) + q.den * (s : ℚ) := by exact_mod_cast e
+  have hd : (q.den : ℚ) ≠ 0 := by exact_mod_cast q.den_ne_zero
+  have hx : 1 / (q.den : ℚ) = (r : ℚ) * q + s := by
+    conv_rhs => rw [← Rat.num_div_den q]
+    field_simp
+    linear_combination eq
+  have hq : q * a = b := div_mul_cancel₀ _ ne
+  change a / (q.den : ℚ) ∈ A
+  rw [← mul_one_div a, hx, mul_add, mul_comm a, mul_assoc, hq, mul_comm a,
+      ← zsmul_eq_mul, ← zsmul_eq_mul]
+  exact A.add_mem (A.zsmul_mem hb r) (A.zsmul_mem ha s)
+
+lemma full_additive (A : AddSubgroup ℚ)
+    (h : ∀ (p : ℕ) [Fact p.Prime] (m : ℕ), 0 < m →
+      ∃ b ∈ A, 1 < ‖(m : ℚ_[p]) * (b : ℚ_[p])‖) : A = ⊤ := by
+  have down (a : ℚ) (ha : a ∈ A) (p : ℕ) (hp : p.Prime) : a / p ∈ A := by
+    by_cases hz : a = 0
+    · simp [hz]
+    let _ : Fact p.Prime := ⟨hp⟩
+    obtain ⟨b,hb,hb'⟩ := h p a.den a.den_pos
+    have dv : p ∣ (b/a).den := by
+      by_contra bad
+      have bound := Padic.norm_rat_le_one (p := p) (q := b/a) bad
+      have hn : (a.den : ℚ) * b = a.num * (b/a) := by
+        have ed : a.num = (a.den : ℚ) * a := by
+          rw [mul_comm]
+          exact (div_eq_iff (show (a.den : ℚ) ≠ 0 by exact_mod_cast a.den_ne_zero)).mp
+            (Rat.num_div_den a)
+        rw [ed, mul_assoc, mul_div_cancel₀ _ hz]
+      have ec := congrArg (fun z : ℚ => (z : ℚ_[p])) hn
+      simp only [Rat.cast_mul, Rat.cast_natCast, Rat.cast_intCast] at ec
+      apply (not_le.mpr hb')
+      rw [ec, norm_mul]
+      exact le_trans (mul_le_mul_of_nonneg_right (Padic.norm_int_le_one _) (norm_nonneg _))
+        (by simpa using bound)
+    obtain ⟨k,hk⟩ := dv
+    have hm := A.nsmul_mem (bezout_div ha hb hz) k
+    rw [nsmul_eq_mul, hk, Nat.cast_mul] at hm
+    have nk : (k : ℚ) ≠ 0 := by
+      have hn := (b/a).den_ne_zero
+      rw [hk] at hn
+      exact_mod_cast right_ne_zero_of_mul hn
+    have np : (p : ℚ) ≠ 0 := by exact_mod_cast hp.ne_zero
+    rwa [show (k : ℚ) * (a / (p*k)) = a / p by field_simp] at hm
+  obtain ⟨a,ha,ha'⟩ := h 2 1 (by decide)
+  have ne : a ≠ 0 := by intro he; simp [he] at ha'
+  have nat (n : ℕ) (hn : 0 < n) : a / n ∈ A := by
+    induction n using Nat.strong_induction_on with
+    | ind n ih =>
+      by_cases e : n = 1
+      · simpa [e] using ha
+      obtain ⟨p, hp, hpn⟩ := Nat.exists_prime_and_dvd e
+      obtain ⟨m, rfl⟩ := hpn
+      have hm : 0 < m := by by_contra! hz; simp [show m = 0 by omega] at hn
+      have lt : m < p * m := by simpa using Nat.mul_lt_mul_of_pos_right hp.one_lt hm
+      have e' : a / ((p*m : ℕ) : ℚ) = a / m / p := by
+        simp only [Nat.cast_mul, div_eq_mul_inv, _root_.mul_inv_rev]; ring
+      rw [e']
+      exact down _ (ih m lt hm) p hp
+  apply top_unique
+  intro x _
+  let q := x/a
+  have hh := A.zsmul_mem (nat q.den q.den_pos) q.num
+  rw [zsmul_eq_mul, ← mul_div_assoc, mul_comm (q.num : ℚ), mul_div_assoc,
+    Rat.num_div_den, show a * q = x from mul_div_cancel₀ _ ne] at hh
+  exact hh
+
+end
+end Springer.Local
+
+namespace Springer
+open Matrix
+variable {G : Type*} [Group G]
+
+/-- Integer linear combinations of the differences give all of ℚ for each
+    fixed nonidentity image element. This is additive generation only. -/
+theorem difference_span (h : SpringerProperty G) {ρ : G →* CM 2} (hi : Irred ρ)
+    (u : G) (hu : ρ u ≠ 1) :
+    AddSubgroup.closure {q : ℚ | ∃ a, (q : ℂ) = (ρ (u*a)).trace - (ρ a).trace} = ⊤ := by
+  apply Local.full_additive
+  intro p _ m hm
+  obtain ⟨a,q,hq,he⟩ := unbounded_differences h hi u hu p m hm
+  exact ⟨q, AddSubgroup.subset_closure ⟨a, hq⟩, he⟩
+
+#print axioms difference_span
 end Springer
