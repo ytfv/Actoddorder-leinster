@@ -1,0 +1,114 @@
+name: Springer independent Wang Lean replay
+on:
+  push:
+    branches: [research/springer-1979-quotient]
+    paths:
+      - '.github/workflows/springer-wang-replay.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    if: github.ref == 'refs/heads/research/springer-1979-quotient'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      LEAN_NUM_THREADS: '2'
+    steps:
+      - name: Fetch exact external public snapshot (no persisted credentials)
+        uses: actions/checkout@v4
+        with:
+          repository: wingsyuyi-satori/math-research
+          ref: ec286a58f6e6c3807c46d1524f4f7ac3c52c6a59
+          path: wang-source
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Independently screen pinned source and construct statement replay
+        working-directory: wang-source/rational-arithmeticity/lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = ec286a58f6e6c3807c46d1524f4f7ac3c52c6a59
+          python3 - <<'PY'
+          import re, json
+          from pathlib import Path
+          assert Path("lean-toolchain").read_text().strip() == "leanprover/lean4:v4.35.0"
+          assert not Path("lakefile.lean").exists()
+          manifest = json.loads(Path("lake-manifest.json").read_text())
+          mathlib = next(p for p in manifest["packages"] if p["name"] == "mathlib")
+          assert mathlib["rev"] == "56a005855ea17e0b0958f73ec801ae140b0a1679"
+          files = list(Path("src").rglob("*.lean")) + list(Path("review").rglob("*.lean")) + [Path("Solution.lean")]
+          assert len(files) == 166
+          forbidden = re.compile(r"\b(?:sorry|admit|sorryAx|axiom|unsafe|native_decide|ofReduceBool|ofReduceNat|implemented_by|extern|initialize|run_cmd|run_tac|axiomsCore)\b|^\s*(?:(?:private|public|noncomputable|protected)\s+)*constants?\b|^\s*(?:#eval|#compile|#run|syntax |macro |elab )", re.M)
+          local = {}
+          for path in files:
+              assert not path.is_symlink()
+              s = path.read_text()
+              assert s.startswith("module\n")
+              code = re.sub(r"--[^\n]*", "", re.sub(r"/-.*?-/", "", s, flags=re.S))
+              assert not forbidden.search(code), ("review source construct", str(path))
+              parts = path.with_suffix("").parts
+              mod = ".".join(parts[1:] if parts[0] in ("src","review") else parts)
+              local[mod] = {q for q in re.findall(r"^(?:public )?(?:meta )?import (?:all )?(\S+)", s, re.M) if not q.startswith("Mathlib.")}
+          seen=set(); todo=["Solution"]
+          while todo:
+              m=todo.pop()
+              if m in seen: continue
+              assert m in local, ("unexpected import",m)
+              seen.add(m); todo.extend(local[m])
+          assert len(seen)==166
+          print("Pinned source preflight: 166 reachable proof modules, no Challenge import, no screened forbidden constructs.")
+          challenge=Path("Challenge.lean").read_text()
+          assert challenge.count("by sorry")==4
+          # Recompile the statement declarations under a fresh namespace,
+          # omitting all four deliberate Challenge theorem holes.
+          source=challenge.split("namespace PaperIV.Registry")[0]
+          source=source.replace("module\n","module\n\npublic import Solution\n",1)
+          source=source.replace("namespace PaperIV.Statement","namespace IndependentWangStatement").replace("end PaperIV.Statement","end IndependentWangStatement")
+          source += '''
+          example : IndependentWangStatement.TheoremA := PaperIV.Registry.pair_entrywise
+          example : IndependentWangStatement.StabilizerTheorem := PaperIV.Registry.pair_stabilizer
+          example : IndependentWangStatement.TheoremB := PaperIV.Registry.dense_entrywise
+          example : IndependentWangStatement.CongruenceTheorem := PaperIV.Registry.dense_congruence
+          #print axioms PaperIV.Registry.pair_entrywise
+          #print axioms PaperIV.Registry.pair_stabilizer
+          #print axioms PaperIV.Registry.dense_entrywise
+          #print axioms PaperIV.Registry.dense_congruence
+          '''
+          Path("IndependentReplay.lean").write_text(source)
+          PY
+      - name: Install official Lean toolchain
+        working-directory: wang-source/rational-arithmeticity/lean
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Obtain pinned Mathlib cache
+        working-directory: wang-source/rational-arithmeticity/lean
+        run: |
+          set -euo pipefail
+          lean --version
+          lake --version
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 56a005855ea17e0b0958f73ec801ae140b0a1679
+      - name: Build actual proof target
+        working-directory: wang-source/rational-arithmeticity/lean
+        run: lake build Solution
+      - name: Kernel-check independent statement and axiom reports
+        working-directory: wang-source/rational-arithmeticity/lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean -DwarningAsError=true IndependentReplay.lean | tee /tmp/wang-replay-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          text=Path("/tmp/wang-replay-axioms.txt").read_text()
+          names={"PaperIV.Registry."+q for q in ("pair_entrywise","pair_stabilizer","dense_entrywise","dense_congruence")}
+          reports=re.findall(r"'([\w.']+)' depends on axioms:\s*\[([^\]]*)\]",text)
+          assert len(reports)==4 and {n for n,_ in reports}==names, reports
+          for name, axioms in reports:
+              actual={a.strip() for a in axioms.split(",")}
+              assert actual=={"propext","Classical.choice","Quot.sound"}, (name,actual)
+          print("PASS: four independently restated theorem types and exactly the three permitted standard axioms.")
+          PY
