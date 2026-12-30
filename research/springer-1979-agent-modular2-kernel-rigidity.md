@@ -62,3 +62,25 @@ B. Klingler, [Character varieties over prime fields and representation rigidity]
 No faithful rational rank-two example with the complete Springer hypothesis and an infinite rank-two modular quotient has been constructed here. Such an example would necessarily be a proper subgroup of \(\mathrm{SL}_2(\mathbb Q)\), since \(\mathrm{PSL}_2(\mathbb Q)\) is simple and an infinite locally finite quotient of \(\mathrm{SL}_2(\mathbb Q)\) cannot exist. Constructing one would itself disprove the quotient conclusion. The direct-product example with a locally finite factor lacks faithful characteristic-zero linearity and isn't a counterexample.
 
 **Remaining gap:** establish a globally nontrivial modular representation with a lift not factoring through its locally finite quotient, or exclude the quotient through new structural information about its dense kernel. The statements above give no such existence or exclusion. The nontrivial-unipotent problem remains open in this investigation.
+
+
+## 6. Necessary condition for the first unramified Witt lift (\(p\ge5\))
+
+A hypothetical lift \(\widehat\pi:H\to\mathrm{GL}_2(W_2(k))\) of \(\pi\) has determinant 1 by perfectness of \(H\). On \(N\), it defines an additive homomorphism
+\[
+ \alpha:N\to\mathfrak{sl}_2(k),\qquad \widehat\pi(n)=I+p[\alpha(n)]
+\]
+where brackets indicate any entrywise Witt lifts. This homomorphism factors through \(N/[N,N]N^p\), and is equivariant for conjugation by \(H\), with the target action \(\operatorname{Ad}\pi(h)\). Moreover, it must be nonzero. Otherwise the lift factors through \(L\), splitting the reduction map \(\mathrm{SL}_2(W_2(k))\to L\). This map does not split for \(p\ge5\): the order-\(p\) element \(u=I+e_{12}\) has only lifts of order \(p^2\). Set \(U=I+e_{12}\) over \(W_2(k)\) and write any lift as \(A=U+pB\). Then
+\[
+ A^p = U^p+p\sum_{i=0}^{p-1}U^i B U^{p-1-i}
+      = I+p e_{12}\ne I.
+\]
+For the sum modulo \(p\), use \(U^i=I+i e_{12}\) and \(U^{p-1-i}=I+(p-1-i)e_{12}\). Every coefficient sum is a sum of a polynomial in \(i\) of degree at most 2, all of which vanish in characteristic \(p\ge5\).
+
+In fact \(\alpha\) would have to be surjective. The adjoint module \(\mathfrak{sl}_2(k)\) is irreducible even as an \(\mathbb F_p[L]\)-module. To see this, let \(V\) be a nonzero invariant additive subgroup, and write \(X=\begin{pmatrix}a&b\\c&-a\end{pmatrix}\in V\setminus\{0\}\). Conjugate by the Weyl element or by \(F(1)\) if necessary to arrange \(c\ne0\). For each \(t\in k\),
+\[
+ (\mathrm{Ad}E(t)+\mathrm{Ad}E(-t)-2)X=-2c t^2 e_{12}\in V.
+\]
+Every element of \(k\) is a difference of two squares (characteristic odd), so \(k e_{12}\subset V\). Weyl conjugation gives \(k e_{21}\subset V\), and conjugation by \(E(1)\) then yields all traceless diagonal matrices. Therefore \(V=\mathfrak{sl}_2(k)\).
+
+Consequently, a first Witt lift would require a surjective \(L\)-equivariant map \(N/[N,N]N^p\to\mathfrak{sl}_2(k)\) and would be onto the full \(\mathrm{SL}_2(W_2(k))\). In particular, if \(N\) were perfect, it could never lift even to depth 2. This is a necessary condition rather than sufficient: the equivariant map must also have the transgression class of the Witt extension in group cohomology. Neither the complex rigidity of \(H\) nor the finite-orbit result above proves \(N\) perfect or forces or excludes the required equivariant elementary abelian quotient. This identifies an exact additional obstruction to modular lifting without presuming that the original rational representation is integral at \(p\).
