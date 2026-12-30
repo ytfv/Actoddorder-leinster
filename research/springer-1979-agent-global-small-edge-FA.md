@@ -139,3 +139,28 @@ For each finitely generated rational NIU subgroup \(K\), every small subgroup of
 It would be invalid to apply that theorem directly to all of \(H\). Its main global theorem requires finite generation (or finite generation relative to a finite collection of elliptic subgroups). Its Extended Scott Lemma 2.1 requires a direct system of **epimorphisms** of finitely generated groups and compatible equivariant maps not increasing edge stabilizers; the actual exhaustion of \(H\) is by injections. Nor does the existence of a small splitting at each stage ensure that one fixed core element is moved in a compatible splitting. The free-action case in §6 was excluded precisely because the local classification yields residual freeness, to which the independently proved fixed-core pinning obstruction applies.
 
 **Additional status:** global small simplicial actions and free projective real-tree actions are excluded; piecewise-stable small actions reduce to trivial arc stabilizers. A general nonfree small real-tree action with trivial arc stabilizers, or a merely stable but not known piecewise-stable action of the infinitely generated group, is not excluded by these arguments.
+
+
+## 8. Finite-stage root-adjunction detector, beyond maximal cyclic edges
+
+One further trace-variation criterion addresses a nonmaximal edge embedding in finite stages, relevant to free higher-rank tree hierarchies.
+
+**Proposition.** Suppose
+\[
+ K=F_r*_{\langle u\rangle=\langle z^m\rangle}\langle z\rangle,
+ \qquad 1\ne u\in F_r,\quad m\ge2,
+\]
+admits a faithful rational torsion-free NIU representation in \(\mathrm{SL}_2(\mathbb Q)\). Then the trace of every nonidentity \(h\in K\) is nonconstant on some irreducible component of \(\operatorname{Hom}(K,\mathrm{SL}_2(\mathbb C))\). In particular full-Springer stage pinning excludes a cofinal family of such stages.
+
+**Proof.** The representation variety consists of pairs \((\sigma,Z)\) with \(\sigma:F_r\to\mathrm{SL}_2(\mathbb C)\) and \(Z^m=\sigma(u)\). Over the Zariski-open subset \(X\subset\mathrm{SL}_2(\mathbb C)^r\) where \(\sigma(u)\) is regular semisimple (trace not \(\pm2\)), projection to \(X\) is a finite étale cover of degree \(m\). To verify this, pass to the finite étale cover ordering the two eigenvalues \(\lambda,\lambda^{-1}\) of \(\sigma(u)\). Every root commutes with \(\sigma(u)\) and is diagonal in its eigenspaces; let its eigenvalues be \(\mu,\mu^{-1}\) with \(\mu^m=\lambda\). The equation for \(\mu\) is finite étale in characteristic zero, and the root matrix is recovered algebraically by
+\[
+ Z=\mu\frac{\sigma(u)-\lambda^{-1}I}{\lambda-\lambda^{-1}}
+   +\mu^{-1}\frac{\sigma(u)-\lambda I}{\lambda^{-1}-\lambda}.
+\]
+The ordered-eigenvalue description descends, yielding the assertion. Since \(X\) is smooth and irreducible, each irreducible component of this finite étale cover is open and closed and maps surjectively to \(X\). The component containing the faithful rational NIU inclusion is among them, because \(u\) has infinite order and is semisimple with distinct eigenvalues.
+
+Choose representations of \(F_r\) into \(\mathrm{SU}(2)\) tending to the trivial representation, with \(\sigma(u)\ne\pm I\). Such representations exist arbitrarily close to trivial: if the nontrivial word \(u\) were identically identity in an open \(\mathrm{SU}(2)^r\)-neighborhood, real analytic continuation on this connected compact group would force the word map to be identically identity on \(\mathrm{SU}(2)^r\), hence on the complex algebraic group by Zariski density, contrary to a Schottky specialization. Shrinking around trivial also excludes \(-I\).
+
+Over each chosen representation select a root on the specified surjective irreducible component. Every such root lies in \(\mathrm{SU}(2)\), because it commutes with the regular unitary \(\sigma(u)\), is diagonalizable in its unitary eigenbasis, and its two eigenvalues have absolute value 1. Compactness yields a subsequence of roots converging to \(Z_*\), with \(Z_*^m=I\). The resulting limiting representation kills \(F_r\) and sends \(z\) to a finite-order matrix, so sends every group element to a finite-order matrix. In contrast the original faithful torsion-free NIU representation takes any \(h\ne1\) to a semisimple infinite-order matrix, whose trace cannot be the trace of a determinant-one finite-order matrix (the trace determines the unordered pair of eigenvalues). Thus the trace of \(h\) differs between the faithful representation and this limit in the closure of the same irreducible component; a regular function constant on a component is constant on its closure. \(\square\)
+
+This includes the nonorientable genus-three surface presentation \(\langle a,b,z\mid[a,b]=z^2\rangle\), if a faithful rational torsion-free NIU realization of it were available (none has been constructed in this investigation). It improves the maximal-cyclic bending criterion for this root-adjunction class: no maximality on the cyclic vertex side, no free-residual assumption, and no restriction on the chosen nonidentity core element. It does not automatically extend to iterated root adjunctions over arbitrary bases (in particular, a limit of several torsion roots need not have finite group image), nor does it construct such a hierarchy for the actual arithmetic stages.
