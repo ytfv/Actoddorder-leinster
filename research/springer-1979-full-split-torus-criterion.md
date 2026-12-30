@@ -40,3 +40,14 @@ Then q(1)=y0, q(-1)=-y0, and q'(1)=2k+y0=F'(1)/(2y0). The last equality follows 
 Therefore (r(s),q(r(s))) is a rational point on the quartic. As s→0, A,C→0 while B,D fixed nonzero, hence k→-D/2, y0→D, L→-D²/4 and r(s)→3. In particular for all sufficiently small nonzero s, r(s) exists and is nonzero, r(s)²>4, and g(s r(s)²), g(s) are finite and nonzero (they approach b/d). The equation proves g(s r(s)²)/g(s) is a nonzero rational square. Since D(Q) scales by r(s)², x1=s r(s)² belongs to the same original square class in Ω. Repeat the construction starting at x1 to obtain x2=x1 r(x1)². Because x1→0 with s, all the same limiting estimates hold and |s|<|x1|<|x2|, with all three points in the same original square class and all three images under g in the same target square class. This contradicts the preceding rational-function identity.
 
 Thus the full rational split torus cannot occur in proper H. This result relies only on the previously proved abelian rational-stabilizer dichotomy, not Wang. It does not show a split torus exists in H or that the intersection is full. In particular replacing full torus by one cyclic semisimple group does not give the freedom to scale s by arbitrary squares r(s)²; no such extension is asserted.
+
+
+## Why the square-torus extension is not yet proved
+
+If the hypothesis is weakened to D((Q^×)^2)⊆H, its projective orbits are rational fourth-power classes, not square classes. Thus the matching formula is constant only on fourth-power classes. For the same fixed generic g and source s, the corresponding overlap problem becomes
+
+    v^4 = K(Au^4+B)/(Cu^4+D).
+
+When A,B,C,D nonzero and AD≠BC, this is a cyclic degree-four cover of the u projective line, ramified with index four at each of the four simple zeros and four simple poles of the right side (over an algebraic closure). Riemann-Hurwitz gives 2g−2=4(−2)+8(4−1)=16, so genus 9. The quartic tangent method above only guarantees a square ratio, and does not supply rational points on this fourth-power curve. Merely finding many x in one square class does not justify transferring the matching formula to their fourth-power classes or even place them in Ω. Likewise a finite-index diagonal subgroup would require actual scalings from that subgroup, which are not provided by the residual rational root r(s).
+
+This geometric obstruction is a limitation of the particular fixed-g construction, not an impossibility theorem for square-torus arithmeticity. Neither the square-torus criterion nor the general 19.79 problem is solved.
