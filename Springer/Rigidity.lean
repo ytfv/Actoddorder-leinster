@@ -464,7 +464,7 @@ theorem quotient_iff_near_tests (h : SpringerProperty G) {ρ : G →* CM 2} (hi 
   · rintro ⟨u,a,hu,ha⟩
     refine ⟨u,a,fun E ε hε => ⟨id,⟨rfl,fun p _ => map_mul ρ _ _⟩, ?_, ?_⟩⟩
     · simpa [hu] using hε
-    · simpa [ha] using hε
+    · simpa only [id_eq, ha, sub_self, norm_zero] using hε
   · rintro ⟨u,a,test⟩
     obtain ⟨E,hE⟩ := finite_rigidity h hi {u,a,u*a}
     have close (ε : ℝ) (hε : 0 < ε) :
@@ -517,16 +517,19 @@ theorem witness_spec (X P : M) (hx : X.det = 1) (hne : X.trace ≠ 2)
     simp [middle, Matrix.det_fin_two]
     <;> field_simp
     <;> ring
-  constructor
-  · unfold witness
-    rw [Matrix.det_mul, Matrix.det_mul, Matrix.det_mul, hb, Matrix.det_nonsing_inv,
-      Matrix.det_nonsing_inv]
-    field_simp
-  · rw [← Matrix.trace_sub, ← sub_one_mul]
+  have hp' := Matrix.nonsing_inv_mul P (isUnit_iff_ne_zero.mpr hp)
+  have he : (X-1) * witness X P b t = P * middle (X-1).det b t * P⁻¹ := by
     unfold witness
-    rw [← mul_assoc, Matrix.mul_nonsing_inv _ (isUnit_iff_ne_zero.mpr ha), one_mul,
-      Matrix.trace_mul_comm, ← mul_assoc,
-      Matrix.nonsing_inv_mul P (isUnit_iff_ne_zero.mpr hp), one_mul]
+    rw [← mul_assoc, Matrix.mul_nonsing_inv _ (isUnit_iff_ne_zero.mpr ha), one_mul]
+  constructor
+  · have hc := congrArg Matrix.det he
+    rw [Matrix.det_mul, Matrix.det_mul, Matrix.det_mul, hb] at hc
+    have hu := congrArg Matrix.det hp'
+    rw [Matrix.det_mul, Matrix.det_one] at hu
+    apply mul_left_cancel₀ ha
+    linear_combination hc + (X-1).det * hu
+  · rw [← Matrix.trace_sub, ← sub_one_mul, he, Matrix.trace_mul_comm, ← mul_assoc,
+      hp', one_mul]
     simp [middle, Matrix.trace, Matrix.diag, Fin.sum_univ_two]
 
 #print axioms neg_square
