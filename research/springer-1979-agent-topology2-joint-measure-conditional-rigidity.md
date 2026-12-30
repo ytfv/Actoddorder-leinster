@@ -155,3 +155,46 @@ Now the weighted projective action R_s(g) on κ in §2 is ordinary pushforward f
 If β has a nonzero absolutely continuous component on E, normalize that restricted component to a probability. It is H-quasi-invariant: both β and ν_A are quasi-invariant, their Lebesgue AC/singular decomposition is respected by H, and E is invariant modulo null sets by the cardinality property. The ordinary-kernel obstruction applies and contradicts the existence of η. This proves the theorem.
 
 This leaves truly diffuse or infinitely atomic conditional laws possible. In particular it does not imply absolute continuity of the joint measure when both marginals happen to be nonatomic. It does establish a precise singularity criterion for finite-atomic conditional data without any factorization assumption. The exact finite-coordinate rigidity of §2 and the bounded-density obstruction of §1 remain different, complementary constraints.
+
+
+## 6. Full-support conditional rigidity on the AC complementary part
+
+The previous ordinary-kernel argument has a stronger support-space consequence. Let C_y=supp κ_y, a nonempty closed subset of compact B_p. This is a measurable map to the compact hyperspace of nonempty closed subsets with its Hausdorff topology (whether C_y meets an open set is determined by whether κ_y assigns it positive mass). The weighted action does not change support except by the ordinary projective point action, so C_{h_A y}=h_p C_y.
+
+Suppose β≪ν_A, and let σ be the law of C_y. For the complement-small p-unbounded sequence of §5, Lusin and source equivariance give (h_{n,p})_*σ→σ weakly, now on the compact hyperspace. If α,γ are the subsequence attractor and repeller, any closed C not containing γ is compactly separated from γ. Uniform convergence of h_{n,p} away from γ gives h_{n,p} C→{α} in Hausdorff distance. Testing continuous functions in shrinking neighborhoods of the singleton {α} in the hyperspace and using Fatou therefore gives
+
+    σ({ {α} }) ≥ σ({ C : γ∉C }).
+
+The left side is zero, since singleton support would be a conditional law with exactly one atom, ruled out by §5. Thus γ belongs to C_y almost surely. For each h∈H run the same argument on hh_nh⁻¹, whose complementary projection still tends to identity and whose repeller is h_pγ. Countability and dense local projection give that C_y contains a countable dense subset almost surely. As C_y is closed, **C_y=B_p for β-a.e. y**.
+
+As before, if β is not globally AC, apply to its AC component. Hence any region of proper closed inside support lies in the singular complementary component. In particular a finite-coordinate support restriction cannot survive an AC complementary marginal. Full support does not imply atomlessness or equivalence of the conditional measures to visual probability.
+
+## 7. Continuous conditional densities force the full visual product, without finite-coordinate dependence
+
+This is an analytic regularity alternative to the exact finite-coordinate theorem of §2.
+
+**Theorem.** Assume β≪ν_A and for β-a.e. y the inside conditional κ_y has a continuous density k_y on B_p relative to ν_p. Then μ=ν_p×ν_A and every spectral radius equals one. No finite-coordinate dependence, uniform positive lower bound, or continuity in y is assumed.
+
+We prove the needed local asymptotic of the projective weighted action. Put t=log p and a=t−s_p∈[0,t/2]. For a local g and κ=kν_p, the probability R_{s_p}(g)κ has density proportional to
+
+    k(g⁻¹x) exp(a b_x(g o))
+
+with respect to ν_p, by visual covariance. Let g_n be a Cartan subsequence with d_n=d(o,g_n o)→∞, attracting direction α=lim g_n o and repelling direction γ=lim g_n⁻¹ o. Let k_n(x) be the common prefix length of [o,g_n o] and the ray to x. The Busemann value is 2k_n(x)−d_n. For x≠α, k_n(x) eventually equals the common-prefix length k_α(x) with the ray to α. Also g_n⁻¹ x→γ off α.
+
+Fix any continuous density k satisfying k(γ)>0. If 0≤a<t/2, after multiplying the unnormalized density by e^(a d_n) (which does not change normalized probabilities) it becomes
+
+    k(g_n⁻¹x) exp(2a k_n(x)).
+
+These densities converge pointwise off α to k(γ)exp(2a k_α(x)), and are uniformly integrable: the tail of the k_n-prefix distribution gives the bound C||k||∞ Σ_{j≥L}exp((2a−t)j) for the integral over k_n≥L, tending to zero uniformly in n. Thus they converge in L¹, and normalize to the probability η_{a,α} whose density is proportional to exp(2a k_α(x)). The scalar k(γ) cancels. For a=0 the limit is ν_p; if a>0, different α give different probabilities, as seen from their densities on shrinking cylinders about α and a distinct α'.
+
+If a=t/2, the scaled densities instead have mass growing at least linearly in d_n. Choose a cylinder of depth C about γ where k≥c>0 by continuity. For n sufficiently large, every x with k_n(x)≤d_n−C (increase C by one if needed) has g_n⁻¹x in that cylinder: the common prefix length of g_n⁻¹x with [o,g_n⁻¹o] is d_n−k_n(x), by the Busemann cocycle. On each such prefix level j, the visual mass is comparable to p^(−j), while the exponential factor exp(2a j) equals p^j. The total scaled integral is therefore ≥c'(d_n−C). Outside any fixed cylinder about α the scaled integral is bounded (only finitely many prefix levels occur there for all large n). After normalization the measures converge weakly to δ_α. This is the universal limit η_{a,α} in the endpoint case, again different for different α.
+
+Return to the disintegration. As in §5 choose h_n∈A, complement→1 and inside-p unbounded, and a Cartan subsequence with directions α,γ. For β-a.e. y with k_y(γ)>0, the preceding local asymptotic gives
+
+    R_s(h_{n,p})κ_y → η_{a,α}.
+
+The condition k_y(γ)>0 is measurable: evaluate the continuous density at γ by the limit of conditional-mass/visual-mass ratios on shrinking γ-cylinders. No uniformity over y is required. Meanwhile Lusin on the AC complementary source gives κ_{h_n,A y}→κ_y in β-probability; conditional equivariance identifies the left side with the weighted action. On the qualifying region, the pointwise limit then forces κ_y=η_{a,α} a.e.
+
+Run the same proof for every conjugate hh_nh⁻¹, with pair h_pα,h_pγ, and use countability of H to discard one common null set. For each remaining y, the continuous nonnegative density k_y is positive on some nonempty open set (its integral is one; §6 moreover supplies full support). By local density and transitivity on ordered distinct projective pairs, there are two h∈H sending γ into that positive set while sending α to distinct points. Both corresponding identities hold at y. If a>0 the universal limit measures for those distinct attractors differ, contradiction. Therefore a=0, i.e. s_p=t_p. In that case choose just one qualifying conjugate; its universal limit is ν_p, so κ_y=ν_p for β-a.e. y. The measure factors across the inside-p / complementary split, and §2's final normalized-covariance argument forces β=ν_A and all complementary exponents full as well.
+
+Thus AC of the complementary marginal together with continuous conditional inside densities is sufficient even for genuinely infinite-coordinate conditional dependence. It is much stronger than mere global AC, which only supplies measurable local densities and need not provide their values or regularity at the Cartan repellers. The explicit sparse half-exponent AC model of §3 (lacking the requisite Springer density conditions) also illustrates why measurable densities can behave quite differently from this regular case.
