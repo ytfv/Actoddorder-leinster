@@ -1,5 +1,17 @@
 # Springer 19.79: research checkpoint (2026-12-30, 06:39 UTC)
 
+## MAJOR update, 07:14 UTC — independently verified arithmeticity bridge
+
+**The remaining mathematical gap is now exactly one nonidentity unipotent in the rational image H of the unique irreducible two-dimensional representation.**
+
+Independent replay of Ziheng Wang's revised formal development at pinned external commit ec286a58f6e6c3807c46d1524f4f7ac3c52c6a59, repository wingsyuyi-satori/math-research, rational-arithmeticity/lean, PASSED: GitHub Actions run 52698324153, job 163091354567. Full Solution build (4383 jobs) and independent fresh namespace restatement of all four actual Challenge propositions checked successfully. Axiom reports for pair_entrywise, pair_stabilizer, dense_entrywise, dense_congruence all exactly propext, Classical.choice, Quot.sound. No sorryAx. Workflow .github/workflows/springer-wang-replay.yml at 196883bb34490e3c1700aecf78cc7072be9d3c29. This is a formal kernel replay, not merely trusting author's audit. Our separate `Springer/WangBridge.lean` took the literal Wang entrywise proposition as an explicit hypothesis and proved top_of_all_primes / top_of_wang; CI 52699582196 also standard axioms only. Mathematical application: H no nontrivial finite quotients implies every prime unbounded (otherwise invariant Z_(p)-lattice and finite congruence quotients); real density follows from Zariski density and absence finite quotients; Wang supplies congruence arithmeticity over S=unboundedPrimes=all primes. Ring Q has trivial ideal congruence condition for every element, so H=SL₂(Q). The actual existence of the unipotent from uniqueness is still unproved: do NOT report Springer 19.79 solved.
+
+Fixed equation-transfer target also independently checked: `Springer/EquationIsolation.lean` run 52699084335, commit 7f0c1a58b4993c1bae19fd864eff67d8b6cc4103, `nontrivial_trace_two_of_eight_transfer` (four equations, twelve unknowns, arbitrary fixed nonidentity h). The condition transfers a specific ambient solution involving x conjugate to x⁴,x⁹,x²⁵ and h a product of eight alternating conjugates of x and x⁻¹. It implies x≠I and trace2; proof of the transfer from the Springer hypothesis remains missing. Generic full-category equivalence does not imply such transfer: explicit rational amalgam of two SL₂(Q) copies over SL₂(Z), generating a nonfaithful-natural-rank-two countermodel with a homogeneous quasimorphism, e288c8e4f8f8273ca32774c77fb06f562bb5e528. Full completion counterexamples and exact truncation lift obstruction are in `springer-1979-agent-character-hopf-completion.md` e342629bf5602ca56cb8963d0f7b2d64d6d7778f.
+
+**Priority now:** exclude Zariski-dense rational NIU H with no finite quotients and exactly one irrep of every dimension, exploiting full uniqueness. Previous conditional arithmeticity worries below are superseded by replay. Avoid further searching cyclic unipotent root case unless a new general argument requires it. The third STAR finite candidate remains only an intermediate observation.
+
+
+
 **Status: unresolved.** None of the conditional lemmas, finite searches, or family exclusions below constitutes a proof or counterexample to the general question. The original assumption is uniqueness up to isomorphism of an irreducible abstract complex representation in each positive dimension. The target is a quotient isomorphic to SL₂(Q).
 
 ## Exact target and structural reductions
