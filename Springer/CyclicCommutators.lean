@@ -5,7 +5,7 @@ import Mathlib
 
 Exact trace recurrence, its factorization, powered scalar calculation, and
 the abstract depth descent used in the rational commutator-chain argument.
-The actual p-adic valuation bridge is not formalized here.
+The direct rational chain theorem is proved via 2-adic valuation descent and a polynomial commutation argument.
 -/
 
 namespace Springer.CyclicCommutators
@@ -477,7 +477,179 @@ theorem rational_chain_eventually_integral (A : ℕ → S)
   rw [e]
   exact v2_add_nonneg (hN i hi) (by rw [v2_two]; decide)
 
+/-- Two consecutive instances of the recurrence force zero mod two. -/
+theorem mod_two_recurrence_zero (z : ℕ → ZMod 2)
+    (h : ∀ i, z i = z (i+1)*(z (i+1)-z (i+2)^2-4*z (i+2))) :
+    ∀ i, z i = 0 := by
+  have local_test : ∀ a b c d : ZMod 2,
+      a = b*(b-c^2-4*c) → b = c*(c-d^2-4*d) → a = 0 := by decide
+  intro i
+  have e : z (i+1) = z (i+2)*(z (i+2)-z (i+3)^2-4*z (i+3)) := by
+    simpa [Nat.add_assoc] using h (i+1)
+  exact local_test _ _ _ _ (h i) e
+
+/-- Integral 2-adic recurrence values vanish, directly, without a
+trace-ring closure argument. -/
+theorem padic_recurrence_zero (y : ℕ → ℤ_[2])
+    (h : ∀ i, y i = y (i+1)*(y (i+1)-y (i+2)^2-4*y (i+2))) :
+    ∀ i, y i = 0 := by
+  have hz := mod_two_recurrence_zero (fun i => PadicInt.toZMod (y i)) (by
+    intro i
+    simpa only [map_mul, map_sub, map_pow, map_ofNat] using
+      congrArg PadicInt.toZMod (h i))
+  have heven (i : ℕ) : (2 : ℤ_[2]) ∣ y i := by
+    have e := hz i
+    change PadicInt.toZMod (y i) = 0 at e
+    rw [← RingHom.mem_ker, PadicInt.ker_toZMod,
+      PadicInt.maximalIdeal_eq_span_p, Ideal.mem_span_singleton] at e
+    exact e
+  have hdiv : ∀ n i : ℕ, (2 : ℤ_[2])^n ∣ y i := by
+    intro n
+    induction n with
+    | zero => intro i; simp
+    | succ n ih =>
+      intro i
+      rw [factored_recurrence y h i, pow_succ]
+      exact dvd_mul_of_dvd_left
+        (mul_dvd_mul (dvd_neg.mpr (ih (i+1))) (heven (i+2))) _
+  intro i
+  apply PadicInt.ext_of_toZModPow.mp
+  intro n
+  rw [← sub_eq_zero, ← map_sub, ← RingHom.mem_ker,
+    PadicInt.ker_toZModPow, Ideal.mem_span_singleton]
+  simpa using hdiv n i
+
+/-- Every rational direct recurrence is zero: first pass to an integral
+tail, then use the internal 2-adic recurrence, and propagate backwards. -/
+theorem rational_recurrence_zero (y : ℕ → ℚ)
+    (h : ∀ i, y i = y (i+1)*(y (i+1)-y (i+2)^2-4*y (i+2))) :
+    ∀ i, y i = 0 := by
+  obtain ⟨N,hN⟩ := eventually_integral y h
+  let z : ℕ → ℤ_[2] := fun i => ⟨(y (N+i) : ℚ_[2]),
+    (Padic.norm_le_one_iff_val_nonneg _).2 (by
+      rw [Padic.valuation_ratCast]
+      exact hN _ (by omega))⟩
+  have hz (i : ℕ) :
+      z i = z (i+1)*(z (i+1)-z (i+2)^2-4*z (i+2)) := by
+    apply PadicInt.coe_inj.mp
+    have e := congrArg (fun q : ℚ => (q : ℚ_[2])) (h (N+i))
+    simpa [z, Nat.add_assoc] using e
+  have ht (i : ℕ) : y (N+i) = 0 := by
+    have e := congrArg (fun q : ℤ_[2] => (q : ℚ_[2]))
+      (padic_recurrence_zero z hz i)
+    change (y (N+i) : ℚ_[2]) = 0 at e
+    exact_mod_cast e
+  have back (i n : ℕ) : y (i+n) = 0 → y i = 0 := by
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      intro hzero
+      apply ih
+      have e : y (i+n+1)=0 := by simpa [Nat.add_assoc] using hzero
+      rw [h (i+n), e, zero_mul]
+  intro i
+  apply back i N
+  rw [Nat.add_comm]
+  exact ht i
+
 end TwoAdic
+
+section TraceTwoPair
+open Matrix
+
+/-- Two determinant-one matrices of trace two whose product has trace two
+commute. This is a direct rational polynomial argument. -/
+theorem trace_two_pair_commute (A B : S)
+    (hA : A.val.trace = 2) (hB : B.val.trace = 2)
+    (hAB : (A*B).val.trace = 2) : A*B = B*A := by
+  have hA' : A 0 0+A 1 1=2 := by
+    simpa [Matrix.trace, Matrix.diag, Fin.sum_univ_two] using hA
+  have hB' : B 0 0+B 1 1=2 := by
+    simpa [Matrix.trace, Matrix.diag, Fin.sum_univ_two] using hB
+  have aD : A 1 1 = 2-A 0 0 := by linarith
+  have bD : B 1 1 = 2-B 0 0 := by linarith
+  let a := A 0 0-1
+  let b := A 0 1
+  let c := A 1 0
+  let d := B 0 0-1
+  let e := B 0 1
+  let f := B 1 0
+  have hNa : a^2+b*c=0 := by
+    dsimp [a,b,c]
+    have h : A 0 0*A 1 1-A 0 1*A 1 0=1 := by
+      simpa only [Matrix.det_fin_two] using A.property
+    rw [aD] at h
+    linear_combination -h
+  have hNb : d^2+e*f=0 := by
+    dsimp [d,e,f]
+    have h : B 0 0*B 1 1-B 0 1*B 1 0=1 := by
+      simpa only [Matrix.det_fin_two] using B.property
+    rw [bD] at h
+    linear_combination -h
+  have hAB' : A 0 0*B 0 0+A 0 1*B 1 0+
+      (A 1 0*B 0 1+A 1 1*B 1 1)=2 := by
+    simpa [Matrix.SpecialLinearGroup.coe_mul, Matrix.trace, Matrix.diag,
+      Matrix.mul_apply, Fin.sum_univ_two] using hAB
+  have ht : 2*a*d+b*f+c*e=0 := by
+    dsimp [a,b,c,d,e,f]
+    rw [aD,bD] at hAB'
+    linear_combination hAB'
+  have hae : (a*e-b*d)^2=0 := by
+    linear_combination e^2*hNa+b^2*hNb-b*e*ht
+  have haf : (a*f-c*d)^2=0 := by
+    linear_combination f^2*hNa+c^2*hNb-c*f*ht
+  have hbf : (b*f-c*e)^2=0 := by
+    linear_combination (b*f+c*e-2*a*d)*ht-4*e*f*hNa+4*a^2*hNb
+  have sqzero (q : ℚ) (hq : q^2=0) : q=0 := by
+    rw [pow_two, mul_eq_zero] at hq
+    exact hq.elim id id
+  have hae' := sqzero _ hae
+  have haf' := sqzero _ haf
+  have hbf' := sqzero _ hbf
+  dsimp [a,b,c,d,e,f] at hae' haf' hbf'
+  apply Subtype.ext
+  ext i j
+  change (A.val*B.val) i j = (B.val*A.val) i j
+  fin_cases i <;> fin_cases j <;>
+    simp only [Matrix.mul_apply, Fin.sum_univ_two, aD, bD]
+  · linear_combination hbf'
+  · linear_combination 2*hae'
+  · linear_combination -2*haf'
+  · linear_combination -hbf'
+
+/-- Complete direct overlapping-chain theorem over the rational
+special linear group. This is not a claim about arbitrary perfect groups
+or the full Springer quotient problem. -/
+theorem rational_direct_chain_trivial (A : ℕ → S)
+    (hA : ∀ i, A i = comm (A (i+1)) (A (i+2))) :
+    ∀ i, A i = 1 := by
+  have hzero := rational_recurrence_zero (fun i => (A i).val.trace-2)
+    (excess_recurrence (fun i => (A i).val.trace) (rational_trace_law.chain_trace A hA))
+  have ht (i : ℕ) : (A i).val.trace=2 := by
+    have he := hzero i
+    linarith
+  intro i
+  have hh : A (i+1) = comm (A (i+2)) (A (i+3)) := by
+    simpa [Nat.add_assoc] using hA (i+1)
+  have hp : (A (i+1)*A (i+2)).val.trace =
+      (A (i+2)).val.trace*((A (i+1)).val.trace-1) := by
+    rw [hh]
+    exact rational_trace_law.comm_left _ _
+  have hp2 : (A (i+1)*A (i+2)).val.trace=2 := by
+    rw [ht, ht] at hp
+    norm_num at hp ⊢
+    exact hp
+  have hc := trace_two_pair_commute (A (i+1)) (A (i+2)) (ht _) (ht _) hp2
+  rw [hA i]
+  unfold comm
+  rw [hc]
+  group
+
+end TraceTwoPair
+
+#print axioms rational_recurrence_zero
+#print axioms trace_two_pair_commute
+#print axioms rational_direct_chain_trivial
 
 #print axioms v2_cancel
 #print axioms rational_chain_eventually_integral
