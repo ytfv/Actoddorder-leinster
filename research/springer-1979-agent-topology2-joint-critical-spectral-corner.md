@@ -140,3 +140,37 @@ This is a canonical type of product conformal-density existence result; it does 
 We now know an actual common positive joint critical eigenray and corresponding H-multiconformal probability always exist in this branch. Therefore proving existence of an unbounded common eigenfunction alone cannot solve the gap; previous critical-transience obstructions exclude only ground-state/martin-recurrent or finite-rank stabilizing behavior, not such a generalized eigenvector.
 
 A useful new conditional target is to show this product conformal measure must be equivalent to a visual product measure, or that the jointly critical eigenfunction spans a finite-dimensional H-translation module on a suitable product vertex space, or that its Doob transform has an additional recurrence stronger than the mixtures above (e.g. a suitable multiparameter recurrence). None follows merely from the corner relation. In particular positivity and commuting Hecke operators force the joint spectral corner, but also make every normalized convex mixture critically transient, so a generic recurrence argument in the joint spectrum cannot suffice. The full Springer irreducible uniqueness has not yet constrained this infinite-dimensional joint spectral support.
+
+
+## 7. Finite tensor rank of the joint conformal measure forces the visual product and every radius equal to one
+
+This gives a precise finite-rank target that is stronger than merely constructing a common positive eigenray. Let μ be any positive probability on the product of the inside-p end space B_p and the full complementary end space B_A satisfying the multiconformal law of §5, with the exponents there.
+
+First, if μ factors across one local coordinate i as μ_i×μ_rest, then ρ_i=1. Indeed for h∈H integrate the product Radon–Nikodym identity over the complementary coordinates. This gives
+
+    (h_i)_* μ_i = c(h_i) K_i(h_i o_i,·) μ_i,
+    c(g)=1 / ∫ K_i(g o_i,ξ_i) dμ_i(ξ_i).
+
+The normalized identity only involves the local component h_i. Its two sides are weak-* continuous in a local g (the compact boundary action and Busemann kernel are continuous; on a compact neighborhood the kernel weights converge uniformly). Local density extends it to every g∈G_i. For g in the vertex compact stabilizer K_i the weight is identically one, so μ_i is K_i-invariant and must be the usual visual probability ν_i, since K_i is transitive on the boundary. Its known transformation law has exponent log q_i. Comparing with the identity at s_i shows s_i=log q_i (take g moving o_i; the Busemann function takes distinct values on positive visual cylinder sets, so a normalization scalar cannot absorb a nonzero exponent difference). Thus ρ_i=1.
+
+More generally, if μ=μ_p×μ_A factors across the inside p and the *whole* complementary product, the same normalized argument applies to G_A itself, because H has dense complementary projection and K_A acts transitively on the full product B_A, with unique invariant product visual probability. The kernel on that block is continuous as a function of g∈G_A: in a sufficiently small restricted-product neighborhood all but a fixed finite set of coordinates remain integral and have weight identically one. Hence both marginal measures must be visual, and testing a matrix supported at a single complementary coordinate proves every s_q=log q. So such a two-block factorization forces all radii one.
+
+**Theorem (finite tensor rank obstruction).** If μ has finite tensor rank across B_p×B_A, even as finite signed or complex measures,
+
+    μ = Σ_{j=1}^d α_j ⊗ β_j,
+
+then μ is exactly the visual product and all ρ_i=1. Conversely if all radii are one, the visual product is such a rank-one critical measure (corresponding to the constant joint eigenfunction). Thus whenever any local radius is <1, every joint critical conformal probability necessarily has infinite tensor rank across this split, and in particular cannot factor.
+
+Proof. Reduce the finite expansion to linearly independent families of α_j and β_j. For the local block define the weighted representations on finite signed/complex measures
+
+    R_i(g)α = K_i(g o_i,·)^(-1) g_*α,
+
+using the product kernel on the complementary block. The Busemann cocycle identity makes these actual representations; their action is weak-* continuous in g. The joint covariance identity of μ reads
+
+    (R_p(h_p) ⊗ R_A(h_A)) μ = μ.
+
+The finite-dimensional left slice space E=span{α_j} is determined intrinsically from μ: test its second coordinate against each continuous function on B_A and span the resulting first-coordinate measures. Independence of the β_j makes this exactly E, since continuous functions separate finite signed measures. As R_A(h_A) is invertible, covariance implies E invariant under R_p(h_p) for all h∈H. Finite-dimensional subspaces of this Hausdorff locally convex weak-* space are closed, and the p-projection is dense. Hence E is invariant under the full G_p, and the restricted action is a finite-dimensional continuous complex representation.
+
+Every such representation of PSL₂(Q_p) is trivial. Indeed the image of a compact open subgroup is a compact profinite subgroup of a finite-dimensional complex Lie group and hence finite (a closed subgroup of a Lie group is Lie; a compact totally disconnected Lie group is finite). Thus the representation kernel contains an open subgroup, is closed normal, and contains both full root groups via conjugating short unipotents by diagonal scalings; they generate the local group. So R_p fixes every measure in E. In particular K_p acts by ordinary pushforward and fixes these measures; finite signed measures invariant under the transitive compact K_p action are scalar multiples of visual ν_p (Haar averaging proves this also for signed or complex measures). Therefore E has dimension one and μ=ν_p⊗β for some positive probability β, by positivity of μ. Invariance of the nonzero ν_p under the full weighted local action forces s_p=log p as above. The resulting two-block factorization then gives β equal to the complementary visual product and all s_q=log q by the dense complementary argument.
+
+Hence finite tensor rank of the joint conformal measure is an exact new target for any branch with a subunit spectral radius. It is strictly stronger than existence of the generalized common eigenfunction (already proved unconditionally), and does not require finite rank of the whole critical cone. The Springer uniqueness assumption concerns finite-dimensional H-modules; it does not presently imply this finite tensor rank of a measure on two compact boundaries, so the central gap remains.
