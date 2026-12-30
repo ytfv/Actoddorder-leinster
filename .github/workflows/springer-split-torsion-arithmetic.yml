@@ -1,0 +1,28 @@
+name: Springer split torsion arithmetic
+
+on:
+  push:
+    branches: ['research/springer-1979-quotient']
+    paths:
+      - 'Springer/SplitTorsionArithmetic.lean'
+      - '.github/workflows/springer-split-torsion-arithmetic.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Load toolchain and Mathlib cache
+        run: |
+          lake --version
+          lake exe cache get
+      - name: Check split torsion arithmetic
+        run: lake env lean Springer/SplitTorsionArithmetic.lean
