@@ -42,7 +42,9 @@ class IndependentResidueSieveTests(unittest.TestCase):
 
     def test_rejected_two_block_patterns_have_the_expected_first_failure(self):
         self.assertEqual(independent_missing_orders(3, P3_REJECTED), [11])
-        self.assertEqual(independent_missing_orders(17, P17_REJECTED), [18, 19])
+        # The centroid equation is 1 + 18*16 = 0 mod 17.
+        self.assertEqual((1 + 18 * 16) % 17, 0)
+        self.assertEqual(independent_missing_orders(17, P17_REJECTED), [18])
 
     def test_order_eleven_values_are_the_shifted_taylor_coefficients(self):
         # The p=3 rejected pattern is X^11 (X-1)^9.
