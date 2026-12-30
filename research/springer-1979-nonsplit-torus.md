@@ -103,3 +103,22 @@ Replace M₀ by M=M₀·∏_{q∈F}q^k for a sufficiently large k. Since M₀Q_w
 Use the finite W_i-cosets of these relative elements, pass to an infinite common-coset subsequence and choose the base j₀ there. Then u_i(n_j)u_i(n_{j₀})⁻¹∈W_i, precisely as in Section 3. Every subsequent step is unchanged, giving both the aligned unipotent and the p-unbounded scaling and hence H=S.
 
 Thus a candidate proper H must meet every nonsplit quadratic torus in infinite index even after restriction to norm-one elements integral at any finitely many specified split primes. This weakening does not yet provide existence of an appropriate torus.
+
+## 7. Partial-adelic factorization without assuming the integral intersection infinite
+
+The exact factorization and centralizer-class obstruction can also be localized. Choose a finitely generated Zariski-dense subgroup K⊂H, and let S₀ be a finite set of primes containing the denominators of its generators. Write L_{S₀}=SL₂(Z[1/S₀]). Strong approximation now implies that the closure of K in the compact group ∏_{p∉S₀}SL₂(Z_p) is open.
+
+Consider the restricted product G^{S₀}=∏'_{p∉S₀}SL₂(Q_p). The closure of the projection of H to G^{S₀} contains the open compact just obtained. Thus for each p∉S₀, its intersection with the supported one-place SL₂(Q_p) contains a principal congruence subgroup. That intersection is normal under the dense projection of H to SL₂(Q_p), hence under the whole local group; elementary conjugations by diagonal matrices then show the intersection is all SL₂(Q_p). The finite-support products are dense, proving the projection of H is dense in G^{S₀}. Consequently
+
+    SL₂(Q) = H L_{S₀}
+
+by intersecting each open adelic coset with H. This needs no assumption H∩SL₂(Z) infinite.
+
+Put Γ_{S₀}=H∩L_{S₀}. The same argument as Section 5 gives, for any infinite-order g∈Γ_{S₀} with nonsplit quadratic centralizer T, an exact bijection
+
+    (T∩H)\T/(T∩L_{S₀}) ↔ Γ_{S₀}-classes simultaneously
+                                        L_{S₀}-conjugate and H-conjugate to g.
+
+The proof uses the displayed factorization instead of S=H L; all steps remain valid. The centralizer T∩L_{S₀} is an S₀-unit norm-one subgroup of a quadratic order localized at S₀, so is finitely generated. If T∩H contains a finite-index subgroup of T∩L_{S₀}, finiteness of the class set suffices for the nonsplit torus theorem exactly as before. A concrete rank-one instance is an imaginary quadratic centralizer with precisely one split prime of the field in S₀: its norm-one localized unit group has rank one (split primes each contribute one rank, inert and ramified primes contribute none, and the archimedean norm-one unit group has rank zero). An infinite-order g in the intersection therefore spans a finite-index subgroup.
+
+This formulation extends the possible class-count approach to the branch where the standard integral intersection is finite, but still leaves the class-count problem itself unproved.
