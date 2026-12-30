@@ -183,3 +183,22 @@ A second implementation is now saved in:
 It uses ordinary GF(2) arrays and Gaussian elimination, not the primary BigInt implementation. It independently compares the quotient commutator rank to the four matching-component formula on all 576 pairs at M=4, all 518,400 pairs at M=6, and 1,500 deterministic random pairs at M=8,10,12,16,32. It also reproduces the sampled legal edge-block rank-rejection counts and explicitly prints a (6,6) rank-17 pass with kappa=(4,4,4,5). This pass is not a completion of the full system.
 
 The earlier `blockwise_alternating_projection_pairing_graph.md` statement about matching locality is corrected: only the unshifted perfect matching remains inside original-edge blocks; the shifted matching has connectors across consecutive block boundaries.
+
+
+## Resumed research checkpoint (30 Dec 2026, 02:22 GMT)
+
+The daily usage limit interrupted work after 10:40 Dec 29. All previous results were retained. Research resumed Dec 30; six new native specialists are working on independent approaches, not separate Work/Codex sessions. The previously linked ChatGPT conversation has switched to Kourovka 19.79, and is not a live thrackle collaborator; direct messaging remains unsupported. No claim of continuous computing during the interruption.
+
+### Exact planar realization and uniform local tests
+
+- `exact_rooted_interlacement_criterion.md`: for any legal crossing-order word, exact realization iff B=A+D satisfies B²=B and Ba=0 over GF(2), where a marks mixed crossings. Independently checked against ribbon genus on all rooted words through five ordinary crossings; not an exclusion.
+- `complete_four_strand_locality.md`: for a complete pairwise-crossing strand arrangement, checking all four-strand restrictions is necessary and sufficient for planarity. Endpoint blowup/contraction gives the signed local test used in `four_strand_compact_sat.js`. The exact four-strand table is represented by 84 conditional two-sign affine equations and 3 forbidden middle patterns; the table agreed exhaustively with the ribbon census.
+- 6+6 known UNSAT reproduced in 0.14 s. Full 12+12 solver timed out after 300 s, so no new unrestricted finite exclusion. First unsettled pairs remain 6+18,8+16,10+14,12+12.
+
+### Repaired core-face theorem and simultaneous core crossing obstructions
+
+The old audit warning above is historical: the proof in `crossing_core_face_cover_proof.md` now defines every nonleaf as a branch node (degree >=2), so degree-two chains are included. The omitted-leaf cap absorption is also repaired. Independently hostile-reviewed: an even-cycle thrackle's crossing core has no face containing a vertex cover; therefore every edge of the opposite lobe must intersect that core in at least one mixed crossing. This excludes all endpoint-only mixed placements, not general interleavings.
+
+New root proof `core_cut_rank_and_unhit_labels.md` and independent specialists' `core_core_intersection_rank.md`, `simultaneous_core_crossing_obstruction.md` strengthen the theorem: the two cores must meet in at least two simultaneous core-to-core crossings. For t such crossings, images of both cycle spaces in GF(2)^t are mutually orthogonal; the ranks sum to <=t. In the case of exactly two, each pair of marked points lies either on one core segment or on the two segments incident to an isolated degree-two self-crossing, and at least one side must be the latter type. If at least four untouched original labels remain, a segment with precisely one simultaneous crossing must touch a self-crossing between two touched labels. This gives new necessary constraints for arbitrary lengths; no closure of general interleavings.
+
+Current next steps: use simultaneous core-crossing cut restrictions in exact solver, seek a uniform topological contradiction/shortening, exploit exact mixed-block algebra. No proof or verified counterexample yet.
