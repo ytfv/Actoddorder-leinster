@@ -515,8 +515,8 @@ theorem witness_spec (X P : M) (hx : X.det = 1) (hne : X.trace ≠ 2)
   have ha : (X-1).det ≠ 0 := by rw [det_sub_one X hx]; exact sub_ne_zero.mpr hne.symm
   have hb : (middle (X-1).det b t).det = (X-1).det := by
     simp [middle, Matrix.det_fin_two]
-    <;> field_simp
-    <;> ring
+    field_simp
+    ring
   have hp' := Matrix.nonsing_inv_mul P (isUnit_iff_ne_zero.mpr hp)
   have he : (X-1) * witness X P b t = P * middle (X-1).det b t * P⁻¹ := by
     unfold witness
@@ -536,6 +536,123 @@ theorem witness_spec (X P : M) (hx : X.det = 1) (hne : X.trace ≠ 2)
 #print axioms witness_spec
 
 end Difference
+
+/-! ## Finite detection of an actual nonidentity matrix of trace two
+
+Perfectness eliminates nontrivial triangular assignments on the marked
+generators, even when no partner word is supplied by an assignment. -/
+
+set_option maxHeartbeats 600000 in
+lemma commute_of_two (X Y : CM 2)
+    (hx : X.trace = 2) (hy : Y.trace = 2)
+    (hxx : (X*X).trace = 2) (hyy : (Y*Y).trace = 2)
+    (hxy : (X*Y).trace = 2) : X*Y = Y*X := by
+  simp only [Matrix.trace, Matrix.diag, Fin.sum_univ_two, Matrix.mul_apply] at hx hy hxx hyy hxy
+  have ex : X 1 1 = 2 - X 0 0 := by linear_combination hx
+  have ey : Y 1 1 = 2 - Y 0 0 := by linear_combination hy
+  rw [ex] at hxx hxy
+  rw [ey] at hyy hxy
+  have f : (X 0 0-1)^2 + X 0 1 * X 1 0 = 0 := by linear_combination (1/2:ℂ)*hxx
+  have g : (Y 0 0-1)^2 + Y 0 1 * Y 1 0 = 0 := by linear_combination (1/2:ℂ)*hyy
+  have k : 2*(X 0 0-1)*(Y 0 0-1) + X 0 1 * Y 1 0 + X 1 0 * Y 0 1 = 0 := by
+    linear_combination hxy
+  have d : X 0 1 * Y 1 0 - X 1 0 * Y 0 1 = 0 := by
+    apply sq_eq_zero_iff.mp
+    linear_combination (X 0 1 * Y 1 0 + X 1 0 * Y 0 1 - 2*(X 0 0-1)*(Y 0 0-1))*k +
+      4*(Y 0 0-1)^2*f - 4*X 0 1*X 1 0*g
+  have a : (X 0 0-1)*Y 0 1 - (Y 0 0-1)*X 0 1 = 0 := by
+    apply sq_eq_zero_iff.mp
+    linear_combination (Y 0 1)^2*f + (X 0 1)^2*g - X 0 1*Y 0 1*k
+  have b : (X 0 0-1)*Y 1 0 - (Y 0 0-1)*X 1 0 = 0 := by
+    apply sq_eq_zero_iff.mp
+    linear_combination (Y 1 0)^2*f + (X 1 0)^2*g - X 1 0*Y 1 0*k
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [Matrix.mul_apply, Fin.sum_univ_two, ex, ey]
+  · linear_combination d
+  · linear_combination 2*a
+  · linear_combination -2*b
+  · linear_combination -d
+
+open Filter
+
+lemma eventually_trivial [Group.IsPerfect G] {ι : Type*} (l : Filter ι) (f : ι → G → CM 2)
+    (one : ∀ᶠ i in l, f i 1 = 1)
+    (mul : ∀ x y, ∀ᶠ i in l, f i (x*y) = f i x * f i y)
+    (tr₂ : ∀ x, ∀ᶠ i in l, (f i x).trace = 2) (g : G) :
+    ∀ᶠ i in l, f i g = 1 := by
+  let N : Subgroup G := {
+    carrier := {x | ∀ᶠ i in l, f i x = 1}
+    one_mem' := one
+    mul_mem' := by
+      intro x y hx hy
+      change ∀ᶠ i in l, f i x = 1 at hx
+      change ∀ᶠ i in l, f i y = 1 at hy
+      change ∀ᶠ i in l, f i (x*y) = 1
+      filter_upwards [mul x y, hx, hy] with i hm ex ey
+      rw [hm, ex, ey, one_mul]
+    inv_mem' := by
+      intro x hx
+      change ∀ᶠ i in l, f i x = 1 at hx
+      change ∀ᶠ i in l, f i x⁻¹ = 1
+      filter_upwards [mul x x⁻¹, hx, one] with i hm ex eo
+      rwa [mul_inv_cancel, eo, ex, one_mul, eq_comm] at hm }
+  apply whole_of_commutators N _ g
+  intro x y
+  change ∀ᶠ i in l, f i (x*y*x⁻¹*y⁻¹) = 1
+  filter_upwards [mul (x*y) (x⁻¹*y⁻¹), mul (y*x) (x⁻¹*y⁻¹),
+    mul x y, mul y x, mul x x, mul y y, tr₂ x, tr₂ y,
+    tr₂ (x*x), tr₂ (y*y), tr₂ (x*y), one] with i e e' a b c d s t u v w h
+  rw [c] at u
+  rw [d] at v
+  rw [a] at w
+  have eq := commute_of_two _ _ s t u v w
+  rw [mul_assoc (x*y), e, a, eq, ← b, ← e', mul_assoc y x, ← mul_assoc x, mul_inv_cancel,
+    one_mul, mul_inv_cancel, h]
+
+lemma finite_perfect [Group.IsPerfect G] (ρ : G →* CM 2) (g : G) :
+    ∃ E : Finset (G × G), ∀ F, Matches ρ E F →
+    (∀ p ∈ E, (F (ρ p.1)).trace = 2) → F (ρ g) = 1 := by
+  by_contra! bad
+  choose F hm ht hn using bad
+  let f (E : Finset (G × G)) (x : G) := F E (ρ x)
+  have one : ∀ᶠ E in atTop, f E 1 = 1 := Eventually.of_forall (fun E => by
+    simp only [f, map_one, (hm E).1])
+  have mul (x y : G) : ∀ᶠ E in atTop, f E (x*y) = f E x * f E y := by
+    filter_upwards [eventually_ge_atTop ({(x,y)} : Finset (G × G))] with E he
+    exact (hm E).2 (x,y) (he (Finset.mem_singleton_self _))
+  have tr₂ (x : G) : ∀ᶠ E in atTop, (f E x).trace = 2 := by
+    filter_upwards [eventually_ge_atTop ({(x,x)} : Finset (G × G))] with E he
+    exact ht E (x,x) (he (Finset.mem_singleton_self _))
+  obtain ⟨E,he⟩ := (eventually_trivial atTop f one mul tr₂ g).exists
+  exact hn E he
+
+#print axioms finite_perfect
+
+/-- No trace-two branch with a nonidentity letter. -/
+theorem faithful_traces (h : SpringerProperty G) {ρ : G →* CM 2} (hi : Irred ρ)
+    (T : Finset G) :
+    ∃ E : Finset (G × G), ∀ F, Matches ρ E F →
+      (∀ x ∈ T, F (ρ x) = 1) ∨
+      (∀ w, Uses T w → (word ρ F w).trace = (ρ w.prod).trace) := by
+  letI : Group.IsPerfect G := perfect h
+  choose s hs using finite_perfect ρ
+  let A := T.biUnion s
+  let B := T ∪ A.image Prod.fst
+  obtain ⟨D,hD⟩ := word_rigidity h hi B
+  refine ⟨A ∪ D, ?_⟩
+  intro F hf
+  rcases hD F ⟨hf.1,fun p hp => hf.2 p (Finset.mem_union_right _ hp)⟩ with e | e
+  · left
+    intro x hx
+    have sub : s x ⊆ A := fun p hp => Finset.mem_biUnion.mpr ⟨x,hx,hp⟩
+    apply hs x F ⟨hf.1,fun p hp => hf.2 p (Finset.mem_union_left _ (sub hp))⟩
+    intro p hp
+    have hb : p.1 ∈ B := Finset.mem_union_right _ (Finset.mem_image_of_mem _ (sub hp))
+    simpa [word] using e [p.1] (by simpa [Uses] using hb)
+  · exact Or.inr (fun w hw => e w (fun a ha => Finset.mem_union_left _ (hw a ha)))
+
+#print axioms faithful_traces
 
 end
 end Springer.Rigidity
