@@ -215,6 +215,25 @@ For $e$ as in Theorem 2, $\kappa>3/4$. This obstruction applies to every conjuga
 
 Moreover, for fixed trace and constant $K$, all such matrices of height at most $Kn^2$ for large $|n|$ satisfy $V(-n)fV(n)\in\mathcal B$ for a **finite** set $\mathcal B$ independent of $n$. Indeed $D$ is bounded by the last display and $Q_f(e_2)^{1/2}\le (Q_f(e_1)^{1/2}+Q_f(v)^{1/2})/|n|$ is bounded as well. In the shifted matrix both off-diagonal entries are thus bounded. The trace and determinant then bound the diagonal entries, and the integral change of basis preserves the denominator bound.
 
+### A dichotomy in word length
+
+Let $F$ be **any** finitely generated real-dense subgroup of $\mathrm{SL}_2(\mathbb Q)$, with any fixed finite symmetric generating set $\mathcal S$. For (1) in $F$, minimize $\max_i |f_i|_{\mathcal S}$ and call this minimum $\ell_F(n)$. This measures only the longest intervening word in $F$, ignoring the number of blocks and the powers of the external shear. Then precisely one of the following holds.
+
+1. $F$ contains a nonidentity unipotent and $\sup_{n\in\mathbb Z}\ell_F(n)<\infty$.
+2. $F$ contains no such element and $\ell_F(n)\asymp_{\mathcal S}\log n$ as $n\to+\infty$.
+
+For the upper bound in both cases use Theorem 2a with a real-dense two-generator subgroup of $F$. In the second case put $K=\max_{s\in\mathcal S}M(s)$. Every word of length at most $l$ has height at most $(2K)^l$, so Theorem 1b gives $\ell_F(n)\ge\log n/\log(2K)$ eventually.
+
+For the first case take $p$ dividing the denominator of an elliptic trace in $(0,1)$ in $F$. Wang's theorem applied directly to $F$ supplies $V(q/p^j)\in F$ for a fixed positive integer $q$ and every $j\ge0$, by the same clearing of the level as in Theorem 2. Fix $x=q/p^j\in(0,1)$. The two matrices $U(1),V(-x)$ have product of trace $2-x\in(1,2)$. The proof of Theorem 2a gives a nonempty alternating relation between their nonzero integer powers. Conjugation by $V(n)$ leaves the lower shear unchanged, so the very same finite list of lower shears works in (1) for all $n$.
+
+Thus in the Springer setting it would suffice to prove
+
+$$
+\liminf_{n\to+\infty}\frac{\ell_F(n)}{\log n}=0
+$$
+
+for a single finitely generated real-dense $F\le H$. Conversely, if $H$ has a nonidentity unipotent, adjoining it to a real-dense two-generator subgroup inside $H$ supplies such an $F$. The finite alphabet must remain fixed as $n$ varies.
+
 ## 3. Counting relations close to the threshold
 
 **Theorem 3.** Suppose $H$ contains no nonidentity element of trace two. For $N$ sufficiently large and $0\le B\le N/4$, set
