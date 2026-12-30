@@ -129,4 +129,9 @@ Exact rational multiplication verifies aga^-1=A, bgb^-1=B. Thus the actual nontr
 
  g³=[aga^-1,bgb^-1]
 
-holds in SL₂(Q), not merely at trace level. This is a restricted power-three counterexample to extending the ambient k=1 obstruction to all k. It is NOT asserted that <g,a,b> is NIU or perfect. In fact this concrete group is individually nondiscrete at every place: g has infinite order and integral trace at every finite p≠3, while a has real hyperbolic trace 2501/122 integral at 3; their cyclic powers give compact infinite subgroups locally. In the real place, tr(gB)=7/4 is an infinite-order elliptic trace, so the group is nondiscrete there too. An all-word NIU certificate for it would face the previous GS obstruction; no such certificate or explicit U is established.
+holds in SL₂(Q), not merely at trace level. This is a restricted power-three counterexample to extending the ambient k=1 obstruction to all k. It is NOT asserted that <g,a,b> is NIU or perfect. In fact this concrete group is individually nondiscrete at every place: g has infinite order and integral trace at every finite p≠3, while a has real hyperbolic trace 2501/122 integral at 3; their cyclic powers give compact infinite subgroups locally. In the real place, tr(gB)=7/4 is an infinite-order elliptic trace, so the group is nondiscrete there too. An all-word NIU certificate would face the previous GS obstruction. Subsequent work instead found an explicit nonidentity unipotent in this very group (see the witness note below).
+
+
+## Subsequent exact witness
+
+The explicit cube-relation group above is NOT NIU: research/springer-1979-agent-construct3-cube-candidate-explicit-unipotent.md gives a short split-eigenline collision and the exact commutator U=[[38/3,-91/9],[175/13,-32/3]], nonidentity of determinant one and trace two. The independent self-commutator k=1 ambient theorem, k=2 NIU exclusion, and k=3 ambient relation remain unchanged.
