@@ -52,6 +52,8 @@ Consequently H contains a nonidentity unipotent. The verified Wang arithmeticity
 
 Generalization: if the fixed E_d has r independent rational points, use all combinations with coefficients 1,...,N. Their number is N^r and logarithmic coordinate heights are O(N^2) by the positive-definite canonical-height quadratic form. The same proof works whenever c_A(L)=o(L^(r/4)). No uniform rank r beyond r>=1 is needed or claimed.
 
+More quantitatively, under NIU each color has at most three distinct x^2 values, hence at most 3D points for D the degree of the rational function x^2. This yields c_A(C N^2)^2 >= (N-O(1))/(3D), and monotonicity (take N=floor(sqrt(L/C))) yields c_A(L) >= c L^(1/4) for every sufficiently large L, with c>0. The rank-r argument similarly yields the lower bound c_A(L) >= c' L^(r/4) for every sufficiently large L in that fixed twist. This is a necessary condition, not a growth upper bound from Springer uniqueness.
+
 For an explicit description of the subgroup property only (not a proposed Springer H), choose an infinite set of primes p_j with log p_j >= exp(j^2). Let A consist of rationals with even p_j-valuations for every j (no other restrictions). Then Q^*/A lies in an infinite direct sum of F_2; indeed it equals that direct sum by prime factorization, so A has infinite index. Its intersection with the units of EVERY cofinite localization also has infinite index, because infinitely many p_j remain. But a rational number of logarithmic height L cannot have nonzero v_p if log p>L, and therefore
 
     c_A(L) <= 2^(# {j: exp(j^2)<=L})
