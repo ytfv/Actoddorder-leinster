@@ -199,3 +199,31 @@ Use CRT to impose these finitely many small-prime residue neighborhoods (possibl
 Thus a hypothetical locally jointly dense NIU Springer image cannot contain the full unit group of a rational localization omitting any sufficiently sparse prime set π_P(X)=o(X^(1/4)), **including arbitrary finite small-prime omissions**. This strengthens the infinite-index torus theorem without claiming the fixed arbitrary-g version for those small-prime omissions.
 
 For the finite-rank S-unit limitation above, the primary source for finiteness of the nondegenerate two-variable S-unit equation is Evertse, Schlickewei and Schmidt, *Linear equations in variables which lie in a multiplicative group*, Ann. Math. 155 (2002), 807–836, https://annals.math.princeton.edu/2002/155-3/p04 .
+
+
+## Finite-index subgroup of a sparse unit torus under torus commensuration
+
+There is a further extension that does not require the three rational parameter values themselves to lie in the target diagonal subgroup.
+
+Let U_P denote the positive rational unit group supported outside P, where P satisfies the sparse-omission theorem (π_P(X)=o(X^(1/4)), all omitted primes >15; or allow small omitted primes under the preceding local tuning hypothesis). Suppose a NIU subgroup L of SL₂(Q) contains an all-entry-nonzero g and a diagonal subgroup D(W) for some finite-index W≤U_P, and additionally **the whole diagonal D(U_P) commensurates L**. Then L cannot exist.
+
+The elementary sieve gives infinitely many large integer x such that the three absolute parameter values |s|,|r|,|t| lie in U_P. Let W_x=α(s)D(t)α(r), replacing signed diagonal parameters by their absolute values if necessary. This changes W_x only by a central scalar. Each W_x is upper triangular with nonzero upper entry. Because D(U_P) is a finite union of left L-cosets (W finite index), all letters from D(U_P) commensurate L, and g∈L, the set of these fixed-length words is contained in a finite union of left L-cosets. This is the elementary double-coset rule: for a commensurating element a, the double coset L a L splits into finitely many left L-cosets. Consequently infinitely many W_x lie in one left L-coset.
+
+For these x,y, W_x W_y⁻¹∈L is upper triangular. Since L contains a noncentral diagonal, NIU forces every upper triangular element of L to be diagonal (commute with this fixed diagonal, or their commutator is a nontrivial unipotent). Thus all W_x in this infinite subsequence would differ only by left diagonal multiplication. Their normalized upper entry W₁₂/W₁₁ would be constant.
+
+But this entry is a nonconstant rational function that grows unboundedly along the large-x family. Indeed put κ=B(z)/C(z)=−ab/(cd), independent of z. For an upper triangular W=α(s)D(t)α(r), direct elimination using the lower-left vanishing and A(z)E(z)−B(z)C(z)=1 gives
+
+    e(x)=W₁₂/W₁₁ = κ·[C(r)²−C(s)²] / [A(r) C(r)].
+
+For example substitute t²=−E(s) C(r)/(C(s)A(r)) into
+W₁₂/W₁₁=[A(s)t² B(r)+B(s)E(r)]/[A(s)t² A(r)+B(s) C(r)] and simplify. With s=1/x, r=−1−2x²/[u(x²−1)²−1],
+
+    C(s)∼−cd x,   C(r)∼−4cd/(u x²),   A(r)∼−1,
+
+and hence
+
+    e(x)∼−κ cd u x⁴/4,
+
+whose coefficient is nonzero. The central sign replacement does not change e(x). Its growth contradicts constancy along an infinite large-integer subsequence.
+
+This proves a conditional finite-index extension for infinitely many omitted primes: under torus commensuration (in particular full rational commensuration), even a finite-index subgroup of the co-sparse unit torus is excluded from a Zariski-dense NIU group. The proof only needs bounded-length triangular words and finite left-coset repetition, not bounded elementary generation of the localization ring or a claim that each quartic parameter belongs to W itself. The commensuration assumption is essential to this argument and is not known for an arbitrary subgroup containing W.
