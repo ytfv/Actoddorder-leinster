@@ -34,7 +34,7 @@ private theorem odd_pow_mod_two (b : ℕ) (hb : b % 2 = 1) (n : ℕ) :
     b ^ n % 2 = 1 := by
   induction n with
   | zero => norm_num
-  | succ n ih => rw [pow_succ, Nat.mul_mod, ih, hb]; norm_num
+  | succ n ih => rw [pow_succ, Nat.mul_mod, ih, hb] <;> norm_num
 
 /-- A power of two coprime to the denominator in the Pell identity is 1. -/
 theorem power_two_pell_obstruction (A b k n : ℕ)
@@ -70,7 +70,7 @@ theorem power_two_pell_obstruction (A b k n : ℕ)
       calc
         A ^ 2 % 4 = ((2 ^ (k + 1)) ^ 2 + 3 * b ^ (2 * n)) % 4 :=
           congrArg (fun x : ℕ => x % 4) h
-        _ = 3 := by rw [Nat.add_mod, hE, Nat.mul_mod, hB]; norm_num
+        _ = 3 := by rw [Nat.add_mod, hE, Nat.mul_mod, hB] <;> norm_num
     rcases square_mod_four A with ha | ha <;> omega
 
 /-- The split Fricke relation and the order-three trace relation combine
