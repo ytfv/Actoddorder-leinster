@@ -381,3 +381,58 @@ The step-r form decomposes into gcd(n,r) disjoint generator cycles with these sa
 A nontrivial perfect subgroup of SL₂(Q) must be unbounded in both SL₂(Q₂) and SL₂(Q₃): if bounded, conjugate it into the corresponding integral compact group, all of whose congruence quotients are solvable. A perfect image in any such quotient is trivial; the intersection of congruence kernels is identity. Thus perfect source groups with Serre FA have no nontrivial rational two-dimensional image. (This excludes, for example, perfect closed non-Haken irreducible 3-manifold groups via the tree-action/essential-surface criterion.) For a finite graph of nontrivial finitely generated free or abelian groups with cyclic edges, perfectness forces the underlying graph to be a tree, but each vertex contributes at least one rational H₁ dimension and each cyclic edge kills at most one; hence b₁≥1. The generic malnormal cyclic HNN/amalgam constructions cannot by themselves produce a finitely generated perfect group; a new kind of coupling is necessary.
 
 Searches for finitely generated perfect NIU rational subgroups did not yield a certified construction. Nearby known examples of NIU perfect groups over other fields include closed hyperbolic integral homology 3-sphere groups in SL₂(C), but their geometric characters are not rational; nonsplit quaternionic arithmetic groups also cannot directly give split rational embeddings. The theorem above rules out the simplest family of direct cyclic commutator recipes. It does not settle whether other rational perfect NIU subgroups exist.
+
+### Arbitrary powers of the output commutators
+
+The theorem extends to every finite cyclic presentation
+[
+a_i=[a_{i+1},a_{i+2}]^{m_i},\qquad m_i\in\mathbb Z,
+]
+with exponents varying arbitrarily. No such group has a nontrivial SL₂(Q) representation. A zero exponent gives identity and propagates backwards, so assume m_i≠0.
+
+Let D_i=[A_{i+1},A_{i+2}], d_i=tr D_i, x_i=tr A_i=T_{m_i}(d_i), y_i=d_i−2. Write f_i=f_{m_i}(d_i), where Cayley–Hamilton gives D^m=f_m(d)D−f_{m−1}(d)I and f_m=U_{m−1}(d/2) for m>0, f_0=0, f_{−m}=−f_m. Put u_i=y_i f_i² and t_i=f_{m_i+1}(d_i)−f_{m_i}(d_i). The adjacent product trace is x_{i+1} t_i by the commutator trace identity above. The following polynomial identities hold:
+[
+x_i^2-4=(d_i+2)u_i,\qquad t_i^2-x_i t_i+1=-u_i.\tag{3}
+]
+For the second, at a generic eigenvalue pair λ,λ⁻¹ one has x=λ^m+λ^{-m} and t=(λ^{m+1}+λ^{-m})/(λ+1), hence t(x−t)=1+(x²−4)/(d+2); use the first identity and polynomial continuation to all d, including −2.
+
+Fricke's identity with the adjacent trace now gives
+[
+y_i=u_{i+1}(d_{i+1}+2-x_{i+2}^2).\tag{4}
+]
+Indeed d_i−2=x_{i+1}²−4+x_{i+2}²(1+t_{i+1}²−x_{i+1}t_{i+1}), and use (3). Subtract the first identity (3) at i+2 from (4) at i+1 to obtain
+[
+d_{i+1}+2-x_{i+2}^2=-u_{i+2}x_{i+3}^2,
+quad
+y_i=-u_{i+1}u_{i+2}x_{i+3}^2.\tag{5}
+]
+
+As before any consecutive A_i generate K and K is perfect. If y_i=0 then the following pair has commutator trace 2 and is reducible, so K solvable and trivial. If f_i=0 then A_i=±I by Cayley–Hamilton, so A_{i−1}=I and backwards propagation gives triviality. If any x_i=0, (5) gives a vanishing y. Thus all y_i,u_i,x_i≠0 in a hypothetical nontrivial image.
+
+Fix p, e=v_p(2)∈{0,1}, and write E_i=|m_i|≥1. At any negative valuation v(y_i)=−r<0, the monic Chebyshev polynomials (up to sign for f_{−m}) give
+[
+v(x_i)=-E_i r,\qquad v(u_i)=-(2E_i-1)r.\tag{6}
+]
+Choose v(y_j)=−M minimal if any negative valuation occurs. In (4) at j−2, x_j² uniquely dominates d_{j−1}+2, so v(u_{j−1})≥(2E_j−1)M>0. This implies d_{j−1} integral by (6), giving an index i initially j with v(y_i)=−r<0, v(y_{i−1})≥0.
+
+For this index, (4) at i−1 and (6) imply cancellation between d_i and x_{i+1}², because their difference plus 2 has positive valuation. Hence
+[
+v(x_{i+1})=-r/2,\quad v(y_{i+1})=-r/(2E_{i+1}),\quad
+v(u_{i+1})=-(2E_{i+1}-1)r/(2E_{i+1}).
+]
+In particular r≥2E_{i+1}≥2. By (5) at i−1,
+[
+2v(x_{i+2})=v(y_{i-1})+(2E_i-1)r+
+                 (2E_{i+1}-1)r/(2E_{i+1})>2e.
+]
+Thus d_{i+2} is integral (otherwise x_{i+2} nonintegral by (6)), so y_{i+2},u_{i+2} integral, and x_{i+2}²−4 has valuation 2e. By (3), 0≤v(u_{i+2})≤2e. Finally (5) at i gives
+[
+2v(x_{i+3})=-r/(2E_{i+1})-v(u_{i+2})<0.
+]
+Consequently v(y_{i+3})=−r' where
+[
+r'=r/(4E_{i+1}E_{i+3})+v(u_{i+2})/(2E_{i+3})\le r/4+e<r.
+]
+This is a positive integer with v(y_{i+2})≥0. Repeat at i+3 to contradict strict descent. Therefore every d_i is integral at every p. Formula (3) and the adjacent trace formula give integral traces of any consecutive pair and its product, so the same Fricke/local p=2 argument proves the perfect image trivial. ∎
+
+The proof works for step-r relations a_i=[a_{i+r},a_{i+2r}]^{m_i} by separating into cycles of addition by r. It does not cover powers placed on the two inputs of the commutator, nor independent shifts s≠2r; those alter the adjacency trace identities.
