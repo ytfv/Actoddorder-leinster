@@ -344,3 +344,27 @@ Substitute into the Fricke relation and tr(w₂)=e₂, clear denominators, and e
 For this character, the universal word-trace identity yields tr(U_word)=−2 and tr(U_word A)=79/2. If U_word were the scalar −I, its product with A would have trace −1, contradiction. Thus every realization of this unique nonexceptional rational character has a nonidentity unipotent, independent of matrix conjugacy or of any search bound. The exact verification script also reconstructs the word polynomials by universal identities, validates the Jacobian and explicit matrix above, and checks rational roots by the rational-root theorem.
 
 This excludes all nonvirtually-free unipotent-free rational realizations of this particular coupled system. It does not establish that every other possible finite system of longer coupled torsion relators has the same behavior.
+
+## A clean obstruction to perfect three-syllable torsion-coupled presentations
+
+For three projective order-three generators with trace-one lifts A,B,C, consider all eight words A^{±1} B^{±1} C^{±1} with the fixed order of generator names. At most two have trace zero.
+
+Indeed if two sign patterns differ in one position, the sum of traces of the corresponding two words is the trace of the product of the remaining two torsion elements, by Cayley–Hamilton (trace one). Such a pair product cannot have trace zero, as shown by the elliptic trace formula above. Three zero patterns would therefore have pairwise Hamming distance at least two. A distance-three pair precludes a third point at distance at least two from both, so all three distances must be two. Invert generators to make one sign pattern +++; the traces of the three distance-two alternatives are
+
+    1−x−y+t, 1−x−z+t, 1−y−z+t.
+
+With t=0 and two of these zero, symmetry of the Fricke equation permits writing x+y=x+z=1. Substitution into Fricke gives
+
+    x³+x²−2x−1=0.
+
+There is no rational root (monic polynomial with constant −1, candidates ±1 both fail; alternatively a 2-adically nonintegral x is excluded by the leading term, and integral x contradicts reduction mod 2). This proves the claimed bound.
+
+Consequently a projective group on three generators of order three, with a presentation using only their cubic relations and finite-order constraints on words containing each generator exactly once, cannot have trivial abelianization. Order-three relators vanish mod 3, and at most two order-two relators impose at most two independent constraints on (Z/3)^3. Words written in another cyclic ordering give no new cases: cyclic shifts preserve trace, and reversal of order equals inversion of the full word after inverting generator signs, again preserving trace.
+
+The corresponding mixed-order statements are also direct:
+
+* One involution A (lift trace 0), two order-three generators B,C (trace 1): the four relevant traces, up to signs from inverting A, are t, x−t, y−t, t−x−y. Here x=tr(AB), y=tr(AC), each nonzero by the elliptic trace formula. Two order-two relators differing in exactly one B/C sign cannot both have trace zero. Thus their exponent vectors on the two order-three generators are at most rank one mod 3 (opposite patterns are proportional). Order-three relators impose no mod-3 condition there, leaving a nonzero mod-3 character.
+* Two involutions and one order-three generator: every three-syllable cubic relator induces the same vector (1,1) on the two involution generators mod 2, while quadratic relators impose zero mod 2. Hence mod-2 abelianization is nontrivial.
+* Three involutions: every three-syllable cubic relator induces (1,1,1) mod 2, and quadratic relators vanish, again leaving nontrivial abelianization.
+
+These results assume the actual group's presentation contains no additional cross-relations of longer syllable length or other forms. Additional relators may kill these characters; the conclusion is not that all three-generator rational subgroups have nontrivial abelianization. The short coupling class, however, cannot itself provide a perfect stage. In particular the locally rigid all-cubic example in the previous section does not prove global trace pinning or absence of compact alternatives: its displayed presentation has mod-3 characters, including one detecting AB, besides the exact unipotent in its matrix image.
