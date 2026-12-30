@@ -93,3 +93,5 @@ Restarted all six specialist workers immediately rather than waiting for schedul
 - Direct cusp collision and trace-patch construction attempts failed: CRT controls residues not exact slopes; reducing real lower-left absolute size may increase denominators. Zariski-dense edge groups in natural splittings prevent centralizer bending. No speculative proof was committed.
 
 Concurrent quotient branch as checked 04:43: a3b53def conditional two-parabolic standalone check 52680388607 passed; full quotient check 52680388603 failed. Latest f3d5277e documents conditional elliptic criterion / published special cases (not general arithmeticity), no associated run. Thus no complete Lean proof. Focus next run on actual witness/torus containment under uniqueness, constructive counterexample or two root-flow proofs, not further unconditional span or equivalence statements.
+
+Final worker audit at 6cef723d: the square-torus analogue scales projective x by fourth powers; simultaneous source/target fourth-power overlap generically a genus-nine curve, so the elementary square quartic tangent does not solve it. No square-torus criterion. All workers completed this immediate round.
