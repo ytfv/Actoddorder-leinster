@@ -30,3 +30,21 @@ This applies in particular to principal congruence intersections C_{p,r}=C_p∩(
 Assume also H satisfies symmetric-power irreducible uniqueness and real density, and fix a finite set E⊂H and degree bound D. The already proved bounded-unitary free-product radical gives a finite witness stage J_E on which every hom to a free product of factors faithfully embeddable U(D) kills E. Even without the full mixed-word deformation argument, the proof above together with finite-stage spectral pinning of the two hyperbolic factors of each e∈E shows no map continuous on one local vertex group can detect E: the image is contained in a conjugate factor (or trivial) and then a faithful unitary representation of degree D, padded, detects any surviving e, contradicting the pin. The new result identifies a cofinal simultaneous obstruction at any prescribed finite prime set: any successful mixed detector constructed using those p-adic actions would have to be discontinuous in the strong sense that arbitrarily deep compact-open intersections have hyperbolic image. Neither a quotient of the actual finite graph (it is a single edge) nor any construction making sufficiently deep local stabilizers bounded in its target free-splitting tree can give such a detector.
 
 The result does not exclude discontinuous maps, does not force the general finitely generated stages to be residually free-products, does not construct unipotents, and does not close Kourovka 19.79.
+
+## Addendum: uniform bounded finite-edge stabilizers, not merely free splittings
+
+The same local amalgam gives a more quantitative restriction. Write
+
+    b_p = p(p−1)/gcd(2,p−1).
+
+For any homomorphism φ:J→K, if φ(A_p)≠φ(C_p), the kernel N of φ restricted to A_p must be contained in C_p: otherwise maximality of C_p implies A_p=C_p N (the product is a subgroup because N is normal), contradiction. Thus N is contained in core_{A_p}(C_p). The induced permutation action of A_p on A_p/C_p is the faithful projective action PSL₂(F_p), since reduction is surjective and the kernel of the action of SL₂(F_p) on its lines is precisely its scalar center. Therefore φ(A_p) admits a quotient PSL₂(F_p) and φ(C_p) maps onto its Borel point stabilizer of order b_p. In particular |φ(C_p)|≥b_p. The same holds for B_p.
+
+Consequently
+
+    |φ(C_p)| < b_p  ⇒  φ(A_p)=φ(B_p)=φ(C_p)=φ(J).
+
+No continuity or finite-presentation assumption enters this implication.
+
+Now let K act without inversions on a simplicial tree whose edge stabilizers have order at most M, and choose p∈S so b_p>M. Suppose φ(C') has bounded orbit for some finite-index C'≤C_p. Then the images of A_p,B_p fix vertices u,v as before. If u=v their generated group fixes u. If u≠v, φ(C_p) is contained in an edge stabilizer and so has order at most M<b_p, which forces φ(J)=φ(C_p) and hence it fixes u as well. Thus any non-elliptic action of the image of J on such a tree must send **every** finite-index subgroup of C_p to a subgroup of unbounded orbit, for every selected p with b_p>M.
+
+This extends the negative observation to targets acting with uniformly bounded finite edge stabilizers (e.g. virtually free groups with a specified finite edge-order bound), not just free products. In particular an attempted detector obtained by a finite quotient of the actual local edge group of order less than b_p cannot retain any new global generator beyond the edge image. Large prime choices give an arbitrarily strong quantitative obstruction to this finite-edge construction. It remains no general group-membership theorem.
