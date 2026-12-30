@@ -42,3 +42,11 @@ If the eligible paths have lengths (ell_1,\dots,\ell_t), that count is (prod_j F
 These elementary periodicity conditions follow by recurrence mod2 and mod3. Along every such path the signs of the exponents alternate, because consecutive preferred diagonal penalties and (epsilon_i=1) force (s_{i+1}^*=\sigma_1(s_i^*)).
 
 Consequently every minimal witness must have either a short dihedral gap (|n_i|\le2), or alternating threshold-gap B-runs satisfying both distinct congruence constraints above. Arbitrarily many A factors remain possible with short gaps or both kinds of tied runs; cancellation at higher valuation orders is not controlled. No unrestricted NIU certificate or membership proof follows.
+
+## 3. Second-adic-order refinement
+
+All term valuations differ by even integers: flipping a subset changes the exponent contribution by an even integer, and changes the diagonal penalty on the boundary edges of that subset. The number of such edges in a cycle is even; the signed change of the number of diagonal penalties is therefore even. Thus nonminimum terms have valuation at least V_*+2, at BOTH primes. The normalized A units used above are actually congruent to their indicated signs modulo 4 and modulo 9, since 6^6 is divisible by both. Hence if I=∏ F_(ℓ_j+2) is the number of minimum terms, then
+
+    6^(-V_*) tr(W) ≡ ±I mod 4 and mod 9
+
+with the same sign determined by the preferred term. Since V_*<0 and tr(W)=±2 would force the left side to be divisible by 4, every minimal unipotent in this sector must have 4|I. If V_*≤−2 it must also have 9|I. These strengthen the previous path-length criteria without claiming a valuation bound at every order. For example the combination of just one path of length 1 and one path of length 2, all other paths coprime to 6 in their independent-set counts, yields I with v₂=1 and is impossible regardless of exponent sizes.
