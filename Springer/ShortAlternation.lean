@@ -66,7 +66,7 @@ lemma short_estimate {n : ℚ} {f : S} (hs : Short n f) :
     calc
       32*T*d = n := by linear_combination et
       _ ≤ n*((d:ℚ)*|x|) := le_mul_of_one_le_right (by linarith) ge
-      _ = n*|x|*d := by ring
+      _ = n*|x| * d := by ring
   refine ⟨T, (le_div_iff₀ (by positivity)).mpr (by linarith), n1, ?_, ?_, ?_⟩
   · intro i j
     obtain ⟨z,e,l⟩ := h i j
@@ -152,11 +152,11 @@ lemma expansion (a b c d x y k : ℚ)
     have bound := abs_add_le (a*v) (-y)
     rw [id,abs_mul,abs_mul,abs_neg] at bound
     apply le_of_mul_le_mul_left _ cc
-    linarith [mul_le_mul_of_nonneg_right (show 2*|a|+1 ≤ |c| by
+    linarith [abs_nonneg x, mul_le_mul_of_nonneg_right (show 2*|a|+1 ≤ |c| by
       linarith [abs_nonneg d,abs_nonneg a]) (abs_nonneg v)]
   have kv := abs_add_le (u+k*v) (-u)
   rw [show u+k*v + -u = k*v by ring,abs_mul,abs_neg] at kv
-  have e : |v| ≤ |k|*|v| := le_mul_of_one_le_left (abs_nonneg v) hk
+  have e : |v| ≤ |k| * |v| := le_mul_of_one_le_left (abs_nonneg v) hk
   change 4*|x| ≤ |u+k*v| ∧ |v| ≤ 2*|u+k*v|
   constructor <;> linarith
 
@@ -196,20 +196,22 @@ lemma lower (H : Subgroup S) {f : S} (hf : f ∈ H) (hb : f 0 1 = 0)
 
 /-- Arbitrarily many factors and arbitrary nonzero integral powers are allowed.
 A single such product equal to the identity forces a nonidentity unipotent. -/
-theorem of_relation (H : Subgroup S) (n : ℚ) (l : List (ℤ × S))
-    (ne : l ≠ []) (valid : ∀ w ∈ l, Admissible H n w)
+theorem relation_core (H : Subgroup S) (n N : ℚ)
+    (large : ∀ {f : S}, Short N f → (f 0 1 ≠ 0 ∨ f 0 0 ≠ f 1 1) → Large (shift n f))
+    (l : List (ℤ × S))
+    (ne : l ≠ []) (valid : ∀ w ∈ l, Admissible H N w)
     (prod : (l.map (block n)).prod = 1) : HasUnipotent H := by
   by_contra no
-  have expand (w : ℤ × S) (hw : Admissible H n w) (h : S) (hh : Cone h) :
+  have expand (w : ℤ × S) (hw : Admissible H N w) (h : S) (hh : Cone h) :
       Cone (block n w * h) ∧ 4 ≤ |(block n w * h) 0 0| := by
     obtain ⟨hk,hf,hm,hs⟩ := hw
     unfold block
     refine push _ _ _ hk ?_ hh
-    apply shift_large hs
+    apply large hs
     by_contra! bad
     exact no (lower H hf bad.1 bad.2
       ((hm.resolve_left (not_not.mpr bad.1)).resolve_left (not_not.mpr bad.2)))
-  have all (l' : List (ℤ × S)) (h : ∀ w ∈ l', Admissible H n w) :
+  have all (l' : List (ℤ × S)) (h : ∀ w ∈ l', Admissible H N w) :
       Cone (l'.map (block n)).prod := by
     induction l' with
     | nil => norm_num [Cone]
@@ -225,5 +227,159 @@ theorem of_relation (H : Subgroup S) (n : ℚ) (l : List (ℤ × S))
     rw [prod] at b
     norm_num at b
 
+theorem of_relation (H : Subgroup S) (n : ℚ) (l : List (ℤ × S))
+    (ne : l ≠ []) (valid : ∀ w ∈ l, Admissible H n w)
+    (prod : (l.map (block n)).prod = 1) : HasUnipotent H :=
+  relation_core H n n shift_large l ne valid prod
+
 #print axioms of_relation
+end Springer.Alternation
+
+namespace Springer.Alternation
+
+/- The discriminant identity (a+d)^2 = (d-a)^2+4D^2+4bc
+sharpens the height threshold from n/32 to n-100. -/
+set_option maxHeartbeats 1000000 in
+lemma integral_bound (n D a b c d : ℤ) (hn : 100000 ≤ n)
+    (p : 1 ≤ D) (det : a*d-b*c = D^2)
+    (u : D ≤ n-100) (ha : |a| ≤ n-100) (hb : |b| ≤ n-100)
+    (hc : |c| ≤ n-100) (hd : |d| ≤ n-100)
+    (ne : b ≠ 0 ∨ a ≠ d) :
+    8*(D+|a+n*b|+|d-n*b|) ≤ |c+n*(d-a)-n^2*b| := by
+  by_contra! bad
+  let t := d-a-n*b
+  have nn : 0 ≤ n := by omega
+  have l₁ : |a+n*b| ≤ |a|+n*|b| := by
+    simpa only [abs_mul,abs_of_nonneg nn] using abs_add_le a (n*b)
+  have l₂ : |d-n*b| ≤ |d|+n*|b| := by
+    simpa only [sub_eq_add_neg,abs_neg,abs_mul,abs_of_nonneg nn] using abs_add_le d (-(n*b))
+  have lt := abs_add_le (c+n*(d-a)-n^2*b) (-c)
+  rw [show c+n*(d-a)-n^2*b + -c = n*t by dsimp only [t]; ring,abs_neg,abs_mul,abs_of_nonneg nn] at lt
+  have st : |t| ≤ 25+16*|b| := by
+    apply le_of_mul_le_mul_left _ (by omega : 0 < n)
+    linarith
+  have dl : n*|b| ≤ |d-a|+|t| := by
+    have e := abs_add_le (d-a) (-t)
+    rw [show d-a + -t = n*b by dsimp only [t]; ring, abs_mul,abs_of_nonneg nn,abs_neg] at e
+    exact e
+  have da : |d-a| ≤ |d|+|a| := by simpa only [sub_eq_add_neg,abs_neg] using abs_add_le d (-a)
+  have ub : |b| ≤ 2 := by
+    by_contra! neg
+    have b3 : 3 ≤ |b| := by omega
+    linarith [mul_nonneg (show 0 ≤ |b|-3 by omega) (show 0 ≤ n-16 by omega)]
+  have disc : (a+d)^2 = (d-a)^2 + 4*D^2 + 4*b*c := by linear_combination 4*det
+  by_cases h0 : b = 0
+  · have ad := ne.resolve_left (not_not.mpr h0)
+    have dt : t = d-a := by simp [t,h0]
+    rw [dt,h0,abs_zero] at st
+    rw [h0,mul_zero,zero_mul,add_zero] at disc
+    have s : 2*D < |a+d| := by
+      by_contra! h
+      have sn := mul_self_le_mul_self (abs_nonneg (a+d)) h
+      rw [← pow_two,sq_abs] at sn
+      nlinarith [sq_pos_of_ne_zero (sub_ne_zero.mpr (Ne.symm ad))]
+    have sl : 2*D + 1 ≤ |a+d| := by omega
+    have q := mul_self_le_mul_self (show 0 ≤ 2*D+1 by omega) sl
+    rw [← pow_two |a+d|,sq_abs] at q
+    have low : 3 ≤ |d-a| := by
+      by_contra! e
+      have le : |d-a| ≤ 2 := by omega
+      have z := mul_self_le_mul_self (abs_nonneg (d-a)) le
+      rw [← pow_two,sq_abs] at z
+      nlinarith
+    have us := mul_self_le_mul_self (abs_nonneg (d-a)) (show |d-a| ≤ 25 by linarith)
+    rw [← pow_two,sq_abs] at us
+    have smallD : D ≤ 156 := by nlinarith
+    have smallS : |a+d| ≤ 400 := by
+      by_contra! e
+      have se := mul_self_le_mul_self (show (0:ℤ) ≤ 400 by decide) e.le
+      rw [← pow_two |a+d|,sq_abs] at se
+      nlinarith
+    have sa := le_abs_self (a+d)
+    have na := neg_le_abs (a+d)
+    have sd := le_abs_self (d-a)
+    have nd := neg_le_abs (d-a)
+    have small : |a| ≤ 300 ∧ |d| ≤ 300 := by
+      constructor <;> apply abs_le.mpr <;> constructor <;> omega
+    rw [h0,mul_zero,mul_zero,sub_zero,add_zero,sub_zero] at bad
+    rw [h0,mul_zero,sub_zero,dt] at lt
+    linarith [mul_le_mul_of_nonneg_left low nn, small.1, small.2]
+  · have lb : 1 ≤ |b| := by
+      have e := le_abs_self b
+      have f := neg_le_abs b
+      omega
+    have l : n - 57 ≤ |d-a| := by linarith [mul_le_mul_of_nonneg_left lb nn]
+    have s : |a+d| ≤ n-143 := by
+      have s' : |a+d| + |d-a| ≤ 2*(n-100) := by
+        rcases le_total 0 (a+d) with h|h <;> rcases le_total 0 (d-a) with k|k <;>
+          (first | rw [abs_of_nonneg h] | rw [abs_of_nonpos h]) <;>
+          (first | rw [abs_of_nonneg k] | rw [abs_of_nonpos k]) <;>
+          linarith [le_abs_self a,neg_le_abs a,le_abs_self d,neg_le_abs d]
+      omega
+    have q := mul_self_le_mul_self (abs_nonneg (a+d)) s
+    have r := mul_self_le_mul_self (show 0 ≤ n-57 by omega) l
+    rw [← pow_two,sq_abs] at q
+    rw [← pow_two |d-a|,sq_abs] at r
+    have z : -(b*c) ≤ 2*n := by
+      apply (neg_le_abs (b*c)).trans
+      rw [abs_mul]
+      exact mul_le_mul ub (by omega) (abs_nonneg _) (by decide)
+    nlinarith [sq_nonneg D]
+
+end Springer.Alternation
+
+namespace Springer.Alternation
+
+set_option maxHeartbeats 600000 in
+lemma sharp_large (n : ℤ) (hn : 100000 ≤ n) {f : S}
+    (hs : Short (32*((n:ℚ)-100)) f)
+    (ne : f 0 1 ≠ 0 ∨ f 0 0 ≠ f 1 1) : Large (shift n f) := by
+  obtain ⟨D,p,u,all⟩ := hs
+  obtain ⟨a,ea,ha⟩ := all 0 0
+  obtain ⟨b,eb,hb⟩ := all 0 1
+  obtain ⟨c,ec,hc⟩ := all 1 0
+  obtain ⟨d,ed,hd⟩ := all 1 1
+  have dp : 0 < (D:ℚ) := by exact_mod_cast p
+  have det : (a:ℚ)*d-b*c = (D:ℚ)^2 := by
+    rw [← ea,← eb,← ec,← ed]
+    linear_combination (D:ℚ)^2 * determinant f
+  have e : b ≠ 0 ∨ a ≠ d := by
+    contrapose! ne
+    obtain ⟨bz,ad⟩ := ne
+    rw [bz,Int.cast_zero] at eb
+    exact ⟨(mul_eq_zero.mp eb).resolve_left dp.ne',mul_left_cancel₀ dp.ne'
+      (by rw [ea,ed,ad])⟩
+  have bound (z : ℤ) (l : 32*|(z:ℚ)| ≤ 32*((n:ℚ)-100)) : |z| ≤ n-100 := by
+    have h : |(z:ℚ)| ≤ (n:ℚ)-100 := by linarith
+    exact_mod_cast h
+  have u' : (D:ℚ) ≤ (n:ℚ)-100 := by linarith
+  have m := integral_bound n D a b c d hn (by exact_mod_cast p) (by exact_mod_cast det)
+    (by exact_mod_cast u') (bound a ha) (bound b hb) (bound c hc) (bound d hd) e
+  have mq : 8*((D:ℚ)+|(a:ℚ)+n*(b:ℚ)|+|(d:ℚ)-n*(b:ℚ)|) ≤
+      |(c:ℚ)+n*((d:ℚ)-a)-(n:ℚ)^2*b| := by exact_mod_cast m
+  obtain ⟨e₁,e₂,e₃⟩ := shift_entries (n:ℚ) f
+  unfold Large
+  rw [e₁,e₂,e₃]
+  apply le_of_mul_le_mul_left _ dp
+  rw [← ea,← eb,← ec,← ed] at mq
+  rw [show (D:ℚ)*f 0 0 + n*((D:ℚ)*f 0 1) = D*(f 0 0+n*f 0 1) by ring,
+      show (D:ℚ)*f 1 1 - n*((D:ℚ)*f 0 1) = D*(f 1 1-n*f 0 1) by ring,
+      show (D:ℚ)*f 1 0 + n*((D:ℚ)*f 1 1-D*f 0 0)-(n:ℚ)^2*(D*f 0 1) =
+        D*(f 1 0+n*(f 1 1-f 0 0)-(n:ℚ)^2*f 0 1) by ring,
+      abs_mul,abs_mul,abs_mul,abs_of_pos dp] at mq
+  linear_combination mq
+
+end Springer.Alternation
+
+namespace Springer.Alternation
+
+/-- With integer slope n ≥ 100000 the threshold on the cleared entries and
+common denominator can be taken to be n−100. -/
+theorem of_sharp_relation (H : Subgroup S) (n : ℤ) (hn : 100000 ≤ n)
+    (l : List (ℤ × S)) (ne : l ≠ [])
+    (valid : ∀ w ∈ l, Admissible H (32*((n:ℚ)-100)) w)
+    (prod : (l.map (block n)).prod = 1) : HasUnipotent H :=
+  relation_core H n _ (sharp_large n hn) l ne valid prod
+
+#print axioms of_sharp_relation
 end Springer.Alternation
