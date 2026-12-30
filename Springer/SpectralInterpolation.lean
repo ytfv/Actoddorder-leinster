@@ -10,18 +10,18 @@ open Matrix
 abbrev CMat (n : ℕ) := Matrix (Fin n) (Fin n) ℂ
 
 /-- A finite family of distinct spectral values separates coefficients. -/
-lemma spectral_coefficients {n : ℕ} (λ : Fin n → ℂ)
-    (hinj : Function.Injective λ) (c : Fin n → ℂ)
-    (h : ∀ m : ℕ, ∑ i, c i * (λ i)^m = 0) :
+lemma spectral_coefficients {n : ℕ} (eigen : Fin n → ℂ)
+    (hinj : Function.Injective eigen) (c : Fin n → ℂ)
+    (h : ∀ m : ℕ, ∑ i, c i * (eigen i)^m = 0) :
     c = 0 := by
-  refine Matrix.eq_zero_of_forall_pow_sum_mul_pow_eq_zero (f := λ) hinj ?_
+  refine Matrix.eq_zero_of_forall_pow_sum_mul_pow_eq_zero (f := eigen) hinj ?_
   intro j
   exact h j.val
 
 /-- Powers of a diagonal matrix act coordinatewise. -/
-lemma diagonal_pow_mulVec {n : ℕ} (λ : Fin n → ℂ) (m : ℕ)
+lemma diagonal_pow_mulVec {n : ℕ} (eigen : Fin n → ℂ) (m : ℕ)
     (v : Fin n → ℂ) (i : Fin n) :
-    ((Matrix.diagonal λ)^m *ᵥ v) i = (λ i)^m * v i := by
+    ((Matrix.diagonal eigen)^m *ᵥ v) i = (eigen i)^m * v i := by
   induction m with
   | zero => simp
   | succ m ih =>
@@ -35,15 +35,15 @@ variable {G : Type*} [Group G]
 /-- A diagonal element of simple spectrum, together with nonzero matrix
     coefficients between every pair of spectral lines, separates any
     nonzero vector and covector by a group element. -/
-theorem spectral_orbit {n : ℕ} (R : G →* CMat n) (d : G) (λ : Fin n → ℂ)
-    (hλ : Function.Injective λ) (hd : R d = Matrix.diagonal λ)
+theorem spectral_orbit {n : ℕ} (R : G →* CMat n) (d : G) (eigen : Fin n → ℂ)
+    (heigen : Function.Injective eigen) (hd : R d = Matrix.diagonal eigen)
     (mix : ∀ i j : Fin n, ∃ a : G, R a j i ≠ 0)
     (v b : Fin n → ℂ) (hv : v ≠ 0) (hb : b ≠ 0) :
     ∃ g : G, b ⬝ᵥ (R g *ᵥ v) ≠ 0 := by
   by_contra! hz
   have sep (g : G) (j : Fin n) : b j * (R g *ᵥ v) j = 0 := by
     let c : Fin n → ℂ := fun i => b i * (R g *ᵥ v) i
-    have h (m : ℕ) : ∑ i, c i * (λ i)^m = 0 := by
+    have h (m : ℕ) : ∑ i, c i * (eigen i)^m = 0 := by
       have z := hz (d^m * g)
       rw [map_mul, map_pow, hd, ← Matrix.mulVec_mulVec] at z
       rw [← z]
@@ -53,7 +53,7 @@ theorem spectral_orbit {n : ℕ} (R : G →* CMat n) (d : G) (λ : Fin n → ℂ
       rw [diagonal_pow_mulVec]
       dsimp [c]
       ring
-    have hc := spectral_coefficients λ hλ c h
+    have hc := spectral_coefficients eigen heigen c h
     exact congrFun hc j
   obtain ⟨j, hj⟩ : ∃ j, b j ≠ 0 := by
     by_contra! h
@@ -63,17 +63,17 @@ theorem spectral_orbit {n : ℕ} (R : G →* CMat n) (d : G) (λ : Fin n → ℂ
     exact hv (funext h)
   obtain ⟨a, ha⟩ := mix i j
   let c : Fin n → ℂ := fun k => R a j k * v k
-  have h (m : ℕ) : ∑ k, c k * (λ k)^m = 0 := by
+  have h (m : ℕ) : ∑ k, c k * (eigen k)^m = 0 := by
     have z := (mul_eq_zero.mp (sep (a * d^m) j)).resolve_left hj
     rw [map_mul, map_pow, hd, ← Matrix.mulVec_mulVec] at z
     rw [← z]
-    change (∑ k, c k * (λ k)^m) = ∑ k, R a j k * ((Matrix.diagonal λ)^m *ᵥ v) k
+    change (∑ k, c k * (eigen k)^m) = ∑ k, R a j k * ((Matrix.diagonal eigen)^m *ᵥ v) k
     apply Finset.sum_congr rfl
     intro k _
     rw [diagonal_pow_mulVec]
     dsimp [c]
     ring
-  have hc := spectral_coefficients λ hλ c h
+  have hc := spectral_coefficients eigen heigen c h
   exact hi ((mul_eq_zero.mp (congrFun hc i)).resolve_left ha)
 
 #print axioms spectral_orbit
