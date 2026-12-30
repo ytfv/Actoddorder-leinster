@@ -276,3 +276,29 @@ groups into one global completed rank-one object. It does
 not exclude a wholly different boundary with larger root
 groups and nonrational parameters, and does not make B
 discrete or settle the NIU conjecture.
+
+The loci X_β are pairwise disjoint even for nonrational g:
+two such maps have the same image subgroup <U,gFg⁻¹>
+and are injective, so composing one inverse with the other
+gives an automorphism of G fixing U pointwise and scaling F
+by β₂/β₁. The Weyl condition forces that ratio to be 1.
+The union X=⋃_β X_β is therefore a well-defined locus of
+relative rational scalar compatibility. It is DENSE as well
+as MEAGRE: the rational opposite big cell U D F (D the
+rational diagonal group) lies in X by the explicit formula
+for X_β∩G. Its rational complement consists of g mapping F
+to U, a translate of the rational Borel P, closed discrete
+in B. Thus X cannot itself be closed, by Baire.
+
+For rational g in this big cell, the scalar β is (g̃₂₂)⁻²,
+independent of the sign of lift. A sequence of nonidentity
+rational g_n→1 can be chosen with g_n in the big cell but
+outside UF (both exceptions closed discrete). Then its β_n
+necessarily escapes every finite set of Q×: a subsequence
+with fixed β≠1 would imply 1∈X_β by closedness, contradicting
+1∈X_1 and pairwise disjointness; β=1 was already excluded.
+This is an exact breakdown of relative scalar compatibility
+in a convergent frame sequence, not a failure of the additive
+coordinate recovery in §3. The frame topology therefore
+does not itself supply continuity of the rational torus
+scale or the inversion/reciprocal operation of the Moufang set.
