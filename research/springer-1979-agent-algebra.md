@@ -773,3 +773,42 @@ Because H is countable, this is a countably generated Q-algebra. Any element not
 This explains precisely why ring interpolation is insufficient: the generic irreducible trace component is a copy of Q, with all rational denominators, but obtaining the idempotent or any particular rational scalar as an integer *linear combination* of trace differences does not obtain it as the difference of one actual group-element trace from 2. At a finite stage, if a nonintegral trace is pinned by a monic integral polynomial (or a monic integral Gröbner reduction), the rational root theorem would make it integral, a contradiction. The missing assertion is that NIU actual relations must have this monic/integral pinning property; no proof is known here. Arbitrary rational trace characters alone cannot imply it: norm-one quaternion division S-arithmetic lattices rational over Q in trace, split at several places but ramified at other finite primes, can be locally/superrigid and have nonintegral rational traces while having no unipotents. They are excluded here by rational *matrix* descent and absence of finite quotients, not just by trace polynomial arithmetic.
 
 Likewise fixed-point-free action of H on Q² outside zero is equivalent to the rank-distance property det(g−h)≠0 for distinct g,h∈H. Infinite free rational Schottky groups already have this property; finite Frobenius-complement classifications do not extend to arbitrary infinite groups. No implication from the universal reduced trace algebra to a violating pair has been established.
+
+
+## Critical-height multiplicative amplification across primes
+
+The counterexample-agent global NIU sparsity theorem states that the number of matrices of primitive rational projective height at most T in a fixed NIU H≤SL₂(Q) is O_H(T²). It gives a further exact multiplicative consequence, independent of any unreviewed growth extension.
+
+Use the equivalent height
+
+    h(g)=D(g) ||g||_op,
+
+where D(g)>0 is the least common denominator and ||·||_op is the ordinary real Euclidean operator norm. Since det g=1, ||g||_op≥1; equivalence to the prior projective height follows from norm equivalence. In addition this height is exactly submultiplicative: D(gh)≤D(g)D(h), and operator norm is submultiplicative. By dyadic summation of the quadratic count,
+
+    Σ_{g∈H, h(g)≤R} h(g)^(-2) ≤ C_H (1+log R).
+
+For each prime p choose a finite set X_p⊂H of representatives of pairwise distinct finite-adelic right cosets, each having denominator a positive power of p (not necessarily the same power). Put
+
+    M_p=max(1,max_{x∈X_p} h(x)),    S_p=Σ_{x∈X_p} h(x)^(-2).
+
+Choose also any finite F⊂Γ=H∩SL₂(Z), with M₀=max(1,max_{γ∈F}h(γ)) and S₀=Σ_{γ∈F}h(γ)^(-2).
+
+For a fixed finite ordered set P of distinct primes, consider all products taking at most one representative from each X_p in this order, followed by any γ∈F. These products are distinct. First, different denominator exponents/supports give different finite-adelic right cosets: at each p at most one factor has nontrivial p-Cartan exponent, all others being integral there, so the exponent is preserved. If supports agree, compare the first chosen prime: later factors are integral there, so the product right coset determines the first choice from X_p. Remove that exact factor and proceed inductively. Thus all selections are distinguishable as right cosets even before the final γ; for a fixed selection distinct γ give distinct group elements.
+
+All resulting heights are at most M₀∏ M_p, and submultiplicativity gives a reciprocal-square contribution at least the product of individual reciprocal-square weights. Therefore
+
+    S₀ ∏_{p∈P} (1+S_p) ≤ C_H (1+log M₀ + Σ_{p∈P}log M_p).       (∗)
+
+Taking F={I} gives a universal critical-mass constraint across primes. Finite-adelic density guarantees that every required local right coset has a representative in H, but does not bound its height.
+
+Several consequences are worth isolating.
+
+* Suppose for primes p_j there are at least ηp_j² distinct denominator-p_j cosets with H-representatives of height at most Cp_j, with fixed η,C>0. Then S_{p_j}≥η/C². Applying (∗) to the first n primes forces exponential growth in Σ log p_j. Consequently this is impossible for any sequence satisfying log p_n=exp(o(n)). This applies even to very sparse prime sequences as long as their logarithmic size is subexponential in sequence index.
+* At a fixed finite set of r primes, take all chosen representatives with height≤R and define S_p(R) as the sum of reciprocal squares of their minimal heights. Then
+
+      ∏_{p∈P} (1+S_p(R)) ≤ C_H (1+r log R).
+
+  In particular S_p(R) S_q(R)=O_H(log R) for any two distinct primes. Positive lower logarithmic growth exponents of these critical masses have sum at most one. If one prime has S_p(R)≳log R for all sufficiently large R (for example, a positive density of exponent levels k with a fixed positive fraction of denominator-p^k cosets represented at height O(p^k)), then every other prime's total reciprocal-square coset mass must converge.
+* More strongly include Γ's mass S₀(R). If this has a positive linear logarithmic lower limsup, then for any fixed finite prime collections and fixed representatives, let R→∞ in (∗) along that limsup; the products ∏(1+S_p) are bounded independently of the collection. Thus the sum of the total critical masses over all primes must converge. Mere divergence of Γ's critical Poincaré series is insufficient, because its growth may be arbitrarily sublogarithmic.
+
+These are stronger joint constraints than a pointwise lower bound for representative height in each coset. The necessary missing step is a lower estimate on S_p(R) or Γ's critical mass, not just density or existence of elements at every denominator. No uniform such estimate follows from the established representation uniqueness. In particular, although divergence-type Γ with dense commensurator has critical exponent δ=1 by uniqueness of Patterson–Sullivan density and perfectness of H, that does not give a linear-log critical coset mass or lattice conclusion for an infinite-covolume Γ. The earlier growth-note α>1 criterion is an unverified extension of Wang counting results and is not used in this theorem.
