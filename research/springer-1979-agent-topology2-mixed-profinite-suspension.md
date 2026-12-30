@@ -77,3 +77,41 @@ The NIU minimal-support candidate must simultaneously have:
 - individual finite-simple-quotient completions whose class directions collapse exactly when the quotient extends to the corresponding enlarged-denominator subgroup (bb3415f).
 
 Any theorem forcing countable metrizability of the simultaneous compact kernel, or finite generation/CSP of the residual A from the *global* mixed Hecke correspondences, would contradict this. But neither local properness, compact-fiber suspension geometry, countability of H, nor finite scalar representation uniqueness by itself provides that theorem. No collapse of an outside direction has yet been forced.
+
+
+## 5. NIU-specific trace costs for deep-congruence normal generation
+
+This is a separate arithmetic strengthening of growth2's width≤5 result. Return to the original SL₂ lifts. For an integer M supported on complementary primes let B(M)=A∩{b≡I modulo M outside S}. Under NIU, every b∈B(M) with b≠I has tr(b)−2≠0. Moreover
+
+    tr(b)−2 = −det(b−I),
+
+because det(b)=1. Hence at q|M, with n=v_q(M), one has v_q(tr(b)−2)≥2n, a quadratic trace-congruence improvement over the entrywise bound.
+
+Write ℓ∞ for the real hyperbolic stable translation length (zero for elliptic/parabolic), and ℓ_p for the Bruhat–Tits tree translation length in edges. For real SL₂, |tr(b)−2|≤4 exp(ℓ∞(b)/2), since hyperbolic trace magnitude is 2cosh(ℓ∞/2) and other traces lie in [−2,2]. For p-adic SL₂, |tr(b)−2|_p≤max(1,|tr b|_p)=p^{ℓ_p(b)/2}, by the local eigenvalue/Cartan translation-length formula. The product formula on the nonzero rational tr(b)−2, integral outside S and divisible there by M², therefore gives
+
+    M² ≤ |tr(b)−2|∞ ∏_{p∈S}|tr(b)−2|_p
+       ≤ 4 exp((ℓ∞(b)+Σ_{p∈S}(log p)ℓ_p(b))/2).
+
+Thus every nonidentity deep-congruence element has the conjugacy-invariant mixed lower cost
+
+    **ℓ∞(b)+Σ_{p∈S}(log p)ℓ_p(b) ≥ 4 log M − 2 log 4.**
+
+In particular the uniform ordinary normal width in §3 of growth2's note means any fixed h is a product of at most five conjugates whose nonidentity factors all have this growing mixed stable length. This is stronger than a bound on displacement or on conjugator denominators, because conjugation does not change translation lengths. But stable translation length is not subadditive and axes can cancel; this alone is not an exclusion.
+
+We can also sharpen the complementary *conjugator* denominator lower bound. Fix h≠I and take M supported outside S and outside the finite denominator support of h, as before. Suppose
+
+    h = ∏_{j=1}^r g_j b_j g_j⁻¹,  b_j∈B(M), r≤5.
+
+Fix q|M, put n=v_q(M), k_j=log_q||g_j||_q≥0, and e=v_q(tr(h)−2)≥0. This e is finite by NIU. Write X_j=g_j(b_j−I)g_j⁻¹. Then each entry of X_j has valuation≥n−2k_j, while tr X_j=tr(b_j)−2 has valuation≥2n regardless of conjugator. Expanding the trace gives the finite sum
+
+    tr(h)−2 = Σ_{∅≠I⊆{1,…,r}} tr(∏_{i∈I}^{increasing} X_i).
+
+If n>e/2, no one-factor term has valuation ≤e, so at least one term involving ≥2 factors must have valuation ≤e by the ultrametric inequality. For such a term,
+
+    e ≥ |I|n−2Σ_{i∈I} k_i,
+
+whence Σ_j k_j≥n−e/2. The same inequality is trivial if n≤e/2. Summing over the primes in M produces
+
+    **∏_{j=1}^r D_out(g_j) ≥ M / sqrt(C_h),**
+
+where C_h is the fixed finite product ∏_{q∉S,h integral at q} q^{v_q(tr h−2)}. In particular some one of the ≤5 conjugators has complementary denominator at least (M/sqrt(C_h))^(1/5). This improves the previous entry-based product lower bound of order sqrt(M) to order M. The known constructive upper bounds of order sqrt(M) per conjugator remain compatible with it. No upper inside-p translation-length control or prohibition on cancellations follows.
