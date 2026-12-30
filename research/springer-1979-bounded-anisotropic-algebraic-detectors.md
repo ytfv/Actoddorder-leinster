@@ -37,3 +37,15 @@ Over F choose a composition series of F-defined algebraic K-submodules in the ta
 The composed Γ representation on the associated graded has values in the rational points of this F-algebraic image, which has no nonidentity F-unipotents by hypothesis. By the theorem it kills Δ. Thus ρ(Δ) is conjugate to a subgroup of upper unitriangular matrices in a basis adapted to the chosen composition series. The latter group has derived length at most d (the lower central filtration by superdiagonal depth has length at most d−1). Therefore ρ(Δ^{(d)})=1, so ρ kills S as required. This argument does not require a finite number of possible target algebraic groups or fields.
 
 Again this does not prohibit the natural split algebraic representation, so supplies no exact unipotent in H.
+
+## 5. Stronger exact structure: every detected element forces a split Levi factor on the fixed core
+
+The finite-stage result in fact classifies the entire reductive quotient of the algebraic closure of the image of Δ for every ρ:Γ→GL_d(F), with Δ chosen as in §4. Put C=Zcl_F ρ(Δ). Take a composition series of algebraic C-submodules of the natural F^d module. Its graded representation factors through C/R_u(C^0) and embeds that quotient as an algebraic subgroup of GL_d, by the same kernel argument as in §4. It is semisimple over F and remains semisimple over an algebraic closure (the quotient has reductive identity component and a finite component group in characteristic zero).
+
+The graded representation restricted to Δ has the same character as ρ|Δ. Hence the finite trace test and the F-intertwiner argument of §2 identify its entire Δ-action with the restriction of a rational direct sum R of standard symmetric powers. Its algebraic closure is exactly R(SL₂,F). Therefore
+
+  C/R_u(C^0) ≅ R(SL₂,F)
+
+as algebraic groups over F. In particular C is connected, and its reductive quotient is either trivial, split SL₂, or split PSL₂ (the kernel of R is normal in SL₂ and is either the full group, the center, or trivial). If some h∈S is detected, the quotient cannot be trivial: otherwise ρ(Δ) is upper unitriangular and the depth-d commutator tree kills h. Finally the characteristic-zero Levi theorem over F gives an F-defined Levi subgroup of C, isomorphic in this case to the split SL₂ or PSL₂ quotient just identified. Consequently any detector of some h∈S must already contain a split rank-one semisimple algebraic subgroup in the F-Zariski closure of the fixed finite core's image. This conclusion permits arbitrary nonreductive detector targets and requires no assumption of anisotropy beforehand.
+
+The exact remaining issue is as before: this is a split Levi in the **algebraic closure** of a finitely generated image, not an inclusion of its F-rational points in the image.
