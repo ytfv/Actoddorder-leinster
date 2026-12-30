@@ -77,3 +77,24 @@ This model is not faithfully embedded in rational SL₂ (the unique two-dimensio
 ## Status
 
 The global virtual-quasimorphism transfer theorem now yields an actual vanishing result for an important class of local candidates, by an exact Hecke cycle average that bypasses the previously uncontrolled conjugator depths and cycle lengths. It does not show arbitrary homogeneous quasimorphisms on the residual free A have C₀ path potentials or are approximable in the stated weighted norm. Nor does abstract representation uniqueness exclude nonzero global q, as the simple-group product example shows. Neither existence of an invariant nonzero q in the actual rational H nor general vanishing is proved.
+
+
+## 4. Every quasimorphism admits pointwise finite-edge truncations; any nonzero invariant one must survive in the tails
+
+The free/virtually free structure of A gives a sharper way to formulate precisely the approximation obstruction. Let A₀ be a torsionfree finite-index normal subgroup (exists for a discrete rational tree group as in the recurrence note). The quotient graph Y₀=A₀\T_p has fundamental group A₀. Choose a maximal subtree, and enumerate the remaining unoriented edges; oriented residual edges give a free basis (choose base paths in the tree). For a finite initial edge set F_N, the retraction r_N:A₀→the free factor on those edges kills all other basis elements.
+
+For any homogeneous quasimorphism q on A of defect D define q_N^0=q|_(A₀)∘r_N, of defect ≤D. It converges pointwise to q|_(A₀), since each word uses finitely many basis edges. Average over the finitely many conjugations by representatives of A/A₀ to make q_N^0 A-invariant (normality of A₀ and homogeneous conjugacy invariance ensure this finite average is invariant), preserving defect ≤D and pointwise convergence. Transfer this average to A and homogenize as in §1 of bc9b005 (ordinary finite-coset averaging formula for quasimorphisms); call the result q_N. Then q_N→q pointwise on A, with defects bounded uniformly by 2D. To see pointwise convergence on A, evaluate on a fixed positive power of each element lying in A₀.
+
+For each fixed N, there is a constant C_N such that |q_N(b)| for every hyperbolic b∈A is bounded by C_N times the number of times its projected oriented axis period traverses a particular **finite edge set in A\T_p**. Here is the count. A hyperbolic element of A₀ has conjugacy class described by a cyclic period in Y₀. The free basis word of its conjugacy class can be read by deleting maximal-tree edges in that period (basepath tree edges do not add any letters). The retraction r_N keeps only traversals of the finite chosen F_N edges, with cancellation possibly reducing that word. On a word of length m in a *fixed finite alphabet*, |q|≤m(max absolute generator value+D) by successive use of defect. Homogeneous conjugacy invariance permits using that cyclic representative and gives the claimed bound for q_N^0. After averaging over the A/A₀ deck transformations, the finite supports still project to one finite set in A\T_p. To evaluate q_N on b∈A take b^d∈A₀ with fixed d=[A:A₀]; its period repeats that of b exactly d times in A\T_p, and divide by d. This gives the asserted bound, without assuming q_N itself is represented by a finite-range potential.
+
+For any fixed a∈A infinite-order, repeat the finite Hecke sphere cycle computation from §2. For the right-a cycle of length m based at A h, define its q_N mean value as q_N(h a^m h⁻¹)/m; this is constant along the cycle by A-conjugacy. The finite-edge estimate bounds its absolute value by C_N times the mean number of support traversals along the fundamental segments h a^j I. Summing over all cycles gives an upper bound by a compactly supported base-vertex Hecke mean, hence
+
+**for each fixed N, the Hecke sphere mean of q_N(h a^m h⁻¹)/m tends to zero as the sphere radius tends to infinity.**
+
+For an H-invariant q the same mean for q is exactly q(a) at every radius. Therefore, if q(a)≠0, for every N there are arbitrarily large Hecke spheres containing a cycle element b=h a^m h⁻¹ with
+
+**|q(b)−q_N(b)|/ℓ_p(b) ≥ |q(a)|/(2ℓ_p(a)).**
+
+This follows by subtracting the two sphere means and using ℓ_p(b)=mℓ_p(a); one summand must have absolute value at least half the nonzero limiting mean difference.
+
+Thus all quasimorphisms have explicit pointwise finite-edge approximations with uniformly bounded defects, but a nonzero invariant one necessarily has substantial values in arbitrarily remote Hecke cycles that cannot be captured by **any fixed finite free-factor truncation**. The obstruction is precisely nonuniformity in moving long conjugacy classes. It would be invalid to interchange pointwise approximation and radius→∞. Proving a uniform weighted approximation from the full Springer hypotheses would now imply vanishing, but no such proof is supplied.
