@@ -81,6 +81,7 @@ structure TraceLaw (t : G → R) : Prop where
 
 namespace TraceLaw
 variable {t : G → R} (ht : TraceLaw t)
+include ht
 
 lemma inv (x : G) : t x⁻¹ = t x := by
   have e := ht.skein x 1
@@ -154,7 +155,6 @@ theorem chain_factored (A : ℕ → G)
     t (A i)-2 = -(t (A (i+1))-2)*(t (A (i+2))-2)*t (A (i+3))^2 := by
   have he := factored_recurrence (fun j => t (A j)-2)
     (excess_recurrence (fun j => t (A j)) (ht.chain_trace A hA)) i
-  dsimp only at he
   linear_combination he
 
 end TraceLaw
@@ -207,7 +207,7 @@ theorem no_depth_descent (depth : ℕ → ℕ) (bad : ℕ → Prop)
     | zero => simpa using hi
     | succ n ih =>
       have e : i+3*(n+1)=i+3*n+3 := by omega
-      rw [Nat.succ_eq_add_one, e]
+      rw [e]
       obtain ⟨hb, hd⟩ := hstep (i+3*n) ih.1
       exact ⟨hb, by omega⟩
   have e := (hbound (depth i+1)).2
@@ -261,6 +261,227 @@ theorem eventually_not_bad (bad : ℕ → Prop) (depth : ℕ → ℕ)
     exact htail _
 
 end Depth
+
+section TwoAdic
+local instance : Fact (Nat.Prime 2) := ⟨by decide⟩
+
+abbrev v2 : ℚ → ℤ := padicValRat 2
+
+lemma v2_two : v2 2 = 1 := by
+  exact padicValRat.self (p := 2) (by decide)
+
+lemma v2_four : v2 4 = 2 := by
+  rw [show (4 : ℚ) = 2^2 by norm_num, padicValRat.pow, v2_two]
+  norm_num
+
+lemma v2_add_left {a b : ℚ} (ha : a ≠ 0) (hb : b ≠ 0)
+    (h : v2 a < v2 b) : v2 (a+b) = v2 a := by
+  have hn : a+b ≠ 0 := by
+    intro hz
+    have eq : a = -b := by linarith
+    have he : v2 a = v2 b := by
+      rw [eq]
+      exact padicValRat.neg b
+    omega
+  exact padicValRat.add_eq_of_lt hn ha hb h
+
+lemma v2_add_nonneg {a b : ℚ} (ha : 0 ≤ v2 a) (hb : 0 ≤ v2 b) :
+    0 ≤ v2 (a+b) := by
+  by_cases hz : a+b = 0
+  · rw [hz, padicValRat.zero]
+  · exact le_trans (le_min ha hb) (padicValRat.min_le_padicValRat_add hz)
+
+/-- Cancellation at a transition from integral to nonintegral. -/
+theorem v2_cancel {a b : ℚ} (ha : a ≠ 0) (hb : b ≠ 0)
+    (hn : v2 a < 0) (hpos : 0 < v2 (a-b^2-4*b)) :
+    2*v2 b = v2 a := by
+  let s := b^2+4*b
+  have hsq : v2 (b^2) = 2*v2 b := by
+    exact padicValRat.pow b
+  have hlin : v2 (4*b) = 2+v2 b := by
+    rw [padicValRat.mul (by norm_num : (4 : ℚ) ≠ 0) hb, v2_four]
+  have he : a-b^2-4*b = a-s := by dsimp [s]; ring
+  rw [he] at hpos
+  by_cases hnon : 0 ≤ v2 b
+  · have hS : 0 ≤ v2 s := by
+      dsimp [s]
+      apply v2_add_nonneg <;> omega
+    by_cases hs : s = 0
+    · simp [hs] at hpos
+      omega
+    · have ht : v2 a < v2 (-s) := by
+        rw [padicValRat.neg]
+        omega
+      have heq := v2_add_left ha (neg_ne_zero.mpr hs) ht
+      rw [sub_eq_add_neg, heq] at hpos
+      omega
+  · have ht : v2 (b^2) < v2 (4*b) := by omega
+    have hS : v2 s = 2*v2 b := by
+      dsimp [s]
+      rw [v2_add_left (pow_ne_zero _ hb)
+        (mul_ne_zero (by norm_num : (4 : ℚ) ≠ 0) hb) ht, hsq]
+    have hs : s ≠ 0 := by
+      intro hz
+      rw [hz, padicValRat.zero] at hS
+      omega
+    by_contra hne
+    have hneq : v2 a ≠ v2 (-s) := by
+      rw [padicValRat.neg, hS]
+      omega
+    have h0 : a + (-s) ≠ 0 := by
+      intro hz
+      rw [sub_eq_add_neg, hz, padicValRat.zero] at hpos
+      omega
+    have heq := padicValRat.add_eq_min (p := 2) h0 ha
+      (neg_ne_zero.mpr hs) hneq
+    rw [padicValRat.neg, hS] at heq
+    rw [sub_eq_add_neg, heq] at hpos
+    have hm := min_le_left (v2 a) (2*v2 b)
+    omega
+
+lemma v2_shift_of_lt {a : ℚ} (ha : a ≠ 0) (h : v2 a < 1) :
+    v2 (a+2) = v2 a := by
+  apply v2_add_left ha (by norm_num)
+  rw [v2_two]
+  exact h
+
+lemma v2_shift_back_high (a : ℚ) (h : 1 < v2 (a+2)) :
+    v2 a = 1 := by
+  have hx : a+2 ≠ 0 := by
+    intro hz
+    rw [hz, padicValRat.zero] at h
+    omega
+  have ht : v2 (-2) < v2 (a+2) := by
+    rw [padicValRat.neg, v2_two]
+    exact h
+  have e := v2_add_left (by norm_num : (-2 : ℚ) ≠ 0) hx ht
+  rw [show (-2 : ℚ)+(a+2)=a by ring, padicValRat.neg, v2_two] at e
+  exact e
+
+lemma v2_shift_back_low (a : ℚ) (h : v2 (a+2) < 0) :
+    v2 a = v2 (a+2) := by
+  have hx : a+2 ≠ 0 := by
+    intro hz
+    rw [hz, padicValRat.zero] at h
+    omega
+  have ht : v2 (a+2) < v2 (-2) := by
+    rw [padicValRat.neg, v2_two]
+    omega
+  have e := v2_add_left hx (by norm_num : (-2 : ℚ) ≠ 0) ht
+  rw [show a+2+(-2)=a by ring] at e
+  exact e
+
+/-- Actual 2-adic valuation descent for a nonzero direct recurrence. -/
+theorem eventually_integral_nonzero (y : ℕ → ℚ)
+    (hn : ∀ i, y i ≠ 0)
+    (h : ∀ i, y i = y (i+1)*(y (i+1)-y (i+2)^2-4*y (i+2))) :
+    ∃ N, ∀ i, N ≤ i → 0 ≤ v2 (y i) := by
+  let Y := fun i => v2 (y i)
+  let X := fun i => v2 (y i+2)
+  have hX (i : ℕ) : y (i+3)+2 ≠ 0 := by
+    intro hz
+    apply hn i
+    rw [factored_recurrence y h i, hz]
+    ring
+  have hvfact (i : ℕ) :
+      Y i = Y (i+1)+Y (i+2)+2*X (i+3) := by
+    change v2 (y i) = v2 (y (i+1))+v2 (y (i+2))+2*v2 (y (i+3)+2)
+    rw [factored_recurrence y h i,
+      padicValRat.mul (mul_ne_zero (neg_ne_zero.mpr (hn _)) (hn _))
+        (pow_ne_zero _ (hX i)),
+      padicValRat.mul (neg_ne_zero.mpr (hn _)) (hn _),
+      padicValRat.neg, padicValRat.pow]
+    rfl
+  have hcancel (i : ℕ) (hp : 0 ≤ Y i) (hm : Y (i+1) < 0) :
+      2*Y (i+2) = Y (i+1) := by
+    have hbr : y (i+1)-y (i+2)^2-4*y (i+2) ≠ 0 := by
+      intro hz
+      apply hn i
+      rw [h i, hz, mul_zero]
+    have hvb : Y i = Y (i+1)+v2 (y (i+1)-y (i+2)^2-4*y (i+2)) := by
+      change v2 (y i) = _
+      rw [h i, padicValRat.mul (hn _) hbr]
+      rfl
+    have hpos : 0 < v2 (y (i+1)-y (i+2)^2-4*y (i+2)) := by omega
+    exact v2_cancel (hn _) (hn _) hm hpos
+  obtain ⟨N,hN⟩ := eventually_not_bad (fun i => Y i < 0)
+    (fun i => (-Y i).toNat)
+    (by
+      intro i hp hm
+      have hn₀ : 0 ≤ Y i := le_of_not_gt hp
+      have hc := hcancel i hn₀ hm
+      have f₀ := hvfact i
+      have f₁ : Y (i+1) = Y (i+2)+Y (i+3)+2*X (i+4) := by
+        simpa [Nat.add_assoc] using hvfact (i+1)
+      have hx₃ : 1 < X (i+3) := by omega
+      have hy₃ : Y (i+3) = 1 := v2_shift_back_high _ hx₃
+      have hx₄ : X (i+4) < 0 := by omega
+      have hy₄ : Y (i+4) = X (i+4) := v2_shift_back_low _ hx₄
+      have hy₄neg : Y (i+4) < 0 := by omega
+      refine ⟨by omega, hy₄neg, ?_⟩
+      change (-Y (i+4)).toNat < (-Y (i+1)).toNat
+      omega)
+    (by
+      intro i h₀ h₁ h₂ h₃
+      have ex : X (i+3) = Y (i+3) := v2_shift_of_lt (hn _) (by omega)
+      have f := hvfact i
+      change (-Y (i+1)).toNat < (-Y i).toNat
+      omega)
+  exact ⟨N, fun i hi => le_of_not_gt (hN i hi)⟩
+
+/-- The zero cases also cause no difficulty: zeros propagate backwards,
+or one may discard a finite prefix with zeros. -/
+theorem eventually_integral (y : ℕ → ℚ)
+    (h : ∀ i, y i = y (i+1)*(y (i+1)-y (i+2)^2-4*y (i+2))) :
+    ∃ N, ∀ i, N ≤ i → 0 ≤ v2 (y i) := by
+  classical
+  by_cases hz : ∀ N, ∃ j, N ≤ j ∧ y j = 0
+  · have back (i n : ℕ) : y (i+n) = 0 → y i = 0 := by
+      induction n with
+      | zero => simpa
+      | succ n ih =>
+        intro hzero
+        apply ih
+        have e : y (i+n+1)=0 := by simpa [Nat.add_assoc] using hzero
+        rw [h (i+n), e, zero_mul]
+    refine ⟨0, ?_⟩
+    intro i _
+    obtain ⟨j,hij,hj⟩ := hz i
+    have e : i+(j-i)=j := by omega
+    have hi := back i (j-i) (by rw [e]; exact hj)
+    rw [hi, padicValRat.zero]
+  · push_neg at hz
+    obtain ⟨N,hN⟩ := hz
+    have hn (i : ℕ) : y (N+i) ≠ 0 := hN _ (by omega)
+    have he (i : ℕ) :
+        y (N+i) = y (N+(i+1))*(y (N+(i+1))-y (N+(i+2))^2-4*y (N+(i+2))) := by
+      simpa [Nat.add_assoc] using h (N+i)
+    obtain ⟨M,hM⟩ := eventually_integral_nonzero (fun i => y (N+i)) hn he
+    refine ⟨N+M, ?_⟩
+    intro i hi
+    have hm : M ≤ i-N := by omega
+    have hh := hM (i-N) hm
+    change 0 ≤ v2 (y (N+(i-N))) at hh
+    have e : N+(i-N)=i := by omega
+    rwa [e] at hh
+
+/-- Direct rational commutator chains have eventually integral 2-adic
+traces (not yet the full assertion that all matrices are identity). -/
+theorem rational_chain_eventually_integral (A : ℕ → S)
+    (hA : ∀ i, A i = comm (A (i+1)) (A (i+2))) :
+    ∃ N, ∀ i, N ≤ i → 0 ≤ v2 ((A i).val.trace) := by
+  obtain ⟨N,hN⟩ := eventually_integral (fun i => (A i).val.trace-2)
+    (excess_recurrence (fun i => (A i).val.trace) (rational_trace_law.chain_trace A hA))
+  refine ⟨N, ?_⟩
+  intro i hi
+  have e : (A i).val.trace = ((A i).val.trace-2)+2 := by ring
+  rw [e]
+  exact v2_add_nonneg (hN i hi) (by rw [v2_two]; decide)
+
+end TwoAdic
+
+#print axioms v2_cancel
+#print axioms rational_chain_eventually_integral
 
 #print axioms factored_recurrence
 #print axioms powered_factored
