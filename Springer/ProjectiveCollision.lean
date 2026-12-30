@@ -160,8 +160,151 @@ theorem exists_det_zero_of_abs_levels {ι : Type*} [Fintype ι]
   have hp : (t.card + 1)^2 ≤ (s.card + 1)^2 := by gcongr
   exact exists_det_zero_of_card_gt v t ht0 hmem (lt_of_le_of_lt hp hcard)
 
+
+/-! ## A rational projective collision gives integral shear conjugacy. -/
+
+open Matrix
+
+abbrev SL := Matrix.SpecialLinearGroup (Fin 2) ℚ
+
+/-- Action of a determinant-one rational matrix on a column vector. -/
+def act (g : SL) (x : ℚ × ℚ) : ℚ × ℚ :=
+  (g 0 0 * x.1 + x.2 * g 0 1, g 1 0 * x.1 + x.2 * g 1 1)
+
+private theorem sl_det (g : SL) :
+    g 0 0 * g 1 1 - g 0 1 * g 1 0 = 1 := by
+  simpa only [Matrix.det_fin_two] using g.property
+
+private theorem sl_coord (g h : SL) (i j : Fin 2) :
+    (g * h) i j = g i 0 * h 0 j + g i 1 * h 1 j := by
+  change ((g.val * h.val) i j) = _
+  simp only [Matrix.mul_apply, Fin.sum_univ_two]
+
+private theorem act_mul (g h : SL) (x : ℚ × ℚ) :
+    act (g * h) x = act g (act h x) := by
+  apply Prod.ext
+  · simp only [act, sl_coord]
+    ring
+  · simp only [act, sl_coord]
+    ring
+
+private theorem det_act (g : SL) (x y : ℚ × ℚ) :
+    detPair (act g x) (act g y) = detPair x y := by
+  calc
+    _ = (g 0 0 * g 1 1 - g 0 1 * g 1 0) * detPair x y := by
+      unfold detPair act
+      ring
+    _ = _ := by rw [sl_det, one_mul]
+
+/-- The shear along (1,n), with rational parameter t. Its value is
+V(n) U(t) V(-n), written entrywise. -/
+def projectiveShear (n t : ℚ) : SL :=
+  ⟨!![1 - n*t, t; -(n^2)*t, 1+n*t], by
+    simp [Matrix.det_fin_two] <;> ring⟩
+
+/-- An eigenvector with multiplier α scales the shear parameter by α². -/
+theorem conjugate_shear_of_eigenvector (g : SL) (n α t : ℚ)
+    (h : act g (1, n) = (α, α*n)) :
+    g * projectiveShear n t * g⁻¹ = projectiveShear n (α^2*t) := by
+  have ha : g 0 0 + n*g 0 1 = α := by
+    simpa [act] using congrArg Prod.fst h
+  have hb : g 1 0 + n*g 1 1 = α*n := by
+    simpa [act] using congrArg Prod.snd h
+  have hd := sl_det g
+  have hr : α*(g 1 1 - n*g 0 1) = 1 := by
+    linear_combination hd - g 1 1*ha + g 0 1*hb
+  have hq : g 1 0 - n*g 0 0 = -n*(g 1 1-n*g 0 1) := by
+    linear_combination hb - n*ha
+  have hr' : α^2*(g 1 1 - n*g 0 1) = α := by
+    linear_combination α*hr
+  have hq' : α^2*(g 1 0 - n*g 0 0) = -n*α := by
+    linear_combination α^2*hq - n*hr'
+  have he : g * projectiveShear n t = projectiveShear n (α^2*t) * g := by
+    apply Subtype.ext
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp only [sl_coord] <;>
+      simp [projectiveShear]
+    · linear_combination -n*t*ha - t*hq'
+    · linear_combination t*ha - t*hr'
+    · linear_combination -n*t*hb - n*t*hq'
+    · linear_combination t*hb - n*t*hr'
+  rw [he, mul_assoc, mul_inv_cancel, mul_one]
+
+/-- Clear the rational denominator of a nonzero squared multiplier. -/
+theorem integral_square_multiple (α : ℚ) (hα : α ≠ 0) :
+    ∃ m k : ℤ, m ≠ 0 ∧ k ≠ 0 ∧ (k : ℚ) = α^2*(m : ℚ) := by
+  let q := α^2
+  have hq : q ≠ 0 := pow_ne_zero _ hα
+  refine ⟨(q.den : ℤ), q.num, ?_, Rat.num_ne_zero.mpr hq, ?_⟩
+  · exact_mod_cast q.den_ne_zero
+  · have hd : (q.den : ℚ) ≠ 0 := by exact_mod_cast q.den_ne_zero
+    have he := (div_eq_iff hd).mp (Rat.num_div_den q)
+    push_cast
+    exact he
+
+/-- If A and B carry (1,n) to the same projective line, then A⁻¹B
+scales that line by a nonzero rational α. The external shear has a
+nonzero integral power conjugated by A⁻¹B to another such power. -/
+theorem collision_conjugates_integral_shear (A B : SL) (n : ℚ)
+    (h : detPair (act A (1, n)) (act B (1, n)) = 0) :
+    ∃ (α : ℚ) (m k : ℤ), α ≠ 0 ∧ m ≠ 0 ∧ k ≠ 0 ∧
+      (k : ℚ) = α^2*(m : ℚ) ∧
+      act (A⁻¹ * B) (1, n) = (α, α*n) ∧
+      (A⁻¹ * B) * projectiveShear n (m : ℚ) * (A⁻¹ * B)⁻¹ =
+        projectiveShear n (k : ℚ) := by
+  let g := A⁻¹ * B
+  have hg : A*g = B := by simp [g]
+  have hd : detPair (1, n) (act g (1, n)) = 0 := by
+    calc
+      _ = detPair (act A (1, n)) (act A (act g (1, n))) :=
+        (det_act A (1, n) (act g (1, n))).symm
+      _ = 0 := by rw [← act_mul, hg]; exact h
+  let α := (act g (1, n)).1
+  have hy : (act g (1, n)).2 = α*n := by
+    unfold detPair at hd
+    dsimp only [α]
+    linear_combination hd
+  have hv : act g (1, n) = (α, α*n) := Prod.ext rfl hy
+  have hα : α ≠ 0 := by
+    intro hz
+    have ha : g 0 0 + n*g 0 1 = 0 := by
+      simpa [act, hz] using congrArg Prod.fst hv
+    have hb : g 1 0 + n*g 1 1 = 0 := by
+      simpa [act, hz] using congrArg Prod.snd hv
+    have hf : (0 : ℚ) = 1 := by
+      linear_combination sl_det g - g 1 1*ha + g 0 1*hb
+    norm_num at hf
+  obtain ⟨m,k,hm,hk,he⟩ := integral_square_multiple α hα
+  refine ⟨α,m,k,hα,hm,hk,he,hv,?_⟩
+  rw [show A⁻¹ * B = g by rfl, he]
+  exact conjugate_shear_of_eigenvector g n α (m : ℚ) hv
+
+/-- Combine the signed rank collision theorem with the concrete
+determinant-one shear conjugacy. No free-product or Springer existence
+hypothesis is used in this finite family implication. -/
+theorem integral_shear_relation_of_abs_levels {ι : Type*} [Fintype ι]
+    (A : ι → SL) (n : ℚ) (s : Finset ℚ) (h0 : 0 ∉ s)
+    (hs : ∀ i j, i ≠ j →
+      detPair (act (A i) (1,n)) (act (A j) (1,n)) ≠ 0 →
+      |detPair (act (A i) (1,n)) (act (A j) (1,n))| ∈ s)
+    (hcard : (s.card + 1)^2 < Fintype.card ι) :
+    ∃ (i j : ι) (α : ℚ) (m k : ℤ), i ≠ j ∧
+      α ≠ 0 ∧ m ≠ 0 ∧ k ≠ 0 ∧ (k : ℚ) = α^2*(m : ℚ) ∧
+      act ((A i)⁻¹ * A j) (1,n) = (α,α*n) ∧
+      ((A i)⁻¹ * A j) * projectiveShear n (m : ℚ) *
+        ((A i)⁻¹ * A j)⁻¹ = projectiveShear n (k : ℚ) := by
+  obtain ⟨i,j,hij,hdet⟩ := exists_det_zero_of_abs_levels
+    (fun i => act (A i) (1,n)) s h0 hs hcard
+  obtain ⟨α,m,k,hα,hm,hk,he,hv,hconj⟩ :=
+    collision_conjugates_integral_shear (A i) (A j) n hdet
+  exact ⟨i,j,α,m,k,hij,hα,hm,hk,he,hv,hconj⟩
+
 #print axioms card_le_sq_of_det_sq_mem
 #print axioms exists_det_zero_of_card_gt
 #print axioms exists_det_zero_of_abs_levels
+#print axioms conjugate_shear_of_eigenvector
+#print axioms integral_square_multiple
+#print axioms collision_conjugates_integral_shear
+#print axioms integral_shear_relation_of_abs_levels
 
 end Springer.ProjectiveCollision
