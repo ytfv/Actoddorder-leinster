@@ -98,3 +98,12 @@ Let \(A\) be the projective image of \(H\) in \(\mathrm{PSL}_2(\mathbb Q)\). If 
 The grading of irreducibles by parity of the highest weight in the semisimple tensor category defines a central involution of its algebraic completion, not necessarily a point of \(H\). The example in section 1, and the ring-span example in section 2, are distinct cautions about replacing completion points by actual elements.
 
 **Overall limitation:** I found no theorem forcing central torsion or NIU from the *full faithful rational* Springer hypothesis. The abstract uniqueness example and the faithful rational ring-span example rigorously separate two otherwise plausible but insufficient arguments.
+
+
+## 4. The two faithful representations need not tensor-generate one another
+
+If a hypothetical \(H\) lacks \(-I\), both its 2-dimensional standard representation and its 3-dimensional adjoint representation are faithful as abstract group representations. Nevertheless no tensor product of adjoint representations and their duals contains the standard representation as a subquotient. Indeed every such tensor product is the restriction of an algebraic representation of \(\mathrm{SL}_2(\mathbb C)\) on which \(-I\) acts trivially. Intertwining and invariant-subspace conditions on \(H\) extend to the full algebraic group by Zariski density. In contrast \(-I\) acts on the algebraic standard representation by \(-1\).
+
+Faithfulness-tensor-generation theorems for finite groups and for rational representations of algebraic groups therefore cannot be applied to \(H\) with both notions of faithfulness silently interchanged. The group \(F\) in section 2 already displays this precise phenomenon for a faithful rational Zariski-dense NIU subgroup: its adjoint is faithful on \(F\) but not on the algebraic completion, and its tensor powers omit the standard. The rigid-group proalgebraic completion literature, e.g. Bass–Lubotzky–Magid–Mozes, [The proalgebraic completion of rigid groups](https://math.ou.edu/~amagid/blmm.pdf), discusses finitely generated groups; the finite-generation hypothesis is unavailable for nontrivial \(H\) without finite quotients.
+
+This does not disprove a more specialized statement that a faithful representation tensor-generates the representation category under the full Springer uniqueness hypothesis. It identifies exactly what would have to be proved afresh to turn such an argument into a torsion theorem.
