@@ -1,0 +1,29 @@
+name: Springer NIU line orbits
+on:
+  push:
+    branches: ['research/springer-1979-quotient']
+    paths:
+      - 'Springer/NIULineOrbits.lean'
+      - '.github/workflows/springer-niu-line-orbits.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Load toolchain and Mathlib cache
+        run: |
+          lake --version
+          lake exe cache get
+      - name: Check NIU line orbits
+        run: |
+          mkdir -p .lake/build/lib/lean/Springer
+          lake env lean -o .lake/build/lib/lean/Springer/CommutatorSplit.olean Springer/CommutatorSplit.lean
+          lake env lean -o .lake/build/lib/lean/Springer/NIURankMetric.olean Springer/NIURankMetric.lean
+          lake env lean Springer/NIULineOrbits.lean
