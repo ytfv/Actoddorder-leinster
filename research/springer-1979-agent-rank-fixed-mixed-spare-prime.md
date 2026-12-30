@@ -1,0 +1,41 @@
+# Fixed mixed determinant ratio independent of every cyclic Lucas value
+
+Status: rigorous single-mixed-coordinate result; no common finite Plücker table or Springer resolution.
+
+Let \(h,g\in SL_2(\mathbb Q)\), with \(h\) real hyperbolic and \(\Delta_h=(\operatorname{tr}h)^2-4\) positive nonsquare, \(g\) also nonsplit over \(\mathbb Q\), and \([h,g]\ne1\). These choices are available inside hypothetical H by strong approximation/local density. Write \(t=A/B\) in reduced form (B>0), \(U_n=(\lambda^n-\lambda^{-n})/(\lambda-\lambda^{-1})\), \(\lambda+\lambda^{-1}=t\), \(d_a(v)=\det(v,av)\).
+
+**Theorem.** There is a nonzero integral vector v such that the valuation vector of \(d_g(v)/d_h(v)\) is outside the rational linear span of all valuation vectors \(U_n\), n≥1. In fact there are infinitely many such primitive v. Thus a logarithmic valuation functional killing the entire cyclic Lucas sequence can change this one genuine fixed mixed determinant relative to the cyclic anchor, and if the fixed h was chosen as in modular2's private-prime Lucas independence lemma, the entire cyclic sequence and this one ratio can be independently prescribed by a multiplicative odd map on Q*. This does not assert compatibility with other mixed determinants.
+
+## Odd-rank primitive pair
+
+Set \(\alpha=B\lambda,\beta=B\lambda^{-1}\); these are algebraic integers, sum A and product B². The Lucas integers \(L_n=B^{n-1}U_n\) obey the recurrence with coefficients A and B². Exclude finitely many bad primes dividing 2B(A²−4B²), and all denominators/contents of the fixed determinant forms. For a good prime q, rank m(q) is the multiplicative order of \(\lambda^2\) in the split or nonsplit residue torus; q divides L_n iff m(q)|n.
+
+For every odd n>30, there are **two distinct good primitive primes of rank n**, except that finitely many additional fixed bad primes may have to be omitted by taking n larger than their ranks. Indeed, take square roots \(a=\sqrt\alpha,b=\sqrt\beta\) with ab=B. The pairs (a,b),(a,−b) are Lehmer pairs: squared sums A±2B are coprime to products ±B, and nondegenerate. For odd n their Lehmer values multiply to L_n. The Bilu–Hanrot–Voutier primitive divisor theorem for each pair gives distinct odd prime divisors of respective ratio orders n and 2n for a/b; both have order n for (a/b)²=λ². Primes dividing B, discriminant or 2 cannot be primitive at n>30; orders modulo the small residue fields explicitly exclude 2. Each primitive prime has size at least n−1 since rank divides q±1. References: BHV, *Existence of primitive divisors of Lucas and Lehmer numbers*, J. reine angew. Math. 539 (2001).
+
+## Fixed g split at many good odd-rank primes
+
+There is a positive-density Chebotarev set of primes q splitting the quadratic eigenfield of g and with odd m(q). If compatible, take q≡3 mod4 and h,g both split. Then m(q) divides (q−1)/2. Compatibility fails precisely if Q(i) lies in the compositum of the two eigenfields; since h's field is real, either g's field is Q(i) or the quadratic product field is Q(i). In those cases take q≡1 mod4, g split and h inert. This Frobenius specification is compatible; m(q) divides (q+1)/2. Thus odd m(q) occurs at arbitrarily large primes where g splits. No Artin primitive-root assumption needed.
+
+## Large order in that Chebotarev set
+
+For each fixed C>0, outside a density-zero set of primes, m(q)>C√q. Here are the details for this particular rational trace. For q∈[X/2,X], the primes with m(q)≤√X/log X divide the product of nonzero L_n for n≤√X/log X. Its logarithm is O(X/log²X), by exponential growth of L_n, so there are O(X/log³X) such primes in the interval. Any remaining q with m(q)≤C√q has q±1 with a divisor in [√X/log X,C√X]. By Kevin Ford, *The distribution of integers with a divisor in a given interval*, Ann. Math. 168 (2008), Theorems 1 and 6, the number of such shifted primes is o(X/log X): in this range H(X+1,y,z)=o(X) as z/y is polylogarithmic and y≈√X/log X, and Theorem 6 gives the shifted-prime upper bound H/log X. Both signs are covered by the fixed shift ±1. Primary source: https://ford126.web.illinois.edu/wwwpapers/hxyz.pdf . Therefore these exclusions leave positive-density eligible q.
+
+## Minkowski and independence
+
+Clear denominators with fixed integers D_g,D_h, so P_g(v)=D_g d_g(v), P_h(v)=D_h d_h(v) integral binary quadratic forms. Both have no nonzero rational zero. The forms have no common projective zero over Qbar: h nonsplit implies a shared eigenline of rational g,h gives the other by Galois and hence commutation. Exclude their resultant primes.
+
+At an eligible q choose one eigenline of g mod q. Its inverse image lattice in Z² has covolume q. Minkowski gives nonzero integral v of squared length ≤C_0 q. Consequently 0<|P_g(v)|≤C_g q, q|P_g(v), and q∤P_h(v) (v mod q nonzero because its norm is O(√q)). Also 0<|P_h(v)|≤C_h q. For q>C_g we have exactly v_q(P_g(v))=1 and P_g(v)=q a with 0<|a|≤C_g. Replacing v by its primitive scalar representative does not change the ratio; the chosen q is too large to divide that scalar.
+
+Choose C large enough that (m(q)−1)²>C_h q, and m(q) exceeds all ranks of fixed primes in the denominators and prime factors of the bounded a. Project the rational valuation vector space to good primes of **odd** rank; all denominator primes may be excluded. For every n and good odd-rank prime r, v_r(U_n)=v_r(U_{oddpart(n)}): divisibility condition and standard Lucas LTE v_r(L_n)=v_r(L_m)+v_r(n/m), m=m(r), give this exact identity. Thus projected cyclic span is generated by odd n.
+
+Suppose projected ν(d_g(v)/d_h(v)) were a finite linear combination of projected ν(U_n) with odd n. If the greatest nonzero n=N exceeds m(q), the combination has nonzero equal-sign coordinates at BOTH primitive rank-N primes (all smaller terms vanish there). Neither prime can divide P_g(v), since its only potentially large-rank prime is q. Both must divide P_h(v). Their product ≥(N−1)²>C_h q is impossible. Hence greatest N≤m(q). Coordinate q forces N=m(q) and a positive coefficient of U_m. But another primitive rank-m prime q' (different from q) has nonpositive coordinate in the mixed ratio: q' does not divide P_g(v), though it may divide P_h(v). Its coordinate in that linear combination is strictly positive. Contradiction. Projection independence implies full valuation independence.
+
+The same argument with d_g(v) alone needs no large-order estimate, since the bounded cofactor already limits the ranks. The ratio is the more useful gauge-invariant version.
+
+The desired separating rational linear functional on the countably generated prime-coordinate space exists by extending a basis, and its evaluation on any rational uses only finitely many coordinates. Exponentiating yields multiplicative twists fixing every U_n and changing the ratio arbitrarily in C*. Combining with the previously constructed multiplicative map sending U_n(t) to U_n(t') realizes both independent prescriptions. Oddness comes from mapping −1 to −1.
+
+There are infinitely many v directions: each fixed primitive v has only finitely many prime divisors of its nonzero P_g(v), whereas eligible q are infinite.
+
+## Scope
+
+This gives a fixed actual g, fixed actual h, same actual base vector for the cyclic anchor and one mixed ratio, not a freely chosen g depending on prescriptions. It does NOT prove simultaneous independence for finitely many fixed g_i at a common v. Enforcing multiple private primes in one basepoint lattice multiplies its covolume and loses the decisive O(q) bound; independently taking v_i does not respect shared relator paths. Even this one ratio prescription does not by itself yield a switched H representation, since all finite Plücker constraints remain. The main one-unipotent/short-alternation gap therefore persists.
