@@ -1,0 +1,36 @@
+# Actual infinite-rank discrete NIU slices of the odd-relator candidate
+
+Dec 30 2026. All-word actual rational subgroups, not a proof that full K is NIU. Based on the audited all-word cocompact rational Fuchsian core K0=<A,B,d³> (springer-1979-odd-candidate-cocompact-core.md), which has projective signature (0;2,2,2,3) and is NIU. The full K=<A,B,d> is real dense, but its all-word NIU and faithfulness remain unproved.
+
+Matrices: s=6, a=216/46655, b=1+a², A=[[a,−1],[b,−a]], B=[[0,1],[−1,0]], d=diag(1/6,6), t=d³. Work projectively where convenient, or take determinant-one lifts and include ±I. The denominator support is S={2,3,5,7,31,43} since 46655=5·7·31·43.
+
+## 1. Full candidate has nondiscrete closure at every individual completion
+
+The element g=Ad has trace −36/1333, so |tr(g)|<2 and integral trace valuations at p=2,3,5,7. It has infinite order since its trace is a rational noninteger (finite-order matrices have algebraic-integer trace); it is regular semisimple. Therefore its powers have compact closure simultaneously at R,2,3,5,7 (diagonalize in the real complexification or a finite p-adic extension, eigenvalues units). Infinite cyclic powers in compact groups give nondiscreteness, including in the product of those five places. The diagonal d has infinite order and compact powers jointly at all p outside {2,3}, so gives nondiscreteness in the product of any finite subset there. At p outside S all K generators integral; full local closure compact. In particular K is nondiscrete at every place, and any finite support for a discrete product projection must intersect both {31,43} and {R,2,3}. The product on R and all S is discrete by elementary denominator support, since a rational entry integral at every finite prime is integer and close real approximation to identity forces identity.
+
+At p=2,3 the element d is hyperbolic. At q=5,7,31,43 the element AB=[[1,a],[a,b]] has trace 2+a² with a q-pole, so it is hyperbolic. K is rationally Zariski dense by containing K0, which implies local Zariski density over each Q_p: the algebraic closure under any extension of Q is obtained from the same rational coefficient polynomial identities (for each finite degree, linear equations on polynomial coefficients have rational entries).
+
+For each p∈S, nondiscrete local closure L of K has nonzero p-adic Lie algebra (closed subgroups of finite-dimensional p-adic Lie groups are Lie subgroups). This Lie algebra is invariant under the adjoint action of K, hence under SL₂ by Zariski density, and simplicity gives full dimension. Thus L is open. It contains a hyperbolic element, diagonalizable over Q_p since trace has absolute value >1 (solve for the small eigenvalue by Hensel, then invert). In its local eigenbasis L contains upper/lower root groups for sufficiently p-small parameters by openness. Conjugation by powers of the hyperbolic expands these root groups to ALL parameters in Q_p, in the two opposite directions. These elementary root groups generate SL₂(Q_p). Consequently K is dense at every support prime as well as over R. (In projective form use the corresponding PSL₂ groups.)
+
+## 2. Concrete compact-open cuts of K0 give non-finitely-generated real-discrete NIU groups
+
+Take q∈{31,43}, U=[[1,0],[a,1]], and Q=U SL₂(Z_q) U⁻¹, the vertex stabilizer of w=U v0 in the q-adic tree. The previously checked explicit identities
+ U⁻¹ A U=[[0,−1],[1,0]],
+ U⁻¹ t U=[[6⁻³,0],[1,6³]]
+show E=<A,t>≤Q. Projectively E=C2*C3 by all-word faithfulness of K0; it is non-elementary as a discrete Fuchsian subgroup. Put A_q=K0∩Q, which thus contains E.
+
+A_q is commensurated by K0: for every k∈K0, Q and kQk⁻¹ are compact open, so their intersection has finite index in both, and intersecting with K0 preserves the finite-index inequalities. A_q has infinite index in K0: otherwise K0 is a finite union of translates of A_q and is locally bounded, contradicting unbounded powers of AB (q-pole trace above).
+
+Since A_q is non-elementary, it has a nonempty limit set Λ(A_q) in the real boundary circle. Commensurability of nonelementary Fuchsian groups implies equality of their limit sets: finite-index subgroups have the same set of orbit accumulation points. Hence Λ(A_q) is invariant under K0. A cocompact Fuchsian lattice acts minimally on the boundary, so Λ(A_q) is the entire circle. If A_q were finitely generated, it would be convex-cocompact: a finitely generated subgroup of a compact Fuchsian orbifold lattice is geometrically finite and has no parabolics. Its convex core would be compact, but with full boundary limit set that core is the entire H²/A_q. It would then be a cocompact lattice, necessarily finite index in K0 by covolume multiplication. Contradiction. Thus A_q is an actual non-finitely-generated real-discrete rational NIU subgroup with full real limit set.
+
+In fact the same argument works for any nonempty finite set of compact-open cuts whose joint intersection in K0 contains a non-elementary subgroup and excludes unbounded powers in at least one place. For example combine q=31 and43, since E is in the corresponding vertex stabilizers at both.
+
+## 3. Torsionfree refinement: actual free infinite rank with compact-open q-closure
+
+Pass to a torsionfree normal finite-index subgroup K1 of K0 projectively (Selberg lemma, taking normal core). K1 is a closed surface group. A_q∩K1 has finite index in A_q, contains a finite-index nonabelian free subgroup of E, and remains infinite index in K1. The previous argument proves it is not finitely generated. It is the fundamental group of a noncompact orientable covering surface of the compact K1 orbifold (now surface), hence free of infinite rank (countably infinite because K0 countable). It is real-discrete NIU and commensurated by K0.
+
+Its q-closure is the full Q (or its projective image). Indeed K0 itself is q-dense: E gives nondiscrete compact closure (infinite subgroup of compact), AB hyperbolic, and K0 Zariski dense, so the Lie and root expansion proof in §1 applies. The closure of K1 is closed finite index in the full q-local group since finitely many K1 cosets cover K0. Its normality descends from K0 via continuity, finite-index closed subgroup open; root conjugation as in §1 forces the entire group. Now K1∩Q dense in Q by the openness of Q (density in each nonempty open subset of Q). Thus this discrete NIU slice comes with an actual faithful dense representation into a compact-open subgroup of SL₂(Q_q) and infinitely many free generators.
+
+## 4. Limits
+
+Unlike a mere abstract free-group example, this is a concrete rational subgroup with both discrete real and compact q representations, commensurated inside an actual finitely generated nonarithmetic cocompact lattice K0. But K0 is itself real discrete and does not have the full Springer hypotheses. Enlarging to K adds real density, local density at all support primes, and no individually discrete place, but the all-word NIU status of K remains unknown. In particular these slice results do not give an actual counterexample to any principle about non-elementary all-single-place-nondiscrete NIU groups, or a full Springer counterexample. They give a concrete infinite-rank slice, rather than an enumeration of a bounded set of words or a hypothetical such slice.
