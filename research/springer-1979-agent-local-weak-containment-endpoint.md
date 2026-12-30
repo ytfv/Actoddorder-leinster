@@ -155,3 +155,47 @@ Equivalently, writing \(B_h=(\sigma(h)-I)^*(\sigma(h)-I)\), the universal ordina
 holds (if the defect hypothesis fails, the norm-squared displacement is at most 4 times the vector norm squared; otherwise use δ²). For any nonidentity root g and δ<√2 this separates the actual permutation representation on δ_o, since all h∈F fix it but its displacement under g equals √2.
 
 The finite test is a useful concrete separation of representation classes, not an inequality proved in the full discrete group C*-norm of Γ_T. In fact the hypothetical residual permutation representation is exactly a witness to failure of that inequality in the full discrete norm.
+
+## 7. Unconditional rational countermodel to universal ordinary-adelic weak density
+
+The endpoint proof uses only a subgroup P≤Γ_T fixing the cyclic vector, containing a finitely generated integral congruence-dense nonamenable Λ₀, and with dense projection into the compactly generated finite local factors at T (to choose the requisite d_p-double-coset elements). It does **not** use primitivity or real density of P for that conclusion. This makes it possible to construct a concrete reductive-rank-two countermodel unrelated to the unknown Springer subgroup.
+
+**Claim.** There exists a finitely generated proper NIU free subgroup P≤Γ_{p}=SL₂(Z[1/p]) such that P contains a finitely generated integral subgroup Λ₀ whose congruence closure is all K=∏SL₂(Z_q), and P projects densely into SL₂(Q_p). In particular \(\ell^2(\mathrm{SL}_2(\mathbb Q)/P)\) is not weakly contained in restrictions of any ordinary continuous real–adelic representations. Thus universal ordinary-adelic weak density for the whole discrete rational group is **false**, not a viable blanket theorem for the remaining Springer step.
+
+### A. Build a congruence-dense integral Schottky subgroup
+
+We use classical projective ping-pong with finitely many pairwise disjoint closed intervals I_i⁺,I_i⁻ on the rational real projective circle, leaving an unused open interval. A family of loxodromics satisfying maps of complements of one repelling interval strictly into the attracting interval, and vice versa for inverses, generates a discrete free group with all nonidentity projective elements loxodromic. Indeed reduced words move a basepoint outside the intervals into one of them (identity isolated, freeness); a cyclically reduced word and its inverse have disjoint trapping intervals, providing two distinct fixed real projective points, hence no repeated-eigenvalue unipotents. Every nontrivial word conjugates to a cyclically reduced one.
+
+First construct any nonabelian integral Schottky F by choosing four disjoint real endpoint neighborhoods and strong integral hyperbolics therein. Hyperbolics with endpoints in any two prescribed disjoint open intervals, even in a prescribed principal congruence subgroup Γ₀(m), are obtained as follows. Choose distinct rational v,w in the two intervals, and integral nonidentity unipotents \(u_v=I+N_v\), \(u_w=I+N_w\) fixing them (conjugate an elementary matrix by integral SL₂ element whose primitive first-column vector represents the line). Their kernel/image lines are v,w. For large positive k the product
+\[
+a_k=u_v^{mk}u_w^{mk}\in\Gamma_0(m)
+\]
+has leading rescaled limit \(a_k/(mk)^2\to N_vN_w\), rank one with nonzero trace, image v and kernel w. Indeed N_vw≠0 and N_wv≠0, so trace of their product is nonzero. Thus for large k the determinant-one matrix a_k has two unequal-modulus real eigenvalues and attracting/repelling eigenlines tending to v,w. Taking a further positive power gives the strong ping-pong inclusions. This proves the claimed integral endpoint supply without needing any density-of-geodesics theorem.
+
+By strong approximation, congruence closure of F is open in K. Choose a normal principal congruence subgroup \(C_m\triangleleft K\) contained in that closure. For each of finitely many cosets of K/C_m, choose a representative r∈SL₂(Z), possible by modular surjectivity. We add a generator of that same congruence class while retaining Schottky:
+
+* Choose two new disjoint endpoint intervals in the unused part of the circle, disjoint from all other chosen intervals. Choose rational v,w therein with r(v)≠w; avoid the one forbidden partner for each v.
+* The preceding construction supplies integral hyperbolic a∈Γ₀(m) with endpoints a⁺,a⁻ in these intervals and r(a⁺)≠a⁻, by choosing endpoints sufficiently near v,w.
+* Define \(b_n=a^n r a^n\). It is congruent to r modulo m. Let λ be the dominant real eigenvalue of a, P₊ the rank-one spectral projector onto a⁺ along a⁻. Then \(a^n/\lambda^n\to P_+\), hence
+\[
+b_n/\lambda^{2n}\longrightarrow P_+rP_+=cP_+,\qquad c\ne0
+\]
+by r(a⁺)≠a⁻. The limit has nonzero trace, image a⁺, kernel a⁻. Thus for n large b_n is hyperbolic with eigenlines near the two chosen endpoints, and the projective maps approach the constant attracting direction uniformly off the repelling neighborhood; inverse maps have the reverse property by the inverse rank-one limit. Choose n giving the two required strong ping-pong inclusions.
+
+There are only finitely many cosets, so choose all intervals disjoint and retain an unused gap. The resulting group Λ₀ generated by F and these b_n is integral Schottky, finitely generated, free and NIU. Its congruence closure contains C_m (already from F) and representatives of every coset, so equals all K.
+
+### B. Adjoin one p-hyperbolic generator preserving real Schottky discreteness
+
+Fix a prime p. The subgroup Γ_p=SL₂(Z[1/p]) is dense in SL₂(R), because Z[1/p] is dense in R, and elementary root matrices generate the real group. In the unused real gap pick disjoint small intervals and choose \(g_0\in\Gamma_p\) with \(g_0\infty,g_0 0\) inside the two intervals (an open condition realizable in SL₂(R), hence by density). For large n,
+\[
+b=g_0D(p)^n g_0^{-1}
+\]
+is strong real ping-pong in those intervals, and p-adically hyperbolic by conjugacy. Let P=⟨Λ₀,b⟩. It is still a discrete real Schottky group by the combined intervals, hence NIU, and proper in Γ_p since Γ_p is real-dense. Its p-adic closure contains K_p=SL₂(Z_p) by congruence density of Λ₀ and the hyperbolic b. Some power of b is outside K_p; Cartan decomposition then puts D(p^k), k>0, in the closure. Conjugating the integral upper/lower root groups by its powers gives the full Q_p root groups, which generate SL₂(Q_p). Thus P is p-dense.
+
+### C. Apply the uniform endpoint obstruction and induce
+
+Consider \(\lambda_{\Gamma_p/P}\) with basepoint δ_P. It is fixed by P, hence by Λ₀. Any hypothetical coefficient approximation by a continuous ordinary local or full adelic unitary representation would, by the real-factor proposition §3, force approximate invariance under each fixed real element. Compact congruence gap then forces approximate invariance under all ordinary compact finite factors. Since P is p-dense, choose its element in the required p Cartan-step double coset; all preceding arguments in §4 apply verbatim to force approximate invariance under every fixed member of Γ_p. Yet δ_P is moved by every nonidentity root element since P is NIU. Therefore this quasi-regular representation is excluded from all ordinary local/full-adelic weak-containment families.
+
+Now \(\ell^2(\mathrm{SL}_2(\mathbb Q)/P)\), restricted to Γ_p, contains \(\ell^2(\Gamma_p/P)\) as the invariant subspace of the base Γ_p-orbit. Weak containment passes to restriction and subrepresentation. Thus the full rational group has an explicit unitary quasi-regular representation that is not weakly contained in any ordinary adelic restriction. This disproves universal ordinary-adelic approximation even in the full rational group with no nontrivial finite-dimensional unitary reps.
+
+This countermodel P is not the hypothetical full-Springer H: it is finitely generated, real discrete, and has finite quotients. It does not disprove Springer. It establishes that any successful bridge from the specific primitive H-action to ordinary local weak containment would need additional full-uniqueness/commensuration arguments, not a blanket approximation theorem for SL₂(Q) or just NIU plus integral congruence density and p-adic density.
