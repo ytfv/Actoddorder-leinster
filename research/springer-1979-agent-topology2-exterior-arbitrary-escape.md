@@ -54,3 +54,24 @@ M_J(b h_d) ≤ d^C M_J(h_d).                         (4)
 This is an upper cost for compact rotations within an already supplied Cartan pattern; it is uniform in the chosen seed and number of good prime factors of squarefree d. For a prime-power denominator q^k one can use modulus q^(2k) and the prime-power case of the same super-approximation theorem.
 
 Equation (4) leaves the crucial factor M_J(h_d) uncontrolled. Pinning in §3 does not even give a seed with outside denominator exactly d; it merely forces some nonintegral element at each good prime. No rate for choosing the finite stage or those seeds follows from qualitative representation uniqueness. Nor is the exponent C from generic expansion small enough to guarantee the competing O(D^(3/2)) mixed-height threshold established earlier. These facts delimit the quantitative approximation route without claiming a new structural conclusion.
+
+## 5. Isolate good prime steps from a given nonintegral element
+
+There is also a conditional way to remove contaminating exterior denominators. Retain B≤A and good primes from §4. Let h∈H have exterior denominator d=∏_r r^{k_r}. Let Q be any subset of its good prime divisors. We can produce a seed with exterior denominator exactly e=∏_{q∈Q}q (squarefree), from this single h.
+
+At each q∈Q, write h_q=k_1 diag(q^{k_q},q^{-k_q})k_2 with k_i∈SL2(Z_q), and prescribe
+```
+b_q ≡ k_2^-1 F(q^(2k_q−1)) k_2 mod q^(2k_q), 
+F(x)=I+x e_21.
+```
+At r|d, r∉Q prescribe b_r≡I mod r^(2k_r). Strong approximation outside the allowed support gives a b∈B meeting these conditions: the compact closure contains the product of full K_q at good primes and a fixed open congruence subgroup at exceptional primes, so identity conditions at exceptional primes are simultaneously harmless. All unspecified exterior primes remain integral.
+
+Then s=h b h^-1 has the desired exterior denominator. At an unselected r|d, conjugating b−I by h changes its norm by at most r^(2k_r), so s remains integral. At q∈Q, conjugation by diag(q^{k_q},q^{-k_q}) sends F(q^(2k_q−1)) to F(q^-1), plus an integral additive error from the prescribed congruence; this has exact norm q, and the remaining compact conjugation preserves norm. At all other exterior primes h,b are integral, so s is integral. Thus selection of any squarefree subpattern of good primes from h is exact, despite an arbitrary exterior denominator of h.
+
+The residue prescription lies in the finite image of B modulo d². Even without expansion for this general modulus, a shortest word has length at most its group's cardinality minus one, at most |SL2(Z/d²Z)|≤d^6. Consequently
+```
+M_J(s) ≤ M_J(h)^2 K_B^(d^6).
+```
+If d is squarefree supported on good primes, the super-approximation result used in §4 replaces this exponential cost by M_J(h)^2 d^C. The same improvement holds for d with uniformly bounded prime powers on good primes (apply bounded-power super-approximation to the radical raised to the requisite fixed exponent). It also holds for a pure good prime power by prime-power super-approximation. No uniform polynomial cost for arbitrary d is asserted here.
+
+For a finite-stage K that pins dimension d_rep as in §3, adjoining a fixed B as necessary, prime coverage supplies one nonintegral h_q for each good q≤d_rep−1. The procedure above converts each into an exact outside q step, with explicit upper cost in terms of that witness's actual mixed height and actual outside denominator. The still-unbounded quantities are precisely what qualitative pinning fails to estimate; even the polynomial rotation bound in §4 cannot cancel them.
