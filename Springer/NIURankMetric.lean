@@ -55,11 +55,13 @@ theorem orbit_injective (H : Subgroup S)
     (v : Fin 2 → ℚ) (hv : v ≠ 0) :
     Function.Injective (fun g : H => g.val.val *ᵥ v) := by
   intro a b hab
+  change a.val.val *ᵥ v = b.val.val *ᵥ v at hab
   have hfix : (a.val⁻¹ * b.val).val *ᵥ v = v := by
     calc
       _ = (a.val⁻¹).val *ᵥ (b.val.val *ᵥ v) := by
         rw [Matrix.mulVec_mulVec, Matrix.SpecialLinearGroup.coe_mul]
-      _ = (a.val⁻¹).val *ᵥ (a.val.val *ᵥ v) := by rw [← hab]
+      _ = (a.val⁻¹).val *ᵥ (a.val.val *ᵥ v) :=
+        congrArg (fun u : Fin 2 → ℚ => (a.val⁻¹).val *ᵥ u) hab.symm
       _ = v := by
         rw [Matrix.mulVec_mulVec, ← Matrix.SpecialLinearGroup.coe_mul, inv_mul_cancel]
         exact Matrix.one_mulVec v
@@ -92,6 +94,34 @@ theorem det_difference_ne_zero (H : Subgroup S)
   apply hab
   simpa [← mul_assoc] using e.symm
 
+/-- A nonzero determinant on a rational grid of common denominator D
+has absolute value at least 1/D². -/
+theorem grid_det_lower_bound (X : Matrix (Fin 2) (Fin 2) ℚ)
+    (D : ℚ) (hD : D ≠ 0) (a b c d : ℤ)
+    (h00 : X 0 0 = (a : ℚ) / D) (h01 : X 0 1 = (b : ℚ) / D)
+    (h10 : X 1 0 = (c : ℚ) / D) (h11 : X 1 1 = (d : ℚ) / D)
+    (hne : X.det ≠ 0) : 1 / D^2 ≤ |X.det| := by
+  let n : ℤ := a*d-b*c
+  have hdet : X.det = (n : ℚ) / D^2 := by
+    rw [Matrix.det_fin_two, h00, h01, h10, h11]
+    dsimp [n]
+    push_cast
+    field_simp <;> ring
+  have hn : n ≠ 0 := by
+    intro hz
+    rw [hdet, hz] at hne
+    simp at hne
+  have hN : (1 : ℤ) ≤ |n| := by
+    rcases le_or_gt 0 n with h | h
+    · rw [abs_of_nonneg h]
+      omega
+    · rw [abs_of_neg h]
+      omega
+  have hQ : (1 : ℚ) ≤ |(n : ℚ)| := by exact_mod_cast hN
+  rw [hdet, abs_div, abs_of_nonneg (sq_nonneg D)]
+  exact div_le_div_of_nonneg_right hQ (sq_nonneg D)
+
+#print axioms grid_det_lower_bound
 #print axioms det_sub_identity
 #print axioms trace_two_of_fixed_vector
 #print axioms orbit_injective
