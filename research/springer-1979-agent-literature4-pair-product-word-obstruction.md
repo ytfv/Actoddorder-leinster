@@ -140,3 +140,72 @@ with compact but non-pair-product parameter sets, or any
 sequence-dependent Steinberg identity with the needed continuity.
 Only such an additional result could contradict density of the
 three-root big cell. No conclusion about Springer 19.79 follows.
+
+## 5. Exact obstruction even on recurrent powers of a nonsplit element
+
+The generic sequence of §3 is not the only obstruction. Suppose g
+is any rational infinite-order semisimple element with irreducible
+quadratic characteristic polynomial, and T its nonsplit rational
+torus. Even if powers g^{n_i} recur to identity in a compact group
+V, no fixed mixed word can extract nontrivial pair data along those
+powers infinitely often.
+
+Diagonalize T over its quadratic splitting field K, using the two
+conjugate irrational projective eigenlines. Every rational invertible
+matrix, in this eigenbasis, either is monomial (normalizes T) or has
+all four entries nonzero. Indeed a zero entry means one eigenline
+maps to one of the two eigenlines, and Galois conjugation forces the
+other eigenline to map to the other. Invertibility then gives a
+monomial matrix. Likewise every nonzero rational row has nonzero
+values on both eigenlines, and every nonzero rational column has
+nonzero coordinates in both directions: a rational line cannot
+equal either irrational eigenline.
+
+For a mixed word w(t) restricted to T, move any internal monomial
+constant across t-powers, changing exponent sign when it swaps
+eigenlines. Combine consecutive powers, delete zero powers, and
+multiply adjacent constants. Repetition reduces the number of
+variable syllables until either w is constant on T, or its expression
+has the form c₀ t^{e₁} c₁ … t^{e_r} c_r, e_j∈Z\{0}, with all
+internal constants nonmonomial. In the latter case set
+t=diag(s,s⁻¹) over K with s an indeterminate. For any nonzero
+rational row λ and column v, the coefficient of largest Laurent
+exponent ∑|e_j| in λ w̃(t)v is nonzero: choose the dominant diagonal
+line at each power t^{e_j}; each intervening matrix coefficient is
+nonzero, as are both rational boundary factors. The squared
+coefficient is therefore nonconstant as a rational function on T.
+
+Thus for every fixed mixed word w, either its restriction to T
+is constant, or its preimage on T of any fixed rational pair-product
+target is finite (nonconstant Laurent polynomial equation in one
+variable over K). This finiteness also applies to any finite union
+of such targets. Since g has infinite order its distinct powers
+give an infinite subset of T; in particular if w(1)=1 and w(g^m)
+belongs to a fixed pair product for infinitely many different
+exponents m, then w is identically 1 on T. No convergence or
+generic sequence selection assumption is required. This rules
+out the fixed-word pair-extraction strategy even for sequence-specific
+recurrent powers of a predetermined nonsplit g. It does not address
+input-dependent constants and unbounded exponent choices.
+
+Contrast the rational split torus, whose rational eigenlines admit
+boundary zeros and fixed-word extraction using the normalizing
+root relation. The full-commensurator branch already excludes
+nontrivial split semisimple elements from L. For infinite-order
+nonsplit elements in L, compactness of their closure in V makes
+recurrent powers available, but the above calculation shows why
+this alone cannot produce a fixed-word root/pair contradiction.
+
+A final necessary constraint is uniform over *bounded simultaneous
+conjugators*. If K₀⊂B is compact and P is any finite union of fixed
+closed discrete pair-products, there is an identity neighborhood N
+with (K₀ P K₀⁻¹)_conj ∩ N⊂{1}, where the notation denotes only
+individual conjugates kPk⁻¹, k∈K₀. Indeed choose an identity
+neighborhood excluding P\{1} and apply joint continuity of
+conjugation uniformly on compact K₀. Thus expressing arbitrary
+near-identity rational elements as pair products with a common
+conjugator chosen in a fixed compact set would give the missing
+contradiction. Algebraic pair decomposition alone is insufficient:
+the common conjugators would necessarily escape every such compact
+set. This is an exact condition rather than an inference of
+properness for independently varying compact conjugators.
