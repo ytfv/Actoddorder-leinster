@@ -1,0 +1,24 @@
+# Exact obstruction to fixed-prime compatible NIU commutator adjunction
+30 December 2026, round 13. This is a partial result, not a proof or counterexample to Springer 19.79.
+
+**Proposition.** Let p ≡ 11 mod 12, and let Γ ≤ SL₂(Q) have discrete image in SL₂(Q_p). Suppose h∈Γ and v_p(tr h)=−1. Then the image ̅h of h in the abelianization of the projective group ̅Γ is nonzero, and is either of infinite order or has order dividing 6. In particular h^m∉[Γ,Γ] whenever gcd(m,6)=1.
+
+**Proof.** Projective Γ is discrete in PSL₂(Q_p) (finite central quotient). It acts without inversions on the Bruhat–Tits tree T because determinant-one matrices preserve the two vertex types. Vertex stabilizers are finite, by discreteness and compactness of the corresponding ambient stabilizer. A finite subgroup of PSL₂(R) is conjugate to rotations and cyclic. Nontrivial rational projective torsion has order 2 or 3: the lift's eigenvalues are roots of unity, its rational trace is integral, and the possibilities other than ±I are trace 0, ±1. Thus projective vertex stabilizers are cyclic of order 1,2,3.
+
+Edge stabilizers are trivial. Indeed, a nontrivial projective torsion matrix in an edge stabilizer is locally conjugate to an integral matrix with reduction preserving a line in F_p². Its characteristic polynomial has discriminant −4 or −3, nonsquare for p≡11 mod12 by quadratic reciprocity. This contradicts reducibility of that polynomial over F_p.
+
+Hence Bass–Serre theory gives the projective group as a free product of all the vertex stabilizers (one for each orbit) together with a free group on the complementary edges of a spanning tree of ̅Γ\T. Its abelianization is a direct sum of these cyclic groups and a free abelian group identified with the first integral homology of the quotient graph.
+
+Since v_p(tr h)=−1 and det h=1, the polynomial X²−tr(h)X+1 has split roots over Q_p with valuations ±1. To see this directly, write t=tr h and note that 1−4/t² has a square root congruent to 1 modulo p by Hensel; the roots are t(1±sqrt(1−4/t²))/2, whose valuations sum to 0 and one equals −1. The tree translation length of h is 2. Choose a vertex v₀ on its axis, write the segment [v₀,hv₀] as v₀,v₁,v₂=hv₀, and project to the quotient graph.
+
+If the resulting closed path of length 2 does not backtrack, its edges are distinct as unoriented edges (vertex types prevent loops). It gives a nonzero integral homology class, so ̅h has infinite order in abelianization.
+
+Otherwise the two oriented edges (v₁,v₀) and (v₁,v₂) are in the same Γ-orbit. There exists g∈̅Γ fixing v₁ and sending v₀ to v₂. Put b=g⁻¹̅h, so b fixes v₀. Both elements are nonidentity: g moves v₀, and b=1 would make h elliptic. They belong to different vertex stabilizer factors of the Bass–Serre free product, up to conjugacy, because their vertices have opposite types. Their nonzero abelianization classes therefore lie in different summands of orders 2 or 3, so their sum [̅h]=[g]+[b] is nonzero of order 2, 3 or 6. This proves the proposition, including the assertion about powers. ∎
+
+**Corollary.** Suppose that Γ is Zariski dense, contains such an h, and h^m∈[Γ,Γ] for gcd(m,6)=1. Then its p-adic closure is all SL₂(Q_p).
+
+Proof. By the proposition, the closure L is nondiscrete. As a closed p-adic analytic subgroup it has nonzero Lie algebra, invariant under Ad(Γ). By characteristic-zero Zariski density this is an ideal of sl₂, hence all of sl₂. Thus L is open. After conjugating over Q_p to diagonalize h, L contains sufficiently small neighborhoods in both upper and lower root groups. Conjugation by h^n for n∈Z expands each root neighborhood to all of Q_p since its eigenvalues have distinct valuations. Both full root groups therefore lie in L and generate SL₂(Q_p). ∎
+
+**Implication for the constructive route.** Previous cyclic-core constructions realize prescribed rational elements with odd/even p-pole at least 3 in p-discrete free groups as single commutators. In particular h⁵ can be realized separately if h has p-pole one. But no p-discrete rational overgroup *containing h itself* can realize h⁵ as a commutator, or even as a product of commutators, for p≡11 mod12. In a perfect H with dense p-adic closure, choose h with p-pole one; already a finite commutator witness together with a finite Zariski-dense subgroup forces p-density of that finite stage. Thus separate cyclic-power constructions provably cannot generally be made compatible while preserving p-discrete ping-pong. The extension strategy must find genuinely p-nondiscrete NIU stages, not merely repair a finite collection of old exclusions by increasing a fixed-prime ping-pong parameter.
+
+This does not rule out compatible NIU extensions that are nondiscrete at this prime; nor does it supply an actual counterexample with all representation hypotheses. The nonidentity unipotent existence gap remains.
