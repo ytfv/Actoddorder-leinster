@@ -84,7 +84,8 @@ theorem card_le_sq_of_det_sq_mem {ι : Type*} [Fintype ι]
   have heval (z : ℚ) : p.eval z =
       ∑ r ∈ Finset.range (s.card + 1), p.coeff r * z ^ r := by
     rw [Polynomial.eval_eq_sum]
-    exact Polynomial.sum_over_range' p (fun _ => zero_mul _) (s.card + 1)
+    exact Polynomial.sum_over_range' p (f := fun e a => a * z ^ e)
+      (fun _ => zero_mul _) (s.card + 1)
       (Nat.lt_succ_of_le hpdeg)
   have hrow (i : ι) : (fun j => p.eval (detPair (v i) (v j) ^ 2)) ∈
       evenSpan v s.card := by
@@ -121,7 +122,8 @@ theorem card_le_sq_of_det_sq_mem {ι : Type*} [Fintype ι]
     rw [hx]
     exact Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (hdelta i)
   have hdim := finrank_le_of_span_eq_top (R := ℚ) (v := evenMon v s.card) htop
-  simpa [Module.finrank_fintype_fun_eq_card, card_evenIndex, evenSpan] using hdim
+  rw [Module.finrank_fintype_fun_eq_card, card_evenIndex] at hdim
+  exact hdim
 
 /-- Squared determinant-level bound forces a projective collision. -/
 theorem exists_det_zero_of_card_gt {ι : Type*} [Fintype ι]
