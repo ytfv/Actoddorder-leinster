@@ -83,3 +83,16 @@ A Hecke transfer of a compact character is not a self-map of the fixed-dimension
 A fixed point in a convex compact state space is not the fixed point of §1; it may be trivial or infinite-dimensional. Relative amenability of the complementary coset action is also unavailable (see the earlier coset-walk transience/Haagerup notes, and the usual nonamenable restricted-product quotient). No general compact averaging argument supplies an exact dense unitary representation.
 
 The actual target is now concrete: establish simultaneous finite satisfiability of the **full overlap-conjugacy equations on one fixed nontrivial closed cylinder**, for the particular rational commensurations of A. This would contradict Springer by §1. The infinite-free examples show why one must exploit rational faithful action and its specific Hecke/local relations to prove that satisfiability; one cannot rely on the infinite number of free generators or on mere finite-list satisfiability with escaping witnesses. No such proof or invariant compact representation has been constructed.
+
+
+## 6. A sharp reason the Nielsen obstruction is not a rational commensuration model
+
+The preceding finite-block obstruction relies on transvections that need not preserve any natural trace/length. They cannot be imported literally into a faithful rational NIU group with a torsionfree domain.
+
+Let a,b be nonidentity elements of a torsionfree rational NIU subgroup, with a real hyperbolic. Suppose there were rational conjugations identifying some positive power of a with the same power of ab, and likewise (possibly a different power) of a with the same power of ab⁻¹. This is precisely what virtual realization of both opposite Nielsen transvections on a would imply. Then ab and ab⁻¹ are real hyperbolic as well, and equality of power traces of real hyperbolic determinant-one matrices implies equality of absolute original traces: their expanding eigenvalues are real, have absolute value >1, and the absolute power trace strictly determines that absolute eigenvalue. Therefore
+
+|tr(ab)|=|tr(ab⁻¹)|=|tr(a)|>2.
+
+The exact Fricke identity tr(ab)+tr(ab⁻¹)=tr(a)tr(b) now forces tr(b)∈{0,2,−2}. Trace zero means b²=−I; trace ±2 means b is central or its square is a nonidentity unipotent. All are forbidden for nonidentity b under torsionfree NIU. Contradiction.
+
+Thus the abstract finite-block Nielsen obstruction in §3 cannot be copied using actual rational conjugations on a real-hyperbolic core, even if one only demands the prescribed effect on finite-index powers. This isolates a genuine advantage of the faithful rational setting: virtual commensurations preserve actual trace/translation-length data, not merely the abstract free-group class. The missing step is to prove that such restricted geometrically length-preserving correspondences necessarily leave some *other* fixed dense compact cylinder feasible; the finite-block calculation alone does not establish that.
