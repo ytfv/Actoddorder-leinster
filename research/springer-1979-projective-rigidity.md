@@ -14,7 +14,7 @@ For arbitrary p of positive dimension, take a minimal nonzero invariant subspace
 
 Let E→H be any perfect central extension, kernel Z. For an irreducible complex representation r:E→GL(V), Schur's lemma implies that each z∈Z acts as a scalar. The induced map H→PGL(V) thus lifts to a genuine representation s of H by §1. The matrices r(e) and s(image(e)) differ by scalars, defining a character E→C*. Perfection forces this scalar character trivial. Thus Z acts trivially, and r factors through H. For an arbitrary finite-dimensional complex representation, all composition factors kill Z and hence every z acts unipotently.
 
-A refinement: the image of a central z in an arbitrary finite-dimensional representation of perfect E is actually identity. In the Zariski closure of r(E), any central unipotent may occur (e.g. Heisenberg radials in perfect semidirect products), so this does NOT follow from perfection alone. If z has finite order then it is diagonalizable, and unipotence forces identity. In particular every representation of any perfect central extension with torsion kernel kills the kernel. This narrows central extension routes to disproof, but does not establish triviality of the Schur multiplier.
+A refinement for torsion: if z has finite order then it is diagonalizable, and unipotence forces identity. No such conclusion for infinite-order z is asserted. In particular every representation of any perfect central extension with torsion kernel kills the kernel. This narrows central extension routes to disproof, but does not establish triviality of the Schur multiplier.
 
 ## 3. What remains
 
