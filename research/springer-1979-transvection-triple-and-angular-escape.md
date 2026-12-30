@@ -68,3 +68,18 @@ N < C p^{2n}/sqrt(2n).
 For the displayed large-n bound take n≥max(1,2 max(0,log_p C)) and, if needed, large enough that p^n>C. The cases N=0,1 or N≤p^n are covered by the first alternative without taking logarithms. In particular the fraction of all p-denominator cosets with bounded real first column is O_R(n^{−1/2}). This is stronger than the earlier critical rank-metric counting estimate for a single prime and requires only bounding one column rather than the full matrix. Any fixed positive nonescape proportion along an unbounded sequence n would force a scalar collision (and hence a noncyclic root subgroup).
 
 There is no proof yet that Springer uniqueness or absence of finite quotients provides such a nonescape proportion. Finite-adelic density supplies a representative for every coset, but its real first column may be arbitrarily large. Multiplying on the right by the integral section Γ≔H∩SL₂(Z) allows movement of the column within a specific Γ cusp orbit, not through all primitive vectors of the lattice. Reduction theory for a lattice cannot be applied to this possibly infinite-index subgroup. Accordingly the angular criterion is conditional, not a resolution.
+
+
+## 5. General denominator refinement
+
+The same angular argument applies to any positive integer D>1, with Ω(D)=K. For odd D, distinct finite-adelic cosets give distinct decorated lines as above. For even D, each decorated line can correspond to at most two finite-adelic cosets: relative cusp matrices are ±E(t), t∈½Z, and this group has two cosets modulo its integral subgroup. Hence choose one representative per line, losing at most a factor two. Uniformly we can use C=2πR² in the following inequalities.
+
+If N>max(1,C), the adjacent chosen pair has nonzero reduced determinant A'/B' with B'|D², B'>1, |A'|≤Y:=CD²/N, and D²/B'≤Y. Consequently
+
+Ω(B') = 2K−Ω(D²/B') ≥ 2K−log₂Y.
+
+The pair criterion implies 4Ω(B')<A'²≤Y² (and |A'|=1 already impossible). If log₂Y≥K, then N≤CD²·2^(−K). Otherwise Ω(B')>K and N<CD²/(2sqrt K). Since 2^(−K)≤1/(2sqrt K) for integers K≥1, in all these cases
+
+N ≤ CD²/(2sqrt(Ω(D))).
+
+Small N is bounded separately by max(1,C). For squarefree D, dividing by #B_D=D² ∏_{p|D}(1+1/p+1/p²) gives a bounded-first-column proportion O_R(1/[sqrt(Ω(D)) ∏_{p|D}(1+1/p+1/p²)]). This combines the multi-prime Euler-product factor of the earlier rank-metric estimate with the new angular/divisor-factor improvement. The bound is unconditional within the cyclic-root branch; ruling out such escape is still conditional and not proved.
