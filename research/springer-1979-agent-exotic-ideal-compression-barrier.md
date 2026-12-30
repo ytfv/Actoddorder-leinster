@@ -129,3 +129,20 @@ Split \(\lambda_{G/P}\) into its I-essential component and ordinary quotient com
 This is stronger than saying the representation is not ordinary weakly contained. It applies also to the unconditional Schottky countermodel P in the previous local endpoint note.
 
 In particular every approximating state \(1_{M_n}\) in §1 can itself be chosen of norm one on I, with no H-fixed vector in its cyclic representation, while converging to \(1_M\). Every prescribed finite H-core fixes the cyclic vector in all sufficiently late approximants **exactly**, not just after projecting into the I-component. This confirms the failure of H-fixed spectral compression is internal to the exotic ideal from the outset.
+
+
+## 7. Every exotic H-spherical state is a limit of states without H-fixed vectors
+
+The discontinuity is not special to the quasi-regular coefficient 1_M. Let φ be any normalized H-bi-invariant positive-definite state with norm-one restriction to I (or to an ideal J⊂I). Exhaust G by any increasing finitely generated rational subgroups K_n. Define
+\[
+\varphi_n(g)=\varphi(g)\,1_{K_n}(g).
+\]
+These are normalized positive-definite functions, realized on the tensor products of the cyclic π_φ with ℓ²(G/K_n), using cyclic vector \(v_\varphi\otimes\delta_{K_n}\), and converge pointwise to φ. For each finite F⊂H these vectors are exactly F-fixed eventually.
+
+The H-action on G/K_n has no finite orbit by the same residual-finiteness argument (H could not be contained in a conjugate of fg rational K_n). In the tensor representation, view a vector as a square-summable family of π_φ-space vectors over G/K_n. H-invariance would make fiber norms constant on H-orbits; all infinite, so the vector must vanish. In particular the cyclic subrepresentation realizing φ_n has no H invariants either.
+
+Restrict to J and pass to the J-essential components just as in §1. Their state norms tend to 1 while they still have zero H-fixed subspace. Thus every such H-spherical state is approximated on J and on its multiplier algebra by states whose GNS representations lack H-invariants. The universal H-fixed projection cannot be in M(J) at any such state.
+
+As a consequence **no elementary ideal J≅K(W)** inside I can support a nondegenerate H-spherical irreducible representation: all nondegenerate J representations are multiples of its canonical irreducible representation, and the H-fixed projection of that canonical representation is a bounded operator on W, hence a multiplier of J. It would define the universal H-fixed multiplier in every representation by tensoring with identity, contradicting the above. This does not exclude compact operators in the image of some irreducible representation of I or a quotient of I; the missing isolated elementary ideal is the exact condition.
+
+The argument is independent of whether φ is the indicator of a subgroup, and does not require pair-generation except in the earlier deduction that a nontrivial H-spherical component lives on I. It confirms that continuous compression by C*-ideal neighborhoods or multiplier spectral projections cannot isolate a finite-dimensional character here.
