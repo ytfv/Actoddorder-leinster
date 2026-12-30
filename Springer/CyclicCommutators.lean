@@ -265,14 +265,13 @@ end Depth
 section TwoAdic
 local instance : Fact (Nat.Prime 2) := ⟨by decide⟩
 
-abbrev v2 : ℚ → ℤ := padicValRat 2
+local notation "v2" => padicValRat 2
 
 lemma v2_two : v2 2 = 1 := by
   exact padicValRat.self (p := 2) (by decide)
 
 lemma v2_four : v2 4 = 2 := by
-  rw [show (4 : ℚ) = 2^2 by norm_num, padicValRat.pow, v2_two]
-  norm_num
+  rw [show (4 : ℚ) = 2^2 by norm_num, padicValRat.pow, v2_two] <;> norm_num
 
 lemma v2_add_left {a b : ℚ} (ha : a ≠ 0) (hb : b ≠ 0)
     (h : v2 a < v2 b) : v2 (a+b) = v2 a := by
@@ -288,7 +287,7 @@ lemma v2_add_left {a b : ℚ} (ha : a ≠ 0) (hb : b ≠ 0)
 lemma v2_add_nonneg {a b : ℚ} (ha : 0 ≤ v2 a) (hb : 0 ≤ v2 b) :
     0 ≤ v2 (a+b) := by
   by_cases hz : a+b = 0
-  · rw [hz, padicValRat.zero]
+  · rw [hz, padicValRat.zero] <;> omega
   · exact le_trans (le_min ha hb) (padicValRat.min_le_padicValRat_add hz)
 
 /-- Cancellation at a transition from integral to nonintegral. -/
@@ -390,8 +389,7 @@ theorem eventually_integral_nonzero (y : ℕ → ℚ)
       padicValRat.mul (mul_ne_zero (neg_ne_zero.mpr (hn _)) (hn _))
         (pow_ne_zero _ (hX i)),
       padicValRat.mul (neg_ne_zero.mpr (hn _)) (hn _),
-      padicValRat.neg, padicValRat.pow]
-    rfl
+      padicValRat.neg, padicValRat.pow] <;> rfl
   have hcancel (i : ℕ) (hp : 0 ≤ Y i) (hm : Y (i+1) < 0) :
       2*Y (i+2) = Y (i+1) := by
     have hbr : y (i+1)-y (i+2)^2-4*y (i+2) ≠ 0 := by
@@ -400,8 +398,7 @@ theorem eventually_integral_nonzero (y : ℕ → ℚ)
       rw [h i, hz, mul_zero]
     have hvb : Y i = Y (i+1)+v2 (y (i+1)-y (i+2)^2-4*y (i+2)) := by
       change v2 (y i) = _
-      rw [h i, padicValRat.mul (hn _) hbr]
-      rfl
+      rw [h i, padicValRat.mul (hn _) hbr] <;> rfl
     have hpos : 0 < v2 (y (i+1)-y (i+2)^2-4*y (i+2)) := by omega
     exact v2_cancel (hn _) (hn _) hm hpos
   obtain ⟨N,hN⟩ := eventually_not_bad (fun i => Y i < 0)
@@ -423,7 +420,9 @@ theorem eventually_integral_nonzero (y : ℕ → ℚ)
       omega)
     (by
       intro i h₀ h₁ h₂ h₃
-      have ex : X (i+3) = Y (i+3) := v2_shift_of_lt (hn _) (by omega)
+      have ex : X (i+3) = Y (i+3) := v2_shift_of_lt (hn _) (by
+        change Y (i+3) < 1
+        omega)
       have f := hvfact i
       change (-Y (i+1)).toNat < (-Y i).toNat
       omega)
@@ -449,7 +448,7 @@ theorem eventually_integral (y : ℕ → ℚ)
     obtain ⟨j,hij,hj⟩ := hz i
     have e : i+(j-i)=j := by omega
     have hi := back i (j-i) (by rw [e]; exact hj)
-    rw [hi, padicValRat.zero]
+    rw [hi, padicValRat.zero] <;> omega
   · push_neg at hz
     obtain ⟨N,hN⟩ := hz
     have hn (i : ℕ) : y (N+i) ≠ 0 := hN _ (by omega)
