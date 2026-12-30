@@ -397,8 +397,15 @@ theorem eight_conjugates (g : S) :
     obtain ⟨a,b,h₁⟩ := lower_block (-1)
     obtain ⟨c,d,e,f,k,l,h₂⟩ := open_three_blocks (L 1*g) hc'
     refine ⟨a,b,c,d,e,f,k,l,?_⟩
-    rw [word8,← h₁, mul_assoc, mul_assoc, ← h₂]
-    rw [← mul_assoc,← L_add,neg_add_cancel,L_zero,one_mul]
+    calc
+      g = L (-1)*(L 1*g) := by
+        rw [← mul_assoc,← L_add,neg_add_cancel,L_zero,one_mul]
+      _ = L (-1)*(block (U 1) c d*block (U 1) e f*block (U 1) k l) := by
+        rw [h₂]
+      _ = word8 (U 1) a b c d e f k l := by
+        rw [h₁]
+        unfold word8
+        group
   · obtain ⟨a,b,c,d,e,f,e₁⟩ := open_three_blocks g hc
     refine ⟨a,b,c,d,e,f,1,1,?_⟩
     rw [word8]
