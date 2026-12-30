@@ -49,3 +49,27 @@ and at least one of W₁₂,W₂₁,W₁₁−W₂₂ nonzero. Products of finit
 ## Scope and unresolved point
 
 The algorithm is finite for each fixed m, even when no bound whatever is imposed on the F exponents. It may be exponentially expensive in the number of formal expansion terms; the result here is an exact reduction, not an implemented run for a new m. The known first-layer projective orbit argument covers at most three A occurrences for coordinate-line stabilizers; this approach handles arbitrary fixed m and arbitrary target/unipotent fixed line. Total unipotent absence would require an all-m theorem or a uniform reduction in A-count, neither established. No full candidate NIU result or Springer conclusion follows.
+
+
+## Explicit exclusion through two A occurrences, all dihedral exponents and all fixed lines
+
+We can obtain a small actual run without invoking the general decision algorithm. Write D_n=diag(6^{-n},6^n) (the projective representative of F^n), z=6^n, w=6^m and b=1+a². We work up to cyclic conjugacy and overall projective sign. A word with j occurrences of A is cyclically conjugate to an alternating product of j factors A D_n B^ε; for j=0 it lies in the dihedral group and has no nonidentity unipotent. For j=1:
+- ε=0: |tr(A D_n)|=a |6^n−6^{-n}|; it equals 1 at |n|=3, is smaller below, and >6 at |n|=4 and above. Thus never 2.
+- ε=1: tr(A D_n B)=z+b/z≥2√b>2.
+For j=2, there are three cases up to rotation.
+
+**Both B signs zero.** Put u=n+m, v=n−m, R_t=6^t+6^{-t}. The trace is
+[
+ a²(R_u−R_v)−R_v.
+]
+If v=0, trace −2 implies u=0 and the word is identity. Trace +2 demands a²(R_u−2)=4. If u≠0, valuation at 2 forces |u|=4 and valuation at 3 forces |u|=6 (since a=6³/(6⁶−1)), impossible; u=0 also fails. If v≠0, trace ±2 demands a²(R_u−R_v)=R_v±2>0, so |u|>|v|. Both p=2,3 give v_p(a²(R_u−R_v))=6−|u| and v_p(R_v±2)=−|v|. Hence |u|−|v|=6, which for |n+m|>|n−m| means n,m have the same sign and min(|n|,|m|)=3. By cyclic rotation one may assume n=±3. The relation (A D_{±3})³=1 projectively yields A D_{±3} A=D_{∓3} A D_{∓3}. Thus the word shortens to one A occurrence and is already excluded.
+
+**Exactly one B sign nonzero.** Rotate so the first factor has B, second does not. Direct multiplication gives trace
+[
+ a(w^{-1}−w)(z+b/z).
+]
+If m=0 it vanishes. Otherwise, if n≠0, at both p=2,3 its valuation is 3−|m|−|n|, whereas ±2 have respective valuations 1 and 0, impossible. If n=0 then z+b/z=2+a² has valuations 1 at 2 and 0 at 3. Equality to ±2 forces |m|=3. At this exponent its absolute real trace is a(6³−6^{-3})(2+a²)=2+a²>2. Hence no solution.
+
+**Both B signs nonzero.** Both determinant-one matrices A D_n B and A D_m B have all entries strictly positive. Their product also has strictly positive entries; its diagonal product is 1 plus the positive offdiagonal product, hence trace>2 by AM–GM.
+
+This exhausts all words with at most two A occurrences, independent of dihedral exponents and with arbitrary possible fixed rational line. Unlike the earlier coordinate-line stabilizer orbit calculation (which covered up to three A steps), this excludes every projective unipotent at the stated count, not only E(11) or those fixing 0/∞. No extension to arbitrarily many A occurrences is proved.
