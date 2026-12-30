@@ -1,0 +1,49 @@
+# OpenAI manuscript families 207, 251, 256, 286, 287: applicability audit
+
+Status: conditional on the stated manuscript results unless independently known; no proof of Springer 19.79. The primary sources inspected are the official [manuscript map](https://github.com/openai/math/blob/main/CONTENTS.md), [formalization catalogue](https://github.com/openai/math/blob/main/lean/formalization.yaml), source files and comparator configurations specified below. The catalogue's review status is unchecked. I did not run a fresh Lean replay or audit imported proof closures, nor did I verify these full manuscript proofs.
+
+The question is whether a countable Zariski-dense rational H with no finite quotients and unique finite-dimensional irreducibles Sym^n can have no unipotents, in particular with an infinite-rank virtually free subgroup Λ commensurated by H and discrete at one local place.
+
+## 251: Amenability, unitarizability, strong Ulam stability
+
+The manuscript family asserts that unitarizability of discrete groups is equivalent to amenability, and that countable discrete groups are strongly Ulam stable in the operator norm exactly when amenable. The strong Ulam statement explicitly permits infinite-dimensional Hilbert spaces.
+
+[Formalization scope](https://github.com/openai/math/blob/main/lean/docs/251.md) is the Dixmier unitarizability equivalence and nonunitarizable witnesses with bound 1+ε, not the strong Ulam companion. [Comparator config](https://github.com/openai/math/blob/main/lean/ComparatorChallenges/DixmierAllDiscrete.json) specifies the exact solution theorem and permits only standard axioms; this is a specification, not my own replay.
+
+H and the Zariski-dense virtually free Λ are nonamenable. Therefore, conditionally on the manuscript, they are not strongly Ulam stable and admit uniformly bounded Hilbert representations not similar to unitary ones. **Every finite-dimensional uniformly bounded complex group representation of any group is similar to a unitary one**: its image has compact closure in GL_d, and one averages an inner product over that compact group. Moreover every finite-dimensional unitary representation of H is trivial, since nontrivial Sym^n have unbounded eigenvalues on suitable rational real hyperbolics. Thus the nonunitarizable witness necessarily lives in infinite dimension, with no nontrivial finite-dimensional bounded subrepresentation. Compressing it does not preserve multiplicativity. Failure of strong Ulam stability does not give an exact representation; in particular it does not correct the finite-stage approximate matches sought here.
+
+## 286 and 287: rigidity and free group factors
+
+Family 286 claims arithmetic exhaustion of bifinite correspondences with one group-factor side arising from an ICC group commensurable with a property-(T) lattice over characteristic-zero local fields. Its companion's arithmetic subcategory can be described for arbitrary ICC groups, but exhaustion and stable recovery are stated in the property-(T) lattice situation. There is no linked Lean formalization at [the family docs path](https://github.com/openai/math/blob/main/lean/docs/286.md) (404 at inspection).
+
+Our infinite-rank virtually free Λ is not commensurable with a property-(T) lattice: a finite-index free subgroup of infinite rank is not finitely generated, and property (T) for discrete groups implies finite generation and passes to finite-index subgroups. In fact even the nonabelian finite-rank free case lacks property (T). The H-commensurations already supply arithmetic correspondences via Λ∩hΛh⁻¹ and conjugation isomorphisms. Describing these correspondences does not create a different invariant virtual character or an actual finite-dimensional H-representation.
+
+Family 287 claims isomorphism of all nonabelian interpolated free group factors, including L(F_∞), with fundamental group all positive reals. [Formalization scope](https://github.com/openai/math/blob/main/lean/docs/287.md) is tracial isomorphism for all interpolated parameters >1, including infinity; the fundamental-group conclusion is described as a consequence. [Comparator config](https://github.com/openai/math/blob/main/lean/ComparatorChallenges/InterpolatedFactors.json) names the solution theorem with standard permitted axioms.
+
+There is a sharp incompatibility with transplanting 286 to this free case: conditional on 287, M=L(F_∞) has M^t ≅ M for every t>0. For t≠1 this contradicts the equal-amplification-scale stable recovery assertion of 286 if one drops its property-(T) lattice hypothesis. Thus factor isomorphism does not remove that essential restriction and cannot be used to recover finite-index group data for Λ in the way needed. Nor does an arbitrary isomorphism of free group factors identify their group unitaries or provide a finite-dimensional representation.
+
+## 256: nonsingular systems and Kervaire
+
+The family claims solutions of any finite nonsingular system of equations over an arbitrary coefficient group in an overgroup, where the exponent-sum matrix in the new variables has full row rank over Q. [Formalization scope](https://github.com/openai/math/blob/main/lean/docs/256.md) is narrower: preservation of the coefficient group on adjoining a single relator of new-variable exponent sum ±1 (Kervaire). [Comparator config](https://github.com/openai/math/blob/main/lean/ComparatorChallenges/Kervaire.json) names the coefficient-injectivity theorem with standard permitted axioms.
+
+Even full nanosularity would prove only overgroup existence, not a solution in H, in SL₂(Q), or in a prescribed finite-dimensional matrix group. Moreover, a nonsingular-system method cannot automatically handle arbitrary relative pinning equations over a fixed nontrivial free core F≤H. Any such nonsingular system extends every character F→C* to a solution in C*: after abelian evaluation the unknown powers give a surjective torus map, by integer Smith normal form and divisibility of C*. If every finite pinning/multiplication table of H over F could be encoded nonsingularly while retaining the actual relations, polynomial compactness would extend a nontrivial abelian F-character to H. This contradicts H perfect. Concretely a commutator-product witness for any free generator has an exponent-sum-zero row and obstructs a character changing that generator. Auxiliary variable reformulations that preserve the actual equations cannot evade this simple abelian obstruction. A nonsingular equation theorem can therefore apply only to special compatible tables, not all finite stages required by the uniqueness argument.
+
+## 207: Bass trace and an actual conditional idempotent obstruction
+
+The family claims ℓ¹-Bass for all groups, along with the complex group-ring Bass conjecture and characteristic-zero Kaplansky idempotent consequence. Its [formalization scope](https://github.com/openai/math/blob/main/lean/docs/207.md) is the complex group-ring statement and torsion-free corollaries, not full ℓ¹-Bass. [BassTrace config](https://github.com/openai/math/blob/main/lean/ComparatorChallenges/BassTrace.json) and [BassTorsionFree config](https://github.com/openai/math/blob/main/lean/ComparatorChallenges/BassTorsionFree.json) specify those two solution theorems with standard allowed axioms.
+
+Here is one exact conditional application. Let e be a k×k matrix idempotent over C[H]. Write ρ_n for Sym^n of the natural rational representation and let
+r_n = rank ρ_n(e).
+After evaluating a matrix idempotent the trace equals the rank. The trace can also be evaluated by pairing the Hattori–Stallings conjugacy-class trace of e with χ_n=tr ρ_n. Assuming the complex Bass claim, only finite-order classes contribute. In SL₂(Q), the possible torsion orders are 1,2,3,4,6 (the trace of a finite-order matrix is a rational algebraic integer in [-2,2] and the characteristic polynomial determines the possible orders). Central identity contributes n+1, central −I contributes (−1)^n(n+1). Every noncentral torsion class has two distinct roots of unity as eigenvalues λ,λ⁻¹, and χ_n=(λ^(n+1)−λ^(−n−1))/(λ−λ⁻¹), periodic in n with period dividing 12. The Hattori–Stallings trace has finite support. Therefore
+```
+r_n = (n+1)(a + b(-1)^n) + P(n mod 12)
+```
+for constants a,b and a 12-periodic function P. If H omits −I, b=0. For torsion-free H the formula reduces exactly to r_n=(n+1) times the augmentation rank.
+
+In particular no nonzero matrix idempotent over C[H] can have all but finitely many symmetric-power evaluations zero: on each residue class mod 12 the rank is affine in n, and eventual vanishing forces it to vanish identically. All evaluations zero imply e=0, since polynomial matrix coefficients of the symmetric powers separate any finite support in SL₂(Q): the algebraic tensor-product decompositions express products of the natural matrix coefficients in symmetric-power coefficient spans, and polynomial interpolation on finitely many distinct matrices separates their point evaluation functionals.
+
+Thus an idempotent of finite degree support in the product completion ∏ End(Sym^n) cannot lift to an algebraic matrix idempotent of C[H] unless zero. This is a specific additional obstruction to interpreting formal completion projectors as actual algebraic elements. It does not itself produce an exotic irrep: generic finite-dimensional representations are not group-ring projective modules, and primitive idempotents of finite-dimensional matrix quotients need not lift to the original group algebra.
+
+## Bottom line
+
+None of the five stated results supplies a nonidentity unipotent or a new bounded-dimensional irrep of H. The obstacle is not just verification status: even granting all manuscript theorems their mathematical hypotheses/output do not bridge the infinite-rank commensurated subgroup to a new finite-degree representation. The fixed-degree arithmetic completion, nonsingularity, and factor-rigidity gaps above are exact.
