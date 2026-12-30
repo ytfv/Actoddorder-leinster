@@ -61,3 +61,8 @@ When m>k and y noninteger, a place with v_p(y)<0 has valuation of u_m u_k/u_n² 
 In that case u_m/u_n-P_{m-n}=-u_{2n-m}/u_n by the Chebyshev identity. Integral torsion/parabolic traces can occur only at m=n,2n,3n (same ratio bounds). The respective words are already conjugate to (AB^n)²,A,AB^n in the abstract projective presentation <A,B | A²=(AB^n)³=1>, as is seen by substituting T=AB^n and B^n=AT. Thus they supply no independent relator. This restriction is not needed for the perfect-NIU exclusion above, but clarifies short-word behavior without finite word testing.
 
 The Lean file Springer/SplitTorsionArithmetic.lean separately checks the elementary parity/Pell and rational trace identities, pending workflow result at the time of this note. It does not formalize the local reduction or primitive divisor theorem.
+
+
+## Lean verification record
+
+The corrected certificate is frozen at commit 29c34a06d63381556861223568fe48ddfc718aa1. GitHub Actions workflow run 52737555579, job 163222369165, completed successfully. Job logs at 11:11:50 UTC report exactly [propext, Classical.choice, Quot.sound] for all three public declarations: power_two_pell_obstruction, split_order_three_identity, hyperbolic_pell_impossible. No sorryAx. The initial run failed on two redundant tactics after closed goals and was corrected; only the successful run is asserted as verification. These Lean checks concern the stated elementary arithmetic pivot, not the whole group-theoretic theorem.
