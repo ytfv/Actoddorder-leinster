@@ -153,8 +153,8 @@ lemma diag_mul_upper (a : ℚ) (ha : a ≠ 0) (t : ℚ) :
   apply Subtype.ext
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.SpecialLinearGroup.coe_mul,Matrix.mul_apply,Fin.sum_univ_two,D,U,ha,pow_two] <;>
-      field_simp <;> ring
+    simp only [Matrix.SpecialLinearGroup.coe_mul,Matrix.mul_apply,Fin.sum_univ_two] <;>
+    simp [D,U,ha,pow_two] <;> field_simp <;> ring
 
 lemma diag_conj_upper (a : ℚ) (ha : a ≠ 0) (t : ℚ) :
     D a ha*U t*(D a ha)⁻¹=U (a^2*t) := by
@@ -165,7 +165,8 @@ lemma lower_conj (t : ℚ) : J*U (-t)*J⁻¹=L t := by
     apply Subtype.ext
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [Matrix.SpecialLinearGroup.coe_mul,Matrix.mul_apply,Fin.sum_univ_two,J,U,L]
+      simp only [Matrix.SpecialLinearGroup.coe_mul,Matrix.mul_apply,Fin.sum_univ_two] <;>
+      simp [J,U,L]
   rw [h,mul_assoc,mul_inv_cancel,mul_one]
 
 def Isolation (x a b c : S) : Prop :=
@@ -268,7 +269,7 @@ lemma three_shear (s c t : ℚ) :
     (U s*L c*U t) 1 0=c ∧
     (U s*L c*U t) 1 1=1+c*t := by
   simp only [coord]
-  simp [U,L]
+  simp [U,L,add_comm]
 
 lemma generated_open (g : S) (hc : g 1 0 ≠ 0) : Generated g := by
   let s := (g 0 0-1)/(g 1 0)
