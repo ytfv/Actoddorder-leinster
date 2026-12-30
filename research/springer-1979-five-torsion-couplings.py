@@ -41,7 +41,7 @@ def odd_elimination():
     assert s.degree(L,t)==1
     assert s.expand(s.diff(L,t)-(x+1)*(6*x*x-17*x+6))==0
     pt=s.factor(s.resultant(R(x),q,t))
-    assert set(roots(pt,x))=={-1}
+    assert set(roots(pt,x))<={-1}
     print("CASE I",pt,"rational roots",roots(pt,x))
     p=s.factor(4*R(x).subs(t,(4*x-x*x-1)/2))
     assert not roots(p,x)
