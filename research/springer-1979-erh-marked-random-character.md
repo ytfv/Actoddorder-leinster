@@ -71,3 +71,23 @@ What would be needed is a new H-specific distribution theorem for actual finite 
 There is also a limited deterministic use of effective Chebotarev and reduction: for a fixed finite character-pinning equation set over Q, encode the changed-trace inequation by an auxiliary inverse variable. In the resulting affine system, the effective bad-reduction lemma and component-field bounds (§7.1) control the finitely many primes of bad reduction. If there is a complex solution, effective averaging of Frobenius-fixed components plus Lang–Weil ensures a finite-field solution in a sufficiently large explicit bounded prime window under ERH. If there is no complex solution, an integer Nullstellensatz certificate gives absence modulo every prime not dividing its nonzero integer coefficient. This makes sufficiently large finite-field point searches potentially test the finite system; it does not supply any new point. Congruence reductions of the given rational K_m only yield the excluded natural trace. One must first produce a genuinely different modular solution, and that step remains missing.
 
 The current [OpenAI formalization scope for family 384](https://github.com/openai/math/blob/main/lean/docs/384.md) includes the required Dedekind-zeta ERH, with reported independent machine checks at [MIT](https://math.mit.edu/~drew/erh/). Those checks concern the analytic hypothesis, not the required group/character-deformation bridge. I did not independently replay that formalization.
+
+## 5. Uniform selection of a fixed witness from a fixed core (separate conditional reduction)
+
+An adjacent result, independent of ERH, is O. Becker and E. Breuillard, [Uniform spectral gaps, non-abelian Littlewood-Offord and anti-concentration for random walks](https://arxiv.org/pdf/2512.15364), Theorem 1.3, giving uniform exponential anti-concentration on proper algebraic subvarieties of a connected semisimple group. This provides a useful fixed-witness selection lemma if genuinely different finite-stage restrictions can first be constructed.
+
+Fix a finitely generated Zariski-dense **free** subgroup F of the commensurated slice Λ and assume F⊂K_m for all stages in a nested exhaustion. Suppose that for every m there is a representation σ_m:K_m→SL₂(C) whose restriction to F is Zariski dense and is not projectively conjugate to the natural rational representation on F.
+
+The paired image f↦(f,σ_m(f)) of F in SL₂×SL₂ is then Zariski dense in the product: both projections are Zariski dense, and algebraic Goursat for the adjoint simple groups leaves only the product or a graph of a projective automorphism, the latter excluded by the assumption (all algebraic automorphisms of PSL₂(C) are inner). Fix a finite symmetric generating alphabet of F with an identity step added. For the paired random walk using this alphabet, the support includes the identity and generates the product. It cannot lie in a coset of a proper algebraic subgroup, whence the β parameter of Becker–Breuillard Theorem 1.3 is uniformly bounded below by the reciprocal alphabet size. The bad set
+```
+V = {(g,h): tr(h)=tr(g) or tr(h)=2}
+```
+is a fixed proper closed algebraic subvariety of the product. Theorem 1.3 gives an upper bound C exp(−cℓ) for a length-ℓ paired random word to lie in V; importantly C,c do not depend on m or σ_m.
+
+Let E_m be the set of length-ℓ words in the fixed alphabet for which **every** SL₂ representation of K_m has the excluded trace (natural trace or 2). Then E_m is increasing with m, and is contained in the bad set just estimated using the chosen σ_m. Hence for each ℓ,
+```
+Pr(∪_m E_m) = lim_m Pr(E_m) ≤ C exp(−cℓ).
+```
+For ℓ sufficiently large there are actual words outside this union, and in fact most words do the job. Such a word is nonidentity in the torsion-free F and supplies a fixed infinite-order λ whose trace can be changed at every stage, even though the witnessing stage representations vary.
+
+This is **not** an H-specific existence proof: its hypothesis that every stage admits a Zariski-dense, genuinely different projective restriction to the fixed core is precisely an unsupplied deformation requirement. The lemma only removes the simultaneous marked-witness selection problem once that prerequisite has been met. No such cofinal family has been constructed here, and the actual-kernel obstacle of §3 is unaffected.
