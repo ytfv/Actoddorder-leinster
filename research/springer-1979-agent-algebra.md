@@ -674,3 +674,18 @@ The standard constant T(W) fixes a vertex v0 of the Bruhat–Tits tree, and the 
 This gives a rigorous obstruction to a fixed universal finite-word formula: any finite list of nontrivial generic words has no noncentral unipotent specialization except possibly finitely many rational z (clear the rational-function denominators and solve the trace polynomials). It is not an actual rational unipotent-free example, since for a rational specialization infinitely many potential words must be excluded simultaneously and finite residue fields prevent the same ping-pong argument. Nor does it contradict the theorem about the full rational diagonal group.
 
 The strengthened Springer hypothesis might supply additional control over conjugators or torus saturation, but none of the arguments above supplies that missing implication.
+
+
+A simple sufficient criterion remains useful even when W is small: if for some A∈H with all four entries nonzero,
+
+    (A12 A21)/(A11 A22) ∈ W²,
+
+then choose s∈W whose square is that ratio. The matrix A T(s) A⁻¹ has upper-left entry zero. Its lower-right cannot also vanish: that would give a²=b², hence a+b=0, which gives b/a=−1 not a rational square. Thus it maps ∞ to 0 while not swapping the pair {0,∞}. Conjugating any noncentral T(w) by it yields two split semisimple elements sharing exactly one eigenline, whose nonidentity upper/lower-unipotent commutator supplies the required witness. Under the Wang theorem this forces fullness for the Springer subgroup. We do not know how to force the displayed exact square-coset condition.
+
+In the NIU branch the H-translates of any given split eigenpair must be pairwise disjoint or identical: sharing exactly one line produces the preceding commutator. Therefore they form an H-equivariant matching on their union, with partner map J satisfying J(w²x)=w²J(x) for w∈W. For a rank-two positive W, each nonzero scalar coset is dense on its real half-axis. Nevertheless generic intersections between such dense cosets and their Möbius images are finite when W has finite rank. Indeed, for all entries of A nonzero and x,y∈Q×, the intersection A(xW²)∩yW² amounts to
+
+    A11 x u + A12 − A21 x y u v − A22 y v = 0,  u,v∈W².
+
+The nondegenerate solutions are finite by the S-unit equation theorem. A degenerate solution must split into two vanishing pairs (no term is zero); two of the three possible pairings violate determinant one immediately, and the remaining pairing fixes both uv and u/v, hence yields finitely many possibilities. Thus exact intersection is not obtained from real density of the cosets. Nor has continuity or other regularity of the H-equivariant matching been shown.
+
+The ordinary elementary proof that nontrivial H without finite quotients is unbounded at each prime can also be phrased without p-adic Lie theory: if all entries have bounded p-valuation below, put R=Z_(p) and let L be the R-span of the H orbit columns in Q². Then R²⊂L⊂p^(-N)R². Choose a vector of minimal finite first-coordinate valuation and use R multiples of it to eliminate any first coordinate; among vertical vectors choose one with minimal finite second-coordinate valuation. This gives a rational R-basis of L. H preserves L, hence conjugates into SL₂(R). Reduction modulo p^n gives a finite quotient for every n, and the intersection of these congruence kernels is trivial. This contradicts nontriviality and the absence of finite quotients.
