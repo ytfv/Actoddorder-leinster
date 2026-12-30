@@ -77,3 +77,102 @@ All four polynomials are nonzero: at q=−1, P_D,P_N,P_H each evaluate to 4(a+b)
 implies u²≠s². The reciprocal possibility u²=s⁻² is impossible because the lower-left equation reduces after multiplying by s² to (s²−1)(q−1)(a−b s²)=0. This proves the nondegenerate pivot without limiting estimates.
 
 The full diagonal overgroup conclusion is consistent with the more general classification in R. H. King, *Subgroups of the special linear group containing the diagonal subgroup*, Journal of Algebra 132 (1990), 198–204, DOI [10.1016/0021-8693(90)90263-N](https://doi.org/10.1016/0021-8693(90)90263-N). The value of the present proof is a direct explicit rational pivot suitable for Lean, not a claim of a new classification. Its finite-index-torus variant remains unproved here.
+
+# Stronger theorem: every finite-index split torus forces the entire group
+
+The earlier finite-index-torus obstacle is resolved by an elliptic-curve argument. The original Springer problem remains unresolved because we do not know that its hypotheses force such a torus.
+
+**Theorem.** Let H≤SL₂(Q) be Zariski dense. Suppose there is a finite-index subgroup W≤Q× such that H contains T(t)=diag(t,t⁻¹) for every t∈W. Then H=SL₂(Q). No arithmeticity hypothesis or theorem about dense commensurators is used.
+
+## 1. Coordinates and two tori
+
+Write the projective coordinate of (z,1) as z, so T(t) acts by z↦t²z. By Zariski density choose A∈H with every matrix entry nonzero. Its images of 0,∞ are distinct finite nonzero rational points. Rational diagonal GL₂(Q) conjugation can scale one endpoint to 1 without changing T(W). Thus assume A(∞)=1 and A(0)=K, where K∈Q× and K≠1.
+
+Let f(z)=(z−1)/(z−K), and define F(x)=f(x²). The conjugate h(t)=A T(t⁻¹) A⁻¹ lies in H for t∈W; in the projective coordinate f it acts by multiplication by t². Indeed h(t) has eigenvalue t⁻¹ on the line 1 and t on the line K, and f is minus the ratio of the coefficients in the basis ((1,1),(K,1)).
+
+## 2. A quadratic twist with infinitely many points approaching its identity at every finite place
+
+For d∈Q× consider the smooth projective genus-one curve E_d given in an affine chart by
+
+    w²=d(x²−1)(x²−K).
+
+Its four branch roots are distinct since K≠0,1, and O=(1,0) is rational, so choose O as the identity of the elliptic curve. In another rational coordinate η=w/(x²−K) we have
+
+    η²=d F(x).
+
+There exists d for which E_d(Q) has an infinite-order point. One standard proof uses Mazur's theorem: for every nonexceptional rational x₀ take d=F(x₀), and the rational point P_d with coordinates x=x₀, η=d. Over C every E_d is isomorphic to E_1 by w↦w/√d, preserving O and the x-coordinate. If every P_d were torsion, Mazur's theorem bounds its order by 12 (each cyclic subgroup of the rational torsion group has order at most 12). The fixed complex elliptic curve E_1 has only finitely many points of order at most 12, contradicting infinitely many possible x₀.
+
+Alternatively one may avoid Mazur using the elementary local structure of elliptic curves. Choose an odd prime p for which K and 1−K are p-adic units. Put x₀=1+(1−K)p^{2n}/2, and d=F(x₀). For sufficiently large n, d/p^{2n}≡1 mod p, so d is a square in Q_p by Hensel's lemma. The point P_d has w=x₀²−1, and under the Q_p-isomorphism E_d→E_1 given by w↦w/√d, it tends to O as n tends to infinity. A sufficiently small p-adic neighborhood of the identity in E_1(Q_p) is a torsion-free open subgroup (for example via the elliptic formal logarithm). Thus for large n this nonidentity point has infinite order.
+
+Fix d and an infinite-order P∈E_d(Q). The points n!P (n≥2) are distinct. For every prime p they converge to O in E_d(Q_p): the latter is a compact p-adic Lie group (properness gives compactness), every identity neighborhood contains an open subgroup, and every such subgroup has finite index. For large n the factorial n! is divisible by that index, so n!P belongs to the subgroup. In particular the x-coordinates converge p-adically to 1.
+
+Discard the finitely many points having a zero or pole in x or η, or x²∈{0,1,K}. Each excluded condition is on a nonconstant rational function and has finitely many solutions. The remaining coordinates x,η are in Q×, and there are finitely many pairs of cosets (xW,ηW). By the infinite pigeonhole principle select a subsequence with both cosets fixed. Fix one point (x,η_x) of this subsequence and let (y,η_y) range over infinitely many subsequent points having y² distinct from x² and from one another; finite fibers of the coordinate x guarantee this is possible. Put
+
+    X=x², Y=y², s=y/x∈W, t=η_y/η_x∈W, r=s²=Y/X≠1.
+
+Then Y→1 p-adically for every p, and
+
+    t² = f(Y)/f(X).
+
+Consequently h(t)(X)=Y, whereas T(s)(X)=Y as well.
+
+## 3. Extract a nontrivial unipotent fixing the single rational line X
+
+For each selected y the element
+
+    B_y=T(s)⁻¹ h(t) ∈ H
+
+fixes X. It is projectively nonidentity: otherwise h(t) and T(s) would agree projectively and fix the four distinct points 0,∞,1,K. A nonidentity projective transformation has at most two fixed points; T(s) is nonidentity since r≠1.
+
+Suppose there is no nonidentity unipotent in H fixing X. In a rational basis with first vector on X the line stabilizer is upper triangular, so its commutators are upper triangular unipotents. Therefore all elements of that stabilizer commute. Each B_y is noncentral and has a rational eigenvalue on X; if the two eigenvalues were equal, they would be ±1. A noncentral trace-two such element is unipotent; a noncentral trace-minus-two such element has a nonidentity unipotent square. Thus under the supposition a selected B_y has two distinct rational eigenlines, X and some Z≠X. Every B_y commutes with this chosen B_y and hence fixes Z.
+
+We must have Z distinct from 0 and ∞. If Z were one of those points, h(t)(Z)=T(s)(Z)=Z and h(t) would fix a third projective point besides 1,K, forcing h(t) projectively trivial and Y=X. We must also have Z distinct from 1 and K: h(t) fixes both but T(s) multiplies finite nonzero points by r≠1. Thus X,Z are both finite nonzero rationals avoiding 1,K, and Z≠X.
+
+Since B_y fixes Z, h(t)(Z)=rZ. Hence
+
+    f(rZ)/f(Z) = t² = f(rX)/f(X),
+
+for infinitely many distinct rational r. All displayed denominators are nonzero, since a projective bijection fixing 1,K cannot send a different point to 1 or K. Cross multiplication gives
+
+    (rZ−1)(Z−K)(rX−K)(X−1)
+      = (rX−1)(X−K)(rZ−K)(Z−1).
+
+This is a polynomial identity in r, since it holds at infinitely many r. Evaluating at r=1/X, the right side is zero while the left side equals
+
+    (Z/X−1)(Z−K)(1−K)(X−1),
+
+which is nonzero. Contradiction.
+
+Therefore H contains a nonidentity unipotent fixing X.
+
+## 4. Fill the entire root group, without arithmeticity
+
+In the basis v₁=(1,1), v_K=(K,1), the first coefficient of the vector v_X=(X,1) is (X−K)/(1−K). Comparing first coefficients in h(t)v_X=μv_Y gives
+
+    μ=t⁻¹ (X−K)/(Y−K).
+
+Also T(s)⁻¹v_Y=s v_X. Thus B_y has eigenvalue on v_X
+
+    λ_y = (s/t)(X−K)/(Y−K),
+
+and using s²=Y/X and t²=f(Y)/f(X) we obtain
+
+    λ_y² = [Y (X−1)(X−K)]/[X (Y−1)(Y−K)].
+
+For each prime p, Y→1 in Q_p along the factorial subsequence, while X≠0,1,K and K≠1. Therefore the numerator stays p-adically nonzero in the limit, Y−K tends to the nonzero 1−K, and Y−1 tends to zero. Thus |λ_y²|_p→∞ for EVERY prime p.
+
+Choose a rational basis with first vector v_X. In this basis H contains upper shear U(c) for some nonzero rational c. Each B_y is upper triangular with diagonal λ_y,λ_y⁻¹, and conjugation gives U(c λ_y²)∈H. The additive subgroup R={a∈Q:U(a)∈H} contains c, so R/c contains 1 and all λ_y². For each prime p and positive power p^k, there is a λ_y² with reduced denominator divisible by p^k. Bézout with 1 then puts the reciprocal of that denominator in R/c, and consequently 1/p^k∈R/c. Combining distinct prime powers by Bézout gives every 1/N and then every rational; hence R=Q.
+
+Thus H contains the entire rational root group fixing X. By Zariski density H contains an element taking X to a different rational line, and conjugation supplies the entire root group at that second line. The two root groups generate SL₂(Q) by ordinary elementary elimination in the basis of their fixed lines. This proves the theorem. □
+
+## 5. Orbit corollaries and precise surviving obstruction
+
+For a fixed nonzero rational vector v define the scalar stabilizer of its H-orbit:
+
+    W_v={r∈Q× : rv∈Hv}.
+
+This is a subgroup: transformations carrying v to rv compose multiplicatively on that vector. If W_v has finite index, then H=SL₂(Q). Indeed if the stabilizer of the line Qv contains a nonidentity unipotent, the elements mapping v to r v for r∈W_v scale its root parameters by r². Since W_v contains every m-th power for some m, taking r=n⁻ᵐ fills all rational parameters by integer powers, and the previous elementary generation argument applies. If there is no nonidentity unipotent in the line stabilizer, the stabilizer is abelian because the commutators are unipotent. Choose r₀∈W_v with r₀≠±1, diagonalize a transporter for r₀ over Q, and every transporter commutes with it and becomes T(r). Now apply the theorem.
+
+In particular if H has only finitely many orbits on Q² outside zero, scalar multiplication by Q× induces permutations of these finitely many orbits (it commutes with H); the kernel has finite index and lies in W_v. Therefore H=SL₂(Q).
+
+For a prospective Springer counterexample this proves the new necessary condition that every scalar orbit stabilizer W_v has INFINITE index in Q×. The original uniqueness hypothesis has not been shown to imply finite index for any W_v, so this still is not a solution of 19.79.
