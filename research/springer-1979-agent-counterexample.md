@@ -456,3 +456,48 @@ y_i=f_{p_i}(x_{i+1})^2 f_{q_i}(x_{i+2})^2 y_{i+1}
 \left(\frac{y_{i+1}}{f_{p_{i+1}}(x_{i+2})^2}-(x_{i+2}^2-4)\right).
 ]
 When q_i=p_{i+1} up to sign, the compatible theorem applies. For different exponents, the quotient of the two Chebyshev factors prevents the second exact square identity used in the descending-depth proof. No exclusion for general independent input exponents is presently established.
+
+## 20. Exact unipotent in smallest-support perfect STAR candidate
+
+For the STAR generator matrices
+[
+A=\begin{pmatrix}1/2&-3/2\\1/2&1/2\end{pmatrix},\quad
+B=\begin{pmatrix}101/492&-301/164\\673/1476&391/492\end{pmatrix},
+]
+[
+C=\begin{pmatrix}-971/2460&8827/820\\-1063/7380&3431/2460\end{pmatrix},\quad
+D=\begin{pmatrix}11/10&-111/10\\1/10&-1/10\end{pmatrix},
+]
+the projective hyperbolic h=AD has rational eigenline pair {9,1}. Conjugating this pair by words and maintaining a map from each rational endpoint to its partner produced a collision at depth six. Write lowercase letters for inverses. Let
+[
+g_1=DAdAdA,\qquad g_2=BadabA,\qquad
+X=g_1 h g_1^{-1},\quad Y=g_2 h g_2^{-1}.
+]
+Exact primitive projective matrices are
+[
+X\sim\begin{pmatrix}113786228&-34445241783\\377223&-114192478\end{pmatrix},\quad
+Y\sim\begin{pmatrix}1807150449&30339839286\\5718482&176533773\end{pmatrix}.
+]
+Both fix the rational line (236391:781), verified by integer cross products. The other eigenlines are (48571:161) and (64173:−3661), respectively, which are distinct (cross product −188150284). Hence X,Y do not commute. In a basis whose first vector lies on the common rational line, both are upper triangular determinant-one matrices, so their commutator is a nonidentity unipotent. Explicitly, its projective primitive matrix is
+[
+U\sim\begin{pmatrix}
+69483061088254353&-21027940986960672408\\
+229528670757848&-69463192456223103
+\end{pmatrix}.
+]
+Its trace is 19868632031250, and its determinant is (9934316015625)². The actual determinant-one commutator has trace +2 (commutator of upper triangular matrices), so divide this matrix by 9934316015625. The off-diagonal entries show it is nonidentity. This definitively excludes the smallest-support STAR group as NIU. The generator-relabelled second candidate is the same group and is excluded as well.
+
+The exact BigInt discovery and verification script is [springer-1979-star-endpoint-collision.js](springer-1979-star-endpoint-collision.js), commit 7345dc2161c669cbd26af2b78d5aed66b9f14b9b. Its search used only two split seeds AD and BC⁻¹ and examined 25147 distinct endpoint pairs before the collision. This is far shorter computationally than enumerating all words as long as the resulting commutator. Independent algebra/tree-agent calculations agree.
+
+### Third distinct STAR candidate: finite negative tests only
+
+Using the minimal-denominator conjugate
+[
+A=\begin{pmatrix}1/2&-3/2\\1/2&1/2\end{pmatrix},\quad
+B=\frac1{2210}\begin{pmatrix}-1109&-11023\\777&3319\end{pmatrix},
+\quad C=\frac1{135915}\begin{pmatrix}-104116&-647527\\67123&240031\end{pmatrix},
+\quad D=\frac1{123}\begin{pmatrix}94&157\\-79&29\end{pmatrix},
+]
+the algebra agent found the split word h=ABaDCBAdcb with endpoints 3 and −5 (primitive projective matrix [[1701915,8441130],[562742,2827399]]). Exact endpoint-pair orbit search through conjugation depth eight examined 2,409,021 distinct pairs and 4,818,042 distinct endpoints, with 45,138 duplicate pair paths, and found no differing partner. Hence this finite class provides no unipotent witness.
+
+A separate finite torsion-conjugate search in the original equivalent rational coordinates used all four order-six generators and the four trace-zero STAR involutions as seeds. For an order-three projective elliptic use the trace-one lift and its traceless part S=2E−I (S²=−3I); for a projective involution use S=2E (S²=−4I). Conjugate the projective traceless directions, identifying signs (inversion of generators is allowed), through depth five. This yielded 36,252 order-three axes and 47,004 order-two axes. A noncentral parabolic product of two order-three elements requires |tr(ST)|=10; the alternative |tr(ST)|=6 is equality in the real timelike trace-form inequality and means coincident axes, giving only central products in that case. Likewise two order-two elements cannot give noncentral parabolic products (|tr(ST)|=8 is the coincidence case). Mixed orders require |tr(ST)|=8. A modular plane-quadric intersection sieve checked all such pairs, using the exact identity tr(ST)=2aa'+bc'+cb' for traceless matrices. At good primes 251,103,107,109,113 there were respectively 24,180,016 initial congruence matches, then 235,260, 2,320, 30, 0. Hence no exact parabolic in this finite class. These finite negative searches do not certify global NIU of the third group.
