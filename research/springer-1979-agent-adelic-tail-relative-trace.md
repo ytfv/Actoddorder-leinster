@@ -95,3 +95,49 @@ If φ|H is a convex combination of trivial and regular traces, the cyclic left/r
 ## Remaining gap
 
 Uniform high-prime normalized traces and even dimension-free mixing of *invariant full-product states* are controlled. Faithful rational geometry also shows that **mere c₀ restriction to Λ** is enough for global regularity. What remains is to prove that an H-central state on the rational tail norm subalgebra either factors through its tracial ultraproduct image, extends invariantly to the full matrix product, or has c₀ restriction to Λ (perhaps plus a trivial component). None follows from Bourgain–Varjú alone: it controls HS conjugation, not arbitrary singular states of a subalgebra's norm completion. No actual noncentral H-central tail state satisfying the full hypothetical rational H conditions is constructed.
+
+
+## 5. Canonical trivial split and uniform exclusion of every bounded-dimensional tail twist
+
+If the compact-tail representations include trivial constituents, these can be split off **inside the rational norm-tail algebra itself**. Use the fixed S₀ averaging Laplacian. Uniform Bourgain–Varjú gap isolates its zero eigenvalue uniformly; by functional calculus the projection onto Λ₀-invariant vectors is in the group-generated norm algebra. In each full modular image this is exactly the trivial constituent projection since Λ₀ surjects. It is central for rational group images (eventual reductions), and on its range every rational element acts as identity. Thus a state splits into its trivial weight and a state on the all-nontrivial compact-tail block. Below restrict to the latter.
+
+Write D_n for minimal dimension of nontrivial irreducible constituent of the finite representation ρ_n. Section 1's degree proof (or CRT and just the level-one bound) yields D_n→∞ when every prime in the moduli escapes. There is a uniform positive spectral gap on the S₀ conjugation action on the complement of the matrix commutant.
+
+**Proposition.** For every fixed d, the family of restrictions to Λ₀ of these high-prime ρ_n tensor **any** unitary representation σ of Λ₀ of dimension ≤d has a uniform positive spectral gap for all sufficiently late n. Here σ need not have finite image and may vary with n.
+
+Otherwise choose almost invariant unit vectors in \(\rho_n\otimes\bar\sigma_n\), viewed as Hilbert–Schmidt maps T_n:V_{σ_n}→V_n of norm 1. Almost invariance is approximate intertwining:
+\[
+\|\rho_n(s)T_n-T_n\sigma_n(s)\|_2\to0\quad(s\in S_0).
+\]
+Then A_n=T_nT_n* is a positive matrix of trace 1, rank ≤d, with trace-norm conjugation defects tending zero (factor the difference and apply HS Hölder). Square roots X_n=√A_n have HS norm 1, rank≤d, and by Powers–Størmer are almost invariant in HS norm. Uniform conjugation gap forces their distance to the invariant commutant subspace to tend to zero.
+
+However write \(\rho_n=\bigoplus_\alpha \rho_\alpha\otimes 1_{W_\alpha}\), with d_α=dimρ_α≥D_n. Orthogonal HS projection E_n onto the commutant sends each diagonal block \(X_{\alpha\alpha}\) to \(d_\alpha^{-1}I\otimes\operatorname{Tr}_{V_\alpha}X_{\alpha\alpha}\), and kills off-diagonal blocks. Since X_n positive,
+\[
+\|E_nX_n\|_2^2
+=\sum_\alpha d_\alpha^{-1}\|\operatorname{Tr}_{V_\alpha}X_{\alpha\alpha}\|_2^2
+\le\frac{(\operatorname{Tr}X_n)^2}{D_n}
+\le\frac{d}{D_n}\to0.
+\]
+Contradiction to \(\|X_n\|_2=1\) and its distance to commutant tending zero. QED.
+
+Consequently no fixed finite-dimensional unitary Λ₀-representation is weakly contained in the high-prime nontriv tail family: tensoring with its contragredient would weakly contain trivial, contrary to the proposition. In particular any H-central tail state's nontriv component has **no finite-dimensional Λ₀-type at all**, even one of infinite image. This is stronger than simply excluding finite characters by CSP/τ. The same applies to finite-dimensional Λ-types by restriction to Λ₀.
+
+## 6. Faithfulness of every trace component in the nontriv tail
+
+For any fixed projectively nonidentity λ∈Λ, a finite set of its Λ-conjugates generates a Zariski-dense integral subgroup L_λ. Indeed the algebraic closure of the full normal closure is nontrivial normal in the connected simple SL₂ modulo center, hence all; Noetherianity/finite-dimensionality gives a finite witness (or choose a noncommuting conjugate unless all conjugates generate a proper elementary subgroup, and use a third if needed). Strong approximation gives open congruence closure, hence surjective reductions modulo all moduli whose prime factors avoid a fixed finite exception set. Bourgain–Varjú gives uniform gap on the corresponding nontrivial finite irreps for a finite symmetric generating set made from these conjugates.
+
+Let τ be the restriction to Λ of a state in the nontrivial tail which is Λ-central. In its cyclic representation, the displacements of that unit vector under all these conjugates equal \(\sqrt{2-2\operatorname{Re}\tau(\lambda)}\). Uniform gap therefore gives
+\[
+\operatorname{Re}\tau(\lambda)\le 1-\varepsilon_\lambda
+\]
+with ε_λ>0 depending on this fixed element, after passing outside the finite prime exception set. Thus the trace is faithful as a group representation: it cannot arise by pullback of a trace from a proper quotient with a noncentral element in its kernel. Every trace component also obeys the same bounds if it is a state on the tail quotient (positive parts dominated by a state factor through its C*-kernel). This rules out nondecaying traces caused simply by killing a nontrivial normal subgroup.
+
+There is no uniform ε_λ or decay estimate as λ varies; the expansion generators and finite exceptions depend on λ. This does not exclude faithful infinite-dimensional nondecaying traces.
+
+## 7. Exact sufficient restricted trace condition for the entire tail
+
+Combining the canonical trivial splitting, bounded-dimensional type exclusion and §4, it suffices that the H-central state's restriction to the original Λ on the nontrivial high-prime block belong to c₀(Λ). More generally it suffices that this restriction be a convex combination of a c₀ trace and an almost periodic trace (one whose trace-GNS decomposes into finite-dimensional representations): the latter summand is excluded by §5.
+
+In particular a mixture of trivial and c₀ traces on Λ would already solve this branch. The nontrivial tail block has no trivial Λ-component by uniform gap, and the c₀ relative trace-extension lemma plus the centrality of core_H(Λ) gives regular G coefficient. Adding the canonical trivial block gives exactly a trivial/regular mixture.
+
+The remaining obstruction is now specifically a **faithful, infinite-dimensional, weakly mixing but nondecaying trace on Λ**, carried by the trace-null norm-tail sector and invariant under the additional H commensurations. Neither finite-dimensional uniqueness nor uniform finite-dimensional expansion excludes such an infinite trace in general. No claim is made that it exists for the actual H; ruling it out would be a sufficient new input.
