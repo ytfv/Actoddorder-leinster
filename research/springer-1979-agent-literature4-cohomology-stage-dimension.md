@@ -80,10 +80,11 @@ Schreier's formula gives r_C−1=i(r_A−1)=j(r_B−1).
 Hence
  dim H¹(H,M)−dim H²(H,M)
  = (r_C−1)dim M (1/i+1/j−1) ≤ 0
-when i,j≥2. The same comparison holds for virtually free
-finite-rank stabilizers using rational Euler characteristic
-and finite-index invariants, provided the indicated
-invariant spaces vanish. For even V, W contains the
+when i,j≥2. This is stated only for free stabilizers;
+for virtually free stabilizers with torsion, dimensions of
+invariants under the finite vertex groups enter the twisted
+Euler characteristic, and ordinary index scaling alone does
+not suffice. For even V, W contains the
 cross-block module V as a direct summand, so in this
 finite-rank model dim H²(H,W)≥dim H²(H,V)≥dim H¹(H,V).
 Thus the suggested sufficient criterion does NOT hold in this
