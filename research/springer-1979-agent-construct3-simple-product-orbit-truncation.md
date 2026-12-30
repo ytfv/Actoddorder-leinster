@@ -31,3 +31,16 @@ One could consider cocycle values on coordinates and attempt a nonliteral period
 ## 4. Remaining input
 
 The infinite simple-product quotient is an actual structural theorem about the compact kernel, but neither selecting finite coordinate orbits, taking an invariant ultrafilter, nor increasing induced truncations produces the required fixed-dimensional q-adic representation. A mechanism would have to match characters across conjugates at a bounded rank without literal coordinate equivariance, or use a different quotient/action altogether. No such mechanism is established here.
+
+
+## 5. Exact character matching on the p-open overlap cannot balance an infinite orbit
+
+Let C₀=L∩g⁻¹Lg for a p-hyperbolic g∈H, with L=H∩U as in the cross-prime note. Its closure in E is π⁻¹(U∩g⁻¹Ug), which contains K: this preimage is open, and its intersection with the dense H is exactly C₀.
+
+Suppose a finite-dimensional bounded representation ψ of L extends continuously to the compact L closure, and that ψ|C₀ and ψ∘Ad_g|C₀ are intertwined by one invertible matrix T. By continuity the matching equality extends to K. Thus conjugation by g on K is intertwined on ψ(K) by T.
+
+If ψ|K factors nontrivially through the simple product B, this would make its finite factor support invariant under g. As g has no finite coordinate orbit, such support must be empty. Hence balancing multiplicities of finitely many coordinate representations does not solve the exact overlap equations.
+
+More generally suppose ψ(K) is compact q-adic analytic of positive dimension. It is topologically finitely generated and has a descending characteristic open subgroup basis. Pull each member of that basis back to an open normal subgroup N_j of K. The g-intertwining implies each N_j is g-invariant. Its normalizer in E projects to an open subgroup of G_p (by the compactness-continuity argument for finite-index kernels), containing the p-hyperbolic g. It is therefore all G_p by the open-unbounded subgroup fact. The intersection of the N_j is ker(ψ|K), so this kernel is H-invariant. The rank agent's cross-prime theorem now forbids the positive-dimensional quotient ψ(K).
+
+This concerns the actual p-open overlap and continuous L representations. Arbitrary virtual matching on an extra noncongruence finite-index core need not contain K in its closure, and could simply annihilate finite coordinate representations. Neither case gives a construction of the required nontrivial virtual q-adic class.
