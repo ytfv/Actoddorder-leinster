@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - research/springer-1979-star-third-split.cpp
+      - research/springer-1979-star-third-exact.py
       - .github/workflows/springer-third-split.yml
 jobs:
   search:
@@ -13,7 +14,8 @@ jobs:
       - uses: actions/checkout@v4
       - run: g++ -O3 -std=c++17 research/springer-1979-star-third-split.cpp -o /tmp/star-third
       - run: /tmp/star-third 12 | tee /tmp/star-third-results.txt
+      - run: python3 research/springer-1979-star-third-exact.py /tmp/star-third-results.txt | tee /tmp/star-third-exact.txt
       - uses: actions/upload-artifact@v4
         with:
           name: third-split-results
-          path: /tmp/star-third-results.txt
+          path: /tmp/star-third-exact.txt
