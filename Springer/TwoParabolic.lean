@@ -65,12 +65,12 @@ lemma step (W : Hypothesis) {H : Subgroup S} {c : ℚ} (hc : c ≠ 0) (hu : U c 
     ext i j
     fin_cases i <;> fin_cases j <;>
       simp [P, Pinv, Matrix.mul_apply, Fin.sum_univ_two] <;>
-      first | ring | (field_simp <;> ring)
+      first | ring1 | (field_simp; done) | (field_simp; ring1)
   have h₂ : Pinv * P = 1 := by
     ext i j
     fin_cases i <;> fin_cases j <;>
       simp [P, Pinv, Matrix.mul_apply, Fin.sum_univ_two] <;>
-      first | ring | (field_simp <;> ring)
+      first | ring1 | (field_simp; done) | (field_simp; ring1)
   let ψ := conj P Pinv h₁ h₂
   have key (X Y : S) (hXY : X.val * P = P * Y.val) : ψ X = Y := by
     apply Subtype.ext
@@ -79,19 +79,20 @@ lemma step (W : Hypothesis) {H : Subgroup S} {c : ℚ} (hc : c ≠ 0) (hu : U c 
   have ψU (x : ℚ) : ψ (U x) = U (c * x) := by
     apply key
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [P, U, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+    fin_cases i <;> fin_cases j <;> simp [P, U, Matrix.mul_apply, Fin.sum_univ_two] <;> ring1
   have hM : (g * U (-c) * g⁻¹).val =
       !![1 + c * g 0 0 * g 1 0, -(c * g 0 0 ^ 2); c * g 1 0 ^ 2, 1 - c * g 0 0 * g 1 0] := by
+    rw [Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_mul,
+      Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two]
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_inv,
-        Matrix.adjugate_fin_two, U, Matrix.mul_apply, Fin.sum_univ_two] <;>
-      first | ring | linear_combination hd | linear_combination (-1 : ℚ) * hd
+      simp [U, Matrix.mul_apply, Fin.sum_univ_two] <;>
+      first | ring1 | linear_combination hd | linear_combination (-1 : ℚ) * hd
   have ψL : ψ (Lq ((c * g 1 0) ^ 2)) = g * U (-c) * g⁻¹ := by
     apply key
     rw [hM]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [P, Lq, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+    fin_cases i <;> fin_cases j <;> simp [P, Lq, Matrix.mul_apply, Fin.sum_univ_two] <;> ring1
   have hneg : U (-c) ∈ H := by simpa using U_int_mem hu (-1)
   have hle : Subgroup.closure ({U 1, Lq ((c * g 1 0) ^ 2)} : Set S) ≤ H.comap ψ := by
     rw [Subgroup.closure_le]
@@ -116,7 +117,6 @@ lemma rat_identity (q σ T : ℚ) (N : ℤ) (D : ℕ) (hT : T ≠ 0) (hD : (D : 
     rw [hσ, mul_assoc, one_div, inv_mul_cancel₀ hT, mul_one]
   rw [hq, ← hnd]
   field_simp
-  ring
 
 /-- An integral factor cannot increase a `p`-adic norm. -/
 lemma norm_bound (p : ℕ) [Fact p.Prime] (m : ℕ) (q b : ℚ) (w : ℤ) (hq : q = b * w)
@@ -176,7 +176,7 @@ theorem quotient_of_elliptic (W : Hypothesis) (h : SpringerProperty G) {ρ : G �
       apply Rat.cast_injective (α := ℂ)
       rw [← slope a, hs]
     have huH : U c ∈ φ.range := ⟨u, hφu⟩
-    have hd0 : (0 : ℚ) < ((s ^ 2).den : ℚ) := by exact_mod_cast (s ^ 2).den_pos
+    have hd0 : (0 : ℚ) < ((s ^ 2).den : ℚ) := Nat.cast_pos.mpr (s ^ (2 : ℕ)).den_pos
     have ht2 : (1 : ℚ) < ((s ^ 2).den : ℚ) := by
       have h2 : 2 ≤ s.den := by
         have := s.den_pos
@@ -219,7 +219,7 @@ theorem quotient_of_elliptic (W : Hypothesis) (h : SpringerProperty G) {ρ : G �
       have hq0 : q' ≠ 0 := by
         intro hz
         rw [hz] at hn
-        simp at hn
+        norm_num at hn
       obtain ⟨K, hK⟩ := pow_unbounded_of_one_lt |q'| ht2
       have hT0 : (0 : ℚ) < ((s ^ 2).den : ℚ) ^ K := pow_pos hd0 K
       have hT : ((s ^ 2).den : ℚ) ^ K ≠ 0 := hT0.ne'
