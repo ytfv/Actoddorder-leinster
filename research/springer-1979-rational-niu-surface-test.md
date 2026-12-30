@@ -1,0 +1,27 @@
+# Rational NIU surface groups as a test case
+
+Status: exact construction of finitely generated rational nonvirtuallyfree, unipotent-free group dense in at least one p-adic factor. It is NOT a Springer counterexample, is real discrete, and has abundant compact representations and character deformations. In particular it disproves the simpler shortcut that p-density plus cusp-freeness forces freeness, but not the stronger rigidity implication.
+
+## 1. Construction
+
+Let A0=[[2,1],[1,1]], B0=[[2,-1],[-1,1]], both hyperbolic of trace 3 and determinant 1. On P1(R), the fixed points of A0 are (1 +/- sqrt(5))/2 and those of B0 are (-1 +/- sqrt(5))/2. The fixed points interleave cyclically: B-, A-, B+, A+. Each pair is the attracting and repelling endpoints of an axis. Take sufficiently high positive powers A=A0^n, B=B0^n so that the usual four disjoint ping-pong intervals give a classical real Schottky group F=<A,B>. This has free rank two and only hyperbolic nonidentity elements. Its convex core is a once-holed torus: the four paired ends have interleaved pairing A,B,A^-1,B^-1 (the corresponding orientable thickened rank-two rose has one boundary cycle). Its boundary geodesic corresponds to C=[A,B] up to inverse and conjugacy. Thus C has two distinct real eigenlines and trace tau with |tau|>2.
+
+Set R=2C-tau I in GL2(Q). It has trace zero, determinant 4-tau^2<0, commutes with C, and eigenvalues differing by sign. Under the orientation-reversing extension of the projective action to the upper half-plane (using complex conjugation for det<0), R represents reflection across the axis of C: after a real projective change to the zero/infinity axis it acts by z -> -conjugate(z).
+
+Double the compact convex core of H²/F across its totally geodesic boundary. The result is a closed orientable genus-two hyperbolic surface. Developing one copy into H² and the other via reflection R gives its holonomy generated projectively by A,B,A'=RAR^-1,B'=RBR^-1. The abstract double is F*_{<C>}F, with second copy chosen with the reversed geometric orientation; its presentation is [a,b]=[a',b']. The same relation holds as an exact SL2(Q) matrix identity, because R commutes C. Thus this is a rational lift of the discrete faithful projective holonomy. The lift is faithful because its projectivization is faithful. In particular the matrix image K contains no scalar -I, no torsion, and no nonidentity unipotent (indeed every nonidentity element is hyperbolic).
+
+## 2. Some p-adic projection is dense
+
+The finitely generated K is integral outside finitely many primes. If it were bounded at every prime p, each compact closure would stabilize a p-adic lattice L_p (compact action on lattices, or average a lattice over its finite orbit to obtain an invariant lattice). We may choose L_p=Z_p² outside the finite denominator set. The intersection of these finitely many local lattice conditions inside Q² is a global rank-two Z-lattice L, stable under K (standard adelic lattice patching, or sandwich between N Z² and N^-1 Z²). Thus K would embed after a rational basis change into SL2(Z), a virtually free group. This contradicts its genus-two surface fundamental group.
+
+Choose p with unbounded projection. Its closure is nondiscrete, as it contains the infinite integral subgroup F in the compact group SL2(Z_p). This closure is a p-adic Lie subgroup, with nonzero Lie algebra normalized by K. Zariski density of K (already of F) makes that Lie algebra invariant under the adjoint group, hence equal to sl2(Q_p) by simplicity. Therefore the closure is open. An unbounded open subgroup of SL2(Q_p) is the whole group (the standard local rank-one open subgroup lemma). Consequently K is dense in SL2(Q_p) for at least one prime p.
+
+Its compact-open p-tree stabilizers are profinitely dense and satisfy the universal finite restriction theorem of the note on profinite-dense stabilizer rigidity. They still do not make K free.
+
+## 3. Compact characters and deformations
+
+K has abelianization Z^4, hence nontrivial continuous families of abstract unitary characters. Its faithful real character is not locally rigid: the doubled surface has varying Fenchel-Nielsen length and twist parameters, with holonomies lifting locally to SL2(R) near the given lift. In particular varying the gluing geodesic length varies tr(C)^2. This does not construct an alternative representation of a fixed core in arbitrary stages of an exhaustion of a Springer counterexample, where abelian characters can be killed on every fixed core at a later stage.
+
+The integral section of a p-dense group in this example need not have infinite rank when the denominator set consists of more than p; the actual compact-open stabilizer at p is not necessarily the integral section for all finite places. In the real-dense setting, however, any Zariski-dense commensurated integral section has full real limit set (finite-index intersections preserve limit sets, and the dense real commensurator preserves that closed set). If it is NIU, it cannot be a finite-index subgroup of SL2(Z); a finitely generated infinite-index subgroup of that modular group has proper limit set, so such an integral section must be infinitely generated.
+
+The new construction only shows that genuinely cusp-free rational groups can be p-dense and nonvirtuallyfree. The unresolved positive implication needs a mechanism forcing compact characters or deformations on a fixed core even when the real closure is full and the commensurated free integral section is infinitely generated.
