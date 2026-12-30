@@ -1,0 +1,68 @@
+[
+  {
+    "id": 162867663381,
+    "lines": [
+      "2026-12-29T22:48:35.9210065Z 22:48:35 Sieving for relations. This should take about 0.2 core-hours.",
+      "2026-12-29T22:52:44.1974719Z 22:52:44 Found 229,768 relations so far in 0.1 core-hours.",
+      "2026-12-29T22:52:44.1976209Z 22:52:44 Solving the linear system of 229,768 relations.",
+      "2026-12-29T22:53:56.5342035Z 22:53:56 Found 281,074 relations so far in 0.2 core-hours.",
+      "2026-12-29T22:53:56.5342829Z 22:53:56 Solving the linear system of 281,074 relations. This should take about 27 seconds.",
+      "2026-12-29T22:55:35.2902464Z 22:55:35 Found 337,586 relations so far in 0.2 core-hours.",
+      "2026-12-29T22:55:35.2904293Z 22:55:35 Solving the linear system of 337,586 relations. This should take about 39 seconds.",
+      "2026-12-29T22:57:36.6240086Z 22:57:36 Found 408,597 relations so far in 0.3 core-hours.",
+      "2026-12-29T22:57:36.6243235Z 22:57:36 Solving the linear system of 408,597 relations. This should take about 57 seconds.",
+      "2026-12-29T22:59:52.3584782Z 22:59:52 Found 491,899 relations so far in 0.3 core-hours.",
+      "2026-12-29T22:59:52.3585288Z 22:59:52 Solving the linear system of 491,899 relations. This should take about 83 seconds.",
+      "2026-12-29T23:02:43.9009069Z 23:02:43 Found 595,335 relations so far in 0.4 core-hours.",
+      "2026-12-29T23:02:43.9009763Z 23:02:43 Solving the linear system of 595,335 relations. This should take about 2 minutes.",
+      "2026-12-29T23:16:54.6980259Z 23:16:54 Sieving is finished with 803,127 relations in 0.4 core-hours.",
+      "2026-12-29T23:17:11.3794112Z 23:17:11 Writing the witness from the relations of the last check.",
+      "2026-12-29T23:18:19.3462947Z 23:18:19 Rank at most 20. Verification method: 2-Selmer group and the root number (assuming the GRH).",
+      "2026-12-29T23:48:19.1999701Z 23:48:19 The Cassels-Tate pairing did not finish in 1743 seconds, so the bound stays at rank at most 20.",
+      "2026-12-29T23:51:46.6161419Z 23:51:46 Rank at most 20, assuming the GRH. Witness: rankbound_work/7dbc82543bf5/7dbc82543bf5.witness.json.gz (checked)",
+      "2026-12-29T23:51:50.8538922Z (node:21371) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities."
+    ]
+  },
+  {
+    "id": 162867663207,
+    "lines": [
+      "2026-12-29T22:48:18.9027653Z 22:48:18 Sieving for relations. This should take about 0.5 core-hours.",
+      "2026-12-29T23:04:08.3895576Z 23:04:08 Found 240,404 relations so far in 0.5 core-hours.",
+      "2026-12-29T23:04:08.3896140Z 23:04:08 Solving the linear system of 240,404 relations.",
+      "2026-12-29T23:09:00.8250763Z 23:09:00 Found 291,314 relations so far in 0.7 core-hours.",
+      "2026-12-29T23:09:00.8251632Z 23:09:00 Solving the linear system of 291,314 relations. This should take about 55 seconds.",
+      "2026-12-29T23:15:23.6665144Z 23:15:23 Found 351,120 relations so far in 0.9 core-hours.",
+      "2026-12-29T23:15:23.6667943Z 23:15:23 Solving the linear system of 351,120 relations. This should take about 80 seconds.",
+      "2026-12-29T23:26:15.0427894Z 23:26:15 Found 421,603 relations so far in 1.2 core-hours.",
+      "2026-12-29T23:26:15.0428819Z 23:26:15 Solving the linear system of 421,603 relations. This should take about 2 minutes.",
+      "2026-12-29T23:44:12.6451765Z 23:44:12 Sieving stopped with 1,084,253 relations in 1.8 core-hours.",
+      "2026-12-29T23:44:12.6498973Z 23:44:12 Writing the witness from the relations of the last check.",
+      "2026-12-29T23:46:14.9579241Z 23:46:14 Rank at most 22. Verification method: 2-Selmer group (assuming the GRH).",
+      "2026-12-30T00:38:05.3468207Z ##[error]Process completed with exit code 124."
+    ]
+  },
+  {
+    "id": 162867663200,
+    "lines": [
+      "2026-12-29T22:48:05.7206428Z 22:48:05 Sieving for relations. This should take about 0.9 core-hours.",
+      "2026-12-29T23:00:20.0898579Z 23:00:20 Found 823,165 relations so far in 0.4 core-hours.",
+      "2026-12-29T23:00:20.0898929Z 23:00:20 Solving the linear system of 823,165 relations.",
+      "2026-12-29T23:05:09.2763245Z 23:05:09 Found 1,012,454 relations so far in 0.5 core-hours.",
+      "2026-12-29T23:05:09.2763554Z 23:05:09 Solving the linear system of 1,012,454 relations. This should take about 4 minutes.",
+      "2026-12-29T23:10:05.1593977Z 23:10:05 Found 1,233,379 relations so far in 0.6 core-hours.",
+      "2026-12-29T23:10:05.1594416Z 23:10:05 Solving the linear system of 1,233,379 relations. This should take about 5 minutes.",
+      "2026-12-29T23:15:30.9481586Z 23:15:30 Found 1,499,019 relations so far in 0.7 core-hours.",
+      "2026-12-29T23:15:30.9482011Z 23:15:30 Solving the linear system of 1,499,019 relations. This should take about 8 minutes.",
+      "2026-12-29T23:21:40.1182038Z 23:21:40 Found 1,813,558 relations so far in 0.9 core-hours.",
+      "2026-12-29T23:21:40.1182528Z 23:21:40 Solving the linear system of 1,813,558 relations. This should take about 12 minutes.",
+      "2026-12-29T23:28:57.2303032Z 23:28:57 Found 2,191,789 relations so far in 1.1 core-hours.",
+      "2026-12-29T23:28:57.2303340Z 23:28:57 Solving the linear system of 2,191,789 relations. This should take about 17 minutes.",
+      "2026-12-29T23:37:20.7051654Z 23:37:20 Found 2,639,010 relations so far in 1.3 core-hours.",
+      "2026-12-29T23:37:20.7051982Z 23:37:20 Solving the linear system of 2,639,010 relations. This should take about 25 minutes.",
+      "2026-12-29T23:43:44.9811462Z 23:43:44 Sieving stopped with 2,883,847 relations in 1.3 core-hours.",
+      "2026-12-29T23:43:44.9835046Z 23:43:44 Writing the witness from the relations of the last check.",
+      "2026-12-29T23:47:22.9819921Z 23:47:22 Rank at most 18. Verification method: 2-Selmer group (assuming the GRH).",
+      "2026-12-30T00:38:03.0958666Z ##[error]Process completed with exit code 124."
+    ]
+  }
+]
