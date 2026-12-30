@@ -1,0 +1,27 @@
+# All noncentral semisimple fibers of an isolated-power word have dense compact points
+
+This extends the quotient branch's generic compact-fiber theorem (11c744ee, 637cde45). It removes the exceptional target trace set for a broad disjoint-variable word family. It is not a theorem for every word or every actual rational NIU stage.
+
+Let G=SL₂(C), K=SU(2), and let V be a nonidentity free word on r variables (r≥1). Fix m≠0. For W(X,Y)=X^m V(Y), consider the fiber F_C={(X,Y): X^m V(Y)=C}, where C∈G has trace different from ±2.
+
+**Proposition.** Every irreducible component of F_C dominates G^r under the projection to Y. If C∈K, every component contains smooth compact points and its compact points are Zariski dense. The assertion holds for *every* such C, not merely a generic target open.
+
+Proof. Replace X with X⁻¹ to take m>0. The word map V:G^r→G is dominant. Indeed its trace is nonconstant: evaluate at the trivial tuple and at a free Schottky tuple of r generators (every nonidentity word hyperbolic, so trace not ±2). Equivariance under conjugation and the infinitely many trace values imply Zariski density of the word image, since it contains every conjugacy class of a noncentral regular semisimple value it attains.
+
+Put D(Y)=C V(Y)⁻¹. The subset O={Y: tr D(Y)≠±2} is nonempty open. Over O the power equation X^m=D(Y) gives a finite étale degree-m cover: X commutes with D, whose distinct eigenlines split algebraically after the étale ordered-eigenvalue double cover; in this basis the roots are diagonal, with first eigenvalue an m-th root of the prescribed eigenvalue. The cover is smooth over O.
+
+The bad locus in Y where D has trace ±2 but is noncentral has dimension at most 3r−1. A noncentral Jordan matrix D=σ(I+N), N≠0 nilpotent, has finitely many special-linear m-th roots: its centralizer consists of ±(I+tN), and raising these matrices to m-th powers is explicit. Thus the part of F_C over this bad locus has dimension ≤3r−1.
+
+The central bad locus D(Y)=±I is V(Y)=±C. Since ±C are noncentral semisimple, each such V-fiber has dimension ≤3r−3. To see this, the trace level V⁻¹({g:tr g=±tr C}) is a proper closed subset of dimension ≤3r−1, and the target trace level is one conjugacy orbit of dimension 2. Equivariance makes all nonempty V-fibers over that orbit isomorphic, so the fiber dimension is at most 3r−3. The power fiber over ±I has dimension at most 2 (finitely many conjugacy classes of semisimple roots). Therefore the part of F_C over the central bad locus has dimension ≤3r−1 also.
+
+Every irreducible component of F_C has dimension at least 3r: the fiber of the map from G^(r+1) to G is locally cut out by three equations, as G is smooth of dimension 3. Consequently no component is contained in the bad locus. Each component restricts to a component of the finite étale cover over O, and dominates O (a finite étale component maps both open and closed onto the connected base O).
+
+If C∈K, the K^r tuples in O are Zariski dense in O by density of the compact real form. For any such Y, D(Y) is a regular semisimple unitary matrix, and all its special-linear power roots are unitary: they diagonalize in its orthonormal eigenbasis and their eigenvalues have modulus 1. Every component meets the compact locus in the smooth open finite étale cover. More strongly, the inverse image of the dense compact subset of O is dense in each component, by openness of the cover, and all its points are compact. This proves the proposition.
+
+## Relative adjunction consequence
+
+Let B be an irreducible smooth complex parameter variety of representations from an earlier group, with Zariski-dense K-valued parameters. Let C:B→G be a regular word value, with trace not ±2 on some nonempty open B₀. Form the relative presentation obtained by adding X,Y and the sole relation X^m V(Y)=C. The relative representation variety over B₀ has every component dominating B₀×G^r under projection, with compact points dense in every component. Indeed the preceding estimates apply in every fiber over B₀, so the exceptional locus has total dimension ≤dim B₀+3r−1, while each component has dimension ≥dim B₀+3r. Over the good open subset of B₀×G^r the projection is finite étale. Its compact base points are dense; every power root above such a point is unitary. The same openness argument applies. If the earlier base is singular, the argument only asserts this for its smooth open, and the natural point must lie in a component dominating that open. If adjoining just X^m=C with no V-word, the simple finite étale power argument over all noncentral regular C applies directly.
+
+Thus iterated relative presentations of this specific isolated-power-plus-disjoint-word form, with regular natural target values on smooth or dominating components, cannot produce a natural component compact-disjoint from the previous compact-dense components. It covers arbitrary V, even words in the second derived subgroup where the dihedral monomial trick fails, provided the isolated power variable is present. It avoids needing a generic-good-open restriction on the fixed noncentral target trace.
+
+**Limitation:** actual arbitrary finitely generated NIU subgroups of SL₂(Q) need not have such presentations, and equality X^m V(Y)=C in a rational matrix group is not evidence that it has only that abstract relation. No unipotent or complete counterexample is produced. Central targets ±I require separate analysis and are excluded here.
