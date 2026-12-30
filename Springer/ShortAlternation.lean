@@ -522,3 +522,87 @@ lemma projective_estimate (n : ℤ) (hn : 100000 ≤ n) (f : S)
       exact k.2
 
 end Springer.Alternation
+
+namespace Springer.Alternation
+
+lemma reciprocal_range (k : ℤ) (hk : k ≠ 0) (r : ℚ) (lo : -(1/2) ≤ r) (hi : r ≤ 1/4) :
+    r+k ≠ 0 ∧ -(3/2) ≤ 1/(r+k) ∧ 1/(r+k) ≤ 2 := by
+  rcases lt_or_gt_of_ne hk with e | e
+  · have h : (k:ℚ) ≤ -1 := by exact_mod_cast (show k ≤ -1 by omega)
+    have en : r+k < 0 := by linarith
+    exact ⟨en.ne, (le_div_iff_of_neg en).mpr (by linarith),
+      (div_le_iff_of_neg en).mpr (by linarith)⟩
+  · have h : (1:ℚ) ≤ k := by exact_mod_cast (show 1 ≤ k by omega)
+    have ep : 0 < r+k := by linarith
+    exact ⟨ep.ne', (le_div_iff₀ ep).mpr (by linarith),
+      (div_le_iff₀ ep).mpr (by linarith)⟩
+
+def InInterval (h : S) (bound : ℚ) : Prop :=
+  h 0 0 ≠ 0 ∧ -(3/2) ≤ h 1 0 / h 0 0 ∧ h 1 0 / h 0 0 ≤ bound
+
+lemma interval_step (g h : S) (k : ℤ) (hk : k ≠ 0) (hh : h 0 0 ≠ 0)
+    (est : let t := h 1 0 / h 0 0
+           g 1 0+g 1 1*t ≠ 0 ∧ -(1/2) ≤ (g 0 0+g 0 1*t)/(g 1 0+g 1 1*t) ∧
+             (g 0 0+g 0 1*t)/(g 1 0+g 1 1*t) ≤ 1/4) :
+    InInterval (U k * g * h) 2 := by
+  obtain ⟨en,lo,hi⟩ := est
+  let t := h 1 0 / h 0 0
+  let X := g 0 0+g 0 1*t
+  let Y := g 1 0+g 1 1*t
+  have ny : Y ≠ 0 := en
+  obtain ⟨nz,l,u⟩ := reciprocal_range k hk (X/Y) lo hi
+  have f : (g*h) 0 0 = X*h 0 0 := by
+    rw [coord]
+    dsimp only [X,t]
+    field_simp <;> ring
+  have e : (g*h) 1 0 = Y*h 0 0 := by
+    rw [coord]
+    dsimp only [Y,t]
+    field_simp <;> ring
+  have a : (U k * g * h) 0 0 = (X/Y+k)*(Y*h 0 0) := by
+    rw [mul_assoc,coord,f,e]
+    simp [U]
+    field_simp <;> ring
+  have b : (U k * g * h) 1 0 = Y*h 0 0 := by
+    rw [mul_assoc,coord,e]
+    simp [U]
+  have yz := mul_ne_zero ny hh
+  unfold InInterval
+  rw [a,b,show Y*h 0 0 / ((X/Y+k)*(Y*h 0 0)) = 1/(X/Y+k) by
+    field_simp]
+  exact ⟨mul_ne_zero nz yz,l,u⟩
+
+/-- The test at height n−2. The last block sends slope 3 into the smaller
+interval [−3/2, 2], and every successive block preserves that smaller interval. -/
+theorem of_interval_relation (H : Subgroup S) (n : ℤ) (hn : 100000 ≤ n)
+    (l : List (ℤ × S)) (ne : l ≠ [])
+    (valid : ∀ w ∈ l, Admissible H (32*((n:ℚ)-2)) w)
+    (prod : (l.map (block n)).prod = 1) : HasUnipotent H := by
+  by_contra no
+  have step (w : ℤ × S) (hw : Admissible H (32*((n:ℚ)-2)) w)
+      (h : S) (hh : InInterval h 3) : InInterval (block n w * h) 2 := by
+    obtain ⟨hk,hf,hm,hs⟩ := hw
+    have mov : w.2 0 1 ≠ 0 ∨ w.2 0 0 ≠ w.2 1 1 := by
+      by_contra! bad
+      exact no (lower H hf bad.1 bad.2
+        ((hm.resolve_left (not_not.mpr bad.1)).resolve_left (not_not.mpr bad.2)))
+    exact interval_step _ _ _ hk hh.1 (projective_estimate n hn w.2 hs mov _ hh.2.1 hh.2.2)
+  have all (l' : List (ℤ × S)) (v : ∀ w ∈ l', Admissible H (32*((n:ℚ)-2)) w) :
+      InInterval ((l'.map (block n)).prod * V 3) 3 := by
+    induction l' with
+    | nil => norm_num [InInterval,V]
+    | cons w l' ih =>
+      rw [List.map_cons,List.prod_cons,mul_assoc]
+      obtain ⟨e,t,u⟩ := step w (v w (by simp)) _
+        (ih (fun z hz => v z (List.mem_cons_of_mem _ hz)))
+      exact ⟨e,t,le_trans u (by norm_num)⟩
+  cases l with
+  | nil => contradiction
+  | cons w l =>
+    have b := step w (valid w (by simp)) _ (all l (fun z hz => valid z (List.mem_cons_of_mem _ hz)))
+    rw [List.map_cons,List.prod_cons] at prod
+    rw [← mul_assoc,prod,one_mul] at b
+    norm_num [InInterval,V] at b
+
+#print axioms of_interval_relation
+end Springer.Alternation
