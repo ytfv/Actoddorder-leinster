@@ -227,3 +227,76 @@ and hence
 whose coefficient is nonzero. The central sign replacement does not change e(x). Its growth contradicts constancy along an infinite large-integer subsequence.
 
 This proves a conditional finite-index extension for infinitely many omitted primes: under torus commensuration (in particular full rational commensuration), even a finite-index subgroup of the co-sparse unit torus is excluded from a Zariski-dense NIU group. The proof only needs bounded-length triangular words and finite left-coset repetition, not bounded elementary generation of the localization ring or a claim that each quartic parameter belongs to W itself. The commensuration assumption is essential to this argument and is not known for an arbitrary subgroup containing W.
+
+
+## Unconditional finite-index torus in a super-sparse localization (no commensuration)
+
+The preceding finite-index extension used commensuration, but a stronger arithmetic sparsity assumption on omitted primes allows removing that assumption entirely. It also allows all small omitted primes for an arbitrary mixing matrix. The proof uses the elliptic square-ratio family of modular2, with a new choice of finitely many rational sections whose local values at zero are controlled.
+
+**Theorem.** Let P be a set of primes with π_P(X)=X^{o(1)} (meaning O_ε(X^ε) for every ε>0; P may be infinite and may contain 2,3). Let U_P be the group of positive rationals supported outside P, and W≤U_P have finite index. No NIU subgroup M≤SL₂(Q) containing D(W) and an all-entry-nonzero matrix exists. No local density or commensuration assumption is needed. Equivalently any such generated subgroup contains a nonidentity unipotent.
+
+### Many rational sections with prescribed unit values at X=0
+
+Let m(z)=(Az+B)/(Cz+D) be the projective map of the mixing matrix (all coefficients nonzero, AD−BC≠0). Over the rational function field Q(X), consider the smooth genus-one curve
+
+    E_X: v² = m(X u²)/m(X),
+
+with rational points P₀=(1,1), Q₀=(−1,1), and choose P₀ as origin. Smoothness follows because the four roots of AXu²+B and CXu²+D are distinct over the algebraic closure. Over Q(X)(sqrt X,sqrt m(X)) the change U=sqrt X·u, V=sqrt m(X)·v identifies it with the fixed elliptic curve
+
+    E: V²=m(U²).
+
+Choose the constant origin R₀=(0,sqrt m(0)) on E over the constant algebraic closure. The involution (U,V)↦(−U,V) fixes R₀ and is the nontrivial order-two origin-preserving automorphism, hence negation. The image of P₀ is the generic point R=(sqrt X,sqrt m(X)), with origin on the transported group law at R. The image of Q₀ is −R in the constant group law. Consequently the E_X-multiple n Q₀ maps to
+
+    R+n((-R)−R) = [1−2n] R
+
+in the constant law. Its affine coordinates (u_n(X),v_n(X)) are rational functions over Q(X), because nQ₀ is a rational point of the original curve. For the choices below these coordinates are finite and nonzero generically, as the following local expansion at X=0 shows.
+
+Choose one odd allowed prime ℓ∉P (there are infinitely many allowed primes under the counting hypothesis) and take
+
+    k_j=ℓ^j,    n_j=(1−k_j)/2,
+
+for as many positive integers j as desired. Near the chosen constant origin R₀, U is a local parameter, since V(R₀)≠0 and the curve is smooth there. The multiplication-by-k map has formal tangent derivative k at the identity in characteristic zero. Thus
+
+    U([k]R)/U(R) → k,    V([k]R)/V(R) → 1
+
+as R approaches R₀. For the rational functions u_j=u_{n_j}, v_j=v_{n_j} this means they are regular at X=0 and
+
+    **u_j(0)=ℓ^j,    v_j(0)=1.**
+
+Their values at zero are units at EVERY omitted prime, including small ones; and the u_j² are pairwise distinct rational functions because their values at zero differ. This argument also directly shows generic non-torsion of Q₀ (otherwise the infinitely many chosen multiples would repeat), without needing to appeal to Mazur's specialization theorem.
+
+### Simultaneous sparse sieve for finitely many of these sections
+
+Fix a number N of sections, to be specified from [U_P:W]. Express each u_j,v_j as quotients of nonzero integer polynomials, and collect all numerators and denominators. Let D be their total degree and D_max the largest individual degree (increase both to at least one if needed). There are only finitely many primes where some polynomial reduction is identically zero. At every other prime >D, at most D residue classes of X are roots of this finite list.
+
+Handle the finitely many small/content-exception omitted primes, and enough additional initial omitted primes that the remaining reciprocal sum is <1/(2D), by imposing p-adic neighborhoods of X=0 there: every u_j,v_j is regular at zero with p-unit value, hence is a p-unit on some such neighborhood. CRT gives one integer progression of modulus L satisfying all of these finite conditions.
+
+For X≤T in this progression, exclude the finitely many zeros/poles and coincident u_j² values, and singular fibers of the elliptic family. At every remaining omitted prime p, non-unit specialization can occur only if one of the collected polynomials vanishes mod p. Such a prime is at most C T^{D_max}, since its polynomial value is a nonzero integer. By the same CRT union bound as the explicit sieve above, the number of bad progression terms is at most
+
+    D (T/L) Σ_{remaining omitted p}1/p + D π_P(C T^{D_max})
+       < T/(2L) + o(T).
+
+Here π_P(X)=X^{o(1)} implies both reciprocal convergence and the needed o(T) for every fixed D_max. Thus arbitrarily large integer X give all the nonzero u_j,v_j supported entirely outside P, with their squared u_j values pairwise distinct. Their signs are immaterial projectively.
+
+### Finite quotient pigeonhole and the NIU partner contradiction
+
+Let d=[U_P:W]. Choose N≥5d² sections above. At a good integer X from the sieve, at least five of the pairs (|u_j|W, |v_j|W) lie in the same coset pair. For any baseline (u₀,v₀) among them put x'=X u₀². The elliptic identity gives, for every other member of the class,
+
+    m(t_i x') = s_i m(x'),
+    t_i=(u_i/u₀)²,  s_i=(v_i/v₀)²,
+
+where the positive square-root ratios belong to W. Their t_i are pairwise distinct.
+
+For any baseline there is another member with t_i≠1. The group element m⁻¹D(|v_i/v₀|)⁻¹ m D(|u_i/u₀|) belongs to M and fixes x' projectively. It is noncentral: otherwise the mixing m would carry the unordered pair {0,∞} of a noncentral diagonal to the same pair of another diagonal, impossible when all its entries are nonzero. Under NIU a noncentral rational matrix fixing a rational line is split semisimple with a second distinct rational eigenline (repeated eigenvalue would give a projective unipotent), hence has infinite projective order. Thus x' lies in the canonical rational eigenline pairing domain S_M, and so does m(x').
+
+Recall that in an NIU group all stabilizer members of a rational point commute (their triangular commutator is unipotent); if the stabilizer is noncentral, they share the unique second eigenline. Their paired line defines the equivariant fixed-point-free involution f on S_M. This is exactly the earlier algebraic pairing, with no assumption that S_M is the whole rational projective line.
+
+All candidate baseline x'=X u_j² in the selected class are distinct and finite nonzero, and m(x') is finite nonzero by the elliptic equation and good specialization. At most four are excluded by f(x') or f(m(x')) equaling zero or infinity, since f and m are injective. Choose a remaining baseline. Equivariance under W and m gives for every member of the class
+
+    m(t_i f(x')) = f(m(t_i x'))
+                = s_i f(m(x'))
+                = [f(m(x'))/m(x')] m(t_i x').
+
+Both sides are rational Möbius functions of t. Their difference after clearing denominators has degree at most two, and equality holds at at least three distinct finite t_i (the identities themselves ensure no uncanceled pole). Therefore it is a rational-function identity. Evaluate at t=0: m(0)=B/D is finite nonzero, so f(m(x'))/m(x')=1. Injectivity of m then yields f(x')=x', contradicting the fixed-point-free pairing.
+
+This proves the theorem, combining the generic elliptic curve pairing method with a sparse-prime sieve and the controlled unit limits of the chosen sections. For index d fixed and a fixed mixing matrix, only finitely many polynomial degrees are used; a weaker quantitative counting condition π_P(X)=o(X^(1/D_max)) with corresponding reciprocal convergence would suffice, but D_max depends on those sections. The super-sparse hypothesis is a clean uniform version. It genuinely extends the unconditional finite-index rational torus theorem to some infinite-index tori and removes all small-prime omissions without local tuning. No assertion that an actual Springer subgroup contains such a W is made.
