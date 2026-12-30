@@ -225,7 +225,11 @@ lemma small_root {a b : ℤ} (t : Test a b) (hb : b ≠ 0)
   · exact ⟨y, by rwa [abs_of_nonneg le.1], h⟩
   · refine ⟨y-|b|, by rw [abs_of_neg (by omega : y-|b| < 0)]; omega, ?_⟩
     rw [show (y-|b|)^2-a = y^2-a + |b| * (|b|-2*y) by ring]
-    exact dvd_add h (dvd_mul_of_dvd_left (dvd_abs.mpr (dvd_refl b)) _)
+    have db : b ∣ |b| := by
+      rcases le_total 0 b with u|u
+      · simp [abs_of_nonneg u]
+      · simp [abs_of_nonpos u]
+    exact dvd_add h (dvd_mul_of_dvd_left db _)
 
 end
 end Springer.Descent
@@ -585,7 +589,7 @@ theorem square_zero (h : SpringerProperty G) (hi : Irred ρ) :
     rw [eq]
     push_cast
     field_simp
-    <;> ring
+    ring
   · intro a b c r e eq
     have nb := nz (sw e)
     obtain ⟨X,Y,d⟩ := e
@@ -663,7 +667,8 @@ lemma rational_entries (h : SpringerProperty G) (hi : Irred ρ)
       fin_cases l <;> simp [P, w, Matrix.mul_apply, Fin.sum_univ_two]
     change (P⁻¹ * ρ (g*a) * P) k 0 = (P⁻¹ * ρ g * P) k 1
     rw [map_mul,← mul_assoc P⁻¹, mul_assoc (P⁻¹ * ρ g)]
-    simp only [Matrix.mul_apply (P⁻¹ * ρ g), hcol]
+    change (∑ l, (P⁻¹ * ρ g) k l * (ρ a * P) l 0) = ∑ l, (P⁻¹ * ρ g) k l * P l 1
+    simp only [hcol]
   have low (g : G) : ∃ q : ℚ, (q:ℂ) = N 0 1 * τ g 1 0 := by
     obtain ⟨q,hq⟩ := (hx.mul (alg_image ρ g)).rat h hi
     refine ⟨q,?_⟩
