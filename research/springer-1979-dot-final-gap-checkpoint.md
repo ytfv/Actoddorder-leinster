@@ -46,3 +46,5 @@ New specialist and root findings:
 No general proof/disproof. The current best targets are actual parabolic commutator existence, noncyclic root subgroup existence or exact single rescaling, or an unipotent-free construction with all finite trace patches.
 
 At 03:41 quotient branch advanced to 63e05dca ("local square conditions for elementary rational descent"), workflow 52672065149 failed. Last independently checked successful quotient commit remains 41ed6bb. The concurrent author is working on quotient branch; no edits from this thread to that file.
+
+End of round: `springer-1979-order-three-patches.md` (3a8e6d4f) constructs certified rational compact orbifold unipotent-free seeds forcing an order-three element's trace tuple in degrees ≤2 and ≤3 respectively. Explicit dimension-4 countermodel for latter; these discrete seeds cannot constitute a full exhaustive counterexample by the earlier finite-stage obstruction. No full candidate H constructed. All six specialist tasks concluded this round.
