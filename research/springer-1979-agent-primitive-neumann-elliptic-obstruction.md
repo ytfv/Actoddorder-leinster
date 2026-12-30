@@ -88,3 +88,36 @@ No assertion is made that every ZD NIU group containing merely a finite-index to
 ## Remaining gap
 
 In the primitive maximal NIU action constructed from the full-commensurator hypothetical H, every root acts freely with **infinitely many** orbits; Λ has finite orbits; H has one singleton orbit and infinitely-sized remaining orbits. These conditions strengthen the geometric restrictions but do not rule out an infinite-orbit action. Neither primitivity nor the pair-generation property has yet been shown to imply finitely many root orbits.
+
+
+## 6. Strengthening: no finite-index split torus, no finite T-orbit on root quotient
+
+The apparent partial-pairing caveat at the end of §5 can be removed. This agrees with the independently established earlier finite-index torus exclusion in the project.
+
+Suppose M is ZD NIU and contains a finite-index subgroup T₀ of T, corresponding to L≤Q×. The pairing domain S from §2 consists of all points that belong to the eigenpair of a noncentral split element of M; it need not be the whole projective line. Use the elliptic square-ratio lemma on an arbitrary nonzero finite rational x, and pigeonhole infinitely many solutions in one coset pair (u_iL,v_iL), with distinct u_i². Choose a baseline (u₀,v₀), x'=u₀²x, and t_i=(u_i/u₀)², s_i=(v_i/v₀)² as before. Then for every selected i,
+\[
+m(t_i x')=s_i m(x').
+\]
+Choose an i with t_i≠1. The element
+\[
+h_i=m^{-1}D(v_i/v_0)^{-1}mD(u_i/u_0)\in M
+\]
+fixes x'. It is noncentral: otherwise conjugation by m carries the noncentral diagonal D(u_i/u₀) into T (up to a central sign), so m normalizes T, contradicting all its entries nonzero. Since M is NIU, this noncentral element fixing a rational line is split semisimple of infinite order, rather than triangular with repeated eigenvalue. Thus x' **automatically belongs to S**. Both x',m(x') are finite nonzero by the affine choices; neither partner can be 0 or ∞, since those already form a pair under T₀. The same rational-function identity now applies on S without needing a full pairing domain. Contradiction.
+
+Hence **no ZD NIU subgroup of SL₂(Q) contains even a finite-index subgroup of any rational split maximal torus**.
+
+Consider the T-action on the root orbit space \(\mathcal Y=U\backslash G/M\). For \(\mathcal O=UgM\), its stabilizer is precisely
+\[
+T_{\mathcal O}=\pi_T(B\cap gMg^{-1}),\quad B=UT,
+\]
+where \(\pi_T:B\to T\) is the diagonal projection. Indeed t preserves UgM iff t gM=u gM for some u∈U, iff u⁻¹t∈gMg⁻¹. The projection is injective on the NIU intersection. If the intersection contains any noncentral element, it is abelian and therefore contained in the centralizer of that element, a split torus conjugate to T by U; otherwise it is central. Thus each T-orbit is naturally T/T_{\mathcal O} with stabilizer a multiplicative subgroup conjugate back into M by rational elements.
+
+If a T-orbit were finite, T_{\mathcal O} would have finite index in T. The foregoing would produce a finite-index split torus subgroup in gMg⁻¹, impossible. Equivalently, T_{\mathcal O} acts by commuting affine maps on the free U-orbit, and a nontrivial scaling has a unique rational fixed point; conjugating that point to gM supplies the forbidden torus. Therefore **every T-orbit on U\G/M is infinite**, a stronger conclusion than merely infinitely many U-orbits.
+
+## 7. Why abstract amenability does not force a finite orbit
+
+The Borel B=U⋊T is amenable, but its amenability imposes no finite orbit on the above root quotient merely from freeness of U. For an elementary model, let B act on itself by left multiplication. U acts freely, U\B≅T, and T acts regularly with one infinite orbit; more generally on B/L for L≤T of infinite index, U acts freely (since U normal and U∩L=1) and the root quotient is T/L, again an infinite T-orbit. These actions admit B-invariant means by amenability. Thus an invariant mean, even if one could construct one on the actual root quotient, does not by itself give the needed finite orbit. This elementary model is not a primitive G-action or a rational Springer countermodel; it only excludes an inference based on Borel amenability alone.
+
+In the full-commensurator primitive case, finite-adelic density also gives G=SL₂(Z)H (invert G=HSL₂(Z)), hence X is a transitive SL₂(Z)-set with stabilizer M∩SL₂(Z). The finite Λ-orbits in §1 have unbounded sizes: if uniformly bounded by n, every Λ-permutation would have order dividing lcm(1,…,n), whereas the G-action kernel is central by maximal proper M and simplicity of PSL₂(Q), and Λ has infinite-order elements. Thus no bounded-degree finite-permutation compression follows from the finite Λ-orbit fact.
+
+**Open next step:** derive a finite T-orbit from the additional primitive/full-commensurator/pair-generation structure, not from freeness or amenability alone; or find a different contradiction.
