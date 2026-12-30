@@ -41,7 +41,7 @@ The sole polynomial-degree exception is m=2, U_1(t)=t, so the allowed root trace
 
 Suppose S={p}. Once the outside-S invariant stabilizes, a nontrivial root with m>1 must satisfy exactly one of the following arithmetic possibilities:
 
-* m=2 and t=±p^j for a nonzero integer j;
+* m=2 and t=±p^j for a nonzero integer j, excluding p=2,j=1 (trace ±2);
 * m=3, p=2, and t=±3.
 
 There are no other m≥2 and t corresponding to infinite-order semisimple matrices. In particular for odd p all late root exponents are 2.
