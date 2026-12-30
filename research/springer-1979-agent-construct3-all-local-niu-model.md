@@ -66,3 +66,9 @@ The cited BFMvL paper discusses the Long–Reid rational once-cone torus orbifol
 The finite-product properness idea is nevertheless useful: a torsion-free rational subgroup acting properly on a product of all relevant p-adic trees cannot contain a nonidentity unipotent, since each unipotent fixes a vertex of every individual p-adic tree and hence fixes a product vertex, contradicting a finite stabilizer. But no suitable Zariski-dense torsion-free rational group with the required product action and every individual projection nondiscrete has been constructed here.
 
 No full Springer counterexample or unconditional nonsolvable model is claimed.
+
+### A simple explicit cross-ratio obstruction
+
+Suppose K contains the diagonal matrices D(t)=diag(t,t⁻¹) for t in a multiplicative subgroup M≤Q*. Let g=[[a,b],[c,d]]∈K with all entries nonzero. If bc/(ad)=t² for some t∈M, then
+    g D(t) g⁻¹ = [[ad t−bc/t, ab(1/t−t)], [cd(t−1/t), ad/t−bc t]].
+Its upper-left entry vanishes. The determinant identity ad−bc=1 gives t²≠1, so both offdiagonal entries are nonzero. Its lower-right entry cannot vanish: that would imply (ad)²=(bc)², and since ad≠bc it would give bc=−ad and hence t²=−1, impossible over Q. Thus this matrix is nonmonomial with one zero entry, and by §2 K contains a nontrivial unipotent. Equivalently the cross ratio bc/ad of any nonnormalizer matrix of a NIU K must avoid the squares of the diagonal parameter subgroup M. In particular candidate rational combinations for M=<p,q> whose cross ratio is a positive even-exponent p,q unit are ruled out without word search. This necessary obstruction is not sufficient for NIU; other words can introduce a zero entry or a parabolic even when the initial cross ratio passes the test.
