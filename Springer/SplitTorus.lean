@@ -86,7 +86,7 @@ theorem lower_left (a b c d s t u : ℚ)
     (s*u*t)*(S a b c d s * T t * S a b c d u) 1 0 =
       c*d*low (a*d) (b*c) (t^2) (s^2) (u^2) := by
   simp [S, T, low, Matrix.mul_apply, Fin.sum_univ_two]
-  field_simp [hs, ht, hu] <;> ring
+  field_simp [hs, ht, hu]
 
 theorem upper_right (a b c d s t u : ℚ)
     (hs : s≠0) (ht : t≠0) (hu : u≠0) :
@@ -208,7 +208,7 @@ theorem nondegenerate_parameters (a b : ℚ) (hab : a-b=1) (hsum : a+b≠0) :
   simp only [p, eval_mul, mul_ne_zero_iff] at ht
   rcases ht with ⟨⟨⟨⟨⟨⟨⟨ht0, ht1⟩, hd⟩, hn⟩, hD⟩, hN⟩, hH⟩, hK⟩
   have hq0 : q≠0 := by simpa using ht0
-  have hq1 : q≠1 := by simpa using ht1
+  have hq1 : q≠1 := sub_ne_zero.mp (by simpa using ht1)
   have hd0 : q-4*b-1≠0 := by
     have e : dp.eval q=q-4*b-1 := by simp [dp]; ring
     rwa [e] at hd
