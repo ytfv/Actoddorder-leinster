@@ -77,3 +77,20 @@ These examples distinguish arithmetic obstructions in the *multiplicative determ
 Nothing in the above ensures that H contains an element of either specified trace, nor that its noncommuting orbit configurations allow extension of the cyclic twist. For finite tables involving several centralizers, the coefficient primes of their Lucas terms may overlap and the inhomogeneous Plücker equations encode actual multiplication relations. Private slope primes cannot alter those dependencies.
 
 The finite-order criterion of §1 gives a precise sufficient goal, but neither a trace vector outside the full row span nor compatible higher-order corrections have been established for actual H. No proof of Problem 19.79 follows.
+
+
+## 5. Local-density restriction on finite prime support
+
+There is an actual H-specific row-span restriction. Suppose ℓ vanishes on all prime basis vectors except a finite set S, and the diagonal image of H is dense in ∏_{p∈S}SL₂(Q_p). Then if ℓ(B_r)=0 for every cross ratio of the H-orbit of a fixed nonzero rational v, necessarily ℓ=0.
+
+Indeed choose any positive integers k_p, p∈S. In the local projective line at each p, choose a quadruple of distinct points with cross ratio p^{k_p}; for example after choosing the cross-ratio convention, suitable ordering of ∞,0,1,p^{k_p} gives that value. SL₂(Q_p) acts transitively on nonzero vectors, and joint density permits four elements of H to approximate these chosen local orbit vectors simultaneously. Cross ratio is continuous on the set of distinct configurations, so the resulting rational cross ratio r has
+
+  v_p(r)=k_p,   v_p(1−r)=0  for every p∈S.
+
+The row equation then reads
+
+  0=ℓ(B_r)=r Σ_{p∈S} k_p ℓ(e_p).
+
+Varying just one positive integer k_p gives ℓ(e_p)=0 for each p. This includes the unconditional single-prime-support case, since H is dense in each local factor individually.
+
+Consequently in a jointly dense finite-coordinate branch, any nontrivial global dual twist must use infinitely many primes. Finite-window private-prime assignments cannot simply stabilize to a finitely supported valuation functional. This does not handle infinite support (where uncontrolled exterior valuations may contribute), or a finite support spanning a mixed-discrete closure. It is a vanishing restriction rather than a trace-vector separation result.
