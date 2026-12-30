@@ -141,3 +141,52 @@ Combining the canonical trivial splitting, bounded-dimensional type exclusion an
 In particular a mixture of trivial and c₀ traces on Λ would already solve this branch. The nontrivial tail block has no trivial Λ-component by uniform gap, and the c₀ relative trace-extension lemma plus the centrality of core_H(Λ) gives regular G coefficient. Adding the canonical trivial block gives exactly a trivial/regular mixture.
 
 The remaining obstruction is now specifically a **faithful, infinite-dimensional, weakly mixing but nondecaying trace on Λ**, carried by the trace-null norm-tail sector and invariant under the additional H commensurations. Neither finite-dimensional uniqueness nor uniform finite-dimensional expansion excludes such an infinite trace in general. No claim is made that it exists for the actual H; ruling it out would be a sufficient new input.
+
+
+## 8. Operator-norm projection gap, and an explicit counterexample for positive contractions
+
+The distinction between uniform Hilbert–Schmidt expansion and arbitrary operator-norm expansion is real even in the actual high-prime compact representations, not merely an abstract concern.
+
+### A. Trace-null projections cannot be almost central in operator norm
+
+Let ρ_n be **irreducible nontrivial** congruence representations at escaping primes, d_n their dimensions. For a projection P_n of nonzero rank r_n in B(V_n), its normalized HS vector P_n/√r_n has norm 1. Its commutation defect with any unitary u satisfies
+\[
+\|(uP_nu^*-P_n)/\sqrt{r_n}\|_2
+\le \sqrt2\,\|uP_nu^*-P_n\|,
+\]
+since the difference of two rank-r_n projections has rank at most 2r_n. The orthogonal HS projection of P_n/√r_n to the irreducible commutant scalars has norm √(r_n/d_n). Uniform BV gap on the conjugation representation therefore gives, for a constant κ>0 and fixed finite generators S₀,
+\[
+\max_{s\in S_0}\|\rho_n(s)P_n\rho_n(s)^*-P_n\|
+\ge \frac{\kappa}{\sqrt2}\sqrt{1-r_n/d_n}.
+\]
+In particular the intersection of the trace-null ideal of the irreducible-block norm ultraproduct with the commutant of Λ₀ has no nonzero projections: a nonzero ultraproduct projection lifts to projections (round an approximate selfadjoint idempotent by functional calculus), has rank fraction tending zero by trace-nullity, and would have commutation defects tending zero, contradicting the bound.
+
+Thus if the trace-null ideal in the rational-image norm algebra had a quasicentral approximate unit of **projections**, it would have to be zero. Indeed each nonzero projection in the ideal lifts to trace-null projections with rank fraction tending zero, so every such projection has the same positive lower bound for at least one fixed generator commutator; no sequence of nonzero ones can be quasicentral. This is an exact conditional C*-ideal obstruction. Quasicentral approximate units of positive contractions always exist in suitable separable ideals, but approximate units of projections require extra hypotheses and are not available merely from HS expansion. For reducible blocks a per-irreducible version is necessary, since entire small irreducible summands may yield central trace-null projections relative to the total dimension.
+
+### B. Actual finite matrices with norm-one trace-null positive contractions that are almost central
+
+Choose escaping primes p_n, nontrivial irreducible representations ρ_n of SL₂(F_{p_n}), dimensions d_n→∞, and arbitrary unit vectors v_n. For a fixed finite symmetric generator set S₀ including identity, define
+\[
+V_{n,k}=\operatorname{span}\{\rho_n(w)v_n:|w|_{S_0}\le k\},
+\]
+let P_{n,k} be its orthogonal projection, and put P_{n,-1}=0. Choose integers L_n→∞ so that \(|S_0|^{L_n}/d_n\to0\), possible since d_n→∞. Set
+\[
+A_n=\frac1{L_n}\sum_{k=0}^{L_n-1}P_{n,k}.
+\]
+This is a positive contraction of **norm one** (v_n belongs to all these subspaces), rank at most \(|S_0|^{L_n}\), hence normalized trace tending to zero. In particular its scalar commutant projection E_n(A_n) tends to zero in operator norm.
+
+For each s∈S₀,
+\[
+P_{n,k-1}\le \rho_n(s)P_{n,k}\rho_n(s)^*\le P_{n,k+1}
+\]
+by the two word-ball inclusions. Summing telescopically gives
+\[
+-\frac{P_{n,L_n-1}}{L_n}
+\le \rho_n(s)A_n\rho_n(s)^*-A_n
+\le \frac{P_{n,L_n}}{L_n}.
+\]
+Thus all generator commutation defects in operator norm are at most 1/L_n→0. The traceless matrices \(A_n-E_n(A_n)\) have norm tending to one yet are almost invariant in operator norm. Any fixed number of conjugation random-walk iterations, or any fixed finite H-conjugate average, leaves these particular operators asymptotically unchanged. This supplies an **explicit counterexample to the proposed dimension-free operator-norm mixing inference**, using the actual congruence representations with their uniform Hilbert–Schmidt gap. There is no contradiction to that gap: their normalized HS norm tends to zero.
+
+One can even arrange asymptotic commutation with **every fixed rational g**: use increasing finite symmetric sets F_n exhausting G (include identity), choose p_n avoiding their denominators and sufficiently large that \(|F_n|^{L_n}/d_n\to0\) with L_n→∞, and use the same word-span construction with F_n. For any fixed g the telescoping estimate eventually applies. Thus the full matrix norm ultraproduct contains a nonzero positive trace-null contraction centralizing the entire rational group image, even though the corresponding projectional statement fails under expansion.
+
+These A_n are operators in the **ambient matrix product**, not proved to belong to the rational-image C*-subalgebra; no H-central state on that subalgebra is constructed by them alone. Normalizing their traces to density matrices also does not yield small trace-norm conjugation defects (indeed the uniform state-mixing argument of §3 would forbid that). They show precisely why a σ-ideal central-positive-contraction argument, or Hilbert–Schmidt expander estimate alone, cannot eliminate the exotic tail. A projection/genuine invariant-state upgrade would be substantive additional information.
