@@ -28,3 +28,7 @@ The number of occupied core faces is 3. The only size-2 supports are masks 18,13
 For example, order code 10231 and signs 227 yield face-mask columns [72,576,520,640,1536,1152,1032,1088,192] with target generators [576,1088]. Bit positions here are DSU representatives of merged faces (gaps in bit indices harmless).
 
 No claim that any support mask lifts to realizable mixed triangles. This finite filter and general linear lemma do not give a full proof of Conway.
+
+## Single-label avoidance in C6
+
+None of the 23 inclusion-minimal supports is contained in a star of Q_A: in every listed mask, the intersection of the endpoint-label sets of its selected crossings is empty. It follows that for every ordinary g and every specified A edge a0, some triangle separating original A vertices has form g,a,b with both a,b different from a0. In particular no one A label can serve as the common factor of all genuine triangle locks on g. This follows mechanically from the support list, without assuming essential triangles are adjacent in g's crossing order.
