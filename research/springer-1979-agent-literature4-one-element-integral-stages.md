@@ -92,6 +92,16 @@ which fail weak integrality at exactly \(\ell\). These are particularly relevant
 
 The restricted four-block presentation argument in §3 is consistent with their character-variety classification and uses only elementary calculation for the rational NIU hypothesis. It gives a fully explicit local-unit construction, rather than merely weak integrality (which would not automatically detect the fixed g). The arbitrary nongeneric stage still need not admit a presentation of this kind.
 
+## 5. Uniform bounded S-integrality would also suffice (bad primes may vary)
+
+The fixed-q pinning criterion has a finite-prime strengthening that does not require knowing the good prime in advance.
+
+Fix any \(k\ge0\), \(k+1\) distinct primes \(q_1,\ldots,q_{k+1}\), and elements \(l_i\in H\) with nonintegral \(q_i\)-adic trace (one may use rank's exterior-unboundedness theorem to choose them all in the same p-compact L when \(q_i\ne p\)). Fix \(d,g\). Take the union of the \(k+1\) finite pinning data and enlarge to a single initial finitely generated stage. Then no degree-d determinant-one representation of any later stage, defined over a number field and detecting g, can have \(l_i\) with integral characteristic polynomial at even one place of its coefficient field above \(q_i\). Otherwise determinant one and integrality make all eigenvalues units (their product is one), giving the forbidden representation over the corresponding finite local extension.
+
+In particular, there cannot be cofinally such stages admitting a degree-d representation detecting g which is integral outside at most \(k\) rational primes. The set of exceptional primes may vary arbitrarily from stage to stage, as may the coefficient field. Among the fixed \(k+1\) primes at least one would be outside its exceptional set, yielding the contradiction. Equivalently, every fixed-degree detected algebraic representation at sufficiently late stages has prescribed bad behavior at **every** member of any specified finite list of rational primes.
+
+This makes a uniformly bounded number of bad primes sufficient even when one has no globally integral character. Standard S-integrality existence for each individual finite-type representation variety does not achieve this: the number of exceptional primes can grow with the stage. Nor does the existence of one integral representation with fixed rank but with only a varying detected generator meet the fixed-g requirement.
+
 ## Remaining gap
 
 No theorem was found which forces sufficiently late finitely generated subgroups of the actual Springer H into the above orbifold class, the short-presentation class, or any class with the required fixed-element trace flexibility. The positive constructions apply upon those extra hypotheses, not unconditionally. Problem 19.79 remains open in this research.
