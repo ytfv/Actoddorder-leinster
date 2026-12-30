@@ -2,7 +2,7 @@
 
 ## Main theorem
 
-Let A,B in SL2(Q) generate a Zariski-dense group; assume A has infinite order and every A^k B has infinite order and nonzero trace discriminant (the latter hypotheses hold for a free NIU subgroup). Then **only finitely many integers k can have A^k B a proper power in SL2(Q); moreover all possible root exponents m≥2 for these k form a finite set.**
+Let A,B in SL2(Q) generate a Zariski-dense group; assume A is semisimple of infinite order and every A^k B has infinite order and nonzero trace discriminant (the latter hypotheses hold for a free NIU subgroup). Then **only finitely many integers k can have A^k B a proper power in SL2(Q); moreover all possible root exponents m≥2 for these k form a finite set.**
 
 This holds even with rational denominators and whether A is real elliptic or hyperbolic. It is not a finiteness theorem for all primitive words at once: a fixed Farey fan consists of A^k B in one fixed ordered basis. Primitive words spread through infinitely many such fans.
 
