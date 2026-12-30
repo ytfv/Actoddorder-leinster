@@ -104,3 +104,20 @@ This model has the exact independent complementary coset factorization, all p-go
 ## Status
 
 The conditional tempered-factor bound improves the unconditional global mass exponent from s>3 to s>2 on all-p-good supports, and to s>1 for fixed finite good supports. The product relation alone provides no lower weighted mass, as the explicit p-reserved model and the regular-operator example demonstrate. The missing problem is to exploit density at the residual p, or representation uniqueness, to control expensive transition representatives or force residual alignment. No NIU contradiction has been obtained.
+
+
+## 5. Minimal multi-prime crossover and stronger approximation cost
+
+There is a finite nonempty Q outside S for which H_{S∪Q} has nondiscrete p-projection whenever H is p-dense. Indeed choose a finite set of H∩K_p(r) whose images generate the Frattini quotient of a uniform principal congruence pro-p group; density then gives a dense generated subgroup of K_p(r). All its rational generator denominators lie in S∪Q for some finite Q. A is p-discrete so Q cannot be empty.
+
+Choose such a Q inclusion-minimal. If |Q|≥2, every q∈Q is p-good because B_q is a proper substage and therefore p-discrete. (If |Q|=1, no such conclusion.) Thus the conditional tempered estimate applies to the minimal multi-prime crossover stage, despite that stage's own nondiscrete p-projection. The latter is then p-dense since it is Zariski dense and any nondiscrete closed p-adic subgroup with Zariski-dense normalization has full Lie algebra and contains an open subgroup; in this case one can at least use its infinite open closure. Alternatively choose Q minimal with nondiscreteness and use its open compact intersection for approximation targets; noncompactness from A ensures the open subgroup's closure is full by the unbounded-open subgroup theorem. Full p-density is not needed for the following lower count on targets that are actually attainable.
+
+For any fixed p-good Q of cardinal j≥1, summing the improved shell bound over d≤T with support Q gives
+
+**#{h∈H_{S∪Q}: h integral at p, D_out(h)≤T} ≪_{A,Q} T (1+log T)^(2j−1).**
+
+Indeed every p-integral element contributes norm weight one; in one logarithmic denominator shell (Te^(−l−1),Te^(−l)] the number of Q-supported integers is O_Q((1+log T)^(j−1)) (fix all exponents but one), while ∏(2v_qd+1)=O_Q((1+log T)^j); sum the factor d≤Te^(-l) geometrically over shells.
+
+Accordingly, if this minimal multi-prime stage has dense intersection with an open p-compact, covering its depth-N congruence quotient requires at least c p^(3N) distinct classes. The displayed count forces worst-case complementary denominator **T≥p^((3−o(1))N)**. For Haar-almost every target in that compact, cost p^((3−ε)N) is insufficient infinitely often, by the same summable union-of-congruence-classes/Borel–Cantelli argument in 809501e. This improves the earlier fixed-support covering exponent 3/2 to 3 on the p-good stage.
+
+For arbitrary varying supports among p-good primes, the global weighted sum for s>2 gives # p-integral with D_out≤T =O_ε(T^(2+ε)); hence covering an open p-compact in this family costs at least p^((3/2−o(1))N), and the analogous almost-everywhere bound follows. These are lower bounds on cost of nets or typical targets, not on special identity approximants. They do not contradict the expensive exponential upper bounds from super-approximation; no coefficient bound below these entropy thresholds has been shown.
