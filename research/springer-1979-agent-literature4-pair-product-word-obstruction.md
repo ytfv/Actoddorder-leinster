@@ -209,3 +209,50 @@ contradiction. Algebraic pair decomposition alone is insufficient:
 the common conjugators would necessarily escape every such compact
 set. This is an exact condition rather than an inference of
 properness for independently varying compact conjugators.
+
+## 6. Independently varying compact conjugators have an exact forced escape
+
+There is an explicit obstruction to strengthening §5's uniform
+COMMON-conjugator bound to INDEPENDENT compact conjugators, even for
+a single recurrent nonsplit rational cyclic subgroup.
+
+Take any infinite-order nonsplit g∈L (such elements exist since L
+is infinite, Zariski dense and real discrete; a torsion subgroup
+would be finite in characteristic zero, and split noncentral
+elements were already excluded). Fix a determinant-one lift, a
+rational line ℓ=Qv, and let ℓ'=(g−g⁻¹)ℓ. This is a distinct rational
+line: g−g⁻¹ is invertible and has the same two irrational eigenlines
+as g. Set A=U_{ℓ'}, C=U_ℓ.
+
+For m>0 put M=g^m. Cayley–Hamilton gives
+M−M⁻¹ = c_m(g−g⁻¹) with c_m∈Q\{0}; the scalar is nonzero
+since M²≠I. Therefore
+(g^{2m}−I)v = M(M−M⁻¹)v ∈ Mℓ'.
+The two lines Mℓ', ℓ are distinct because g^{2m} is nonsplit.
+In the basis with these as first and second coordinate lines,
+the lower-right entry of g^{2m} is 1. Determinant 1 gives the
+exact elementary factorization E(b)F(c), so
+g^{2m}=g^m a_m g^{-m} c_m'
+for some a_m∈A and c_m'∈C (the symbol c_m' is a root element,
+not the scalar c_m).
+
+Since g∈L⊂V, its cyclic closure K₀ is compact. Choose m_i→∞
+with g^{m_i}→1. Then the displayed nonidentity products tend to
+1, with the two individual conjugators g^{m_i} and 1 both staying
+in K₀ and indeed converging to 1. Nevertheless both fixed-root
+parameters escape every finite subset: if a_{m_i} were constant
+on an infinite subsequence, then c_{m_i}'→a⁻¹ in closed discrete C,
+so eventually c_{m_i}'=a⁻¹. This puts a in A∩C={1}, making the
+product identity on that subsequence, impossible. The argument
+with c_{m_i}' constant is symmetrical, by solving for a_{m_i}
+and using g^{m_i}→1. Finite subsets reduce to a constant
+subsequence.
+
+This is a FORCED moving-pair escape under the hypothetical
+completion's own hypotheses. Even independently varying
+conjugators converging to the same identity do not make the
+two-root properness theorem uniform. The distinction between a
+common varying conjugator (uniform exclusion by compactness)
+and two independently varying conjugators (explicit unavoidable
+escape) is essential. It gives no contradiction to B and no
+counterexample to the original Springer statement.
