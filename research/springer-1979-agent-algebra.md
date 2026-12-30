@@ -692,3 +692,23 @@ The ordinary elementary proof that nontrivial H without finite quotients is unbo
 
 
 The short implication from the literal Wang entrywise proposition to fullness has now been independently formalized in [Springer/WangBridge.lean](../Springer/WangBridge.lean), using the user's Lean v4.38.0-rc2 toolchain. The proposition is an explicit theorem argument, not an axiom. GitHub Actions run [52699582196](https://github.com/ytfv/Actoddorder-leinster/actions/runs/52699582196) passed; both `top_of_all_primes` and `top_of_wang` report exactly `propext, Classical.choice, Quot.sound`. The separate upstream 4.35 proof replay run 52698324153 is still compiling at the time of this update.
+
+
+### Independent upstream Wang proof replay: SUCCESS
+
+At 07:14 UTC on 2026-12-30, the independent standard Ubuntu GitHub Actions run [52698324153](https://github.com/ytfv/Actoddorder-leinster/actions/runs/52698324153) (job 163091354567) completed successfully. It built the actual proof target from the pinned public source commit ec286a58f6e6c3807c46d1524f4f7ac3c52c6a59, on Lean 4.35.0 commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, using the pinned Mathlib commit 56a005855ea17e0b0958f73ec801ae140b0a1679. The independent source preflight and cache checks passed. The log records at 07:14:08:
+
+    ✔ [4382/4383] Built Solution (1.6s)
+    Build completed successfully (4383 jobs).
+
+The separately regenerated Challenge definitions, under a fresh namespace and with all four deliberate theorem holes omitted, then type-checked against the actual four proof declarations. At 07:14:11 the independent replay printed:
+
+    'PaperIV.Registry.pair_entrywise' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'PaperIV.Registry.pair_stabilizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'PaperIV.Registry.dense_entrywise' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'PaperIV.Registry.dense_congruence' depends on axioms: [propext, Classical.choice, Quot.sound]
+    PASS: four independently restated theorem types and exactly the three permitted standard axioms.
+
+No external audit script was run, and the Challenge holes were not imported. This is an independent successful source compilation and theorem-type/axiom check, not a claim of independent human refereeing or Palomar registration.
+
+The user-repository bridge check [52699582196](https://github.com/ytfv/Actoddorder-leinster/actions/runs/52699582196) independently proves that the literal entrywise Wang statement implies H=SL₂(Q) whenever the rational subgroup H is real-dense and contains one nonidentity unipotent and is unbounded at every prime. In the Springer setting the last condition follows from no nontrivial finite quotients. Therefore the second, arithmeticity step now has independent formal evidence; the first step (proving at least one actual nonidentity unipotent exists from the Springer representation hypothesis) remains unresolved. This is not a proof of all of Problem 19.79.
