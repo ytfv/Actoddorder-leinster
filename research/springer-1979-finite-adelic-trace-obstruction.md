@@ -29,3 +29,15 @@ An integral trace cannot be forced by local-density arguments at finitely many p
 I found no new primary theorem ruling out convergence-type minimal sections. Fisher–Mj–van Limbeek, *Commensurators of normal subgroups of lattices* (2024), Theorem 1.3 (https://jep.centre-mersenne.org/item/10.5802/jep.274.pdf), addresses infinite normal subgroups of lattices with dense commensurators; our discrete section is not known normal in the ambient arithmetic lattice, so that theorem is unavailable. The Burger–Mozes divergence argument in springer-1979-divergence-obstruction.md applies only after divergence is shown, not for arbitrary full-limit-set sections.
 
 Hecke averages on the cone of convergence-type conformal densities might yield stationary/eigen-densities, but without a uniqueness/extremality result this does not establish equivariance under individual commensurators. No recurrence or growth lower bound is proved here.
+
+## 4. Equivalent positive target
+
+Under the existing rational-image hypotheses the following are equivalent:
+
+1. There exists an infinite-order element h∈H whose trace is an integer.
+2. Γ=H∩SL2(Z) is infinite.
+3. H is nondiscrete in SL2(A_f).
+4. H is dense in SL2(A_f).
+
+The implications (1)→(2) and (2)⇔(3) were just shown. For (2)→(1), the integral group has a torsion-free subgroup of finite index, e.g. its principal congruence subgroup of level at least 3. Its intersection with infinite Γ is infinite, giving a nonidentity element of infinite order and integral trace. For (2)→(4), use Zariski density of Γ by commensuration and strong approximation exactly as in the prior growth note. Finally (4)→(3) follows because compact open subgroups of the ambient finite adele group are infinite and nondiscrete. Thus ruling out the finite-integral branch is precisely an integral-trace existence problem. It remains weaker than obtaining a nonidentity trace-two element or unit pair.
+
