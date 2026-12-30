@@ -1,0 +1,33 @@
+# Static arithmetic lower bound 63 for any additional rational relator
+
+Dec 30 2026. This proves a stronger finite-length guarantee than the prior radius21 exact orbit enumeration (which excluded new relators through42). It is an all-word necessary inequality, not a bounded search; it does not prove faithfulness at arbitrary length.
+
+Use the odd candidate s=6, D=<d,B>, E=<A,t=d³>, Γ=D *_{<t>} E. Projective generators A,B,C are involutions, d=BC up to sign. All notation from the prior tree and generic faithfulness notes.
+
+## 1. Local tree relation obstruction holds in full Γ, not only its index-six kernel
+
+A cyclically reduced mixed amalgam form can be written e1 d1 ... e_j d_j, with all e_i in E\<t> and d_i in D\<t>. In the p31/43 local tree every d_i sends the E leaf w to one of the other five distinct leaves of the six-leaf subtree, because its D/<t> coset is nontrivial. In particular the segment [w,d_i w] is nonzero and starts along the inward edge.
+
+For a would-be actual identity w*=e1 d1 ... e_j d_j=1, concatenate translates of these segments: for prefix P_i=e1 d1 ... e_(i−1) d_(i−1), use P_i e_i [w,d_i w]. The start is P_i w since e_i fixes w; endpoint is P_(i+1) w. Thus the total path is closed. At junction before e_(i+1), applying P_(i+1)^-1 identifies the incoming direction with the edge toward d_i^-1 w, the inward edge; outgoing is e_(i+1) of its inward edge. A p-good e_(i+1) never reverses. Same argument holds cyclically because final product is identity. Every nonempty closed tree path has at least two cyclic reversals (visit both leaves of its finite traversed subtree), and each reversal occurs at a factor junction. Thus at EACH p=31,43 at least two distinct e_i are p-bad. The p-good criterion was proved to be nonvanishing modulo p of the integer continuant K for the t-gap exponents of the syllable. Therefore
+    ∏_i |K_i| ≥ (31·43)^2 = 1,776,889.
+No individual exponent nondivisibility assumption is needed. This holds for actual identity even if the abstract element is outside N.
+
+## 2. Weight does not rise during A-shortening
+
+Let L be the freely cyclically reduced length of an alleged extra projective relation in A,B,C (cyclically conjugate and freely reduce first; if abstractly trivial then not extra). If no A occurs, D injectivity excludes it. If m copies of A occur, split the cyclic word into A's alternating with nonempty D blocks, each an alternating B,C word. Write D block as d^n B^ε. Its exponent satisfies |n|≤(block length+1)/2. Since there are exactly m blocks, m≤L/2 and Σ|n|≤L/2.
+
+Define cyclic weight W=3m+Σ|n|. Initially W≤2L. When an internal D block is identity, reduce A² and merge adjacent D factors; d exponent absolute value obeys triangle inequality, hence weight falls. For unflipped n=±3, cubic relators give A d^±3 A=d^∓3 A d^∓3. This reduces m by1 while increasing total absolute exponents by at most3 (merge external D blocks and use triangle inequality). Thus W does not increase. Perform these moves until no such gaps remain, rotating cyclically as needed. They terminate because A-count decreases each time. All moves are known abstract relations. If resulting word is all in D or (after cyclic conjugation) E, its abstract nontriviality and vertex faithfulness make actual identity impossible. Otherwise group adjacent A's across unflipped multiples-three gaps into E syllables; separating D factors lie outside <t>. We obtain cyclically reduced mixed form from section1. Number m_A of remaining A factors equals k+j, where k is number of internal E gaps, and j is number of E syllables; j≥2 by the closed path condition.
+
+## 3. Bound the integer continuants
+
+For each internal E gap exponent n=3t_i, A-shortening ensured |t_i|≥2. The continuants have K0=1, K1=t1, Kj=tj K_(j−1)−K_(j−2). Absolute values strictly increase, so
+    |K_j| ≤ (|t_j|+1)|K_(j−1)|,
+and hence for the whole family ∏|K_i| ≤ ∏ over all internal gaps (|t_i|+1).
+
+For every integer u≥2, u+1≤3^((u+1)/3), since log(x)/x decreases for x≥3 (or induction in u using 3^(1/3)>4/3 and ratios (u+2)/(u+1)≤4/3). Set T=Σ_internal |t_i|, k=number internal gaps. Then ∏|K_i|≤3^((T+k)/3). Combining with the exact lower divisibility bound gives T+k≥40: if ≤39 the bound is 3^13=1,594,323 <1,776,889.
+
+Final W≥3 m_A+3T=3(T+k+j)≥3(40+2)=126, since external D exponents contribute nonnegative cost. Initial W≤2L and W never increased, so L≥63. QED.
+
+Consequently every projective matrix relation of original word length ≤62 in A,B,C already holds in Γ: there is NO additional relation that short. The numerical lower bound is certified by the arithmetic constraint and exact tree normal form, not enumerative search.
+
+For longer relations, the same proof imposes the precise weighted lower bound and two distinct bad syllables at each prime. It does not rule out mixed bad continuants of large size. The candidate still lacks a full rational specialization faithfulness proof or full Springer assumptions.
