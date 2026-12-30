@@ -110,3 +110,22 @@ This is explicit pointwise matricial non-stability in the broad increasing-finit
 ## Remaining gap
 
 The exotic ideal admits throughout the full-Springer maximal reduction a completely explicit sector induced from M/H, with finite H-fixed multiplicities but no new finite H-types. The universal H-fixed projection is discontinuous even in the exotic ideal and in every ideal neighborhood of the actual primitive representation; local H-core invariance can be exact with no global fixed vector. Both group-ring faithfulness and abundant finite approximate unitary models coexist with absence of genuine nontrivial finite unitary H-representations. These results exclude the proposed direct double-coset, finite-rank and pointwise approximate-representation compressions. A new algebraic rank-two subgroup argument is still needed.
+
+
+## 6. The finitely generated approximants themselves are entirely exotic
+
+The projection onto I-essential components in §1 can be avoided by choosing every M_n to contain the fixed finitely generated integral congruence-dense Λ₀ from the local weak-containment theorem.
+
+More generally let P be any finitely generated NIU subgroup of SL₂(Q) containing such a Λ₀. Let T be the finite set of primes at which some generator of P is nonintegral, so P≤Γ_T and for each p∈T some element of P is outside SL₂(Z_p). Its closure in the joint T-product contains the full product K_T of local integral groups, by congruence density of Λ₀. For each p∈T choose the indicated nonintegral h∈P; by the local Cartan decompositions and K_T, its closure contains a tuple of diagonal matrices \(D(q^{n_q})\) with n_p>0. The closure contains the integral root subgroups supported only at p through K_T. Conjugate these by all positive and negative powers of the diagonal tuple to obtain the full upper and lower root groups over Q_p supported only at p. They generate SL₂(Q_p). Doing this for each p gives the entire joint T-product closure. This proves the exact density needed in the earlier local finite-test separation, without assuming P dense real or all of H density.
+
+Therefore any ordinary-weakly-contained representation with a P-fixed vector has that vector fixed by Γ_T: approximate its coefficient by ordinary adelic coefficients, apply the uniform real endpoint test on Λ₀, compact all-modulus gap, and a fixed chosen P-element in each required p double coset. These tests use only the hypotheses just verified. When T is empty the same argument uses real and compact factors only.
+
+But \(\lambda_{G/P}\) has no Γ_T-fixed vectors: a finite Γ_T-orbit would give a finite-index subgroup of Γ_T contained in a conjugate of P. Every such finite-index subgroup contains a nontrivial power of the integer elementary root E(1), contradiction to NIU. Thus every Γ_T-orbit is infinite.
+
+Split \(\lambda_{G/P}\) into its I-essential component and ordinary quotient component. The projection of δ_P to the latter is P-fixed and hence Γ_T-fixed by the local finite-test result. Since there are no such vectors, this projected cyclic vector vanishes. Therefore
+\[
+\lambda_{G/P}\ \text{is entirely nondegenerate on }I.
+\]
+This is stronger than saying the representation is not ordinary weakly contained. It applies also to the unconditional Schottky countermodel P in the previous local endpoint note.
+
+In particular every approximating state \(1_{M_n}\) in §1 can itself be chosen of norm one on I, with no H-fixed vector in its cyclic representation, while converging to \(1_M\). Every prescribed finite H-core fixes the cyclic vector in all sufficiently late approximants **exactly**, not just after projecting into the I-component. This confirms the failure of H-fixed spectral compression is internal to the exotic ideal from the outset.
