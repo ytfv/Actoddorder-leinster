@@ -166,3 +166,36 @@ Even cofinite prime omissions can obstruct this particular section at a small pr
 For the conditional full-commensurator branch, finite-index torus containment also suffices by this elementary proof without choosing all parameters from the given subgroup. The full-torus result provides a fixed nonidentity root element as a finite word in one mixing g and T. Using that fixed word, conjugation by a variable T and the difference-of-squares identity expresses any upper root parameter by a uniformly bounded number of such letters. A fixed conjugate gives the lower root group, and bounded Gauss decomposition expresses every SL₂(Q) element with a uniform finite number of letters drawn from T and {g,g⁻¹}. If L is commensurated by all SL₂(Q), contains g and a finite-index subgroup of T, then each such letter set lies in a finite union of L-cosets, and bounded products of these sets remain in finitely many L-cosets by commensuration. The bounded generation implies [SL₂(Q):L]<∞, hence L=SL₂(Q) (no proper finite-index subgroup). This is independent of the stronger unconditional finite-index torus results obtained separately by elliptic-curve arguments.
 
 The infinite-index sparse-omission theorem is the genuinely new uniform extension here. It supplies precise sufficient arithmetic conditions on the valuation support of a rational torus subgroup, but the Springer hypotheses do not currently force such support.
+
+
+## Removing the small omitted-prime restriction under finite-list local density
+
+For a Springer candidate the sparse-omission theorem can include arbitrary omitted small primes, even p=2. Suppose H≤SL₂(Q) has joint density in every finite set of local factors (only the finitely many omitted primes p≤15 are needed here). Suppose its diagonal subgroup contains D(t) for every positive rational t supported outside an omitted-prime set P with π_P(X)=o(X^(1/4)). Then H contains a nonidentity unipotent.
+
+Let P_small={p∈P:p≤15}. At each p in this finite set choose a p-adic unit x_p with x_p²≠1 and
+
+    v_p(x_p²+1)=v_p(2).
+
+For p=2 take x_p=3, so v₂(x_p²−1)=3 and v₂(x_p²+1)=1. For odd p take x_p=1+p, so x_p²+1 is a unit and v_p(x_p²−1)=1. Choose u=ad locally with
+
+    v_p(u) < −2 v_p(x_p²−1),
+    v_p(u) < −v_p(x_p²−1)−v_p(x_p²+1).
+
+These are nonempty open conditions on all-entry-nonzero local matrices: use for example [[1,1],[u−1,u]] with u a sufficiently negative p-power. Joint density supplies one rational all-entry-nonzero g∈H satisfying them simultaneously. In fact all entries can be kept nonzero by these local neighborhoods; if P_small is empty choose any all-entry-nonzero g by Zariski density.
+
+For x sufficiently p-adically close to x_p, write B₀=x²−1 as before. The three expressions
+
+    A₀=uB₀+1, J₀=uB₀²−1, C₀=uB₀(x²+1)+1
+
+are dominated in valuation by their u-terms. Therefore v_p(J₀)<0 and J₀+2x² has the same valuation, yielding v_p(r)=0. Also
+
+    v_p(t)=v_p(2)+v_p(x)+v_p(A₀)−v_p(C₀)
+           =v_p(2)−v_p(x_p²+1)=0.
+
+Since x is a unit, v_p(s)=0 too. So all three final rational parameters are p-units throughout a fixed p-adic residue neighborhood of x_p; the possible factor 2 in the unsimplified numerator is canceled exactly by the denominator at p=2.
+
+Use CRT to impose these finitely many small-prime residue neighborhoods (possibly prime powers), together with the finitely many large-prime allowed residues in the previous sieve. For all other omitted primes (which exceed 15), the same primitive polynomial degree-15 forbidden-residue count and tail estimate apply unchanged in this fixed progression, since those primes are coprime to its modulus. This gives arbitrarily large integer x for which all three final parameters are units at every omitted prime. Taking absolute values puts them in W even if W contains only positive supported rationals; use the noncentral D(w) commutator at the triangular-word step as before (some prime is not omitted because P is sparse). We obtain a nonidentity unipotent in H.
+
+Thus a hypothetical locally jointly dense NIU Springer image cannot contain the full unit group of a rational localization omitting any sufficiently sparse prime set π_P(X)=o(X^(1/4)), **including arbitrary finite small-prime omissions**. This strengthens the infinite-index torus theorem without claiming the fixed arbitrary-g version for those small-prime omissions.
+
+For the finite-rank S-unit limitation above, the primary source for finiteness of the nondegenerate two-variable S-unit equation is Evertse, Schlickewei and Schmidt, *Linear equations in variables which lie in a multiplicative group*, Ann. Math. 155 (2002), 807–836, https://annals.math.princeton.edu/2002/155-3/p04 .
