@@ -122,3 +122,29 @@ Choose primes p inert in Q(√5), equivalently p≡2 or 3 mod 5. There are infin
 This does not negate the narrower simultaneous H-and-integral conjugacy-class splitting criterion: with H=SL₂(Q), Γ=SL₂(Z), an original integral SL₂(Z)-conjugacy class contributes just itself. It does show that bare equality of every irreducible character cannot bound conjugacy splitting in an infinite group as it does for a finite group.
 
 A possible arithmetic formulation of the outstanding centralizer issue: if H is finite-adelically dense and T is the rational norm-one torus centralizing an integral hyperbolic g, then density of H∩T in the finite-adelic torus would already make T=(H∩T)(T∩SL₂(Z)), since each coset of the compact open integral torus is open. Ambient finite-adelic density alone does not preserve intersections with closed subgroups; approximating an arbitrary centralizer element by H elements need not produce exact commutation with g. No argument deducing this centralizer-density property from Springer uniqueness has been found.
+
+## 11. A precise obstruction to nonstationary relation-adjunction constructions
+
+Springer uniqueness implies that every finite-dimensional unitary representation of H is trivial. Indeed all irreducibles are Sym^n of the rational inclusion (n≥0), and for n>0 a real hyperbolic element of H acts with eigenvalues of unequal absolute values, hence cannot preserve a positive-definite Hermitian form. A unitary representation is completely reducible by orthogonal complements, so it has only trivial constituents.
+
+Consider a proposed extension K≤L with relative presentation
+
+    L = (K * F(X)) / << r_j : j∈J >>,
+
+where X denotes fresh generators and r_j are words with coefficients in K. This must be the actual relative presentation of L, not merely a list of equations satisfied by selected rational matrices. Assume each finite subset of the exponent-sum rows (sums of exponents of the fresh generators in each r_j) is linearly independent over Q.
+
+**Proposition.** Every homomorphism K→SU(d) extends to L→SU(d), for every d.
+
+**Proof.** Fix such a homomorphism. For each finite subsystem of relators, the exponent-sum matrix has full row rank. Choose a nonsingular square minor and specialize the unused fresh generators to the identity. Gerstenhaber–Rothaus, *The Solution of Sets of Equations in Groups*, PNAS 48 (1962), 1531–1533, DOI 10.1073/pnas.48.9.1531 (https://pmc.ncbi.nlm.nih.gov/articles/PMC220992/), proves that a square nonsingular system of equations over any compact connected Lie group has a solution. Thus every finite subsystem has a solution in SU(d)^X; its equations define closed subsets by continuity of word maps. Compactness of SU(d)^X gives a simultaneous solution, yielding the required extension. ∎
+
+In particular, suppose K₀≤K₁≤⋯ is a nonstationary increasing chain of rational matrix groups with K₀ finitely generated and nontrivial; suppose each extension has such a relative presentation. Since K₀ is residually finite, choose a nontrivial finite quotient, embed it in U(d−1) by a faithful finite representation, and map U(d−1) injectively into SU(d) via A↦diag(A,det(A)⁻¹). Extend iteratively using the proposition. The union then has a nontrivial unitary representation, and **cannot satisfy Springer uniqueness**, irrespective of whether finite quotients of bounded size were killed at successive stages.
+
+This specifically obstructs the natural relation-adjunction construction that attempts to kill all small finite quotients by imposing, for each persistent element h and sufficiently divisible m, an equation
+
+    h = y₁^m⋯y_k^m
+
+in fresh variables: its exponent-sum row is nonzero, so by itself it extends every SU(d)-representation (indeed one can take an mth root of the image of h and set the other variables to identity). Adjoining roots is an instance. Likewise a free extension or a centralizer extension with fresh commuting variables allows trivial assignments, and an extension by h=[x,y] in fresh variables also preserves all SU(d)-representations, even though its exponent-sum row is zero: every element of SU(d) is a commutator (Gotô's theorem, or directly diagonalize the element and solve for a diagonal matrix whose commutator with a determinant-one cyclic permutation matrix has the desired eigenvalues).
+
+Thus a rational matrix construction cannot achieve the required finite-stage character contraction merely by root/commutator adjunctions, generic free products, or nonsingular systems. It must impose additional, genuinely coupled relations that obstruct compact representations. This is consistent with finitely generated superrigid arithmetic groups having substantial coupled relators. Constructing such obstructive extensions within unipotent-free rational matrix subgroups is not established.
+
+A converse diagnostic follows from compactness: for any finitely generated nontrivial K≤H and any nontrivial finite-dimensional unitary rep K→SU(d), there is some finite relative subsystem of H's multiplication table over K which has no solution over SU(d); otherwise Tychonoff compactness extends the representation to H. Every such finite obstructing subsystem has rank-deficient exponent-sum matrix in its fresh generators by Gerstenhaber–Rothaus. Merely killing finite quotients with nonsingular word equations does not suffice to kill unitary representations of infinite image.
