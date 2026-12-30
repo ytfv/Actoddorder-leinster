@@ -1,0 +1,25 @@
+# Relative collision criteria with sparse pinned pairs and prime-power determinant diversity
+
+30 December 2026. These refine the projective collision criterion on the quotient branch and the linear bound of 6a6caf89. They are deterministic, do not assume irreducibility of a character variety, and do NOT produce the required family in a general Springer H.
+
+## 1. Sparse pinned pairs, varying palettes
+
+Let v_1,...,v_m be nonzero vectors in R², with pairwise distinct projective lines. For each i choose a finite set L_i of nonzero absolute determinant levels (positive reals), and put K=sum_i |L_i|. Let E be the number of ordered pairs (i,j), i≠j, for which |det(v_i,v_j)|∈L_i. Then
+  E ≤ 2K + max(4m, (128 m² K²)^(1/3)).
+In particular if E≥δ m(m−1) for fixed δ>0, the average palette size K/m is Ω(δ^(3/2)m) for m≫1/δ. This is stronger in the sparse setting than demanding a common palette on ALL pairs; it applies to arbitrary individual rescalings of the v_i.
+
+Proof: the lines det(v_i,x)=±s for s∈L_i are all distinct (different i have nonparallel normals, equal i uses distinct nonzero right hand sides). Each counted ordered pair is one incidence of a point v_j with a line. On each line, connect consecutive points of the set that lie on that line; the drawing graph is simple because two distinct points determine at most one line. Number of edges e=E−number of hit lines≥E−2K. Two distinct lines cross at most once, so the number of crossing PAIRS of non-adjacent edges is ≤(2K)^2/2=2K². If e<4m use this immediately. Otherwise the elementary crossing inequality cr≥e³/(64m²) follows by retaining each vertex independently with probability 4m/e: for every retained drawing, removing at most one edge per crossing produces a simple planar graph, so cr'≥e'−3m'; taking expectations and using four distinct endpoints at each crossing gives the claimed constant. Combine. In the density consequence, if K≥E/4 then it holds outright; otherwise e≥E/2, and when E≥8m the crossing bound gives K≥(E/2)^(3/2)/(sqrt(128)m). No inference of collision if a family is too small or levels unbounded.
+
+For the actual subgroup problem, suppose H contains a split regular semisimple element d with rational eigenline pair P, and choose representatives h_i in H of DISTINCT images h_i P as unordered pairs. Take v_i=h_i v for a nonzero rational eigenvector v of d. If their wedge configuration violates the displayed inequality (after arbitrary nonzero scaling), then some two rational lines coincide. The corresponding two conjugates of d have one common invariant line and distinct other eigenline. They do not commute, and their commutator, triangular in a rational basis of the common line, has determinant 1 and diagonal entries 1. Thus it is the required nonidentity U∈H. (If the points are from an external formal orbit rather than actual H, the same collision gives only the relative relation test with its height hypotheses.) Need actual split d and sparse pinned pair family; not presently derived.
+
+## 2. Exact prime-power determinant diversity
+
+Let S be a finite prime set and v_i∈Z[1/S]² be nonzero, primitive at every q∉S (at least one coordinate a q-adic unit). Assume the lines are all distinct. Write D_{ij}=det(v_i,v_j)≠0. For any q∉S and r≥1:
+  q^r | D_{ij}  iff  [v_i]=[v_j] in P¹(Z/q^r Z).
+Indeed each vector has a unit coordinate mod q^r; determinant zero exactly means a unit multiple. Number of projective classes M=q^(r−1)(q+1) (count primitive pairs modulo units). If m=aM+b, 0≤b<M, then the number of pairs with q^r|D_{ij} is at least M*a(a−1)/2+ab, by minimizing the sum of binomial fiber sizes, which is attained when sizes differ by at most one. In particular
+  sum_{i<j} v_q(D_{ij}) ≥ sum_{r≥1} (M_r binom(floor(m/M_r),2)+(m mod M_r) floor(m/M_r)).
+The sum is finite because M_r>m gives zero bound. It bounds the valuation of the product of all determinants, WITHOUT any height assumption. The proof is merely counting residue fibers; equality need not hold at all primes at once. For h_i∈SL₂(Z[1/S]) and v primitive outside S this applies automatically to v_i=h_i v, since every h_i is invertible over Z_q. If allowing rational rescalings by S-units, the same conclusion holds.
+
+Corollary: if none of the nonzero pair determinants is divisible by any prime outside S (all are S-units), then m≤q+1 for every q∉S. Stronger, if m>q+1, at least one rational nonzero wedge must have a new numerator prime q. Thus any family of distinct images of a fixed rational split eigenline with m>min_{q∉S}(q+1) cannot keep ALL nonzero wedge products in S-units. If such a family could be built with the S-unit property, it would yield an actual unipotent by the same common-eigenline criterion. In particular, this makes finite-support nonzero product values an arithmetic rather than just dimension obstruction.
+
+These are exact necessary conditions on any proposed low-det-diversity family; full Springer assumptions have not furnished such a family or rational split torus element. No full proof or counterexample.
