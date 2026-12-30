@@ -31,3 +31,5 @@ jobs:
           lake env lean -o .lake/build/lib/lean/Springer/Quotient.olean Springer/Quotient.lean
       - name: Check rational descent
         run: lake env lean Springer/RationalForm.lean
+      - name: Check the unipotent relation test
+        run: lake env lean Springer/ShortAlternation.lean
