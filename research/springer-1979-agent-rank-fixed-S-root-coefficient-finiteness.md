@@ -6,7 +6,7 @@ Fix a finite set S of rational primes and R=Z[1/S]. Consider ascending rank-two 
 
     u=a^m, v=a^r b^n a^s,
 
-with m,n>0 (negative exponents can be handled by inversion). Assume all primitive generators being rooted have infinite order and are semisimple. This holds for torsion-free NIU groups; if torsion generators occur, the infinite-order classification below must be applied only to the infinite-order factors.
+with m,n>0 (negative exponents can be handled by inversion). Assume all primitive generators being rooted have infinite order and are semisimple. This holds for torsion-free NIU groups. Torsion factors do not obstruct the conclusions about genuinely new root elements: a noncentral finite-order rational matrix has order 3,4,6; any rational root commutes with it and lies in the corresponding quadratic norm-one torus. Its finite torsion is respectively C6 or C4. A root of an order-4 or order-6 target already belongs to its cyclic subgroup; a root of an order-3 target can at most adjoin −I. A central target cannot occur in a Zariski-dense generating pair. Thus the only strict torsion-root enlargement in such chains can happen at most once (adjoining −I). The stated infinite-order exponent/trace classification is for genuinely new infinite-order roots; torsion exponents can be reduced modulo their bounded orders and discarded if they do not enlarge.
 
 For a pair (a,b), put Delta=tr[a,b]−2. It is nonzero by Zariski density and invariant under Nielsen changes. The Cayley-Hamilton additive commutator identities give
 
