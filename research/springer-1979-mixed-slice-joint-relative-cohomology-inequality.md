@@ -57,3 +57,22 @@ An alternative direct formulation is that when δ_F<D_F−3 for just one old Zar
 ## Limits
 
 This concerns ordinary group cohomology of the actual full amalgam and is distinct from the known L² harmonic vanishing on infinite-volume mixed quotient spaces. Neither H² finite/zero nor h¹>h² is proved by density, NIU or infinite rank of the slices. In particular infinite-dimensional edge cohomology alone gives no inequality on these finite-dimensional global groups. The mixed GS branch still lacks a theorem supplying these ordinary cohomology hypotheses, or any other actual nonstandard character.
+
+
+## Addendum: the individual restriction-defect bound is impossible in the actual finite-index, infinite-rank case
+
+This explains why the joint upgrade is necessary, rather than merely an optional stronger estimate. Let B be an infinite-rank free product of free and cyclic order 2/3 factors and C≤B have finite index m>1. Keep the natural adjoint coefficient V, with B Zariski dense. Choose growing finite free-product factors B₁ of B containing a Zariski-dense core and a full finite set of coset representatives for C in B. Then C₁=C∩B₁ has index m in B₁ and is a free-product factor of C by the Kurosh subgroup theorem applied to B=B₁*B_rest. It is Zariski dense (finite index in B₁).
+
+Write f,t₂,t₃ for the numbers of free, order-two, and order-three factors of B₁, t=t₂+t₃. Ordinary H¹(B₁,V) has dimension 3f+2t−3. Let W be the m-dimensional permutation module on B₁/C₁. Shapiro plus the tensor identity identify H¹(C₁,V) with H¹(B₁,V⊗W). The invariants of V⊗W under B₁ are zero by Shapiro in degree zero since V^{C₁}=0. For a finite cyclic factor generator of order n=2 or 3, its permutation on cosets consists of s fixed points and (m−s)/n cycles of length n. Each fixed point contributes dim V^{C_n}=1 to the invariant dimension of V⊗W; each n-cycle contributes dim V=3 because the twist around the cycle is the identity. Thus the invariant dimension for that cyclic factor is I_n=s+3(m−s)/n. For order two this is ≤3m/2; for order three it equals m.
+
+A free generator's cocycle value is arbitrary in the 3m-dimensional module; a cyclic factor's cocycles are its coboundaries (finite group char0), dimension 3m−I_n. Subtract the 3m-dimensional global coboundary space. Therefore
+  dim H¹(C₁,V)−dim H¹(B₁,V)
+  =3(m−1)(f−1)+Σ_t(3m−I_n−2)
+  ≥(m−1)(3f+t−3),
+since for order two 3m−I_2−2≥(3/2)m−2≥m−1 for m≥2, and for order three the term is 2(m−1).
+
+Finite-index restriction on H¹ is injective by affine orbit averaging. Hence the right side is a lower bound for dim coker[H¹(B₁,V)→H¹(C₁,V)] and grows without bound with the rank of B₁.
+
+Now any finite free-product factor windows C₀≤C and B₀≤B containing C₁ and B₁, respectively, and C₀⊂B₀, have defect at least the same lower bound. Indeed C₁ is a free-product factor of C₀ (again Kurosh), so H¹(C₀,V)→H¹(C₁,V) onto; the image of H¹(B₀,V) restricts into the image from H¹(B₁,V) by the commuting restriction square. This gives a surjection on the respective individual cokernels. The identical argument gives an infinite-dimensional global individual cokernel.
+
+Thus no cofinal-window bound on the one-vertex restriction defect of 25aa2b7f can hold in these genuine proper finite-index infinite-rank slices. This is NOT a disproof of the tower obstruction; only the **joint** relative defect (or genuinely different deformation construction) can plausibly stay bounded. The joint inequality above takes precisely this large common-edge rank into account.
