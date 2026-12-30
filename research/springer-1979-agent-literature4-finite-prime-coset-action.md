@@ -1,6 +1,6 @@
 # Finite-prime control of the coset action of H under full rational commensuration
 
-This adds a representation-free structural consequence using the kernel theorem b0887e6c. Work projectively as in that note. Suppose \(H\le G=PSL_2(\mathbb Q)\) is a hypothetical NIU Springer image, and \(\Lambda=H\cap\Gamma\), \(\Gamma=PSL_2(\mathbb Z)\), is infinite, commensurated by all G, and congruence-dense. Use
+This adds a representation-free structural consequence using the kernel theorem b0887e6c. Work projectively as in that note. Suppose \(H\le G=PSL_2(\mathbb Q)\) is a hypothetical NIU Springer image, and \(\Lambda=H\cap\Gamma\), \(\Gamma=PSL_2(\mathbb Z)\), is infinite and commensurated by all G. Congruence density will follow from these hypotheses. Use
 \[
  C=G//\Lambda,\quad U=\overline\Lambda,\quad q:C\to A=\prod_p'G_p,\quad N=\ker q,\quad K=\prod_pK_p
 \]
@@ -17,7 +17,9 @@ Since \(\Lambda\subset H\), D contains U and is open. Since \(q^{-1}(K)\) is ope
 \]
 Here the equalities follow from density of H in D and intersection with an open subgroup. In particular P is compact open in N and normal in D.
 
-The image \(q(D)\) contains K by congruence density. For every p it is unbounded at p because H is. Thus \(q(D)\cap G_p\) contains \(K_p\) and all its conjugates by the unbounded p-images of H. This is an open unbounded subgroup of \(G_p\), hence all \(G_p\) (for example use the Cartan decomposition of the local group and the elementary upper/lower root generation). Since q(D) contains K and every local factor, it is A.
+In fact \(q(D)\) contains \(K'=q(U)\), compact open of finite index in K. For every p, \(q(D)\cap G_p\) contains a small principal congruence group \(K_{p,r}\), and all its conjugates by the unbounded p-images of H (conjugation in the ambient product preserves pure local support). This subgroup equals \(G_p\): take an unbounded sequence of p-images \(h_n=k_n\operatorname{diag}(p^{m_n},p^{-m_n})l_n\) with \(m_n\to\infty\), \(k_n,l_n\in K_p\), and pass to a subsequence with \(k_n\to k\). The principal congruence group is normal in \(K_p\), and \(h_nK_{p,r}h_n^{-1}\) contains \(k_n F(p^{r-2m_n}\mathbb Z_p) k_n^{-1}\) (with \(F\) the lower root subgroup). The local intersection is open and hence closed; taking limits it contains \(k F(\mathbb Q_p)k^{-1}\). It also contains \(K_{p,r}\); conjugating by \(k^{-1}\) reduces to a subgroup containing all F and a small upper root. Elementary Weyl and root conjugation then generate all \(G_p\). Since q(D) contains K' and every local factor, it is A: K' contains the full compact product over all but finitely many places.
+
+This surjectivity together with \(D\cap q^{-1}(K)=U\) implies \(q(U)=K\). Thus congruence density of \(\Lambda\) is automatic in the full-commensurator case.
 
 Consequently \(C=ND\) and \(D/P\cong A\) topologically. The map \(q|_D\) is proper (quotient by a compact kernel). Also \(G\cap D=H\): for \(g\in G\cap D\), density of H and openness of U give an \(h\in H\cap gU\), hence \(g^{-1}h\in G\cap U=\Lambda\), so g belongs to H. Thus
 \[
@@ -71,4 +73,4 @@ S cannot be empty. Otherwise H itself would be commensurated in G, so every fini
 
 Since H is dense in D and the subgroup preimage of \(\prod_{p\in S}K_p\times\prod_{p\notin S}'G_p\) is open, its intersection with H is dense in that preimage. Consequently H_S has dense local projections at every prime outside S, and compact projections inside S. This is a full-rational-commensuration condition on a larger subgroup than the original integral \(\Lambda\).
 
-**Limitation.** No theorem located excludes such H_S when S is nonempty. In particular this argument does not assert that H_S is integral or discrete in the real group; it may have denominators at all complementary primes. Nor does it bound the size of S uniformly as H varies. It reduces the possible failure of global rational commensuration of H to a finite set of primes, under the stated full-commensurator and congruence-density assumptions. No solution to NIU is claimed.
+**Limitation.** No theorem located excludes such H_S when S is nonempty. In particular this argument does not assert that H_S is integral or discrete in the real group; it may have denominators at all complementary primes. Nor does it bound the size of S uniformly as H varies. It reduces the possible failure of global rational commensuration of H to a finite set of primes, under the stated full-commensurator and local unboundedness assumptions. No solution to NIU is claimed.
