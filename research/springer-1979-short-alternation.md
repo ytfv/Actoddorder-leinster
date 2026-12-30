@@ -114,6 +114,39 @@ For $u=\infty$ use $n+1/k$. Two elementary bounds suffice. When $u\le L-\eta/3$,
 
 A nonempty product of these blocks cannot fix both endpoints of $I_n$. This excludes (1) at height $n-1$ and proves the theorem. $\square$
 
+### One fixed group attains height $n$ infinitely often
+
+Let
+
+$$
+T=\operatorname{diag}(1/5,5),\qquad
+B=\begin{pmatrix}1&1\\5&6\end{pmatrix},\qquad J=\langle T,B\rangle.
+$$
+
+This group is free of rank two and purely hyperbolic away from the identity. In the slope coordinate $r=y/x$ its generators act by $r\mapsto25r$ and $r\mapsto6-1/(1+r)$. The second maps the complement of $[-2,-1/2]$ inside $(3,9)$ and its inverse maps the complement of $[3,9]$ inside $(-2,-1/2)$. Every nonzero power of the first moves the union of the two closed intervals off itself. The same strict-interval proof as for $H_n$ applies.
+
+For $j\ge1$ put $D=5^j$, $n=6D^2$ and
+
+$$
+f=T^jB=\frac1D\begin{pmatrix}1&1\\5D^2&6D^2\end{pmatrix}.
+$$
+
+Then $M(f)=M(f^{-1})=n$. Write $W=W_n(1)$ and $P=W^6 f$. In the shifted basis
+
+$$
+V(-n)PV(n)=\begin{pmatrix}1/D&1/D\\-D&0\end{pmatrix},
+\qquad
+V(-n)P^2V(n)=\begin{pmatrix}-1+D^{-2}&D^{-2}\\-1&-1\end{pmatrix}.
+$$
+
+For any determinant-one $X$, the trace of $U(1)XU(1)X^{-1}$ is $2-X_{21}^2$. Thus $WP^2WP^{-2}$ has trace one and sixth power $I$. Expand and cycle the last $W^{-6}$ to the front to get
+
+$$
+\left(W f W^6 f W f^{-1} W^{-6} f^{-1}\right)^6=I.
+$$
+
+This proves $m_J(6\cdot25^j)\le6\cdot25^j$ for every $j\ge1$. Equality holds for all sufficiently large $j$ by Theorem 1b. In particular no improvement from $n-1$ to $n$ in the infinitely-many-slopes test is possible for general fixed groups. As in the preceding examples, $J$ has finite quotients and misses all real elliptics.
+
 ## 2. Relations of polynomial height from a fixed finite set
 
 **Theorem 2.** Assume real density. There is a single finitely generated $F\le H$ such that $m_F(n)<\infty$ for every integer $n$. This uses [Wang, Theorem 1.2](https://hexagonmath.org/2612.02352v1), whose arithmeticity statement was [replayed in Lean](https://github.com/ytfv/Actoddorder-leinster/actions/runs/52698324153).
@@ -196,7 +229,7 @@ $$
 \#E_H(N,B)\ll_H (B+1)\sqrt N.
 $$
 
-If the stabilizer of the line $\mathbb Q(0,1)$ in $H$ is scalar, the bound improves to $O(B+1)$. If all denominators in $H$ are supported on a fixed finite set $T$, another bound is $O_T((B+1)(1+\log N)^{|T|})$.
+If the stabilizer of the line $\mathbb Q(0,1)$ in $H$ is scalar, the bound improves to $O(B+1)$. If all denominators in $H$ are supported on a fixed finite set $T$, another bound for $N$ sufficiently large in terms of $H$ is $O_T((B+1)(1+\log N)^{\max(0,|T|-1)})$.
 
 **Proof.** We may enlarge $H$ to $\{\pm I\}H$. This preserves the absence of nonidentity trace-two elements, since the square of a nonidentity unipotent in characteristic zero is again nonidentity and unipotent.
 
@@ -243,9 +276,13 @@ $$
 
 The second identity follows by comparing the bottom right entries of $V(-s)f'$ and $\operatorname{diag}(D/D',D'/D)V(-s)f$. Write $s=u/v$, $v>0$, and $v\lambda_a=R/Q$ in lowest terms with $Q>0$. This rational is nonzero for $N$ sufficiently large by (4), and $Q\mid D^2$. When $|a|\ge8$, (4) gives $D^2=ad-c\gg N|a|$ and hence $|v\lambda_a|\ll_H1/|a|$. Since $|R|\ge1$, this yields $Q\gg_H1+|a|$, valid also for bounded $a$ by adjusting the constant.
 
-Every such $D$ is a multiple of $\prod_{p^e\parallel Q}p^{\lceil e/2\rceil}\ge\sqrt Q$. Together with (4) this leaves $O_H(\sqrt N)$ choices of $D$ per $a$. Each choice fixes $d$ and then $n=d-a-t$ for each allowed $t$. This proves the bound. $\square$
+Every such $D$ is a multiple of $\prod_{p^e\parallel Q}p^{\lceil e/2\rceil}\ge\sqrt Q$. Together with (4) this leaves $O_H(\sqrt N)$ choices of $D$ per $a$. Each choice fixes $d$ and then $n=d-a-t$ for each allowed $t$. This proves the general bound.
 
-In particular a fixed group without nonidentity unipotents has $m_H(n)>n+o(\sqrt n)$ on a set of natural density one, in the sense that for every prescribed nonnegative $b(n)=o(\sqrt n)$ the exceptions $m_H(n)\le n+b(n)$ have density zero. Apply the theorem with the maximum of $b(n)$ in each dyadic interval and sum. For a finitely generated $H$, use its finite denominator support $T$ to allow any $b(n)=o(n/(1+\log n)^{|T|})$.
+For the sharper finite-prime estimate assume $T$ is nonempty and use the same common $s$ and $\lambda_a$ in the nonscalar case. For each fixed $a$, all $D^2$ lie in $[N/(2\lambda_a),3N/\lambda_a]$ when $N$ is sufficiently large, since $D^2=(d-s)/\lambda_a$ and $N/2\le d-s\le 3N$ by (4). In particular $\lambda_a>0$ if the class occurs. Fix all but one of the prime exponents in $D\le3N$. There are only $O(1)$ possibilities for the final exponent because the upper and lower bounds on $D$ have ratio $\sqrt 6$. This saves one logarithm. If $T$ is empty there is only $D=1$. $\square$
+
+In particular a fixed group without nonidentity unipotents has $m_H(n)>n+o(\sqrt n)$ on a set of natural density one, in the sense that for every prescribed nonnegative $b(n)=o(\sqrt n)$ the exceptions $m_H(n)\le n+b(n)$ have density zero. Apply the theorem with the maximum of $b(n)$ in each dyadic interval and sum. For a finitely generated $H$, use its finite denominator support $T$ to allow any $b(n)=o(n/(1+\log n)^{\max(0,|T|-1)})$.
+
+In particular when only one prime occurs, there are $O(1)$ exceptions per dyadic interval at height $n$, or $O_H(1+\log X)$ in $[1,X]$. The fixed group $J$ of Section 1 with prime $5$ attains order $\log X$ in this cumulative count.
 
 ## 4. What remains in the Springer case
 
@@ -254,7 +291,7 @@ Under the three hypotheses in the subgroup question, Wang's theorem and unbounde
 * Prove $m_H(n)\le n-2$ for one integer $n\ge100000$.
 * Prove $m_H(n)\le n-1$ for infinitely many positive integers $n$.
 * Prove $\#E_H(N,0)/\sqrt N$ is unbounded.
-* For one fixed finitely generated $F\le H$ with finite denominator support $T$, prove $\#E_F(N,0)/(1+\log N)^{|T|}$ is unbounded.
+* For one fixed finitely generated $F\le H$ with finite denominator support $T$, prove $\#E_F(N,0)/(1+\log N)^{\max(0,|T|-1)}$ is unbounded.
 
 Theorem 2a gives a polynomial upper bound for $m_F(n)$ simultaneously for every $n$ for a suitable $F$. The missing implication is a sufficiently small height estimate or some other argument extracting an element of $H$ itself. In particular the arithmeticity of the enlarged groups alone does not establish any of these conditions.
 
