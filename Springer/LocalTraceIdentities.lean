@@ -66,11 +66,24 @@ theorem nilpotent_commutator_trace (N B : M) (t : ℚ)
   rw [traceless_commutator_trace N B t hNt, hNd, hB]
   ring
 
+/-- Scaling the nilpotent part of a determinant-one trace-two matrix. -/
+theorem trace_two_commutator_scaling (A B : M) (t : ℚ)
+    (hAt : A.trace = 2) (hAd : A.det = 1) (hB : B.det = 1) :
+    ((1 + t • (A - 1)) * B * (1 - t • (A - 1)) * adjugate B).trace =
+      2 + t ^ 2 * ((A - 1) * B).trace ^ 2 := by
+  apply nilpotent_commutator_trace
+  · simp [Matrix.trace, Matrix.diag, Fin.sum_univ_two] at hAt ⊢
+    linarith
+  · simp [Matrix.det_fin_two, Matrix.trace, Matrix.diag, Fin.sum_univ_two] at hAd hAt ⊢
+    linear_combination hAd - hAt
+  · exact hB
+
 #print axioms anticommutator
 #print axioms cayley_hamilton
 #print axioms upper_trace_delta
 #print axioms upper_commutator_trace
 #print axioms traceless_commutator_trace
 #print axioms nilpotent_commutator_trace
+#print axioms trace_two_commutator_scaling
 
 end Springer.LocalTraceIdentities
