@@ -34,6 +34,20 @@ They have the witness x in the unipotent-free group K. Every solution X∈SL₂(
 
 Thus finite existential pinning, even by just two elementary group equations with all constants and witnesses in an unipotent-free split rational matrix group, can introduce a completely new denominator prime. This disproves the naive invariant that definable/algebraic closure of an integral nonabelian core remains integral. The core above depends on p; it does not establish infinite definable closure of one fixed core.
 
+### The same example with no integral infinite-order traces
+
+Choose another prime q≠p and replace A₀ by
+
+    A₀=[[0,-1],[1,t]],  t=(lp−q^r)/q^r,
+
+where r≥1 and q∤l. Then A₀ lies in SL₂(Z[1/q]), is still order three mod p, and |t|_q=q^r>1, hence it acts hyperbolically on the q-adic Bruhat–Tits tree. The same D,x,a construction gives x with a new denominator p while a remains p-integral.
+
+Choose B₀ in SL₂(Z[1/q]) hyperbolic at q with its two q-adic fixed ends distinct from those of D A₀ D⁻¹. For example an integral conjugate of diag(q,q⁻¹) can be chosen with the required pair of rational fixed points. Take n large and divisible by the order of B₀ modulo p², and m large with m≡1 mod 3. The same b,c then belong to SL₂(Z[1/q]); the conjugation check works over Z[1/q] because p remains distinct from q.
+
+By the standard tree ping-pong construction, sufficiently large powers of two hyperbolic tree automorphisms with disjoint pairs of fixed ends generate a Schottky group: every nonidentity element, conjugate to a cyclically reduced word, is hyperbolic. Equivalently all nonidentity elements of <x,b> now have trace of q-adic absolute value greater than one. This is a discrete free q-adic subgroup and, in particular, it has no integral infinite-order traces.
+
+The very same two equations over F={a,b,c} uniquely force the non-p-integral x. Thus denominator preservation fails **even in the no-integral-trace/finite-adelic-discrete branch**. Again this construction does not fix F while adding infinitely many primes.
+
 ## 2. A restricted closure process does preserve almost-all-prime integrality
 
 Let Γ≤SL₂(Q) be finitely generated and Zariski dense. By strong approximation for SL₂, there is a finite set S such that Γ≤SL₂(Z_p) and its closure there equals SL₂(Z_p) for every p∉S.
