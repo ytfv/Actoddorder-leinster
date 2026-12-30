@@ -2802,3 +2802,158 @@ theorem quotient_iff_small_power (h : SpringerProperty G) {ρ : G →* CM 2} (hi
 #print axioms quotient_iff_small_power
 end
 end Springer
+
+namespace Springer.Powers
+open Matrix
+noncomputable section
+variable {G : Type*} [Group G]
+
+/-!
+## Symmetric powers without an assumption about unipotents
+
+Use the element with infinitely many distinct traces of successive squares.
+In an eigenbasis the ratios of the diagonal entries are pairwise distinct,
+so Vandermonde interpolation separates the weight spaces.
+-/
+
+lemma conjugate_irred {ρ τ : G →* CM 2} (hi : Irred ρ) (e : Equivalent ρ τ) :
+    Irred τ := by
+  obtain ⟨P,Q,hp,hq,eq⟩ := e
+  intro v b hv hb
+  have hv' : Q *ᵥ v ≠ 0 := by
+    intro ez
+    have he := congrArg (P *ᵥ ·) ez
+    rw [Matrix.mulVec_mulVec, hp, Matrix.one_mulVec, Matrix.mulVec_zero] at he
+    exact hv he
+  have hb' : b ᵥ* P ≠ 0 := by
+    intro ez
+    have he := congrArg (· ᵥ* Q) ez
+    rw [Matrix.vecMul_vecMul, hp, Matrix.vecMul_one, Matrix.zero_vecMul] at he
+    exact hb he
+  obtain ⟨g,hg⟩ := hi _ _ hv' hb'
+  refine ⟨g, ?_⟩
+  change b ⬝ᵥ (τ g *ᵥ v) ≠ 0
+  rw [eq, ← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec, Matrix.dotProduct_mulVec]
+  exact hg
+
+def diag2 (a b : ℂ) : CM 2 := !![a,0;0,b]
+
+lemma diagonalize (X : CM 2) (hd : X.det = 1) (ht : X.trace ^ 2 ≠ 4) :
+    ∃ (P : CM 2) (a b : ℂ), IsUnit P.det ∧ a*b = 1 ∧ X*P = P*diag2 a b := by
+  obtain ⟨d,hd'⟩ := IsAlgClosed.exists_pow_nat_eq (X.trace^2 - 4) zero_lt_two
+  have dd : d ≠ 0 := by
+    intro ez
+    apply ht
+    rw [ez, zero_pow (by decide : 2 ≠ 0)] at hd'
+    exact sub_eq_zero.mp hd'.symm
+  let a := (X.trace+d)/2
+  let b := (X.trace-d)/2
+  have ab : a*b = 1 := by dsimp [a,b]; linear_combination -hd'/4
+  have dif : b-a ≠ 0 := by
+    intro e
+    apply dd
+    dsimp only [a,b] at e
+    linear_combination -e
+  have tr : X 0 0 + X 1 1 = a+b := by
+    simp [a,b,Matrix.trace,Matrix.diag,Fin.sum_univ_two]; ring
+  rw [Matrix.det_fin_two] at hd
+  have cyc : ∃ r s : ℂ,
+      (X 0 0*r + X 0 1*s)*s - (X 1 0*r + X 1 1*s)*r ≠ 0 := by
+    by_contra! bad
+    have e₁ := bad 1 0
+    have e₂ := bad 0 1
+    have e₃ := bad 1 1
+    simp at e₁ e₂
+    simp [e₁,e₂] at e₃
+    have he : X 0 0 = X 1 1 := sub_eq_zero.mp e₃
+    apply ht
+    simp [Matrix.trace, Matrix.diag, Fin.sum_univ_two, he]
+    rw [e₁, e₂, he] at hd
+    linear_combination 4*hd
+  obtain ⟨r,s,hrs⟩ := cyc
+  let u := X 0 0*r + X 0 1*s
+  let v := X 1 0*r + X 1 1*s
+  let P : CM 2 := !![u-b*r,u-a*r; v-b*s,v-a*s]
+  have hp : P.det = (b-a)*(u*s-v*r) := by simp [P,Matrix.det_fin_two]; ring
+  refine ⟨P,a,b,isUnit_iff_ne_zero.mpr (by rw [hp]; exact mul_ne_zero dif hrs), ab, ?_⟩
+  have hu : X 0 0*u + X 0 1*v = (a+b)*u - r := by
+    rw [← tr]
+    dsimp only [u,v]
+    linear_combination -r*hd
+  have hv : X 1 0*u + X 1 1*v = (a+b)*v - s := by
+    rw [← tr]
+    dsimp only [u,v]
+    linear_combination -s*hd
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [P,diag2,Matrix.mul_apply,Fin.sum_univ_two]
+  · dsimp only [u,v] at hu ⊢
+    linear_combination hu + r*ab
+  · dsimp only [u,v] at hu ⊢
+    linear_combination hu + r*ab
+  · dsimp only [u,v] at hv ⊢
+    linear_combination hv + s*ab
+  · dsimp only [u,v] at hv ⊢
+    linear_combination hv + s*ab
+
+lemma diag_pow (a b : ℂ) (m : ℕ) : diag2 a b ^ m = diag2 (a^m) (b^m) := by
+  induction m with
+  | zero =>
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [diag2]
+  | succ m ih =>
+    rw [pow_succ, ih]
+    ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp [diag2, Matrix.mul_apply, Fin.sum_univ_two, pow_succ]
+
+structure Samples (τ : G →* CM 2) where
+  g : ℕ → G
+  r : ℕ → ℂ
+  b : ℕ → ℂ
+  nz : ∀ i, b i ≠ 0
+  inj : Function.Injective r
+  diag : ∀ i, τ (g i) = diag2 (r i * b i) (b i)
+
+theorem samples (h : SpringerProperty G) {ρ : G →* CM 2} (hi : Irred ρ) :
+    ∃ τ : G →* CM 2, Equivalent ρ τ ∧ Irred τ ∧ Nonempty (Samples τ) := by
+  obtain ⟨x, hinj⟩ := infinite_traces h hi
+  have disc : (ρ x).trace ^ 2 ≠ 4 := by
+    intro he
+    have e : (ρ (x ^ 2)).trace = 2 := by
+      rw [map_pow, pow_trace_two _ (det_one h ρ _), he]; norm_num
+    have e' : (ρ (x ^ 2 ^ 2)).trace = 2 := by
+      rw [show (2:ℕ)^2 = 2*2 from rfl, pow_mul, map_pow ρ _ 2,
+        pow_trace_two _ (det_one h ρ _), e]; norm_num
+    exact (by decide : (1 : ℕ) ≠ 2) (hinj (e.trans e'.symm))
+  obtain ⟨P,a,b,hp,hab,hX⟩ := diagonalize _ (det_one h ρ x) disc
+  let τ := conjugated ρ P hp
+  have he : Equivalent ρ τ :=
+    ⟨P⁻¹,P, Matrix.nonsing_inv_mul _ hp, Matrix.mul_nonsing_inv _ hp, fun _ => rfl⟩
+  have ex : τ x = diag2 a b := by
+    change P⁻¹ * ρ x * P = _
+    rw [mul_assoc, hX, ← mul_assoc, Matrix.nonsing_inv_mul _ hp, one_mul]
+  let g (i : ℕ) := x ^ (2^i)
+  let r (i : ℕ) := (a^(2^i))^2
+  have hj (i : ℕ) : a^(2^i) * b^(2^i) = 1 := by rw [← mul_pow, hab, one_pow]
+  have tr (i : ℕ) : (ρ (x ^ (2 ^ (i+1)))).trace = r i + (r i)⁻¹ := by
+    have eb : b^(2^i) = (a^(2^i))⁻¹ := (inv_eq_of_mul_eq_one_right (hj i)).symm
+    rw [← he.trace_eq, map_pow, ex, diag_pow, pow_succ, pow_mul, pow_mul, eb]
+    simp [Matrix.trace, Matrix.diag, Fin.sum_univ_two, diag2, r, inv_pow]
+  refine ⟨τ, he, conjugate_irred hi he,
+    ⟨⟨g,r,fun i => b^(2^i), fun i => by intro hez; simpa [hez] using hj i, ?_, ?_⟩⟩⟩
+  · intro i j hij
+    apply Nat.succ.inj
+    apply hinj
+    rw [tr, tr, hij]
+  · intro i
+    have E : r i * b^(2^i) = a^(2^i) := by
+      dsimp only [r]
+      rw [pow_two, mul_assoc, hj, mul_one]
+    rw [E]
+    dsimp only [g]
+    rw [map_pow, ex, diag_pow]
+
+#print axioms samples
+end
+end Springer.Powers
