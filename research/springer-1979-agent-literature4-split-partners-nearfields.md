@@ -1,0 +1,29 @@
+# Split rational partner orbits, independent nonsplit fields, and a nearfield case
+
+Actual hypothetical H <= SL2(Q) from the Springer hypothesis: perfect, no finite quotients, dense at every local place. NIU means no nonidentity unipotents. The following are direct structural consequences/conditional reductions, not a solution.
+
+## Split stabilizer partner dichotomy
+
+Let h in H be noncentral with a rational eigenline x. Under NIU h is regular semisimple and its other eigenline y is rational. H_x is abelian (triangular commutators are unipotent), hence all its elements preserve y; H_y=H_x by the same argument. Thus the map sending a split-stabilized rational line to its unique partner is an H-equivariant fixed-point-free involution on the set of such lines. It pairs H-orbits, possibly with an orbit paired to itself.
+
+If y belongs to H.x, choose g with g.x=y. Equivariance of the partner map implies g.y=x. In the rational eigenbasis (x,y), g has zero diagonal and determinant one, giving g²=-I. Thus -I lies in H. In particular if -I is absent and H is transitive on P¹(Q), every noncentral element has nonsplit characteristic polynomial (under NIU). More generally if an integral λ in Λ=H∩SL2(Z) maps x to y, its square is -I; there is at most one such λ modulo ±I, because two differ by an element of Λ_x, which has rational eigenvalues and integral characteristic polynomial and hence eigenvalues ±1 only, so is scalar under NIU.
+
+The partner graph on any such rational orbit is dense in each local space of ordered distinct pairs (as established in the earlier permutation-rank note). Consequently the partner map cannot be continuous on that orbit in the inherited single-place topology. Continuity of h -> h.y on H does not imply continuity of x'=h.x -> h.y on the orbit with inherited projective topology: the quotient topology can be strictly finer. No representation-uniqueness argument establishing the missing continuity or integral partner was found.
+
+## Infinitely many independent nonsplit fields
+
+For g in H write Δ(g)=tr(g)^2−4. The subset of nonzero discriminants spans an infinite-dimensional subgroup of Q×/Q×², even with only the individual-place density hypotheses.
+
+Indeed, fix any odd prime q. The local determinant-one companion matrix with trace 2+q has Δ=q(4+q), of q-valuation 1. This valuation condition is open in SL2(Q_q). Density gives an h in H with v_q(Δ(h))=1. Recursively choose q outside the numerator/denominator prime supports of all previous Δ(h_i), then choose such an h. The odd valuation at the new prime guarantees that [Δ(h)] is not in the span of the previous squareclasses. No Chebotarev theorem or joint density is necessary.
+
+In particular no finite collection of quadratic fields can contain the eigenvalues of every noncentral element. However this does not produce a homomorphic quadratic character: for infinite-order h with nonzero trace and nonsquare Δ, Δ(h²)=tr(h)²Δ(h) has the same nontrivial squareclass, whereas the square of a character with squareclass target would be trivial. Galois conjugation on eigenvalues also fixes all rational traces, so that operation alone yields no second irreducible representation.
+
+## A nearfield consequence in the projectively regular case
+
+Assume in addition that every noncentral h has nonsplit characteristic polynomial and H acts transitively on P¹(Q). Set C=Q×H <= GL2(Q), adjoining all scalar matrices. C is transitive on Q²\{0}: first map the line, then rescale. It is free there: if a scalar multiple of h fixes a nonzero vector, h has a rational eigenline, hence is scalar, and the multiple must be identity. Fix e_1. For each nonzero x let A_x in C be the unique transform with A_x e_1=x. Define x*y=A_x y, with zero absorbing. Then A_{x*y}=A_x A_y for nonzero x,y, so multiplication is associative, the nonzeros form a group, and left distributivity is linearity. This gives a nearfield with additive group Q² and multiplicative group C.
+
+Its multiplicative commutator subgroup equals H, since adjoined scalars are central and H is perfect. Thus this nearfield cannot be Dickson: in a Dickson nearfield the additive group is the additive group of an underlying associative division ring D, and the multiplicative group embeds in D×⋊Aut(D). Here D has rational dimension 2 (the additive group Q² determines its Q-vector space structure), hence D is a quadratic field: a nonrational element generates its entire two-dimensional algebra. Its semilinear group is solvable, contradicting the nontrivial perfect subgroup H. Therefore any actual projectively regular nonsplit counterexample under consideration would give a wild nearfield of dimension two with perfect multiplicative derived group.
+
+This is not ruled out merely by the hypotheses on the dimension or sharp transitivity. T. Grundhöfer, *Free products and wild nearfields à la B. H. Neumann and Hans Zassenhaus*, Forum Math. 26 (2014), 1919–1931, DOI https://doi.org/10.1515/forum-2012-0065, primary publisher issue https://www.degruyterbrill.com/journal/key/form/26/6/html, explicitly constructs sharply transitive subgroups of PSL2(Z) on P¹(Q). These have no nontrivial elements fixing rational lines, and their preimages in SL2(Z) (plus rational scalars) give such rank-two regular linear groups. They are not counterexamples to the Springer hypothesis: they are integral/projectively virtually free, and the nontrivial projective group has finite quotients. Thus no argument relying only on the existence of a rank-two rational nearfield, nor on sharp transitivity on rational lines, suffices to rule out the nonsplit case. The unanswered extra conditions here are transitivity from full uniqueness and exclusion of wild nearfields with the stipulated perfect derived group.
+
+No new unipotent construction or proof of 19.79.
