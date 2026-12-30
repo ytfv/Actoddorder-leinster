@@ -394,14 +394,18 @@ lemma projective_nonzero (A B C E t : ℚ) (det : A*E-B*C = 1)
   have b := left_ne_zero_of_mul p.ne'
   have a := right_ne_zero_of_mul p.ne'
   have e : (C+E*t)/(A+B*t) = E/B - 1/(B*(A+B*t)) := by
-    field_simp
+    apply (div_eq_iff a).mpr
+    apply mul_left_cancel₀ b
+    rw [show B*((E/B-1/(B*(A+B*t)))*(A+B*t)) =
+      (E/B-1/(B*(A+B*t)))*(B*(A+B*t)) by ring, sub_mul,
+      div_mul_cancel₀ _ p.ne', ← mul_assoc, div_mul_cancel₀ _ b]
     linear_combination -det
   have q : (C+E*t)/(A+B*t) < -2 := by
     rw [e]
     exact lt_of_lt_of_le (sub_lt_self _ (one_div_pos.mpr p)) le
   have ne := ne_of_lt (show (C+E*t)/(A+B*t) < 0 by linarith)
   refine ⟨fun h => ne (by rw [h,zero_div]),?_⟩
-  rw [← one_div_div]
+  rw [show (A+B*t)/(C+E*t) = 1/((C+E*t)/(A+B*t)) by rw [one_div_div]]
   constructor
   · apply (le_div_iff_of_neg (by linarith : (C+E*t)/(A+B*t) < 0)).mpr
     linarith
@@ -448,8 +452,8 @@ lemma signed_bounds (n D a b d t : ℚ) (hn : 100000 ≤ n) (dp : 0 < D)
     have bp : b/D < 0 := div_neg_of_neg_of_pos (by linarith) dp
     constructor
     · apply mul_pos_of_neg_of_neg bp
-      apply (mul_neg_iff_of_pos_left dp).mp
-      rw [e]
+      apply lt_of_mul_lt_mul_left _ dp.le
+      rw [e,mul_zero]
       nlinarith [mul_nonneg (show 0 ≤ -b-1 by linarith) (show 0 ≤ n+t by linarith)]
     · apply (div_le_iff_of_neg bp).mpr
       apply le_of_mul_le_mul_left _ dp
@@ -471,7 +475,9 @@ lemma projective_estimate (n : ℤ) (hn : 100000 ≤ n) (f : S)
   have dp : 0 < (D:ℚ) := by exact_mod_cast p
   have na : |(a:ℚ)| ≤ (n:ℚ)-2 := by linarith
   have nd : |(d:ℚ)| ≤ (n:ℚ)-2 := by linarith
-  have e₀ : shift n f 0 1 = f 0 1 := by simp [shift,V,coord]
+  have e₀ : shift n f 0 1 = f 0 1 := by
+    simp only [shift,coord]
+    simp [V]
   obtain ⟨e₁,e₂,e₃⟩ := shift_entries (n:ℚ) f
   dsimp only
   by_cases z : f 0 1 = 0
@@ -554,15 +560,15 @@ lemma interval_step (g h : S) (k : ℤ) (hk : k ≠ 0) (hh : h 0 0 ≠ 0)
   have f : (g*h) 0 0 = X*h 0 0 := by
     rw [coord]
     dsimp only [X,t]
-    field_simp <;> ring
+    field_simp
   have e : (g*h) 1 0 = Y*h 0 0 := by
     rw [coord]
     dsimp only [Y,t]
-    field_simp <;> ring
+    field_simp
   have a : (U k * g * h) 0 0 = (X/Y+k)*(Y*h 0 0) := by
     rw [mul_assoc,coord,f,e]
     simp [U]
-    field_simp <;> ring
+    field_simp
   have b : (U k * g * h) 1 0 = Y*h 0 0 := by
     rw [mul_assoc,coord,e]
     simp [U]
@@ -590,7 +596,9 @@ theorem of_interval_relation (H : Subgroup S) (n : ℤ) (hn : 100000 ≤ n)
   have all (l' : List (ℤ × S)) (v : ∀ w ∈ l', Admissible H (32*((n:ℚ)-2)) w) :
       InInterval ((l'.map (block n)).prod * V 3) 3 := by
     induction l' with
-    | nil => norm_num [InInterval,V]
+    | nil =>
+      rw [List.map_nil,List.prod_nil,one_mul]
+      norm_num [InInterval,V]
     | cons w l' ih =>
       rw [List.map_cons,List.prod_cons,mul_assoc]
       obtain ⟨e,t,u⟩ := step w (v w (by simp)) _
