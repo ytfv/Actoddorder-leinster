@@ -85,3 +85,42 @@ When there are at least two primes in S, this endpoint correspondence is an intr
 ## Status
 
 These lemmas are unconditional under the stated finite-adelically discrete NIU assumptions, using standard strong approximation/topological simplicity. They do not prove character variation or unipotent existence. Specifically: no contradiction follows from unbounded complementary commensuration index, and no continuous boundary comparison has been derived from full Springer uniqueness. Wang's independently verified single-U bridge is unaffected.
+
+## 5. Uniform p-orbit sparsity on every complementary Cartan coset
+
+An independent strengthening ignores *all* archimedean size bounds. Suppose A\T_p is infinite (as in the minimal-support branch once the rank-one arithmetic-lattice obstruction has excluded finite quotient; see `springer-1979-agent-literature2-padic-gs.md`, 82fcf351fde315ac516fa0481572a61c6f4fa8ad). Then for a fixed base vertex o in T_p,
+
+sup over w∈T_p of |Ao∩B(w,R)| / |B(w,R)| → 0 as R→∞.
+
+Proof works for every discrete group of tree automorphisms with uniformly bounded finite vertex stabilizers and infinite quotient. Let p+1 be the regular tree degree, Y=A\T_p its quotient vertex set, and μ(y)=1/|Stab_A(ỹ)| (well-defined on orbit representatives). In our rational determinant-one group, finite stabilizers have order ≤6, so 1/6≤μ(y)≤1. Define the normalized adjacency operator P on ℓ²(Y,μ) by averaging the p+1 neighbors in the tree, counted with multiplicity in the quotient. Orbit-edge counting gives detailed balance μ(y)P(y,z)=μ(z)P(z,y); P is a selfadjoint Markov contraction.
+
+For n≥0 let S_n be spherical averaging over all vertices exactly distance n from a lift. These bounded operators on ℓ²(Y,μ) satisfy the exact tree relation
+
+S_0=I, S_1=P,  S_(n+1)=((p+1)/p)P S_n−(1/p)S_(n−1)  (n≥1).
+
+They are polynomials s_n(P), selfadjoint and Markov (row sums 1, reversible); hence contractions. The characteristic roots for the scalar recurrence satisfy p r²−(p+1)t r+1=0. For every |t|<1 both have modulus strictly less than 1 (for nonreal roots modulus p^(−1/2); for real roots this also follows from the boundary values at t=±1). Thus s_n(t)→0 for |t|<1, including repeated-root cases. On the spectrum of P, |s_n|≤1 by the operator contraction property.
+
+The eigenspaces of P at ±1 vanish in ℓ²(Y,μ). Indeed the usual Dirichlet forms for I±P force f(y)=∓f(z) (with the corresponding sign) along each edge when the form is zero, so |f| constant on connected Y. Since μ(Y)=∞, f=0. By spectral theorem and dominated convergence S_n→0 strongly. Take f=1 at the fixed orbit Ao and 0 elsewhere. For every y,
+
+|S_n f(y)|≤μ(y)^(−1/2)||S_n f||₂≤√6||S_n f||₂→0
+
+uniformly in y, proving uniform sphere sparsity. Averaging spheres to balls gives uniform ball sparsity (bounded finite initial radii contribute a vanishing fraction as the ball grows).
+
+Since A has uniformly bounded vertex stabilizers, this is also a counting estimate for group elements: uniformly in h∈H,
+
+|{a∈A : ||h a||_p≤p^n}| = o(p^(2n)).
+
+Indeed ||h a||_p≤p^n means the vertex a o belongs to B(h^(-1)o,2n), and each visited orbit point has at most 6 preimages. The little-o is independent of the moving center h.
+
+By complementary density, H/A is all complementary adelic cosets. There are exactly
+
+N(d)=d² ∏_{q|d}(1+1/q)
+
+with a given complementary denominator d coprime to the primes in S (section 2). Their number for d≤T is O(T³) by expansion over squarefree divisors. Consequently
+
+**|{h∈H : D_out(h)≤T, ||h||_p≤p^n}| = o(p^(2n)) O(T³)**
+
+as n→∞, with the little-o independent of T≥1.
+
+This imposes uniform tree-orbit sparsity in every complementary Cartan coset, not just sparsity on an average or a fixed archimedean compact. It is consistent with the hypothesized density of each local projection: extreme escape through the other denominators can supply every real or p-adic neighborhood without a positive proportion of this box. No lower bound contradicting it has been derived from Springer uniqueness. In particular this is not a replacement for rank-one p-adic Greenberg–Shalom. Note also that the projection of H to the restricted product containing p and all primes outside S is discrete: the preimage of its complementary standard compact is A, which is p-discrete. Thus all but one of the primes in the minimal support may be deleted without losing finite-adelic discreteness, but the remaining restricted product can still involve arbitrarily many primes.
+
