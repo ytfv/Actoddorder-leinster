@@ -571,3 +571,45 @@ Homogenize f to q(g)=lim_n f(g^n)/n. This is a homogeneous conjugacy-invariant q
 If x∈G satisfies x conjugate to x⁴, its Bass–Serre translation length is equal to four times itself, hence zero; in this inversion-free simplicial tree action x is elliptic. Therefore q vanishes on x and all its signed conjugates. A product of at most eight such conjugates has absolute q-value ≤7·60=420, so cannot be h. Thus even the first conjugacy equation plus the bounded product witness fails for this h in G, although π(h) has a solution in S and the complete representation categories agree.
 
 The amalgam G is not faithfully represented in dimension two (indeed no finite-dimensional representation separates the two copies of s∈S∖J). This is an exact countermodel to a purely category-level argument retaining no-finite-quotient status and noncentral natural image of h, but not the crucial faithful rational rank-two subgroup hypothesis. It does not settle Springer or word-equation transfer for a subgroup satisfying that full hypothesis.
+
+## 22. Homogeneous quasimorphisms, local-tree actions, and limits of finite-dimensional linearization
+
+Write q:H→R for a homogeneous quasimorphism, with defect
+[
+D(q)=\sup_{g,h}|q(gh)-q(g)-q(h)|.
+]
+It is conjugacy invariant and antisymmetric. The Springer hypothesis on faithful rational H implies no nontrivial finite-dimensional unitary representations (nontrivial symmetric powers detect some hyperbolic element by eigenvalues off the unit circle), and even no nontrivial finite-dimensional projective unitary representations, since PU(d) has a faithful finite-dimensional unitary adjoint representation.
+
+### Scalar approximate representations do not imply exact ones
+
+If q(h₀)≠0, then
+[
+\phi_t(h)=e^{itq(h)}
+]
+is an approximate U(1) representation of uniform multiplicative defect at most |t|D(q). As t→0, its uniform distance from the trivial character tends to 2 (choose powers h₀^n with t n q(h₀) approaching π modulo 2π). Since H is perfect, no other exact U(1) character exists. Hence a nonzero homogeneous quasimorphism obstructs even dimension-one uniform Ulam stability. But uniqueness of exact representations does not imply such stability: the full-category/nonfaithful amalgam G from Section 21 already has a nonzero homogeneous quasimorphism while all finite-dimensional representations factor through S. Also representation-superrigid cocompact lattices in Sp(n,1) (n≥2) are hyperbolic and admit nontrivial homogeneous quasimorphisms, so ordinary representation rigidity is not by itself a stability assertion.
+
+Conversely, if a perfect group has commutator width W<∞, then an ε-approximate normalized U(1) representation is uniformly within 6W ε of trivial: a commutator image is within 5ε of 1 (two inverse errors and three multiplicativity errors), and multiply at most W such images. Bounded normal generation by a fixed nontrivial element of a perfect group implies bounded commutator width, since that element is a finite product of commutators and every conjugate has the same bound. Neither bound follows from the Springfield representation condition by any argument here.
+
+### Dense local-tree actions cannot supply ordinary segment-counting quasimorphisms
+
+For actual hypothesized H, its projection to each SL₂(Q_p) is dense; the stabilizer of every finite oriented geodesic segment in the Bruhat–Tits tree is open. Hence H has exactly the same orbits on such segments as SL₂(Q_p). These are classified by segment length and initial vertex type (SL₂ preserves the two types). For even length the reversal belongs to the same orbit, so signed counting cancels identically. For odd length the reverse orbit differs only in initial parity; along any geodesic the two parity counts differ by at most one, including maximal disjoint-occurrence variants. Thus the ordinary orbit-counting tree quasimorphisms are bounded and homogenize to zero. The dense action also has infinite vertex/edge stabilizers (open compact local stabilizers intersect the dense H infinitely), hence no WPD elements. A nontrivial q cannot be obtained by applying these usual single-tree constructions blindly.
+
+Furthermore any homogeneous q locally bounded at identity in the topology induced by a dense local projection extends to the local closure continuously. To see this, for g_n→g and fixed N compare g_n^N g_m^(−N) near identity; local bound B and defect give N|q(g_n)−q(g_m)|≤B+D(q) for large n,m, then let N→∞. This gives well-defined extension with the same homogeneity/defect, continuous by the same estimate. SL₂(R) and SL₂(Q_p) have bounded commutator width (at most four elementary unipotent factors, each a commutator by a diagonal scalar with square not 1), hence every homogeneous q there is zero. Thus a nonzero q on H must be unbounded in every local neighborhood of identity.
+
+If H is additionally dense in the finite adèles, put Γ=H∩SL₂(Z), dense in the compact open K_f=∏SL₂(Z_p). Every h^(−n) lies in K_f h^n K_f by local Cartan double cosets. Density of Γ and openness of right-coset stabilizers give h^(−n)∈Γ h^n Γ: choose γ₁∈Γ with γ₁ h^n K_f=h^(−n)K_f; the remaining factor belongs to H∩K_f=Γ. If q|Γ=0, this yields 2n|q(h)|≤2D(q), hence q=0. So restriction of homogeneous quasimorphisms to Γ is injective under this density hypothesis. In particular the integral free/cusp-free intersection, not a direct finite-place counting function, is where a prospective nontrivial q would need genuine new input. This does not prove q|Γ=0.
+
+### Exact and quantitative obstruction to finite-dimensional increment linearization
+
+For a homogeneous q define its bounded translation increments T_h(g)=q(gh)−q(g). They satisfy ∥T_h−q(h)1∥∞≤D(q), and right translation R_k obeys
+[
+R_kT_h=T_{kh}-T_k.
+]
+If W=span{1,T_h:h∈H} is finite-dimensional, translations restrict to sup-norm isometries of W and hence form a relatively compact linear group. Averaging evaluation at the identity over its compact closure gives an invariant norm-one functional Λ on W with Λ(1)=1. Then ℓ(h)=Λ(T_h) satisfies ℓ(kh)=ℓ(k)+ℓ(h) and |ℓ(h)−q(h)|≤D(q); homogeneity implies ℓ=q. Thus a genuinely nonadditive homogeneous q necessarily has infinite-dimensional translation-increment span. A finite-dimensional invariant span would give a genuine unitary representation (average an inner product), but in fact its existence forces q to be a homomorphism; for perfect H this means zero.
+
+More generally let WAP(H) be the weakly almost periodic functions, with its canonical translation-invariant mean (Ryll-Nardzewski). If every T_h belongs to WAP(H), the identical argument makes q additive. Quantitatively set ε=sup_h dist∞(T_h,WAP(H)). Extend the norm-one invariant mean to a norm-one functional on ℓ∞(H) by Hahn–Banach. Its translation discrepancy on T_h is at most 2ε, by approximation with WAP functions. The functional ℓ(h) on T_h therefore has defect≤2ε and |ℓ−q|≤D(q); its homogenization is q, hence D(q)≤4ε. Consequently some translation increment stays at uniform distance at least D(q)/4 from WAP(H), and a fortiori from the uniform closure of finite-dimensional unitary matrix coefficients. If q(h₀)=1 and h₀ is a product of k commutators, homogeneity and conjugacy invariance give 1≤(2k−1)D(q), so the separation lower bound is at least 1/[4(2k−1)]. This is a precise obstruction to promoting q by finite-dimensional coefficient linearization, even approximately.
+
+### Concrete rational obstruction to uniform robust detection solely from q
+
+Fix a rank-two rational integral Schottky subgroup F≤SL₂(Z), hence NIU. Thom's almost-law theorem ([arXiv:1508.06021](https://arxiv.org/abs/1508.06021)) supplies nontrivial words w_N whose evaluations are uniformly ε_N-close to identity in the compact Lie group ∏_{d≤N}U(d), with ε_N→0. Set h_N=w_N(A,B)≠1 in the fixed rational free group. There are homogeneous quasimorphisms q_N with q_N(h_N)=1 and uniformly bounded defect: write h_N as a conjugate of a positive power of a cyclically reduced root u, count maximal disjoint occurrences of u minus u⁻¹ in reduced words (Brooks counting), and homogenize. Under concatenation each individual maximal count changes from the sum by at most one crossing occurrence; splitting off inverse cancellations shows the signed count has defect≤6 and homogenization ≤12 (a larger absolute bound would also suffice). In u^m the inverse pattern cannot occur cyclically, since no nontrivial free-group element is conjugate to its inverse; the homogeneous value on u is 1. Divide by the root exponent to normalize.
+
+Nevertheless every exact unitary representation of F of dimension≤N sends h_N within ε_N of identity. Thus neither a uniform dimension bound nor positive uniform separation from identity follows solely from q(h_N)=1 and a uniform defect bound, even in a fixed actual rational NIU Schottky group. Exact low-dimensional detection may still exist with arbitrarily weak separation. The h_N vary here, so this example does not exclude a bound depending on a fixed rational h. It exposes why direct-limit compactness needs robust **exact** detection, not merely quasimorphisms or approximate representations.
