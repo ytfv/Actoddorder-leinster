@@ -51,3 +51,54 @@ For the claimed functional-graph presentation apply this theorem to the successi
 ## Scope and remaining gap
 
 This extension excludes arbitrary infinite overlapping direct commutator chains, including those with unbounded denominator valuations and signed relations. It does NOT follow from perfectness that such a chain exists through a prescribed element. Perfectness gives finite products of commutators with arbitrary factors, not the exact overlap A_i=[A_{i+1},A_{i+2}] with one shared factor at each next level. Even SL₂(Q) itself is perfect and cannot contain such a nontrivial chain, so a generic perfectness-only implication would be false. The missing bridge would have to exploit the no-unipotent assumption or the full irreducible-representation uniqueness hypothesis in a new way.
+
+
+## Arbitrary nonzero output commutator powers
+
+The stronger theorem remains true when A_i is an arbitrary integer power m_i of the signed/swapped commutator, optionally conjugated by a power of A_{i+1}. This extends the finite cyclic powered calculation of research/springer-1979-agent-counterexample.md commit 96f393513a6b276dbcd72d781bb887e1ab38bbb5 to infinite rays.
+
+For each i let D_i be the underlying commutator, d_i=tr D_i, x_i=tr A_i, y_i=d_i−2, and E_i=|m_i|. The groups K_i=⟨A_i,A_{i+1}⟩ are again ascending since A_i is a word in the next pair; K=∪K_i is perfect because powers of commutators and their conjugates are in the derived subgroup. If zero exponents occur infinitely, A_i=I infinitely, and the relation propagates identity backwards, proving all A_i trivial. Otherwise discard a finite prefix containing all zero exponents, without changing K.
+
+Define f_m(d) by D^m=f_m(d)D−f_{m−1}(d)I for determinant-one D; f_0=0,f_1=1,f_{m+1}=d f_m−f_{m−1}, and f_{−m}=−f_m. For m>0 this is a monic polynomial of degree m−1. Set f_i=f_{m_i}(d_i), u_i=y_i f_i², and t_i=f_{m_i+1}(d_i)−f_{m_i}(d_i). The trace x_i is monic of degree E_i in d_i. Direct eigenvalue calculation followed by polynomial continuation yields
+
+x_i²−4=(d_i+2)u_i,   t_i²−x_i t_i+1=−u_i.                                  (3)
+
+For example eigenvalues λ,λ⁻¹ give x=λ^m+λ^−m and t=(λ^{m+1}+λ^−m)/(λ+1); the two identities follow immediately from f_m=(λ^m−λ^−m)/(λ−λ⁻¹). Continuation covers λ=±1 as well.
+
+The adjacent product trace tr(A_i A_{i+1}) is either x_{i+1}t_i or x_{i+1}(x_i−t_i): for unsigned commutator with A_{i+1} first it is the former by D^m expansion and tr(DA_{i+1})=(d−1)x_{i+1}; with second it is the latter by tr(DA_{i+1})=x_{i+1}. Inverting inputs swaps the options as necessary by the inverse trace identity; conjugating the output by the adjacent factor leaves the trace unchanged. Fricke's expression is invariant under these swaps and independent input inversion, so with (3) it gives
+
+y_i=u_{i+1}(d_{i+1}+2−x_{i+2}²).                                           (4)
+
+Use (4) at i+1 and (3) at i+2 to rewrite the parenthesized term at i as −u_{i+2} x_{i+3}². Thus
+
+y_i=−u_{i+1}u_{i+2}x_{i+3}².                                                (5)
+
+If y_i, u_i or x_i vanishes infinitely often then (5) propagates y-zeros backwards throughout the sequence. In that case every pair A_{i+1},A_{i+2} has commutator trace 2 (inversions/swaps preserve this trace), hence is reducible. The ascending union K of its solvable subgroups of derived length at most two is solvable and perfect, hence trivial. So assume all these quantities nonzero after discarding a finite prefix.
+
+Fix p=2 (the argument works for any p), v=v_p, e=v(2)≤1. At v(y_i)=−r<0, d_i also has that valuation. The monic Chebyshev polynomials give
+
+v(x_i)=−E_i r,    v(u_i)=−(2E_i−1)r.                                        (6)
+
+Suppose a negative valuation v(y_i)=−r follows a nonnegative v(y_{i−1})≥0. Equation (4) at i−1 requires positive valuation of d_i+2−x_{i+1}², to compensate the negative valuation of u_i. Cancellation with d_i+2 requires v(x_{i+1})=−r/2, hence d_{i+1} nonintegral and (6) gives
+
+v(y_{i+1})=−r/(2E_{i+1}),   v(u_{i+1})=−(2E_{i+1}−1)r/(2E_{i+1}).
+
+Thus r≥2E_{i+1}≥2. Equation (5) at i−1 yields
+
+2v(x_{i+2}) = v(y_{i−1})+(2E_i−1)r+(2E_{i+1}−1)r/(2E_{i+1}) > 2e.
+
+Consequently d_{i+2} integral by (6), so y_{i+2},u_{i+2} integral. From (3), since v(x_{i+2})>e, we have 0≤v(u_{i+2})≤2e. Equation (5) at i then gives
+
+2v(x_{i+3})=−r/(2E_{i+1})−v(u_{i+2})<0.
+
+Again (6) shows v(y_{i+3})=−r' with
+r'=r/(4E_{i+1}E_{i+3})+v(u_{i+2})/(2E_{i+3})≤r/4+e<r.
+Here r' is a strictly smaller positive integer, and its predecessor y_{i+2} has nonnegative valuation. Iterate forward by three to obtain impossible strict descent. Thus negatives, if present, are an initial consecutive run.
+
+If that run were infinite, r_i=−v(y_i)>0 throughout, and (5),(6) would yield
+
+r_i=(2E_{i+1}−1)r_{i+1}+(2E_{i+2}−1)r_{i+2}+2E_{i+3}r_{i+3}>r_{i+1},
+
+an impossible infinitely decreasing sequence of positive integers. Therefore all sufficiently late d_i are integral at p=2, hence x_i and t_i too by their integer polynomial formulas, and both alternatives for each adjacent product trace are integral. The ascending union of the pair-generated groups has all traces integral at 2. The trace Gram/lattice argument above bounds K in SL₂(Q₂), and its perfectness contradicts prosolvability of the compact integral group unless K=1.
+
+This proves triviality for arbitrary one-sided output-powered signed chains, and hence for arbitrary functional graphs by applying the result along each forward ray. No bound on E_i, on denominator valuations, or on the number of indices is needed. The original caveat remains: arbitrary perfect groups do not have these overlapping presentations, and no implication from the general Springer hypothesis to such a chain is known.
