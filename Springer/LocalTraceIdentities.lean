@@ -45,7 +45,7 @@ theorem upper_commutator_trace (t : ℚ) (B : M) :
     (upper t * B * upper (-t) * adjugate B).trace =
       2 * B.det + t ^ 2 * (B 1 0) ^ 2 := by
   simp [upper, adjugate, Matrix.trace, Matrix.diag, Matrix.det_fin_two,
-    Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+    Matrix.mul_apply, Matrix.vecMul, dotProduct, Fin.sum_univ_two] <;> ring
 
 /-- Exact commutator scaling along a traceless matrix. -/
 theorem traceless_commutator_trace (N B : M) (t : ℚ)
