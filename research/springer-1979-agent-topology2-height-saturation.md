@@ -1,0 +1,37 @@
+# Quadratic height saturation: exact local-discreteness improvement and matching obstruction
+
+Let H(g)=d(g) max(1,||g||_∞), where d is the least positive common denominator and ||g||_∞ is the entrywise maximum absolute value. The previously established O(T²) bound for NIU rational subgroups is not improved in full generality here.
+
+## 1. Actual subquadratic growth for a locally discrete subgroup
+
+**Theorem.** (a) If M≤SL2(Q) is real-discrete and NIU (no nonidentity unipotents), then # {g∈M:H(g)≤T}=o(T²). (b) If M is Zariski dense in SL2 and discrete in SL2(Q_p) for even one finite prime p, then the same holds, without needing NIU.
+
+We use the vanishing of matrix coefficients theorem of Howe–Moore (R. Howe and C. Moore, Asymptotic properties of unitary representations, J. Funct. Anal. 32 (1979), Thm 5.1). Recall the elementary smoothing consequence. If L is a second countable unimodular locally compact group, Γ≤L discrete, φ≥0 a nonzero compactly supported continuous function and F its periodization on Γ\L, then F∈L² and
+```
+c(z)=<R(z)F,F>=Σ_{γ∈Γ} ∫_L φ(y)φ(γ y z)dy.
+```
+For each γ, this term has full z integral (∫φ)² and support in (supp φ)^-1 γ^-1 (supp φ). Consequently integrating c over a fixed compact-enlargement of an inverse-symmetric ball B majorizes (∫φ)² |Γ∩B|. If c(z) tends to zero at infinity in the expanding direction, uniformly in the other compact directions, then the count is o(volume of the expanding ball). Uniformity for a compact family of other-factor translates follows by continuity in L² and a finite ε-net. The volume of a max-entry-norm ball in SL2(R), or in SL2(Q_p), is Θ(T²) (Cartan decomposition; p-adic radii rounded down to powers of p). Discreteness alone yields O_M(T²) in a single factor by disjoint small compact neighborhoods inside a fixed enlargement of the ball.
+
+(a) Fix D. The elements with d(g)>D and H(g)≤T have ||g||_∞≤T/D, so their number is O_M(T²/D²) by the real-discrete packing bound (for T>D). There are only finitely many finite-adelic right cosets of K_f=∏SL2(Z_q) having denominator at most D; each intersecting M gives one right-multiplication coset g0Λ, Λ=M∩SL2(Z). As Λ is NIU it cannot have finite index in SL2(Z): every finite-index subgroup contains a nonzero power of the upper unitriangular generator. Thus Λ has infinite covolume in SL2(R). The right regular representation of SL2(R) on L²(Λ\SL2(R)) has no invariant vector since invariant functions are constant but the volume is infinite. Howe–Moore and the smoothing computation give |Λ∩B_T|=o(T²). The same holds after any fixed left translation g0, whose effect on ||·||_∞ is bounded by a constant factor. The fixed-D cosets give o_D(T²); let D→∞ after limsup.
+
+(b) Write d_p(g)=p^{-min_{ij}v_p(g_ij)}=||g||_p and d^{(p)}(g)=d(g)/d_p(g); then H(g)=d_p(g) d^{(p)}(g) max(1,||g||_∞). Elements with d^{(p)} max(1,||g||_∞)>D have d_p≤T/D and contribute O_M(T²/D²) by p-discrete packing. For the rest it suffices to count elements with ||g||_p≤T and ||g||_∞≤D, dropping the additional restriction on d^{(p)}.
+
+The graph of M is discrete in G_p×G_∞. Let X=M\(G_p×G_∞). A measurable fundamental domain is F_p×G_∞ with F_p a fundamental domain for M in G_p, since the p-projection is injective and discrete. There are no nonzero G_p-invariant functions in L²(X). Indeed, lifts of such functions depend only on the real coordinate and are invariant under M_∞ left translations there. This can be seen by Fubini and invariance under a countable dense subset of G_p, with translation continuity locally in L¹. If vol(F_p)=∞, the resulting function must vanish by the L² norm. If vol(F_p)<∞, it must be in L²(G_∞), and invariant under a noncompact closure of M_∞. That closure is noncompact by Zariski density: compact subgroups of SL2(R) are conjugate into SO(2) and are not Zariski dense. No nonzero L² Haar function is invariant under a noncompact group of translations, e.g. by vanishing of regular-representation matrix coefficients at infinity. Howe–Moore for G_p now implies the mixed quotient coefficient c(g_p,g_∞)→0 as g_p→∞ uniformly for g_∞ in a fixed compact. Double-factor compact smoothing proves the desired o_D(T²) on the bounded-real, expanding-p box. Let D→∞.
+
+Both reserved-place Schottky models studied earlier are covered. Actual Springer H is dense, not discrete, at every single local place, so the new result does not settle its growth or the central conjecture. It does show any quadratic saturation example of ZD NIU must be nondiscrete at every place.
+
+## 2. Quantitative reduction of saturation in the split-pair case
+
+Retain the notation of the global O(T²) proof (counterexample agent §24): primitive column directions u,v, heights U,V, and positive squarefree part δ of det(u,v). The fiber bound is C 2^ω(δ)/√δ × T/√(UV). If min(U,V)≤εT, then using injectivity of both projections and Cauchy–Schwarz, the total contribution is O(√ε T²): sum_{U≤εT}1/U=O(εT), sum_{V≤T}1/V=O(T), and likewise with coordinates reversed. If δ>D, then 2^ω(δ)≪_η δ^η for any η>0, giving total O_η(D^(-1/2+η) T²) for η<1/2.
+
+Thus any positive limsup #M(T)/T² implies, for some fixed ε>0, D<∞, along a subsequence T→∞, ≫T² distinct paired lines of heights between εT and T and δ≤D. Each such fiber has only boundedly many possible integer column multipliers k,l since |k|U,|l|V≤T. In particular one fixed (signed) pair k,l contributes ≫T² matrices along a further subsequence. This is where a genuine new group-theoretic obstruction would be needed: the quantitative scalar coset bounds mostly affect fibers with many options, not this bounded-multiplicity regime.
+
+## 3. Exact saturation of the purely combinatorial matching constraints
+
+The following is deliberately a matrix set, NOT a subgroup or NIU counterexample. It demonstrates that even maximal scalar-coset sparsity plus fixed-point-free projective matching alone cannot improve the quadratic estimate.
+
+For every coprime 0<a<c with c even, choose the unique integer d in [c,2c) such that ad≡1 mod c, and put b=(ad−1)/c. Then g_{a,c}=[[a,b],[c,d]]∈SL2(Z); both columns are primitive and H(g)≤2c. Its first line [a:c] has even denominator and second line [b:d] odd denominator by the determinant equation. The second projection is injective globally: given primitive (b,d) with d>0, the equation bc≡−1 mod d and c∈(d/2,d] determine c uniquely modulo d, then a. Therefore first and second directions form disjoint sets paired by a fixed-point-free involution. Every first-line fiber has exactly one matrix. In the numerical fiber count one can even impose W={1}, so every positive rational scalar lies in its own distinct coset.
+
+Nevertheless the family has Θ(T²) elements of height at most T. The upper bound is immediate by counting first lines. The lower bound follows from the positive density of coprime pairs a odd, c even, 0<a<c≤T/2: Möbius inversion gives a constant times T² with O(T log T) error, since only odd common divisors occur and ∏_{q odd prime}(1−q^-2)>0. Equivalently, count the scaled primitive pairs in the odd-even congruence class of the triangular region.
+
+The construction has δ=1, k=l=1, and comparable U,V for every pair; it lives precisely in the possible saturation regime of §2. Its lack of group closure/equivariance is essential: it is not a counterexample to a possible theorem o(T²) for NIU subgroups. It rules out deducing that theorem by matching, primitive column divisibility, and scalar coset sparsity alone. No uniform short rational witnesses follow from density in finitely many local factors.
