@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: g++ -O3 -std=c++17 research/springer-1979-star-third-split.cpp -o /tmp/star-third
-      - run: /tmp/star-third 12 | tee /tmp/star-third-results.txt
+      - run: /tmp/star-third 13 | tee /tmp/star-third-results.txt
       - run: python3 research/springer-1979-star-third-exact.py /tmp/star-third-results.txt | tee /tmp/star-third-exact.txt
       - uses: actions/upload-artifact@v4
         with:
