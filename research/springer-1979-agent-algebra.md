@@ -198,3 +198,32 @@ The intersection of H with SL₂(Z) (in the final rational basis) consequently h
 In particular, if some scalar stabilizer W_v contains a finite-index subgroup of the units of any cofinite localization of Z, Springer has an affirmative answer for H. This includes W_v containing a finite-local neighborhood of 1 in Q×: the subgroup of cofinite units congruent to 1 to prescribed depth at finitely many omitted primes has finite index in the cofinite unit group. The initial line-stabilizer argument from §5 supplies the torus when no unipotent already fixes that line, and if a unipotent fixes the line, direct scaling by W₀ yields U(c Z[1/p]) for any p∈S, after which the same Vaserstein argument applies.
 
 The general hypothesis has not been shown to imply this cofinite-unit property either. A counterexample must therefore have every rational-vector scalar stabilizer W_v deficient by infinite index within the units of every cofinite localization. This is a stricter necessary condition than merely W_v having infinite index in Q×.
+
+# Finite-adelic discrete branch: an explicit obstruction to trace-only arguments
+
+A concrete example shows that rationality, real density, finite-adelic discreteness and the entire universal trace calculus are insufficient to produce a non-torsion integral trace. The example fails the original representation hypothesis and is bounded at every prime except one, so it is not a counterexample to Springer.
+
+Fix a prime p≥5 and set
+
+    A=[[0,−1],[1,1/p]], P=[[2,1],[1,1]], B=PAP⁻¹,
+    F=⟨A,B⟩≤SL₂(Z[1/p]).
+
+In the projective coordinate z, A(z)=−1/(z+1/p), A⁻¹(z)=−1/z−1/p. For the reduction P¹(Q_p)→P¹(F_p), denote the residue balls by their labels. If z is outside the ball ∞, then |z|_p≤1, and A(z) has |A(z)|_p=p⁻¹, so lies in ball 0. If z is outside ball 0, then |z|_p≥1 (or z=∞), and A⁻¹(z) lies in ball ∞. Conjugation by P∈SL₂(Z_p) sends the two balls ∞ and 0 to 2 and 1. Thus A,A⁻¹,B,B⁻¹ satisfy ping-pong on four disjoint residue balls 0,∞,1,2.
+
+Take a basepoint with residue outside these four balls. Every nonempty reduced word sends it into the attracting residue ball of its leftmost letter, by induction through the letters. Consequently F is free of rank two and the identity is isolated in F at the prime p (the open stabilizer of the basepoint residue contains no other F element). It follows that F is finite-adelically discrete.
+
+Every trace is in Z[1/p]. If an element has integral trace, its characteristic polynomial has p-integral coefficients and constant term 1, so its powers form a bounded subset of SL₂(Q_p), by Cayley–Hamilton (or a preserved lattice). A discrete subgroup has finite intersection with a compact set; bounded powers therefore imply finite order. Since F is free, the only integral-trace element of F is the identity.
+
+Nevertheless F is dense in SL₂(R). A is an infinite-order elliptic element, since its trace 1/p is nonintegral and lies in (−2,2). Its powers are dense in its rotation circle. The corresponding circle for B is conjugate by P, and distinct: P is hyperbolic of trace 3 and cannot normalize a maximal compact rotation circle (it would fix that circle's unique fixed point in the hyperbolic upper half-plane). A proper real Lie subalgebra of sl₂(R) cannot contain two distinct elliptic toral directions (the proper nonsolvable possibility is excluded by dimension, and a two-dimensional solvable subalgebra is a Borel, which has no elliptic direction). Hence the closure has full Lie algebra and is SL₂(R).
+
+This rules out attempting integral-trace existence merely from dense real image or from the Fricke/Cayley–Hamilton identities. The genuinely stronger input still needed is the no-finite-quotient and finite-stage rigidity property, or simultaneous control of the other finite places.
+
+## A denominator amplification observation
+
+Conversely, for a rational Zariski-dense H that has traces unbounded at every finite prime, any finite set of primes occurs simultaneously in the reduced denominator of one trace.
+
+For two elements a,b, let S_a,S_b be their sets of primes at which their traces have negative valuation. At a p∈S_a∩S_b, both matrices are diagonalizable over Q_p, with a unique expanding eigenvalue λ and contracting inverse. Replace b by a generic H-conjugate so the trace of the product of the two expanding rank-one projectors is nonzero at every common prime. These are finitely many proper algebraic exclusions on the conjugating matrix (over each Q_p), compatible with rational Zariski density: a finite list of polynomials over Q_p nonvanishing can be achieved on a rational Zariski-dense set since each Q_p coefficient space in a polynomial of bounded degree is finite-dimensional over Q and the rational evaluation matrix witnesses full rank. Equivalently one can avoid each exclusion by its finite set of rational coefficient equations.
+
+At p∈S_a\S_b, the powers of b are bounded. Choose a positive period m₀ so b^m is sufficiently close to the identity in every such p whenever m is a multiple of m₀. At q∈S_b\S_a choose similarly n₀ for a^n. For n,m sufficiently large multiples of n₀,m₀, tr(a^n b^m) is unbounded at every common prime by dominance of the nonzero leading expanding-projector coefficient, and is unbounded at every one-sided prime because the bounded factor is near the identity and the unique expanding term dominates. Thus S_a∪S_b⊂S_{a^n b^m}. Induction proves the observation.
+
+The observation gives no integral-trace element: it only amplifies denominators, and reversing it requires exact simultaneous cancellations. In particular, no fixed finite list of denominator primes can describe all traces of a prospective Springer counterexample.
