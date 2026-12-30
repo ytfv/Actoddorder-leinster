@@ -86,7 +86,7 @@ def solve(maxlen=6):
                         pt={x:xv,y:yv,z:s.cancel(zv.subs({x:xv,y:yv})),t:s.cancel(tv.subs(y,yv))}
                         if not real_pair(xv) or not real_pair(pt[z]):continue
                         # three orientations give either zero or two positive pair traces
-                        if sum(v>=2 for v in (xv,yv,pt[z])) not in (0,2):continue
+                        if sum(int(bool(v>=2)) for v in (xv,yv,pt[z])) not in (0,2):continue
                         assert F.subs(pt)==0
                         assert (pol-e).subs(pt)==0
                         key=tuple(pt[k] for k in (x,y,z,t))
