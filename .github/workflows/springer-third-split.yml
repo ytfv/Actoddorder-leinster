@@ -1,0 +1,19 @@
+name: Third STAR split trace search
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - research/springer-1979-star-third-split.cpp
+      - .github/workflows/springer-third-split.yml
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: g++ -O3 -std=c++17 research/springer-1979-star-third-split.cpp -o /tmp/star-third
+      - run: /tmp/star-third 12 | tee /tmp/star-third-results.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: third-split-results
+          path: /tmp/star-third-results.txt
