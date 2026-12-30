@@ -142,3 +142,19 @@ The Fricke relation (∗) holds identically for these matrices. The trace-denomi
 Nevertheless at p=3 we have v₃(x)=v₃(y)=v₃(z)=−2: x directly; in z the term 1/v has valuation −2 while (1+α²)v has valuation 0; in y the term (1+α²)v/18 has valuation −2 while 18/v has valuation 0. Thus the three distances between fixed vertices are all two, satisfying strict triangle inequalities. The star/tree result in §2 proves an exact projective free-product embedding C₂*C₂*C₂, with every infinite-order mixed word hyperbolic at p=3. Hence the actual rational group is NIU by an all-word argument, and it has a nontrivial parity quotient (indeed projective abelianization C₂³), despite all the coefficient obstructions (†) passing. This demonstrates that membership in the finite trace ring span is strictly weaker than actual group membership B∈±L; it gives no proof that a suitable word equals B.
 
 This concrete example meets the arithmetic and bounding constraints on a hypothetical perfect tuple but not its group-theoretic perfectness. It is not a Springer counterexample. To complete this route one would need to exploit the true word membership B∈±L, beyond the Laurent/trace-ring/S-unit constraints, in the unresolved elliptic infinite-order triple-product regime.
+
+### Infinite family with trace support exactly {2,3}
+
+The countermodel can even have minimal possible denominator support, and infinitely many distinct S-unit triple traces with that support fixed. Take, for any integer k≥3,
+    A=J, B=[[0,−9],[1/9,0]],
+    C=[[u/v,−(u²+v²)/v],[1/v,−u/v]],   u=3/16, v=5·3^{k−1}.
+Again all determinant-one and traceless. The formula with s=9 gives exactly
+    x=−82/9,
+    y=−(v/9+461/(256·3^{k−1})),
+    z=−(v+53/(256·3^{k−1})),
+    t=3^{−k}.
+Indeed (1+u²)/v=265/(256v)=53/(256·3^{k−1}), and (s+u²/s)/v=2305/(256v)=461/(256·3^{k−1}); t=(s−s⁻¹)u/v=3^{−k}.
+
+The reduced denominator support of x,y,z is exactly {2,3}. At p=3 the negative valuations are (2,k−1,k−1) because the integral v and v/9 terms cannot cancel the nonintegral terms. These three positive distances satisfy strict triangle inequalities for every k≥3, hence the projective group is the exact free product C₂*C₂*C₂ by §2. At p=2 both y and z have valuation −8 (their second numerator is odd), while x is integral. Thus the group is genuinely unbounded at the two smallest primes. Its raw rational entries may have denominator 5, but the length-two trace criterion makes it bounded at every q≠2,3, so patching its invariant lattices at those primes conjugates the whole group rationally into SL₂(Z[1/6]). Its all-word NIU certificate is unchanged by this conjugation.
+
+For every k, t=3^{−k} is an S-unit with 0<t<2 and not a finite-order trace, and 1/t is an integer so all necessary parity coefficients (†) hold automatically. This is an infinite family, with t tending to zero, showing that even Fricke relation + S fixed at {2,3} + t S-unit + both local denominator conditions + coefficient membership + actual faithful NIU matrix realizability do not force t into a finite set. The missing perfectness condition is precisely the true projective word membership of B in the even subgroup, which fails in each free product despite passing its coefficient test.
