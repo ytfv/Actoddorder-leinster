@@ -24,6 +24,8 @@ In particular the spherical Hecke algebra and every congruence-level Hecke algeb
 
 **Proposition.** There exists a countably generated free subgroup F≤SL₂(Q) that is dense in G_f, discrete in SL₂(R), and contains no nonidentity unipotent. Consequently it has all the exact finite-adelic Hecke data of S while its integral intersection F∩SL₂(Z) has infinitely many orbits on P¹(Q).
 
+The existence of a finite-adelically dense free subgroup of S is already a special case of Breuillard–Gelander, *A topological Tits alternative*, Annals of Mathematics 166 (2007), Proposition 1.7 (https://annals.math.princeton.edu/wp-content/uploads/annals-v166-n2-p04.pdf). The explicit rank-one construction below also guarantees real discreteness and absence of unipotents.
+
 This is NOT a Springer counterexample: F is free, has many finite quotients and irreducible representations, and is real discrete. It shows the finite-adelic data and unconstrained Hecke correspondences alone cannot force the missing unipotent or finite rational cusp orbit set.
 
 **Lemma (placing a rational hyperbolic in prescribed local and real conditions).** Fix a nonempty open O in G_f and disjoint closed arcs A,R of positive length in P¹(R). There is a rational determinant-one matrix g in O satisfying
