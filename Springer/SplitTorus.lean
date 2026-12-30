@@ -297,7 +297,7 @@ curve and local convergence facts are in the mathematical note. -/
 def crossDiff (x z K r : ℚ) : ℚ :=
   (r*z-1)*(z-K)*(r*x-K)*(x-1)-(r*x-1)*(x-K)*(r*z-K)*(z-1)
 
-def crossPoly (x z K : ℚ) : ℚ[X] :=
+noncomputable def crossPoly (x z K : ℚ) : ℚ[X] :=
   (C z*X-1)*C (z-K)*(C x*X-C K)*C (x-1) -
     (C x*X-1)*C (x-K)*(C z*X-C K)*C (z-1)
 
