@@ -95,3 +95,22 @@ These observations explain why the fixed-class count cannot automatically import
 ## Status
 
 The sharp new constraint is the O(T) full-height count for the inert-supported conjugacy family, versus ≫T^(3/2)/log T complementary-bounded lower count (and in the real-dense A case genuinely real-bounded lower count). Thus there is compulsory polynomial escape, even in a fixed nonsplit elliptic-real conjugacy class with exact quadratic height distortion. The joint spectral shadow exponent is consistent with this because local conjugation doubles displacement. A contradiction would require a Springer-specific upper bound or nonescape mechanism for these fixed-class representatives, not just density of their local orbit or bounded normal width of unrelated deep congruence subgroups. No such mechanism is established.
+
+
+## 6. All good square shells remove the prime-counting loss
+
+The inert-only exact square family is not maximal. At a good **split** prime where the prescribed distance r from the base vertex to the target axis is even, its closest vertex y has the same type as o_q. Start with any conjugator mapping the ordered original axis to the target axis. Its image of o_q lies on that axis, of the same vertex type. Right multiplication by an element of the original split diagonal centralizer moves that image along the axis by any even number of edges, without changing the conjugate. Thus we may arrange **g o_q=y**, the closest vertex. In this position:
+
+    d(o_q,g o_q)=r,    d(o_q,x o_q)=2r,
+
+so ||x||_q=||g||_q² also at these split configurations. The condition is open in g (both its image vertex and the image vertex of x are discrete), hence density realizes it exactly. No rational centralizer adjustment inside H is required: this is a choice of local target before approximation.
+
+Define the efficient conjugator family to allow nonintegral components only at S and good outside primes, with the above closest-axis-vertex condition at every nonintegral good split component. At integral good split components the condition is automatic since the original axis goes through the base vertex. At all inside-S and good inert components the square relation already holds; at the remaining primes the conjugator is integral. Hence the global exact relation D(x)=D₀D(g)² continues to hold throughout this family, as does the real quadratic norm relation of §4. The O(T) full-height bound applies unchanged.
+
+For **every** positive d coprime to the fixed bad-prime set and supported outside S, prescribe r_q=2v_q(d) at every q|d, whether split or inert. For each q use all q-sphere vertices of radius r_q as the fixed/closest vertex and at split q take the efficient choice just explained. The complementary coset condition is open; density gives at least d² distinct conjugates of complementary denominator exactly D₀ d², all from efficient conjugators. If A is real-dense they can all be chosen with a fixed real conjugator bound as before. Summing over d≤sqrt(T) coprime to the fixed excluded finite prime set yields
+
+    **≫_{h₀,S} T^(3/2) distinct efficient conjugates with D_out(x)≤D₀T,**
+
+without any logarithmic loss or prime-distribution theorem (ordinary inclusion-exclusion for integers coprime to a fixed modulus). Compared to the O(T) count at full height T, this makes the fraction with ht(x)≤T^(3/2−ε) tend to zero as O(T^(−ε)). In the real-dense A branch their inside denominator again supplies the entire polynomial escape.
+
+The separate split-odd-radius lower count ≫T²/log T of §2 is not an exact square family: at odd closest-vertex radius a type-preserving conjugator must land at some vertex at least one edge farther along the axis, so the corresponding conjugate denominator can be smaller than the square by a local prime factor. No improvement of the decisive upper-cost gap follows from that extra family.
