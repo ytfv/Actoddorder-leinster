@@ -1,0 +1,47 @@
+name: Casas-Alvero degree-20 p5 labelled witness profiles
+
+on:
+  push:
+    branches: [main, casas20-support3-witness-sweep]
+    paths:
+      - 'research/casas-alvero/degree20_p5_multiplicity_profiles.py'
+      - 'research/casas-alvero/degree20_p5_labelled_witness_profiles.py'
+      - 'research/casas-alvero/test_degree20_p5_labelled_witness_profiles.py'
+      - '.github/workflows/casas-alvero-p5-labelled-profiles.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'research/casas-alvero/degree20_p5_multiplicity_profiles.py'
+      - 'research/casas-alvero/degree20_p5_labelled_witness_profiles.py'
+      - 'research/casas-alvero/test_degree20_p5_labelled_witness_profiles.py'
+      - '.github/workflows/casas-alvero-p5-labelled-profiles.yml'
+  workflow_dispatch:
+
+jobs:
+  labelled-witness-profiles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile enumerator and regression tests
+        run: |
+          python -m py_compile research/casas-alvero/degree20_p5_multiplicity_profiles.py
+          python -m py_compile research/casas-alvero/degree20_p5_labelled_witness_profiles.py
+          python -m py_compile research/casas-alvero/test_degree20_p5_labelled_witness_profiles.py
+      - name: Run labelled profile regression tests
+        run: |
+          python -m unittest discover \
+            -s research/casas-alvero \
+            -p 'test_degree20_p5_labelled_witness_profiles.py' -v
+      - name: Recompute the full labelled profile table
+        run: |
+          python research/casas-alvero/degree20_p5_labelled_witness_profiles.py \
+            --csv /tmp/degree20-p5-labelled-witness-profiles.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: degree20-p5-labelled-witness-profiles
+          path: /tmp/degree20-p5-labelled-witness-profiles.csv
+          if-no-files-found: error

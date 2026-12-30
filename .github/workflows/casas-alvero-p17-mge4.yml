@@ -1,0 +1,47 @@
+name: Casas-Alvero degree-20 p17 M>=4 profile filter
+
+on:
+  push:
+    branches: [main, casas20-support3-witness-sweep]
+    paths:
+      - 'research/casas-alvero/degree20_p5_multiplicity_profiles.py'
+      - 'research/casas-alvero/degree20_p5_p17_Mge4_filter.py'
+      - 'research/casas-alvero/test_degree20_p5_p17_Mge4_filter.py'
+      - '.github/workflows/casas-alvero-p17-mge4.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'research/casas-alvero/degree20_p5_multiplicity_profiles.py'
+      - 'research/casas-alvero/degree20_p5_p17_Mge4_filter.py'
+      - 'research/casas-alvero/test_degree20_p5_p17_mge4_filter.py'
+      - '.github/workflows/casas-alvero-p17-mge4.yml'
+  workflow_dispatch:
+
+jobs:
+  p17-profile-filter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile filter and tests
+        run: |
+          python -m py_compile research/casas-alvero/degree20_p5_multiplicity_profiles.py
+          python -m py_compile research/casas-alvero/degree20_p5_p17_Mge4_filter.py
+          python -m py_compile research/casas-alvero/test_degree20_p5_p17_Mge4_filter.py
+      - name: Run p17 intersection tests
+        run: |
+          python -m unittest discover \
+            -s research/casas-alvero \
+            -p 'test_degree20_p5_p17_Mge4_filter.py' -v
+      - name: Recompute all p5 profiles and p17 filter
+        run: |
+          python research/casas-alvero/degree20_p5_p17_Mge4_filter.py \
+            --csv /tmp/degree20-p5-p17-Mge4.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: degree20-p5-p17-Mge4-profiles
+          path: /tmp/degree20-p5-p17-Mge4.csv
+          if-no-files-found: error

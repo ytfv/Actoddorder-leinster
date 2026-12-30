@@ -95,3 +95,16 @@ The existing high-multiplicity case analysis is not such a derivation.
 V. Jandhyala, [*Root multiplicities of hypothetical Casas–Alvero
 counterexamples: degree twenty and the degrees \(8p^a\)*]
 (https://hexagonmath.org/2612.04894v1), Lemma 2.1 and Section 5.
+
+
+## A five-distinct-roots consequence
+
+Combine the proposition above with Jandhyala's degree-20 multiplicity theorem: every root of a hypothetical degree-20 counterexample has multiplicity at most \(6\) (Theorem B of the cited December 2026 preprint). Since the centroid is one of the roots and is simple, a polynomial with at most four distinct roots would have total degree at most
+\[
+1+3\cdot 6=19,
+\]
+a contradiction. Therefore every hypothetical degree-20 counterexample has at least **five distinct roots**.
+
+This is a derived bound, not a separate assumption: it uses both the simple-centroid proposition proved above and the external maximum-multiplicity bound \(M\le6\). It is exactly the lower bound used by the p=5 residue-cluster enumerator.
+
+Reference for the multiplicity input: V. Jandhyala, *Root multiplicities of hypothetical Casas–Alvero counterexamples: degree twenty and the degrees \(8p^a\)*, Theorem B (20 December 2026), https://hexagonmath.org/2612.04894v1.
