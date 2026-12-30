@@ -44,7 +44,7 @@ the step into the stabilizer of the base point. -/
 theorem corrected_step (o : X) (r : X → G)
     (hr : ∀ x, r x • o = x) {a : G} {x y : X} {n : ℤ}
     (h : a ^ n • x = y) :
-    (r y)⁻¹ * a ^ n * r x • o = o := by
+    ((r y)⁻¹ * a ^ n * r x) • o = o := by
   rw [mul_smul, hr, mul_smul, h, ← hr y, inv_smul_smul]
 
 /-- For a fixed transition x→y by powers of a, correction lies in
@@ -53,21 +53,19 @@ conjugated power fixing the basepoint. -/
 theorem corrected_step_factor (o : X) (r : X → G)
     (hr : ∀ x, r x • o = x) {a : G} {x y : X} {n m : ℤ}
     (hn : a ^ n • x = y) (hm : a ^ m • x = y) :
-    (r x)⁻¹ * a ^ (n - m) * r x • o = o ∧
+    ((r x)⁻¹ * a ^ (n - m) * r x) • o = o ∧
       (r y)⁻¹ * a ^ n * r x =
         ((r y)⁻¹ * a ^ m * r x) * ((r x)⁻¹ * a ^ (n - m) * r x) := by
   constructor
-  · rw [mul_smul, hr, zpow_sub, mul_smul]
-    have hfix : a ^ n * (a ^ m)⁻¹ = (a ^ m)⁻¹ * a ^ n := by
-      rw [← zpow_neg, ← zpow_add, ← zpow_add]
-      congr 1
-      omega
-    rw [← mul_smul, hfix, mul_smul, hn, ← hm,
-      inv_smul_smul, ← hr x, inv_smul_smul]
+  · have hpow : a ^ (n - m) = (a ^ m)⁻¹ * a ^ n := by
+      rw [← zpow_neg, ← zpow_add]
+      congr 1 <;> omega
+    rw [hpow]
+    simp only [mul_smul]
+    rw [hr, hn, ← hm, inv_smul_smul, ← hr x, inv_smul_smul]
   · have hpow : a ^ m * a ^ (n-m) = a ^ n := by
       rw [← zpow_add]
-      congr 1
-      omega
+      congr 1 <;> omega
     calc
       _ = (r y)⁻¹ * (a ^ m * a ^ (n-m)) * r x := by rw [hpow]
       _ = _ := by group
