@@ -712,3 +712,53 @@ The separately regenerated Challenge definitions, under a fresh namespace and wi
 No external audit script was run, and the Challenge holes were not imported. This is an independent successful source compilation and theorem-type/axiom check, not a claim of independent human refereeing or Palomar registration.
 
 The user-repository bridge check [52699582196](https://github.com/ytfv/Actoddorder-leinster/actions/runs/52699582196) independently proves that the literal entrywise Wang statement implies H=SL₂(Q) whenever the rational subgroup H is real-dense and contains one nonidentity unipotent and is unbounded at every prime. In the Springer setting the last condition follows from no nontrivial finite quotients. Therefore the second, arithmeticity step now has independent formal evidence; the first step (proving at least one actual nonidentity unipotent exists from the Springer representation hypothesis) remains unresolved. This is not a proof of all of Problem 19.79.
+
+
+## Single-element Engel trace iteration: exact rational backward orbit
+
+Fix noncentral A∈SL₂(Q), t=tr A. Let C₁=[B,A], C_{j+1}=[C_j,A] and d_j=tr C_j−2. Since C_j A is conjugate to A, tr(C_j A)=t. Fricke's commutator identity yields
+
+    d_{j+1}=d_j(d_j+4−t²).
+
+If A is nonsplit over Q (discriminant t²−4 nonsquare), tr[X,A]=2 forces the pair reducible over C; a rational X preserving one quadratic eigenline preserves its conjugate too. Hence [X,A]=I. No fixed-nonsplit-A Engel iteration can produce a nonidentity trace-two commutator.
+
+For split A with rational eigenvalues λ,λ⁻¹, λ≠0,±1, put k=t²−4=(λ−λ⁻¹)². The map f(d)=d(d−k) has rational preimages of zero 0,k. The two preimages of k are λ²−1 and λ⁻²−1. If the initial commutator excess is one of these latter values, the next two iterates yield k and zero; if the last commutator were identity then C₂ would commute with A and the equality tr(C₂A)=t would give C₂=A⁻². Thus C₁ would conjugate A to A⁻¹ and have trace0, incompatible with trace C₁=1+λ^±2>0. So this condition supplies a nonidentity trace-two matrix. However it is exactly the earlier square-coset pivot: in the A eigenbasis, d₁=−k bc for B=[[a,b],[c,d]], so d₁=λ²−1 or λ⁻²−1 says bc/ad=λ² or λ⁻².
+
+There are **no rational preimages at depth three** for such split λ. The discriminant of f(d)=λ²−1 is k²+4(λ²−1); multiplying by λ^4 gives the genus-three equation
+
+    Y² = λ⁸ + 2λ⁴ − 4λ² + 1.
+
+The other branch is the same equation after λ↦λ⁻¹. This exact curve is Example 3 of [Ezome–Moussolo–Babindamana, INTEGERS 25 (2025), A56](https://math.colgate.edu/~integers/z56/z56.pdf), pp. 8–9, which computes its complete rational point set (affine λ only 0,±1). The reduction to a classical elliptic curve is especially simple: let u=λ², y²=(u²+1)²−4u, X=(u²+1+y)/2, V=Xu. Then
+
+    V²−V=X³−X².
+
+Replacing V with −Y gives the standard rank-zero torsion-five elliptic curve [11.a3 = 11a3](https://www.lmfdb.org/EllipticCurve/Q/11/a/3), also X₁(11). Its rational points in the V model are infinity and (0,0),(0,1),(1,0),(1,1). If X=0 the defining equation forces u=0; otherwise X=1 and u=V/X=0 or1. Hence λ=0 or±1. An independent finite sieve through numerator/denominator height4000 likewise found only λ=1 in the positive search, but the published exact result is what proves exclusion.
+
+Therefore for any rational split λ not ±1 the full rational backward orbit of zero is exactly {0,k,λ²−1,λ⁻²−1}. The case d₁=k is bc=−1, ad=0, so B is either the antidiagonal normalizer or a nonmonomial zero-entry pivot. Together with d₁=0 and the two depth-two cases, all arbitrarily long fixed-A Engel paths to zero reduce to elementary shared-eigenline/square-coset criteria. They do not force any new trace value under Springer.
+
+There is also an exact integrality obstruction: if t=a/D is reduced, D>1, then for p|D the coefficient 4−t² has valuation −2v_p(D). Whenever d_j≠0 is integral, v_p(d_{j+1})=v_p(d_j)−2v_p(D). Thus N consecutive nonzero integral excesses force D^{2(N−1)}|d₁. For 2<|t|<√5 the attracting real neighborhood of zero has small |d₁|, which is incompatible with such integral divisibility except zero. Deep congruence intersections therefore do not supply a real contraction argument by themselves.
+
+## Exact elliptic conjugate-commutator escape inequalities
+
+Let A∈SL₂(Q) be real elliptic noncentral, t=tr A, Δ=t²−4<0. Let B=gAg⁻¹ for g∈SL₂(Q). In a conjugate eigenbasis over K=Q(√Δ) every rational g has form [[z,w],[\bar w,\bar z]], N(z)−N(w)=1. Put n=N(w)≥0. Then
+
+    tr(AB)=t²−2+Δ n,
+    m=tr[A,B]−2=Δ² n(n+1).
+
+Equivalently if t=2cos θ and d is the hyperbolic distance between the centers of A and B, then cosh d=1+2n and m=4 sin⁴ θ sinh²d. In particular if the commutator trace is integral and the centers differ, m≥1, so sinh d≥2/(4−t²).
+
+There is a stronger arithmetic gap for prime-power denominator. Write t=u/v reduced and a=u²−4v². If m is a positive integer, the formula gives
+
+    b²=a²+4m v⁴
+
+for an integer b>|a|, since b=|a|(2n+1) is rational with integral square. If v=p^j is an odd prime power, gcd(a,p)=1 forces b≡±a modulo v⁴. Thus b≥v⁴−|a| and m≥v⁴/4−|a|/2≥v⁴/4−2v². If v=2^j, a and b are odd, and v₂(b²−a²)≥4j+2 forces b≡±a modulo 2v⁴. Hence m≥v⁴−|a|≥v⁴−4v². These large gaps hold in all of SL₂(Q), not merely the NIU branch.
+
+A related bound works for composite v if both z₀=tr(AB) and m are integers. By Fricke,
+
+    m=(z₀−2)(z₀−t²+2).
+
+Since gcd(u,v)=1, v² divides z₀−2. The real formula above gives z₀≤t²−2<2, so z₀≤2−v² and m≥v²(v²−(4−t²)). Local near-antidiagonal conditions at the bad primes can force both trace integrality tests, but real orientation of elliptic conjugates prevents global inversion, hence the necessary real escape.
+
+These inequalities explain an obstruction rather than solve the problem: for nonsplit A a trace-two commutator is necessarily identity, independently of the NIU hypothesis. In particular any argument producing a noncommuting rational conjugate B with integral commutator trace strictly between 2 and3 using only density/local cosets would already contradict the full group SL₂(Q). Multiplying g on either side by elements of C(A) preserves the commutator trace and the center displacement, so elliptic centralizer powers cannot tune the local trace integrality condition.
+
+Finally assume H is finite-adelically dense, L=SL₂(Z), Γ=H∩L. The rational factorization S=HL lets one choose h_c=cγ∈H for each c∈C_SL₂(Q)(A), γ∈L. Since c fixes the real center z, d(z,h_c z)=d(z,γ z). Distinct classes of c modulo C∩H force distinct right Γ-cosets γΓ: if γ_i⁻¹γ_j∈Γ then h_i(γ_i⁻¹γ_j)h_j⁻¹=c_i c_j⁻¹∈H. In particular bounded real displacement for infinitely many distinct centralizer classes is impossible, because L acts properly on the hyperbolic plane with finite point stabilizers, so only finitely many γ have d(z,γ z)≤R. If the torus quotient is infinite, these Hecke-type correction cosets must escape. No uniform real covering radius exists automatically when Γ has infinite index, and no contradictory joint real + full adelic density is asserted.
