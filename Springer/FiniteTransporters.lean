@@ -45,7 +45,11 @@ theorem corrected_step (o : X) (r : X → G)
     (hr : ∀ x, r x • o = x) {a : G} {x y : X} {n : ℤ}
     (h : a ^ n • x = y) :
     ((r y)⁻¹ * a ^ n * r x) • o = o := by
-  rw [mul_smul, hr, mul_smul, h, ← hr y, inv_smul_smul]
+  rw [mul_smul, hr, mul_smul, h]
+  calc
+    (r y)⁻¹ • y = (r y)⁻¹ • (r y • o) :=
+      congrArg (fun z : X => (r y)⁻¹ • z) (hr y).symm
+    _ = o := inv_smul_smul _ _
 
 /-- For a fixed transition x→y by powers of a, correction lies in
 one cyclic coset: the difference with a chosen transporter is a
@@ -62,7 +66,17 @@ theorem corrected_step_factor (o : X) (r : X → G)
       congr 1 <;> omega
     rw [hpow]
     simp only [mul_smul]
-    rw [hr, hn, ← hm, inv_smul_smul, ← hr x, inv_smul_smul]
+    rw [hr, hn]
+    have hx : (a ^ m)⁻¹ • y = x := by
+      calc
+        _ = (a ^ m)⁻¹ • (a ^ m • x) :=
+          congrArg (fun z : X => (a ^ m)⁻¹ • z) hm.symm
+        _ = x := inv_smul_smul _ _
+    rw [hx]
+    calc
+      (r x)⁻¹ • x = (r x)⁻¹ • (r x • o) :=
+        congrArg (fun z : X => (r x)⁻¹ • z) (hr x).symm
+      _ = o := inv_smul_smul _ _
   · have hpow : a ^ m * a ^ (n-m) = a ^ n := by
       rw [← zpow_add]
       congr 1 <;> omega
