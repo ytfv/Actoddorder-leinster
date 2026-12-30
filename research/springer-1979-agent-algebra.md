@@ -58,3 +58,22 @@ Thus a counterexample must have more than one orbit on nonzero rational vectors.
 Assume H contains a nonidentity unipotent and has only finitely many orbits on Q² outside zero. Rational conjugation allows us to assume U(c)∈H for c≠0. Scalar multiplication by Q× commutes with the H-action on vectors and permutes its finitely many orbits. The kernel W of this permutation action has finite index, and for some m>0 contains every r^m for r∈Q×. Consequently for every nonzero r there is B_r∈H taking e₁ to r^m e₁. Each B_r is upper triangular, so B_r U(c) B_r⁻¹=U(c r^{2m}) belongs to H. Taking r=1/n for positive integers n and then the n^{2m−1}-th power produces U(c/n). Integer powers now give every U(x), x∈Q. As above, Zariski density and a conjugate lower root group imply H=SL₂(Q).
 
 In particular, the transitivity hypothesis forces H=SL₂(Q) unconditionally, without Wang's theorem: if H were unipotent-free the preceding argument would contradict the split-torus proposition, and once a unipotent exists this finite-orbit argument applies. The weaker hypothesis of finitely many orbits still leaves the unipotent-existence step open, since in the unipotent-free case it only gives a torus subgroup containing all m-th powers of rational parameters rather than the full torus required by our explicit quartic construction.
+
+## Polynomial-avoidance refinement and literature context
+
+The large-t argument above can be replaced by exact finite polynomial avoidance, and only a+b≠0 is needed (besides a−b=1). Put q=t², d=q−4b−1, n=q+4a−1 and L=8(a+b). Then s=−n/d, and
+
+    (s²−1)d² = L(q+1).
+    D(s)d² = d²+(a q−b)L(q+1) = P_D(q).
+    N(s)d² = d²+b(q−1)L(q+1) = P_N(q).
+    (a−b s²)d² = a d²−b n² = P_H(q).
+    ((a q−b)s²+(a−b q))d²
+      = (a q−b)n²+(a−b q)d² = P_K(q).
+
+All four polynomials are nonzero: at q=−1, P_D,P_N,P_H each evaluate to 4(a+b)²; at q=4b+1, P_K evaluates to 16(a+b)^4. Choose t∈Q such that q=t² avoids all their roots and also 0,1,4b+1,1−4a. This is possible because infinitely many rational squares exist and a nonzero polynomial has finitely many roots. Then s≠0 and s²≠1 (q+1 is positive), D,N,a−b s² and the last displayed factor are nonzero. The quartic formula gives u²D=N; u≠0 follows. The factorization
+
+    N(s)−s²D(s) = (1−s²)((a q−b)s²+(a−b q))
+
+implies u²≠s². The reciprocal possibility u²=s⁻² is impossible because the lower-left equation reduces after multiplying by s² to (s²−1)(q−1)(a−b s²)=0. This proves the nondegenerate pivot without limiting estimates.
+
+The full diagonal overgroup conclusion is consistent with the more general classification in R. H. King, *Subgroups of the special linear group containing the diagonal subgroup*, Journal of Algebra 132 (1990), 198–204, DOI [10.1016/0021-8693(90)90263-N](https://doi.org/10.1016/0021-8693(90)90263-N). The value of the present proof is a direct explicit rational pivot suitable for Lean, not a claim of a new classification. Its finite-index-torus variant remains unproved here.
