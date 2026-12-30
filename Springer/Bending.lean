@@ -13,7 +13,7 @@ lemma quartic_ne_zero (a b c s : ℂ) (ha : a ≠ 0) :
   have hc := congrArg (fun p : ℂ[X] => p.coeff 4) he
   apply ha
   simpa [Polynomial.coeff_add, Polynomial.coeff_C_mul,
-    Polynomial.coeff_X_pow, Polynomial.coeff_C] using hc
+    Polynomial.coeff_X_pow, Polynomial.coeff_C, sub_mul, Polynomial.coeff_sub] using hc
 
 /-- A nonconstant trace Laurent polynomial cannot take only two prescribed
 values at all nonzero complex parameters. -/
@@ -31,7 +31,7 @@ theorem trace_variation (a b c s t : ℂ) (ha : a ≠ 0) :
     intro z
     by_cases hz : z = 0
     · simp [P, Polynomial.IsRoot, hz]
-    · obtain hs | ht := h z hz
+    · by_cases hs : c + a*z^2 + b/z^2 = s
       · have zz : z^2 ≠ 0 := pow_ne_zero 2 hz
         have e := hs
         field_simp [zz] at e
@@ -39,7 +39,8 @@ theorem trace_variation (a b c s t : ℂ) (ha : a ≠ 0) :
           linear_combination e
         have ep : p.eval z = 0 := by simpa [p] using he
         simp [P, Polynomial.IsRoot, ep]
-      · have zz : z^2 ≠ 0 := pow_ne_zero 2 hz
+      · have ht := h z hz hs
+        have zz : z^2 ≠ 0 := pow_ne_zero 2 hz
         have e := ht
         field_simp [zz] at e
         have he : a*z^4+(c-t)*z^2+b = 0 := by
@@ -50,7 +51,7 @@ theorem trace_variation (a b c s t : ℂ) (ha : a ≠ 0) :
   apply Polynomial.eq_zero_of_infinite_isRoot
   exact Set.infinite_univ.mono (fun z _ => roots z)
 
-def bend (z : ℂ) : Matrix (Fin 2) (Fin 2) ℂ := !![z, 0; 0, z⁻¹]
+noncomputable def bend (z : ℂ) : Matrix (Fin 2) (Fin 2) ℂ := !![z, 0; 0, z⁻¹]
 
 /-- Exact coefficient of the two-letter bending word. -/
 lemma bend_trace (A B : Matrix (Fin 2) (Fin 2) ℂ) (z : ℂ) (hz : z ≠ 0) :
