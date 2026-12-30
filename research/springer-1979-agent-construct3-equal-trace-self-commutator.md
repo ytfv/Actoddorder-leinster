@@ -1,6 +1,6 @@
 # Exact equal-trace self-commutator obstruction in SL₂(Q)
 
-**Theorem.** If A,B∈SL₂(Q) satisfy tr A=tr B=tr([A,B])=t, then t=2. In particular, in a rational NIU subgroup no nonidentity projective element can be a commutator of two projective conjugates of itself. Perfectness or ordinary commutator width one does NOT imply such a self-conjugate equation.
+**Theorem.** If A,B∈SL₂(Q) satisfy tr A=tr B=tr([A,B])=t, then t=2 and [A,B]=I. In particular, in the entire group PSL₂(Q), even allowing unipotents, no nonidentity projective element can be a commutator of two projective conjugates of itself. Perfectness or ordinary commutator width one does NOT imply such a self-conjugate equation.
 
 ## Fricke quartic and the rank-zero curve
 
@@ -44,7 +44,7 @@ Direct counting also gives #E(F₃)=3. The prime-to-reduction-characteristic inj
 
 ## Projective interpretation
 
-If A,B are projective conjugates of g, change scalar signs on A,B if necessary so both have trace t=tr g. Their commutator is unchanged. If their commutator is projectively conjugate to g, its trace is ±t. The positive case above forces t=2; the negative case follows by changing the trace variable to -t and multiplying both A,B by -I, forcing t=-2. In an NIU rational group such a g must be scalar (otherwise g or its square gives a nonidentity unipotent). Hence no nonidentity projective element is a commutator of two of its own projective conjugates.
+If A,B are projective conjugates of g, change scalar signs on A,B if necessary so both have trace t=tr g. Their commutator is unchanged. If their commutator is projectively conjugate to g, its trace is ±t. The positive case above forces t=2; the negative case follows by changing the trace variable to -t and multiplying both A,B by -I, forcing t=-2. In the positive-trace case, substituting t=2 into Fricke gives (z−2)²=0. If A=I the commutator is already identity; otherwise rationally conjugate A to upper transvection E(a), a≠0. The equality tr AB=tr B=2 gives a·B₂₁=0, so B is upper triangular with trace 2 and determinant one, hence itself an upper unipotent. A and B commute. The sign-changed case has the same commutator. Thus the projective commutator is identity for all SL₂(Q), with no NIU assumption.
 
 The stronger equal-trace trace statement applies even when the matrices are not actually conjugate.
 
@@ -86,3 +86,23 @@ with equal trace t=-7 and product trace 38. Fricke gives tr([A,B])=-322=P₃(-7)
 The general statement that a perfect H supplies the self-conjugate commutator relation, for even one nontrivial element, is unknown here and not assumed. The result is an exact restricted width-one arithmetic obstruction.
 
 The companion Lean file Springer/SelfCommutatorArithmetic.lean verifies the elementary Fricke/discriminant substitution and final reduction with the rational-point classification of 37b3 as an explicit hypothesis, not an axiomatization of Kolyvagin. Its CI result is recorded separately after completion.
+
+
+## Additional stable-conjugacy norm constraint for powers
+
+For infinite semisimple equal-trace A,B, suppose C=[A,B] has trace P_k(t), with P_k the trace power polynomial and u_k the usual Chebyshev coefficient. Its rational k-th root with trace t, if compatible with this trace relation, is necessarily g=(C+u_(k−1)I)/u_k (since C=g^k=u_k g-u_(k−1)I and u_k≠0). In fact this formula gives an element of determinant one and trace t by the same polynomial identities.
+
+For any two determinant-one matrices A,g of trace t, L_A=A+g-tI intertwines L_A A=g L_A by Cayley–Hamilton, and det(L_A)=2-tr(Ag). If invertible, its determinant differs from the determinant of any other rational intertwiner by a norm from K=Q(sqrt(t²-4)), the quadratic centralizer algebra of a nonsplit A. Consequently if A and g are actually conjugate by an SL₂(Q) element, det(L_A) must be such a norm. (For split A the centralizer is a split quadratic algebra and the norm map is surjective.) The same holds for B.
+
+Here tr(AC)=t(P_k(t)-1) and tr(BC)=t by the matrix identities and cyclicity. Hence the two determinant tests are exactly
+
+ det L_A=2-t²+t(u_(k−1)+1)/u_k,
+ det L_B=2-t(u_(k−1)+1)/u_k.
+
+For k=3 these become −(t−2)(t²+t−1)/(t−1) and (t−2)/(t−1), whenever denominators nonzero. In the explicit t=−7 example above the second equals 9/8, with odd valuation at 2. Since K=Q(√5) is inert at 2, this cannot be a norm. Thus that example has the required power-three trace but its commutator cube root is not SL₂(Q)-conjugate to B. It is not a counterexample to a stronger actual power-three self-conjugate relation exclusion. The norm restriction is necessary, not claimed sufficient in all cases.
+
+## Formal verification record
+
+The elementary reduction in Springer/SelfCommutatorArithmetic.lean is frozen at commit c0511813ffbe6e14aaeae3d956fccb5ae7a968a6. Standard GitHub Actions workflow run 52743633046, job 163242792070, completed successfully on its first run. Actual job logs at 11:50:17 UTC report exactly [propext, Classical.choice, Quot.sound] for all four public declarations: equal_trace_discriminant, discriminant_curve_point, curve_point_x_ne_one, equal_trace_obstruction. No sorryAx. The last theorem takes the external affine rational-point classification as an explicit hypothesis; the independent analytic/Kolyvagin argument above supplies it mathematically, not through Lean.
+
+The ambient self-conjugate commutator obstruction cannot be derived from a hypothesis that is known to hold for the full PSL₂(Q) alone: such a relation does not even hold in the target group. Any application to excluding a hypothetical NIU subgroup must use its additional structural assumptions essentially.
