@@ -2,7 +2,7 @@
 
 Status: a new unconditional consequence of the hypothetical full Springer hypothesis, furnishing exact finite-window finite-rank certificates on every stage. It is stronger than ordinary compactness with a fixed nonzero error margin. The desired bounded rank has not been extracted from a singular tail trace.
 
-Let H≤SL₂(Q) be the faithful rational image satisfying the full Springer hypothesis, i.e. every dimension-d irreducible complex representation is equivalent to the corresponding Sym^{d−1} of the defining representation. Work with H itself here (projective versions use the allowed even symmetric powers). H is countable and real-unbounded/non-elementary, so it contains a real hyperbolic h. Choose an even power if necessary to have positive distinct real eigenvalues \(\alpha>1,\alpha^{-1}\).
+Let H≤SL₂(Q) be the faithful rational image satisfying the full Springer hypothesis, i.e. every dimension-d irreducible complex representation is equivalent to the corresponding Sym^{d−1} of the defining representation. Work with H itself here (for projective versions pull the representation back to this H). H is countable and real-unbounded/non-elementary, so it contains a real hyperbolic h. Choose an even power if necessary to have positive distinct real eigenvalues \(\alpha>1,\alpha^{-1}\).
 
 ## 1. Unitary rigidity over arbitrary real closed fields
 
