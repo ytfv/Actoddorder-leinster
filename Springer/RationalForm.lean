@@ -20,7 +20,7 @@ def Clears (x : ℚ) (d : ℕ) := ∃ i : ℤ, (d : ℚ)*x = i
 
 lemma clears_mul {x : ℚ} {d : ℕ} (h : Clears x d) (n : ℕ) : Clears x (d*n) := by
   obtain ⟨i,hi⟩ := h
-  exact ⟨i*n, by rw [Nat.cast_mul, mul_right_comm, hi]; push_cast <;> rfl⟩
+  exact ⟨i*n, by rw [Nat.cast_mul, mul_right_comm, hi]; push_cast; rfl⟩
 
 lemma clears_den (x : ℚ) : Clears x x.den := by
   refine ⟨x.num, ?_⟩
@@ -35,6 +35,7 @@ lemma clear_down {p d : ℕ} (hp : 0 < p) {x : ℚ} {i : ℤ}
   push_cast at he
   rw [← mul_assoc, he]
 
+set_option maxHeartbeats 600000 in
 lemma large_den {p d : ℕ} [hp : Fact p.Prime] {x : ℚ} (hc : Clears x d)
     (hx : 1 < ‖(p : ℚ_[p]) * ((2*x : ℚ) : ℚ_[p])‖) : p*p ∣ d := by
   obtain ⟨i, he⟩ := hc
@@ -44,8 +45,9 @@ lemma large_den {p d : ℕ} [hp : Fact p.Prime] {x : ℚ} (hc : Clears x d)
       Padic.norm_natCast_eq_one_iff.mpr (hp.out.coprime_iff_not_dvd.mpr h)
     have ee := congrArg (fun t : ℚ => (t : ℚ_[p])) e
     simp only [Rat.cast_mul, Rat.cast_natCast, Rat.cast_intCast] at ee
-    rw [← one_mul ‖(q : ℚ_[p])‖, ← hn, ← norm_mul, ee]
-    exact Padic.norm_int_le_one _
+    calc
+      _ = ‖(n:ℚ_[p]) * (q:ℚ_[p])‖ := by rw [norm_mul, hn, one_mul]
+      _ ≤ 1 := by rw [ee]; exact Padic.norm_int_le_one _
   have big : 1 < ‖(((p : ℚ) * (2*x) : ℚ) : ℚ_[p])‖ := by
     rwa [Rat.cast_mul, Rat.cast_natCast]
   have hd : p ∣ d := by
@@ -140,7 +142,7 @@ lemma hamilton (t : Test (-1) (-1)) : False := by
   obtain ⟨m,rfl⟩ := hd
   have em := congrArg (fun n : ℤ => (n : ZMod 8)) e
   simp only [Int.cast_sub, Int.cast_neg, Int.cast_one, Int.cast_mul, Int.cast_natCast,
-    Nat.cast_mul, Nat.cast_ofNat, Int.cast_pow, mul_pow] at em
+    Nat.cast_mul, Int.cast_ofNat, Nat.cast_ofNat, Int.cast_pow, mul_pow] at em
   rw [show ((2 : ZMod 8)^2 * 2^2) = 0 by decide, zero_mul] at em
   have sq : ∀ x : ZMod 8, x^2 = 0 ∨ x^2 = 1 ∨ x^2 = 4 := by decide
   have zero : (i:ZMod 8)^2+(j:ZMod 8)^2+(k:ZMod 8)^2+(l:ZMod 8)^2 = 0 := by
@@ -161,9 +163,383 @@ lemma hamilton (t : Test (-1) (-1)) : False := by
       rcases sq c with h'|h'|h' <;> rw [h'] at z <;>
       rcases sq d with h''|h''|h'' <;> rw [h''] at z <;> exact absurd z (by decide)
   apply ne
-  push_cast
+  norm_num only [Nat.cast_ofNat]
   exact ⟨even i j k l zero, even j i k l (by linear_combination zero),
     even k i j l (by linear_combination zero), even l i j k (by linear_combination zero)⟩
+
+end
+end Springer.Descent
+
+namespace Springer.Descent
+noncomputable section
+
+lemma combine_roots (a : ℤ) (n : ℕ) (hn : 0 < n)
+    (hs : ∀ p : ℕ, p.Prime → ¬ p*p ∣ n)
+    (hr : ∀ p : ℕ, p.Prime → p ∣ n → ∃ r : ZMod p, r^2 = a) :
+    ∃ r : ZMod n, r^2 = a := by
+  induction n using Nat.strong_induction_on with
+  | ind n ih =>
+    by_cases h1 : n = 1
+    · subst n
+      exact ⟨0,Subsingleton.elim _ _⟩
+    obtain ⟨p,hp,d⟩ := Nat.exists_prime_and_dvd h1
+    obtain ⟨m,rfl⟩ := d
+    have hm : 0 < m := Nat.pos_of_ne_zero (by intro e; simp [e] at hn)
+    have lt : m < p*m := by simpa using Nat.mul_lt_mul_of_pos_right hp.one_lt hm
+    have co : p.Coprime m := hp.coprime_iff_not_dvd.mpr
+      (fun e => hs p hp (mul_dvd_mul_left _ e))
+    obtain ⟨u,hu⟩ := hr p hp (dvd_mul_right _ _)
+    obtain ⟨v,hv⟩ := ih m lt hm
+      (fun q hq e => hs q hq (dvd_mul_of_dvd_right e _))
+      (fun q hq e => hr q hq (dvd_mul_of_dvd_right e _))
+    let f := ZMod.chineseRemainder co
+    refine ⟨f.symm (u,v),f.injective ?_⟩
+    rw [map_pow, map_intCast, f.apply_symm_apply]
+    exact Prod.ext hu hv
+
+lemma small_root {a b : ℤ} (t : Test a b) (hb : b ≠ 0)
+    (hs : ∀ p : ℕ, p.Prime → ¬ (p:ℤ)^2 ∣ b) :
+    ∃ x : ℤ, 2*|x| ≤ |b| ∧ b ∣ x^2-a := by
+  have sq (p : ℕ) (hp : p.Prime) : ¬ p*p ∣ b.natAbs := by
+    intro e
+    have h : (p:ℤ)*(p:ℤ) ∣ (b.natAbs:ℤ) := by exact_mod_cast e
+    rw [Int.natCast_natAbs, dvd_abs, ← pow_two] at h
+    exact hs p hp h
+  have root (p : ℕ) (hp : p.Prime) (e : p ∣ b.natAbs) : ∃ r : ZMod p, r^2 = a := by
+    have h : (p:ℤ) ∣ (b.natAbs:ℤ) := by exact_mod_cast e
+    rw [Int.natCast_natAbs, dvd_abs] at h
+    let _ : Fact p.Prime := ⟨hp⟩
+    exact local_root t h (hs p hp)
+  have hn := Int.natAbs_pos.mpr hb
+  let _ : NeZero b.natAbs := ⟨hn.ne'⟩
+  obtain ⟨r,hr⟩ := combine_roots a _ hn sq root
+  let y : ℤ := r.val
+  have h : (b.natAbs:ℤ) ∣ y^2 - a := by
+    rw [← ZMod.intCast_zmod_eq_zero_iff_dvd]
+    simp [y,hr]
+  have le : 0 ≤ y ∧ y < |b| := by
+    rw [← Int.natCast_natAbs]
+    exact ⟨Int.ofNat_nonneg _, by exact_mod_cast r.val_lt⟩
+  rw [Int.natCast_natAbs,abs_dvd] at h
+  by_cases e : 2*y ≤ |b|
+  · exact ⟨y, by rwa [abs_of_nonneg le.1], h⟩
+  · refine ⟨y-|b|, by rw [abs_of_neg (by omega : y-|b| < 0)]; omega, ?_⟩
+    rw [show (y-|b|)^2-a = y^2-a + |b|*(|b|-2*y) by ring]
+    exact dvd_add h (dvd_mul_of_dvd_left (dvd_abs.mpr (dvd_refl b)) _)
+
+end
+end Springer.Descent
+
+namespace Springer.Descent
+
+/-- Descent by reducing the larger of the two integral parameters.
+The transformation uses the norm of r + I in the subalgebra generated by I. -/
+theorem descent (P : ℤ → ℤ → Prop) (start : ∃ a b, P a b)
+    (swap : ∀ {a b}, P a b → P b a)
+    (excl : ∀ {a b}, P a b → b ≠ 0 ∧ b ≠ 1)
+    (test : ∀ {a b}, P a b → Test a b)
+    (scale : ∀ {a b c} (p : ℕ), 0 < p → P a b → b = (p:ℤ)^2*c → P a c)
+    (step : ∀ {a b c} (r : ℤ), P a b → r^2-a = b*c → P a c) :
+    False := by
+  classical
+  let Q (n : ℕ) := ∃ a b : ℤ, P a b ∧ a.natAbs + b.natAbs = n
+  have h : ∃ n, Q n := by
+    obtain ⟨a,b,e⟩ := start
+    exact ⟨_,a,b,e,rfl⟩
+  have ord : ∃ a b : ℤ, P a b ∧ a.natAbs + b.natAbs = Nat.find h ∧ |a| ≤ |b| := by
+    obtain ⟨a,b,e,k⟩ := Nat.find_spec h
+    rcases le_total |a| |b| with l|l
+    · exact ⟨a,b,e,k,l⟩
+    · exact ⟨b,a,swap e, by rw [add_comm,k], l⟩
+  obtain ⟨a,b,e,k,l⟩ := ord
+  have mn (c : ℤ) (ec : P a c) : |b| ≤ |c| := by
+    have hm : Nat.find h ≤ a.natAbs + c.natAbs := Nat.find_min' h ⟨a,c,ec,rfl⟩
+    rw [← k] at hm
+    rw [← Int.natCast_natAbs, ← Int.natCast_natAbs]
+    exact_mod_cast Nat.le_of_add_le_add_left hm
+  obtain ⟨bn,b1⟩ := excl e
+  obtain ⟨an,a1⟩ := excl (swap e)
+  have big : 2 ≤ |b| := by
+    by_contra bad
+    have u : a = -1 := by omega
+    have v : b = -1 := by omega
+    subst a b
+    exact hamilton (test e)
+  have sq (p : ℕ) (hp : p.Prime) : ¬ (p:ℤ)^2 ∣ b := by
+    rintro ⟨c,hc⟩
+    have hle := mn c (scale p hp.pos e hc)
+    have pp : 2 ≤ (p:ℤ) := by exact_mod_cast hp.two_le
+    have pos : 0 < |c| := by omega
+    rw [hc,abs_mul,abs_pow,abs_of_nonneg (by omega : 0 ≤ (p:ℤ))] at hle
+    exact (not_lt.mpr hle) (by simpa using
+      mul_lt_mul_of_pos_right (by nlinarith : (1:ℤ) < (p:ℤ)^2) pos)
+  obtain ⟨r,s,c,hc⟩ := small_root (test e) bn sq
+  have lo : |b|*|b| ≤ |r^2-a| := by
+    rw [hc,abs_mul]
+    exact mul_le_mul_of_nonneg_left (mn c (step r e hc)) (abs_nonneg _)
+  have up : |r^2-a| ≤ |r|^2 + |a| := by
+    rw [← abs_pow]
+    exact abs_sub _ _
+  have bound := mul_self_le_mul_self (by positivity) s
+  nlinarith
+
+end Springer.Descent
+
+namespace Springer.Descent
+noncomputable section
+open Matrix
+variable {G : Type*} [Group G] {ρ : G →* CM 2}
+
+def Good (ρ : G →* CM 2) (X : CM 2) :=
+  ∀ g : G, ∃ q : ℚ, (q:ℂ) = (X*ρ g).trace
+
+/-- Left multipliers preserving rational trace pairings. -/
+def InAlg (ρ : G →* CM 2) (X : CM 2) :=
+  ∀ Y, Good ρ Y → Good ρ (X*Y)
+
+variable {X Y : CM 2}
+
+lemma alg_one (ρ : G →* CM 2) : InAlg ρ 1 := fun Y h => by rwa [one_mul]
+
+lemma alg_image (ρ : G →* CM 2) (x : G) : InAlg ρ (ρ x) := by
+  intro A h y
+  rw [mul_assoc, Matrix.trace_mul_comm, mul_assoc, ← map_mul]
+  exact h _
+
+lemma InAlg.mul (hx : InAlg ρ X) (hy : InAlg ρ Y) : InAlg ρ (X*Y) := by
+  intro A h
+  rw [mul_assoc]
+  exact hx _ (hy _ h)
+
+lemma InAlg.add (hx : InAlg ρ X) (hy : InAlg ρ Y) : InAlg ρ (X+Y) := by
+  intro A h g
+  obtain ⟨x,hx⟩ := hx A h g
+  obtain ⟨y,hy⟩ := hy A h g
+  exact ⟨x+y, by rw [Rat.cast_add,hx,hy,add_mul,add_mul,Matrix.trace_add]⟩
+
+lemma InAlg.sub (hx : InAlg ρ X) (hy : InAlg ρ Y) : InAlg ρ (X-Y) := by
+  intro A h g
+  obtain ⟨x,hx⟩ := hx A h g
+  obtain ⟨y,hy⟩ := hy A h g
+  exact ⟨x-y, by rw [Rat.cast_sub,hx,hy,sub_mul,sub_mul,Matrix.trace_sub]⟩
+
+lemma InAlg.scale (hx : InAlg ρ X) (q : ℚ) : InAlg ρ ((q:ℂ) • X) := by
+  intro A h g
+  obtain ⟨x,hx⟩ := hx A h g
+  exact ⟨q*x, by rw [Rat.cast_mul,hx,smul_mul_assoc,smul_mul_assoc,Matrix.trace_smul,smul_eq_mul]⟩
+
+lemma InAlg.rat (hx : InAlg ρ X) (h : SpringerProperty G) (hi : Irred ρ) :
+    ∃ q : ℚ, (q:ℂ) = X.trace := by
+  have g : Good ρ 1 := fun x => by rw [one_mul]; exact rational_trace h hi (by decide) x
+  simpa using hx 1 g 1
+
+def T (X : CM 2) : ℂ := X.trace / 2
+def B (X Y : CM 2) : ℂ := T (X*Y)
+
+lemma InAlg.half (hx : InAlg ρ X) (h : SpringerProperty G) (hi : Irred ρ) :
+    ∃ q : ℚ, (q:ℂ) = T X := by
+  obtain ⟨r,hr⟩ := hx.rat h hi
+  exact ⟨r/2,by simp [T,hr]⟩
+
+lemma shape {X : CM 2} (e : X.trace = 0) : X 1 1 = -X 0 0 := by
+  simp [Matrix.trace, Matrix.diag, Fin.sum_univ_two] at e
+  linear_combination e
+
+lemma pure_sq (e : X.trace = 0) : X*X = B X X • (1:CM 2) := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [B,T, Matrix.trace, Matrix.diag, Matrix.mul_apply, Fin.sum_univ_two, shape e] <;> ring
+
+lemma anti (e : X.trace = 0) (f : Y.trace = 0) (g : (X*Y).trace = 0) :
+    Y*X = -(X*Y) := by
+  simp [Matrix.trace, Matrix.diag, Matrix.mul_apply, Fin.sum_univ_two, shape e, shape f] at g
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [Matrix.mul_apply,Fin.sum_univ_two,shape e, shape f] <;>
+      first | ring1 | linear_combination g
+
+structure Pair (ρ : G →* CM 2) (a b : ℤ) (X Y : CM 2) : Prop where
+  ax : InAlg ρ X
+  ay : InAlg ρ Y
+  tx : X.trace = 0
+  ty : Y.trace = 0
+  orth : (X*Y).trace = 0
+  nx : X ≠ 0
+  ny : Y ≠ 0
+  sx : B X X = a
+  sy : B Y Y = b
+
+def Params (ρ : G →* CM 2) (a b : ℤ) := ∃ X Y, Pair ρ a b X Y
+
+variable {a b : ℤ}
+
+lemma Pair.swap (e : Pair ρ a b X Y) : Pair ρ b a Y X :=
+  ⟨e.ay,e.ax,e.ty,e.tx, by rw [Matrix.trace_mul_comm,e.orth],e.ny,e.nx,e.sy,e.sx⟩
+
+lemma Pair.sq (e : Pair ρ a b X Y) : X*X = (a:ℂ) • (1:CM 2) := by
+  rw [pure_sq e.tx, e.sx]
+
+end
+end Springer.Descent
+
+namespace Springer.Descent
+open Matrix
+noncomputable section
+variable {G : Type*} [Group G] {ρ : G →* CM 2}
+variable {X Y : CM 2} {a b : ℤ}
+
+set_option maxHeartbeats 1200000 in
+lemma gram (ex : X.trace = 0) (ey : Y.trace = 0) (U : CM 2) :
+    ((T U)^2 - U.det) * (B X X * B Y Y - B X Y ^ 2) =
+      B Y Y * B X U ^ 2 + B X X * B Y U ^ 2 - 2 * B X Y * B X U * B Y U -
+      (B (X*Y) U - B X Y * T U)^2 := by
+  simp [T,B,Matrix.trace,Matrix.diag,Matrix.mul_apply,Matrix.det_fin_two,
+    Fin.sum_univ_two,shape ex,shape ey]
+  ring
+
+set_option maxHeartbeats 600000 in
+lemma Pair.test (e : Pair ρ a b X Y) (h : SpringerProperty G) (hi : Irred ρ)
+    (na : a ≠ 0) (nb : b ≠ 0) : Test a b := by
+  intro p hp
+  obtain ⟨u,q,hq,hb⟩ := unbounded_traces h hi p p hp.out.pos
+  obtain ⟨y,hy⟩ := (e.ax.mul (alg_image ρ u)).half h hi
+  obtain ⟨z,hz⟩ := (e.ay.mul (alg_image ρ u)).half h hi
+  obtain ⟨w,hw⟩ := ((e.ax.mul e.ay).mul (alg_image ρ u)).half h hi
+  refine ⟨q/2,y/a,z/b,w/((a:ℚ)*b), ?_, by rwa [mul_div_cancel₀ _ (by norm_num : (2:ℚ) ≠ 0)]⟩
+  apply Rat.cast_injective (α := ℂ)
+  have hxy : B X Y = 0 := by simp [B,T,e.orth]
+  have gu := gram e.tx e.ty (ρ u)
+  rw [det_one h ρ, e.sx, e.sy, hxy] at gu
+  change (y:ℂ) = B X (ρ u) at hy
+  change (z:ℂ) = B Y (ρ u) at hz
+  change (w:ℂ) = B (X*Y) (ρ u) at hw
+  have ht : ((q/2:ℚ):ℂ) = T (ρ u) := by simp [T,hq]
+  have ha' : (a:ℂ) ≠ 0 := by exact_mod_cast na
+  have hb' : (b:ℂ) ≠ 0 := by exact_mod_cast nb
+  rw [Rat.cast_sub, Rat.cast_sub, Rat.cast_pow, ht]
+  push_cast
+  rw [hy,hz,hw]
+  field_simp
+  linear_combination gu
+
+end
+end Springer.Descent
+
+namespace Springer.Descent
+open Matrix
+noncomputable section
+variable {G : Type*} [Group G] {ρ : G →* CM 2}
+variable {X Y : CM 2} {a b c : ℤ}
+
+lemma B_scale (r : ℂ) (X : CM 2) : B (r • X) (r • X) = r^2 * B X X := by
+  simp [T,B, smul_mul_assoc, mul_smul_comm]
+  ring
+
+lemma Pair.replace (e : Pair ρ a b X Y) (nb : b ≠ 0)
+    (q r : ℚ) (nn : q ≠ 0 ∨ r ≠ 0)
+    (eq : (b:ℚ)*(q^2-a*r^2) = c) : Params ρ a c := by
+  let V := (q:ℂ) • Y + (r:ℂ) • (X*Y)
+  have bn : (b:ℂ) ≠ 0 := by exact_mod_cast nb
+  have xx : X * (X*Y) = (a:ℂ) • Y := by rw [← mul_assoc,e.sq,smul_mul_assoc,one_mul]
+  have yy : X * Y * Y = (b:ℂ) • X := by rw [mul_assoc,e.swap.sq,mul_smul_comm,mul_one]
+  have yx : Y * (X * Y) = -((b:ℂ) • X) := by
+    rw [← mul_assoc,anti e.tx e.ty e.orth,neg_mul,yy]
+  have xy : X * Y * (X*Y) = -((b:ℂ) • ((a:ℂ) • (1:CM 2))) := by
+    rw [mul_assoc,yx,mul_neg,mul_smul_comm,e.sq]
+  refine ⟨X,V,e.ax,(e.ay.scale q).add ((e.ax.mul e.ay).scale r),e.tx,?_,?_,e.nx,?_,e.sx,?_⟩
+  · simp [V,e.ty,e.orth]
+  · simp only [V,mul_add,mul_smul_comm,xx,Matrix.trace_add,Matrix.trace_smul,e.ty,
+      e.orth,smul_zero,add_zero]
+  · intro ev
+    have hv : V*Y = (q:ℂ) • ((b:ℂ) • (1:CM 2)) + (r:ℂ) • ((b:ℂ) • X) := by
+      dsimp only [V]
+      rw [add_mul,smul_mul_assoc,smul_mul_assoc,e.swap.sq,yy]
+    rw [ev,zero_mul] at hv
+    have hq := congrArg Matrix.trace hv
+    have tr : (1:CM 2).trace = 2 := by norm_num [Matrix.trace,Matrix.diag,Fin.sum_univ_two]
+    have z : (q:ℂ) = 0 := by simpa [e.tx,tr,bn, eq_comm] using hq
+    rw [z, zero_smul,zero_add] at hv
+    have t : (r:ℂ) = 0 := (smul_eq_zero.mp hv.symm).resolve_right (smul_ne_zero bn e.nx)
+    exact nn.elim (fun h => h (by exact_mod_cast z)) (fun h => h (by exact_mod_cast t))
+  · have tr : (1:CM 2).trace = 2 := by norm_num [Matrix.trace,Matrix.diag,Fin.sum_univ_two]
+    have eq' : (b:ℂ)*((q:ℂ)^2-a*(r:ℂ)^2) = c := by exact_mod_cast eq
+    simp only [B,T,V,add_mul,mul_add,smul_mul_assoc,mul_smul_comm,e.swap.sq,yy,yx,xy,
+      Matrix.trace_add,Matrix.trace_smul,Matrix.trace_neg,e.tx,tr,smul_eq_mul]
+    linear_combination eq'
+
+end
+end Springer.Descent
+
+namespace Springer.Descent
+open Matrix
+noncomputable section
+variable {G : Type*} [Group G] {ρ : G →* CM 2}
+
+/-- Choose integral squares for the two generators without requiring them to be
+    elements of the group. -/
+lemma square_int {X : CM 2} (hx : InAlg ρ X) (h : SpringerProperty G) (hi : Irred ρ) :
+    ∃ (d : ℂ) (a : ℤ), d ≠ 0 ∧ InAlg ρ (d • X) ∧ B (d • X) (d • X) = a := by
+  obtain ⟨q,hq⟩ := (hx.mul hx).half h hi
+  change (q:ℂ) = B X X at hq
+  have hd : (q.den : ℂ) ≠ 0 := by exact_mod_cast q.den_ne_zero
+  refine ⟨q.den,(q.den:ℤ)*q.num,hd, by simpa using hx.scale q.den,?_⟩
+  rw [B_scale,← hq]
+  have hh := congrArg (fun z : ℚ => (z : ℂ)) (Rat.num_div_den q)
+  push_cast at hh ⊢
+  rw [← hh]
+  field_simp
+
+lemma start (h : SpringerProperty G) (hi : Irred ρ) :
+    ∃ a b, Params ρ a b := by
+  have ne : ∃ g u, ρ g * ρ u ≠ ρ u * ρ g := by
+    by_contra! comm
+    let _ := perfect h
+    obtain ⟨g,hg,_⟩ := Powers.mixed_column h hi
+    let K : Subgroup G :=
+      { carrier := {x | ρ x = 1}
+        one_mem' := map_one ρ
+        mul_mem' := by intro x y hx hy; exact (map_mul ρ x y).trans (by rw [show ρ x = 1 from hx,one_mul]; exact hy)
+        inv_mem' := by
+          intro x hx
+          have eq : ρ x * ρ x⁻¹ = 1 := by rw [← map_mul,mul_inv_cancel,map_one]
+          rwa [show ρ x = 1 from hx, one_mul] at eq }
+    have eg : ρ g = 1 := by
+      refine whole_of_commutators K ?_ g
+      intro x y
+      change ρ _ = 1
+      rw [map_mul,map_mul,map_mul, comm x y, mul_assoc (ρ y), ← map_mul ρ x,
+        mul_inv_cancel,map_one,mul_one,← map_mul,mul_inv_cancel,map_one]
+    simp [eg] at hg
+  obtain ⟨g,u,ng⟩ := ne
+  let Y := ρ g * ρ u - ρ u * ρ g
+  obtain ⟨q,hq⟩ := (alg_image ρ g).half h hi
+  let X := ρ g - (q:ℂ) • (1:CM 2)
+  have nx : X ≠ 0 := by
+    intro ez
+    have e := sub_eq_zero.mp ez
+    apply ng
+    rw [e,smul_mul_assoc,mul_smul_comm,one_mul,mul_one]
+  have ny : Y ≠ 0 := sub_ne_zero.mpr ng
+  have ex : InAlg ρ X := (alg_image ρ g).sub ((alg_one ρ).scale q)
+  have ey : InAlg ρ Y := ((alg_image ρ g).mul (alg_image ρ u)).sub
+    ((alg_image ρ u).mul (alg_image ρ g))
+  have tx : X.trace = 0 := by
+    simp [X,hq,T, Matrix.trace, Matrix.diag,Fin.sum_univ_two]
+    ring
+  have ty : Y.trace = 0 := by rw [show Y = ρ g * ρ u - ρ u * ρ g from rfl,
+    Matrix.trace_sub, Matrix.trace_mul_comm, sub_self]
+  have ort : (X*Y).trace = 0 := by
+    dsimp only [X]
+    rw [sub_mul,Matrix.trace_sub,smul_mul_assoc,one_mul,Matrix.trace_smul,
+      ty,smul_zero, sub_zero]
+    dsimp only [Y]
+    rw [mul_sub,Matrix.trace_sub, ← mul_assoc _ (ρ u), Matrix.trace_mul_comm (ρ g * ρ u),sub_self]
+  obtain ⟨d,a,nd,hd,ea⟩ := square_int ex h hi
+  obtain ⟨f,b,nf,hf,eb⟩ := square_int ey h hi
+  refine ⟨a,b,d • X, f • Y,hd,hf,?_,?_,?_,smul_ne_zero nd nx,smul_ne_zero nf ny,ea,eb⟩
+  · simp [tx]
+  · simp [ty]
+  · simp [smul_mul_assoc,mul_smul_comm,ort]
 
 end
 end Springer.Descent
