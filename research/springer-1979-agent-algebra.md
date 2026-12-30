@@ -596,3 +596,18 @@ The denominator primes are exactly {2,3,5,13,17,41}. The prior commutator word d
      [-562742/248625,-2827399/248625]],
 
 with eigenvalues −117/2125 and −2125/117 on rational projective points −5 and 3. Endpoint collision and additional split-word searches are ongoing; no unipotent-free assertion is made.
+
+
+### Third STAR: larger exact finite word and all-exponent torus searches
+
+The modular-sieved C++ enumeration with exact Python verification (GitHub Actions run 52696353989) checked 330250284 cyclic reduced syllable-word representatives through length12. The three successively independent sets of good-prime square-discriminant sieves retained 6457908, 23854, and 987 candidates, and exact verification found 44 noncentral split matrices, all with trace ±4529314/248625. There were ten distinct rational endpoint pairs, and no direct shared-one-endpoint collision or new eigenvalue. This establishes no trace±2 noncentral word of these lengths, since zero discriminant passes every square sieve. It is only a finite search.
+
+The oriented endpoint pair of the seed h was also translated by every reduced word through length8 using modular projective signatures (5374770 words, 4818036 distinct signatures, six false modular collisions and no exact collision). A separate exact search canonically normalized each endpoint modulo arbitrary powers of h: in the eigenbasis projective ratio r=(x+5)/(3−x), h scales by (2125/117)², so choose the exponent making v13(r) either zero or one. Apply the same exponent to the partner endpoint. Through seven ordinary-generator steps this produced 1098350 endpoints with no collision. Allowing the additional offset powers −1,0,1 before each step produced a further 1500006 endpoints with no collision. Again none is a non-unipotence proof.
+
+A useful finite-family exact all-exponent test is implemented in research/springer-1979-star-two-power.js. In the rational eigenbasis h is projectively diag(λ,λ⁻¹), λ=117/2125. For matrices g,k in that basis, put x=n+m,y=n−m. The trace condition is
+
+    A λ^x + B λ^y + C λ^(-y) + D λ^(-x) = ±2,
+
+where A=g11 k11, B=g12 k21, C=g21 k12, D=g22 k22. At each prime p=3,5,13,17, one of the five terms including the constant ∓2 cannot be uniquely smallest in valuation. Equality of any two of those affine valuation forms restricts (x,y) to a finite union of lines of slopes corresponding to x,y,x+y,x−y constant. Intersect the four line unions: isolated integer points are evaluated directly; on a common line the expression reduces to a rational quadratic in λ^e, whose roots must be positive exact integral powers of λ. This treats every nonzero integer pair (n,m) with x,y of the same parity, not merely bounded exponents. It found no noncentral trace±2 product for the 59340 unordered pairs of reduced words g,k through syllable length3 (344 words).
+
+There is also a useful reduction for three torus powers. If the eight monomial coefficients are all nonzero, use p13 (where v13(λ)=1), with smallest and largest coefficient valuations lo,hi. If all three exponents have absolute value exceeding max((hi−lo)/2,hi/3), the unique extreme exponent vector supplies a uniquely smallest, negative valuation term. It cannot give trace±2. Hence one exponent is bounded by that number. For each choice of bounded exponent and its exact integer value, absorb that power into the two adjacent matrices, then apply the two-power test. With g,k,l through length2 every coefficient was nonzero, the bound was at most one, and 60116 cyclic representative triples reduced to 105690 two-power subcases, all negative. This is a genuine all-exponent exclusion for these finite syllable skeletons, but not for arbitrary skeletons or arbitrarily many powers.
