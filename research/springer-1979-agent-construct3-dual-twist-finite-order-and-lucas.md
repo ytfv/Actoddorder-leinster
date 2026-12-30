@@ -147,3 +147,62 @@ For each m_j, take n sufficiently large so the trace of a^n b^{Mm_j}c at every p
 Since this valuation tends to infinity, c_p=0. Repeat for every p∈S.
 
 Consequently **every finitely supported valuation functional satisfying all actual dual cross-ratio rows vanishes**, without a joint-density hypothesis. This uses the actual H cross-prime local structure. It still leaves infinite-support functionals: exterior prime valuations in the cyclic row equations then cannot be controlled by the finite-prime argument. No global trace-vector separation or actual nonstandard representation follows.
+
+
+## 7. Stronger infinite-support restriction: local boundedness forces an inner twist
+
+Fix any prime q and finite extension K_q of Q_q. Suppose a valuation functional ℓ has values in K_q, annihilates all actual cross-ratio rows, and is uniformly q-adically bounded on the prime basis:
+
+  sup_p |ℓ(e_p)|_q < ∞.
+
+This does not require finite support. Then the dual determinant twist has zero trace derivative on every h∈H.
+
+### 7a. Relative determinant bounds imply continuity
+
+By the ultrametric triangle inequality, |ℓ(νx)|_q is bounded uniformly for every nonzero rational x: its valuation coefficients are integers, hence have q-adic norm≤1. Thus the first-order kernel
+
+  K_ε(x,y)=d(x,y)(1+εℓ(ν d(x,y)))
+
+has infinitesimal coefficient bounded in norm by a fixed constant times |d(x,y)|_q (interpret it as zero when d=0).
+
+Use a fixed nonzero anchor determinant and the rank-two reconstruction over K_q[ε]/ε². In an anchored basis the orbit vectors are v_x^ε=v_x+ε w_x. Their two coordinates are kernel entries and ratios with the fixed anchor entry, so the relative bound implies
+
+  ||w_x||_q ≤ C ||v_x||_q
+
+with a constant independent of x. The resulting representation has matrices
+
+  M_h=M_h⁰+εD_h,
+
+where M_h⁰ is the original rational inclusion in a fixed basis. The image of the two anchor vectors determines M_h. Hence D_h is uniformly bounded for h in a q-adic neighborhood of identity: both natural image anchor vectors are bounded there, so their infinitesimal parts are bounded, and the inverse anchor basis over dual numbers is fixed.
+
+Now let h_j∈H tend to identity in SL₂(Q_q), and pass to any convergent subsequence of the bounded D_{h_j}, say with limit D. For each fixed orbit label x,
+
+  K_ε(x,h_jx)=det(v_x^ε,M_{h_j} v_x^ε).
+
+Its natural determinant tends to zero, and so does its infinitesimal coefficient by the relative bound. Expanding that coefficient and taking the limit gives
+
+  det(w_x,v_x)+det(v_x,Dv_x+w_x)=det(v_x,Dv_x)=0.
+
+Thus D preserves every fixed orbit line. Three distinct such lines suffice to make D scalar. The first-order determinant-one condition is tr((M_h⁰)⁻¹D_h)=0, so in the limit tr D=0; hence D=0.
+
+All convergent subsequences of the bounded infinitesimal matrices have limit zero, therefore D_h→0 as h→1. This proves q-adic continuity of the dual representation on H, for its natural local topology.
+
+### 7b. Continuous local deformations are inner
+
+The continuous homomorphism extends uniquely from the dense H to SL₂(Q_q), with target the complete local matrix group SL₂(K_q[ε]/ε²). Continuous homomorphisms of q-adic analytic groups are analytic. The derivative of this extended dual representation is the natural Lie inclusion plus a first-order derivation
+
+  sl₂(Q_q) → sl₂(K_q)
+
+into its finite-dimensional adjoint module. Whitehead's first lemma makes the derivation inner. Conjugate the dual representation by a matrix I+εX to subtract that inner derivation. The remaining derivative is exactly the natural one, so the two representations agree on a sufficiently deep open exponential subgroup U'.
+
+Equivalently the remaining first-order cocycle c(h)=D_h(M_h⁰)⁻¹ vanishes on U'. For arbitrary g, apply the cocycle equation to g u g⁻¹ with u∈U'∩g⁻¹U'g. It gives
+
+  0=c(g)−Ad(gug⁻¹)c(g).
+
+This forces c(g) invariant under an open subgroup, which is Zariski-dense; the adjoint module has no such invariants. Hence c(g)=0. The original deformation was inner and all its trace derivatives are zero.
+
+### Consequence and limitation
+
+Any rational-valued valuation functional changing some trace must be q-adically unbounded on the prime basis for **every** rational prime q. It cannot have bounded values in any fixed q-adic coefficient lattice, even with infinite support. This is independent of the finite-support argument in §6 and uses only density and the exact dual kernel.
+
+It does not show there is no algebraic (wild unbounded) row annihilator. Algebraic separation of a trace vector from the rational row span need not produce a bounded functional in any local topology. The finite-table private-prime construction likewise gives no global uniform bound. Hence this local continuity theorem does not supply the desired nonstandard representation or solve Problem 19.79.
