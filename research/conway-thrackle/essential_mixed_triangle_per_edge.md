@@ -15,3 +15,11 @@ Consequences:
 - As the same statement holds for each choice of g, the necessary number of distinct essential mixed triangles is at least (p−2)+(q−2)=p+q−4: the first set has 2 A labels + 1 B label and a distinct B label for every ordinary B edge, the second set has 2 B labels + 1 A label and distinct ordinary A label. These classes are disjoint.
 
 A triangle can separate vertices even if its sides carry many crossing points; vertex-free RIII clearing does not change the partition. Thus this gives a lower bound on genuine locks, not a way to sort all crossing orders. No contradiction with arbitrary essential triangles or general interleavings is claimed.
+
+### Rank strengthening
+
+Let f_A be the number of H_A faces containing an original A vertex, and f_B analogously. Fix an A reference vertex u_0. The map taking a core cycle to its winding-difference vector on the other p−1 original vertices has image of dimension f_A−1: each bounded face boundary realizes the indicator of that face (modulo the all-constant function), and vertices of a given face cannot be distinguished by any core cycle. The cone decomposition shows this entire image lies in the span of signature vectors of mixed triangles involving the designated g. Hence there are at least f_A−1 linearly independent nonzero such signatures, and thus at least that many essential triangles for each ordinary g. Summing disjoint triangle families yields
+
+    # essential mixed triangles >= (q−2)(f_A−1) + (p−2)(f_B−1).
+
+In fact the dimension statement is stronger than a count: the locked triangle signatures contain every face-indicator distinction of the opposite self core. The face theorem gives f_A,f_B>=2; no sharper universal lower bound on f_A or f_B is assumed here.
