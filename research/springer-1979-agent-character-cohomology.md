@@ -52,3 +52,15 @@ Finally it is invalid to regard a nonzero H¹ as automatically a new irreducible
 of dimension 4, but its two composition factors are the existing natural irreducible. This is compatible with uniqueness of irreducible isomorphism classes.
 
 No vanishing of the twisted 2-cycle obstruction, nor a core-visible compatible class in arbitrary finite stages, is proved here. The exact reduction explains why free integral sections and local tree actions do not by themselves supply the missing deformation.
+
+## 4. Tangent compactness and finite trace detection
+
+For completeness, nonzero adjoint cohomology of H is equivalent to the existence of a fixed finite core on which tangent classes from arbitrarily large finite stages remain nonzero.
+
+Choose an ascending exhaustion K₁≤K₂≤⋯ with K₁ containing a noncommuting irreducible core. Each H¹(K_i,M) is finite dimensional, because the value of a cocycle on finite generators determines it. The restriction images from all later stages into H¹(K_i,M) form a descending sequence of subspaces and hence stabilize.
+
+If the stable image at some i is nonzero, choose a nonzero class in it. It extends to the next stable image: the affine fibers over the prescribed class in the finite-dimensional space H¹(K_{i+1},M), intersected with successive later restriction images, are nested nonempty affine subspaces and stabilize. Iterating gives compatible classes on all later stages. Choose actual cocycles representing them sequentially. When a cocycle at the next stage restricts to one cohomologous to the already chosen cocycle, subtract the corresponding global coboundary from it to obtain equality on the earlier stage. Their union is a cocycle on H, nontrivial on the original stage. The converse is immediate by restriction.
+
+A nonzero class in H¹(H,M) must change the trace of at least one h to first order. Here is a quick algebraic proof. Put R=C[ε]/(ε²) and σ(g)=(I+ε c(g))g. If all traces of σ(g) equal those of g in R, choose four elements b_i of H that form a basis of M₂(C). The σ(b_i) are a basis over R by reduction modulo ε. Define the R-linear bijection T:M₂(R)→M₂(R) sending b_i to σ(b_i). Equality of the traces of all pair and triple products shows, through the nondegenerate trace Gram matrix, that T respects multiplication. The traces of g b_i similarly give T(g)=σ(g) for all g. As T reduces to the identity, its first-order part is a derivation of M₂(C), hence inner (all derivations of a matrix algebra over its center are inner). Thus c is a coboundary, a contradiction.
+
+Consequently, if Springer rigidity holds but H¹(H,M) is nonzero, there exists a fixed h with nonzero trace derivative and every sufficiently large finitely generated stage containing h has H²(K,M) nonzero: otherwise the formal integration argument of Section 3 contradicts the pinned trace at h. In a two-prime proper tree stage this forces a nonzero finite-support twisted 2-cycle. The existence of such a cycle, or a proof it cannot exist, would be actual information beyond first-order tangent dimension. None is proved here.
