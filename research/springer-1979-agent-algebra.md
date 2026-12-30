@@ -451,3 +451,46 @@ For the entire 20-word list, the script [springer-1979-perfect-torsion-full.py](
 **Verified CI run 52690719638:** all 500 rank-three combinations, no positive-dimensional branches, and ZERO real rational split character points. The simpler subcase script [springer-1979-perfect-torsion-short.py](springer-1979-perfect-torsion-short.py) likewise returns zero points.
 
 Therefore no three rational projective order-three generators can acquire full mod-3 rank from order-two torsion constraints of syllable length at most four. Any perfect group on such generators must use longer or qualitatively different relations. This is a finite short-relator classification, not a claim that every three-generated rational subgroup with longer coupled relations is nonrigid.
+
+## Five-or-more short quadratic torsion couplings on four order-three generators
+
+The remaining rank-four sign-pattern obstruction can also be extended. Suppose four rational projective order-three elements (trace-one lifts) have at least five trace-zero words using each generator once, with four independent exponent vectors modulo 3. We show this short-relator pattern is impossible.
+
+### Binary code reduction
+
+Two trace-zero sign words cannot differ in exactly one sign: their quotient is conjugate to a nontrivial power of that order-three generator, whereas the product of two distinct projective involutions in PSL₂(R) is hyperbolic, and identical involutions multiply to identity. Thus their sign masks in the four-cube have minimum Hamming distance at least two.
+
+The finite code enumeration in [springer-1979-five-torsion-couplings.py](springer-1979-five-torsion-couplings.py) checks all five-subsets: 64 such sets of mod-3 rank four contain the four-word Hadamard triangle pattern from the preceding proposition (after inverting chosen generators and cycling names); 16 rank-four sets are odd-star-five, meaning one base mask has distance three from all four other masks; the remaining 48 sets have rank three. These counts cover all five-point codes with the required distance condition.
+
+It suffices to classify odd-star-five. Normalize the base mask to ++++, so the other four words have exactly one positive sign. Invert every generator, and rename the resulting trace-one lifts A,B,C,D. The old base relation says the product of all four inverses has trace zero; each other relation says the word obtained from ABCD by inverting exactly one generator has trace zero. Hence, writing t=tr(ABCD), all four triple-omission traces are equal to t. Expanding tr(A⁻¹B⁻¹C⁻¹D⁻¹)=0 via X⁻¹=I−X gives
+
+    P = sum of the six pair traces = 3t+2.
+
+Let x=tr(AB), y=tr(AC), z=tr(BC), r=tr(DA), and E=DA. Then the four trace pairings of E in the basis I,B+C−I,B−C,BC−CB used above are
+
+    (r, 2t−r, 0, −(z−1)r),
+
+since tr(EB)=tr(EC)=tr(EBC)=t (the last is the full product trace, not zero). If the centers are pairwise distinct, the orthogonal basis is nondegenerate. Determinant one of E gives
+
+    r²−(z+1) t r+(z+1)t²+(z+1)(z−2)=0.
+
+Cyclically shift the generators to swap r,z and subtract the two equations. The result is (r−z)(1−t−t²)=0. Since t is rational and t²+t−1 has irrational roots, we get r=z. Likewise tr(CD)=tr(AB)=x. Let w=tr(BD). Thus
+
+    R(x)=R(z)=0,  2x+2z+y+w=3t+2,
+
+where R(q)=(2−t)q²+(t²−t−1)q+t²−2. The two triple Fricke identities for ABC and ABD are the same polynomial with y,w, respectively:
+
+    F(k)=t²−(x+z+k−1)t+x²+z²+k²+xzk−x−z−k−1=0.
+
+Subtracting yields (y−w)(y+w−t+xz−1)=0. Four cases exhaust the rational possibilities:
+
+1. x=z,y=w. Set y=(3t+2−4x)/2. The resultant of R(x) and 4F(y) in t has, apart from possible leading-coefficient degeneracies, primitive polynomial with ascending coefficients [28,128,−33,−467,−172,376,130,−124,−24,16]. The only rational root is x=−1, excluded by distinct centers.
+2. x=z,y≠w. The sum relation gives t=(4x−x²−1)/2. Substituting into 4R(x) gives a polynomial with ascending coefficients [−7,−9,12,4,−5,1], which has no rational root.
+3. x≠z,y=w. Here t≠2, sum S=x+z=(t²−t−1)/(t−2) and product Q=xz=(t²−2)/(2−t), because x,z are distinct roots of R. Put y=t/2−1/(t−2). Substitution into 4(t−2)²F(y) gives t²(t²+2t−4)=0. The only rational t is 0, then the discriminant S²−4Q=17/4 is not a rational square.
+4. x≠z,y≠w. The second factor of the Fricke difference gives y+w=t+1−Q. Combining with P equations yields t²+t−2=0, so t=1 or −2. In these cases the discriminant S²−4Q is respectively 5 or −7/16, again not a rational square.
+
+These elementary rational-root eliminations are reproduced in the same five-torsion verification script. Thus no odd-star-five pattern with pairwise distinct real centers has rational traces.
+
+Finally if some four-generator elliptic centers coincide, then the trace-one lifts at that center represent equal or inverse projective elements. Merge their variables. The images of a rank-four mod-3 set of exponent relations span all the coordinates of the remaining distinct generators. Any trace-zero word after merging cyclically reduces to a nontrivial word of length at most four. With three distinct centers it is covered by the exact full-rank short-relator classification above (a two-generator word of length ≤4 cannot be a projective involution when the two order-three generators don't commute). With two or fewer distinct centers no such short order-two constraint can survive at all. Thus this exceptional case cannot supply the pattern either.
+
+Exactly four independent zero words can form other rank-four patterns (star Hadamard or odd-distance star) for which real solutions exist; no rational classification of their positive-dimensional loci is asserted here. Additional longer relators, or additional finite-order words not of this sign form, remain completely possible.
