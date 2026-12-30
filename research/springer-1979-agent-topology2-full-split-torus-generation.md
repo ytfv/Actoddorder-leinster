@@ -95,3 +95,74 @@ In fact any subgroup containing T but not contained in its normalizer is the who
 Thus the only proper subgroups of SL₂(Q) containing the *full* diagonal torus are contained in its normalizer (possibly the torus itself). Under NIU, a subgroup containing T therefore cannot have a mixing element. This implication is conditional on all rational torus parameters being present; the Springer hypotheses do not establish that, and this note is not a solution to the central gap.
 
 As a weaker fact, if a group contains any noncentral diagonal element and an upper triangular element with nonzero off-diagonal, their commutator is directly a nontrivial upper unipotent. The new lemma goes further by manufacturing a triangular element from an arbitrary mixing element using full rational torus parameters.
+
+
+## Explicit simplified torus parameters and infinite-index sparse-omission torus theorem
+
+The preceding tangent construction simplifies further. With x as before, put
+
+    B₀=x²−1, A₀=uB₀+1,
+    J₀=uB₀²−1, C₀=uB₀(x²+1)+1.
+
+Then its torus parameters are exactly
+
+    **s=1/x,    r=−(J₀+2x²)/J₀,    t=−2x A₀/C₀.**
+
+Indeed the preceding parabola gives P(r)=−2x A₀ C₀/J₀² and u r²−v=C₀²/J₀² by direct expansion. This removes the implicit evaluation of the tangent parabola.
+
+Let W≤Q× be a multiplicative subgroup. If W contains the absolute values of all three displayed parameters for one sufficiently large rational x (or any x avoiding the finite degeneracies described above), this already gives a nonidentity unipotent in ⟨D(W),g⟩, provided W contains some w with w²≠1. The signs are harmless: replacing a diagonal parameter by its absolute value changes that matrix by at most the central scalar −I, so the whole word remains upper triangular with nonzero upper-right entry. Its diagonal entries need not belong to W: commuting it with D(w) gives a nonidentity upper unipotent directly. Explicitly for a triangular matrix [[a,b],[0,a⁻¹]] with b≠0 the commutator with D(w) is an upper unipotent with parameter proportional to a b(w²−1), nonzero.
+
+**Theorem (infinite-index sparse-prime torus suffices).** Let P be a set of omitted primes all greater than 15, with counting function π_P(X)=o(X^(1/4)). Suppose W contains every positive rational whose prime support is disjoint from P. Then for every rational all-entry-nonzero g∈SL₂(Q), the group ⟨D(W),g⟩ contains a nonidentity unipotent. The theorem permits P infinite, in which case this torus can have infinite index in the full rational split torus. No elliptic-curve rank argument is needed.
+
+Proof. Write u=m/n in lowest terms with n>0, m≠0,n (since u,v nonzero). The explicit parameters are
+
+    s=1/x,
+    r=−[m(x²−1)²+n(2x²−1)]/[m(x²−1)²−n],
+    t=−2x[m(x²−1)+n]/[m(x⁴−1)+n].
+
+For integer x, it suffices that every omitted prime avoid the polynomial product
+
+    F(X)= X · [m(X²−1)²+n(2X²−1)]
+            · [m(X²−1)²−n]
+            · [m(X²−1)+n]
+            · [m(X⁴−1)+n].
+
+Its degree is 15, the individual factors have degree at most four, and every factor is nonzero modulo every prime: for the quadratic/quartic factors this follows immediately from gcd(m,n)=1 (if m vanishes modulo a prime then n does not; for the first quartic and prime 2 its surviving constant is also nonzero). Thus for any p∈P there are at most 15 forbidden residues modulo p, fewer than p, so there is an allowed residue.
+
+The counting assumption implies Σ_{p∈P}1/p<∞ by partial summation (for instance π_P(X)=O(X^(1/4))). Choose a finite initial subset P₀ whose omitted tail has reciprocal sum <1/30. By CRT fix one arithmetic progression x≡x₀ mod L=∏_{p∈P₀}p avoiding all forbidden residues at these initial primes.
+
+For 1≤x≤N in this progression, ignore the finitely many actual roots of the polynomial factors (the degeneracies are finite). Any prime dividing a nonzero factor is at most C_u N⁴, since each factor separately has degree at most four. For a tail prime p not dividing L, the number of progression terms ≤N in forbidden residues is at most 15(N/(Lp)+1), by CRT in the progression index. A union bound gives at most
+
+    15 (N/L) Σ_{p∈P∖P₀}1/p + 15 π_P(C_u N⁴)
+      < N/(2L) + o(N)
+
+bad terms. The second term is o(N) by the counting assumption. Out of N/L+O(1) progression terms there are therefore arbitrarily large good x avoiding all omitted primes at once.
+
+For such x the three nonzero rational parameters have absolute values supported entirely outside P (the factor 2 is allowed since every omitted prime exceeds 15), so belong to W. For large x the earlier triangular-word proof applies and yields a nontrivial upper unipotent by commuting with a noncentral D(w) in W (e.g. D(2)). QED.
+
+Examples include any infinite sufficiently sparse sequence of omitted primes, such as a sequence growing at least doubly exponentially, after discarding the primes ≤15. More generally any finite initial omissions for which these five factors admit a common nonzero residue can be handled by the same CRT proof, provided the factor 2 issue is addressed separately. The theorem is a genuinely weaker sufficient torus hypothesis than either full rational torus or finite-index torus: W can omit infinitely many independent valuation directions.
+
+## Finite-rank arithmetic criteria and obstruction to this particular parametric family
+
+The displayed formulas give an exact **finite prime-support sufficiency criterion** for each g: it suffices to include in W the absolute values of x,r,t for any one nondegenerate x, hence finitely many explicit rational parameters. This is useful even for a cyclic or finitely generated torus in special matrix configurations, not only for cofinite-prime groups.
+
+Equivalently, for nonzero x,r,t with x²,r²,t²≠1, solving the lower-left equation linearly for u gives
+
+    **u = [(r²−1)−t²(x²−1)] /
+        [(x²−1)(r²−1)(t²−1)].**
+
+Whenever x,r,t (up to signs) lie in W, the right side equals the given ad, the relevant diagonal denominators are nonzero, and r∉{±x,±1/x}, the same triangular word and commutator produce an upper unipotent. This is a simple cross-ratio/three-parameter arithmetic criterion. For instance W=⟨2⟩, x=2, r=4, t=2 gives u=(15−4·3)/(3·15·3)=1/45. Taking g=[[1,1],[−44/45,1/45]] of determinant one, the torus generated by D(2) already suffices. So in special cases even rank one can work, while the theorem above provides a uniform sufficient condition for arbitrary g.
+
+There is also an exact obstruction to trying our specific integer-parameter quartic family with an arbitrary finite-prime-supported W. If W is contained in the unit group of Z[1/S₀] for a finite prime set S₀, enlarge S₀ by 2 and the primes in mn. For x,r from the simplified family to both be S₀-units, J₀=m(x²−1)²−n must be an S₀-unit as well: at a prime outside S₀, x is a local unit, J₀ integral, and if its valuation were positive then the numerator J₀+2n x² of r would be a unit, making r nonintegral. Thus
+
+    r+1 = −2n x²/J₀
+
+is also an S₀-unit. The S-unit equation r+(1)=r+1 has only finitely many solutions with both r and r+1 in a fixed finite-rank rational multiplicative subgroup (Evertse–Schlickewei–Schmidt S-unit theorem). Each r determines finitely many x by the nonconstant rational formula. Consequently this particular rational section can give only finitely many S-unit parameter specializations for a fixed finite prime set. This is not a proof that the generated group lacks unipotents; it explains why the arbitrary large-x construction cannot simply be recycled for every finite-rank W.
+
+Even cofinite prime omissions can obstruct this particular section at a small prime: if W consists of 2-adic units and u is 2-adically integral, then x being a 2-adic unit gives x²−1 divisible by 8, hence A₀ and C₀ are units while t=−2xA₀/C₀ has 2-adic valuation one. So no large-x solution of this section can lie entirely in that W. Other words/elliptic sections may still solve the group problem; no contradictory general inference is claimed.
+
+## Fully commensurated finite-index torus variant
+
+For the conditional full-commensurator branch, finite-index torus containment also suffices by this elementary proof without choosing all parameters from the given subgroup. The full-torus result provides a fixed nonidentity root element as a finite word in one mixing g and T. Using that fixed word, conjugation by a variable T and the difference-of-squares identity expresses any upper root parameter by a uniformly bounded number of such letters. A fixed conjugate gives the lower root group, and bounded Gauss decomposition expresses every SL₂(Q) element with a uniform finite number of letters drawn from T and {g,g⁻¹}. If L is commensurated by all SL₂(Q), contains g and a finite-index subgroup of T, then each such letter set lies in a finite union of L-cosets, and bounded products of these sets remain in finitely many L-cosets by commensuration. The bounded generation implies [SL₂(Q):L]<∞, hence L=SL₂(Q) (no proper finite-index subgroup). This is independent of the stronger unconditional finite-index torus results obtained separately by elliptic-curve arguments.
+
+The infinite-index sparse-omission theorem is the genuinely new uniform extension here. It supplies precise sufficient arithmetic conditions on the valuation support of a rational torus subgroup, but the Springer hypotheses do not currently force such support.
