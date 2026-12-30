@@ -1,0 +1,78 @@
+# Casas–Alvero research track
+
+This directory is an isolated research track inside the repository. It does not modify or import the odd-order Leinster development.
+
+**Status date:** 2026-12-29  
+**Target:** the unrestricted characteristic-zero Casas–Alvero conjecture.
+
+## Conjecture
+
+Let K be a field of characteristic zero and let f in K[X] be monic of degree n. If
+
+    gcd(f, f^[i]) != 1    for every 1 <= i <= n-1,
+
+where f^[i] is the i-th Hasse–Schmidt derivative (equivalently f^(i)/i! in characteristic zero), then
+
+    f(X) = (X-a)^n
+
+for some a in K.
+
+The common root may depend on i. This dependence is essential.
+
+## Research status and source discipline
+
+The unrestricted characteristic-zero statement remains listed as open in the Formal Conjectures catalogue as checked on 2026-12-29. Soham Ghosh's v3 preprint (10 November 2026) proves the conjecture in every degree conditional on Hypothesis L, a uniform local Łojasiewicz estimate. The same paper proves unconditional uniform estimates on a nonempty Zariski-open coefficient set, but explicitly notes that nonemptiness does not imply that the required finite rational grid is contained in that open set.
+
+Do not state that the full conjecture is solved. Do not repeat the inaccurate claim that all degrees through 19 are settled without a primary-source degree-by-degree audit. The secure known families summarized in Ghosh's v3 introduction include degrees p^k, 2p^k, 3p^k (p>3), 4p^k (p>4, with stated exceptions), 5p^k and further computationally classified cases, as well as degree 12. A December 2026 preprint gives new root-multiplicity restrictions for hypothetical degree-20 counterexamples; it is not a proof of the degree-20 case.
+
+## Current attack sequence
+
+- [Attack 01: finite grid obstruction](attack-01-grid-obstruction.md) identifies the local obstruction ideal and separates it from the global fibre obstruction.
+- [Audit 01: homogeneous obstruction equivalence](attack-01-equivalence-audit.md) records Ghosh's Theorem 5.2: the uniform estimate is equivalent to the absence of a nonzero common zero of the lowest homogeneous forms.
+- [Attack 02: local grid fibres](attack-02-local-grid-fibres.md) gives an exact local-algebra formulation at rational grid points, but now explicitly records that this is not automatically an easier problem than the homogeneous obstruction.
+- [Exact finite-field checker](finite_field_ca.py) and [its tests](test_finite_field_ca.py) support separate reduction/descent investigations. The tests now verify the three normalized degree-four Hasse–CA polynomials over F_5 and the exact witness-root classes for derivative orders 1, 2, and 3. Positive-characteristic CA polynomials are not characteristic-zero counterexamples.
+- [Audit 03: degree-20 multiplicity profiles](audit-03-degree20-multiplicity-profiles.md) combines Jandhyala's multiplicity bound, the five-distinct-roots theorem, and the p=5 residue-cluster partition: 236 profiles remain. It distinguishes distinct roots from recycled witness roots; Massri's degree-20 result requires at least four recycled roots.
+- [Degree-20 p=5 residue-cluster partition](degree20_p5_residue_partition.md) proves the 5/10/5 residue-mass restriction and records the exact 276-to-236 profile reduction.
+- [Attack 04: degree-20 type-three exclusion](attack-04-degree20-type3.md) reduces the next target to an exact finite-field test over a candidate prime and identifies the 11,259,666,950-assignment bottleneck.
+- [Degree-20 profile enumerator](degree20_profiles.py) and `test_degree20_profiles.py` provide an exact, tested combinatorial check. The dedicated workflow `.github/workflows/casas-alvero.yml` runs the Python research tests and a regression build of the repository's existing Lean libraries on Casas–Alvero branches. No Casas–Alvero theorem has yet been formalised in Lean; the regression job protects the existing project while the mathematical formalisation is developed separately.
+
+The immediate degree-20 task is to refine the p=5 reduction by marking the residue clusters of the witnesses for derivative orders 5, 10 and 15, then combine those marked constraints with the p=17 and p=19 equations. The unmarked 5/10/5 cluster partition leaves 236 multiplicity profiles and 19,050,219 root-level cluster partitions (ten profiles have a unique cluster partition); it is a necessary condition, not an exclusion. Do not spend further effort on unmarked profile counting. Keep the local-fibre computation as a parallel route, but remember that its homogeneous obstruction is equivalent to the original zero problem.
+
+The central opportunity is to turn Ghosh's analytic hypothesis into a finite algebraic membership problem at the explicitly defined grid points. The paper already gives an exact algebraic description of the maximal admissible coefficient open set. Our first task is to understand, compute and exploit its obstruction ideals, not to re-prove the generic estimate.
+
+## Working rules
+
+1. Keep all Casas–Alvero work under `research/casas-alvero/` (and, later, a separate `CasasAlvero/` namespace if formalisation becomes useful).
+2. Do not alter `Leinster.lean`, `Leinster/`, existing workflows, or the root `lakefile.lean` as part of this track.
+3. Record the exact statement and hypotheses of every imported theorem.
+4. Separate proved facts, conditional facts, computations, and conjectural steps.
+5. Every computational result must include exact input, algorithm, completeness scope, reproducible code and an independent check.
+6. No numerical evidence is to be described as proof.
+7. Before claiming novelty or current openness, check later papers, preprints and the exact special case.
+
+## Primary references
+
+- S. Ghosh, [A conditional proof of the Casas-Alvero conjecture](https://arxiv.org/abs/2501.09272), v3, 10 November 2026.
+- S. Ghosh, [A dimension bound towards the Casas-Alvero conjecture](https://arxiv.org/abs/2402.18717).
+- H. Graf von Bothmer, O. Labs, J. Schicho, C. van de Woestijne, [The Casas-Alvero conjecture for infinitely many degrees](https://doi.org/10.1016/j.jalgebra.2007.07.014).
+- W. Castryck, R. Laterveer, M. Ounaïes, [Constraints on counterexamples to the Casas-Alvero conjecture and a verification in degree 12](https://doi.org/10.1090/S0025-5718-2013-02758-0).
+- C. Massri, [The Casas-Alvero conjecture for three recycled roots in degree 20](https://arxiv.org/abs/1806.09561).
+- V. Jandhyala, [Root multiplicities of hypothetical Casas-Alvero counterexamples: degree twenty and the degrees 8p^a](https://arxiv.org/abs/2612.04894).
+- D. Niedbala Giraudin, [Recycled Roots Under Reduction and Descent in the Casas-Alvero Problem](https://arxiv.org/abs/2611.00040).
+- [Formal Conjectures: CasasAlvero](https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/Paper/CasasAlvero/).
+
+
+## Exact local-fibre computation
+
+The first executable research harness is [local_fibre.sage](local_fibre.sage). It constructs the specialised Ghosh equations over \(\mathbb Q\), computes a primary decomposition using SageMath/Singular, and reports the maximum dimension of a component containing the origin. This is the local dimension at the origin, not the dimension of the whole affine fibre.
+
+Example:
+
+```sh
+sage research/casas-alvero/local_fibre.sage \
+  --degree 5 --word 1,1,1,1 --grid-index 0,0,0
+```
+
+The word is normalised by \(j_1=1\), with unused label \(u=n\). Grid indices are zero-based in the factor order \(i=2,\ldots,n-1\). The helper `restricted_growth_words(n)` enumerates canonical set-partition patterns modulo relabelling of selected labels.
+
+**Execution status:** the harness has been committed, but SageMath/Singular is not installed in the current execution environment, so no primary-decomposition output is being reported as computed. The degree-four defining-polynomial formulas were independently cross-checked by exact symbolic expansion. Before treating any higher-degree result as evidence, run the harness under SageMath and independently verify its primary-decomposition certificates.
