@@ -77,3 +77,59 @@ All sufficiently late x_i and adjacent product traces are 3-integral. The two-ge
 Functional-graph version: take any self-map f of any index set, and replace i+1,i+2 in the Engel pattern by f(i),f²(i). Applying the theorem to every forward ray (with repetitions permitted) proves all generators trivial.
 
 The theorem requires the precise repeated adjacent factor in the outer Engel commutator. It does not establish that any element of a general perfect rational subgroup admits such a chain, nor does it handle arbitrary products of unrelated commutators. That is still missing in the Springer problem.
+
+
+## Arbitrary outer powers as well
+
+The theorem also holds for
+
+A_i=[[A_{i+1},A_{i+2}]^{m_i}, A_{i+1}]^{k_i}
+
+with arbitrary integers m_i,k_i, and the same independent sign, swap and adjacent-conjugation options. The first proof is the k_i=±1 case.
+
+Let C_i be the outer commutator prior to taking its k_i-th power, and now write d_i=tr C_i, y_i=d_i−2, x_i=tr A_i, u_i=y_i f_{k_i}(d_i)². For the inner commutator D_i write r_i=tr D_i−2 and w_i=r_i f_{m_i}(r_i+2)². Then x_i²−4=(d_i+2)u_i. The powered adjacency trace calculation from research/springer-1979-infinite-commutator-chain.md gives tr(A_i A_{i+1}) either x_{i+1}t_i or x_{i+1}(x_i−t_i), where t_i=f_{k_i+1}(d_i)−f_{k_i}(d_i) and t_i²−x_i t_i+1=−u_i. Thus Fricke applied to the inner commutator yields
+
+r_i=u_{i+1}(d_{i+1}+2−x_{i+2}²).                                            (4)
+
+The trace of the outer commutator minus two is w_i(r_i+4−x_{i+1}²), by the same determinant-of-commutator and Fricke calculation as above. Substituting (4) and x_{i+1}²−4=(d_{i+1}+2)u_{i+1} yields
+
+y_i=−w_i u_{i+1}x_{i+2}².                                                    (5)
+
+These are the exact powered Engel analogues. K_i remains ascending with perfect union. If zero m_i or k_i occur infinitely, identities propagate backwards. Otherwise discard a finite prefix containing all zero exponents. Likewise infinitely many zeros among y_i,u_i,w_i,x_i propagate y-zeros backwards by (5). If every y_i=0, each x_i=2 and adjacent product trace=2 (since t_i=1), hence the adjacent pairs are reducible. Thus K solvable perfect and trivial. Otherwise discard a finite prefix so all these quantities are nonzero.
+
+At p=3 put v=v_3, M_i=|m_i|≥1, L_i=|k_i|≥1. The monic Chebyshev polynomials give the valuation rules:
+
+If v(y_i)=−a<0, then v(x_i)=−L_i a and v(u_i)=−(2L_i−1)a.
+If v(r_i)=−c<0, then v(w_i)=−(2M_i−1)c.
+For integral y_i, x_i and u_i are integral; for integral r_i, w_i is integral.
+If y_i is integral and v(x_i)>0 then v(u_i)=0: indeed x_i²−4 is a 3-adic unit, and (d_i+2)u_i=x_i²−4 is a product of two integral quantities.
+
+**Powered Lemma 1.** Suppose v(y_{i−1})≥0 and v(y_i)=−a<0. If y_{i+1} integral, (4) at i−1 gives v(r_{i−1})=−2L_i a. Then (5) gives
+
+0≤v(y_{i−1})=−2(2M_{i−1}−1)L_i a−(2L_i−1)a+2v(x_{i+1}).
+
+So v(x_{i+1})>0 and hence u_{i+1} is a unit. If y_{i+2} integral, (4),(5) contradict nonintegrality of y_i. Thus v(y_{i+2})=−c<0, v(r_i)=−2L_{i+2}c, and (5) gives a=4M_i L_{i+2}c. We have another negative following an integral, of strictly smaller depth c=a/(4M_i L_{i+2}).
+
+If y_{i+1} negative of depth b, (5) at i−1 instead forces v(w_{i−1})>0 and hence r_{i−1} integral. Equation (4) at i−1 requires cancellation of d_i+2 against x_{i+1}², forcing a=2L_{i+1}b.
+
+**Powered Lemma 2.** For three consecutive negative depths a,b,c at j,j+1,j+2, if b≠2L_{j+2}c then
+
+v(r_j)=−(2L_{j+1}−1)b−max(b,2L_{j+2}c).
+
+By (5),
+
+a=(2M_j−1)[(2L_{j+1}−1)b+max(b,2L_{j+2}c)]
+ +(2L_{j+1}−1)b+2L_{j+2}c
+ ≥(4L_{j+1}−1)b+2L_{j+2}c>2L_{j+1}b.
+
+Hence whenever a≤2L_{j+1}b, a next negative forces cancellation b=2L_{j+2}c, which is a new pair of the same type with at least halving. The continued run must terminate.
+
+**Powered Lemma 3.** Suppose negative depths 2L_j b,b at j−1,j are followed by integral y_{j+1}. Then (4) gives v(r_{j−1})=−2L_j b. From (5),
+
+2v(x_{j+1})=2L_j(2M_{j−1}−2)b+(2L_j−1)b>0.
+
+Thus u_{j+1} is a unit; as before y_{j+2} must be negative with depth b/(4M_j L_{j+2}), strictly smaller and following an integral.
+
+The three powered lemmas prove that no negative can follow an integral: in either case one obtains a smaller such negative, directly or through a terminating halving run. They also exclude an all-negative infinite ray: if no consecutive pair has a≤2L b, depths strictly decrease; otherwise Powered Lemma 2 gives indefinite halving. Therefore all sufficiently late y_i are 3-integral. The same then holds for x_i and t_i and both adjacent product trace options. Apply the ascending union, trace Gram pairing, invariant lattice and prosolvable SL₂(Z₃) argument above to conclude K=1.
+
+This covers arbitrary independent nonzero inner and outer powers and all prior signing/swap/local conjugation variants, on every forward ray of an arbitrary functional graph. It still does not permit arbitrary products of distinct commutators, nor arbitrary powers on the repeated adjacent factor itself.
