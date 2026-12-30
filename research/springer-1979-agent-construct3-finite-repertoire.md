@@ -244,3 +244,91 @@ degree-two uniqueness and absence of finite quotients, not NIU.
 They neither construct a counterexample nor show that a general
 hypothetical NIU H admits one of the excluded exhaustions. The
 nonidentity-unipotent existence gap remains open in this research.
+
+
+## Scheme-theoretic strengthening: the bad primes are units
+
+Theorem 2 has a stronger formulation without choosing local points.
+Let C be a geometric irreducible component of the SL₂ representation
+variety of L containing the natural embedding. Its defining prime ideal
+over Qbar can be contracted to the integer polynomial ring on the
+generator matrix entries. Equivalently, take the smallest closed
+integral-base subscheme containing this component in its geometric generic
+fiber (the contraction can encompass Galois-conjugate components over Q).
+Write A_C for the resulting coordinate ring, using the contracted prime
+ideal. If a pinned rational trace has reduced value a/b on C, then
+
+    b tr_h − a = 0
+
+in A_C, since it vanishes on C and has integral coefficients. Choose
+integers u,v with ua+vb=1. Therefore
+
+    1 = b (u tr_h + v)
+
+in A_C. In particular b is a unit, and so is every prime dividing b.
+The structural morphism Spec A_C → Spec Z factors through Spec Z[1/b].
+
+Hence in Theorem 2, for every fg stage beyond the indicated core, the
+integral schematic closure of each natural component has **empty special
+fiber at each p in P**. This is stronger than merely saying that a
+chosen natural point has a nonintegral trace at those primes, or that
+no p-integral algebraic point was found. New finite-prime stages must
+actually support an ever larger intrinsic localization of their
+natural components. This arithmetic obstruction remains conditional
+on a genuinely new theorem controlling which rational NIU component
+closures can invert primes.
+
+## All-degree strengthening
+
+Assume now the full Springer uniqueness in every dimension, not only
+degree two. By Zariski density, the symmetric powers V_r=Sym^r(Q²),
+r≥0, are irreducible and have dimension r+1; they give the entire list
+of irreducibles after extending to C.
+
+Fix a dimension d≥2 and an element h of H. Every finite-dimensional
+representation of H of that dimension has composition factors among
+the V_r, according to one of finitely many partitions of d. Its
+characteristic-polynomial coefficient vector at h therefore belongs to
+a fixed finite set C_{d,h} of rational vectors (characteristic
+polynomials multiply along invariant-subspace filtrations). All
+determinants are 1 because H is perfect.
+
+There is a finite pinning core F_{d,h} so that the same constraint on
+the coefficient vector holds for all SL_d(C) representations of
+every overstage. To see this by the same countable-polynomial argument
+as (B), express the coefficient vector of the variables X_h as c.
+The inequation c∉C_{d,h} is equivalent, over a field, to the finite
+family of equations in auxiliary variables
+
+    sum_j y_{z,j}(c_j−z_j) = 1      (z∈C_{d,h}).
+
+If no pinning core exists, this system together with all group and
+SL_d identities is finitely satisfiable. The countable residue-field
+argument then gives a representation of H violating the allowable
+composition-factor list.
+
+For p with χ(h) not p-integral, the two eigenvalues λ and λ⁻¹ of the
+natural h are algebraic, and at a place over p at least one has
+negative valuation (otherwise their sum is integral). In every V_r,
+r≥1, one of λ^r, λ^(−r) has negative valuation. Thus the
+characteristic polynomial at h of ANY H-representation with at least
+one nontrivial composition factor has a non-p-integral coefficient:
+a monic integral polynomial cannot have a root of negative valuation.
+
+Now let P be any finite set of primes. Choose h_p by (A) and a finite
+core containing all F_{d,h_p}. In every fg overstage, on every
+geometric irreducible component containing the restriction of ANY
+d-dimensional H-representation with a nontrivial composition factor,
+the characteristic-polynomial coefficient vectors of each h_p are
+constant, since they have finite image by pinning. At least one constant
+coefficient is rational and has denominator divisible by p. Applying
+the same unit argument to this coefficient shows that the integral
+schematic closure of this component inverts p.
+
+Thus the bad-prime growth occurs in every fixed nontrivial
+composition-factor type in every fixed finite dimension, including
+nonsemisimple representations. The natural degree-two case sufficed
+for Theorem 1; this full-degree version may help separate actual
+arithmetic component obstructions from character variations in
+nonstandard modules. No implication from NIU to existence of a
+nonempty special fiber has been established.
