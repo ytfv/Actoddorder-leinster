@@ -79,4 +79,39 @@ are nonsplit with traces tending to \(2\) at denominator rate. The discriminant 
 
 The [EffectiveRidout statement](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/main/statements/EffectiveRidout.lean) assumes an irreducible polynomial of degree at least two with one fixed real algebraic root, and a denominator threshold depending on its polynomial coefficients and the prime set. It neither controls arbitrary varying quadratic fields uniformly without height restrictions nor approximates a rational eigenline by arbitrary rationals with a new exponent. The claimed effective Faltings statement concerns abelian varieties and algebraic subvarieties, and Serre uniformity concerns Galois representations of elliptic curves; neither applies directly to the abstract subgroup \(H\). Independent Lean checks of the announced statements are described [here](https://math.mit.edu/~drew/alpoge-anon-claude/), with a distinction between checking the formal statements and showing that each formalization captures the intended classical theorem.
 
+## 4. Real-place split-torus consequence: many periodic axes provably escape
+
+The same fixed-vertex counting mechanism as [springer-1979-agent-growth2-split-torus-conjugacy-escape.md](springer-1979-agent-growth2-split-torus-conjugacy-escape.md) also has a real-discrete version, independent of AI equidistribution. Assume now \(A\) is discrete in \(\mathrm{SL}_2(\mathbb R)\), and let \(a\in A\) be rationally split with \(|\lambda|=r/s\ne1\) for one eigenvalue, \(r,s\) coprime positive integers **both greater than one**. Both are supported on \(S\). Set
+\[
+N_m=\prod_{q\notin S}q^{v_q(r^{2m}-s^{2m})}.
+\]
+At primes in \(S\) dividing \(rs\), the difference has valuation zero. At each of the other finitely many primes in \(S\), the usual lifting-the-exponent bound (apply it after passing to the fixed multiplicative order of \(r^2s^{-2}\) in the residue field, with the usual 2-adic variant) gives \(v_q(r^{2m}-s^{2m})=O_{r,s,q}(1+\log m)\). Therefore
+\[
+\log N_m=2m\log\max(r,s)-O_{r,s,S}(\log(2+m)).
+\]
+
+Let \(X_m\) be the fixed set of \(a^m\) acting on the complementary vertex space \(G^S/K^S=H/A\), with \(G^S=\prod_{q\notin S}'\mathrm{SL}_2(\mathbb Q_q)\). There is an exact correspondence
+\[
+C_H(a)\backslash X_m\ \cong\ \{\text{\(A\)-conjugacy classes in } (H\cdot a^m)\cap A\}.
+\]
+Indeed write a fixed coset as \(h^{-1}A\), so \(ha^mh^{-1}\in A\), and check that changing coset representative or conjugating by \(A\) corresponds exactly to multiplying by the centralizer on the left. The centralizer is constant in \(m>0\).
+
+For every \(q\notin S\) with \(k_q=v_q(N_m)>0\), the fixed subtree of \(a^m\) includes the radius-\(k_q\) tube around its split apartment: in the eigenbasis the off-apartment coordinate at distance \(k_q\) is taken modulo \(q^{k_q}\), and multiplication by \(\lambda^{2m}\) fixes it. Choose one apartment vertex of parity \(k_q\), and all \((q-1)q^{k_q-1}\) branches at distance \(k_q\) from it projecting to that vertex. These vertices have even parity and thus belong to the \(\mathrm{SL}_2(\mathbb Q_q)\)-orbit of the standard vertex. At the other places choose the standard vertex, fixed since \(a\in A\). This gives a finite set \(Y_m\subseteq X_m\) of size \(\varphi(N_m)\).
+
+Every centralizer element sending two members of \(Y_m\) to each other has zero eigenvalue valuation at each exterior prime: it translates along that local apartment and must preserve the chosen projection vertex (or, where \(k_q=0\), actually fixes the standard vertex). The exterior-unit subgroup of \(C_H(a)\) has \(C_A(a)\) as a subgroup of finite index independent of \(m\): in a fixed rational eigenbasis the exterior units are integral automatically except at finitely many primes, where the compact local unit torus has a finite orbit on the standard vertex. Finally \(C_A(a)\) is cyclic modulo finite center by real discreteness, since it is in the real split torus. Thus \(C_A(a)/\langle a^m\rangle\) has size \(O_a(m)\). The centralizer correspondence and the fact that \(a^m\) fixes \(X_m\) give the lower bound
+\[
+\#\{\text{such \(A\)-conjugacy classes}\}\ \geq
+\frac{\varphi(N_m)}{C m}
+=\exp((2\log\max(r,s)-o(1))m)
+\]
+where the displayed exponential is a lower-bound scale (the actual count may be larger or infinite).
+
+All these classes represent closed axes of the same hyperbolic translation length \(L_m=2m|\log(r/s)|\). Discreteness of \(A\) implies that the number of elements moving a chosen point \(o\in\mathbb H^2\) by at most \(D\) is \(O_{A,o}(e^D)\): the orbit of \(o\) is uniformly separated, with finite stabilizer, and disjoint equal-radius balls fit in a ball of radius \(D+O(1)\). A conjugacy class with an axis meeting the radius-\(R\) ball about \(o\) has a representative moving \(o\) by at most \(L_m+2R\). Thus the number of classes with such an axis representative is at most \(O_{A,o}(e^{L_m+2R})\).
+
+For any \(0<\delta<\log\min(r,s)\), the ratio of this upper bound at \(R=\delta m\) to the lower-bound scale of the fixed-vertex family is exponentially small, since
+\[
+\log\max(r,s)-|\log(r/s)|=\log\min(r,s)>0.
+\]
+In particular one can select finite families of the size in the lower bound whose overwhelming proportion have axes escaping at least linearly far from the chosen basepoint in \(A\backslash\mathbb H^2\). This is a genuine escape conclusion, not a contradiction. It reinforces why ambient packet equidistribution cannot be silently promoted to tightness of arbitrary lifted axes. The argument does not force the existence of a split element; if one of \(r,s\) equals one, its strict exponent gap is absent.
+
 **Remaining gap:** neither exact ambient conjugacy-packet saturation nor the claimed Diophantine inequalities imply real discreteness forces a cusp. In particular no new finite-volume theorem, finite-generation assertion, or uniform upper bound on the complexity of a chosen lift has been established.
