@@ -1,0 +1,108 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry,xcolor,hyperref}
+\geometry{margin=26mm}
+\definecolor{navy}{HTML}{193B56}
+\definecolor{teal}{HTML}{007C83}
+\hypersetup{colorlinks=true,linkcolor=navy,citecolor=teal,urlcolor=teal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\title{\color{navy}\bfseries Borromean obstruction\\ for bounded relative scaling}
+\author{Research note}
+\date{1 January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+For each finite scale ratio bound $A\ge1$, we extend the rigid-motion counterexample construction of Henriksson to similarities with relative scale ratios in $[A^{-1},A]$. We isolate the additional compactness and equivariance estimates required, and explain why the argument does not directly extend to all scale ratios. The proof uses Henriksson's December 2026 preprint as a geometric input.
+\end{abstract}
+
+\begin{theorem}\label{thm:main}
+Fix $A\ge1$. There is a tame, nonplanar unknot $K\subset\R^3$ such that any finite family of pairwise disjoint similar copies $g_1K,\dots,g_kK$, with scales $s_i>0$ satisfying $\max s_i/\min s_i\le A$, is link-homotopic to the unlink. In particular no three such copies are the Borromean rings.
+\end{theorem}
+The proof below is an extension of Henriksson's construction~\cite{henriksson}; its geometric input is the detour lemma in Sections 1--4 of that manuscript. It does not assert a result for an arbitrary, unbounded ratio or for a smooth curve.
+
+\section{Geometric input}
+Take the initial curve $P_0$ and positive-volume Cantor subset $E$ from Henriksson's Section 6.1. Every stage curve $P$ is a compactly supported ambient-homeomorphic image of $P_0$ fixing $E$, and is locally polygonal on the dense complement $P\setminus E$. Hence
+\[
+ v:=\operatorname{vol}(E)=\operatorname{vol}(P)>0.
+\]
+We use the following properties of the detour construction. For a compact family $\mathcal F$ of parametrized test curves, every member within distance $b$ of $P$ and no member contained in $P$, it constructs ambient PL homeomorphisms $h_m$ fixing $E$ with:
+\begin{itemize}
+\item forward and inverse displacement $\le Cb$ and support within distance $Cb$ of $P$, for a fixed constant $C$;
+\item equicontinuous inverses, and a compact set $S\supset P$ meeting every test curve, with $d_H(h_mP,S)\le e_m$ where $e_m\to0$;
+\item a homotopy from the parametrized $P$ to $h_mP$ whose trace lies within $e_m$ of $h_mP$.
+\end{itemize}
+The construction applies when coordinate-level removal is uniformly negligible for the test family; this is obtained by the nine-sample polynomial perturbation argument of Section 1.1. We verify that this input is preserved for bounded-scale similarities.
+
+\section{The compact similarity family}
+Let $g(x)=sRx+t$ with $R\in O(3)$ and $A^{-1}\le s\le A$. Choose an open neighborhood $W$ of $P$ with $\operatorname{vol}(W)<3v/2$, possible by outer regularity. If $s^3>1/2$ and $gE\subset W$, then
+\[
+ \operatorname{vol}(E\cap gE)
+ \ge(1+s^3)v-\operatorname{vol}(W)>0. \tag{1}
+\]
+Such a pair already intersects at every stage, since subsequent ambient maps fix $E$.
+
+For the remaining close placements define
+\[
+ \mathcal G=\{g:\ A^{-1}\le s\le A,\ 
+       \operatorname{dist}(P,gP)\le b,\quad
+       s^3\le1/2\ \text{or}\ gE\not\subset W\}.
+\]
+This set is compact. The distance condition bounds $t$ in terms of $A,b$ and the bounded curve $P$. Rotations and scales range over compact sets. Both the distance condition and the last disjunction are closed, since $E$ is compact and $W^c$ is closed. If $s^3\le1/2$, the diameter of $gP$ is strictly smaller than that of $P$; in the other case a point of $gP$ is outside $W$. An embedded circle cannot be a proper subset of another embedded circle: removing a point of the latter yields an open interval, which cannot contain an embedded circle. Thus $gP\not\subset P$ in either case.
+
+The family of parametrizations $\mathcal F=\{g\circ p:g\in\mathcal G\}$, where $p$ parametrizes $P$, is compact in the uniform topology. For fixed nine distinct times on $p$, the corresponding image points under $g$ are distinct and depend smoothly on its transformation parameters. Those parameters have dimension seven (three rotation, three translation, one scale). A coordinate level contributes one further parameter. Evaluation of polynomials of degree at most eight at nine distinct points is surjective, using products of separating affine functions. Therefore the same incidence-dimension and Fubini argument as in Henriksson Section 1.1 applies: nine coordinate constraints for eight nuisance parameters give a null exceptional coefficient set. The remaining blocking-set, detour, and inverse-modulus steps use compactness of the family and its noncontainment in the stage curve. We may apply the geometric input of Section 1 to $\mathcal F$.
+
+For every $g\in\mathcal G$, a point of $S\cap gP$ belongs to $S\cap gS$. Thus
+\[
+ \operatorname{dist}(h_m P,g h_m P)
+ \le d_H(h_mP,S)+d_H(g h_mP,gS)
+ \le(1+A)e_m. \tag{2}
+\]
+For close $g$ outside $\mathcal G$, (1) instead gives zero distance between the moved curves. Consequently (2) holds for every bounded-scale similarity with $\operatorname{dist}(P,gP)\le b$.
+
+\section{Iteration and link homotopy}
+Start with $b_0>2\operatorname{diam}(P_0)$ and $H_0=\mathrm{id}$. At stage $n$, $P_n=H_nP_0$. Construct the candidates $h_m$ for $P_n,b_n$. As in Section 5 of Henriksson, choose $b_{n+1}>0$, at most $2^{-n-1}$, so that all the candidate inverses of $h_mH_n$ change their outputs by at most $2^{-n-1}$ whenever the input displacement is at most $Cb_{n+1}$. This is possible by their common modulus of continuity. Only then choose $m$ so large that
+\[
+ e_m<\frac{b_{n+1}}{3(1+A)}.
+\]
+Set $H_{n+1}=h_mH_n$. The forward and inverse changes in successive maps are summable; both sequences converge uniformly to mutually inverse homeomorphisms. Their supports lie in a fixed bounded region. The limit $H$ is compactly supported, fixes $E$, and $K=H(P_0)$ is a tame unknot of positive volume, hence nonplanar.
+
+For every admissible similarity $g$,
+\[
+ \operatorname{dist}(P_n,gP_n)\le b_n
+ \Longrightarrow
+ \operatorname{dist}(P_{n+1},gP_{n+1})<b_{n+1}.
+\]
+By induction and compactness, a close placement at any stage gives $K\cap gK\ne\varnothing$.
+
+Now take a pairwise disjoint family $g_iK$ as in the theorem. For every pair, both relative transformations $g_i^{-1}g_j$ and $g_j^{-1}g_i$ have scales in $[A^{-1},A]$. The preceding implication therefore gives
+\[
+ \operatorname{dist}(g_iP_n,g_jP_n)>
+       \max(s_i,s_j)b_n. \tag{3}
+\]
+The one-step homotopy traces of these two copies lie within $s_ie_m$ and $s_je_m$ of their stage-$(n+1)$ curves. These traces are disjoint by (3), since $(s_i+s_j)e_m<\max(s_i,s_j)b_{n+1}$.
+
+For sufficiently large $n$, uniform convergence and positive separation of the finitely many final copies also give pairwise disjoint traces for the straight homotopies from $g_iH_n|_{P_0}$ to $g_iH|_{P_0}$. Thus a finite concatenation connects the final placement to the stage-zero placement by link homotopy. The latter lies in pairwise disjoint balls of radii $s_i\operatorname{diam}(P_0)$ about chosen points on each copy: (3) and $b_0>2\operatorname{diam}(P_0)$ imply that these balls are disjoint. Contract and then expand to small round circles in the respective balls. This proves Theorem~\ref{thm:main}. The Borromean rings are excluded by Milnor's link-homotopy invariant $\overline\mu_{123}$, nonzero for the Borromean link and zero for the unlink~\cite{milnor}.
+
+\section{Why the bound matters}
+The parameter $A$ is fixed before constructing the curve. There is a direct obstruction to keeping the same pair-blocking implication for all positive scaling factors at stage zero. Suppose $P_0$ is a fixed embedded circle, $b_0>0$, and a compact $K$ satisfies
+\[
+  \operatorname{dist}(P_0,gP_0)\le b_0
+   \Longrightarrow K\cap gK\ne\varnothing
+\]
+for every similarity $g$. Fix any point $x$ with $\operatorname{dist}(x,P_0)<b_0$, any $p\in P_0$, and let $g_j(z)=x+j^{-1}(z-p)$. Then $x\in g_jP_0$ and $g_jK$ converges in Hausdorff distance to $\{x\}$. The implication and closedness force $x\in K$. It follows that $K$ contains the open $b_0$-neighborhood of $P_0$, impossible for an embedded circle in $\R^3$. Even replacing $b_0$ by a scale-dependent positive threshold still forces $P_0\subset K$ for such shrinking placements centered on $P_0$, hence $P_0=K$ if both are embedded circles.
+
+Thus a proof of the unrestricted-scaling statement would need a different mechanism, not simply an exhaustion of the same uniform pair-blocking argument.
+
+\section{Verification scope}
+The companion \texttt{ChordNesting.lean} checks the scalar volume-overlap and similarity-error inequalities used here. The geometric construction, measures, ambient homeomorphisms and link-homotopy arguments are not formalized in that file. The extension uses the cited preprint as input, whose underlying formalization has been reported by its author; this note does not independently replay that formalization. Priority of the extension is not certified.
+
+\begin{thebibliography}{9}
+\bibitem{henriksson} A.\ Henriksson, \emph{A counterexample to Cook's conjecture under rigid motions}, \href{https://hexagonmath.org/pdf/2612.07652v1}{Hexagon:2612.07652v1}, 25 December 2026, Sections 1--6. AI-assisted preprint.
+\bibitem{milnor} J.\ Milnor, \emph{Link groups}, Ann.\ of Math.\ \textbf{59} (1954), 177--195, \href{https://doi.org/10.2307/1969685}{doi:10.2307/1969685}.
+\end{thebibliography}
+\end{document}
+
