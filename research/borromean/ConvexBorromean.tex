@@ -1,0 +1,147 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry,xcolor,hyperref}
+\geometry{margin=24mm}
+\definecolor{navy}{HTML}{193B56}
+\definecolor{teal}{HTML}{007C83}
+\hypersetup{colorlinks=true,linkcolor=navy,citecolor=teal,urlcolor=teal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\title{\color{navy}\bfseries Prescribed convex curves\\ and the Borromean rings}
+\author{Research note}
+\date{1 January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a chord-perturbation proof of the convex planar case of Howards' conjecture: three prescribed boundaries of planar convex bodies can be placed as the Borromean rings by rigid motions whenever at least one is not a round circle. No rescaling or smoothness assumption is needed. The key is a short asymmetric chord of the noncircular body and a balanced first-order drift on three nearly coincident intersection lines.
+\end{abstract}
+
+\section{Statement and scope}
+\begin{theorem}\label{thm:main}
+Let $D_1,D_2,D_3\subset\R^2$ be compact convex sets with nonempty interior, and let $K_i=\partial D_i$. If at least one $K_i$ is not a round circle, there are three orientation-preserving Euclidean isometries of $\R^3$ which place the $K_i$ as pairwise disjoint curves ambiently isotopic to the Borromean rings.
+\end{theorem}
+Here the planar sets are regarded as subsets of an initially fixed plane. A reflection within that plane is allowed in the construction since it extends to a rotation of three-dimensional space by reversing the normal direction.
+
+The result addresses the convex branch of Conjecture 3.2 of Howards~\cite{howards2013}. His Theorem 2.6 handles polygonal unknots when at least two are planar. His earlier Lemma 2.2~\cite{howards2006} identifies a certain intersection pattern of three convex disks with the Borromean rings; it does not, by itself, realize this pattern for arbitrary prescribed shapes. The recent rigid-motion counterexample of Henriksson~\cite{henriksson} is nonplanar and does not answer the planar conjecture. We do not assert priority: an unpublished manuscript mentioned in~\cite{howards2013} was unavailable for examination.
+
+\section{A common chord with a strict asymmetry}
+For a convex body $D$, consider an interior-crossing horizontal chord whose endpoints have coordinates $(-a,0)$ and $(a,0)$, $a>0$. If the endpoints are regular (the boundary has a unique tangent there), the two boundary graphs near the chord are
+\[
+ x=L(y),\qquad x=R(y), \qquad L(0)=-a,\quad R(0)=a.
+\]
+They are differentiable at zero: an interior-crossing chord cannot be tangent to a supporting line. The left graph is convex, the right graph concave, and both are locally Lipschitz on the interior of the height projection. Call the chord asymmetric if $R'(0)+L'(0)\ne0$.
+
+\begin{lemma}\label{lem:asym}
+A noncircular convex Jordan curve admits arbitrarily short asymmetric interior-crossing chords with regular endpoints.
+\end{lemma}
+\begin{proof}
+Otherwise there exists $\delta>0$ such that every interior-crossing chord of length less than $\delta$ with regular endpoints is symmetric. Identify the plane with $\C$ and orient the boundary counterclockwise. Let $\tau(x)$ denote the unit oriented tangent at a regular point $x$. In coordinates in which a chord is horizontal, the oriented tangents at the two endpoints are proportional to $(-L',-1)$ and $(R',1)$. Symmetry means $R'=-L'$, so the product of their unit complex directions is $1$. Restoring the chord direction yields
+\[
+ \tau(x)\tau(y)=\frac{(y-x)^2}{|y-x|^2}. \tag{1}
+\]
+The identity also holds if the segment between $x$ and $y$ lies on the boundary: both regular tangents are oriented along that straight segment (with the same orientation). By convexity these are the only possibilities for distinct boundary points.
+
+Parametrize the rectifiable convex boundary by arclength $z(s)$. The unit tangent exists almost everywhere. Fix a regular point $x$ and restrict to a compact subarc not containing $x$ whose points are within distance $\delta$ of $x$. At almost every parameter in that subarc, (1) implies
+\[
+ \frac{d}{ds}\left(\frac{\tau(x)}{z(s)-x}\right)
+ =-\frac{\tau(x)\tau(z(s))}{(z(s)-x)^2}
+ =-\frac1{|z(s)-x|^2}\in\R.
+\]
+The function on the left is absolutely continuous, because the arc is bounded away from $x$. Its imaginary part is constant. An inverse complex linear-fractional image of a line is a generalized circle (a line or round circle). Hence the subarc lies in a generalized circle.
+
+Every boundary point has an open subarc neighborhood with this property: choose a regular $x$ just outside the neighborhood in the arclength parametrization, and take the total parameter interval shorter than $\delta$. Two distinct generalized circles meet in at most two points, so overlapping subarcs must belong to the same generalized circle. Connectedness places the whole Jordan curve in one generalized circle. A compact embedded circle cannot lie in a line, nor can it be a proper subset of another embedded circle. Thus the boundary is a round circle, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:common}
+Under the hypotheses of Theorem~\ref{thm:main}, the three bodies admit interior-crossing chords of a common length $2a>0$ with regular endpoints, satisfying
+\[
+  R_i'\ne L_i'\quad (i=1,2,3),\qquad
+  R_j'+L_j'\ne0\quad\text{for at least one }j.
+\]
+\end{lemma}
+\begin{proof}
+The width of a compact convex body in any unit direction is positive and depends continuously on the direction. Its minimum width is therefore positive. If an interior-crossing chord has regular endpoints and $R'=L'$, the distinct supporting lines at its endpoints are parallel. Their distance is a width of the body, so the chord has length at least the minimum width. Accordingly, sufficiently short regular interior-crossing chords have $R'\ne L'$.
+
+For the noncircular body, use Lemma~\ref{lem:asym} to pick an asymmetric chord as short as needed and shorter than its minimum width. In the fixed chord direction the two graphs are differentiable at its height. At differentiability points sufficiently close to that height, both derivatives are close to their values at the chosen height, by monotonicity of the one-sided derivatives of convex or concave functions. Thus both nonvanishing conditions persist. The chord length $R(y)-L(y)$ is locally Lipschitz and has almost-everywhere derivative with fixed sign bounded away from zero in a sufficiently small interval of heights. It is strictly monotone there, and its range contains a nonempty open interval of lengths. The exceptional nondifferentiability heights have measure zero, so their image under the Lipschitz length map is null.
+
+For each of the other bodies, choose a supporting direction with a unique support point. Such directions exist: each nontrivial boundary segment occupies positive boundary arclength and there are at most countably many maximal boundary segments; the directions with nonunique support are among their normals. In coordinates with that support line at height zero, the chord length $R(y)-L(y)$ tends to zero as $y\downarrow0$, is positive at interior heights, and is concave. It is strictly increasing with derivative bounded below by a positive constant on a sufficiently short interval $(0,y_0)$: take a higher interior height with chord length larger than that at $y_0$ and use the concavity slope bound. Almost every sufficiently small positive chord length therefore comes from a height with both endpoints regular and $R'\ne L'$. Indeed the two functions and the length map are locally Lipschitz on compact subintervals of interior heights, and nondifferentiability occurs only at a null set. The asymmetric interval for the first body can be chosen within both of these length ranges. Removing the three null exceptional sets from this open interval gives a common length.
+\end{proof}
+
+\section{Balance and cyclic nesting}
+For the chosen chords set
+\[
+ r_i=aR_i',\qquad l_i=-aL_i',\qquad
+ m_i=\tfrac12(r_i+l_i),\qquad d_i=\tfrac12(r_i-l_i).
+\]
+Here $m_i\ne0$ for all $i$ and $d_j\ne0$ for at least one $j$. Under a reflection across the horizontal axis the pair $(r_i,l_i)$ becomes $(-r_i,-l_i)$; under a reflection across the vertical axis it becomes $(l_i,r_i)$. These operations allow independent sign choices for $m_i$ and $d_i$.
+
+\begin{lemma}\label{lem:balance}
+After sign choices and relabeling, there are positive side lengths $\alpha_i$ of a nondegenerate triangle such that
+\[
+ \sum_{i=1}^3\alpha_i r_i>0,\qquad
+ \sum_{i=1}^3\alpha_i l_i<0.
+\]
+\end{lemma}
+\begin{proof}
+Choose $d_i\ge0$, with at least one positive. Let the largest midpoint magnitude be $m_3$ after taking all magnitudes positive. Choose signs $m_1,m_2,-m_3$ and set $\alpha_1=\alpha_2=1$. If $m_1+m_2<2m_3$, take $\alpha_3=(m_1+m_2)/m_3\in(0,2)$. The midpoint sum is zero, whereas the width sum is positive. If equality holds, take $\alpha_3=2-\eta$ for a sufficiently small $\eta>0$. Then the absolute midpoint sum $\eta m_3$ is less than the positive width sum $d_1+d_2+(2-\eta)d_3$. In both cases the triangle inequality is strict, and the width sum dominates the absolute midpoint sum. Since $r=m+d$ and $l=m-d$, the claimed inequalities follow.
+\end{proof}
+
+Let the vertices $w_1,w_2,w_3\in\R^2$ of a nondegenerate triangle be labeled so that $|w_i-w_{i-1}|=\alpha_i$ (indices modulo three). For $\varepsilon>0$, introduce unit vectors
+\[
+ v_i=\frac{(1,\varepsilon w_i)}{\sqrt{1+\varepsilon^2|w_i|^2}}\in\R^3.
+\]
+They are linearly independent: subtracting one unnormalized column from each of the other two gives determinant $\pm2\varepsilon^2$ times the area of the triangle. Put body $i$ in the plane spanned by $v_{i-1},v_i$, with its chosen chord on the line directed by $v_{i-1}$. Use planar coordinates in which the incoming direction is the positive horizontal axis and the outgoing direction is at angle
+\[
+ \theta_i(\varepsilon)=\varepsilon\alpha_i+o(\varepsilon)>0.
+\]
+This expansion follows from $v_i-v_{i-1}=(O(\varepsilon^2),\,\varepsilon(w_i-w_{i-1})+O(\varepsilon^3))$ and the formula $|u-v|=2\sin(\theta/2)$ for unit vectors.
+
+Translate body $i$ within its plane by $\varepsilon(u_i,v_i^*)$ (the scalar $v_i^*$ is distinct from the unit vector $v_i$). On the incoming line, the left and right endpoints are
+\[
+ -a+\varepsilon x_i^-+o(\varepsilon),\qquad
+ a+\varepsilon x_i^++o(\varepsilon),\qquad
+ x_i^-=u_i-L_i'v_i^*,\quad x_i^+=u_i-R_i'v_i^*.
+\]
+Because $R_i'\ne L_i'$, the two coefficients $x_i^-,x_i^+$ may be prescribed arbitrarily. On the outgoing line the endpoints are
+\[
+ -a+\varepsilon(x_i^-+\alpha_i l_i)+o(\varepsilon),\qquad
+ a+\varepsilon(x_i^++\alpha_i r_i)+o(\varepsilon). \tag{2}
+\]
+For example, its right endpoint is the scalar $t$ on that unit line solving
+$t\cos\theta_i=\varepsilon u_i+R_i(t\sin\theta_i-\varepsilon v_i^*)$.
+The endpoint tends to $a$ by continuity of the transverse crossing. Differentiability of $R_i$ at zero and the expansion of $\theta_i$ give (2); the left endpoint is analogous with $t\to-a$.
+
+Put
+\[
+ c_+=\tfrac13\sum_i\alpha_i r_i>0,\qquad
+ c_-=-\tfrac13\sum_i\alpha_i l_i>0.
+\]
+Choose the six coefficients by the cyclic relations
+\[
+ x_{i+1}^+=x_i^++\alpha_i r_i-c_+,\qquad
+ x_{i+1}^-=x_i^-+\alpha_i l_i+c_- .
+\]
+They are consistent because the increments sum to zero; the two initial coefficients may be zero. By (2), for sufficiently small $\varepsilon>0$ the outgoing interval of body $i$ strictly contains the incoming interval of body $i+1$. There are three positive right-endpoint differences $\varepsilon c_++o(\varepsilon)$ and three positive left-endpoint differences $\varepsilon c_-+o(\varepsilon)$. All six intervals still contain zero in their interior.
+
+\section{Identification of the link}
+The three planes have exactly one common point, the origin; their pairwise intersection lines are the three prescribed directions. Convexity makes each pairwise disk intersection exactly the smaller of the two nested chord intervals. Its endpoints belong to the boundary of one disk, while the entire intersection segment is strictly interior to the other disk. Since containment is cyclic, each of the three disks has one proper intersection arc and one interior intersection arc. All three arcs meet at the origin, and no two boundary curves intersect. This is the triple-point configuration of Howards' Lemma 2.2~\cite{howards2006}, hence the link is the Borromean rings. Every motion used was rigid. This proves Theorem~\ref{thm:main}.
+
+\section{Formal verification and limitations}
+The accompanying file \texttt{ChordNesting.lean} verifies the scalar midpoint/width balancing, independent endpoint translations, cyclic strict nesting inequalities, nondegenerate triangle height, line-vector independence, and passage from strict first-order limits to inequalities. It does not formalize Lemmas~\ref{lem:asym}--\ref{lem:common}, the analytic geometry of the endpoint expansions, or the cited link-type theorem. The complete mathematical argument is the text above, not a claim that the whole conjecture has been checked by Lean.
+
+The unrestricted planar case, including nonconvex Jordan curves, is not settled by this result. Neither is the unrestricted spatial question with arbitrary independent scaling.
+
+\begin{thebibliography}{9}
+\bibitem{howards2006}
+H.\ N.\ Howards, \emph{Convex Brunnian links}, J.\ Knot Theory Ramifications \textbf{15} (2006), 1131--1140, \href{https://doi.org/10.1142/S0218216506005020}{doi:10.1142/S0218216506005020}, Lemma 2.2.
+\bibitem{howards2013}
+H.\ N.\ Howards, \emph{Forming the Borromean rings out of arbitrary polygonal unknots}, J.\ Knot Theory Ramifications \textbf{22} (2013), 1350083, \href{https://arxiv.org/abs/1406.3370}{arXiv:1406.3370}, Conjecture 3.2.
+\bibitem{henriksson}
+A.\ Henriksson, \emph{A counterexample to Cook's conjecture under rigid motions}, \href{https://hexagonmath.org/2612.07652v1}{Hexagon:2612.07652v1}, 25 December 2026. AI-assisted preprint.
+\end{thebibliography}
+\end{document}
+
